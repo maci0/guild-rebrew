@@ -1,11 +1,12 @@
-typedef int(__stdcall* WND_IS_VISIBLE_FN)(int);
-typedef void(__stdcall* WND_ENABLE_FN)(int, int);
+__declspec(dllimport) int __stdcall EnableWindow(int, int);
+__declspec(dllimport) int __stdcall IsWindowVisible(int);
+extern void* main_GameWindow;
 
 int __stdcall main_ToggleSiblingWindowCallback(int window, int enable)
 {
-	if (window != *(int*) 0x774940) {
-		if ((*(WND_IS_VISIBLE_FN*) 0x662284)(window) != 0) {
-			(*(WND_ENABLE_FN*) 0x6622f0)(window, enable);
+	if (window != (int) main_GameWindow) {
+		if (IsWindowVisible(window) != 0) {
+			EnableWindow(window, enable);
 		}
 	}
 	return 1;

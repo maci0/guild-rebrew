@@ -144,7 +144,7 @@ int io_AppendText(char* format_selector, ...)
 		}
 		for (;;) {
 			c = S.text[text_index];
-			if (c != '%' && c != '$' && c != '{') {
+			if (c != '{' && c != '%' && c != '$') {
 				break;
 			}
 			digit = S.text[++text_index] - '0';

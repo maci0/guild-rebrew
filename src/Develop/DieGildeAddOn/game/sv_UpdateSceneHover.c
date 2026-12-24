@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 extern s_7e46c0 d2_StatusTextObjectCache[32];
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -12,9 +13,6 @@ typedef struct D2_CONTROL_TL {
 	char pad1d4[0x2f4 - 0x1d4];
 } D2_CONTROL_TL;
 #endif
-extern int d2_ObjektNameTable[];
-extern char* txt_TextEntries[];
-extern char gm_BuildingNameTable[];
 extern int d2_OverlayAnimSlotId;
 extern char* sv_HoveredObjekt;
 extern char* d2_InteriorBuilding;
@@ -136,11 +134,16 @@ void sv_UpdateSceneHover(void)
 			v = *(unsigned short*) sv_HoveredObjekt;
 			name = g_item_def_table + (v << 6) + v;
 			if ((*name == 6 || *name == 2) && (d2_ScratchEntityUiFlags & 0x4000)) {
-				sprintf(d2_HoverTextBuffer, "%s %s", d2_ObjektNameTable[v * 2], txt_TextEntries[131]);
+				sprintf(
+					d2_HoverTextBuffer,
+					"%s %s",
+					(int) txt_TextEntries[TXT_OBJEKT_NAMES + v * 2],
+					txt_TextEntries[131]
+				);
 				d2_CursorStateId = (short) eleven;
 			}
 			else {
-				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, d2_ObjektNameTable[v * 2]);
+				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, (int) txt_TextEntries[TXT_OBJEKT_NAMES + v * 2]);
 				d2_CursorStateId = 0x16;
 			}
 		}
@@ -155,13 +158,13 @@ void sv_UpdateSceneHover(void)
 				sprintf(
 					d2_HoverTextBuffer,
 					"%s >%s<",
-					*(unsigned int*) (gm_BuildingNameTable + idx * 0x38),
+					*(unsigned int*) (((char*) &txt_TextEntries[TXT_BUILDING_NAMES]) + idx * 0x38),
 					sv_HoveredBuilding + 5
 				);
 			}
 			else {
 				idx = *(unsigned char*) sv_HoveredBuilding;
-				field = *(char**) (gm_BuildingNameTable + idx * 0x38);
+				field = *(char**) (((char*) &txt_TextEntries[TXT_BUILDING_NAMES]) + idx * 0x38);
 				name = d2_HoverTextBuffer;
 				do {
 					c = *field;
@@ -230,7 +233,8 @@ void sv_UpdateSceneHover(void)
 								sprintf(
 									d2_HoverTextBuffer,
 									"%s %s",
-									d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2],
+									(int)
+										txt_TextEntries[TXT_OBJEKT_NAMES + *(unsigned short*) sv_SelectedBuilding * 2],
 									txt_TextEntries[132]
 								);
 							}
@@ -239,7 +243,7 @@ void sv_UpdateSceneHover(void)
 								sprintf(
 									d2_HoverTextBuffer,
 									"%s %s",
-									*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+									*(unsigned int*) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]),
 									txt_TextEntries[132]
 								);
 							}
@@ -248,7 +252,7 @@ void sv_UpdateSceneHover(void)
 							sprintf(
 								d2_HoverTextBuffer,
 								"%s %s",
-								d2_ObjektNameTable[*sv_HoveredInteriorItem * 2],
+								(int) txt_TextEntries[TXT_OBJEKT_NAMES + *sv_HoveredInteriorItem * 2],
 								txt_TextEntries[131]
 							);
 						}
@@ -268,7 +272,7 @@ void sv_UpdateSceneHover(void)
 				sprintf(
 					d2_HoverTextBuffer,
 					"%s >%s< %s",
-					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+					*(unsigned int*) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]),
 					target + 5,
 					txt_TextEntries[131]
 				);
@@ -278,7 +282,7 @@ void sv_UpdateSceneHover(void)
 			sprintf(
 				d2_HoverTextBuffer,
 				"%s %s",
-				*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+				*(unsigned int*) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]),
 				txt_TextEntries[131]
 			);
 		}
@@ -288,13 +292,13 @@ void sv_UpdateSceneHover(void)
 				sprintf(
 					d2_HoverTextBuffer,
 					"%s >%s<",
-					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+					*(unsigned int*) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]),
 					target + 5
 				);
 			}
 			else {
 				idx = *(unsigned char*) target;
-				field = *(char**) (idx * 0x38 + (int) gm_BuildingNameTable);
+				field = *(char**) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]);
 				name = d2_HoverTextBuffer;
 				do {
 					c = *field;
@@ -335,9 +339,6 @@ typedef struct D2_CONTROL_TL {
 	char pad1d4[0x2f4 - 0x1d4];
 } D2_CONTROL_TL;
 #endif
-extern int d2_ObjektNameTable[];
-extern char* txt_TextEntries[];
-extern char gm_BuildingNameTable[];
 extern int d2_OverlayAnimSlotId;
 extern char* d2_InteriorBuilding;
 extern char* d2_SelectedBuilding;
@@ -460,11 +461,16 @@ void sv_UpdateSceneHover(void)
 			v = *(unsigned short*) sv_HoveredObjekt;
 			name = g_item_def_table + (v << 6) + v;
 			if ((*name == 6 || *name == 2) && (d2_ScratchEntityUiFlags & 0x4000)) {
-				sprintf(d2_HoverTextBuffer, "%s %s", d2_ObjektNameTable[v * 2], txt_TextEntries[131]);
+				sprintf(
+					d2_HoverTextBuffer,
+					"%s %s",
+					(int) txt_TextEntries[TXT_OBJEKT_NAMES + v * 2],
+					txt_TextEntries[131]
+				);
 				d2_CursorStateId = (short) eleven;
 			}
 			else {
-				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, d2_ObjektNameTable[v * 2]);
+				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, (int) txt_TextEntries[TXT_OBJEKT_NAMES + v * 2]);
 				d2_CursorStateId = 0x16;
 			}
 		}
@@ -479,13 +485,13 @@ void sv_UpdateSceneHover(void)
 				sprintf(
 					d2_HoverTextBuffer,
 					"%s >%s<",
-					*(unsigned int*) (gm_BuildingNameTable + idx * 0x38),
+					*(unsigned int*) (((char*) &txt_TextEntries[TXT_BUILDING_NAMES]) + idx * 0x38),
 					sv_HoveredBuilding + 5
 				);
 			}
 			else {
 				idx = *(unsigned char*) sv_HoveredBuilding;
-				field = *(char**) (gm_BuildingNameTable + idx * 0x38);
+				field = *(char**) (((char*) &txt_TextEntries[TXT_BUILDING_NAMES]) + idx * 0x38);
 				name = d2_HoverTextBuffer;
 				do {
 					c = *field;
@@ -554,7 +560,8 @@ void sv_UpdateSceneHover(void)
 								sprintf(
 									d2_HoverTextBuffer,
 									"%s %s",
-									d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2],
+									(int)
+										txt_TextEntries[TXT_OBJEKT_NAMES + *(unsigned short*) sv_SelectedBuilding * 2],
 									txt_TextEntries[132]
 								);
 							}
@@ -563,7 +570,7 @@ void sv_UpdateSceneHover(void)
 								sprintf(
 									d2_HoverTextBuffer,
 									"%s %s",
-									*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+									*(unsigned int*) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]),
 									txt_TextEntries[132]
 								);
 							}
@@ -572,7 +579,7 @@ void sv_UpdateSceneHover(void)
 							sprintf(
 								d2_HoverTextBuffer,
 								"%s %s",
-								d2_ObjektNameTable[*sv_HoveredInteriorItem * 2],
+								(int) txt_TextEntries[TXT_OBJEKT_NAMES + *sv_HoveredInteriorItem * 2],
 								txt_TextEntries[131]
 							);
 						}
@@ -592,7 +599,7 @@ void sv_UpdateSceneHover(void)
 				sprintf(
 					d2_HoverTextBuffer,
 					"%s >%s< %s",
-					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+					*(unsigned int*) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]),
 					target + 5,
 					txt_TextEntries[131]
 				);
@@ -602,7 +609,7 @@ void sv_UpdateSceneHover(void)
 			sprintf(
 				d2_HoverTextBuffer,
 				"%s %s",
-				*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+				*(unsigned int*) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]),
 				txt_TextEntries[131]
 			);
 		}
@@ -612,13 +619,13 @@ void sv_UpdateSceneHover(void)
 				sprintf(
 					d2_HoverTextBuffer,
 					"%s >%s<",
-					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+					*(unsigned int*) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]),
 					target + 5
 				);
 			}
 			else {
 				idx = *(unsigned char*) target;
-				field = *(char**) (idx * 0x38 + (int) gm_BuildingNameTable);
+				field = *(char**) (idx * 0x38 + (int) &txt_TextEntries[TXT_BUILDING_NAMES]);
 				name = d2_HoverTextBuffer;
 				do {
 					c = *field;

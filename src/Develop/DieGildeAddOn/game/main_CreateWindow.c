@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+extern char main_GameVersionText[256];
 /* clang-format on */
 
 extern char g_7e25a0[];
@@ -12,7 +13,7 @@ extern HWND main_GameWindow;
 LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
 
 #if defined(REBREW_GOLD)
-#define g_7e25a0 ((char*) 0x75e760)
+#define g_7e25a0 ((char*) main_GameVersionText)
 #define WINDOW_FULLSCREEN_MODE 3
 #else
 #define WINDOW_FULLSCREEN_MODE 0

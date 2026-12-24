@@ -58,7 +58,7 @@ extern unsigned char* lpGebaeudePROT;
 extern unsigned short gm_LocalPlayerSlot;
 extern signed char gm_ClientModeFlags;
 extern unsigned char gm_ActiveTownIndex;
-extern int g_14ab294;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int gm_AllEntitiesControllable;
 extern int io_RightButtonReleased;
 extern int tp_d2_SelectedControl;
@@ -387,7 +387,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 			}
 			else if (d2_CurrentElementId == v.h54 && (gm_ClientModeFlags & 0x80) == 0) {
 				if (gm_CanBuildBuildingType((unsigned char) ent->type.c, gm_LocalPlayerSlot) != 1) {
-					d2_ShowModalMessageBox((char*) g_14ab294, 0);
+					d2_ShowModalMessageBox(txt_TextEntries[6109], 0);
 				}
 				else {
 					d2_SetFormVisibility(dlg, 0);

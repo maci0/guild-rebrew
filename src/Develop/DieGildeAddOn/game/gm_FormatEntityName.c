@@ -42,7 +42,7 @@ int gm_FormatEntityTitleAndName(int entityId, unsigned char gramCase, unsigned c
 	else {
 		memset(loc, 0, 0x21c);
 		p = (char*) loc;
-		strcpy(p + 0x30, txt_TextEntries_view_at_1104[2]);
+		strcpy(p + 0x30, txt_TextEntries[278]);
 	}
 	if (p == gm_CityEntity) {
 		strcpy(outBuf, gm_TownTable + gm_ActiveTownIndex * 0x2f4);

@@ -136,8 +136,8 @@ void d3_UpdateAndRenderEffect(void* arg)
 		if ((p->flags & 1) && p->color[3] > 0) {
 			half = p->size * 0.5f;
 			v = &obj->verts[i * 4];
-			x = matrix[0] * p->x + matrix[8] * p->z + matrix[4] * p->y + matrix[12];
 			y = matrix[1] * p->x + matrix[9] * p->z + matrix[5] * p->y + matrix[13];
+			x = matrix[0] * p->x + matrix[8] * p->z + matrix[4] * p->y + matrix[12];
 			z = matrix[2] * p->x + matrix[10] * p->z + matrix[6] * p->y + matrix[14];
 			inv_z = 1.0f / z;
 			g_fc294c = z * z + y * y + x * x;

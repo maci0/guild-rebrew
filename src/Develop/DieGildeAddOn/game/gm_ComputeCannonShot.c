@@ -21,15 +21,12 @@ int gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern const float gm_CannonShotParameters[5][3];
 
-typedef struct {
-	float values[5];
-} CannonMassEntry;
+#include "Develop/DieGildeAddOn/game/cannon_shot.h"
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x494c10: addresses read from its body (D18) */
 #define ADDR_665290 ((int) gm_CannonShotParameters + 0x8)
 #define ADDR_66528C ((int) gm_CannonShotParameters + 0x4)
 #define ADDR_665288 ((int) gm_CannonShotParameters)
-#define ADDR_7728A0 0x71bbc0
 #else
 extern float g_665290[];
 #define ADDR_665290 ((char*) g_665290)
@@ -37,18 +34,6 @@ extern float g_66528c[];
 #define ADDR_66528C ((char*) g_66528c)
 extern float g_665288[];
 #define ADDR_665288 ((char*) g_665288)
-extern struct {
-	int gm_CachedCannonBuildingId;
-	char cannonVectorStorage[0x40];
-	int gm_CannonTrajectoryPtr;
-	int gm_CannonAmmoKind;
-	int gm_CannonShotPower;
-	int gm_CannonFxIndex;
-	CannonMassEntry entry;
-	int gm_CannonShotCost;
-	int gm_CannonShotDamage;
-} g_77284c;
-#define ADDR_7728A0 (&g_77284c.entry)
 #endif
 /* ADDRESS: GOLDDETL 0x00494c10 */
 /* ADDRESS: GOLDTL 0x004a6210 */
@@ -87,7 +72,7 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	int* p;
 
 	gm_CachedCannonActorId = -1;
-	gm_CachedCannonBuildingId = -1;
+	gm_CannonShot.building_id = -1;
 	p = (int*) gm_LookupSlot170ByKey(*(int*) (building + 1));
 	if (p == 0) {
 		return 0;
@@ -153,25 +138,14 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	gm_CannonSpreadAxisY = shot.normal[1];
 	gm_CannonSpreadAxisZ = shot.normal[2];
 	gm_CachedCannonActorId = *(int*) (actor + 4);
-#if defined(REBREW_GOLDDETL)
-	gm_CachedCannonBuildingId = *(int*) (building + 1);
-	gm_CannonShotDamage = shot.res.amount;
-	gm_CannonShotCost = shot.res.cost;
-	gm_CannonShotPower = state;
-	gm_CannonTrajectoryPtr = *(int*) &shot.trajectory;
-	gm_CannonAmmoKind = shot.row + 1;
-	gm_CannonFxIndex = shot.col;
-	*(CannonMassEntry*) ADDR_7728A0 = shot.entry;
-#else
-	g_77284c.gm_CachedCannonBuildingId = *(int*) (building + 1);
-	g_77284c.gm_CannonShotDamage = shot.res.amount;
-	g_77284c.gm_CannonShotCost = shot.res.cost;
-	g_77284c.gm_CannonTrajectoryPtr = *(int*) &shot.trajectory;
-	g_77284c.gm_CannonShotPower = state;
-	g_77284c.gm_CannonAmmoKind = shot.row + 1;
-	g_77284c.gm_CannonFxIndex = shot.col;
-	*(CannonMassEntry*) ADDR_7728A0 = shot.entry;
-#endif
+	gm_CannonShot.building_id = *(int*) (building + 1);
+	gm_CannonShot.damage = shot.res.amount;
+	gm_CannonShot.cost = shot.res.cost;
+	gm_CannonShot.trajectory = *(int*) &shot.trajectory;
+	gm_CannonShot.power = state;
+	gm_CannonShot.ammo_kind = shot.row + 1;
+	gm_CannonShot.fx_index = shot.col;
+	gm_CannonShot.entry = shot.entry;
 
 	return 1;
 }

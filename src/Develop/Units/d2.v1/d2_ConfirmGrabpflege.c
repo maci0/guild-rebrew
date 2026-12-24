@@ -36,8 +36,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern int g_14b579c;
-extern int g_14b556c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void d2_ShowGreenMessageBox(int, int, int);
 void d2_InitPlayerBar(char*, int);
@@ -69,7 +68,7 @@ int d2_ConfirmGrabpflege(char* who, char* request)
 
 	r = 0;
 	if (he_HasActiveGrabpflege(who, *(int*) (request + 4), *(unsigned char*) (request + 8)) != 0) {
-		d2_ShowGreenMessageBox(d2_GrabpflegeTitleId, g_14b579c, 0);
+		d2_ShowGreenMessageBox((int) txt_TextEntries[TXT_GRABPFLEGE_TITLE], (int) txt_TextEntries[16671], 0);
 		return 0;
 	}
 	d2_InitPlayerBar(who, 0);
@@ -99,7 +98,7 @@ int d2_ConfirmGrabpflege(char* who, char* request)
 					}
 				}
 				if (hh == 0) {
-					d2_ShowModalMessageBox(g_14b556c, 0);
+					d2_ShowModalMessageBox((int) txt_TextEntries[16531], 0);
 				}
 				else {
 					memset(&m, 0, sizeof(m));

@@ -29,7 +29,16 @@ void d3_ReleaseTexture(int);
 int d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
 #endif
 #include "d3_shadow_textures.h"
-extern char d3_ShadowSizeThresholds[];
+extern char d3d_UsedCard[824];
+extern float d3s_ShadowDecalVectorB[6];
+extern int d3s_BuildingPointCount;
+extern int d3s_BuildingPolyCount;
+extern unsigned char d3_WBufferEnabled;
+extern unsigned int d3s_ShadowCellCount;
+extern unsigned int d3s_ShadowGridSize;
+extern void* d3s_BuildingPolyBuffer;
+/* black and white */
+const unsigned char d3_ShadowPalette[6] = {0, 0, 0, 0xff, 0xff, 0xff};
 extern char* d3_FlaggedObjects[];
 extern int d3_FlaggedObjectCount;
 extern int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
@@ -84,8 +93,7 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 		c.a = 0x7f;
 #endif
 #if defined(REBREW_GOLD)
-		t->h =
-			d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, ((int) d3_ShadowSizeThresholds + 0x8), flag);
+		t->h = d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, (int) d3_ShadowPalette, flag);
 #else
 		t->h = d3_CreateTexture("*shadow", id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);
 #endif
@@ -159,38 +167,39 @@ void d3_InitShadowSystem(
 	unsigned int maxSize_local = maxSize;
 	unsigned int cells;
 
-	if (maxSize_local >= *(unsigned int*) 0xfe7998) {
-		maxSize_local = *(unsigned int*) 0xfe7998;
+	if (maxSize_local >= *(unsigned int*) ((char*) d3d_UsedCard + 0x318)) {
+		maxSize_local = *(unsigned int*) ((char*) d3d_UsedCard + 0x318);
 	}
 	d3_ShadowMaxTextureSize = maxSize_local;
 	d3_ShadowTextureSize = minSize;
 	if (minSize >= maxSize_local) {
 		d3_ShadowTextureSize = maxSize_local;
 	}
-	*(unsigned int*) 0x633dc8 = gridSize;
+	d3s_ShadowGridSize = gridSize;
 	{
 		cells = gridSize * gridSize;
-		*(unsigned int*) 0x633dc4 = cells;
+		d3s_ShadowCellCount = cells;
 	}
 	d3_ShadowSupermapDepth = gridParam;
-	*(void**) 0xfb9218 = m_alloc((cells * 48), ((int) "d3s:BuildingPolyBuffer(Shadow)"));
-	*(int*) 0xfb925c = 0;
-	*(void**) 0xfb9258 = m_alloc(((*(unsigned int*) 0x633dc4 >> 4) * 600), ((int) "d3s:BuildingPointBuffer(Shadow)"));
+	d3s_BuildingPolyBuffer = m_alloc((cells * 48), ((int) "d3s:BuildingPolyBuffer(Shadow)"));
+	d3s_BuildingPolyCount = 0;
+	*(void**) ((char*) d3s_ShadowDecalVectorB + 0x18) =
+		m_alloc(((d3s_ShadowCellCount >> 4) * 600), ((int) "d3s:BuildingPointBuffer(Shadow)"));
 	*(unsigned char*) ((char*) d3_FlaggedObjects + 0x10) = 1;
 	d3_ShadowMapEnabled = 1;
-	*(int*) 0xfb9220 = 0;
+	d3s_BuildingPointCount = 0;
 	*(float*) &d3_RasterHeightParam = 0.0f;
-	*(float*) 0xfb9204 = 1.0f;
-	*(float*) 0xfb9208 = 1.0f;
-	*(float*) 0xfb9210 = 0.0f;
-	*(float*) 0xfb920c = 1.0f;
-	*(float*) 0xfb9240 = 1.0f;
-	*(float*) 0xfb9248 = 1.0f;
-	*(float*) 0xfb9244 = 1.0f;
-	*(float*) 0xfb9214 = 0.0f;
-	*(float*) 0xfb924c = 0.0f;
-	*(float*) 0xfb9250 = 0.0f;
-	*(float*) 0xfb9254 = 0.0f;
+	*(float*) ((char*) &d3_RasterHeightParam + 0x4) = 1.0f;
+	*(float*) ((char*) &d3_RasterHeightParam + 0x8) = 1.0f;
+	*(float*) ((char*) &d3_RasterHeightParam + 0x10) = 0.0f;
+	*(float*) ((char*) &d3_RasterHeightParam + 0xc) = 1.0f;
+	*(float*) d3s_ShadowDecalVectorB = 1.0f;
+	*(float*) ((char*) d3s_ShadowDecalVectorB + 0x8) = 1.0f;
+	*(float*) ((char*) d3s_ShadowDecalVectorB + 0x4) = 1.0f;
+	*(float*) ((char*) &d3_RasterHeightParam + 0x14) = 0.0f;
+	*(float*) ((char*) d3s_ShadowDecalVectorB + 0xc) = 0.0f;
+	*(float*) ((char*) d3s_ShadowDecalVectorB + 0x10) = 0.0f;
+	*(float*) ((char*) d3s_ShadowDecalVectorB + 0x14) = 0.0f;
 	d3_ShadowFormatFlag = flag;
 	d3s_CreateCache(cacheCount, cacheAge);
 	*(int*) d3_FlaggedObjects = 0;
@@ -299,9 +308,9 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 					}
 					fStep = sx * (float) dstep;
 					face = (int*) (outMesh[1] + outMesh[3] * 0x28);
-					pos = (float*) (*(int*) 0xfb9258 + *(int*) 0xfb9220 * 0x18);
+					pos = (float*) (*(int*) ((char*) d3s_ShadowDecalVectorB + 0x18) + d3s_BuildingPointCount * 0x18);
 					vertBase = outMesh[2] * 0x50 + outMesh[0];
-					uvOut = (float*) (*(int*) 0xfb9218 + *(int*) 0xfb925c * 0x18);
+					uvOut = (float*) (*(int*) &d3s_BuildingPolyBuffer + d3s_BuildingPolyCount * 0x18);
 					oy += 1.0f;
 					curZ = (float) yStart * sz + oz;
 					if (yStart <= yEnd) {
@@ -320,7 +329,7 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 									*(unsigned int*) (vertCur - 0xc) = color;
 									*(float**) (vertCur - 8) = pos;
 									pos += 6;
-									(*(int*) 0xfb9220)++;
+									(d3s_BuildingPointCount)++;
 									curX += fStep;
 									outMesh[2]++;
 									x += ustep;
@@ -394,7 +403,7 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 									uvOut[8] = curX;
 									uvOut[11] = nextV;
 									uvOut += 12;
-									*(int*) 0xfb925c += 2;
+									d3s_BuildingPolyCount += 2;
 									outMesh[3] += 2;
 									col++;
 								} while (col < (int) cols);
@@ -458,15 +467,15 @@ char d3_BuildShadowGridMesh(
 	y = bounds[2];
 	rows = bounds[3] - y;
 	face = (int*) (outMesh[1] + outMesh[3] * 0x28);
-	posBase = *(int*) 0xfb9258;
+	posBase = *(int*) ((char*) d3s_ShadowDecalVectorB + 0x18);
 	posBaseDup = posBase;
 	vertBase = outMesh[0] + outMesh[2] * 0x50;
 	vertBaseDup = vertBase;
-	pos = (float*) (posBaseDup + *(int*) 0xfb9220 * 0x18);
-	uvBase = *(int*) 0xfb9218;
+	pos = (float*) (posBaseDup + d3s_BuildingPointCount * 0x18);
+	uvBase = *(int*) &d3s_BuildingPolyBuffer;
 	uvBaseDup = uvBase;
-	uvOut = (float*) (uvBaseDup + *(int*) 0xfb925c * 0x18);
-	bias = (*(unsigned char*) 0x63342d != 0) ? 2.0f : 1.0f;
+	uvOut = (float*) (uvBaseDup + d3s_BuildingPolyCount * 0x18);
+	bias = (d3_WBufferEnabled != 0) ? 2.0f : 1.0f;
 	biasY = bias + origin[1];
 	curZ = (float) y * step[2] + origin[2];
 	if (y <= bounds[3]) {
@@ -486,7 +495,7 @@ char d3_BuildShadowGridMesh(
 					*(unsigned int*) (vertCur - 0xc) = color;
 					*(float**) (vertCur - 8) = pos;
 					pos += 6;
-					(*(int*) 0xfb9220)++;
+					(d3s_BuildingPointCount)++;
 					outMesh[2]++;
 					curX += step[0];
 					x++;
@@ -533,7 +542,7 @@ char d3_BuildShadowGridMesh(
 					uvOut[3] = curV;
 					uvOut[4] = curU;
 					uvOut[5] = curV + uv[3];
-					(*(int*) 0xfb925c)++;
+					(d3s_BuildingPolyCount)++;
 					outMesh[3]++;
 					face += 10;
 					uvOut += 6;
@@ -558,7 +567,7 @@ char d3_BuildShadowGridMesh(
 					uvOut[3] = curV + uv[3];
 					uvOut[4] = curU;
 					uvOut[5] = curV + uv[3];
-					(*(int*) 0xfb925c)++;
+					(d3s_BuildingPolyCount)++;
 					outMesh[3]++;
 					curU += uv[1];
 					cVert0 += 0x50;

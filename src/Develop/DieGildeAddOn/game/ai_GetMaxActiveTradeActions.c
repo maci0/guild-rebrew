@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char dbl_0_006[];
 
 /* ADDRESS: GOLD 0x0047dcf0 */
 /* ADDRESS: GOLDTL 0x0047d1b0 */
@@ -11,7 +10,7 @@ int ai_GetMaxActiveTradeActions(void)
 {
 	int v;
 
-	v = (*(float*) ((char*) &gm_TargetCityPopulation) * *(double*) dbl_0_006);
+	v = (*(float*) ((char*) &gm_TargetCityPopulation) * 0.006);
 	if (v < 5) {
 		return 5;
 	}

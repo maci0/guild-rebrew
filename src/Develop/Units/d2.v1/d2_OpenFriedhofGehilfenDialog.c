@@ -1,7 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern int g_14b57e4;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_CheckOwnerBlocked(char*);
 typedef struct PickResult PickResult;
@@ -20,7 +20,13 @@ int d2_ShowFriedhofGehilfenDialog();
 void d2_OpenFriedhofGehilfenDialog(char* e)
 {
 	if (d2_CheckOwnerBlocked(e) == 0) {
-		d2_RunGraveyardPickerDialog(0, e, g_14b57e4, 0, (void (*)(char*, PickResult*)) d2_ShowFriedhofGehilfenDialog);
+		d2_RunGraveyardPickerDialog(
+			0,
+			e,
+			(int) txt_TextEntries[16689],
+			0,
+			(void (*)(char*, PickResult*)) d2_ShowFriedhofGehilfenDialog
+		);
 	}
 	d3_EndCameraAndUiMode();
 }

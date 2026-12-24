@@ -7,8 +7,9 @@ a present DirectX or Platform SDK archive mismatches its pinned hash/size.
 An absent archive passes that check; the XP archive below still fails at
 configure when missing. CMake also links the three import
 libraries below, all objects matching `references/dxsdk8/supp/*.obj`, and two
-members extracted from `references/dxsdk8/lib/d3dx8-xpsp1.lib`. Gold does not
-select these DirectX archive paths.
+members extracted from `references/dxsdk8/lib/d3dx8-xpsp1.lib`. Gold and
+German Gold select only `lib/ddraw.lib` (`DDRAW`): the `DDRAW.lib` of the
+compiler image lacks `DirectDrawEnumerateExA`, which both originals import.
 
 ## Local archives
 

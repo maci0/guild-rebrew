@@ -13,14 +13,13 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
 char* gm_FindBuildingPrimarySlot(unsigned char*);
 char* gm_QueryEntities(int, int, int, ...);
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-extern char gm_EntitySlotTable[];
 void cm_SendCopyEntityData(char*);
 
 /* Message layout (0xf8 bytes).  The type byte at +4 selects the payload:
    +8/+0xc entity ids, +0x10 selection counter, +0x28..+0x36 stamp, +0x38
    entity id list, +0x58 count/length, +0x5a..+0x6c per-type fields. */
-#define WORKER_SCAN_BEGIN ((int) gm_EntitySlotTable + 0x165)
 
 /* ADDRESS: GOLDTL 0x00487f90 */
 /* ADDRESS: GOLDDETL 0x00476e60 */
@@ -28,7 +27,6 @@ void cm_SendCopyEntityData(char*);
 void ai_DispatchMeisterAction(int* actionCtx)
 {
 	char m[0xf8];
-	char* e;
 	char* rec;
 	char* free_rec;
 	int n;
@@ -55,10 +53,13 @@ void ai_DispatchMeisterAction(int* actionCtx)
 			}
 		}
 		for (w = 0; actionCtx[8] < n && w < 0x300; w++) {
-			e = (char*) WORKER_SCAN_BEGIN - 0x165 + w * 0x21c;
-			if (*(short*) e == -1 || *(int*) (e + 0x16c) != *(int*) (actionCtx[1] + 0x16c) ||
-				*(char*) (e + 0x165) == 0 || *(int*) (e + 0x17c) != 0 || *(int*) (e + 0x184) == 0 ||
-				*(int*) (*(int*) (e + 0x184) + 0x2c) != *(int*) (*(int*) (e + 0x16c) + 1)) {
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[w].entity_index == 0xffff ||
+				(int) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].home_building_ptr != *(int*) (actionCtx[1] + 0x16c) ||
+				((ENTITY_RECORD*) gm_EntitySlotTable)[w].role_flags[0] == 0 ||
+				*(int*) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c != 0 ||
+				*(int*) (((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c + 8) == 0 ||
+				*(int*) (*(int*) (((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c + 8) + 0x2c) !=
+					*(int*) ((int) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].home_building_ptr + 1)) {
 				continue;
 			}
 			free_rec = 0;
@@ -84,7 +85,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 			m[0x36] = 1;
 			*(int*) (m + 0x64) = *(int*) free_rec;
 			*(int*) (m + 0x58) = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
-			*(int*) (m + 0x5c) = *(int*) (e + 4);
+			*(int*) (m + 0x5c) = ((ENTITY_RECORD*) gm_EntitySlotTable)[w].entity_id;
 			cm_SendCopyEntityData(m);
 			actionCtx[8] = actionCtx[8] + 1;
 		}
@@ -114,11 +115,15 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		*(short*) (m + 0x5a) = *(short*) actionCtx[2];
 		*(int*) (m + 0x5c) = *(int*) (gm_FindBuildingPrimarySlot((unsigned char*) *(int*) (actionCtx[1] + 0x16c)) + 2);
 		for (w = 0; actionCtx[8] < n && w < 0x300; w++) {
-			e = (char*) WORKER_SCAN_BEGIN - 0x165 + w * 0x21c;
-			if (*(short*) e != -1 && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
-				*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && *(int*) (e + 0x184) != 0 &&
-				*(int*) (*(int*) (e + 0x184) + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
-				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) = *(int*) (e + 4);
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[w].entity_index != 0xffff &&
+				(int) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].home_building_ptr == *(int*) (actionCtx[1] + 0x16c) &&
+				((ENTITY_RECORD*) gm_EntitySlotTable)[w].role_flags[0] != 0 &&
+				*(int*) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c == 0 &&
+				*(int*) (((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c + 8) != 0 &&
+				*(int*) (*(int*) (((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c + 8) + 0x2c) ==
+					*(int*) ((int) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].home_building_ptr + 1)) {
+				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) =
+					((ENTITY_RECORD*) gm_EntitySlotTable)[w].entity_id;
 				((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;
 				actionCtx[8] = actionCtx[8] + 1;
 			}
@@ -170,13 +175,16 @@ void ai_DispatchMeisterAction(int* actionCtx)
 				*(int*) (m + 0x60) = -1;
 			}
 		}
-		id = 0xffff;
 		for (w = 0; actionCtx[8] < n && w < 0x300; w++) {
-			e = (char*) WORKER_SCAN_BEGIN - 0x165 + w * 0x21c;
-			if (*(unsigned short*) e != id && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
-				*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && 0 != *(int*) (e + 0x184) &&
-				*(int*) (*(int*) (e + 0x184) + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
-				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) = *(int*) (e + 4);
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[w].entity_index != 0xffff &&
+				(int) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].home_building_ptr == *(int*) (actionCtx[1] + 0x16c) &&
+				((ENTITY_RECORD*) gm_EntitySlotTable)[w].role_flags[0] != 0 &&
+				*(int*) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c == 0 &&
+				0 != *(int*) (((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c + 8) &&
+				*(int*) (*(int*) (((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c + 8) + 0x2c) ==
+					*(int*) ((int) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].home_building_ptr + 1)) {
+				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) =
+					((ENTITY_RECORD*) gm_EntitySlotTable)[w].entity_id;
 				((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;
 				actionCtx[8] = actionCtx[8] + 1;
 			}
@@ -216,19 +224,19 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		((HE_MESSAGE_ENVELOPE*) m)->game_time_tail = gm_GameTimeTailWord;
 		m[0x36] = 1;
 		*(short*) (m + 0x58) = *(short*) actionCtx[2];
-		w = 0;
-		if (actionCtx[8] < n && w < 0x300) {
-			do {
-				e = (char*) WORKER_SCAN_BEGIN - 0x165 + w * 0x21c;
-				if (*(short*) e != -1 && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
-					*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && *(int*) (e + 0x184) != 0 &&
-					*(int*) (*(int*) (e + 0x184) + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
-					*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) = *(int*) (e + 4);
-					((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;
-					actionCtx[8] = actionCtx[8] + 1;
-				}
-				w++;
-			} while (actionCtx[8] < n && w < 0x300);
+		for (w = 0; actionCtx[8] < n && w < 0x300; w++) {
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[w].entity_index != 0xffff &&
+				(int) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].home_building_ptr == *(int*) (actionCtx[1] + 0x16c) &&
+				((ENTITY_RECORD*) gm_EntitySlotTable)[w].role_flags[0] != 0 &&
+				*(int*) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c == 0 &&
+				*(int*) (((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c + 8) != 0 &&
+				*(int*) (*(int*) (((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c + 8) + 0x2c) ==
+					*(int*) ((int) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].home_building_ptr + 1)) {
+				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) =
+					((ENTITY_RECORD*) gm_EntitySlotTable)[w].entity_id;
+				((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;
+				actionCtx[8] = actionCtx[8] + 1;
+			}
 		}
 		if (((HE_MESSAGE_ENVELOPE*) m)->target_count == 0) {
 			actionCtx[7] = actionCtx[7] + 1;
@@ -304,9 +312,10 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		v = (int) gm_FindBuildingPrimarySlot((unsigned char*) *(int*) (actionCtx[1] + 0x16c));
 	}
 	for (w = 0; actionCtx[8] < n && w < 0x300; w++) {
-		e = (char*) WORKER_SCAN_BEGIN - 0x165 + w * 0x21c;
-		if ((id = *(unsigned short*) e) != 0xffff && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
-			*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0) {
+		if ((id = ((ENTITY_RECORD*) gm_EntitySlotTable)[w].entity_index) != 0xffff &&
+			(int) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].home_building_ptr == *(int*) (actionCtx[1] + 0x16c) &&
+			((ENTITY_RECORD*) gm_EntitySlotTable)[w].role_flags[0] != 0 &&
+			*(int*) ((ENTITY_RECORD*) gm_EntitySlotTable)[w].unk_17c == 0) {
 			((void (*)(int, int, unsigned int, int))
 				 he_AssignActionSlot)(*(int*) (actionCtx[1] + 0x16c), v, id, (int) rec);
 			actionCtx[8] = actionCtx[8] + 1;

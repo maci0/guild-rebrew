@@ -1,4 +1,3 @@
-extern char g_62dbc8[];
 extern int d2_CurrentWindowId;
 typedef struct {
 	char pad_00[0x48];
@@ -13,7 +12,7 @@ typedef struct {
 } Control;
 
 extern char* d2_Controls;
-extern char* g_1441500[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int io_RightButtonReleased;
 extern char io_LastKeyScancode;
 extern int d2_DialogCloseRequested;
@@ -40,7 +39,7 @@ void d2_ShowTutorialOptionsDialog(void)
 	int control;
 	int slots[16];
 
-	window = d2_LoadForm(0, 0, g_62dbc8);
+	window = d2_LoadForm(0, 0, "menu\\messagefilter");
 	d2_CenterDialogWindows(window);
 	d2_SetForm(window, 2);
 	i = 0;
@@ -50,7 +49,7 @@ void d2_ShowTutorialOptionsDialog(void)
 		((Control*) d2_Controls)[control].flag_48 = 1;
 		((Control*) d2_Controls)[control].flag_4c = 1;
 		d2_SetElementFont(control, 0x55);
-		d2_SetControlText(control, g_1441500[i]);
+		d2_SetControlText(control, txt_TextEntries[7376 + i]);
 		((Control*) d2_Controls)[control].width = 0x78;
 		((Control*) d2_Controls)[control].height = 0x1e;
 		((Control*) d2_Controls)[control].style = 3;

@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>
-extern unsigned char g_entity_base[];
+extern int gm_SpecialOfficeIds[3];
 
 typedef struct OfficeCandidateHit {
 	ENTITY_RECORD* p;
@@ -14,19 +14,9 @@ void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int c
 void io_FormatTextBuffer(char* buf, int a, ...);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
-#if defined(REBREW_GOLD)
-#define ADDR_664E18 0x5edb80
-#define ADDR_664E0C 0x5edb74
-#define ADDR_664E24 ((int) gm_OfficeCandidateIncludeMasks + 0x8)
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x49b620: addresses read from its body (D18) */
-#define ADDR_664E18 0x617d08
+#define ADDR_664E18 ((int) gm_SpecialOfficeIds + 0x8)
 #define ADDR_664E0C ((int) gm_BardEventEntries + 0x98c)
 #define ADDR_664E24 ((int) gm_OfficeCandidateIncludeMasks + 0x8)
-#else
-#define ADDR_664E18 0x664e18
-#define ADDR_664E0C 0x664e0c
-#define ADDR_664E24 ((int) gm_OfficeCandidateIncludeMasks + 0x8)
-#endif
 #if defined(REBREW_GOLD)
 #define OFFICE_TIME gm_CurrentYear
 #define OFFICE_ENTITY_BASE ((int) gm_EntitySlotTable)
@@ -98,7 +88,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 			}
 		}
 		p += 0x21c;
-	} while ((int) p < ((int) g_entity_base + 0x2));
+	} while ((int) p < ((int) gm_EntitySlotTable + 0x65402));
 	if (count >= 4) {
 		count = 4;
 	}

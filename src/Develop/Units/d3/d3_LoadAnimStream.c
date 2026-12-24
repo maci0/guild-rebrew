@@ -6,7 +6,6 @@ extern char g_1052a40[];
 /* clang-format on */
 
 extern char g_67ac98[];
-extern char g_67b04c[];
 extern char* g_1052ba4;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -26,7 +25,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	strcat(buf, name);
 	o = d3_FindAnimByName(a);
 	if (o != 0) {
-		sprintf(buf, g_67b04c, name);
+		sprintf(buf, "d3_LoadAnimStream(): animation already in stock: %s", name);
 		return o;
 	}
 	o = d3_LoadBinaryAnimStream(buf, a, b);
@@ -51,7 +50,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	strcat(buf, name);
 	o = d3_FindAnimByName(a);
 	if (o != 0) {
-		sprintf(buf, g_67b04c, name);
+		sprintf(buf, "d3_LoadAnimStream(): animation already in stock: %s", name);
 		return o;
 	}
 	o = d3_LoadBinaryAnimStream(buf, a, b);

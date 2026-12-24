@@ -231,3 +231,4 @@ GOLD 0x005060d0 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING t
 GOLDDE 0x005060d0 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.
 GOLDDETL 0x004f42a0 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.
 GOLDTL 0x00509120 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.
+GOLDTL 0x00409020 Matching edit 2026-12-24: ch_IsNextPathSegmentClear NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 92.06 to 97.35 and instruction differences fall from 22 to 4.

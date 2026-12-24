@@ -8,7 +8,6 @@ extern int main_BaseFrameLoopDepth;
 extern float d3_SavedCameraPosY;
 extern float d3_CameraTargetRotY;
 extern int evt_ActiveContextId;
-extern double g_dbl_665fb8;
 
 void d3_SetObjectVisible(char* object, int flag);
 void d3_AnimateObjectTransform(char* camera, float* position, char* view, int limit, int mode);
@@ -44,9 +43,9 @@ void d3_FocusObjectAndRunInterior(char* object)
 	v.offset[1] = *(float*) (sv_ClickedObjekt + 0x50) - *(float*) (d3_ActiveCamera + 0x50);
 	v.offset[2] = *(float*) (sv_ClickedObjekt + 0x54) - *(float*) (d3_ActiveCamera + 0x54);
 	d3_NormalizeVector(v.offset);
-	v.offset[0] *= g_dbl_665fb8;
-	v.offset[1] *= g_dbl_665fb8;
-	v.offset[2] *= g_dbl_665fb8;
+	v.offset[0] *= 300.0;
+	v.offset[1] *= 300.0;
+	v.offset[2] *= 300.0;
 	v.target[0] = *(float*) (sv_ClickedObjekt + 0x4c) - v.offset[0];
 	v.target[1] = *(float*) (sv_ClickedObjekt + 0x50) - v.offset[1];
 	v.target[2] = *(float*) (sv_ClickedObjekt + 0x54) - v.offset[2];

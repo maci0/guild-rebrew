@@ -4,13 +4,7 @@ extern int d2_NetLobbySelectedPlayerIdx;
 extern int g_779c6c;
 extern int d2_NetLobbyForm;
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int txt_MaleTitleFirst;
-extern int txt_FemaleTitleFirst;
-extern int g_14a595c[];
-extern int txt_TextEntries_view_at_1216[];
-extern int txt_TextEntries_view_at_4632[];
-extern int g_14b5d40;
-extern int g_14b5d44;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern unsigned char g_779c70;
 extern unsigned char g_779c6b;
 extern unsigned char g_779c71;
@@ -52,25 +46,25 @@ void d2_DrawNetLobbyPlayerInfo(void)
 	io_AppendText((char*) ((int) str_dollar_C));
 	i = D2_CTRL_WIDTH(d2_AddElementToWindow(5, 10, g_779c6c + 0x59a, d2_CurrentWindowId)) + 0xf;
 	if (!g_779c70) {
-		v = txt_MaleTitleFirst;
+		v = (int) txt_TextEntries[TXT_MALE_TITLE_FIRST];
 	}
 	else {
-		v = txt_FemaleTitleFirst;
+		v = (int) txt_TextEntries[TXT_FEMALE_TITLE_FIRST];
 	}
 	sprintf(buf, "%s %s %s", v, g_779c72, g_779c82);
 	x = 10;
 	y = D2_CTRL_HEIGHT(D2_SHOW_TXT_CALL(i, x, buf, d2_CurrentWindowId)) + 2;
 	x = x + y;
 	if (g_779c70 == 1) {
-		v = g_14a595c[g_779c6b];
+		v = (int) txt_TextEntries[399 + g_779c6b];
 	}
 	else {
-		v = txt_TextEntries_view_at_1216[g_779c6b];
+		v = (int) txt_TextEntries[304 + g_779c6b];
 	}
-	sprintf(buf, "%s: %s", g_14b5d40, v);
+	sprintf(buf, "%s: %s", (int) txt_TextEntries[17032], v);
 	D2_SHOW_TXT_CALL(i, x, buf, d2_CurrentWindowId);
-	v = txt_TextEntries_view_at_4632[g_779c71];
-	sprintf(buf, "%s: %s", g_14b5d44, v);
+	v = (int) txt_TextEntries[1158 + g_779c71];
+	sprintf(buf, "%s: %s", (int) txt_TextEntries[17033], v);
 	y = x + y;
 	D2_SHOW_TXT_CALL(i, y, buf, d2_CurrentWindowId);
 }

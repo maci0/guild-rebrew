@@ -1,4 +1,3 @@
-extern char d3_ObjectLodDebugFmt[];
 
 int sprintf(char* buf, const char* fmt, ...);
 
@@ -8,7 +7,7 @@ char d3_FormatObjectLodDebugInfo(void* context)
 
 	sprintf(
 		buf,
-		d3_ObjectLodDebugFmt,
+		"Name: %s    active_lod: %x    fl.type: %i   fl.oldtype: %i ",
 		context,
 		*(int*) ((char*) context + 0x1cc),
 		*(int*) ((char*) context + 0x218),

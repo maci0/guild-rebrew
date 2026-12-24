@@ -14,13 +14,13 @@ extern char* g_6ed9cc;
 extern unsigned char g_6ed9d0;
 extern int g_5fe73c;
 extern int g_5fe718;
-extern DISPLAY_COUNTER g_f8ab80[];
+extern DISPLAY_COUNTER d2_DisplayCounters[];
 extern int g_5fe750;
 extern char* g_6ed918;
 extern int g_f8f084;
 extern unsigned char g_6ed98c;
-extern unsigned char g_f8a52d[];
-extern char* g_143a51c;
+#include "Develop/Units/d2.v1/anim_slot.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_LockSurface(char*);
 void d2_SetClipRect(int, int, int, int);
@@ -68,14 +68,14 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 		d2_DrawSpriteFromSet(x, y, (int) obj, g_6ed9cc, g_6ed9d0);
 	}
 	else {
-		*(short*) (g_f8a52d + g_5feba8 * 17) = x;
-		*(short*) (g_f8a52d + g_5feba8 * 17 + 2) = y;
+		d2_AnimationSlots[g_5feba8].x = x;
+		d2_AnimationSlots[g_5feba8].y = y;
 		d2_DrawAnimSlotFrame(g_5feba8, (int) obj);
 	}
 	old_font = g_5fe718;
 	d2_SelectFont(g_5fe73c + 1);
 	index = 0;
-	cur = (char*) g_f8ab80;
+	cur = (char*) d2_DisplayCounters;
 	for (;;) {
 		entry = (int*) cur;
 		if (*entry != -1) {
@@ -92,7 +92,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 						char* src;
 						char* s;
 						char c;
-						src = g_143a51c;
+						src = txt_TextEntries[215];
 						s = src;
 						do {
 							c = *s;
@@ -109,7 +109,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 			index++;
 		}
 		cur += 12;
-		if ((int) cur >= 0xf8abc8) {
+		if ((int) cur >= ((int) &d2_DisplayCounters + 0x48)) {
 			break;
 		}
 	}

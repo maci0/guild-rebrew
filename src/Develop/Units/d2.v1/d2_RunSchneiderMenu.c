@@ -1,8 +1,6 @@
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
-extern int g_14b5be4;
-extern int g_14ab314;
-extern int g_14b5bb8;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -39,15 +37,15 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunSchneiderMenu, 0x67fff)) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			info = RegisterStatusText("contact_PRODUKTION_SCHNEIDER", g_14b5be4, 0x13);
-			trade = RegisterStatusText("contact_ROHSTOFFE_SUCHEN_SCHNEIDER", g_14ab314, 0x16);
-			build = RegisterStatusText("contact_PLAUSCH", g_14b5bb8, 0xc);
+			info = RegisterStatusText("contact_PRODUKTION_SCHNEIDER", (int) txt_TextEntries[16945], 0x13);
+			trade = RegisterStatusText("contact_ROHSTOFFE_SUCHEN_SCHNEIDER", (int) txt_TextEntries[6141], 0x16);
+			build = RegisterStatusText("contact_PLAUSCH", (int) txt_TextEntries[16934], 0xc);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			stats = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			family = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			title = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
-			diary = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
+			stats = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			family = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
+			title = RegisterStatusText("ob_PERSONALBUCH", (int) txt_TextEntries[TXT_PERSONALBUCH], 0xc);
+			diary = RegisterStatusText("ob_MEISTERBRIEF", (int) txt_TextEntries[TXT_MEISTERBRIEF], 0x16);
 		}
 		if (sv_ClickedObjekt) {
 			if (sv_ClickedObjekt == stats) {

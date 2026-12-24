@@ -13,10 +13,8 @@ void he_PostEntityMessage();
 #define ADDR_6A7EA8 ((int) "_NACHRICHTEN_DOMIZIL_10")
 #define ADDR_6A7E3C ((int) "Spy Killer")
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x56f9d0: lea at 0x56fabc, pushes at 0x56fb52/0x56fb83/0x56fbd7 */
-extern char g_628e58[];
-#define ADDR_6A7EA8 g_628e58
-extern char g_628dec[];
-#define ADDR_6A7E3C g_628dec
+#define ADDR_6A7EA8 "_NACHRICHTEN_DOMIZIL_10"
+#define ADDR_6A7E3C "Spy Killer"
 #else
 #define ADDR_6A7EA8 ((int) "_NACHRICHTEN_DOMIZIL_10")
 #define ADDR_6A7E3C ((int) "Spy Killer")

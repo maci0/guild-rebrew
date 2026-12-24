@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_14ab9e0[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char sv_ClickedObjekt[];
 extern int RegisterStatusText(char* name, int a, int b);
 extern int main_RunFrameLoop(int handler_fn, int flags);
@@ -23,7 +23,7 @@ void d2_RunKerkermeisterMenu(char* obj)
 	}
 	do {
 		if (SOUND_FLAG > 0) {
-			handle = RegisterStatusText("contact_BESTECHEN", *(int*) &g_14ab9e0, 0x10);
+			handle = RegisterStatusText("contact_BESTECHEN", (int) txt_TextEntries[6576], 0x10);
 		}
 		if (SOUND_FLAG > 0 && *(int*) &sv_ClickedObjekt != 0 && *(unsigned short*) (obj + 0x27) != 0xffff &&
 			*(int*) &sv_ClickedObjekt == handle) {

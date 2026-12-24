@@ -14,14 +14,9 @@ __declspec(dllimport) void* __stdcall LoadLibraryA(const char*);
 __declspec(dllimport) void* __stdcall GetProcAddress(void*, const char*);
 __declspec(dllimport) int __stdcall FreeLibrary(void*);
 
-extern unsigned char gm_ClientModeFlags;    /* 0x007747b0 */
-extern int main_LoopFlags;                  /* 0x007e46ac */
-extern char* g_14ac5cc;                     /* 0x014ac5cc */
-extern char* g_14ac5d0;                     /* 0x014ac5d0 */
-extern int g_14ac5d4;                       /* 0x014ac5d4 */
-extern int g_14a54d4;                       /* 0x014a54d4 */
-extern int g_14a54d0;                       /* 0x014a54d0 */
-extern char* g_14ac630;                     /* 0x014ac630 */
+extern unsigned char gm_ClientModeFlags; /* 0x007747b0 */
+extern int main_LoopFlags;               /* 0x007e46ac */
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int main_NetworkModeGateFlag;        /* 0x007747e0 */
 extern unsigned char io_OptDifficultyLevel; /* 0x0077670a */
 extern int gm_DifficultyLevel;              /* 0x007747b4 */
@@ -240,7 +235,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			nt_ServerDllHandle = (int) LoadLibraryA(nt_ServerDllPath);
 			if (nt_ServerDllHandle == 0) {
 				main_LoopFlags = 0x66087;
-				d2_ShowModalMessageBox(g_14ac5cc, 0x100);
+				d2_ShowModalMessageBox(txt_TextEntries[7339], 0x100);
 				main_QuitAppFlag = 0;
 				main_ExitGameLoopFlag = 1;
 				return;
@@ -255,7 +250,7 @@ void main_RunGameLoop(int skipBuildingInit)
 				nt_ServerDllHandle = 0;
 				main_LoopFlags = 0x66087;
 				d2_DestroyForm(h);
-				d2_ShowModalMessageBox(g_14ac5cc, 0x100);
+				d2_ShowModalMessageBox(txt_TextEntries[7339], 0x100);
 				main_QuitAppFlag ^= main_QuitAppFlag;
 				main_ExitGameLoopFlag = 1;
 				return;
@@ -267,7 +262,7 @@ void main_RunGameLoop(int skipBuildingInit)
 				}
 				main_LoopFlags = 0x66087;
 				d2_DestroyForm(h);
-				d2_ShowModalMessageBox(g_14ac5cc, 0x100);
+				d2_ShowModalMessageBox(txt_TextEntries[7339], 0x100);
 				main_QuitAppFlag = 0;
 				main_ExitGameLoopFlag = 1;
 				return;
@@ -324,13 +319,13 @@ void main_RunGameLoop(int skipBuildingInit)
 		d2_SetForm(d2_LoadingScreenFormId, 1);
 	}
 	if (gm_ClientModeFlags & 4) {
-		d2_SetProgressPercent(g_14ac5d4, 5);
+		d2_SetProgressPercent((int) txt_TextEntries[7341], 5);
 	}
 	else {
-		d2_SetProgressPercent(g_14a54d4, 5);
+		d2_SetProgressPercent((int) txt_TextEntries[109], 5);
 	}
 	main_PumpWindowMessages();
-	d2_SetProgressPercent(g_14a54d0, 5);
+	d2_SetProgressPercent((int) txt_TextEntries[108], 5);
 	gm_InitGameSession();
 	if ((gm_ClientModeFlags & 1) && (main_NetworkModeGateFlag != 0)) {
 		gm_CreateSetupFamily();
@@ -364,7 +359,7 @@ void main_RunGameLoop(int skipBuildingInit)
 				gm_DifficultyLevel = 2;
 			}
 			else {
-				d2_ShowModalMessageBox(g_14ac5d0, 0);
+				d2_ShowModalMessageBox(txt_TextEntries[7340], 0);
 				gm_ShutdownGameRuntime();
 				main_FadeOutToBlack();
 				return;
@@ -377,7 +372,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			ls_LoadNetworkGame(ls_NetworkSavePath);
 		}
 		else {
-			d2_ShowModalMessageBox(g_14ac5d0, 0);
+			d2_ShowModalMessageBox(txt_TextEntries[7340], 0);
 			gm_ShutdownGameRuntime();
 			main_FadeOutToBlack();
 			return;
@@ -387,7 +382,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		gm_DifficultyLevel = io_OptDifficultyLevel;
 		if (((int (*)(char*, int)) ls_LoadSavegame)(ls_NetworkSavePath, 1) == 0) {
 			main_LoopFlags = 0x46086;
-			d2_ShowModalMessageBox(g_14ac630, 0);
+			d2_ShowModalMessageBox(txt_TextEntries[7364], 0);
 			main_ExitGameLoopFlag = 1;
 			gm_ShutdownGameRuntime();
 			main_FadeOutToBlack();

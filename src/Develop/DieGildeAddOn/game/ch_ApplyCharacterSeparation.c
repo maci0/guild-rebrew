@@ -96,7 +96,7 @@ void ch_ApplyCharacterSeparation(char* character)
 		direction[2] = -direction[2];
 		d3_NormalizeVector(direction);
 		s = *(char**) (character + 0x34);
-		k = t * flt_3_0;
+		k = t * 3.0f;
 		pt[0] = *(float*) (s + 0x4c) + k * direction[0];
 		pt[1] = *(float*) (s + 0x50);
 		pt[2] = *(float*) (s + 0x54) + k * direction[2];

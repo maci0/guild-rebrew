@@ -35,8 +35,6 @@ typedef struct CrimeProto {
 	char pad_248[5];
 } CrimeProto;
 extern Time14 g_7f4c00;
-extern double g_6629c8;
-extern float g_6628a0;
 extern char* g_868050;
 extern char g_7f4ca0[];
 int gm_LookupEntityRecordById(int id);
@@ -122,7 +120,7 @@ void he_RunHauchDesVerfalls(char* event)
 		m = (char*) gm_LookupEntityRecordById(((EventRec*) event)->f_b4);
 		t = gm_CalcSkillDuelScore(m, n, 2);
 		if (n != 0) {
-			if (t + gm_RandomFloat01() > g_6629c8) {
+			if (t + gm_RandomFloat01() > 1.0) {
 				o = (char*) ((EntityRec*) m)->home;
 				tbl = (char*) &((CrimeProto*) g_868050)[((BuildingRec*) o)->type];
 				((EventRec*) event)->f_bc = 1;
@@ -172,7 +170,7 @@ void he_RunHauchDesVerfalls(char* event)
 		if (n != 0 && tbl != 0 && m != 0) {
 			if (((EventRec*) event)->f_bc != 0) {
 				t = 1.0f - gm_GetEntitySkill(m, 1);
-				if (!(t + gm_RandomFloat01() > g_6629c8)) {
+				if (!(t + gm_RandomFloat01() > 1.0)) {
 					inc = 1;
 				}
 				else {

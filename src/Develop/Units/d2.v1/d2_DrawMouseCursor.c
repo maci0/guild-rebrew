@@ -4,8 +4,8 @@ int d2_FindResourceByName(const char* name);
 int d2_GetResourceData(int idx);
 void d2_DrawSpriteGridSlot(int a, int x, int y, int w, int h);
 
-#define CURSOR_X (*(short*) 0xf8a674)
-#define CURSOR_Y (*(short*) 0xf8a676)
+#define CURSOR_X (*(short*) &d2_MouseX)
+#define CURSOR_Y (*(short*) ((char*) &d2_MouseX + 0x2))
 #define CURSOR_BANK ((char*) d2_CursorShapeBank)
 #define CURSOR_BANK_NAME "_MOUSE_CURSOR"
 #define CURSOR_MODE io_LeftButtonHeld

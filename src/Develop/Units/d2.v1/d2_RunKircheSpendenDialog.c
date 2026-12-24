@@ -40,11 +40,9 @@ int d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 
 #if defined(REBREW_GOLD)
-extern char g_62beb8[];
-extern char g_5f320c[];
 extern char g_7e3f94[];
-#define SPEND_FORM g_62beb8
-#define SPEND_FORMAT g_5f320c
+#define SPEND_FORM "Locations\\Kirche\\Spenden"
+#define SPEND_FORMAT "%s%s"
 #define SPEND_BOUNDS d2_InitWindowBounds
 #define SPEND_VALUE d2_SetElementValue
 #define SPEND_ENTITIES ((ENTITY_SLOT*) g_slot_table)

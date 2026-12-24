@@ -147,7 +147,7 @@ typedef struct D3_PARTICLE_SYSTEM {
 
 extern int g_fb9074;
 extern int g_6333cc;
-extern int g_5fb5b0;
+extern int d3_ActiveScene;
 extern char* g_fb9598;
 extern char g_fb9280[];
 
@@ -213,7 +213,7 @@ char* d3_CreateParticleSystem(
 			s->f_2fb |= 8;
 			d3_InitSceneObject(((char*) s) + 0xe8);
 			s->f_2e0 = a4;
-			s->f_2f0 = g_5fb5b0;
+			s->f_2f0 = d3_ActiveScene;
 			s->f_318 = g_fb9598;
 			s->f_314 = g_fb9280;
 			*(char**) (g_fb9598 + 0x314) = (char*) s;

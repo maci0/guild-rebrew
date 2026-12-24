@@ -1,17 +1,18 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/d3/d3_object.h"
+extern char d3_Universes[];
+extern unsigned int d3_SceneFrameRate;
+extern unsigned int d3_SceneShortFrameRate;
+extern unsigned int d3_SceneFrameCount;
+extern unsigned int d3_SceneLastFrameTick;
+extern unsigned int d3_SceneLastShortTick;
+extern unsigned int d3_SceneShortFrameCount;
 /* clang-format on */
 extern char d3_AnimListSentinel[];
 #if defined(REBREW_GOLD)
-#define SCENE_CONTEXT_START 0xfd7c20
-#define SCENE_CONTEXT_END 0xfe7420
-#define SCENE_LAST_FRAME_TICK 0x6334a8
-#define SCENE_FRAME_COUNT 0x6334ac
-#define SCENE_FRAME_RATE 0x63348c
-#define SCENE_LAST_SHORT_TICK 0x6334b0
-#define SCENE_SHORT_COUNT 0x6334b4
-#define SCENE_SHORT_RATE 0x633490
+#define SCENE_CONTEXT_START ((int) d3_Universes + 0x80)
+#define SCENE_CONTEXT_END ((int) &d3_Universes + 0xf880)
 #define SCENE_NODE_NEXT 0x1f0
 #define d3_SceneObjectSentinel d3_SceneRootSentinel
 #define d3_IncrementScenePass d3_ResetSceneState
@@ -19,24 +20,12 @@ extern char d3_AnimListSentinel[];
 char d3_UpdateSceneObjectAnimCallback(char* object, void* ctx);
 #elif defined(REBREW_GOLDDETL)
 #define SCENE_CONTEXT_END ((int) d3_AnimListSentinel)
-#define SCENE_CONTEXT_START 0xfe8240
-#define SCENE_LAST_FRAME_TICK 0x66138c
-#define SCENE_FRAME_COUNT 0x661390
-#define SCENE_FRAME_RATE 0x661368
-#define SCENE_LAST_SHORT_TICK 0x661394
-#define SCENE_SHORT_COUNT 0x661398
-#define SCENE_SHORT_RATE 0x66136c
+#define SCENE_CONTEXT_START ((int) d3_Universes + 0x80)
 #define SCENE_NODE_NEXT 0x1f4
 #define SCENE_CONTEXT_SIZE 0x3dc
 #else
 #define SCENE_CONTEXT_END ((int) d3_AnimListSentinel)
-#define SCENE_CONTEXT_START 0x1043340
-#define SCENE_LAST_FRAME_TICK 0x6b806c
-#define SCENE_FRAME_COUNT 0x6b8070
-#define SCENE_FRAME_RATE 0x6b8048
-#define SCENE_LAST_SHORT_TICK 0x6b8074
-#define SCENE_SHORT_COUNT 0x6b8078
-#define SCENE_SHORT_RATE 0x6b804c
+#define SCENE_CONTEXT_START ((int) d3_Universes + 0x80)
 #define SCENE_NODE_NEXT 0x1f4
 #define SCENE_CONTEXT_SIZE 0x3dc
 #endif
@@ -107,22 +96,20 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 				entry++;
 			} while ((int) entry < (int) SCENE_CONTEXT_END);
 		}
-		frames = *(unsigned int*) SCENE_FRAME_COUNT + 1;
-		elapsed = now - *(unsigned int*) SCENE_LAST_FRAME_TICK;
+		frames = ++d3_SceneFrameCount;
+		elapsed = now - d3_SceneLastFrameTick;
 		node = (char*) tb_TimerDelay;
-		*(unsigned int*) SCENE_FRAME_COUNT = frames;
 		if (elapsed > 60 && elapsed > 0) {
-			*(unsigned int*) SCENE_FRAME_COUNT = 0;
-			*(unsigned int*) SCENE_LAST_FRAME_TICK = now;
-			*(unsigned int*) SCENE_FRAME_RATE = frames * 1000 / (elapsed * (unsigned int) node);
+			d3_SceneFrameCount = 0;
+			d3_SceneLastFrameTick = now;
+			d3_SceneFrameRate = frames * 1000 / (elapsed * (unsigned int) node);
 		}
-		frames2 = *(unsigned int*) SCENE_SHORT_COUNT + 1;
-		elapsed2 = now - *(unsigned int*) SCENE_LAST_SHORT_TICK;
-		*(unsigned int*) SCENE_SHORT_COUNT = frames2;
+		frames2 = ++d3_SceneShortFrameCount;
+		elapsed2 = now - d3_SceneLastShortTick;
 		if (elapsed2 > 10 && elapsed2 > 0) {
-			*(unsigned int*) SCENE_SHORT_COUNT = 0;
-			*(unsigned int*) SCENE_LAST_SHORT_TICK = now;
-			*(unsigned int*) SCENE_SHORT_RATE = frames2 * 1000 / (elapsed2 * (unsigned int) node);
+			d3_SceneShortFrameCount = 0;
+			d3_SceneLastShortTick = now;
+			d3_SceneShortFrameRate = frames2 * 1000 / (elapsed2 * (unsigned int) node);
 		}
 	}
 	d3_IncrementScenePass(mode);

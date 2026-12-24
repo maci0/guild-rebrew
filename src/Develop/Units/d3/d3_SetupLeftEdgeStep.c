@@ -1,7 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
+extern int d3_RasterLeftStepZ;
 #ifdef REBREW_GOLD
 #define STEP_X (d3_RasterLeftXStep)
-#define STEP_Z (*(int*) 0xfc2dd0)
+#define STEP_Z (d3_RasterLeftStepZ)
 #else
 #define STEP_X d3_RasterLeftXStep
 #define STEP_Z d3_RasterLeftZStep

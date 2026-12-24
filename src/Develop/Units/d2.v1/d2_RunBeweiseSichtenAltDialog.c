@@ -16,8 +16,6 @@ typedef struct WindowMetrics {
 	char pad[0x3c2];
 } WindowMetrics;
 
-extern char g_62cda8[];
-extern char g_62cd9c[];
 extern WindowMetrics g_f8f128[];
 extern int d2_CurrentWindowId;
 extern unsigned short g_6f25b8;
@@ -131,7 +129,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 		}
 		return gs_StartCourtTrial(e, who, b[0], 1);
 	}
-	dlg = d2_LoadForm(0, 0, g_62cda8);
+	dlg = d2_LoadForm(0, 0, "privillegien\\Beweise_Sichten");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText(0x173f);
@@ -154,7 +152,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 	d2_SetForm(dlg, 2);
 	if (count != 0) {
 		for (i = 0; i < count; i++) {
-			io_FormatTextBuffer(text, g_62cd9c, rows[i].a, rows[i].b, (rows[i].a != 1) + 0x1748);
+			io_FormatTextBuffer(text, "%i (%i) %s", rows[i].a, rows[i].b, (rows[i].a != 1) + 0x1748);
 			rows[i].x = 0x32;
 			rows[i].y = i * 0x69 + 10;
 			d2_DrawPersonCard(0x32, i * 0x69 + 10, d2_CurrentWindowId, 0x56, &rows[i], 1);

@@ -81,7 +81,6 @@ typedef struct {
 #endif
 extern char d2_Windows[];
 #define PROD_WINDOW(window) (((PRODUCTION_WINDOW*) d2_Windows)[(window)])
-extern char d2_ProductionPanels[];
 #define PANEL_ROW(row) (((PRODUCTION_PANEL*) d2_ProductionPanels)[(row)])
 #define PANEL_PROTO(row) (((OBJECT_PROTOTYPE*) lpObjektePROT)[PANEL_ROW(row).product_id])
 static char str_Handel_Handel_PRODUKTION[] = "Handel\\Handel_PRODUKTION";

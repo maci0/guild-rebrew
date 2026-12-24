@@ -262,7 +262,7 @@ def overlaps(
             and row.address < address + (rows[other].size if other in rows else 1)
         ]
         if shared:
-            size = max(row.size, *(rows[o].size for o in shared if o in rows))
+            size = max([row.size, *(rows[o].size for o in shared if o in rows)])
             found.append((size, name, public.provider, sorted(shared)))
     return sorted(found, reverse=True)
 

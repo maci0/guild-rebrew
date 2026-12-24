@@ -6,11 +6,9 @@
 #if defined(REBREW_GOLD)
 
 extern float g_5eb788;
-extern float g_5eb7d8;
 extern float g_5ebb94;
 extern float g_5ebb98;
 extern float g_5ebb9c;
-extern double g_5eb838;
 extern double acos(double);
 /* ADDRESS: GOLD 0x004539e0 */
 /* ADDRESS: GOLDDE 0x004539f0 */
@@ -40,7 +38,7 @@ float d3_SignedPlanarAngle(float* a, float* b)
 	opposite[1] = -second[1];
 	opposite[2] = -second[2];
 	if (CompareVector3WithinTolerance(first, opposite, 1.0e-7f)) {
-		return g_5eb7d8;
+		return -3.1415927f;
 	}
 
 	cr[0] = second[2] * first[1] - second[1] * first[2];
@@ -50,7 +48,7 @@ float d3_SignedPlanarAngle(float* a, float* b)
 	if (orientation > g_5eb788) {
 		return -acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1]));
 	}
-	return acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1])) - g_5eb838;
+	return acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1])) - 6.2831855f;
 }
 #else
 

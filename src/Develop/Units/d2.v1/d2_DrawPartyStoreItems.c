@@ -34,7 +34,7 @@ typedef struct Slot {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_empty[];
-extern char* g_14b52c0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 Group* gm_QueryEntities(int container_id, int arg_count, int filter_kind, ...);
 int d2_AddElementToWindow(int x, int y, int id, int win);
@@ -93,7 +93,7 @@ int d2_DrawPartyStoreItems(int x, int y, int mode)
 			((D2_CONTROL_TL*) d2_Controls)[lbl].width = 0x50;
 			((D2_CONTROL_TL*) d2_Controls)[lbl].value_06c = 1;
 			sprintf(text, "%i ", e->count);
-			strcat(text, g_14b52c0);
+			strcat(text, txt_TextEntries[16360]);
 			d2_SetLabelText(lbl, text);
 			lbl = d2_ShowTxt(tx, py + 0x34, &(*str_empty), d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[lbl].font = 0x56;

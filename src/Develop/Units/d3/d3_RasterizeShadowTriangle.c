@@ -1,7 +1,13 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
+extern int d3_ShadowRasterColor;
+extern int dd_SurfacePitch;
+extern int dd_SurfacePitchPixels;
+extern unsigned char d3_ShadowRows8Bit;
+extern unsigned short* d3_RasterOutput16;
+extern void* dd_LockedPixels;
 
-#define NEXT_VERTEX_INDEX(i) (((int*) 0x5eba80)[(i) * 2])
+#define NEXT_VERTEX_INDEX(i) (((int*) d3_TriangleVertexNeighbors)[(i) * 2])
 #define PREVIOUS_VERTEX_INDEX(i) (((int*) d3_TriangleVertexNeighbors)[(i) * 2 + 1])
 void d3_SetupShadowLeftEdgeStep(int top, int bottom);
 #define CEIL_FIXED_Y(v) ((int) ((unsigned int) (v) + 65535U) >> 16)
@@ -20,9 +26,9 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 
 	texture_limit_fixed = size << 16;
 	top_y_fixed = size << 16;
-	third_vertex = ((float**) face)[2];
 	second_vertex = ((float**) face)[1];
 	first_vertex = ((float**) face)[0];
+	third_vertex = ((float**) face)[2];
 	if ((first_vertex[5] - second_vertex[5]) * (first_vertex[4] - third_vertex[4]) >
 		(first_vertex[5] - third_vertex[5]) * (first_vertex[4] - second_vertex[4])) {
 		if (!(face[0x26] & 4)) {
@@ -89,14 +95,15 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	d3_SetupRightEdgeStep(right_top_vertex, right_bottom_vertex);
 	uses_8bit_rows = depth <= 8;
 	start_scanline = CEIL_FIXED_Y(top_y_fixed);
-	*(unsigned char*) 0xfb9268 = uses_8bit_rows;
+	d3_ShadowRows8Bit = uses_8bit_rows;
 	if (uses_8bit_rows) {
-		*(unsigned char**) &d3_RasterRowOffset = *(unsigned char**) 0x1463590 + start_scanline * *(int*) 0x1463588;
-		*(int*) 0xfe75ac = 1;
+		*(unsigned char**) &d3_RasterRowOffset =
+			*(unsigned char**) &dd_LockedPixels + start_scanline * *(int*) &dd_SurfacePitch;
+		d3_ShadowRasterColor = 1;
 	}
 	else {
-		*(unsigned short**) 0xfe73b0 = *(unsigned short**) 0x1463590 + start_scanline * *(int*) 0x14661a0;
-		*(int*) 0xfe75ac = 0xffff;
+		d3_RasterOutput16 = *(unsigned short**) &dd_LockedPixels + start_scanline * *(int*) &dd_SurfacePitchPixels;
+		d3_ShadowRasterColor = 0xffff;
 	}
 	left_edge_ends_first = d3_RasterVertexY[left_bottom_vertex] < d3_RasterVertexY[right_bottom_vertex];
 	if (left_edge_ends_first) {

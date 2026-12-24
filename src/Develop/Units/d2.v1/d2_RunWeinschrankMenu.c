@@ -6,7 +6,7 @@ extern void d2_RunWeinschrankMenu(void);
 #define VA_5A4030 ((int) d2_RunWeinschrankMenu)
 #endif
 
-extern char g_14abc4c[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char sv_ClickedObjekt[];
 int main_RunFrameLoop(int handler_fn, int flags);
 int RegisterStatusText(char* s, int a, int b);
@@ -22,7 +22,7 @@ void d2_RunWeinschrankMenu(void)
 		int v;
 		int cur;
 
-		v = RegisterStatusText("contact_WEINSCHRANK", *(int*) &g_14abc4c, 0x16);
+		v = RegisterStatusText("contact_WEINSCHRANK", (int) txt_TextEntries[6731], 0x16);
 		cur = *(int*) &sv_ClickedObjekt;
 		if (cur != 0 && cur == v) {
 			d2_RunWeinkellerDialog();

@@ -13,10 +13,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern int g_14abb2c;
-extern int g_14abb28;
-extern int g_14abb38;
-extern int g_14abb54;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -55,7 +52,7 @@ void d2_ShowOfficeApplicationDialog(void)
 	flag = 1;
 	p = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 	if (p->mode < 2) {
-		d2_ShowModalMessageBox(g_14abb2c, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[6659], 0);
 		return;
 	}
 	if (p->role_flags[3] != 0) {
@@ -65,10 +62,10 @@ void d2_ShowOfficeApplicationDialog(void)
 	}
 	if (amt_RankAvailableOffices(p, 6, list, &cnt) == 0) {
 		if (cnt == 0) {
-			d2_ShowModalMessageBox(g_14abb28, 0);
+			d2_ShowModalMessageBox((int) txt_TextEntries[6658], 0);
 		}
 		else {
-			d2_ShowModalMessageBox(g_14abb38, 0);
+			d2_ShowModalMessageBox((int) txt_TextEntries[6662], 0);
 		}
 		return;
 	}
@@ -107,7 +104,7 @@ void d2_ShowOfficeApplicationDialog(void)
 			}
 			if (sel > -1 && sel < n) {
 				if (d2_RunAmtsbewerbungDialog(p, list[sel].x0) == 1) {
-					d2_ShowModalMessageBox(g_14abb54, 0);
+					d2_ShowModalMessageBox((int) txt_TextEntries[6669], 0);
 					d2_DialogCloseRequested = 1;
 				}
 			}

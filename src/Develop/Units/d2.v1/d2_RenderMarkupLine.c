@@ -50,6 +50,9 @@ typedef struct {
 
 /* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/client_types.h"
+extern char d2_MarkupTokens[];
+extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_CurrentFontBank;
 extern int d2_DefaultFontSpacing;
 extern int d2_SuppressTextOutput;
@@ -76,7 +79,7 @@ int shp_ShowShapeFromBankWithMode(int, int, int, void*, unsigned char);
 int d2_DrawShapeFrameHighlighted(int, int, int, char*, unsigned char);
 typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, unsigned char);
 
-#define MARKUP_WINDOW(n) ((D2_MARKUP_WINDOW*) (0xf8f120 + (n) * 0x3c4))
+#define MARKUP_WINDOW(n) ((D2_MARKUP_WINDOW*) (((int) d2_Windows) + (n) * 0x3c4))
 #define MARKUP_FLAGS(w) ((w)->flags)
 #define MARKUP_CHILD_BASE(f) (((f) & 8) >> 3)
 #define MARKUP_TILES ((D2_MARKUP_TILE*) d2_Controls)
@@ -87,7 +90,7 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, unsigned char);
 #define MARKUP_HEIGHT(t) ((t)->height)
 #define MARKUP_LENGTH(text) strlen(text)
 #define MARKUP_COUNT d2_MarkupRunCount
-#define MARKUP_TOKEN(i) (&((D2_MARKUP_TOKEN*) 0xf8abe0)[i])
+#define MARKUP_TOKEN(i) (&((D2_MARKUP_TOKEN*) d2_MarkupTokens)[i])
 #define MARKUP_TOKEN_X_POSITION(i) (MARKUP_TOKEN(i)->x_position)
 #define MARKUP_GAP (d2_DefaultFontSpaceWidth)
 #define MARKUP_SPACING d2_DefaultFontSpacing
@@ -116,13 +119,8 @@ int d2_DrawSpriteFromSet(int, int, int, char*, int);
 int d2_DrawHighlightSprite(int, int, int, char*, int);
 int d2_DrawBankSpriteColored(int, int, int, char*, int);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x45ec70: addresses read from its body (D18) */
-#define ADDR_10119E0 0xfb6e60
-#define ADDR_1011AE8 0xfb6f68
-#else
-#define ADDR_10119E0 0x10119e0
-#define ADDR_1011AE8 0x1011ae8
-#endif
+#define ADDR_10119E0 ((int) d2_MarkupTokens)
+#define ADDR_1011AE8 ((int) d2_MarkupTokens + 0x108)
 typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 
 #define MARKUP_WINDOW(n) ((D2_MARKUP_WINDOW*) &d2_Windows[n])

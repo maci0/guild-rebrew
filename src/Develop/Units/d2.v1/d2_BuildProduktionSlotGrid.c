@@ -33,6 +33,7 @@ int gm_GetMsgField(char*, unsigned short*);
 int gm_GetStorageSlotCapacity(char*, int);
 int d2_GetControlValue(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char d2_WareInputLanes[];
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058e210 */
 /* ADDRESS: GOLDDE 0x0058e130 */
@@ -64,7 +65,7 @@ int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 	unsigned short* ent;
 	int dst;
 
-	for (i = 0, dst = 0x6f4f0c; dst < 0x6f4f5c; i++, dst += 0x14) {
+	for (i = 0, dst = ((int) &d2_WareInputLanes + 0xc); dst < ((int) &d2_WareInputLanes + 0x5c); i++, dst += 0x14) {
 		*(int*) dst = tbl[(unsigned char) arg0[0x1c]][i];
 	}
 

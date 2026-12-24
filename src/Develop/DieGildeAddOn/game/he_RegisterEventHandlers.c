@@ -90,7 +90,6 @@ void d2_ShowTitleAward(char* o);
 void d2_NoOp();
 void he_SetActionDeadlineToCurrentTime(void);
 void he_ScheduleActionFromCurrentTime(void);
-void he_StepCourtshipAction(char* e);
 void he_ResetActionEndTime(char* object);
 void he_InitTimedActionState(void);
 #define he_EventDispatchHandler34Noop d2_NoOp
@@ -102,7 +101,6 @@ void he_InitTimedActionState(void);
 #define he_StartSkillDuelEvent he_SetActionDeadlineToCurrentTime
 #define he_StartFreeAction he_RunFreeAction
 #define he_InitInvitation he_ScheduleActionFromCurrentTime
-#define he_RunCourtship he_StepCourtshipAction
 #define he_StartRaubritter he_InitAction0x56
 #define he_StartMeisterpruefungPrompt he_ResetActionEndTime
 #define he_AllocBuildingDamageEvent he_AllocSellObjekt

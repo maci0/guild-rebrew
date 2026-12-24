@@ -19,7 +19,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern int g_14ac644;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
@@ -38,7 +37,6 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 #define NETWORK_MENU_HOVER_PARENT ((char*) d2_Controls[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent)
 #define NETWORK_MENU_WINDOW(slot) ((char*) &((GuiWin*) d2_Windows)[slot])
-#define g_14ac644 (*(int*) ((char*) txt_TextEntries + 0x7324))
 #else
 #define NETWORK_MENU_HOVER_PARENT                                                                                      \
 	(*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
@@ -95,7 +93,7 @@ int d2_RunLoadNetworkGameDialog(void)
 			}
 			continue;
 		found:
-			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox(g_14ac644, 0x101) != 0) {
+			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox((int) txt_TextEntries[7369], 0x101) != 0) {
 				strcpy(ls_NetworkSavePath, items[i].name);
 				d2_DialogCloseRequested = 1;
 				result = 1;

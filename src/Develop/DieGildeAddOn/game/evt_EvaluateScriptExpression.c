@@ -77,7 +77,6 @@ struct sym_428800 {
 
 extern char* evt_CurrentScript;
 extern char* evt_MemberScopeScript;
-extern char g_5f88c8[];
 extern char g_1460300[];
 
 char* evt_FindLogicalOp(char* s, int unused, char* end);
@@ -114,7 +113,7 @@ int evt_EvaluateExpression(char* pEnd)
 			break;
 		}
 		if (end != 0) {
-			p = evt_FindLogicalOp(((EVT_SCRIPT_RECORD*) g)->skript_text_zeiger.p, (int) g_5f88c8, end);
+			p = evt_FindLogicalOp(((EVT_SCRIPT_RECORD*) g)->skript_text_zeiger.p, (int) "&&", end);
 			if (p != 0 && p < end) {
 				value = n = evt_EvaluateExpression(p);
 				g = evt_CurrentScript;
@@ -123,7 +122,7 @@ int evt_EvaluateExpression(char* pEnd)
 		else {
 			p = evt_FindLogicalOp(
 				((EVT_SCRIPT_RECORD*) g)->skript_text_zeiger.p,
-				(int) g_5f88c8,
+				(int) "&&",
 				((EVT_SCRIPT_RECORD*) g)->skript_text_basis.p + ((EVT_SCRIPT_RECORD*) g)->skript_text_laenge
 			);
 			if (p != 0) {

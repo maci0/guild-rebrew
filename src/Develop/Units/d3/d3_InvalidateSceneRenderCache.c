@@ -1,6 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
+extern int d3_FrameVertexCount;
+extern int d3s_BuildingPointCount;
+extern int d3s_BuildingPolyCount;
 #ifdef REBREW_GOLD
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 char d3_InvalidateNodeRenderCacheCallback(char* a, char b);
@@ -22,13 +25,13 @@ void d3_InvalidateSceneRenderCache(unsigned char a)
 	if (*(char**) &d3_CurrentFloor != 0) {
 		(*(D3_FLOOR_GOLD**) &d3_CurrentFloor)->renderFlags.c |= 1;
 	}
-	if (*(char**) 0x633448 != 0 && *(char**) (*(char**) 0x633448 + 0x1ec) != 0) {
-		*(int*) (*(char**) (*(char**) 0x633448 + 0x1ec) + 0x100) = 0;
-		*(int*) (*(char**) (*(char**) 0x633448 + 0x1ec) + 0xfc) = 0;
-		(*(unsigned char**) 0x633448)[0x210] |= 4;
-		(*(unsigned char**) 0x633448)[0x213] &= 0xfe;
-		*(int*) 0xfb925c = 0;
-		*(int*) 0xfb9220 = 0;
+	if (*(char**) &d3_FrameVertexCount != 0 && *(char**) (*(char**) &d3_FrameVertexCount + 0x1ec) != 0) {
+		*(int*) (*(char**) (*(char**) &d3_FrameVertexCount + 0x1ec) + 0x100) = 0;
+		*(int*) (*(char**) (*(char**) &d3_FrameVertexCount + 0x1ec) + 0xfc) = 0;
+		(*(unsigned char**) &d3_FrameVertexCount)[0x210] |= 4;
+		(*(unsigned char**) &d3_FrameVertexCount)[0x213] &= 0xfe;
+		d3s_BuildingPolyCount = 0;
+		d3s_BuildingPointCount = 0;
 	}
 }
 #else

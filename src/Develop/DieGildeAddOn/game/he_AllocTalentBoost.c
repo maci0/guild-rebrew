@@ -7,9 +7,6 @@ typedef struct Time {
 } Time;
 
 extern unsigned char g_770c00[];
-extern float g_5eceb4;
-extern float g_5ecedc;
-extern float g_5eb780;
 extern Time g_770ae0;
 extern int g_6f2448;
 
@@ -31,7 +28,7 @@ void he_AllocTalentBoost(HE_ACTION* obj)
 	idx = *(unsigned short*) ((unsigned char*) obj + 8);
 	type = *(unsigned char*) ((unsigned char*) obj + 0xae);
 	shade = g_770c00[type + idx * 0x21c];
-	if (g_5eceb4 <= (float) shade) {
+	if (252.0f <= (float) shade) {
 		he_FreeAction(obj);
 		return;
 	}
@@ -47,7 +44,7 @@ void he_AllocTalentBoost(HE_ACTION* obj)
 		idx = *(unsigned short*) ((unsigned char*) obj + 8);
 		type = *(unsigned char*) ((unsigned char*) obj + 0xae);
 		shade = g_770c00[type + idx * 0x21c];
-		t = ((float) shade * g_5ecedc + g_5eb780);
+		t = ((float) shade * 0.023809524f + 1.0f);
 		tilt = t;
 		tilt = (tilt + 2);
 		tilt = (tilt * 2);
@@ -78,11 +75,9 @@ void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x537fd0: addresses read from its body (D18) */
 #define TB_SHADE_TABLE ((int) gm_EntitySlotTable + 0x80)
 #define TB_SHADE_LIMIT ((int) &flt_252_0)
-#define TB_SHADE_SCALE ((int) &flt_inv_42)
 #else
 #define TB_SHADE_TABLE ((int) gm_EntitySlotTable + 0x80)
 #define TB_SHADE_LIMIT ((int) &flt_252_0)
-#define TB_SHADE_SCALE ((int) &flt_inv_42)
 #endif
 
 /* ADDRESS: GOLDTL 0x00551c20 */
@@ -115,7 +110,7 @@ void he_AllocTalentBoost(char* obj)
 		idx = ((HE_ACTION_RECORD*) obj)->house;
 		type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
 		shade = *(unsigned char*) (type + idx * 0x21c + TB_SHADE_TABLE);
-		t = ((float) shade * *(float*) TB_SHADE_SCALE + 1.0f);
+		t = ((float) shade * 0.023809524f + 1.0f);
 		tilt = t;
 		tilt = (tilt + 2);
 		tilt = (tilt * 2);

@@ -19,7 +19,7 @@ extern int d3_SelectionBoxActive;
 #include "Develop/Units/Msx/msx.h"
 extern unsigned short gm_GameTimeHour;
 extern char gm_EntitySlotTable[];
-extern int g_14a5544;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern unsigned int cm_NextLocalTickDeadline;
 extern volatile int gm_GameTicks;
 extern char gm_InWorldHud;
@@ -79,12 +79,10 @@ extern int d2_HudFamilyTreeButtonId;
 extern int d2_DialogButtonAction;
 extern int main_FrameCounter;
 extern int ai_SysMessageRoundFlag;
-extern int g_14a5524;
 extern int gm_ActiveMissionEntityId;
 extern char main_HudOverlayTriggered;
 extern char g_774988[];
 extern unsigned int main_FrameCountdownTicks;
-extern int g_14ac5e8;
 extern void gm_AdvanceGameClock(void);
 extern void main_RunGameLoop(int skipBuildingInit);
 extern char gm_SyncGameTime[];
@@ -148,7 +146,7 @@ extern void d2_UpdateHoverTooltip();
 extern void d2_UpdateSceneTooltip();
 extern void d2_RefreshTownView(unsigned char, int);
 #if defined(REBREW_GOLD)
-extern void d2_RenderAllElements();
+extern void d2_RenderAllElements(void);
 #else
 extern void d2_RenderAllElements(int);
 #endif
@@ -256,7 +254,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 					(char*) cut_FindCutsceneById(*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 540 + 0x20c));
 				if (cutscene != 0 && cutscene[8] == 8 && !(flags & 0x10000)) {
 					d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
-					d2_ShowStatusBanner((char*) g_14a5544);
+					d2_ShowStatusBanner(txt_TextEntries[137]);
 				}
 			}
 		}
@@ -700,7 +698,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			if (hud_button_id == d2_HudPlayerTitleButtonId || hud_button_id == d2_HudRankingButtonId ||
 				hud_button_id == d2_HudInventoryButtonId || hud_button_id == d2_HudPlayerStatsButtonId ||
 				hud_button_id == d2_HudCityStatsButtonId || hud_button_id == d2_HudFamilyTreeButtonId) {
-				d2_ShowStatusBanner((char*) g_14a5544);
+				d2_ShowStatusBanner(txt_TextEntries[137]);
 			}
 		}
 	}
@@ -716,7 +714,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				main_RoundEndRequested = 1;
 				tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
 				main_LoopFlags |= 0x100000;
-				d2_RunMessageBox(g_14a5524, 0xc4);
+				d2_RunMessageBox((int) txt_TextEntries[129], 0xc4);
 				main_ExitToFrameHandler((int) main_RunGameLoop);
 			}
 		}
@@ -752,7 +750,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	if (main_FrameCountdownTicks > 0 && !(main_LoopFlags & 0x200000)) {
 		main_FrameCountdownTicks--;
-		cm_SaveGameAndWait(flags, (char*) g_14ac5e8);
+		cm_SaveGameAndWait(flags, txt_TextEntries[7346]);
 	}
 	if (d2_SceneOverlayModalCount > 0) {
 		d2_SceneOverlayModalCount--;

@@ -67,15 +67,13 @@ int main_RunFrameLoop(void*, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 void d2_DestroyForm(int);
 
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLDDETL)
-extern int g_145a330;
-#define D2_LAEHMUNG_PICKER_TITLE g_145a330
+#define D2_LAEHMUNG_PICKER_TITLE ((int) txt_TextEntries[16428])
 #elif defined(REBREW_GOLD)
-extern int g_144a270;
-#define D2_LAEHMUNG_PICKER_TITLE g_144a270
+#define D2_LAEHMUNG_PICKER_TITLE ((int) txt_TextEntries[16428])
 #else
-extern int g_14b53d0;
-#define D2_LAEHMUNG_PICKER_TITLE g_14b53d0
+#define D2_LAEHMUNG_PICKER_TITLE ((int) txt_TextEntries[16428])
 #endif
 
 /* ADDRESS: GOLDTL 0x0058a6b0 */

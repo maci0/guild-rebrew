@@ -16,7 +16,7 @@ typedef struct {
 } Req;
 /* SIZE 0x50 */
 
-extern int g_14abd48;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_CheckOwnerBlocked(char*);
 void d2_InitPlayerBar(char*, int);
@@ -38,7 +38,7 @@ void d2_SelectSchutzgeldTarget(char* building)
 	req.c = 0xa07c43a0;
 	req.d = 1;
 	d2_InitPlayerBar(building, 0);
-	d2_RunCityScrollMapDialog(1, &req, g_14abd48, (void*) d2_RunRaeuberlagerTargetDialog, 0);
+	d2_RunCityScrollMapDialog(1, &req, (int) txt_TextEntries[6794], (void*) d2_RunRaeuberlagerTargetDialog, 0);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
 }

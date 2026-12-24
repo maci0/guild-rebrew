@@ -1,4 +1,3 @@
-extern float g_6628a0;
 
 typedef struct D3_ANIMATION_CAMERA_STATE {
 	char pad_00[0x4c];
@@ -37,13 +36,7 @@ typedef struct D3_ANIMATION_PATH_STATE {
 } D3_ANIMATION_PATH_STATE;
 /* ADDRESS: GOLDTL 0x00431dd0 */
 /* ADDRESS: GOLDDETL 0x0042b480 */
-void d3_EvalAnimSlotPosition(
-	D3_ANIMATION_CAMERA_STATE* cam,
-	D3_ANIMATION_PATH_STATE* ps,
-	int key,
-	int t,
-	float* out
-)
+void d3_EvalAnimSlotPosition(D3_ANIMATION_CAMERA_STATE* cam, D3_ANIMATION_PATH_STATE* ps, int key, int t, float* out)
 {
 	D3_ANIMATION_PATH_INFO* info;
 	D3_PATH_SEGMENT* frames;
@@ -73,7 +66,7 @@ void d3_EvalAnimSlotPosition(
 			return;
 		}
 		if (cur < key) {
-			f = g_6628a0 - (float) curt / (float) curlen;
+			f = 1.0f - (float) curt / (float) curlen;
 			d[0] = frames[cur + 1].positionX - frames[cur].positionX;
 			d[1] = frames[cur + 1].positionY - frames[cur].positionY;
 			d[2] = frames[cur + 1].positionZ - frames[cur].positionZ;
@@ -105,9 +98,12 @@ void d3_EvalAnimSlotPosition(
 		acc[0] += d[0];
 		acc[1] += d[1];
 		acc[2] += d[2];
-		d[0] = acc[2] * cam->rotationBasis[2][0] + acc[1] * cam->rotationBasis[1][0] + acc[0] * cam->rotationBasis[0][0];
-		d[1] = acc[2] * cam->rotationBasis[2][1] + acc[1] * cam->rotationBasis[1][1] + acc[0] * cam->rotationBasis[0][1];
-		d[2] = acc[2] * cam->rotationBasis[2][2] + acc[1] * cam->rotationBasis[1][2] + acc[0] * cam->rotationBasis[0][2];
+		d[0] =
+			acc[2] * cam->rotationBasis[2][0] + acc[1] * cam->rotationBasis[1][0] + acc[0] * cam->rotationBasis[0][0];
+		d[1] =
+			acc[2] * cam->rotationBasis[2][1] + acc[1] * cam->rotationBasis[1][1] + acc[0] * cam->rotationBasis[0][1];
+		d[2] =
+			acc[2] * cam->rotationBasis[2][2] + acc[1] * cam->rotationBasis[1][2] + acc[0] * cam->rotationBasis[0][2];
 		out[0] = d[0] + cam->position[0];
 		out[1] = d[1] + cam->position[1];
 		out[2] = d[2] + cam->position[2];

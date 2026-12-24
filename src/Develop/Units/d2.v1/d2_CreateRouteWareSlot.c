@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int gm_GetStorageSlotCapacity(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
@@ -32,12 +32,20 @@ int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, i
 	((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0 = 0x22;
 	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1cc = 4;
 	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1d0 = 0xf;
-	sprintf(((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc), "%s", ((char**) d2_ObjektNameTable)[a3 * 2]);
+	sprintf(
+		((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc),
+		"%s",
+		((char**) &txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]
+	);
 #else
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)) = 0x22;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1dc)) = 4;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1e0)) = 0xf;
-	sprintf(((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc), "%s", ((char**) d2_ObjektNameTable)[a3 * 2]);
+	sprintf(
+		((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc),
+		"%s",
+		((char**) &txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]
+	);
 #endif
 	return id;
 }

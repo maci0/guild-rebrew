@@ -5,6 +5,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+extern char d2_FormRecordsV1[96][3796];
+extern char d2_FormRecordsV2[96][4124];
 extern char* d3_FlaggedObjects[];
 extern GOLD_GUI_WINDOW d2_Windows[];
 extern char d2_FormPageWindows[];
@@ -112,13 +114,13 @@ int d2_LoadForm(short x, short y, char* name)
 	header[4] = 0;
 	if (version == 2) {
 		vfs_ReadData(&count, 4, 1, file);
-		vfs_ReadData((void*) 0x68ce98, 0x101c, count, file);
+		vfs_ReadData((void*) d2_FormRecordsV2, 0x101c, count, file);
 	}
 	else {
 		version = 0;
 		vfs_fseek(file, 0, 0);
 		vfs_ReadData(&count, 4, 1, file);
-		vfs_ReadData((void*) 0x633f18, 0xed4, count, file);
+		vfs_ReadData((void*) d2_FormRecordsV1, 0xed4, count, file);
 	}
 	CloseVfsStream(file);
 	slot = 1;
@@ -139,8 +141,8 @@ int d2_LoadForm(short x, short y, char* name)
 	dialogOff = slot * 0x2ac;
 	I32(dialogOff + ((int) d2_Forms + 0x194)) = I32(((int) &d2_MaxAllocatedElementId)) - 1;
 	if (count > 0) {
-		legacy_form_record = (char*) 0x633f18;
-		form_v2_parent_slot = (char*) 0x68dd68;
+		legacy_form_record = (char*) d2_FormRecordsV1;
+		form_v2_parent_slot = (char*) ((char*) d2_FormRecordsV2 + 0xed0);
 		dialogWords = slot * 0xab;
 		winSlot = (int*) (dialogWords * 4 + ((int) d2_Forms + 0x4));
 		i = 0;
@@ -345,14 +347,13 @@ int d2_LoadForm(short x, short y, char* name)
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x463d60: addresses read from its body (D18) */
 #define FORM_ADDR(tl, de) (de)
-#define ADDR_1038580 0xfdd9e0
+#define ADDR_1038580 ((int) d2_Forms + 0x440)
 #else
 #define FORM_ADDR(tl, de) (tl)
-#define ADDR_1038580 0x1038580
+#define ADDR_1038580 ((int) &d2_Forms + 0x440)
 #endif
 extern char d2_Forms[];
 extern char d2_WindowElementIdView[];
-extern char d3_RasterHeightGrid[];
 /* ADDRESS: GOLDTL 0x00470820 */
 /* ADDRESS: GOLDDETL 0x00463d60 */
 int d2_LoadForm(int posX, int posY, char* formName)
@@ -423,20 +424,20 @@ int d2_LoadForm(int posX, int posY, char* formName)
 	form_header[4] = 0;
 	if (form_version == 2) {
 		vfs_ReadData((char*) &formCount, 4, 1, (void*) form_stream_handle);
-		vfs_ReadData((char*) FORM_ADDR(0x711a80, 0x6bada0), 0x101c, formCount, (void*) form_stream_handle);
+		vfs_ReadData((char*) d2_FormRecordsV2, 0x101c, formCount, (void*) form_stream_handle);
 	}
 	else {
 		form_version = 0;
 		vfs_fseek((void*) form_stream_handle, 0, 0);
 		vfs_ReadData((char*) &formCount, 4, 1, (void*) form_stream_handle);
-		vfs_ReadData((char*) FORM_ADDR(0x6b8b00, 0x661e20), 0xed4, formCount, (void*) form_stream_handle);
+		vfs_ReadData((char*) d2_FormRecordsV1, 0xed4, formCount, (void*) form_stream_handle);
 	}
 	CloseVfsStream((void*) form_stream_handle);
 	form_slot_index = 1;
 	if (g_1038580) {
 		form_context_scan_address = ADDR_1038580;
 		do {
-			if (form_context_scan_address >= FORM_ADDR(0x1040604, (int) d3_RasterHeightGrid)) {
+			if (form_context_scan_address >= (int) d2_Forms + 0x84c4) {
 				return -1;
 			}
 			next_form_in_use_flag = (int*) (form_context_scan_address + 700);
@@ -449,11 +450,13 @@ int d2_LoadForm(int posX, int posY, char* formName)
 	}
 	form_slot_byte_offset = form_slot_index * 700;
 	form_record_index = 0;
-	*(int*) (form_slot_byte_offset + FORM_ADDR(0x10382d4, ((int) d2_Forms + 0x194))) = d2_MaxAllocatedElementId - 1;
+	*(int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x194), ((int) d2_Forms + 0x194))) =
+		d2_MaxAllocatedElementId - 1;
 	if (formCount > 0) {
-		legacy_form_records_cursor = (int*) FORM_ADDR(0x6b8b00, 0x661e20);
-		form_v2_records_cursor = (int*) FORM_ADDR(0x712950, 0x6bbc70);
-		window_id_slot_cursor = (int*) (form_slot_byte_offset + FORM_ADDR(0x1038144, 0xfdd5a4));
+		legacy_form_records_cursor = (int*) d2_FormRecordsV1;
+		form_v2_records_cursor = (int*) ((char*) d2_FormRecordsV2 + 0xed0);
+		window_id_slot_cursor =
+			(int*) (form_slot_byte_offset + FORM_ADDR(((int) d2_FormPageWindows), ((int) d2_Forms + 0x4)));
 		dialog_slot_stride = form_slot_index * 0xaf;
 		do {
 			record_version = form_version;
@@ -561,8 +564,8 @@ int d2_LoadForm(int posX, int posY, char* formName)
 					   FORM_ADDR(((int) d2_Windows + 0x27c), (int) d2_WindowElementIdView))]
 				   .value_050) = form_slot_byte_offset + FORM_ADDR(((int) d2_Forms), (int) d2_Forms);
 			current_window_id = *window_id_slot_cursor;
-			*(int*) (form_slot_byte_offset + FORM_ADDR(0x10382c4, ((int) d2_Forms + 0x184))) =
-				*(int*) (form_slot_byte_offset + FORM_ADDR(0x10382c4, ((int) d2_Forms + 0x184))) + 1;
+			*(int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x184), ((int) d2_Forms + 0x184))) =
+				*(int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x184), ((int) d2_Forms + 0x184))) + 1;
 			if (*(short*) ((char*) current_form_record + 0xcc) > 0) {
 				control_position_cursor = (int*) ((char*) current_form_record + 0xc);
 				control_name_cursor = (int) ((char*) current_form_record + 0x190);
@@ -681,13 +684,13 @@ int d2_LoadForm(int posX, int posY, char* formName)
 		} while (form_record_index < formCount);
 	}
 	loaded_form_slot = form_slot_index;
-	*(unsigned int*) (form_slot_byte_offset + FORM_ADDR(0x10382d0, ((int) d2_Forms + 0x190))) = 1;
-	*(unsigned int*) (form_slot_byte_offset + FORM_ADDR(0x10382dc, ((int) d2_Forms + 0x19c))) = 1;
-	*(unsigned int*) (form_slot_byte_offset + FORM_ADDR(0x10382e0, ((int) d2_Forms + 0x1a0))) = 1;
+	*(unsigned int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x190), ((int) d2_Forms + 0x190))) = 1;
+	*(unsigned int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x19c), ((int) d2_Forms + 0x19c))) = 1;
+	*(unsigned int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x1a0), ((int) d2_Forms + 0x1a0))) = 1;
 	*(int*) (form_slot_byte_offset + FORM_ADDR(((int) d2_Forms), (int) d2_Forms)) = form_slot_index;
 	d2_CurrentFormIndex = form_slot_index;
 	d2_LoadFormDirectFlag = 0;
-	strcpy((char*) (form_slot_byte_offset + FORM_ADDR(0x1038374, ((int) d2_Forms + 0x234))), formName);
+	strcpy((char*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x234), ((int) d2_Forms + 0x234))), formName);
 	current_window_record =
 		*(int*) (form_slot_byte_offset + FORM_ADDR(((int) d2_FormPageWindows), ((int) d2_Forms + 0x4))) * 0x3cc +
 		((int) d2_Windows);

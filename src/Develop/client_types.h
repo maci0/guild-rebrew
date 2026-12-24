@@ -289,7 +289,7 @@ typedef struct {
 typedef struct {
 	int weather_effect_strength_by_hour[24];
 	int weather_variant_by_hour[24];
-	int pad[2];
+	int lightning_times[2]; /* start tick, length in ticks */
 	int wave_sine_samples[24];
 	int wave_cosine_samples[24];
 } Tabs_7e43a8;

@@ -3,7 +3,9 @@
 /* m is a double compared as !(m < b[i].y): that is the spelling that loads the
  * float first and copies m for fld/fld st(1)/fcompp with the test ah,5 mask. */
 
-extern char d3_ShadowSizeThresholds[];
+extern int d3_TerrainLayerSurfaceTypes[8];
+extern int d3s_ShadowsDrawn;
+extern void* dd_LockedPixels;
 extern char* d3_FlaggedObjects[];
 extern unsigned char g_633450;
 typedef struct D3_SHADOW_VEC4 {
@@ -172,11 +174,12 @@ void dd_FillSurfaceRect(int surf, int a, int b);
 int d3_LockSurface(unsigned int surf, int flags);
 void d3_UnlockSurface(unsigned int surf);
 void d3_BuildTextureMipMaps(unsigned int surf, int a);
+extern const unsigned char d3_ShadowPalette[6];
 void d3_AcquireCachedSurface(int texture, int count, char* fallback);
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size);
 
 #define SHADOW_BOUNDS_LIMIT 16384.0
-#define SUPERMAP (*(float**) 0x633df8)
+#define SUPERMAP (*(float**) ((char*) d3_TerrainLayerSurfaceTypes + 0x20))
 
 /* ADDRESS: GOLDDE 0x0045be10 */
 void d3_RenderObjectShadowMap(
@@ -204,7 +207,7 @@ void d3_RenderObjectShadowMap(
 	char* facePtr;
 
 	tex = decal[0];
-	(*(int*) 0x633dc0)++;
+	(d3s_ShadowsDrawn)++;
 	decal[6] = ((int*) lightDir)[0];
 	decal[7] = ((int*) lightDir)[1];
 	decal[8] = ((int*) lightDir)[2];
@@ -364,17 +367,17 @@ void d3_RenderObjectShadowMap(
 		v[5] = (v[2] - minZ) * scaleZ;
 	}
 	if (*(int*) (tex + 0x60) == 0 && g_633450 != 0) {
-		d3_AcquireCachedSurface(tex, 2, (char*) ((char*) d3_ShadowSizeThresholds + 0x8));
+		d3_AcquireCachedSurface(tex, 2, (char*) d3_ShadowPalette);
 	}
 	if (*(int*) (tex + 0x60) != 0) {
 		dd_FillSurfaceRect(*(int*) (tex + 0x60), 0, 0);
-		*(int*) 0x1463590 = d3_LockSurface(*(unsigned int*) (tex + 0x60), 0x20);
+		*(int*) &dd_LockedPixels = d3_LockSurface(*(unsigned int*) (tex + 0x60), 0x20);
 		facePtr = (char*) meshBuf[1];
 		for (i = 0; i < (int) meshBuf[3]; i++, facePtr += 0x28) {
 			d3_RasterizeShadowTriangle(facePtr, *(unsigned char*) (tex + 0x7c), *(int*) (tex + 0x74));
 		}
 		d3_UnlockSurface(*(unsigned int*) (tex + 0x60));
-		*(int*) 0x1463590 = 0;
+		*(int*) &dd_LockedPixels = 0;
 		if (*(char*) (decal[2] + 0x10) != 0) {
 			d3_BuildTextureMipMaps(*(unsigned int*) (tex + 0x60), 0);
 		}

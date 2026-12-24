@@ -57,9 +57,7 @@ extern short io_ActiveCursorX;
 extern int io_LeftButtonClicked;
 extern int io_LeftButtonPressed;
 extern int io_RightButtonReleased;
-extern int g_14ab2e0;
-extern int g_14ab2e4;
-extern int g_14ab2d0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int d2_HudCityMapButtonId;
 extern int d2_HudCompassButtonId;
 extern char str_empty;
@@ -297,7 +295,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						}
 					}
 					else {
-						d2_ShowStatusBanner((char*) g_14ab2e4);
+						d2_ShowStatusBanner(txt_TextEntries[6129]);
 						if (iRot != 2) {
 							d3_SetSubtreeColor(pAktuell, 0xc0, 0x40, 0x40);
 							iRot = 2;
@@ -326,7 +324,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						goto platzieren;
 					}
 				}
-				pTemp = d2_RunCityScrollMapDialog(8, 0, g_14ab2d0, 0, 0);
+				pTemp = d2_RunCityScrollMapDialog(8, 0, (int) txt_TextEntries[6124], 0, 0);
 				if (pTemp != 0) {
 					d3_AnimateCameraToObject(pTemp);
 					d3_TransformPoint(pTemp, (float*) (pTemp + 0x4c), fPos);
@@ -358,7 +356,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				else {
 					pPrev = 0;
 					iFrei = 0;
-					d2_ShowStatusBanner((char*) g_14ab2e4);
+					d2_ShowStatusBanner(txt_TextEntries[6129]);
 					if (iRot != 2) {
 						d3_SetSubtreeColor(pAktuell, 0xc0, 0x40, 0x40);
 						iRot = 2;
@@ -486,7 +484,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			return iErgebnis;
 		}
 	}
-	d2_ShowModalMessageBox((char*) g_14ab2e0, 0);
+	d2_ShowModalMessageBox(txt_TextEntries[6128], 0);
 ret0_5988b0:
 	return 0;
 }

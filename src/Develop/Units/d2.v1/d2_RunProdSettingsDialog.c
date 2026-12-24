@@ -9,8 +9,7 @@ extern char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int cm_PacketDeltaBase;
 
-extern int g_14a90a0;
-extern int g_14b5874;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 typedef struct ProdSettingsConfig {
 	unsigned int flags;
@@ -121,7 +120,14 @@ void d2_RunProdSettingsDialog(int building, unsigned short* actor)
 	}
 	if (has_production_settings) {
 		d2_SetForm(dialog_form_id, 3);
-		d2_CreateButtonRow(d2_CurrentWindowId, 0, &button_ids_and_value_scratch[0], 2, g_14a90a0, g_14b5874);
+		d2_CreateButtonRow(
+			d2_CurrentWindowId,
+			0,
+			&button_ids_and_value_scratch[0],
+			2,
+			(int) txt_TextEntries[3936],
+			(int) txt_TextEntries[16725]
+		);
 		general_settings_button_id = button_ids_and_value_scratch[0];
 		share_settings_button_id = button_ids_and_value_scratch[1];
 	}

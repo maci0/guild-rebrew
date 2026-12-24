@@ -6,6 +6,11 @@
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
 
+/* The servers link these constants by name; the clients hold them as literals. */
+#if !defined(REBREW_SERVER)
+#define g_const_42_0 42.0f
+#endif
+
 extern const int g_field_worker_count_wt0[4];
 
 extern const int g_field_worker_count_wt1[4];
@@ -375,16 +380,19 @@ void* gv_FindSlotEntryFiltered(
 		return 0;
 	}
 	if (kind == 0) {
-		end = (unsigned char*) *(int*) (group + 8) + ((int*) 0x5ee084)[type[0x247]] * 20;
+		end = (unsigned char*) *(int*) (group + 8) + ((int*) gv_SlotWorkerCountTable)[type[0x247]] * 20;
 	}
 	else if (kind == 1) {
-		end = (unsigned char*) *(int*) (group + 0xc) + ((int*) 0x5ee094)[type[0x247]] * 20;
+		end = (unsigned char*) *(int*) (group + 0xc) +
+			  ((int*) ((char*) gv_SlotWorkerCountTable + 0x10))[type[0x247]] * 20;
 	}
 	else if (kind == 2) {
-		end = (unsigned char*) *(int*) (group + 0x10) + ((int*) 0x5ee0a4)[type[0x247]] * 20;
+		end = (unsigned char*) *(int*) (group + 0x10) +
+			  ((int*) ((char*) gv_SlotWorkerCountTable + 0x20))[type[0x247]] * 20;
 	}
 	else if (kind == 3) {
-		end = (unsigned char*) *(int*) (group + 0x14) + ((int*) 0x5ee0b4)[type[0x247]] * 20;
+		end = (unsigned char*) *(int*) (group + 0x14) +
+			  ((int*) ((char*) gv_SlotWorkerCountTable + 0x30))[type[0x247]] * 20;
 	}
 	else if (kind == 0xff) {
 		end = (unsigned char*) *(int*) (group + 0x1c) + cm_GetBuildingSlotCount(building_record) * 20;

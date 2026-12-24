@@ -11,9 +11,7 @@ extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int main_LoopFlags;
-extern int g_14b556c;
-extern int g_14b5574;
-extern int g_14b5588;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -89,7 +87,7 @@ void d2_ShowHauntingDialog(char* subject)
 	q[0] = 1;
 	q[1] = 0x400;
 	q[4] = 6;
-	v = d2_OpenTargetPicker(q, (char*) g_14b5574, 0, 0);
+	v = d2_OpenTargetPicker(q, txt_TextEntries[16533], 0, 0);
 	if (v == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -135,7 +133,7 @@ void d2_ShowHauntingDialog(char* subject)
 					}
 				}
 				if (hh == 0) {
-					d2_ShowModalMessageBox(g_14b556c, 0);
+					d2_ShowModalMessageBox((int) txt_TextEntries[16531], 0);
 				}
 				else if (flag == 0) {
 					for (i = 0; i < 0x3e; i++) {
@@ -181,7 +179,7 @@ void d2_ShowHauntingDialog(char* subject)
 					}
 					main_LoopFlags = 0x677c7;
 					d2_DialogCloseRequested = 1;
-					d2_ShowModalMessageBox(g_14b5588, 0);
+					d2_ShowModalMessageBox((int) txt_TextEntries[16538], 0);
 				}
 			}
 			else if (d2_CurrentElementId == b3) {

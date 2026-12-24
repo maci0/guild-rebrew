@@ -1,8 +1,27 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
+#include "Develop/client_types.h"
 
 #include <ctype.h>
 #include <string.h>
+extern Win_1015f40 d2_Windows[0x60];
+
+/* The fields of a window this file uses. */
+typedef struct TEXT_WINDOW {
+	int id;
+	char pad004[0x38];
+	char* text;
+	char pad040[0x238];
+	int redraw;
+	char pad27c[0x10];
+	int kind;
+	int active;
+	int icons[0x40];
+	int icon_count;
+	char pad398[0x34];
+} TEXT_WINDOW;
+
+#define TEXT_WINDOWS ((TEXT_WINDOW*) d2_Windows)
 
 /*
  * io_Text: localized markup formatter. Native frame 0x3294, locals
@@ -46,7 +65,7 @@ int _isctype(int, int);
 /* ADDRESS: GOLDTL 0x0051c840 */
 int d2_AppendPlaceholderMarkup(int text_id)
 {
-	int base;
+	TEXT_WINDOW* base;
 	int state;
 	char* cursor;
 	int ergebnis;
@@ -91,8 +110,8 @@ int d2_AppendPlaceholderMarkup(int text_id)
 	if (hst_CommandlineErrorFlag == 0) {
 		return -1;
 	}
-	base = d2_CurrentWindowId * 0x3cc;
-	if (*(int*) ((char*) base + 0x10161d0) == 0) {
+	base = &TEXT_WINDOWS[d2_CurrentWindowId];
+	if (base->active == 0) {
 		return -1;
 	}
 	memset(buf, 0, 0x17d0);
@@ -132,13 +151,10 @@ int d2_AppendPlaceholderMarkup(int text_id)
 		switch (c) {
 		case 'C':
 			i++;
-			memset(*(char**) ((char*) base + 0x1015f7c), 0, 0x80);
-			*(int*) ((char*) base + 0x10162d4) = 0;
-			memset((char*) base + 0x10161d4, 0, 0x100);
-			{
-				extern char d2_Windows[];
-				d2_ClearWindowChildren(*(int*) ((char*) base + (int) d2_Windows), 0);
-			}
+			memset(base->text, 0, 0x80);
+			base->icon_count = 0;
+			memset(base->icons, 0, sizeof(base->icons));
+			d2_ClearWindowChildren(base->id, 0);
 			break;
 		case 'S':
 		case 's':
@@ -252,13 +268,13 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			i++;
 			break;
 		case 't':
-			*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
-			*(int*) ((char*) base + 0x10162d4) += 1;
+			base->icons[base->icon_count] = 0x1c70;
+			base->icon_count += 1;
 			i++;
 			break;
 		case 'l':
-			*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
-			*(int*) ((char*) base + 0x10162d4) += 1;
+			base->icons[base->icon_count] = 0x1c70;
+			base->icon_count += 1;
 			i++;
 			break;
 		case 'T':
@@ -277,43 +293,45 @@ int d2_AppendPlaceholderMarkup(int text_id)
 		case 'i':
 			if (buf[i + 1] == 'i' || buf[i + 1] == 'c' || buf[i + 1] == 'b' || buf[i + 1] == 'a' || buf[i + 1] == 'n' ||
 				buf[i + 1] == 't') {
-				if (*(int*) ((char*) base + 0x10162d4) > 0x40) {
+				if (base->icon_count > 0x40) {
 					ReportMessage("io_Text(): too many icons before redraw!");
 					i += 2;
 					break;
 				}
-				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+				base->icons[base->icon_count] = -1;
 				if (buf[i + 1] == 'a') {
-					if (*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x53 ||
-						*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x55) {
-						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+					/* NOLINTNEXTLINE(bugprone-branch-clone): the original tests the window kind here too */
+					if (TEXT_WINDOWS[d2_CurrentWindowId].kind == 0x53 ||
+						TEXT_WINDOWS[d2_CurrentWindowId].kind == 0x55) {
+						base->icons[base->icon_count] = -1;
 					}
 					else {
-						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+						base->icons[base->icon_count] = -1;
 					}
 				}
 				else if (buf[i + 1] == 'n') {
-					if (*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x53 ||
-						*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x55) {
-						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+					/* NOLINTNEXTLINE(bugprone-branch-clone): the original tests the window kind here too */
+					if (TEXT_WINDOWS[d2_CurrentWindowId].kind == 0x53 ||
+						TEXT_WINDOWS[d2_CurrentWindowId].kind == 0x55) {
+						base->icons[base->icon_count] = -1;
 					}
 					else {
-						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+						base->icons[base->icon_count] = -1;
 					}
 				}
 				else if (buf[i + 1] == 't') {
-					if (*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x53 ||
-						*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x55) {
-						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 2;
+					if (TEXT_WINDOWS[d2_CurrentWindowId].kind == 0x53 ||
+						TEXT_WINDOWS[d2_CurrentWindowId].kind == 0x55) {
+						base->icons[base->icon_count] = 2;
 					}
 					else {
-						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 5;
+						base->icons[base->icon_count] = 5;
 					}
 				}
 				else {
-					*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 2;
+					base->icons[base->icon_count] = 2;
 				}
-				*(int*) ((char*) base + 0x10162d4) += 1;
+				base->icon_count += 1;
 				i += 2;
 				break;
 			}
@@ -383,20 +401,20 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			c = buf[i + 1];
 			i++;
 			if (c == 't') {
-				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
-				*(int*) ((char*) base + 0x10162d4) += 1;
-				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
-				*(int*) ((char*) base + 0x10162d4) += 1;
+				base->icons[base->icon_count] = 0x1c70;
+				base->icon_count += 1;
+				base->icons[base->icon_count] = 0x1c70;
+				base->icon_count += 1;
 				i++;
 			}
 			else if (c == 'b') {
-				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
-				*(int*) ((char*) base + 0x10162d4) += 1;
+				base->icons[base->icon_count] = -1;
+				base->icon_count += 1;
 				i++;
 			}
 			else {
-				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
-				*(int*) ((char*) base + 0x10162d4) += 1;
+				base->icons[base->icon_count] = -1;
+				base->icon_count += 1;
 			}
 			break;
 		case 'W':
@@ -407,12 +425,12 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			if (e <= 0 || e >= 9) {
 				e = -1;
 			}
-			cursor = *(char**) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x1015f7c);
+			cursor = TEXT_WINDOWS[d2_CurrentWindowId].text;
 			if (strlen(cursor) + strlen(buf) < 0x17cf) {
 				strncat(cursor, buf, i);
-				cursor = *(char**) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x1015f7c);
+				cursor = TEXT_WINDOWS[d2_CurrentWindowId].text;
 				*(short*) (cursor + strlen(cursor)) = *(short*) " ";
-				*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161b8) = 2;
+				TEXT_WINDOWS[d2_CurrentWindowId].redraw = 2;
 			}
 			memmove(buf, buf + i + 2, strlen(buf) - i);
 			buf[strlen(buf) - i] = 0;
@@ -432,14 +450,24 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			k = strlen(buf) - i;
 			goto stail;
 		case 'U':
-			k = r != -1 ? 2 : 1;
+			if (r != -1) {
+				k = 2;
+			}
+			else {
+				k = 1;
+			}
 			e = i - k;
 			state = 2;
 			cursor = buf + i + 1;
 			k = strlen(buf) - i;
 			goto stail;
 		case 'b':
-			k = r != -1 ? 2 : 1;
+			if (r != -1) {
+				k = 2;
+			}
+			else {
+				k = 1;
+			}
 			e = i - k;
 			if (buf[e] != '%') {
 				i++;
@@ -450,7 +478,12 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			k = strlen(buf) - i;
 			goto stail;
 		case 'B':
-			k = r != -1 ? 2 : 1;
+			if (r != -1) {
+				k = 2;
+			}
+			else {
+				k = 1;
+			}
 			e = i - k;
 			if (buf[e] != '%') {
 				i++;
@@ -467,7 +500,12 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			state = 6;
 		join:
 			c = buf[i + 1];
-			k = r != -1 ? 2 : 1;
+			if (r != -1) {
+				k = 2;
+			}
+			else {
+				k = 1;
+			}
 			e = i - k;
 			k = strlen(buf) + 2 - i;
 			if (c != 0x20) {
@@ -630,11 +668,11 @@ int d2_AppendPlaceholderMarkup(int text_id)
 		goto body;
 	}
 done:
-	cursor = *(char**) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x1015f7c);
+	cursor = TEXT_WINDOWS[d2_CurrentWindowId].text;
 	if (strlen(cursor) + strlen(buf) > 0x17cf) {
 		return -1;
 	}
 	strcat(cursor, buf);
-	*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161b8) = 2;
+	TEXT_WINDOWS[d2_CurrentWindowId].redraw = 2;
 	return 0;
 }

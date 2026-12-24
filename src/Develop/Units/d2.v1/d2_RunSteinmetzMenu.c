@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern int d2_SelectedEntityUiFlags;
-extern int g_14ad270;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -35,13 +35,13 @@ void d2_RunSteinmetzMenu(char* e)
 	while (main_RunFrameLoop((void*) d2_RunSteinmetzMenu, 0x67fff) != 0) {
 		d2_OpenContactEinkaufPanel(e);
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			prod = RegisterStatusText("contact_PRODUKTION_STEINMETZ", g_14ad270, 0x13);
+			prod = RegisterStatusText("contact_PRODUKTION_STEINMETZ", (int) txt_TextEntries[8148], 0x13);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
-			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			personal = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
+			meister = RegisterStatusText("ob_MEISTERBRIEF", (int) txt_TextEntries[TXT_MEISTERBRIEF], 0x16);
+			lager = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			transport = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
+			personal = RegisterStatusText("ob_PERSONALBUCH", (int) txt_TextEntries[TXT_PERSONALBUCH], 0xc);
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == prod) {

@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern float g_6640b4;
 extern char* lpGebaeudePROT;
 extern char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -206,7 +205,7 @@ void he_RunPlagueEvent(char* ev)
 				he_NotifyPlagueInfection(slot, (char*) rec);
 			}
 			for (n = 0; n < count; n++) {
-				if (scores[n] < g_6640b4) {
+				if (scores[n] < 1000.0f) {
 					he_ResolveAccidentOutcome(
 						ev,
 						(char*) gm_EntitySlotTable + picks[n] * 0x21c,
@@ -217,7 +216,7 @@ void he_RunPlagueEvent(char* ev)
 					);
 				}
 			}
-			if (best < g_6640b4) {
+			if (best < 1000.0f) {
 				he_ResolveAccidentOutcome(ev, found, slot, (char*) rec, 1, best);
 			}
 		}

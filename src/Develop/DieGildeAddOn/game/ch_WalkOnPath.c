@@ -12,7 +12,6 @@ extern char ch_SceneDebugSwitch; /* scene debug switch */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern float g_6629b4;
 
 int d3sm_GetObjectSuperMap(char*);
 /* clang-format off */
@@ -35,7 +34,6 @@ void ch_WalkOnPath(char* obj)
 {
 #if defined(REBREW_GOLD)
 #define CH_WALK_MODEL_FIELD 0x200
-#define g_6629b4 (2.2f)
 #else
 #define CH_WALK_MODEL_FIELD 0x204
 #endif
@@ -198,7 +196,7 @@ void ch_WalkOnPath(char* obj)
 			return;
 		}
 		if (cell != 0xb && cell != 6) {
-			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * g_6629b4;
+			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * 2.2f;
 			return;
 		}
 		*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * 2.5f;
@@ -207,7 +205,6 @@ void ch_WalkOnPath(char* obj)
 #if defined(REBREW_GOLD)
 #undef ch_UpdateTime
 #undef d3_CurrentContextIndex
-#undef g_6629b4
 #undef ch_GameWalkSpeedScale
 #endif
 }

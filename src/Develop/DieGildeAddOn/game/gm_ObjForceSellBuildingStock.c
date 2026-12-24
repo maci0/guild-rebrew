@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "spiel.h"
 
 #include <string.h>
@@ -40,7 +41,7 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 		request[4] = 6;
 		request[2] = 0xa0744300;
 		request[3] = one;
-		recordAddr = d2_RunCityScrollMapDialog(one, request, txt_TargetBuildingPrompt, 0, 0);
+		recordAddr = d2_RunCityScrollMapDialog(one, request, txt_TextEntries[TXT_TARGET_BUILDING_PROMPT], 0, 0);
 		if (recordAddr == 0) {
 			return 0;
 		}

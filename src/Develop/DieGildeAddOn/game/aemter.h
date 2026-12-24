@@ -35,8 +35,6 @@ typedef struct {
 
 extern OFFICE_ROLE_TEMPLATE amt_OfficeRoleTemplates[40];
 
-extern char* amt_OfficeNames[];
-
 int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_out);
 int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_out);
 int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out);

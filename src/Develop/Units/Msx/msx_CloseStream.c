@@ -1,7 +1,6 @@
-typedef void(__stdcall* MSX_CLOSE_STREAM_FN)(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx_dig_driver.h"
-extern MSX_CLOSE_STREAM_FN imp_AIL_close_stream;
+__declspec(dllimport) void __stdcall AIL_close_stream(int);
 
 int msx_FindStreamDriverIndex(int);
 int msx_FindStreamIndex(int);
@@ -18,7 +17,7 @@ int msx_CloseStream(int stream_handle)
 
 	if (msx_Initialized != 0 && (driver_index = msx_FindStreamDriverIndex(stream_handle)) >= 0 &&
 		(stream_index = msx_FindStreamIndex(stream_handle)) >= 0) {
-		imp_AIL_close_stream(stream_handle);
+		AIL_close_stream(stream_handle);
 		((MSX_DIG_DRIVER*) msx_WaveDrivers[driver_index])->active_handle_count--;
 		msx_StreamHandles[driver_index][stream_index] = close_result;
 	}

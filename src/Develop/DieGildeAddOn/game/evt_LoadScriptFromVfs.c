@@ -37,7 +37,6 @@ void m_FreeTracked(void*);
 #if defined(REBREW_GOLD)
 /* Native Gold script table, scratch debug lines and script ID counter. */
 #define evt_NormalizeDebugOffsets ((int*) ((char*) evt_GfxScriptStack + 0x80))
-#define evt_NextScriptId (*(int*) 0x5f8434)
 #endif
 
 /* Inferred name: loads and normalizes a VFS script resource. */

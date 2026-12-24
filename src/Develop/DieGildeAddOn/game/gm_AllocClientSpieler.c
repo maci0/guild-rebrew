@@ -15,10 +15,11 @@ typedef struct {
 extern int gm_CurrentHumanFamilyCount;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern const float gm_CharacterSkillRanges[17][28];
 /* clang-format on */
 extern int g_773d68;
 extern char gm_RelationDeltaMatrix[0x300][0x300];
-extern char* g_14a62d8[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int gm_RandomMod(unsigned short anzahl);
 double gm_RandomFloat01(void);
@@ -107,7 +108,7 @@ unsigned short gm_AllocClientSpieler(
 )
 {
 #if defined(REBREW_GOLDDETL)
-#define GM_ALLOC_VA_665408 0x6182f0
+#define GM_ALLOC_VA_665408 ((int) gm_CharacterSkillRanges)
 #define GM_ALLOC_VA_69939D ((int) gm_CharacterStatRecords + 0x5)
 #define GM_ALLOC_VA_6999D8 ((int) "----->PlayerID= %i PlayerName= %s")
 #define GM_ALLOC_VA_6999FC ((int) "----->SpID= %i playermode= %i")
@@ -122,16 +123,16 @@ unsigned short gm_AllocClientSpieler(
 #define lpGebaeudePROT (lpGebaeudePROT)
 #define gm_AllEntitiesControllable (gm_AllEntitiesControllable)
 #else
-#define GM_ALLOC_VA_665408 0x665408
+#define GM_ALLOC_VA_665408 ((int) gm_CharacterSkillRanges)
 #define GM_ALLOC_VA_69939D ((char*) gm_CharacterStatRecords + 5)
 #define GM_ALLOC_VA_6999D8 ((int) "----->PlayerID= %i PlayerName= %s")
 #define GM_ALLOC_VA_6999FC ((int) "----->SpID= %i playermode= %i")
 #define GM_ALLOC_VA_7F4CA0 gm_EntitySlotTable
 #define GM_ALLOC_VA_869480 gm_EntityRelationMatrix
 #define GM_ALLOC_VA_90E0A0 gm_RelationDeltaMatrix
-#define GM_ALLOC_VA_14A5DBC g_14a5dbc
-#define GM_ALLOC_VA_14A60D0 gm_FemaleNames
-#define GM_ALLOC_VA_14A62D8 g_14a62d8
+#define GM_ALLOC_VA_14A5DBC (&txt_TextEntries[679])
+#define GM_ALLOC_VA_14A60D0 (&txt_TextEntries[TXT_FEMALE_NAMES])
+#define GM_ALLOC_VA_14A62D8 (&txt_TextEntries[1006])
 #endif
 	char arbeits_buf[0x400];
 	int bester_vater;

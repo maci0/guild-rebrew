@@ -16,8 +16,8 @@ extern int d2_PersonPanelPortraitId;
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
-extern int g_14b5f10;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/client_types.h"
 
 #if defined(REBREW_GOLD)
@@ -63,8 +63,7 @@ typedef struct {
 } D2_INFOPANEL_CTL_GOLD;
 
 extern D2_INFOPANEL_WIN_GOLD g_f8f128[];
-extern int g_623870;    /* GOLD 0x00623870: the panel's value gauge */
-extern char* g_144adb0; /* GOLD 0x0144adb0: text shown after the person count */
+extern int g_623870; /* GOLD 0x00623870: the panel's value gauge */
 #endif
 
 /* ADDRESS: GOLDDETL 0x00517140 */
@@ -110,7 +109,7 @@ void d2_OpenPersonInfoPanel(char* e)
 		}
 	}
 	else {
-		sprintf(buf, "%i %s", sv_SelectedPersonCount, g_144adb0);
+		sprintf(buf, "%i %s", sv_SelectedPersonCount, txt_TextEntries[17148]);
 		io_AppendText(buf);
 	}
 	d2_SetForm(d2_InfoPanelFormId, 0);
@@ -154,7 +153,7 @@ void d2_OpenPersonInfoPanel(char* e)
 		}
 	}
 	else {
-		sprintf(buf, "%i %s", sv_SelectedPersonCount, g_14b5f10);
+		sprintf(buf, "%i %s", sv_SelectedPersonCount, (int) txt_TextEntries[17148]);
 		io_AppendText(buf);
 	}
 	d2_SetForm(d2_InfoPanelFormId, 0);

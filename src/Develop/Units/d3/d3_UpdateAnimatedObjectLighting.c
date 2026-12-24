@@ -29,8 +29,6 @@ typedef struct D3_LIGHT_QUERY {
 } D3_LIGHT_QUERY;
 
 extern float d3_SceneAmbientColor[3];
-extern float d3_SceneAmbientColorG;
-extern float d3_SceneAmbientColorB;
 extern float d3_MorphLightRadius;
 extern unsigned char g_633450;
 
@@ -79,8 +77,8 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 	vertex = *(D3_LIT_VERTEX**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, vertex++) {
 		vertex->color.r = d3_SceneAmbientColor[0];
-		vertex->color.g = d3_SceneAmbientColorG;
-		vertex->color.b = d3_SceneAmbientColorB;
+		vertex->color.g = d3_SceneAmbientColor[1];
+		vertex->color.b = d3_SceneAmbientColor[2];
 	}
 	query.count = 0;
 	query.list = 0;

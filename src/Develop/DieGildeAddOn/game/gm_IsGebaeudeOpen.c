@@ -49,7 +49,7 @@ typedef struct {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
-extern char* g_14ad474;
+#include "Develop/Units/vfs/txt_text_ids.h"
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void io_FormatTextBuffer(void*, int, ...);
 void d2_ShowGreenMessageBox(char*, char*, int);
@@ -88,7 +88,7 @@ int gm_CanEnterGebaeude(unsigned char* p)
 					return 0;
 				}
 				if (gm_IsGebaeudeOpen(p, &a, &b) == 0) {
-					strcpy(title, g_14ad474);
+					strcpy(title, txt_TextEntries[8277]);
 					x = a;
 					if (((*(int*) &gm_GameTimeHour) & 0xffff) < x) {
 						if (kind == 3 || kind == 5) {

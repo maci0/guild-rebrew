@@ -29,9 +29,7 @@ typedef struct Cmd {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char* g_14a9a54;
-extern char* g_14a9a58;
-extern char* g_14a9a5c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char str_empty[];
 
 Ent* gm_LookupEntityRecordById(int);
@@ -64,7 +62,7 @@ int cut_NotifyDuell(char* event)
 			he_PostEntityMessage(
 				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[b->id].entity_id),
 				-1,
-				g_14a9a5c,
+				txt_TextEntries[4559],
 				0,
 				0x5ec,
 				0
@@ -74,7 +72,7 @@ int cut_NotifyDuell(char* event)
 			he_PostEntityMessage(
 				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[a->id].entity_id),
 				-1,
-				g_14a9a5c,
+				txt_TextEntries[4559],
 				0,
 				0x5ec,
 				0
@@ -87,7 +85,7 @@ int cut_NotifyDuell(char* event)
 			he_PostEntityMessage(
 				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[b->id].entity_id),
 				-1,
-				g_14a9a58,
+				txt_TextEntries[4558],
 				0,
 				0x5ec,
 				0
@@ -100,7 +98,7 @@ int cut_NotifyDuell(char* event)
 			he_PostEntityMessage(
 				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[a->id].entity_id),
 				-1,
-				g_14a9a58,
+				txt_TextEntries[4558],
 				0,
 				0x5ec,
 				0
@@ -110,13 +108,13 @@ int cut_NotifyDuell(char* event)
 	}
 	if (a->kind == 6 || a->kind == 7) {
 		io_FormatTextBuffer(buf, 0x11ca, b->id);
-		strcat(buf, g_14a9a54);
+		strcat(buf, txt_TextEntries[4557]);
 		he_SendCmdMessage(a, cmd, buf, &(*str_empty));
 		result = 1;
 	}
 	if (b->kind == 6 || b->kind == 7) {
 		io_FormatTextBuffer(buf, 0x11ca, a->id);
-		strcat(buf, g_14a9a54);
+		strcat(buf, txt_TextEntries[4557]);
 		he_SendCmdMessage(b, cmd, buf, &(*str_empty));
 		result = 1;
 	}

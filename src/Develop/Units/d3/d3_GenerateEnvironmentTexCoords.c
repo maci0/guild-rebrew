@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
+extern char* d3_ActiveCamera;
 void d3_BuildViewMatrix(char*, char*, int, float*);
 
 /* Inferred name: environment UVs from static or active morph normals. */
@@ -35,7 +36,7 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	if (i >= count) {
 		return;
 	}
-	d3_BuildViewMatrix(object, (char*) (*(int*) 0xfc2dec & ~(object[0x210] & 0x80 ? -1 : 0)), 1, matrix);
+	d3_BuildViewMatrix(object, (char*) (object[0x210] & 0x80 ? 0 : d3_ActiveCamera), 1, matrix);
 	slot = d3_SelectBaseMorphSlot(mesh);
 	if (slot != 0) {
 		frame = *(char**) (*(char**) (slot + 0x68) + 0x15c) + *(int*) slot * 0xc0;

@@ -125,6 +125,14 @@ def test_check_reports_wrong_distances_and_shared_bytes(
     assert "wrong: gm_TableFlag: +0x4" in capsys.readouterr().out
 
 
+def test_overlap_of_a_placed_name_without_a_row() -> None:
+    rows = {"gm_Table": layout.Row(0x601010, 64)}
+    publics = {"_gm_Table": layout.Public(0x700000, "tables.c.obj")}
+    assert layout.overlaps({"gm_Second": 0x601020}, rows, publics) == [
+        (64, "gm_Table", "tables.c.obj", ["gm_Second"])
+    ]
+
+
 def test_check_lists_names_with_a_native_start_value(
     checkout: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:

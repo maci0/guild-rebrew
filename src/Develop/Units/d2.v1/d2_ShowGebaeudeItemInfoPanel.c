@@ -28,8 +28,7 @@ extern unsigned char* d2_InteriorBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-extern int g_14ad0d8;
-extern int g_14ad0dc;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int d2_InfoPanelPickerBtnId;
 extern int d2_InfoPanelTopButtonId;
 
@@ -107,13 +106,13 @@ void d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 		fl = ((int (*)(int id, unsigned char* store, int a, int b))
 				  gm_GetEntityUiFlags)(gm_LocalPlayerSlot, store, 0, 0);
 		if (*parent != gm_LocalPlayerSlot && !(fl & 0x10)) {
-			d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, g_14ad0dc);
+			d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, (int) txt_TextEntries[8047]);
 		}
 		else {
 			if (gm_CollectBuildingSubObjects(store, item, 0)) {
-				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0d8);
+				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, (int) txt_TextEntries[8046]);
 			}
-			d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, g_14ad0dc);
+			d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, (int) txt_TextEntries[8047]);
 		}
 	}
 }

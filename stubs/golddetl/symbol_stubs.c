@@ -15,7 +15,6 @@
 #include <time.h>
 
 int ai_TrackedGoodPlanCounts[1] = {0};
-char* ai_TrackedGoodPlanEntries = 0;
 int amt_RoleCountsByLevel[10] = {0};
 int cm_NextActionChainId = 0;
 int cm_NextCrimeId = 0;
@@ -40,6 +39,7 @@ char g_gap_10035410[28] = {0};
 int g_recv_game_buffer = 0;
 int g_save_info[2] = {0};
 char g_saved_dynasty_field[1] = {0};
+int gm_CachedCannonBuildingId = 0;
 float gm_ChildBaselineDecayWeight = 0;
 int gm_DefaultBuildingItems[1] = {0};
 char gm_DynastyInitialAttributeBase[1] = {0};
@@ -58,25 +58,6 @@ unsigned int gm_MarketSeedSrc = 0;
 char gm_ObjektNr2MinimalHersteller[1] = {0};
 int gm_ShapeBankIndex = 0;
 float gv_WorkerStatSeedStep = 0;
-int imp_AIL_close_stream = 0;
-int imp_AIL_digital_handle_release = 0;
-int imp_AIL_last_error = 0;
-int imp_AIL_open_stream = 0;
-int imp_AIL_release_sample_handle = 0;
-int imp_AIL_sample_status = 0;
-int imp_AIL_set_digital_master_volume = 0;
-int imp_AIL_set_preference = 0;
-int imp_AIL_stream_status = 0;
-int* imp_RegSetValueExA = 0;
-void* imp_SetFocus = 0;
-int* imp_SystemParametersInfoA = 0;
-void* imp_WSACleanup = 0;
-int* imp_WSAGetLastError = 0;
-int* imp_closesocket = 0;
-int* imp_recv = 0;
-int* imp_sendto = 0;
-void* imp_shutdown = 0;
-unsigned int* imp_timeGetTime = 0;
 int int_67769c[1] = {0};
 char ls_SaveSessionState[1] = {0};
 int msx_SetNamedSampleFileFn = 0;
@@ -187,10 +168,6 @@ int __cdecl am_StartBuyObjektAP(void)
 }
 
 void __cdecl ch_LeaveLowPolyUnchanged(char* e)
-{
-}
-
-void __cdecl cm_InitCommandQueuePool(void)
 {
 }
 

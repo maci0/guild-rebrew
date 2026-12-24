@@ -7,7 +7,7 @@ extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int g_14a5538;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void d2_ShowStatusBanner(char* a);
 
@@ -53,7 +53,7 @@ void main_HandleHotkeyAction(void)
 		}
 	}
 	else if (io_LastKeyScancode == 0x4e || io_LastKeyScancode == 0x4a) {
-		d2_ShowStatusBanner(g_14a5538);
+		d2_ShowStatusBanner(txt_TextEntries[134]);
 	}
 }
 unsigned char _dpad_14cf902[78];

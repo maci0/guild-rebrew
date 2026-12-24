@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int gm_GameTime;
 extern char gm_ActiveTownIndex;
-extern float g_664188;
 
 int gm_MapEntityStatRange(int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
@@ -50,7 +49,7 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 			gm_GetLawEntry(10, &lawInfo);
 			f = gm_GetBuildingLevelRatio();
 			d = lawInfo.maximum - lawInfo.minimum;
-			if (f < g_664188) {
+			if (f < 0.33f) {
 				r = ((float) d * 0.22f + lawInfo.minimum);
 			}
 			else if (f < 0.66) {

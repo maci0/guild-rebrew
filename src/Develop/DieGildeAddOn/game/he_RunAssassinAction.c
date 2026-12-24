@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char* g_14b5304;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int cm_GetCommandStatus(int);
 char* cm_GetCommandResult(int);
@@ -288,7 +288,7 @@ state_minus:
 			he_PostEntityMessage(
 				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
 				-1,
-				g_14b5304,
+				txt_TextEntries[16377],
 				1,
 				0x5fa,
 				"_NACHRICHTEN_DOMIZIL_08"

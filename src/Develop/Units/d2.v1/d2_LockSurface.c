@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "Develop/Units/d3/d3_d3d.h"
+extern int dd_DisplayMode;
 /* clang-format on */
 
 typedef struct SURFACE_VTABLE479010 {
@@ -82,7 +83,7 @@ int d2_LockSurface(char* s)
 		surf = *(SURFACE479010**) (s + 0x20);
 		if (surf != 0) {
 			memset(&ddsd, 0, sizeof(ddsd));
-			mode = *(int*) 0x14635ac;
+			mode = dd_DisplayMode;
 			ddsd.dwSize = 0x7c;
 			if (mode == 3) {
 				d3d_LastResult = surf->lpVtbl->Lock(surf, 0, &ddsd, 1, 0);

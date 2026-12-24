@@ -2,6 +2,7 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format on */
 
 int d2_CheckOwnerBlocked(int);
@@ -22,7 +23,7 @@ void d2_StartGrabpflege(int a)
 		d2_RunGraveyardPickerDialog(
 			0,
 			(char*) a,
-			d2_GrabpflegeTitleId,
+			(int) txt_TextEntries[TXT_GRABPFLEGE_TITLE],
 			1,
 			(void (*)(char*, PickResult*)) d2_ConfirmGrabpflege
 		);

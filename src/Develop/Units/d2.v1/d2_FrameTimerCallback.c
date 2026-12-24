@@ -1,3 +1,4 @@
+extern int d2_PreviousFrameCounter;
 extern int d2_RenderedFrameCounter;
 
 /* ADDRESS: GOLDTL 0x00470080 */
@@ -7,5 +8,5 @@ void __stdcall d2_FrameTimerCallback(int timerId, int msg, int userData, int res
 
 	previous = d2_RenderedFrameCounter;
 	d2_RenderedFrameCounter = 0;
-	*(int*) 0x772520 = previous;
+	d2_PreviousFrameCounter = previous;
 }

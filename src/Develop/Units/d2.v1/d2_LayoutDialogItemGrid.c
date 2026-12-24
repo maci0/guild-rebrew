@@ -12,7 +12,7 @@ typedef struct {
 /* SIZE 0x38 */
 
 extern Win_1015f40 d2_Windows[0x60];
-extern int g_14aad90;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_ClearAndScrollSubform(int, int, int);
 void d2_ShowCenteredText(int, int, int, int, int);
@@ -31,7 +31,7 @@ int d2_LayoutDialogItemGrid(int dialogId, int stage, int textStage, unsigned int
 	}
 	scroll_limit = d2_ClearAndScrollSubform(dialogId, stage, textStage);
 	half_width = ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width / 2;
-	d2_ShowCenteredText(g_14aad90, half_width, 8, half_width * 2, 0x55);
+	d2_ShowCenteredText((int) txt_TextEntries[5788], half_width, 8, half_width * 2, 0x55);
 	for (i = 0; i < item_count; i++) {
 		items[i].card_x =
 			(((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - *(short*) (d2_FileObjTable + 0x1ebd8)) / 2;

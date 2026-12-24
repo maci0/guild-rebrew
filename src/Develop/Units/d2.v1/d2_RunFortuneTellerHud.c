@@ -3,7 +3,7 @@
 /* clang-format on */
 
 extern int sv_ClickedObjekt;
-extern int g_14b5a20;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -17,7 +17,7 @@ void d2_RunFortuneTellerHud(int a)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunFortuneTellerHud, 0x67fff) != 0) {
-		x = RegisterStatusText("contact_FLUCH_WIRKEN", g_14b5a20, 0x16);
+		x = RegisterStatusText("contact_FLUCH_WIRKEN", (int) txt_TextEntries[16832], 0x16);
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == x) {
 			d2_RunBlutracheDialog(a);
 		}

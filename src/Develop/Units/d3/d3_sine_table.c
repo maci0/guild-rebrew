@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+extern int d3_SineTableReady;
 /* clang-format on */
 
 extern int g_5fcc70;
@@ -36,7 +37,7 @@ int d3_ResetGeometryScratchState(void)
 	d3_MaxGeometryUpdateVerts = zero;
 	d3_MaxLightingUpdateVerts = zero;
 	d3_FrameUpdatedObjectCount = zero;
-	*(int*) 0x633b08 = zero;
+	d3_SineTableReady = zero;
 	LightingUpdateCount = zero;
 	return zero;
 }

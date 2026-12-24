@@ -140,7 +140,7 @@ typedef struct BuildingRow489a70 {
 } BuildingRow489a70;
 extern char* gm_MarketEntity;
 static const float flt_1_0 = 1.0f;
-extern float flt_1_25;
+static const float flt_1_25 = 1.25f;
 extern char* ai_CurrentMeisterBuilding;
 extern char* lpObjektePROT;
 
@@ -988,8 +988,8 @@ next_request:
 			v.m.p30 = gm_GameTimeSliceDword;
 			v.m.p34 = gm_GameTimeTailWord;
 			v.m.flag2 = 1;
-			v.m.f58 = objekt_b->entity_id.s32;
 			v.m.f5c = s;
+			v.m.f58 = objekt_b->entity_id.s32;
 			v.m.f60 = ((ENTITY_SLOT*) besitzer)->entity_id.s32;
 			if (*(int*) MEISTER_TRADE_ADDR_100B0A4 == 0) {
 				cm_SendCopyEntityData((int) &v.m);

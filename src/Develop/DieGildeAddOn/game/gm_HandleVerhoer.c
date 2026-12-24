@@ -18,8 +18,7 @@ typedef struct {
 	char pad4[0x14];
 } Info;
 
-extern char* g_14acb58;
-extern int g_14ac6a0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -92,13 +91,13 @@ int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 	result = 2;
 	memset(&req, 0, sizeof(req));
 	if (*(int*) (e + 0x1cc) & 0x40000) {
-		d2_ShowModalMessageBox(((char*) g_14ac6a0), 0);
+		d2_ShowModalMessageBox((txt_TextEntries[7392]), 0);
 		return 0x81;
 	}
 	req.size = 0xc00;
 	req.kind = 6;
 	req.cd = gm_TargetPersonTypeMask;
-	o = d2_OpenTargetPicker(&req, g_14acb58, 0, 0);
+	o = d2_OpenTargetPicker(&req, txt_TextEntries[7694], 0, 0);
 	if (o == 0) {
 		return 2;
 	}

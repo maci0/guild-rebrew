@@ -50,18 +50,17 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 {
 	D2_AMT_TARGET_ROW rec[8];
 	short* p;
-	char* res;
+	char* res = 0;
 	int dlg;
 	char* ent;
 	register char* q;
-	int count = 0;
+	int count;
 	int again;
 	register int sel = 0;
 	int i;
 	int j;
 	float f;
 
-	res = 0;
 	p = 0;
 	dlg = d2_LoadForm(0, 0, "special\\amt2");
 	d2_CenterDialogWindows(dlg);

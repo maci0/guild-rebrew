@@ -9,8 +9,7 @@ void io_FormatTextBuffer(char* buf, int id, void* a3, int a4);
 ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
 void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra);
 
-extern char* g_14a9a1c;
-extern char* g_14a9a20;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char str_empty[];
 
 /* ADDRESS: GOLDTL 0x004e32c0 */
@@ -30,10 +29,10 @@ int cut_BroadcastCutsceneNotice(char* cutscene)
 	}
 	io_FormatTextBuffer(buf, 0x3fd9, info, *(int*) (cutscene + 0x80));
 	if ((gm_ClientModeFlags & 4)) {
-		strcat(buf, g_14a9a20);
+		strcat(buf, txt_TextEntries[4544]);
 	}
 	else {
-		strcat(buf, g_14a9a1c);
+		strcat(buf, txt_TextEntries[4543]);
 	}
 	for (i = 0; i < *(unsigned char*) (cutscene + 0x30); i++) {
 		player = gm_LookupEntityRecordById(*(int*) (cutscene + 0x34 + i * 4));

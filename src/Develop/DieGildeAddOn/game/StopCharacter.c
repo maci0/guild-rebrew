@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 /* clang-format on */
 extern char* evt_CurrentScript;
-extern char evt_StopCharacterErrStr[];
 
 void evt_LogScriptError(int*, int, char*);
 /* clang-format off */
@@ -20,7 +19,7 @@ int StopCharacter(void* actorRef)
 		evt_LogScriptError(
 			((int*) evt_CurrentScript),
 			*(int*) ((char*) ((int*) evt_CurrentScript) + 0x118),
-			evt_StopCharacterErrStr
+			"StopCharacter(): Invalid character"
 		);
 	}
 	else {

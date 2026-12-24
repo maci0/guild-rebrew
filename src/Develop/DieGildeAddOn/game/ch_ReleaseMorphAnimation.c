@@ -16,7 +16,7 @@ void ch_ReleaseMorphAnimation(char* p)
 	char* x;
 
 	if (*(int*) (p + 0x7c) != 0) {
-		sprintf(buf, ch_MorphAnimFmt, p);
+		sprintf(buf, "morph_%i", p);
 		d3_RemoveObjectAnimation(*(char**) (*(char**) (p + 0x34) + 0x1ec) + 0xf4, buf);
 		x = d3_FindAnimByName(buf);
 		d3_ReleaseAnim(x, 1);

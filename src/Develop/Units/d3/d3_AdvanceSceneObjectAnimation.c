@@ -88,7 +88,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				if (owner == 0 || (SB(slot + 0x74) & 2) == 0) {
 					goto slotnext;
 				}
-				if (*(unsigned int*) (slot + 0x3c) < now - *(unsigned int*) (o + 0x44)) {
+				if (now - *(unsigned int*) (o + 0x44) > *(unsigned int*) (slot + 0x3c)) {
 					buildingExpired = 1;
 				}
 				flags = SB(slot + 0x6d);
@@ -383,15 +383,15 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	SB(st + 0x2d) = flags;
 	flags >>= 1;
 	flags &= 1;
-	if (!flags) {
-		cur = SI(st + 4);
-		fractionCurrent = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
-		fractionNext = 1.0f - fractionCurrent;
-	}
-	else {
+	if (flags) {
 		cur = SI(st + 8);
 		fractionNext = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
 		fractionCurrent = 1.0f - fractionNext;
+	}
+	else {
+		cur = SI(st + 4);
+		fractionCurrent = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
+		fractionNext = 1.0f - fractionCurrent;
 	}
 
 	if (SB(st + 0x2d) & 4) {
@@ -705,7 +705,7 @@ chk2:
 		flags = SB(st + 0x2d);
 		goto adv2;
 	}
-	if (QI(KEY_AT(4), 0) <= SI(st + 0xc)) {
+	if (SI(st + 0xc) >= QI(KEY_AT(4), 0)) {
 		if (!(SB(st + 0x2d) & 2)) {
 			flags = SB(st + 0x2d);
 			goto adv2;

@@ -8,6 +8,7 @@
 extern int d2_CityScrollMapDragEnabled;
 extern char* d2_SelectedRoutePointObj;
 #include <string.h>
+extern int* d2_RouteMapBackup;
 extern int d2_RadioGroupItems[1];
 
 void rt_FreeRoutePoints(void*);
@@ -30,13 +31,13 @@ int d2_InitLandkarteDialog(void*);
 void d2_UpdateCityScrollMap(void*);
 void d2_DestroyMapDialog(int*);
 
-extern char* d2_TradeRouteDefaultName;
-#define ADDR_14B5E84 ((int) &d2_TradeRouteDefaultName)
-#define ADDR_14B5E90 ((int) ((char*) &d2_TradeRouteDefaultName + 0x0c))
-#define ADDR_14B5E94 ((int) ((char*) &d2_TradeRouteDefaultName + 0x10))
-#define ADDR_14B5E98 ((int) ((char*) &d2_TradeRouteDefaultName + 0x14))
+#include "Develop/Units/vfs/txt_text_ids.h"
+#define ADDR_14B5E84 ((int) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME])
+#define ADDR_14B5E90 ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x0c))
+#define ADDR_14B5E94 ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x10))
+#define ADDR_14B5E98 ((int) ((char*) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME] + 0x14))
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x4ad980: paired native operands (D18) */
-#define ADDR_102CBC8 0xfd2028
+#define ADDR_102CBC8 ((int) d2_RadioGroups + 0x8)
 #else
 #define ADDR_102CBC8 ((int) d2_RadioGroupItems)
 #endif
@@ -359,7 +360,7 @@ unsigned char _dpad_772908[1032];
 
 #ifdef REBREW_GOLD
 /* Copy of the city map preview, restored when the editor closes. */
-#define ROUTE_MAP_BACKUP (*(int**) 0x6f074c)
+#define ROUTE_MAP_BACKUP (d2_RouteMapBackup)
 extern int* d2_CityMapPreviewSurface;
 int* d2_CloneSurface(int* surface);
 void d2_ReleaseSurface(int* surface);

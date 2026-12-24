@@ -19,7 +19,7 @@ int main_RunFrameLoop(void* handler_fn, int flags);
 void* memset(void*, int, unsigned int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_RadioGroupItems[1];
-extern int d2_RoutingCategoryLabels[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* ADDRESS: GOLDTL 0x004bec20 */
 /* ADDRESS: GOLD 0x004be3b0 */
 /* ADDRESS: GOLDDE 0x004be3b0 */
@@ -64,7 +64,8 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 	n = 4;
 	i = 0;
 	do {
-		control_id_or_category_object = d2_CreateWindowTextButton(0, n, d2_RoutingCategoryLabels[i]);
+		control_id_or_category_object =
+			d2_CreateWindowTextButton(0, n, (int) txt_TextEntries[TXT_ROUTING_CATEGORY_LABELS + i]);
 		handles[i] = control_id_or_category_object;
 		category_entity = (unsigned int) gm_QueryEntities(route_building->object_list_head.s32, 2, 6, 0, ids[i]);
 		*(int*) (&((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].associated_object) = category_entity;

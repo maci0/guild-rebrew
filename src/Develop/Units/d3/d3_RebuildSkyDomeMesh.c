@@ -1,4 +1,3 @@
-extern float flt_0_2;
 extern float g_5ebbfc;
 extern float g_fc2990[4];
 extern float g_fc2980[4];
@@ -193,12 +192,10 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 			d3_NormalizeVector(directions - 1);
 			*visible_cell = directions[0] > *(float*) (sky + 0x18);
 			alpha_value = (directions[0] - *(float*) (sky + 0x1c)) * *(float*) (sky + 0x20);
-			if (!(0.0f > alpha_value)) {
-				if (255.0f < alpha_value) {
-					alpha_value = 255.0f;
-				}
+			if (!(0.0f > alpha_value) && 255.0f < alpha_value) {
+				alpha_value = 255.0f;
 			}
-			else {
+			else if (0.0f > alpha_value) {
 				alpha_value = 0.0f;
 			}
 			visible_cell++;

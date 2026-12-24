@@ -37,7 +37,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char* g_14ac648;
 extern char ls_SaveSlotIndex;
 
 /* SIZE 0x9600 */
@@ -46,7 +45,6 @@ typedef struct {
 } Blob;
 
 extern int vfs_RootDir;
-extern char* g_14ac64c;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -79,7 +77,6 @@ extern Blob g_766320;
 #define SAVE_MENU_WINDOW(id) (&((GuiWin*) d2_Windows)[id])
 #define SAVE_MENU_CONTROL_X(id) (d2_Controls[id].x)
 #define SAVE_MENU_CONTROL_Y(id) (d2_Controls[id].y)
-#define g_14ac64c (*(char**) ((char*) txt_TextEntries + 0x732c))
 #else
 #define SAVE_MENU_COPY_PREVIEW(src) ((*(Blob*) ls_SavePreviewPixels) = *(src))
 #define SAVE_MENU_WINDOW_STATE(id) (*(int*) &((D2_WIN*) d2_Windows)[id].pad3c[0x224])
@@ -161,11 +158,11 @@ int d2_RunSaveGameDialog(Blob* src)
 					d2_SetSlotVisibility(slots[i].h, 1);
 					break;
 				}
-				if (!flag || d2_ConfirmTextIdMessageBox((int) g_14ac64c, 0x101)) {
+				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextEntries[7371], 0x101)) {
 					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
 					SAVE_MENU_COPY_PREVIEW(src);
 					ls_SaveSlotIndex = i;
-					h = d2_OpenMessageBox(g_14ac648, 0);
+					h = d2_OpenMessageBox(txt_TextEntries[7370], 0);
 					ls_SaveGame(buf, slots[i].rec.text, 1);
 					d2_DestroyForm(h);
 					d2_DialogCloseRequested = 1;

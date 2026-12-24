@@ -1,8 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
-extern int g_14b5aec;
-extern int g_14b5bfc;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -19,9 +18,9 @@ void d2_RunTheaterInteriorHud(int a)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunTheaterInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			x = RegisterStatusText("contact_THEATERSTUECK", g_14b5aec, 0x16);
+			x = RegisterStatusText("contact_THEATERSTUECK", (int) txt_TextEntries[16883], 0x16);
 		}
-		y = RegisterStatusText("contact_KARTENSPIEL", g_14b5bfc, 0x16);
+		y = RegisterStatusText("contact_KARTENSPIEL", (int) txt_TextEntries[16951], 0x16);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
 				d2_ShowBlutracheDialog((char*) a);

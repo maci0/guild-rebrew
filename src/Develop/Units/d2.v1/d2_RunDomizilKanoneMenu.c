@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
-extern char* g_14b5494;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char* sv_ClickedObjekt;
 
 char* RegisterStatusText(char* name, char* path, int arg);
@@ -26,7 +26,7 @@ void d2_RunDomizilKanoneMenu(int dlg, char* msg)
 	}
 	do {
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			control = RegisterStatusText("contact_KANONE", g_14b5494, 0x16);
+			control = RegisterStatusText("contact_KANONE", txt_TextEntries[16477], 0x16);
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;

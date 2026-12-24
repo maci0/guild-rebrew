@@ -2,8 +2,6 @@
 extern char* d2_InteriorBuilding;
 extern char* d2_VisitedBuilding;
 extern int d3snd_CartSampleBank;
-extern int* d3_RainEffect;
-extern int* d3_SnowEffect;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned short* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -11,14 +9,14 @@ extern unsigned short* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #define TRANSPORT_GAME_TIME (gm_GameTime)
 #if defined(REBREW_GOLDDETL)
-#define TRANSPORT_ENTITY_SLOTS (((Slot21c*) 0x79cd40))
+#define TRANSPORT_ENTITY_SLOTS (((Slot21c*) ((int) &gm_EntitySlotTable)))
 #define TRANSPORT_VOICE_HANDLE ((d3snd_CartSampleBank))
 #define TRANSPORT_VISITED_BUILDING ((d2_VisitedBuilding))
 #define TRANSPORT_INTERIOR_BUILDING ((d2_InteriorBuilding))
 #define TRANSPORT_ACTIVE_TOWN ((gm_ActiveTownIndex))
 #define TRANSPORT_CITY_ENTITY ((gm_CityEntity))
-#define TRANSPORT_SNOW_EFFECT ((d3_SnowEffect))
-#define TRANSPORT_RAIN_EFFECT ((d3_RainEffect))
+#define TRANSPORT_SNOW_EFFECT ((int*) gm_HourlyWeatherSlots.snow_effect)
+#define TRANSPORT_RAIN_EFFECT ((int*) gm_HourlyWeatherSlots.rain_effect)
 #define TRANSPORT_BASE_CHANCE ((100.0f))
 #define TRANSPORT_SNOW_PENALTY ((15.0f))
 #define TRANSPORT_RAIN_PENALTY ((10.0f))
@@ -31,8 +29,8 @@ extern unsigned short* gm_CityEntity;
 #define TRANSPORT_INTERIOR_BUILDING (d2_InteriorBuilding)
 #define TRANSPORT_ACTIVE_TOWN (gm_ActiveTownIndex)
 #define TRANSPORT_CITY_ENTITY (gm_CityEntity)
-#define TRANSPORT_SNOW_EFFECT (d3_SnowEffect)
-#define TRANSPORT_RAIN_EFFECT (d3_RainEffect)
+#define TRANSPORT_SNOW_EFFECT ((int*) gm_HourlyWeatherSlots.snow_effect)
+#define TRANSPORT_RAIN_EFFECT ((int*) gm_HourlyWeatherSlots.rain_effect)
 #define TRANSPORT_BASE_CHANCE (100.0f)
 #define TRANSPORT_SNOW_PENALTY (15.0f)
 #define TRANSPORT_RAIN_PENALTY (10.0f)
@@ -58,8 +56,6 @@ extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned short* gm_CityEntity;
-extern int* d3_SnowEffect;
-extern int* d3_RainEffect;
 
 char* gm_StartFilteredEntitySearch(int, ...);
 OBJECT_INSTANCE* gm_FindRecordById(int);
@@ -93,6 +89,7 @@ int gm_IsGebaeudeOpen(char*, int, int);
 
 #define TOWN_INDEX (*(char*) &q)
 
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* ADDRESS: GOLDTL 0x0055ea30 */
 /* ADDRESS: GOLDDETL 0x00544c40 */
 /* ADDRESS: GOLD 0x00556850 */

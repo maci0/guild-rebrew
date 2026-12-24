@@ -32,7 +32,7 @@ extern char g_770b84[];
 extern unsigned short g_6f25b8;
 extern int g_6f2448;
 extern int g_633444;
-extern float g_5ecedc;
+static const float g_5ecedc = 0.023809524f;
 
 extern char* gm_LookupEntityRecordById(int);
 extern int ch_StartMovement(int, int, int, char*, int, char*);

@@ -24,7 +24,6 @@ extern void* cut_ActiveBattleContext;
 extern char cut_ParticipantSlots[];
 extern int cut_ActivePlayerEntity;
 extern int cut_CombatActive;
-extern float flt_1_25;
 
 int gm_RandomMod(int);
 unsigned char d3sm_3D2SuperMap(int, int, int*, int*, int*);
@@ -135,7 +134,7 @@ melee:
 		ev.amount = 0;
 	}
 	if (target_or_actor_building != 0 && gm_HasActiveSpecialObject(target_or_actor_building, 0x2b9)) {
-		ev.amount = (ev.amount * flt_1_25);
+		ev.amount = (ev.amount * 1.25f);
 	}
 	ev.done = 1;
 	ev.hit = hit;

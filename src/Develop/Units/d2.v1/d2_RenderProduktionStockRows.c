@@ -31,7 +31,6 @@ int gm_GetSeason(int*);
 #else
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-extern const double dbl_1_0_alt;
 extern int gm_GameTime;
 
 /* One stock row as produced by gm_CollectBuildingStock. */
@@ -44,8 +43,6 @@ typedef struct Stock {
 	char pada8[0xc];        /* 0xa8 */
 	char* store;            /* 0xb4 */
 } Stock;
-
-extern Panel d2_ProductionPanels[16];
 
 #if defined(REBREW_GOLDDETL)
 #define STOCK_ADDR(tl, de) (de)

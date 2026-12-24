@@ -12,7 +12,7 @@ typedef struct {
 	int rest[15];
 } Desc;
 
-extern int g_14ab080;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -31,5 +31,5 @@ void d2_OpenStraftatAccusePicker(void)
 	d.w = (*(int*) &gm_TargetPersonTypeMask);
 	d.caps = 6;
 	d.h = gm_TargetPersonFilter;
-	d2_OpenTargetPicker(&d, g_14ab080, 0, d2_RunStraftatAccuseDialog);
+	d2_OpenTargetPicker(&d, (int) txt_TextEntries[5976], 0, d2_RunStraftatAccuseDialog);
 }

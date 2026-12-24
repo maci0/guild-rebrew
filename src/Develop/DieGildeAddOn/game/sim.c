@@ -505,9 +505,11 @@ int gm_CheckEntityAgeLimit(int index)
 }
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004ffff0 */
+/* ADDRESS: GOLD 0x004fd820 */
 /* ADDRESS: GOLDDETL 0x004eba00 */
+/* ADDRESS: GOLDDE 0x004fd820 */
 char* gm_FindAvailableResidence(int unused, int nearEntity)
 {
 	char* candidate_building;
@@ -1160,13 +1162,7 @@ void gm_CollectPopulationStats(void)
 	int slot_index;
 	int idx;
 	float* max_health_cursor;
-#if defined(REBREW_GOLDDETL)
 	const int entityTableEnd = ((int) g_entity_base);
-#elif defined(REBREW_GOLD)
-	const int entityTableEnd = ((int) g_entity_base);
-#else
-	const int entityTableEnd = ((int) g_entity_base);
-#endif
 
 	entity_record = gm_EntitySlotTable;
 	memset(gm_SimCityStatsRecord, 0, 0x68);
@@ -1458,6 +1454,9 @@ float gm_CalcActionCompletionTime(int entity_slot_index, int* completion_time)
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 /* clang-format on */
 extern int d2_DependencyDiagramFormId;
+#if defined(REBREW_GOLD)
+extern D2_FORM_RECORD d2_Forms[];
+#endif
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_dependency_node.h" /* NOLINT(readability-duplicate-include): no second copy in this file; the check misreports the first include after declarations. */
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -1490,14 +1489,10 @@ int d2_AddElementToWindow(int, int, int, int);
 int d2_CloseWindow(int);
 int io_AppendText(char*, ...);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4f9bc0: addresses read from its body (D18) */
 #define ADDR_1038150 ((int) d2_Forms + 0x10)
-#define ITEM_STRIDE 0x2bc
-#elif defined(REBREW_GOLD)
-#define ADDR_1038150 0xfb1030
+#if defined(REBREW_GOLD)
 #define ITEM_STRIDE 0x2ac
 #else
-#define ADDR_1038150 0x1038150
 #define ITEM_STRIDE 0x2bc
 #endif
 #if defined(REBREW_GOLD)

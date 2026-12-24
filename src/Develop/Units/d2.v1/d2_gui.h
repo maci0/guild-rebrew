@@ -279,8 +279,8 @@ int CountDisplayCounters(void);
 extern int CursorOsBypass;
 extern short CursorY1;
 void ResetDisplayCounters(void);
-extern unsigned char _dpad_6a2938[224];
-extern unsigned char _dpad_6a2a88[224];
+extern unsigned char d3_DayLightVectors[224];
+extern unsigned char d3_NightLightVectors[224];
 void d2_AcceptLoanOffer(char* building, char* offer);
 void d2_AddCouncilSeatMarker(int a1, void* ctx);
 int d2_AddMainMenuButton(int a1, int a2, int a3);
@@ -301,6 +301,7 @@ void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 int d2_AllocGuiElement(void);
 int d2_AllocHudRectSlot(int a, int b, int c, int d, int e);
 int d2_AllocateElement(void);
+/* Text table names below are unused. Their number decides operand order in d2_CreateTutorialChapter2. */
 extern int d2_AlternLassenTitleTextId;
 void d2_FormatCityScrollEntryText(int arg, int textBuf);
 void d2_AppendPendingPlayerNames(unsigned char* ctx);

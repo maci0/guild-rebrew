@@ -41,7 +41,7 @@ extern char* lpObjektePROT;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
 /* clang-format on */
-extern int d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void* gm_QueryEntities(int, int, int, ...);
 void d2_SelectFont(int);
@@ -94,7 +94,7 @@ void d2_DrawBuildingItemLabels(void)
 				0xa0,
 				0x60,
 				d2_ScreenSurface,
-				((WareName*) d2_ObjektNameTable)[u->slot].name,
+				((WareName*) &txt_TextEntries[TXT_OBJEKT_NAMES])[u->slot].name,
 				0x28
 			);
 			d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
@@ -105,7 +105,7 @@ void d2_DrawBuildingItemLabels(void)
 				0xa0,
 				0x60,
 				d2_ScreenSurface,
-				((WareName*) d2_ObjektNameTable)[u->slot].name,
+				((WareName*) &txt_TextEntries[TXT_OBJEKT_NAMES])[u->slot].name,
 				0x28
 			);
 #endif
@@ -129,7 +129,7 @@ void d2_DrawBuildingItemLabels(void)
 				0xa0,
 				0x60,
 				d2_ScreenSurface,
-				((WareName*) d2_ObjektNameTable)[u->slot].name,
+				((WareName*) &txt_TextEntries[TXT_OBJEKT_NAMES])[u->slot].name,
 				0x28
 			);
 			d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
@@ -140,7 +140,7 @@ void d2_DrawBuildingItemLabels(void)
 				0xa0,
 				0x60,
 				d2_ScreenSurface,
-				((WareName*) d2_ObjektNameTable)[u->slot].name,
+				((WareName*) &txt_TextEntries[TXT_OBJEKT_NAMES])[u->slot].name,
 				0x28
 			);
 #endif

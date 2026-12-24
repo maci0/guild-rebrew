@@ -4,7 +4,7 @@
 
 #include <string.h>
 extern pos14_7f4c00 gm_GameTime;
-extern float g_662a94;
+static const float g_662a94 = -1.0f;
 extern float flt_0_0;
 extern char gm_SlotTableKindView[];
 extern char gm_EntityIdField[];

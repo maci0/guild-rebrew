@@ -3,6 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 #include "Develop/client_types.h"
+extern int dd_SurfacePitchPixels;
 /* clang-format on */
 
 typedef struct {
@@ -30,7 +31,7 @@ void d2_StepFadeOverlay(FadeOverlay* s)
 	s->step += 8;
 	if (s->step <= 0xff) {
 		d2_SetBlitParams(
-			(short*) *(int*) (d2_ScreenSurface + 0x1c) + s->y * *(int*) 0x14661a0 + s->x,
+			(short*) *(int*) (d2_ScreenSurface + 0x1c) + s->y * *(int*) &dd_SurfacePitchPixels + s->x,
 			s->src,
 			s->buf0,
 			s->w,
@@ -41,7 +42,7 @@ void d2_StepFadeOverlay(FadeOverlay* s)
 	else {
 		for (row = 0; row < s->h; row++) {
 			memcpy(
-				(short*) *(int*) (d2_ScreenSurface + 0x1c) + (s->y + row) * *(int*) 0x14661a0 + s->x,
+				(short*) *(int*) (d2_ScreenSurface + 0x1c) + (s->y + row) * *(int*) &dd_SurfacePitchPixels + s->x,
 				(short*) s->src + row * s->w,
 				s->w * 2
 			);

@@ -19,8 +19,7 @@ typedef struct {
 	char name[0x78];
 } SaveReq;
 
-extern char* g_14ac604;
-extern int g_14ac608;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char ls_SaveSlotIndex;
 extern char str_empty[];
 
@@ -67,11 +66,11 @@ void ls_QuickSave(void)
 
 	if (gm_ClientModeFlags & 4) {
 		if (!(gm_ClientModeFlags & 0x10)) {
-			d2_ShowStatusBanner((char*) g_14ac608);
+			d2_ShowStatusBanner(txt_TextEntries[7354]);
 			return;
 		}
 		if (ls_CanSaveGame() == 0) {
-			d2_ShowStatusBanner((char*) (*(int*) &g_14ac604));
+			d2_ShowStatusBanner((char*) ((int) txt_TextEntries[7353]));
 			return;
 		}
 		memset(&s, 0, sizeof(s));

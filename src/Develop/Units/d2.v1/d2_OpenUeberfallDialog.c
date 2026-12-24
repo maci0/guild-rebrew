@@ -3,11 +3,10 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
-extern char* txt_TextEntries[];
 void d2_InitPlayerBar(char*, int);
 #else
-extern int g_14abd70;
 void d2_InitPlayerBar(char*, int);
 #endif
 
@@ -26,7 +25,7 @@ void d2_OpenUeberfallDialog(char* a)
 		d2_RunCityScrollMapDialog(4, 0, (int) txt_TextEntries[6804], (void*) d2_ConfirmUeberfall, 0);
 #else
 		d2_InitPlayerBar(a, 0);
-		d2_RunCityScrollMapDialog(4, 0, g_14abd70, (void*) d2_ConfirmUeberfall, 0);
+		d2_RunCityScrollMapDialog(4, 0, (int) txt_TextEntries[6804], (void*) d2_ConfirmUeberfall, 0);
 #endif
 		d2_RestoreHudAfterDialog();
 		sv_ClearObjectSelection();

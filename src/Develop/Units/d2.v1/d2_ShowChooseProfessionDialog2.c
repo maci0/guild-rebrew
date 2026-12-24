@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include "Develop/client_types.h"
 
@@ -42,8 +43,6 @@ typedef struct ProfessionLayoutView {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
-
-extern char* g_143a97c[];
 
 int d2_LoadForm(int x, int y, char* form_name);
 int d2_SetForm(int form_index, int window_index);
@@ -98,7 +97,7 @@ int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 		);
 		PROFESSION_SHOWN = 1;
 		PROFESSION_FLAGS = 3;
-		text_src = g_143a97c[item_number - 1];
+		text_src = txt_TextEntries[495 + item_number - 1];
 		text_dest = PROFESSION_TEXT;
 		do {
 			text_byte = *text_src++;
@@ -314,10 +313,9 @@ typedef struct ProfessionLayoutView {
 } ProfessionLayoutView;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-extern char* g_14a5adc[15];
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 int d2_LoadForm(int x, int y, char* form_name);
 void d2_CenterDialogWindows(int form_index);
 int d2_SetForm(int form_index, int window_index);
@@ -372,7 +370,7 @@ int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 		);
 		PROFESSION_SHOWN = 1;
 		PROFESSION_FLAGS = 3;
-		text_src = g_14a5adc[item_number - 1];
+		text_src = txt_TextEntries[495 + item_number - 1];
 		text_dest = PROFESSION_TEXT;
 		do {
 			text_byte = *text_src++;

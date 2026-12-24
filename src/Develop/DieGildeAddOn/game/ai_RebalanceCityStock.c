@@ -28,7 +28,6 @@ extern short g_7f4c0c;
 extern unsigned char g_773d75;
 extern int g_99ec10;
 extern int g_772620;
-extern double g_664110;
 
 typedef struct {
 	int slot_limit;
@@ -135,7 +134,8 @@ int ai_RebalanceCityStock(void* oArg, void* reqArg)
 
 				m.f5c = 100 - (int) *(unsigned char*) (item + 0x12);
 				cm_SendCopyEntityData((void*) &m);
-			} else {
+			}
+			else {
 				memset(&m, 0, sizeof(m));
 				if (he_CountActiveTradeActions() > ai_GetMaxActiveTradeActions()) {
 					m.skip = 1;
@@ -163,9 +163,7 @@ int ai_RebalanceCityStock(void* oArg, void* reqArg)
 							st.quantities[j],
 							(char*) &((OBJECT_PROTOTYPE*) g_99ec10)[*sp] + 1
 						);
-						for (e = 0, lim = (int) g_100b0c0;
-							 e == 0 && lim < (int) &g_100d0c0;
-							 lim += 0x40) {
+						for (e = 0, lim = (int) g_100b0c0; e == 0 && lim < (int) &g_100d0c0; lim += 0x40) {
 							if (*(int*) lim == *sp) {
 								e = (char*) lim;
 							}
@@ -223,7 +221,8 @@ int ai_RebalanceCityStock(void* oArg, void* reqArg)
 					0
 				);
 				if (amt < g_100d10c) {
-				} else {
+				}
+				else {
 					amt = g_100d10c;
 				}
 				sum = g_100d0c0;
@@ -293,7 +292,7 @@ int ai_RebalanceCityStock(void* oArg, void* reqArg)
 						continue;
 					}
 					lim = gm_GetStorageSlotCapacity((char*) q, *(int*) e);
-					g =(char*) *(int*) (e + 8);
+					g = (char*) *(int*) (e + 8);
 					if (g == 0) {
 						continue;
 					}
@@ -325,10 +324,11 @@ int ai_RebalanceCityStock(void* oArg, void* reqArg)
 							-1,
 							*(int*) (g_7f4ca4 + *(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c),
 							g_773d75,
-							((double) want * g_664110)
+							((double) want * 1.03)
 						);
 						cm_SendTraceEnd((int) "Fernh\xe4ndler");
-					} else if (sum > want * 2) {
+					}
+					else if (sum > want * 2) {
 						want = sum - (want * 9) / 8;
 						cm_SendLogAction((int) "Fernh\xe4ndler");
 						cm_RequestMoveCredits(
@@ -341,7 +341,7 @@ int ai_RebalanceCityStock(void* oArg, void* reqArg)
 							-1,
 							*(int*) (g_7f4ca4 + *(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c),
 							j,
-							((double) want * g_664110)
+							((double) want * 1.03)
 						);
 						cm_SendTraceEnd((int) "Fernh\xe4ndler");
 					}

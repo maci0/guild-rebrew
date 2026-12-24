@@ -16,8 +16,7 @@ typedef struct {
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-extern int g_14b5bc0;
-extern char* g_14b5bc8;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char str_empty[];
 
 void d2_ShowModalMessageBox(int, int);
@@ -37,7 +36,7 @@ void d2_SelectPlauschTarget(void)
 	int n;
 
 	if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc) & 0x20000) {
-		d2_ShowModalMessageBox(g_14b5bc0, 4);
+		d2_ShowModalMessageBox((int) txt_TextEntries[16936], 4);
 		return;
 	}
 	if (d2_CheckActionBlocker(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), 1)) {
@@ -83,7 +82,7 @@ void d2_SelectPlauschTarget(void)
 		req.a = 1;
 		req.size = 0x400;
 		req.kind = 6;
-		d2_OpenTargetPicker(&req, g_14b5bc8, str_empty, d2_ShowSchneidereiPlauschDialog);
+		d2_OpenTargetPicker(&req, txt_TextEntries[16938], str_empty, d2_ShowSchneidereiPlauschDialog);
 	}
 	d3_EndCameraAndUiMode();
 }

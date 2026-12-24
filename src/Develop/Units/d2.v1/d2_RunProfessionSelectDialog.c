@@ -11,14 +11,13 @@ extern int d2_WindowVerticalMetricsView[1];
 #define PROFESSION_STAT_FORMAT (((int) txt_TextEntries + 0x74e4))
 #define PROFESSION_CALLBACK (((int) d2_RunProfessionSelectDialog))
 #define PROFESSION_ENTITY_TABLE (gm_EntitySlotTable)
-#define PROFESSION_ICON_TABLE ((unsigned int*) g_14a5adc)
+#define PROFESSION_ICON_TABLE ((unsigned int*) &txt_TextEntries[495])
 #endif
 
 /* clang-format off */
 #include <stdio.h>
 /* clang-format on */
 /* Declared ahead of game_data.h: after it, GOLDTL swaps two loads at +0xe6. */
-extern char* g_14a5adc[15];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

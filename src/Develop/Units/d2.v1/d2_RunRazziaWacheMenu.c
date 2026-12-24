@@ -2,10 +2,7 @@ extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_14ad118;
-extern int g_14ad160;
-extern int g_14ad140;
-extern int g_14a5554;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -34,12 +31,12 @@ void d2_RunRazziaWacheMenu(int building)
 	if (main_RunFrameLoop((void*) d2_RunRazziaWacheMenu, 0x67fff) != 0) {
 		do {
 			if (d2_SelectedEntityUiFlags & 0x200) {
-				a = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-				b = RegisterStatusText("contact_AUSRUESTEN", g_14ad118, 0xd);
-				c = RegisterStatusText("contact_RAZZIA", g_14ad160, 0x16);
-				d = RegisterStatusText("contact_GEBAEUDE_AUSSPIONIEREN", g_14ad140, 0x17);
-				e = RegisterStatusText("ub_INFORMATIONSPERGAMENT", g_14a5554, 0xc);
-				f = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
+				a = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+				b = RegisterStatusText("contact_AUSRUESTEN", (int) txt_TextEntries[8062], 0xd);
+				c = RegisterStatusText("contact_RAZZIA", (int) txt_TextEntries[8080], 0x16);
+				d = RegisterStatusText("contact_GEBAEUDE_AUSSPIONIEREN", (int) txt_TextEntries[8072], 0x17);
+				e = RegisterStatusText("ub_INFORMATIONSPERGAMENT", (int) txt_TextEntries[141], 0xc);
+				f = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
 			}
 			if (sv_ClickedObjekt != 0 && (d2_SelectedEntityUiFlags & 0x200)) {
 				if (sv_ClickedObjekt == a) {

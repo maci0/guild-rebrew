@@ -101,8 +101,8 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 		horizontal *= self->horizontalCellSize.f32;
 		horizontal += horizontal;
 		vertical_squared = vertical * vertical;
-		row = 0;
 		for (y = 0; y < width; ++y) {
+			row = y * width;
 			previous = heights + ((y - 1) & (width - 1)) * width;
 			next = heights + ((y + 1) & (width - 1)) * width;
 			for (x = 0; x < width; ++x) {
@@ -123,7 +123,6 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 					mask[row + x] |= (unsigned char) ((unsigned int) channel > 127 ? 127 : channel);
 				}
 			}
-			row += width;
 		}
 	}
 	else {

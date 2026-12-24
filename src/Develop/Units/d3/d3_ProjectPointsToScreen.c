@@ -2,7 +2,6 @@ extern float d3_ReflectionPlaneNormalX;
 extern float d3_ReflectionPlaneNormalZ;
 extern float d3_ReflectionPlaneNormalY;
 extern float d3_ReflectionPlaneOffset;
-extern float d3_ReflectionDistanceScale;
 extern float d3_ProjectionDist;
 extern float d3_ViewportCenterX;
 extern float d3_ProjectionScaleY;
@@ -21,7 +20,7 @@ void d3_ProjectPointsToScreen(float* points, int count)
 	do {
 		reflectionDistance = (d3_ReflectionPlaneNormalY * points[1] + d3_ReflectionPlaneNormalZ * points[2] +
 							  d3_ReflectionPlaneNormalX * points[0] - d3_ReflectionPlaneOffset) *
-							 d3_ReflectionDistanceScale;
+							 -2.0f;
 		points[0] = d3_ReflectionPlaneNormalX * reflectionDistance + points[0];
 		points[1] = d3_ReflectionPlaneNormalY * reflectionDistance + points[1];
 		points[2] = d3_ReflectionPlaneNormalZ * reflectionDistance + points[2];

@@ -58,17 +58,16 @@ int d2_LoadBmpToSurface(char* name, Surface* s)
 			h = bi.height;
 			rev = h >= 0;
 			bi.height = abs(h);
-			buf = (unsigned char*) m_alloc(abs(bi.height) * bi.width * 3, "tmp");
 			i = 0;
-			row = bi.width * 3;
+			buf = (unsigned char*) m_alloc(abs(bi.height) * bi.width * 3, "tmp");
 			if (bi.height > 0) {
-				align = row & 3;
+				align = (bi.width * 3) & 3;
 				do {
 					if (!rev) {
-						fread(buf + i * row, 1, row, f);
+						fread(buf + i * (bi.width * 3), 1, (bi.width * 3), f);
 					}
 					else {
-						fread(buf + (bi.height - i - 1) * row, 1, row, f);
+						fread(buf + (bi.height - i - 1) * (bi.width * 3), 1, (bi.width * 3), f);
 					}
 					if (align != 0) {
 						fseek(f, 4 - align, 1);

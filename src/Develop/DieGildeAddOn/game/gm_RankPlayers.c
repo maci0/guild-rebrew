@@ -19,8 +19,8 @@ int gm_CalcPersonWealth(unsigned short);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int sprintf(char*, const char*, ...);
 
-#define ADDR_7F4CA2 0x770b82
-#define ADDR_85A0A2 0x7d5f82
+#define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
+#define ADDR_85A0A2 ((int) gm_EntitySlotTable + 0x65402)
 #define ADDR_7F4D20 ((int) gm_EntitySlotTable + 0x80)
 #define ADDR_7F4CAD ((int) gm_EntitySlotTable + 0xd)
 #define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
@@ -155,21 +155,12 @@ int gm_CalcPersonWealth(unsigned short);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int sprintf(char*, const char*, ...);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4f4350: addresses read from its body (D18) */
-#define ADDR_7F4CA2 0x79cd42
-#define ADDR_85A0A2 0x802142
+#define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
+#define ADDR_85A0A2 ((int) gm_EntitySlotTable + 0x65402)
 #define ADDR_7F4D20 ((int) gm_EntitySlotTable + 0x80)
 #define ADDR_7F4CAD ((int) gm_EntitySlotTable + 0xd)
 #define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
 #define ADDR_7F4E09 ((int) gm_EntitySlotTable + 0x169)
-#else
-#define ADDR_7F4CA2 0x7f4ca2
-#define ADDR_85A0A2 0x85a0a2
-#define ADDR_7F4D20 ((int) gm_EntitySlotTable + 0x80)
-#define ADDR_7F4CAD ((int) gm_EntitySlotTable + 0xd)
-#define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
-#define ADDR_7F4E09 ((int) gm_EntitySlotTable + 0x169)
-#endif
 /* ADDRESS: GOLDTL 0x005091d0 */
 /* ADDRESS: GOLDDETL 0x004f4350 */
 void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)

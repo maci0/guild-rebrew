@@ -15,7 +15,6 @@
 #include <time.h>
 
 int ai_TrackedGoodPlanCounts[1] = {0};
-char* ai_TrackedGoodPlanEntries = 0;
 int cm_NextActionChainId = 0;
 int cm_NextCrimeId = 0;
 int cut_CmdEntryTable[1] = {0};
@@ -24,12 +23,7 @@ int cut_ServerNextCutsceneId = 0;
 int g_146358c = 0;
 int g_1464fc0 = 0;
 char* g_14a5450[1] = {0};
-char* g_14a5ad8[1] = {0};
 int g_14ac5ec = 0;
-int* g_5eb1b0 = 0;
-int* g_5eb1bc = 0;
-int* g_5eb1c8 = 0;
-int* g_5eb1cc = 0;
 int g_631064 = 0;
 unsigned char g_631221 = 0;
 int g_92cac0 = 0;
@@ -41,6 +35,7 @@ char g_gap_10035410[28] = {0};
 int g_recv_game_buffer = 0;
 int g_save_info[2] = {0};
 char g_saved_dynasty_field[1] = {0};
+int gm_CachedCannonBuildingId = 0;
 float gm_ChildBaselineDecayWeight = 0;
 int gm_DefaultBuildingItems[1] = {0};
 char gm_DynastyInitialAttributeBase[1] = {0};
@@ -58,25 +53,6 @@ unsigned int gm_MarketSeedDst = 0;
 unsigned int gm_MarketSeedSrc = 0;
 char gm_ObjektNr2MinimalHersteller[1] = {0};
 float gv_WorkerStatSeedStep = 0;
-int imp_AIL_close_stream = 0;
-int imp_AIL_digital_handle_release = 0;
-int imp_AIL_last_error = 0;
-int imp_AIL_open_stream = 0;
-int imp_AIL_release_sample_handle = 0;
-int imp_AIL_sample_status = 0;
-int imp_AIL_set_digital_master_volume = 0;
-int imp_AIL_set_preference = 0;
-int imp_AIL_stream_status = 0;
-int* imp_RegSetValueExA = 0;
-void* imp_SetFocus = 0;
-int* imp_SystemParametersInfoA = 0;
-void* imp_WSACleanup = 0;
-int* imp_WSAGetLastError = 0;
-int* imp_closesocket = 0;
-int* imp_recv = 0;
-int* imp_sendto = 0;
-void* imp_shutdown = 0;
-unsigned int* imp_timeGetTime = 0;
 char* io_DirectivePrefixB[1] = {0};
 char* io_DirectivePrefixE[1] = {0};
 char* io_DirectivePrefixU[1] = {0};
@@ -141,11 +117,6 @@ void __cdecl io_ClearInputButtonFlags(unsigned char mask)
 #include "Develop/Units/m_alloc/group_node.h"
 
 /* Function stubs */
-int __stdcall DirectDrawEnumerateExA(int a, int b, int c)
-{
-	return 0;
-}
-
 int __cdecl ai_RunBetriebUpgraden(void)
 {
 	return 0;
@@ -186,10 +157,6 @@ int __cdecl am_StartBuyObjektAP(void)
 	return 0;
 }
 
-void __cdecl cm_InitCommandQueuePool(void)
-{
-}
-
 int __cdecl d2_RunChooseMissionDialog(void)
 {
 	return 0;
@@ -200,6 +167,10 @@ void __cdecl d3_SetExteriorLightingDefaults(void)
 }
 
 void __cdecl d3_SetInteriorLightingDefaults(void)
+{
+}
+
+void __cdecl he_RunCourtship(char* e)
 {
 }
 

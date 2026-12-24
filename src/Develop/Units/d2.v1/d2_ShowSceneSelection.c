@@ -33,15 +33,13 @@ typedef struct Element {
 extern int g_62aa7c;
 extern int g_62aa80;
 extern int g_62aa84;
-extern int g_62aa88, d2_CurrentWindowId, g_6f5e00, g_6f5ea0;
-extern int g_144abe8;
-extern int g_144abec;
-extern int g_144abf0;
+extern int d2_NetLobbyForm, d2_CurrentWindowId, g_6f5e00, g_6f5ea0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int g_9364dc;
 extern char* d2_Controls;
 extern int* g_6f267c;
 extern int g_6f5e2c;
-extern char g_602548[], g_62aab4[];
+extern char str_dollar_C[], g_62aab4[];
 extern unsigned char g_6f5e30;
 extern unsigned char g_6f5e2b;
 extern unsigned char g_6f5e31;
@@ -49,12 +47,6 @@ extern char g_6f5e32[];
 extern char g_6f5e42[];
 extern char g_62359c[];
 extern char g_62aaac[];
-extern char *g_143a614, *g_143a63c, *g_144abf4;
-extern char* g_143a7fc[];
-extern char* g_143a680[];
-extern char* g_143b3d8[];
-extern char* g_144abe0;
-extern char* g_144abe4;
 extern int g_6f5e80[8];
 extern SceneEntry* g_6f5e78;
 
@@ -72,10 +64,10 @@ char* strcat(char* dest, const char* src);
 /* ADDRESS: GOLDDE 0x0058a940 */
 void d2_ShowPlayerSelectionForm(void)
 {
-	d2_SetForm(g_62aa88, 4);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, &g_62aa7c, 2, g_144abe8, g_144abec);
-	d2_SetForm(g_62aa88, 8);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, &g_62aa84, 1, g_144abf0);
+	d2_SetForm(d2_NetLobbyForm, 4);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, &g_62aa7c, 2, (int) txt_TextEntries[17034], (int) txt_TextEntries[17035]);
+	d2_SetForm(d2_NetLobbyForm, 8);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, &g_62aa84, 1, (int) txt_TextEntries[17036]);
 	if (g_9364dc == 0x7f) {
 		*(int*) ((char*) ((int*) d2_Controls) + g_62aa80 * 748 + 0x3c) = 1;
 	}
@@ -98,12 +90,12 @@ void d2_ShowSceneSelectionInfo(void)
 		g_6f5e2c = scene->image;
 	}
 
-	d2_SetForm(g_62aa88, 3);
-	io_AppendText(g_602548);
+	d2_SetForm(d2_NetLobbyForm, 3);
+	io_AppendText(str_dollar_C);
 	element = d2_AddElementToWindow(5, 10, g_6f5e2c + 0x59a, d2_CurrentWindowId);
 	x = ((WindowElement*) d2_Controls)[element].width + 15;
 
-	value = g_6f5e30 == 0 ? g_143a614 : g_143a63c;
+	value = g_6f5e30 == 0 ? txt_TextEntries[277] : txt_TextEntries[287];
 	sprintf(text, g_62359c, value, g_6f5e32, g_6f5e42);
 	element = d2_ShowTxt(x, 10, text, d2_CurrentWindowId);
 	y = 10;
@@ -111,15 +103,15 @@ void d2_ShowSceneSelectionInfo(void)
 	y += lineHeight;
 
 	if (g_6f5e30 == 1) {
-		value = g_143a7fc[g_6f5e2b];
+		value = txt_TextEntries[399 + g_6f5e2b];
 	}
 	else {
-		value = g_143a680[g_6f5e2b];
+		value = txt_TextEntries[304 + g_6f5e2b];
 	}
 
-	sprintf(text, g_62aaac, g_144abe0, value);
+	sprintf(text, g_62aaac, txt_TextEntries[17032], value);
 	d2_ShowTxt(x, y, text, d2_CurrentWindowId);
-	sprintf(text, g_62aaac, g_144abe4, g_143b3d8[g_6f5e31]);
+	sprintf(text, g_62aaac, txt_TextEntries[17033], txt_TextEntries[1158 + g_6f5e31]);
 	y += lineHeight;
 	d2_ShowTxt(x, y, text, d2_CurrentWindowId);
 }
@@ -135,17 +127,17 @@ void d2_ShowScenePlayerList(void)
 	int index;
 	char* label;
 
-	d2_SetForm(g_62aa88, 1);
-	io_AppendText(g_602548);
+	d2_SetForm(d2_NetLobbyForm, 1);
+	io_AppendText(str_dollar_C);
 	i = 0;
 	do {
 		player = (Player*) d3_GetSceneEntry(g_6f267c[i + 1]);
 		if (player != 0) {
 			index = d2_AddElementToWindow(5, y, player->icon + 0x59a, d2_CurrentWindowId);
-			label = player->flag == 0 ? g_143a614 : g_143a63c;
+			label = player->flag == 0 ? txt_TextEntries[277] : txt_TextEntries[287];
 			sprintf(text, g_62aab4, label, player->first, player->second);
 			if (player->suffix != 0) {
-				strcat(text, g_144abf4);
+				strcat(text, txt_TextEntries[17037]);
 			}
 			d2_ShowTxt(((Element*) d2_Controls)[index].x + 10, y, text, d2_CurrentWindowId);
 			y += ((Element*) d2_Controls)[index].height + 5;

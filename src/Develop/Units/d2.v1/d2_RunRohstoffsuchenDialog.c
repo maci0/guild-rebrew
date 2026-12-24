@@ -7,12 +7,11 @@ extern char* lpGebaeudePROT;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern int g_14b556c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int main_LoopFlags;
 extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern char str_fmt_s[];
-extern int d2_ObjektNameTable[];
 extern int d2_WindowMetricsView[1];
 extern char gm_EntityIdField[];
 extern int gm_GameTime;
@@ -146,7 +145,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		((D2_CONTROL_TL*) d2_Controls)[h].value_1dc = 100;
 		((D2_CONTROL_TL*) d2_Controls)[h].value_1e0 = 0x10;
 		((D2_CONTROL_TL*) d2_Controls)[h].font = 0x54;
-		d2_SetControlText(h, *(int*) ((char*) d2_ObjektNameTable + ids[count] * 8));
+		d2_SetControlText(h, *(int*) ((char*) &txt_TextEntries[TXT_OBJEKT_NAMES] + ids[count] * 8));
 		handles[count] = h;
 		d2_SetElementEnabled(h, 1);
 	}
@@ -250,7 +249,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 					sv_ClearObjectSelection();
 				}
 				else {
-					d2_ShowModalMessageBox(g_14b556c, 4);
+					d2_ShowModalMessageBox((int) txt_TextEntries[16531], 4);
 					sv_ClearObjectSelection();
 				}
 			}

@@ -4,7 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
-extern char* g_14a9a44;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char str_empty[];
 
 char* gm_LookupEntityRecordById(int);
@@ -29,7 +29,7 @@ int cut_NotifyHinrichtung(char* x)
 		}
 		if (a[2] == 6 || a[2] == 7) {
 			io_FormatTextBuffer(buf, 0x11c5);
-			strcat(buf, g_14a9a44);
+			strcat(buf, txt_TextEntries[4553]);
 			he_SendCmdMessage(a, x, buf, str_empty);
 		}
 		io_FormatTextBuffer(buf, 0x11c8, ((ENTITY_SLOT*) a)->entity_index.u16);

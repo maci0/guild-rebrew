@@ -1,14 +1,11 @@
-#ifdef REBREW_GOLD
-#define VA_7E46C0 0x760640
-#define VA_7E5FC0 0x761f40
-#else
-#define VA_7E46C0 0x7e46c0
-#define VA_7E5FC0 0x7e5fc0
-#endif
+#include "Develop/client_types.h"
+extern s_7e46c0 d2_StatusTextObjectCache[32];
+#define VA_7E46C0 ((int) d2_StatusTextObjectCache)
+#define VA_7E5FC0 ((int) &d2_StatusTextObjectCache + 0x1900)
 
 #if defined(REBREW_GOLDDETL)
-#define SCENE_OBJECT_CACHE 0x78c800
-#define SCENE_OBJECT_CACHE_END 0x78e100
+#define SCENE_OBJECT_CACHE ((int) d2_StatusTextObjectCache)
+#define SCENE_OBJECT_CACHE_END ((int) &d2_StatusTextObjectCache + 0x1900)
 #else
 #define SCENE_OBJECT_CACHE VA_7E46C0
 #define SCENE_OBJECT_CACHE_END VA_7E5FC0

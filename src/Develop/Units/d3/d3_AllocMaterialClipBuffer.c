@@ -61,9 +61,11 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
 	unsigned char* used;
 	float* start;
 	float* end;
+	float* a;
+	float* b;
 	unsigned int outline_count;
-	unsigned int start_edge;
-	unsigned int end_edge;
+	unsigned int first;
+	unsigned int last;
 	unsigned int i;
 	unsigned int k;
 	D3_OUTLINE_VEC direction;
@@ -80,13 +82,53 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
 	outline_count = 0;
 	if (edge_count > 0) {
 		used = tried + edge_count;
-		memset(tried, 0, edge_count * 2);
+		{
+			int fill_size = edge_count * 2;
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (tried);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, tried       ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail1  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		used[0] = 1;
 		tried[0] = 1;
 		start = edges[0];
 		end = edges[1];
-		start_edge = 0;
-		end_edge = 0;
+		last = 0;
+		first = 0;
 		direction.x = end[0] - start[0];
 		direction.y = end[1] - start[1];
 		direction.z = end[2] - start[2];
@@ -94,9 +136,11 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
 		do {
 			for (i = 0; i < edge_count; i += 2) {
 				if (tried[i] == 0 && edges[i] == end) {
-					v.x = edges[i][0] - edges[i + 1][0];
-					v.y = edges[i][1] - edges[i + 1][1];
-					v.z = edges[i][2] - edges[i + 1][2];
+					a = edges[i];
+					b = edges[i + 1];
+					v.x = a[0] - b[0];
+					v.y = a[1] - b[1];
+					v.z = a[2] - b[2];
 					d3_NormalizeVector(&v.x);
 					reversed.x = -v.x;
 					reversed.y = -v.y;
@@ -104,16 +148,18 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
 					if (CompareVector3WithinTolerance(&direction.x, &v.x, 0.001f) ||
 						CompareVector3WithinTolerance(&direction.x, &reversed.x, 0.001f)) {
 						tried[i] = 1;
-						used[end_edge] = 1;
-						end_edge = i;
+						used[last] = 1;
+						last = i;
 						end = edges[i + 1];
 						break;
 					}
 				}
 				if (tried[i] == 0 && edges[i + 1] == start) {
-					v.x = edges[i + 1][0] - edges[i][0];
-					v.y = edges[i + 1][1] - edges[i][1];
-					v.z = edges[i + 1][2] - edges[i][2];
+					a = edges[i + 1];
+					b = edges[i];
+					v.x = a[0] - b[0];
+					v.y = a[1] - b[1];
+					v.z = a[2] - b[2];
 					d3_NormalizeVector(&v.x);
 					reversed.x = -v.x;
 					reversed.y = -v.y;
@@ -121,8 +167,8 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
 					if (CompareVector3WithinTolerance(&direction.x, &v.x, 0.001f) ||
 						CompareVector3WithinTolerance(&direction.x, &reversed.x, 0.001f)) {
 						tried[i] = 1;
-						used[start_edge] = 1;
-						start_edge = i;
+						used[first] = 1;
+						first = i;
 						start = edges[i];
 						break;
 					}
@@ -132,7 +178,7 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
 				continue;
 			}
 			for (k = 0; k < outline_count; k += 2) {
-				if ((outline[k] == start && outline[k + 1] == end) || (outline[k + 1] == start && outline[k] == end)) {
+				if ((outline[k] == start && outline[k + 1] == end) || (outline[k] == end && outline[k + 1] == start)) {
 					break;
 				}
 			}
@@ -140,25 +186,59 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
 				outline[outline_count++] = start;
 				outline[outline_count++] = end;
 			}
+			start = 0;
 			for (k = 0; k < edge_count; k += 2) {
 				if (used[k] == 0) {
+#ifdef NOASM
+					{
+						char* fill_dst_ = (char*) (tried);
+						int fill_len_ = (int) (edge_count);
+
+						while (fill_len_-- > 0) {
+							*fill_dst_++ = 0;
+						}
+					}
+#else
+					/* Block fill: zero (or, for the value variant, fill with the low byte
+					 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+					 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+					 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+					 * it sees used. Asm because the original likely used an inline asm
+					 * fill macro, and no MSVC 6 memset spelling emits this sequence
+					 * (docs/handwritten-asm.md). */
+					/* clang-format off */
+					__asm {
+						mov edi, tried       ; edi = destination
+						mov ebx, edge_count  ; ebx = byte count
+						xor eax, eax         ; fill value 0
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short FillTail2  ; too short for the aligned path: do it all bytewise
+						rep stosb            ; fill one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep stosd            ; fill four bytes at a time
+					FillTail2:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep stosb            ; fill one byte at a time
+					}
+					/* clang-format on */
+#endif
+					first = k;
+					last = k;
+					used[k] = 1;
+					tried[k] = 1;
+					end = edges[k + 1];
+					start = edges[k];
+					direction.x = end[0] - start[0];
+					direction.y = end[1] - start[1];
+					direction.z = end[2] - start[2];
+					d3_NormalizeVector(&direction.x);
 					break;
 				}
 			}
-			if (k >= edge_count) {
-				break;
-			}
-			memset(tried, 0, edge_count);
-			start_edge = k;
-			end_edge = k;
-			used[k] = 1;
-			tried[k] = 1;
-			start = edges[k];
-			end = edges[k + 1];
-			direction.x = end[0] - start[0];
-			direction.y = end[1] - start[1];
-			direction.z = end[2] - start[2];
-			d3_NormalizeVector(&direction.x);
 		} while (start != 0);
 	}
 	m_FreeTracked(tried);
@@ -179,7 +259,6 @@ void* d3_AllocMaterialClipBuffer(char* object, char* material)
 	D3_CLIP_FACE* face;
 	D3_CLIP_FACE** faces;
 	float** points;
-	float** unique;
 	float** outline;
 	D3_CLIP_PLANE_SET* frustum;
 	D3_CLIP_PLANE_SET* set;
@@ -214,21 +293,21 @@ void* d3_AllocMaterialClipBuffer(char* object, char* material)
 		return 0;
 	}
 	faces = m_alloc(visible_count * sizeof(*faces), "d3_mir:CrClippingPolys");
-	face = *(D3_CLIP_FACE**) (mesh + 4);
 	visible_count = 0;
+	face = *(D3_CLIP_FACE**) (mesh + 4);
 	for (i = 0; i < face_count; i++, face++) {
 		if (face->material == material && (face->flags & 0x80)) {
 			faces[visible_count++] = face;
 		}
 	}
 	points = m_alloc(visible_count * 6 * sizeof(*points), "d3_mir:CrClippingPoints");
-	unique = points + visible_count * 3;
-	clip_mask = 0;
+	outline = points + visible_count * 3;
 	point_count = 0;
+	clip_mask = 0;
 	for (i = 0; i < visible_count; i++) {
-		a = *((unsigned char*) faces[i]->vertices[0] + 0x4c);
-		b = *((unsigned char*) faces[i]->vertices[1] + 0x4c);
 		c = *((unsigned char*) faces[i]->vertices[2] + 0x4c);
+		b = *((unsigned char*) faces[i]->vertices[1] + 0x4c);
+		a = *((unsigned char*) faces[i]->vertices[0] + 0x4c);
 		if (!(a & b & c & 0x3f)) {
 			clip_mask |= (a | b | c) & 0x3f;
 			for (k = 0; k < 3; k++) {
@@ -239,14 +318,15 @@ void* d3_AllocMaterialClipBuffer(char* object, char* material)
 	m_FreeTracked(faces);
 	unique_count = 0;
 	for (i = 0; i < point_count; i++) {
+		float* point = points[i];
+
 		for (k = 0; k < point_count; k++) {
-			if (unique[k] == 0 || unique[k] == points[i] ||
-				CompareVector3WithinTolerance(unique[k], points[i], 0.001f)) {
+			if (outline[k] == 0 || outline[k] == point || CompareVector3WithinTolerance(outline[k], point, 0.001f)) {
 				break;
 			}
 		}
-		if (k < point_count && unique[k] == 0) {
-			unique[k] = points[i];
+		if (k < point_count && outline[k] == 0) {
+			outline[k] = point;
 			unique_count++;
 		}
 	}
@@ -254,7 +334,7 @@ void* d3_AllocMaterialClipBuffer(char* object, char* material)
 		m_FreeTracked(points);
 		return 0;
 	}
-	if (!d3_CreateOutline(unique, unique_count, &outline_count, &outline)) {
+	if (!d3_CreateOutline(outline, unique_count, &outline_count, &outline)) {
 		m_FreeTracked(points);
 		return 0;
 	}
@@ -272,10 +352,53 @@ void* d3_AllocMaterialClipBuffer(char* object, char* material)
 	for (i = 0; i < outline_count; i++) {
 		d3_CalculateTriangleNormal(d3_ZeroVec4, outline[i * 2], outline[i * 2 + 1], &set->planes[i].x);
 		set->planes[i].distance =
-			-(set->planes[i].x * outline[i * 2][0] + outline[i * 2][1] * set->planes[i].y +
-			  outline[i * 2][2] * set->planes[i].z);
+			-(((set->planes[i].y * outline[i * 2][1]) + (set->planes[i].z * outline[i * 2][2])) +
+			  (set->planes[i].x * outline[i * 2][0]));
 	}
 	m_FreeTracked(outline);
-	memcpy(&set->planes[outline_count], frustum->planes, frustum->count * sizeof(D3_CLIP_PLANE));
+	{
+		int copy_size = frustum->count * sizeof(D3_CLIP_PLANE);
+		D3_CLIP_PLANE* copy_from = frustum->planes;
+		D3_CLIP_PLANE* copy_to = &set->planes[outline_count];
+
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (copy_to);
+			const char* copy_src_ = (const char*) (copy_from);
+			int copy_len_ = (int) (copy_size);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+		 * 4-byte destination boundary, then dwords, then the tail. Inputs:
+		 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
+		 * esi and edi; the compiler saves the ebx, esi and edi it sees
+		 * used. Asm because the original likely used an inline asm copy
+		 * macro, and no MSVC 6 memcpy spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, copy_to     ; edi = destination
+			mov esi, copy_from   ; esi = source
+			mov ebx, copy_size   ; ebx = byte count
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short CopyTail1  ; too short for the aligned path: do it all bytewise
+			rep movsb            ; copy one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep movsd            ; copy four bytes at a time
+		CopyTail1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep movsb            ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 	return set;
 }

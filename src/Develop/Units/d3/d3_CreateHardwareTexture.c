@@ -1,4 +1,5 @@
 #include <string.h>
+extern int d3d_UsedTexFormat[20];
 extern unsigned char g_633450;
 
 void* d3_AllocTextureSlot(int c, int* out);
@@ -96,7 +97,7 @@ int* d3_CreateHardwareTexture(
 		p[0x1c] = 0;
 		p[0x14] = -1;
 		p[0x16] = 0;
-		((char*) p)[0x7c] = *(unsigned char*) 0xfe79e8;
+		((char*) p)[0x7c] = *(unsigned char*) ((int) &d3d_UsedTexFormat + 0x28);
 		d3_TextureCount = d3_TextureCount + 1;
 		return p;
 	}

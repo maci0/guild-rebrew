@@ -1,7 +1,6 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
-extern char g_14b54c0[];
-extern char g_14b54c4[];
 extern char g_9a9214[];
 extern char g_9a9218[];
 extern char g_9a921c[];
@@ -86,7 +85,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (a2 + 8 + panel->f_a0 * 4) * 100.0f), 1);
 	d2_SetForm(panel->f_c0, 2);
 	io_AppendText((char*) ((int) &str_dollar_C));
-	rec = d2_ShowTxt(0, 0xf, *(char**) &g_14b54c0, *&d2_CurrentWindowId);
+	rec = d2_ShowTxt(0, 0xf, txt_TextEntries[16488], *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2;
@@ -100,7 +99,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	rec = d2_ShowTxt(
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2,
 		0xf,
-		*(char**) &g_14b54c4,
+		txt_TextEntries[16489],
 		*&d2_CurrentWindowId
 	);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
@@ -135,8 +134,6 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 }
 #else
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
-extern char g_14b54c0[];
-extern char g_14b54c4[];
 extern char g_9a9214[];
 extern char g_9a9218[];
 extern char g_9a921c[];
@@ -220,7 +217,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	d2_SetElementValue(panel->f_c4, 0, 100, (int) (*(float*) (a2 + 8 + panel->f_a0 * 4) * 100.0f), 1);
 	d2_SetForm(panel->f_c0, 2);
 	io_AppendText((char*) ((int) &str_dollar_C));
-	rec = d2_ShowTxt(0, 0xf, *(char**) &g_14b54c0, *&d2_CurrentWindowId);
+	rec = d2_ShowTxt(0, 0xf, txt_TextEntries[16488], *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2;
@@ -234,7 +231,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	rec = d2_ShowTxt(
 		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2,
 		0xf,
-		*(char**) &g_14b54c4,
+		txt_TextEntries[16489],
 		*&d2_CurrentWindowId
 	);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;

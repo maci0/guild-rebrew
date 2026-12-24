@@ -9,7 +9,8 @@ typedef Msg_aed340 CM_EVENT_REQUEST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/net/nt_connection.h"
-extern char cm_MessageBoxText[];
+/* The text follows the request. */
+#define cm_MessageBoxText ((char*) &cm_IncomingPacketData[sizeof(CM_EVENT_REQUEST)])
 
 int d2_IsPrivilegeMessageEnabled(int);
 char* he_CreateEventFromRequest(CM_EVENT_REQUEST*);

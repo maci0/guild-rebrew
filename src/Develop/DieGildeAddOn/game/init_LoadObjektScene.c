@@ -20,7 +20,7 @@ extern char g_fd7ba0[];
 extern float g_5ebba4[];
 extern void* g_1468ae0[];
 extern int g_633738;
-extern char* g_5fb5b0;
+extern char* d3_ActiveScene;
 extern char g_622eec[];
 extern char g_622f00[];
 extern char g_60c3c4[];
@@ -98,8 +98,8 @@ void init_LoadObjektScene(int objectTypeIndex)
 		strupr(path);
 		if (d3_LoadScene(path, 0, progressCallback)) {
 			d3_SelectSceneContext(g_633444, 0);
-			d3_TraverseSceneObjects(g_5fb5b0, 0, 0x1e0, (int) d3_ResolveSceneObjectProtoId);
-			d3_TraverseSceneObjects(g_5fb5b0, 0, 6, (int) d3_InitBuildingSceneAnimRates);
+			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (int) d3_ResolveSceneObjectProtoId);
+			d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (int) d3_InitBuildingSceneAnimRates);
 			g_76faa0[objectTypeIndex] = (signed char) contextIndex;
 			d3_SelectSceneContext(savedContext, 0);
 		}
@@ -116,12 +116,12 @@ void init_LoadObjektScene(int objectTypeIndex)
 			strupr(path);
 			if (d3_LoadScene(path, 0, progressCallback)) {
 				d3_SelectSceneContext(g_633444, 0);
-				d3sm_Destroy(*(char**) (g_5fb5b0 + 0xb0));
-				*(int*) (g_5fb5b0 + 0xb0) = 0;
-				d3sm_GetSceneSuperMap(g_5fb5b0);
-				d3sm_Rebuild((char*) *(int*) (g_5fb5b0 + 0xb0), g_633738);
-				d3_TraverseSceneObjects(g_5fb5b0, 0, 0x1e0, (int) d3_ResolveSceneObjectProtoId);
-				d3_TraverseSceneObjects(g_5fb5b0, 0, 6, (int) d3_InitBuildingSceneAnimRates);
+				d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
+				*(int*) (d3_ActiveScene + 0xb0) = 0;
+				d3sm_GetSceneSuperMap(d3_ActiveScene);
+				d3sm_Rebuild((char*) *(int*) (d3_ActiveScene + 0xb0), g_633738);
+				d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (int) d3_ResolveSceneObjectProtoId);
+				d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (int) d3_InitBuildingSceneAnimRates);
 				characterSlot = g_1468ae0;
 				do {
 					character = *characterSlot;

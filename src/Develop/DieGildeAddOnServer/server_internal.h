@@ -34,9 +34,4 @@ typedef int (*handler_func)(unsigned char* pkt, int param);
 
 /* _ServerMainThread@4 */
 
-#ifndef REBREW_SERVER
-extern char* txt_TextEntries_view_at_1104[];
-extern char* txt_TextEntries_view_at_4644[];
-#endif
-
 #endif /* SERVER_INTERNAL_H */

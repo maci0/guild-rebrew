@@ -21,7 +21,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int cut_CombatCancelledEntity; /* 0x00772ea4 */
 extern int d3_ActiveScene, cut_CombatActive, cut_ActivePlayerEntity;
-extern float flt_1_25;
 void cm_RequestChangeBits(int, int, int, int, int);
 int cm_GetCommandStatus(int);
 int cm_SendCutCommand55(void*, int, void*);
@@ -311,7 +310,7 @@ void gm_UpdateTaskProgress(char* kontext)
 						aufgabe->f20 = angriff_bereit_oder_wurf;
 						if (angriff_bereit_oder_wurf && *(int*) (ziel_objekt + 0x16c) &&
 							gm_HasActiveSpecialObject((void*) *(int*) (ziel_objekt + 0x16c), 0x2b9)) {
-							aufgabe->f24 = (aufgabe->f24 * flt_1_25);
+							aufgabe->f24 = (aufgabe->f24 * 1.25f);
 						}
 						if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && waffe->f_58 == 0 && ziel) {
 							kampf_kontext_oder_hoehe = *(int*) ((int) &cut_ActiveBattleContext);

@@ -10,6 +10,12 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/nt_connection.h"
+
+/* The servers link these constants by name; the clients hold them as literals. */
+#if !defined(REBREW_SERVER)
+#define g_const_neg_1_0 (-1.0f)
+#define gm_CharacterStatScale 252.0f
+#endif
 extern char* txt_TextEntries[];
 /* clang-format on */
 

@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char g_14a9de8[];
 extern char* d2_CurrentWindow;
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -13,7 +12,7 @@ extern char* txt_TextEntries[];
 #define CHAMBER_TITLES ((int*) ((char*) txt_TextEntries + 0x4ac8))
 #else
 #define CHAMBER_FORM "special\\amt1"
-#define CHAMBER_TITLES ((int*) g_14a9de8)
+#define CHAMBER_TITLES ((int*) &txt_TextEntries[4786])
 #endif
 
 int d2_LoadForm(int, int, char*);
@@ -86,7 +85,7 @@ void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 #else
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].font)) = 0x55;
 		d2_ShowCenteredText(
-			*(int*) ((int) &g_14a9de8 + btn[i + 7] * 4),
+			*(int*) ((int) &txt_TextEntries[4786] + btn[i + 7] * 4),
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].x)) - *(int*) (d2_CurrentWindow + 4) + 0x20,
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].y)) - *(int*) (d2_CurrentWindow + 8) - 0x19,
 			200,

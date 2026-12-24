@@ -61,7 +61,7 @@ void ch_CheckAniMorph(char* obj)
 	}
 	if (*(char**) (obj + 0x7c) != 0) {
 		if ((*(char**) (obj + 0x7c))[0x6d] & 0x20) {
-			sprintf(buf, ch_MorphAnimFmt, obj);
+			sprintf(buf, "morph_%i", obj);
 			d3_RemoveObjectAnimation(*(char**) (entity + 0x1ec) + 0xf4, buf);
 			anim = d3_FindAnimByName(buf);
 			d3_ReleaseAnim(anim, 1);
@@ -77,7 +77,7 @@ void ch_CheckAniMorph(char* obj)
 		src = *(char**) (obj + 0x70);
 		frame = *(int*) (anim + 0x150);
 		step = frame != -1 ? frame : 0;
-		sprintf(buf, ch_MorphAnimFmt, obj);
+		sprintf(buf, "morph_%i", obj);
 		frames = *(char**) (*(char**) (obj + 0x70) + 0x68);
 		d = *(int*) (*(char**) (*(char**) (obj + 0x80) + 0x15c) + step * 0xc0) -
 			*(int*) (*(char**) (frames + 0x15c) + *(int*) *(char**) (obj + 0x70) * 0xc0);

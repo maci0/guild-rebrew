@@ -18,8 +18,7 @@ typedef struct {
 /* SIZE 0x38 */
 
 extern Win_1015f40 d2_Windows[0x60];
-extern int g_14aad98;
-extern int g_14aad9c[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_ClearAndScrollSubform(int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
@@ -42,14 +41,14 @@ int d2_LayoutTrialCandidateList(int dialogId, int formId, int altFormId, unsigne
 	half = ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width / 2;
 	io_FormatTextBuffer(buf, (int) "%1N3", *items[0].x0);
 	d2_ShowCenteredText((int) buf, half, 8, half * 2, 0x55);
-	d2_ShowCenteredText(g_14aad98, half, 0x20, half * 2, 0x55);
+	d2_ShowCenteredText((int) txt_TextEntries[5790], half, 0x20, half * 2, 0x55);
 	io_FormatTextBuffer(buf, (int) "%1N3", *items[1].x0);
 	d2_ShowCenteredText((int) buf, half, 0x38, half * 2, 0x55);
 	for (i = 0; i < n; i++) {
 		items[i].x10 = 0x4b;
 		items[i].x14 = i * 0x70 + 0x52;
 		d2_DrawPersonCard(0x4b, i * 0x70 + 0x52, d2_CurrentWindowId, 0x56, &items[i], 1);
-		d2_CreateRightAlignedText(g_14aad9c[items[i].x2c], 0x14a, i * 0x70 + 0x52 + 0x1e, 200, 0x55);
+		d2_CreateRightAlignedText((int) txt_TextEntries[5791 + items[i].x2c], 0x14a, i * 0x70 + 0x52 + 0x1e, 200, 0x55);
 	}
 	d2_EnableDialogItems(n, items);
 	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;

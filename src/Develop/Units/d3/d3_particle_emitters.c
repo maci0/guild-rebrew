@@ -113,7 +113,6 @@ typedef struct EMITTER_TEXTURE_INFO {
 
 #pragma data_seg(".text")
 #include <stdlib.h>
-extern const float d3_TwoPi;
 static const float flt_inv_32767 = 3.051851e-5f;
 
 #define PARTICLE_STRIDE 0x54
@@ -186,11 +185,11 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 				continue;
 			}
 			spawned_count++;
-			particle->positionPhaseX = d3_RandomUnit() * d3_TwoPi;
-			particle->positionPhaseY = d3_RandomUnit() * d3_TwoPi;
-			particle->positionPhaseZ = d3_RandomUnit() * d3_TwoPi;
-			particle->sizePhase = d3_RandomUnit() * d3_TwoPi;
-			particle->opacityPhase = d3_RandomUnit() * d3_TwoPi;
+			particle->positionPhaseX = d3_RandomUnit() * 6.2831855f;
+			particle->positionPhaseY = d3_RandomUnit() * 6.2831855f;
+			particle->positionPhaseZ = d3_RandomUnit() * 6.2831855f;
+			particle->sizePhase = d3_RandomUnit() * 6.2831855f;
+			particle->opacityPhase = d3_RandomUnit() * 6.2831855f;
 			particle->animationFrame = (slot_index % frame_count);
 			particle->red = ((rand() & emitter->colorRandomMask) + emitter->baseRed);
 			particle->green = ((rand() & emitter->colorRandomMask) + emitter->baseGreen);

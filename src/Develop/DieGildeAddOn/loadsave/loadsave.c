@@ -742,12 +742,8 @@ int ls_SaveDynamicEntities(void* f)
  * the server reads that field into a local because it has no such variable; and the client writes the
  * fields at slot + 0x54 and + 0x18c less 0x59a and 0x639, which its loader adds back and the server's
  * loader does not. */
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x508750: addresses read from its body (D18) */
-#define LOCAL_PLAYER_SLOT_ADDR 0x71da90
-#elif defined(REBREW_GOLD)
-#define LOCAL_PLAYER_SLOT_ADDR 0x6f25b8
-#else
-#define LOCAL_PLAYER_SLOT_ADDR 0x774970
+#if !defined(REBREW_SERVER)
+extern unsigned short gm_LocalPlayerSlot;
 #endif
 /* ADDRESS: GOLD 0x0051a4e0 */
 /* ADDRESS: GOLDTL 0x0051f480 */
@@ -772,16 +768,12 @@ int ls_SaveEntities(void* s)
 		return 0;
 	}
 #else
-	if (vfs_fwrite((void*) LOCAL_PLAYER_SLOT_ADDR, 2, 1, s) <= 0) {
+	if (vfs_fwrite(&gm_LocalPlayerSlot, 2, 1, s) <= 0) {
 		return 0;
 	}
 #endif
 	count = 0;
-#if defined(REBREW_SERVER)
 	for (slot = (char*) g_slot_table; (int) slot < (int) g_slot_table + 0x65400; slot += 0x21c) {
-#else
-	for (slot = (char*) g_slot_table; (int) slot < (int) g_slot_table + 0x65400; slot += 0x21c) {
-#endif
 		if (*(unsigned short*) slot != 0xffff) {
 			count++;
 		}

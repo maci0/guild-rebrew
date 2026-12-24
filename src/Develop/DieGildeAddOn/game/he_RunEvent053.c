@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/client_types.h"
-extern unsigned char g_entity_base[];
 extern char gm_SlotTableKindView[];
 
 extern char gm_CityDisplayNames[];
@@ -35,7 +34,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void he_RunEvent053(int a)
 {
 #if defined(REBREW_GOLDDETL)
-#define gm_CityDisplayNames ((char*) 0x810120)
+#define gm_CityDisplayNames ((char*) ((char*) gm_TownTable + 0x20))
 #else
 #endif
 	char buf[0x800];
@@ -83,7 +82,7 @@ void he_RunEvent053(int a)
 		}
 		q += 0x21c;
 		id = 0;
-	} while ((int) q < ((int) g_entity_base + 0x2));
+	} while ((int) q < ((int) gm_EntitySlotTable + 0x65402));
 	he_FreeAction((void*) a);
 #if defined(REBREW_GOLDDETL)
 #undef gm_ActiveTownIndex

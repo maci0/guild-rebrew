@@ -5,7 +5,6 @@
 #include "Develop/client_types.h"
 
 extern pos14_7f4c00 g_770ae0;
-extern double g_5eb7e8;
 
 char* gm_LookupEntityRecordById(int a1);
 int gm_ResolveEntityById(char** out, int existing, int static_ptr, int entity_id);
@@ -88,7 +87,7 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 		goto fail;
 	}
 	if (gm_HasActiveSpecialObject(h1, 0x22a) != 0) {
-		if (gm_RandomFloat01() > g_5eb7e8) {
+		if (gm_RandomFloat01() > 0.5) {
 			goto fail;
 		}
 	}

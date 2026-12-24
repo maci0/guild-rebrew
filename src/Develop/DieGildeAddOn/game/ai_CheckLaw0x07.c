@@ -13,9 +13,6 @@ struct BUF_490c10 {
 	char pad_1c[0x8];
 };
 
-extern float g_662918;
-extern float g_662a98;
-
 int gm_MapEntityStatRange(int stat_id);
 int gm_GetLawEntry(int idx, void* dst);
 /* ADDRESS: GOLDDETL 0x0047fac0 */
@@ -28,8 +25,8 @@ int ai_CheckLaw0x07(AI_LAW_ENTITY* entity, int unused, int* out)
 	int t;
 
 	gm_MapEntityStatRange((unsigned char) entity->f164);
-	v = (int) ((entity->fac - g_662918) * g_662a98);
-	t = v < 4 ? (int) ((entity->fac - g_662918) * g_662a98) : 4;
+	v = (int) ((entity->fac - 2.0f) * 5.0f);
+	t = v < 4 ? (int) ((entity->fac - 2.0f) * 5.0f) : 4;
 	if (t < 1) {
 		t = 1;
 	}

@@ -12,11 +12,8 @@ extern Slot_778da0 d2_TradeCartUiSlots[8];
 extern GuiObj d2_Forms[];
 #endif
 
-extern char* g_item_def_table;                       /* 0x0099ec10 */
-extern int g_14aba94;                                /* 0x014aba94 */
-extern int g_14aba98;                                /* 0x014aba98 */
-extern int g_14aba9c;                                /* 0x014aba9c */
-extern int g_14abaa0;                                /* 0x014abaa0 */
+extern char* g_item_def_table; /* 0x0099ec10 */
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int io_LeftButtonClicked;                     /* 0x014ce8cc */
 extern int io_RightButtonReleased;                   /* 0x014ce8e0 */
 extern unsigned char gm_ActiveTownIndex;             /* 0x00773d75 */
@@ -91,7 +88,7 @@ void d2_RunEquipmentDialog(int building_record)
 		equipment_container = gm_QueryEntities(*(int*) (record_index_or_result + 0x5d), 2, 0, 0x116, 6);
 	}
 	if (equipment_container == 0) {
-		d2_ShowModalMessageBox(g_14aba98, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[6622], 0);
 		return;
 	}
 	dialog_id = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_equipment");
@@ -141,7 +138,7 @@ refresh_equipment_grid:
 							d2_GetControlValue(d2_StockUiSlots[record_index_or_result].x10) != 0) {
 							if (gm_LookupWeaponSpec(d2_StockUiSlots[record_index_or_result].x0) != 0) {
 								if (*gm_GetEquippedCombatGear(selected_worker_record) != 0) {
-									d2_ShowModalMessageBox(g_14aba9c, 4);
+									d2_ShowModalMessageBox((int) txt_TextEntries[6623], 4);
 									continue;
 								}
 								weapon_item_id = d2_StockUiSlots[record_index_or_result].x0;
@@ -164,11 +161,11 @@ refresh_equipment_grid:
 									);
 									break;
 								}
-								d2_ShowModalMessageBox(g_14abaa0, 4);
+								d2_ShowModalMessageBox((int) txt_TextEntries[6624], 4);
 								break;
 							}
 							else {
-								d2_ShowModalMessageBox(g_14aba94, 0);
+								d2_ShowModalMessageBox((int) txt_TextEntries[6621], 0);
 								break;
 							}
 						}
@@ -197,11 +194,11 @@ refresh_equipment_grid:
 									);
 									break;
 								}
-								d2_ShowModalMessageBox(g_14abaa0, 0);
+								d2_ShowModalMessageBox((int) txt_TextEntries[6624], 0);
 								break;
 							}
 							else {
-								d2_ShowModalMessageBox(g_14aba94, 0);
+								d2_ShowModalMessageBox((int) txt_TextEntries[6621], 0);
 								break;
 							}
 						}

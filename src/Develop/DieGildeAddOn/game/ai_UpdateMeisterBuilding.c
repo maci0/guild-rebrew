@@ -315,8 +315,8 @@ done:
 					(*(int*) (ai_TrackedGoodPlanCounts + *(volatile int*) &ai_TrackedGoodPlanCount * 4))++;
 				}
 			}
-			i++;
 			*(volatile int*) &ai_TrackedGoodPlanCount = *(volatile int*) &ai_TrackedGoodPlanCount + 1;
+			i++;
 			rec++;
 		}
 	}

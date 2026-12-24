@@ -1,4 +1,4 @@
-extern char g_9a3825[];
+#include "Develop/DieGildeAddOn/game/client_straftat.h"
 
 /* ADDRESS: GOLDTL 0x004f5bf0 */
 int gm_FindStraftatIndex(unsigned int key, int start)
@@ -14,7 +14,7 @@ int gm_FindStraftatIndex(unsigned int key, int start)
 		return -3;
 	}
 	for (i = start; i < 0x200; i++) {
-		if (*(unsigned int*) (g_9a3825 + i * 0x2d) == key) {
+		if (cm_CrimeRecords[i].state == key) {
 			r = i;
 			break;
 		}

@@ -115,7 +115,6 @@ char* d3_LoadTextureWithDefaultTint(char* name, int force_full_resolution);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif
 
-extern char str_MOUSE_CURSOR[];
 extern int d2_DirtyMinY;
 /* ADDRESS: GOLD 0x00473c00 */
 /* ADDRESS: GOLDTL 0x004700a0 */
@@ -263,7 +262,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_WinBorderResourceId = d2_FindResourceByName("_WIN_BORDER");
 	d2_WinBorderPergaResourceId = d2_FindResourceByName("_WIN_BORDER_PERGA");
 	d2_MiscResourceId = d2_FindResourceByName("_MISC");
-	d2_MouseCursorResourceId = d2_FindResourceByName(((const char*) str_MOUSE_CURSOR));
+	d2_MouseCursorResourceId = d2_FindResourceByName(("_MOUSE_CURSOR"));
 	j = d2_FindResourceByName("_EXTRA_SYMBOLS");
 	d2_ExtraSymbolsResourceId = j;
 	d2_HeadlineGoldBigResourceId = d2_FindResourceByName("_TEXT_CURSOR");

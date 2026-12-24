@@ -1,117 +1,132 @@
-/* Inferred name: append eight view-space bounds corners to the mesh vertices. */
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+typedef struct {
+	float x, y, z;
+} D3_BOUNDS_VEC3;
+
+typedef struct {
+	float x, y, z, w;
+} D3_BOUNDS_VEC4;
+
+typedef struct {
+	D3_BOUNDS_VEC4 lo;
+	D3_BOUNDS_VEC4 hi;
+} D3_BOUNDS_BOX;
+
+/* SIZE 0x50 */
+typedef struct {
+	float x, y, z;
+	char pad_0c[0x3c];
+	D3_BOUNDS_VEC3* point;
+	char pad_4c[4];
+} D3_BOUNDS_VERTEX;
+
+/* SIZE 0xc0 */
+typedef struct {
+	char pad_00[0x3c];
+	D3_BOUNDS_VEC3 lo;
+	D3_BOUNDS_VEC3 hi;
+	char pad_54[0x6c];
+} D3_BOUNDS_FRAME;
+
+typedef struct {
+	char pad_00[0x15c];
+	D3_BOUNDS_FRAME* frames;
+} D3_BOUNDS_ANIM;
+
+/* SIZE 0x7c */
+typedef struct {
+	int frame_a;
+	int frame_b;
+	char pad_08[0x60];
+	D3_BOUNDS_ANIM* anim;
+	char pad_6c[0x10];
+} D3_BOUNDS_CHANNEL;
+
+/* The eight bounds corners follow the vertex_count vertices. */
+typedef struct {
+	D3_BOUNDS_VERTEX* vertices;
+	int pad_04;
+	int vertex_count;
+	char pad_0c[0x10];
+	D3_BOUNDS_CHANNEL channels[3];
+	int pad_190;
+	char animated;
+} D3_BOUNDS_MESH;
+
+/* Transforms the eight bounds corners of the mesh and returns the first. */
 /* ADDRESS: GOLD 0x00459aa0 */
 /* ADDRESS: GOLDDE 0x00459ab0 */
-char* d3_ComputeNodeBoundsBox(char* object, char* mesh, float* matrix)
+D3_BOUNDS_VERTEX* d3_ComputeNodeBoundsBox(char* object, D3_BOUNDS_MESH* n, float* matrix)
 {
-	unsigned char row2_y = 9;
-	float high[4];
-	int i;
 	float corners[8][4];
-	float* point;
-	char* slot;
-	char* frame;
-	char* chain_ptr;
-	char* output;
-	float low[4];
+	D3_BOUNDS_BOX box;
+	D3_BOUNDS_FRAME* frame;
+	D3_BOUNDS_VERTEX* vertex;
+	D3_BOUNDS_VEC3* point;
+	int i;
 
-	(void) object;
-	if (*(int*) (mesh + 8) == 0) {
+	if (n->vertex_count == 0) {
 		return 0;
 	}
-	if (mesh[0x194]) {
-		low[0] = 1.0e10f;
-		low[1] = 1.0e10f;
-		low[2] = 1.0e10f;
-		high[0] = -1.0e10f;
-		high[1] = -1.0e10f;
-		high[2] = -1.0e10f;
-		slot = mesh + 0x84;
-		for (i = 3; i != 0; i--) {
-			chain_ptr = *(char**) slot;
-			if (chain_ptr) {
-				frame = *(char**) (chain_ptr + 0x15c) + *(int*) (slot - 0x68) * 0xc0;
-				if (*(float*) (frame + 0x3c) > low[0]) {
-				}
-				else {
-					low[0] = *(float*) (frame + 0x3c);
-				}
-				if (*(float*) (frame + 0x40) > low[1]) {
-				}
-				else {
-					low[1] = *(float*) (frame + 0x40);
-				}
-				if (*(float*) (frame + 0x44) > low[2]) {
-				}
-				else {
-					low[2] = *(float*) (frame + 0x44);
-				}
-				if (*(float*) (frame + 0x48) < high[0]) {
-				}
-				else {
-					high[0] = *(float*) (frame + 0x48);
-				}
-				if (*(float*) (frame + 0x4c) < high[1]) {
-				}
-				else {
-					high[1] = *(float*) (frame + 0x4c);
-				}
-				if (high[2] > *(float*) (frame + 0x50)) {
-				}
-				else {
-					high[2] = *(float*) (frame + 0x50);
-				}
+	if (n->animated) {
+		box.lo.x = 1e10f;
+		box.lo.y = 1e10f;
+		box.lo.z = 1e10f;
+		box.hi.x = -1e10f;
+		box.hi.y = -1e10f;
+		box.hi.z = -1e10f;
+		for (i = 0; i < 3; i++) {
+			if (n->channels[i].anim != 0) {
+				frame = &n->channels[i].anim->frames[n->channels[i].frame_a];
+				box.lo.x = MIN(box.lo.x, frame->lo.x);
+				box.lo.y = MIN(box.lo.y, frame->lo.y);
+				box.lo.z = MIN(box.lo.z, frame->lo.z);
+				box.hi.x = MAX(box.hi.x, frame->hi.x);
+				box.hi.y = MAX(box.hi.y, frame->hi.y);
+				box.hi.z = MAX(box.hi.z, frame->hi.z);
 			}
-			slot += 0x7c;
 		}
-		corners[1][0] = high[0];
-		corners[0][1] = low[1];
-		corners[2][0] = low[0];
-		corners[0][0] = low[0];
-		corners[1][1] = low[1];
-		corners[3][0] = high[0];
-		corners[2][1] = high[1];
-		corners[3][1] = high[1];
-		corners[2][2] = low[2];
-		{
-			corners[1][2] = low[2];
-			corners[3][1] = high[1];
-			corners[3][2] = low[2];
-			corners[0][2] = low[2];
-			corners[4][0] = low[0];
-			corners[4][1] = low[1];
-			corners[4][0] = low[0];
-			corners[4][2] = high[2];
-			corners[5][0] = high[0];
-			corners[5][2] = high[2];
-			corners[6][2] = high[2];
-			corners[7][2] = high[2];
-			corners[5][1] = low[1];
-			corners[6][0] = low[0];
-			corners[7][0] = high[0];
-			corners[7][1] = high[1];
-			point = corners[0];
-			output = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
-			corners[6][1] = high[1];
-		}
-		slot = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
-		for (i = 8;; i--, point += 4, slot += 0x50) {
-			if (!(i != 0)) {
-				break;
-			}
-			*(float*) slot = point[1] * matrix[4] + point[0] * matrix[0] + point[2] * matrix[8] + matrix[12];
-			*(float*) (slot + 4) = point[0] * matrix[1] + point[1] * matrix[5] + point[2] * matrix[row2_y] + matrix[13];
-			*(float*) (slot + 8) = point[0] * matrix[2] + point[1] * matrix[6] + point[2] * matrix[10] + matrix[14];
+		corners[0][0] = box.lo.x;
+		corners[0][1] = box.lo.y;
+		corners[0][2] = box.lo.z;
+		corners[1][0] = box.hi.x;
+		corners[1][1] = box.lo.y;
+		corners[1][2] = box.lo.z;
+		corners[2][0] = box.lo.x;
+		corners[2][1] = box.hi.y;
+		corners[2][2] = box.lo.z;
+		corners[3][0] = box.hi.x;
+		corners[3][1] = box.hi.y;
+		corners[3][2] = box.lo.z;
+		corners[4][0] = box.lo.x;
+		corners[4][1] = box.lo.y;
+		corners[4][2] = box.hi.z;
+		corners[5][0] = box.hi.x;
+		corners[5][1] = box.lo.y;
+		corners[5][2] = box.hi.z;
+		corners[6][0] = box.lo.x;
+		corners[6][1] = box.hi.y;
+		corners[6][2] = box.hi.z;
+		corners[7][0] = box.hi.x;
+		corners[7][1] = box.hi.y;
+		corners[7][2] = box.hi.z;
+		vertex = n->vertices + n->vertex_count;
+		for (i = 0; i < 8; i++, vertex++) {
+			vertex->x = corners[i][0] * matrix[0] + corners[i][1] * matrix[4] + corners[i][2] * matrix[8] + matrix[12];
+			vertex->y = corners[i][0] * matrix[1] + corners[i][1] * matrix[5] + corners[i][2] * matrix[9] + matrix[13];
+			vertex->z = corners[i][0] * matrix[2] + corners[i][1] * matrix[6] + corners[i][2] * matrix[10] + matrix[14];
 		}
 	}
 	else {
-		slot = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
-		for (i = 8; 0 != i; i--, slot += 0x50) {
-			point = *(float**) (slot + 0x48);
-			*(float*) slot = point[1] * matrix[4] + matrix[0] * point[0] + matrix[8] * point[2] + matrix[12];
-			*(float*) (slot + 4) = matrix[1] * point[0] + point[1] * matrix[5] + point[2] * matrix[9] + matrix[13];
-			*(float*) (slot + 8) =
-				((point[2] * matrix[10]) + matrix[14]) + (matrix[2] * point[0]) + (point[1] * matrix[6]);
+		vertex = n->vertices + n->vertex_count;
+		for (i = 0; i < 8; i++, vertex++) {
+			point = vertex->point;
+			vertex->x = point->x * matrix[0] + point->y * matrix[4] + point->z * matrix[8] + matrix[12];
+			vertex->y = point->x * matrix[1] + point->y * matrix[5] + point->z * matrix[9] + matrix[13];
+			vertex->z = point->x * matrix[2] + point->y * matrix[6] + point->z * matrix[10] + matrix[14];
 		}
 	}
-	return *(char**) mesh + *(int*) (mesh + 8) * 0x50;
+	return n->vertices + n->vertex_count;
 }

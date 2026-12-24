@@ -37,6 +37,7 @@ void he_FreeAction(HE_ACTION*);
 unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 /* ADDRESS: GOLDDETL 0x00527c60 */
 /* ADDRESS: GOLDDE 0x00539620 */
@@ -100,10 +101,10 @@ void gm_ResetDynastySlot(int idx)
 		}
 		h->type = 5;
 		if (h->female == 0) {
-			strcpy(h->name, g_14a5dbc[gm_RandomMod(0xbf)]);
+			strcpy(h->name, txt_TextEntries[679 + gm_RandomMod(0xbf)]);
 		}
 		else {
-			strcpy(h->name, gm_FemaleNames[gm_RandomMod(0x70)]);
+			strcpy(h->name, txt_TextEntries[TXT_FEMALE_NAMES + gm_RandomMod(0x70)]);
 		}
 		h->serial = g_773d68;
 		memset(h->slots, 0xff, sizeof(h->slots));

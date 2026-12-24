@@ -11,7 +11,7 @@ typedef struct {
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/text_log_record.h"
-extern char* g_14a5ad8[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char d2_PlayerProfession;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -34,7 +34,6 @@ extern Win_1015f40 d2_Windows[0x60];
 extern int d2_LobbyChatLineCount;
 extern int d2_LobbyChatPrevLineCount;
 extern char* d2_LobbyLocalPlayerEntry;
-extern char* g_14b5d58;
 
 /* Leading members of the record that d3_GetSceneEntry returns. */
 typedef struct {
@@ -103,7 +102,7 @@ int d2_ChooseProfession(int a1)
 		btns[i] = h;
 		D2_PROF_CTL_V05C(h) = 1;
 		D2_PROF_CTL_FLAGS1D0(h) = 3;
-		s = g_14a5ad8[t];
+		s = txt_TextEntries[494 + t];
 		d = D2_PROF_CTL_NAME(h);
 		do {
 			c = *s++;
@@ -162,7 +161,7 @@ void d2_RefreshNetLobbyChatLog(void)
 		if (*(int*) (e + 0x64) != 0) {
 			if ((((int*) d2_LobbyLocalPlayerEntry) != 0 && *(int*) (e + 0x64) == *((int*) d2_LobbyLocalPlayerEntry)) ||
 				((TEXT_LOG_RECORD*) e)->scene_entry_id == *((int*) d2_LobbyLocalPlayerEntry)) {
-				sprintf(buf, "$%dFF%s (%s): %s$A", n, e + 0x40, g_14b5d58, e);
+				sprintf(buf, "$%dFF%s (%s): %s$A", n, e + 0x40, txt_TextEntries[17038], e);
 			}
 		}
 		else {

@@ -1,17 +1,20 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+extern int d3_RasterGridRadius;
+extern int d3_RasterLeftStepZ;
+extern int d3_RasterRowWidth;
 /* clang-format on */
 
 extern int d3_RasterLeftX;
 extern int d3_RasterLeftZ;
 #define D3_RASTER_LEFT_X d3_RasterLeftX
-#define RIGHT_X (*(int*) 0xfc533c)
+#define RIGHT_X (d3_RasterRightX)
 #define D3_RASTER_LEFT_Z d3_RasterLeftZ
 #define HEIGHT_STEP (d3_RasterSpanZStep)
-#define ROW_WIDTH (*(int*) 0xfe73a0)
-#define GRID (*(char**) 0xfb9270)
-#define HEIGHTS (*(unsigned char**) 0xfc2940)
-#define RADIUS (*(int*) 0xfb926c)
+#define ROW_WIDTH (d3_RasterRowWidth)
+#define GRID (*(char**) &d3_RasterHeightGrid)
+#define HEIGHTS (*(unsigned char**) &d3_RasterRowOffset)
+#define RADIUS (d3_RasterGridRadius)
 #define ADD32(a, b) ((int) ((unsigned int) (a) + (unsigned int) (b)))
 #define SUB32(a, b) ((int) ((unsigned int) (a) - (unsigned int) (b)))
 
@@ -110,7 +113,8 @@ L_100:
 	rowOffset = RADIUS * stride;
 	testY = ADD32(SUB32(row, RADIUS), startY);
 	carry = (unsigned int) -stride;
-	for (k = RADIUS; k > 0; k--) {
+	k = RADIUS;
+	while (k > 0) {
 		if (testY > 0) {
 			growth = RADIUS - k;
 			x = left - growth;
@@ -123,6 +127,7 @@ L_100:
 			}
 			d3_FillVertexRecordValues(capValue, span, (int*) (GRID + (x - rowOffset) * 0x1c));
 		}
+		k--;
 		testY++;
 		rowOffset += (int) carry;
 	}
@@ -134,7 +139,7 @@ L_1f9:
 L_21c:
 	RIGHT_X = ADD32(RIGHT_X, d3_RasterRightXStep);
 	D3_RASTER_LEFT_X = ADD32(D3_RASTER_LEFT_X, d3_RasterLeftXStep);
-	D3_RASTER_LEFT_Z = ADD32(D3_RASTER_LEFT_Z, *(int*) 0xfc2dd0);
+	D3_RASTER_LEFT_Z = ADD32(D3_RASTER_LEFT_Z, d3_RasterLeftStepZ);
 	HEIGHTS += stride;
 	GRID += *(&gridStep);
 	row++;

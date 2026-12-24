@@ -13,6 +13,12 @@ extern void srand(unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 extern const float g_const_neg_1_0;
 
+/* The servers link these constants by name; the clients hold them as literals. */
+#if !defined(REBREW_SERVER)
+#define g_const_neg_1_0 (-1.0f)
+#define gm_RandUnitScale 3.051851e-5f
+#endif
+
 /* Returns a random integer in [0, n), or 0 for n == 0. */
 /* ADDRESS: GOLDDETL 0x00427ef0 */
 /* ADDRESS: SERVERDE 0x10008640 */

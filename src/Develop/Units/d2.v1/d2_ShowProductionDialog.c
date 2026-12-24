@@ -3,7 +3,6 @@
 #include "Develop/Units/d2.v1/d2_production_rows.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
-extern char d2_ProductionPanels[];
 extern char* g_item_def_table;
 extern int he_ActivePromptActorId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -132,7 +131,7 @@ int d2_ShowProductionDialog(char* building)
 	d2_SetForm(form_id, 3);
 	io_AppendText((char*) (0xc7));
 	d2_ResetBuildingUiSlots();
-	*(int*) d2_ProductionPanels = 0;
+	d2_ProductionPanels[0].product_id = 0;
 	panel_count = 1;
 	d2_SetForm(form_id, 0);
 	D2_WIN_MARGIN(d2_CurrentWindowId, 0) = 0xe;
@@ -185,8 +184,8 @@ int d2_ShowProductionDialog(char* building)
 				i = 0;
 				if (panel_count > 0) {
 					do {
-						e = d2_ProductionPanels + i * 0x58;
-						if (d2_CurrentElementId == *(int*) (d2_ProductionPanels + i * 0x58 + 0x34)) {
+						e = (char*) &d2_ProductionPanels[i];
+						if (d2_CurrentElementId == d2_ProductionPanels[i].element_ids[2]) {
 							if (has_selected_worker == 0) {
 								q = (char*) PROD_WORKER_IDS;
 								do {
@@ -332,7 +331,7 @@ int d2_ShowProductionDialog(char* building)
 		}
 		e = gm_QueryEntities(p1->children, 1, 4, 0x17);
 		if (e != 0) {
-			p = d2_ProductionPanels + panel_count * 0x58;
+			p = (char*) &d2_ProductionPanels[panel_count];
 			do {
 				if (1 < *(int*) (e + 0xe)) {
 					v = 1;
@@ -342,12 +341,12 @@ int d2_ShowProductionDialog(char* building)
 							break;
 						}
 						i = *(unsigned short*) e;
-						if (*(int*) (d2_ProductionPanels + n * 0x58) == i) {
+						if (d2_ProductionPanels[n].product_id == i) {
 							v = 0;
 						}
 						n++;
 					} while (v != 0);
-					if (v != 0 && (int) p < (int) (d2_ProductionPanels + 0x580)) {
+					if (v != 0 && (int) p < (int) &d2_ProductionPanels[16]) {
 						panel_count++;
 						*(int*) p = *(unsigned short*) e;
 						p += 0x58;

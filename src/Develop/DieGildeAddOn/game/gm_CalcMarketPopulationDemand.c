@@ -1,6 +1,7 @@
 #define OBJECT_PROTOTYPE_DECLARE_ITEM_TABLE_CHAR_POINTER
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+extern char gm_MarketRows[4][10896];
 
 /* ADDRESS: GOLD 0x004ff8c0 */
 /* ADDRESS: GOLDDE 0x004ff8c0 */
@@ -21,7 +22,7 @@ int gm_CalcTownSlotTargetStock(int town_index, int slot_index)
 		);
 	}
 	return (
-		*(int*) ((char*) 0x7d6a60 + town_index * 0x2a90) *
+		*(int*) ((char*) gm_MarketRows + town_index * 0x2a90) *
 		*(float*) ((char*) ((char*) gm_MarketStockTable + 0x8) + town_index * 0x2a90 + slot_index * 0x80) * 0.0005
 	);
 }

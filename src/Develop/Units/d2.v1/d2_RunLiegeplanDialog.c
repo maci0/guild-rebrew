@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format on */
 typedef struct PickResult PickResult;
 void d2_RunGraveyardPickerDialog(
@@ -17,6 +18,6 @@ void d2_RunGraveyardPickerDialog(
 /* ADDRESS: GOLDDE 0x005871c0 */
 void d2_RunLiegeplanDialog(int p)
 {
-	d2_RunGraveyardPickerDialog(0, (char*) p, g_14b5730, 0, 0);
+	d2_RunGraveyardPickerDialog(0, (char*) p, (int) txt_TextEntries[16644], 0, 0);
 	d3_EndCameraAndUiMode();
 }

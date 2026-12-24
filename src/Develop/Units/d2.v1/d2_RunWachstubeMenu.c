@@ -2,8 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern int d2_SelectedEntityUiFlags;
-extern int g_14ad118;
-extern int g_14ad168;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -32,12 +31,12 @@ void d2_RunWachstubeMenu(char* e)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunWachstubeMenu, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			ausruesten = RegisterStatusText("contact_AUSRUESTEN", g_14ad118, 0xd);
-			regen = RegisterStatusText("contact_REGENERATION", g_14ad168, 0x17);
+			ausruesten = RegisterStatusText("contact_AUSRUESTEN", (int) txt_TextEntries[8062], 0xd);
+			regen = RegisterStatusText("contact_REGENERATION", (int) txt_TextEntries[8082], 0x17);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
+			lager = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			transport = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == lager) {

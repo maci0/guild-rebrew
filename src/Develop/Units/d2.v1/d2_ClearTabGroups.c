@@ -1,14 +1,15 @@
+extern char d2_SelectionDialogTabs[];
 #ifdef REBREW_GOLD
-#define VA_6AC8B0 0x62d150
-#define VA_6AC950 0x62d1f0
+#define VA_6AC8B0 ((int) &d2_SelectionDialogTabs + 0x8)
+#define VA_6AC950 ((int) &d2_SelectionDialogTabs + 0xa8)
 #else
-#define VA_6AC8B0 0x6ac8b0
-#define VA_6AC950 0x6ac950
+#define VA_6AC8B0 ((int) &d2_SelectionDialogTabs + 0x8)
+#define VA_6AC950 ((int) &d2_SelectionDialogTabs + 0xa8)
 #endif
 
 #if defined(REBREW_GOLDDETL)
-#define TAB_GROUPS 0x656408
-#define TAB_GROUPS_END 0x6564a8
+#define TAB_GROUPS ((int) &d2_SelectionDialogTabs + 0x8)
+#define TAB_GROUPS_END ((int) &d2_SelectionDialogTabs + 0xa8)
 #else
 #define TAB_GROUPS VA_6AC8B0
 #define TAB_GROUPS_END VA_6AC950

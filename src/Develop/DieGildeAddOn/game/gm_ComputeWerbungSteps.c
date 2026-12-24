@@ -3,6 +3,8 @@ int gm_CalcPersonWealth(unsigned short);
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 float gm_GetEntityAge(unsigned short);
 int gm_CheckPrivilege(int, char*, int);
+/* ADDRESS: GOLDTL 0x005d2a40 */
+/* ADDRESS: GOLDDETL 0x005b42a0 */
 /* ADDRESS: GOLD 0x005c6770 */
 /* ADDRESS: GOLDDE 0x005c6620 */
 int gm_CalcWerbungSteps(int actorId, int targetId)

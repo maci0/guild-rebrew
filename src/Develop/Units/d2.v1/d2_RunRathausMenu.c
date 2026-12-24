@@ -1,9 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern int g_14ad250;
-extern int g_14ad260;
-extern int g_14a5550;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int gm_AllEntitiesControllable;
 extern char io_LastKeyScancode;
 extern int sv_ClickedObjekt;
@@ -22,19 +20,19 @@ void d2_RunRathausMenu(void)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunRathausMenu, 0x67fff) != 0) {
 		if (d2_IsTutorialActionAllowed(0x200) == 1) {
-			kauf = RegisterStatusText("contact_GEB_KAUFEN", g_14ad250, 0x10);
+			kauf = RegisterStatusText("contact_GEB_KAUFEN", (int) txt_TextEntries[8140], 0x10);
 		}
 		else {
 			kauf = 0;
 		}
 		if (d2_IsTutorialActionAllowed(0x400) == 1) {
-			tages = RegisterStatusText("contact_TAGESORDNUNG", g_14ad260, 0x16);
+			tages = RegisterStatusText("contact_TAGESORDNUNG", (int) txt_TextEntries[8144], 0x16);
 		}
 		else {
 			tages = 0;
 		}
 		if (d2_IsTutorialActionAllowed(0x800) == 1) {
-			amt = RegisterStatusText("contact_AMT_INFO", g_14a5550, 0x16);
+			amt = RegisterStatusText("contact_AMT_INFO", (int) txt_TextEntries[140], 0x16);
 		}
 		else {
 			amt = 0;

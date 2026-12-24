@@ -40,7 +40,7 @@ typedef struct Game {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
 extern char str_empty[];
-extern char* g_14a97d4;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 extern int cut_CombatCancelledEntity;
 extern int cut_CombatResolved;
@@ -99,7 +99,7 @@ void cut_RunTacticalCombat(int arg)
 			d2_ShowStatusBanner(&(*str_empty));
 		}
 		if (cut_TacticalCombatPaused != 0) {
-			d2_ShowStatusBanner(g_14a97d4);
+			d2_ShowStatusBanner(txt_TextEntries[4397]);
 		}
 		else {
 			d2_UpdateCombatFrame(arg);

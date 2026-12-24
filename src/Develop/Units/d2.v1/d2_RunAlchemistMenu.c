@@ -5,11 +5,7 @@
 /* clang-format on */
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
-extern int g_14b5458;
-extern int g_14ad0f8;
-extern int g_14b5400;
-extern int g_14b53fc;
-extern int g_14b59d0[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void (*)(char*, char*), int);
 int RegisterStatusText(char*, int, int);
@@ -45,14 +41,14 @@ void d2_RunAlchemistMenu(char* a, char* b)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			alch = RegisterStatusText("contact_REZEPTBUCH", g_14b5458, 0x16);
-			book = RegisterStatusText("contact_PRODUKTION_ALCHIMIST", g_14ad0f8, 0x13);
+			alch = RegisterStatusText("contact_REZEPTBUCH", (int) txt_TextEntries[16462], 0x16);
+			book = RegisterStatusText("contact_PRODUKTION_ALCHIMIST", (int) txt_TextEntries[8054], 0x13);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			contract = RegisterStatusText("contact_CONTRACT", g_14b5400, 0xe);
-			store = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			alchcontract = RegisterStatusText("contact_ALCHIMISTENVERTRAG", g_14b53fc, 0x16);
+			contract = RegisterStatusText("contact_CONTRACT", (int) txt_TextEntries[16440], 0xe);
+			store = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			transport = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
+			alchcontract = RegisterStatusText("contact_ALCHIMISTENVERTRAG", (int) txt_TextEntries[16439], 0x16);
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == transport) {
@@ -67,7 +63,7 @@ void d2_RunAlchemistMenu(char* a, char* b)
 			else if (sv_ClickedObjekt == book) {
 				r = he_GetActionProgress(a, &y, (float*) &x, 0);
 				if (r != 0) {
-					d2_ShowModalMessageBox(g_14b59d0[r], 0x100);
+					d2_ShowModalMessageBox((int) txt_TextEntries[16812 + r], 0x100);
 				}
 				else {
 					d2_RunProduktionDialog(a);

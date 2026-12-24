@@ -1,7 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int g_14a5508;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 /* clang-format off */
 #include <string.h>
@@ -30,7 +30,7 @@ void sv_WaitForNetworkSync(int flags)
 	s = cm_RequestSysMessage(0xe, buf);
 	main_LoopFlags = flags;
 	flags |= 0x300000;
-	h = d2_OpenMessageBox(g_14a5508, 0);
+	h = d2_OpenMessageBox((int) txt_TextEntries[122], 0);
 	d2_SetFormVisibility(h, 0);
 	while (cm_GetCommandStatus(s) == 0) {
 		if (timeGetTime() > start + 0x5dc) {

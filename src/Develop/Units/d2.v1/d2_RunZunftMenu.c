@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern int g_14abb84;
 extern char* txt_TextEntries[];
 extern int sv_ClickedObjekt;
 
@@ -37,7 +36,7 @@ void d2_RunZunftMenu(char* e)
 	}
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunZunftLevel2Menu, 0x67fff) != 0) {
-		a = RegisterStatusText("ob_ZUNFTKASSE", g_14abb84, 0x16);
+		a = RegisterStatusText("ob_ZUNFTKASSE", (int) txt_TextEntries[6681], 0x16);
 		if (amt_CheckHighOfficeEligibility(((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])) !=
 				0 &&
 			id != 0) {

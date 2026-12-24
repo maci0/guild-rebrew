@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include <string.h>
 
@@ -22,7 +23,6 @@ extern char* d2_CurrentWindow;
 extern char* d2_FileObjTable;
 extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
-extern char* g_143b3f4;
 
 int d2_LoadForm(short, short, char*);
 void d2_CenterDialogWindows(int);
@@ -94,7 +94,7 @@ void d2_ShowKircheTop5(void)
 					io_FormatTextBuffer(buf, 0x196d, a[i]);
 				}
 				else {
-					strcpy(buf, g_143b3f4);
+					strcpy(buf, txt_TextEntries[1165]);
 				}
 				d2_ShowWrappedText(buf, left, i * 0x4c + 0x34, *(short*) (d2_CurrentWindow + 8) - left + 0x14, 0x53);
 				io_FormatTextBuffer(buf, 0x196e, b[i]);
@@ -133,7 +133,6 @@ typedef struct {
 /* SIZE 0x21c */
 
 extern char* d2_CurrentWindow;
-extern char* txt_TextEntries_view_at_4660;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -206,7 +205,7 @@ void d2_ShowKircheTop5(void)
 					io_FormatTextBuffer(buf, 0x196d, a[i]);
 				}
 				else {
-					strcpy(buf, txt_TextEntries_view_at_4660);
+					strcpy(buf, txt_TextEntries[1165]);
 				}
 				d2_ShowWrappedText(buf, left, i * 0x4c + 0x34, *(int*) (d2_CurrentWindow + 0xc) - left + 0x14, 0x53);
 				io_FormatTextBuffer(buf, 0x196e, b[i]);

@@ -16,13 +16,7 @@ extern float g_99ed4c;
 extern float g_99ed50;
 extern float g_99ed54;
 extern float g_99ed58;
-extern double g_dbl_6628f0;
-extern double g_dbl_662908;
 extern double g_dbl_662950;
-extern double g_dbl_664e60;
-extern double g_dbl_6653d8;
-extern double g_dbl_6653e0;
-extern double g_dbl_6653e8;
 
 void io_FormatTextBuffer(char* buf, int id, ...);
 void he_PostEntityMessage(int slot, int entity, char* text, int flag, int size, int extra);
@@ -58,11 +52,11 @@ void gm_PostPeriodicCityReport(void)
 	sum3 = (g_99ed1c + g_99ed30 + g_99ed44 + g_99ed58) * 0.25f;
 	lit = gm_GetJusticeRating();
 	id0 = 0x1c11;
-	if (!(sum[0] <= g_dbl_6653e8)) {
+	if (!(sum[0] <= 0.15)) {
 		id0 = 0x1c15;
 	}
 	id1 = 0x1c12;
-	if (!(sum[1] <= g_dbl_6653e8)) {
+	if (!(sum[1] <= 0.15)) {
 		id1 = 0x1c16;
 	}
 	id2 = 0x1c13;
@@ -70,7 +64,7 @@ void gm_PostPeriodicCityReport(void)
 		id2 = 0x1c17;
 	}
 	id3 = 0x1c14;
-	if (!(sum[2] <= g_dbl_6653e8)) {
+	if (!(sum[2] <= 0.15)) {
 		id3 = 0x1c18;
 	}
 	min = sum[0];
@@ -88,15 +82,15 @@ void gm_PostPeriodicCityReport(void)
 		index = 3;
 	}
 	min = min < sum[2] ? min : sum[2];
-	if (min > g_dbl_6628f0) {
+	if (min > 0.2) {
 		table[0] = 0x1bf5;
 		table[1] = 0x1bfb;
 		table[2] = 0x1c01;
 		table[3] = 0x1c07;
-		if (min < g_dbl_664e60) {
+		if (min < 0.3) {
 			index = table[index];
 		}
-		else if (min < g_dbl_662908) {
+		else if (min < 0.5) {
 			index = table[index + 2];
 		}
 		else {
@@ -105,7 +99,7 @@ void gm_PostPeriodicCityReport(void)
 		io_FormatTextBuffer((char*) &table[4], (int) "%s%s", index, index + 1);
 		have = 1;
 	}
-	if (sum3 > g_dbl_6653e0) {
+	if (sum3 > 0.55) {
 		io_FormatTextBuffer(text, 0x1c0d, id0, id1, id2, id3, 0x1c0e);
 		for (slot = (char*) &gm_EntityIdField; (int) slot < ((int) &gm_EntityIdField + 0x65400); slot += 0x21c) {
 			if (*(slot - 2) == 6) {
@@ -117,7 +111,7 @@ void gm_PostPeriodicCityReport(void)
 		}
 		return;
 	}
-	if (sum3 < g_dbl_6653d8) {
+	if (sum3 < 0.45) {
 		io_FormatTextBuffer(text, 0x1c0f, id0, id1, id2, id3, 0x1c10);
 		for (slot = (char*) &gm_EntityIdField; (int) slot < ((int) &gm_EntityIdField + 0x65400); slot += 0x21c) {
 			if (*(slot - 2) == 6) {

@@ -1,14 +1,9 @@
-/* Import forwarder: jmp dword ptr [TIMER_HIGHEST_DELAY_SLOT].  Not a C body; the pointer call
- * in a void wrapper is the only C form that emits the bare indirect jump. */
-#if defined(REBREW_GOLDDETL)
-#define TIMER_HIGHEST_DELAY_SLOT 0x615388
-#else
-#define TIMER_HIGHEST_DELAY_SLOT 0x662444
-#endif
+/* Import forwarder: a void wrapper around a void call is the C form that emits the bare indirect jump. */
+__declspec(dllimport) void __stdcall AIL_get_timer_highest_delay(void);
 
 /* ADDRESS: GOLDTL 0x0042b2e0 */
 /* ADDRESS: GOLDDETL 0x00425690 */
 void msx_GetTimerHighestDelay(void)
 {
-	(*(void(__stdcall**)(void)) TIMER_HIGHEST_DELAY_SLOT)();
+	AIL_get_timer_highest_delay();
 }

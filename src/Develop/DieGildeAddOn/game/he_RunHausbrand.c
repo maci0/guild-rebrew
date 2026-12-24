@@ -13,7 +13,6 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 extern int d3_CurrentContextIndex;
-extern int d3_RainEffect;
 extern int gm_GameTime;
 extern char gm_EntityIdField[];
 extern char str_empty[];
@@ -51,6 +50,7 @@ void cm_RequestPlayAnimation(int, char*, int);
 
 /* Gold native pushes name these existing string views and lookup callee. */
 
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* ADDRESS: GOLDTL 0x0056cfc0 */
 /* ADDRESS: GOLDDETL 0x00552fc0 */
 /* ADDRESS: GOLDDE 0x005649b0 */
@@ -214,8 +214,8 @@ void he_RunHausbrand(char* action)
 				p = (int*) (action + 0x60);
 				tmp = (float) gm_CalcWorkMinutesBetween(p, &gm_GameTime) * (1.0f / 6.0f);
 				i = (tmp + tmp);
-				if (d3_RainEffect != 0) {
-					dtmp = *(int*) d3_RainEffect * 0.002;
+				if (gm_HourlyWeatherSlots.rain_effect != 0) {
+					dtmp = *(int*) gm_HourlyWeatherSlots.rain_effect * 0.002;
 					f = 1.0 + dtmp * 0.7;
 				}
 				((HE_ACTION_RECORD*) action)->f_b0 = ((float) ((HE_ACTION_RECORD*) action)->f_b0 - i * f);

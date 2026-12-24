@@ -18,7 +18,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern int g_14b556c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int gm_GetSeason(pos14_7f4c00*);
 int d2_CheckOwnerBlocked(char*);
@@ -129,7 +129,7 @@ void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 				continue;
 			}
 			if (hh == 0) {
-				d2_ShowModalMessageBox(g_14b556c, 0);
+				d2_ShowModalMessageBox((int) txt_TextEntries[16531], 0);
 			}
 			else if (d2_SendFriedhofUpgradeWorkerCmd(who, (unsigned short*) hh, k) != 0) {
 				d2_DialogCloseRequested = 1;

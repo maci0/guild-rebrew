@@ -42,8 +42,7 @@ typedef struct {
 #include "Develop/client_types.h"
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-extern int g_14b5290;
-extern int g_14abcf0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -80,11 +79,11 @@ int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 		}
 	}
 	if (i >= 768) {
-		d2_ShowModalMessageBox(g_14abc98, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[6750], 0);
 		return 0;
 	}
 	if (e[0x5b] & 8) {
-		d2_ShowModalMessageBox(g_14b5290, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[16348], 0);
 		return 0;
 	}
 	dlg = d2_LoadForm(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
@@ -125,7 +124,7 @@ int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 					}
 				}
 				if (n > 1) {
-					d2_ShowModalMessageBox(g_14abcf0, 4);
+					d2_ShowModalMessageBox((int) txt_TextEntries[6772], 4);
 				}
 				d2_DialogCloseRequested = 2;
 			}

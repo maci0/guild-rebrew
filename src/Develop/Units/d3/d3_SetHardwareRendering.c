@@ -4,7 +4,7 @@
 extern unsigned char g_633450;
 /* clang-format on */
 
-extern char g_63345c;
+extern char d3_HardwareAvailable;
 extern char d3_Initialized;
 
 char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
@@ -23,7 +23,7 @@ void d3_SetHardwareRendering(int enabled)
 	unsigned char active;
 
 	old = *(unsigned int*) &g_633450 & 255;
-	if (g_63345c != 0 && enabled != 0) {
+	if (d3_HardwareAvailable != 0 && enabled != 0) {
 		active = d3_Initialized;
 		g_633450 = 1;
 		if (active != 0) {

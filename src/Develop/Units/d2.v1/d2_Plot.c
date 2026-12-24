@@ -6,6 +6,7 @@
 #include "d2_plot_radius.h"
 
 #include <stdio.h>
+extern unsigned int d2_PlotStyle;
 
 typedef D2_FORM_RECORD Obj;
 
@@ -33,12 +34,12 @@ void d2_Plot(int x, int y, int r, int g, int b)
 		ReportMessage("d2_Plot:Window is not a paintbox!");
 		return;
 	}
-	border = *(unsigned int*) 0x6ed97c & 0xff;
+	border = d2_PlotStyle & 0xff;
 	if (x < border || x > win->width - border || y < border || y > win->height - border) {
 		return;
 	}
 	d2_LockSurface((void*) win->surface);
-	switch (*(unsigned int*) 0x6ed97c & 0xff) {
+	switch (d2_PlotStyle & 0xff) {
 	case 0:
 		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->surface);
 		break;

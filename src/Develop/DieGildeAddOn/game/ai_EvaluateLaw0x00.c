@@ -1,4 +1,3 @@
-extern char flt_1_0[];
 int gm_MapEntityStatRange(int);
 float gm_GetEntitySkill(char*, int);
 int gm_GetCitySkillAverage(int);
@@ -27,7 +26,7 @@ int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 	kind = gm_MapEntityStatRange((unsigned char) obj[0x164]);
 	skill = gm_GetEntitySkill(obj, 4);
 	n = gm_GetCitySkillAverage(4) & 0xff;
-	sum = (skill - ((float) n + *(float*) &flt_1_0) * 0.003968254f) * 0.023809524f;
+	sum = (skill - ((float) n + 1.0f) * 0.003968254f) * 0.023809524f;
 	rechtschaffenheit_score = (*(float*) (obj + 0xf4) - 2.0) * *(float*) (obj + 0xfc);
 	gemeinheit_score = (*(float*) (obj + 0x100) - 2.0) * *(float*) (obj + 0x108);
 	sicherheit_score = (*(float*) (obj + 0x10c) - 2.0) * *(float*) (obj + 0x114);
@@ -43,7 +42,7 @@ int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 	}
 	q = (float) e / sum;
 	gm_GetLawEntry(0, &info);
-	if (q > *(float*) &flt_1_0) {
+	if (q > 1.0f) {
 		if (sicherheit_score > rechtschaffenheit_score && info.value < 2) {
 			*out = (gm_RandomMod(2) & 0xffff) + info.value + 1;
 			return 1;

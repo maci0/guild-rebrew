@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
 extern char d2_WindowMetricsView[];
-extern char g_14ac864[];
 /* clang-format off */
 #include <string.h>
 #include "Develop/client_types.h"
@@ -76,7 +75,7 @@ void io_FormatTextBuffer(char*, int, ...);
 #else
 #define ERPRESSUNG_FORM "privillegien\\erpressung"
 #define ERPRESSUNG_WIDTH (*(int*) (d2_CurrentWindowId * 0x3cc + (int) &d2_WindowMetricsView))
-#define ERPRESSUNG_MESSAGE (*(char**) &g_14ac864)
+#define ERPRESSUNG_MESSAGE txt_TextEntries[7505]
 #endif
 /* ADDRESS: GOLDTL 0x005d5930 */
 /* ADDRESS: GOLDDETL 0x005b7190 */

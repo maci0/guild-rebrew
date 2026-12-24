@@ -2,9 +2,7 @@
 #include <string.h>
 /* clang-format on */
 
-typedef int(__stdcall* REG_SET_VALUE_FN)(int, int, int, int, char*, int);
-
-extern REG_SET_VALUE_FN imp_RegSetValueExA;
+__declspec(dllimport) int __stdcall RegSetValueExA(int, int, int, int, char*, int);
 
 /* ADDRESS: GOLD 0x004104b0 */
 /* ADDRESS: GOLDTL 0x00411520 */
@@ -12,5 +10,5 @@ extern REG_SET_VALUE_FN imp_RegSetValueExA;
 /* ADDRESS: GOLDDE 0x004104b0 */
 void io_WriteRegistryString(int key, int name, char* text)
 {
-	imp_RegSetValueExA(key, name, 0, 1, text, strlen(text) + 1);
+	RegSetValueExA(key, name, 0, 1, text, strlen(text) + 1);
 }

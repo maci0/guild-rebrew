@@ -101,6 +101,11 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	for (j = 0; j < 0xe80; j++) {
 		((int*) txt_TextBanks)[j] = 0;
 	}
+#if defined(REBREW_GOLDDETL)
+	for (j = 0; j < 0x4800; j++) {
+		txt_EntryVariantKinds[j] = 0;
+	}
+#endif
 	txt_EntryCount = 0;
 	txt_TextBufferSize = 0;
 	for (zeilen_pos = 0; zeilen_pos < 0x4800; zeilen_pos++) {

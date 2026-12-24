@@ -6,12 +6,9 @@
  * compatible host (name, map, players, ping) and drive the modal dialog.
  */
 
-extern int d2_DialogButtonAction;          /* 0x0100f1dc */
-extern char* d2_Controls;                  /* 0x01015ea0 */
-extern int g_14ac5e4;                      /* 0x014ac5e4 */
-extern int g_14ac614;                      /* 0x014ac614 */
-extern int g_14ac618;                      /* 0x014ac618 */
-extern int g_14ac61c;                      /* 0x014ac61c */
+extern int d2_DialogButtonAction; /* 0x0100f1dc */
+extern char* d2_Controls;         /* 0x01015ea0 */
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int io_RightButtonReleased;         /* 0x014ce8e0 */
 extern char io_LastKeyScancode;            /* 0x014cf950 */
 extern int d2_CurrentElementId;            /* 0x0067d370 */
@@ -22,6 +19,8 @@ extern int d2_SuppressOverlay;             /* 0x007725c8 */
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h" /* 0x00774654 */
 #include "Develop/client_types.h"
+extern char d2_BrowserSelectedHost[128];
+extern char d2_RadioGroups[];
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_RadioGroupItems[1];
 extern unsigned char gm_ClientModeFlags; /* 0x007747b0 */
@@ -81,13 +80,7 @@ struct NT_SESSION_INFO;
 extern struct NT_SESSION_INFO nt_LocalSessionInfo;
 /* The copied host record starts 16 bytes before nt_PublishedSessionSlot. VC6 does not fold a
  * negative symbol offset, so the start stays a literal until a symbol owns it. */
-#if defined(REBREW_GOLD)
-#define BROWSER_SESSION_BUFFER 0x936460
-#elif defined(REBREW_GOLDDETL)
-#define BROWSER_SESSION_BUFFER 0x962620
-#else
-#define BROWSER_SESSION_BUFFER 0x9baa60
-#endif
+#define BROWSER_SESSION_BUFFER ((int) d2_BrowserSelectedHost)
 #define BROWSER_SAVE_BUFFER ((int) &nt_LocalSessionInfo + 0x2a)
 #define ADDR_9BADA0 ((int) lb_SavedPlayerFirstName)
 #define ADDR_9BADB0 ((int) lb_SavedPlayerLastName)
@@ -100,7 +93,7 @@ void d2_DestroyForm(int);
 #define BROWSER_CONTROL_KIND 0x1c0
 #define BROWSER_WINDOW_STRIDE 0x3c4
 #define BROWSER_WINDOW_FONT ((int) d2_Windows + 0x26c)
-#define BROWSER_RADIO_SELECTION 0xfa5aa8
+#define BROWSER_RADIO_SELECTION ((int) d2_RadioGroups + 0x8)
 #else
 extern char d2_WindowElementIdView[];
 #define BROWSER_CONTROL_STRIDE 0x2f4
@@ -180,14 +173,22 @@ int d2_ShowServerBrowser(int load_saved_game)
 	d2_SetForm(dialog, 1);
 	io_AppendText((char*) (0x1ca5));
 	d2_SetForm(dialog, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 3, g_14ac614, g_14ac618, g_14ac61c);
+	d2_CreateButtonRow(
+		d2_CurrentWindowId,
+		0,
+		buttons,
+		3,
+		(int) txt_TextEntries[7357],
+		(int) txt_TextEntries[7358],
+		(int) txt_TextEntries[7359]
+	);
 	d2_SetElementEnabled(buttons[0], 0);
 	while (main_RunFrameLoop(BROWSER_CALLBACK, 0x24087) != 0) {
 		if (gm_GameTicks > last_refresh_tick + 0x5dc || refresh != 0) {
 			int scan_message_dialog;
 			save_match = 1;
 			d2_SuppressOverlay = 1;
-			scan_message_dialog = d2_OpenMessageBox(g_14ac5e4, 0);
+			scan_message_dialog = d2_OpenMessageBox((int) txt_TextEntries[7345], 0);
 			count = nt_ListenForServerAnnouncements(0x3039, 3000, (char*) hosts, 8);
 			d2_DestroyForm(scan_message_dialog);
 			d2_SuppressOverlay = 0;

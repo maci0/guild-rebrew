@@ -61,6 +61,8 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int main_RunFrameLoop(void*, int);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+extern GOLD_GUI_WINDOW d2_Windows[];
 extern char* txt_TextEntries[];
 /* clang-format on */
 extern char str_dollar_A[3];
@@ -76,12 +78,12 @@ extern char str_dollar_A[3];
 #define PRIV_DISABLED (*(int*) ((char*) d2_Controls + h * 0x2ec + 0x3c))
 #define PRIV_VALUE (*(int*) ((char*) d2_Controls + h * 0x2ec + 0x50))
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5b6280: addresses read from its body (D18) */
-#define ADDR_1016198 0xfbb5f8
-#define PRIV_WINDOW_FIRST 0xfbb5f4
+#define ADDR_1016198 ((int) d2_Windows + 0x258)
+#define PRIV_WINDOW_FIRST ((int) d2_Windows + 0x254)
 #define PRIV_MESSAGE (*(char**) ((char*) txt_TextEntries + 0x737c))
 #else
-#define ADDR_1016198 0x1016198
-#define PRIV_WINDOW_FIRST 0x1016194
+#define ADDR_1016198 ((int) d2_Windows + 0x258)
+#define PRIV_WINDOW_FIRST ((int) d2_Windows + 0x254)
 #define PRIV_MESSAGE (*(char**) ((char*) txt_TextEntries + 0x737c))
 #endif
 #if !defined(REBREW_GOLD)

@@ -32,8 +32,7 @@ struct result {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern int g_14b5650;
-extern int g_14b5654;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void d2_ShowGreenMessageBox(int, int, int);
 int d2_LoadForm(int, int, char*);
@@ -73,7 +72,7 @@ int d2_OpenSeanceDialog(int a1, char* s, struct result* out)
 	p = *(struct rec44**) (s + 0x2c + *(int*) (s + 0x88) * 0xc);
 	out->rec = *p;
 	if ((((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot].flags & 8) != 0) {
-		d2_ShowGreenMessageBox(g_14b5650, g_14b5654, 0);
+		d2_ShowGreenMessageBox((int) txt_TextEntries[16588], (int) txt_TextEntries[16589], 0);
 		return 0;
 	}
 	h = d2_LoadForm(0, 0, "Locations\\Friedhof\\Seance");

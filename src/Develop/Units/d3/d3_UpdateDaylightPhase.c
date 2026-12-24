@@ -35,8 +35,7 @@ extern int g_6a292a;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
-extern int g_7e4468;
-extern int g_7e446c;
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 
 double fabs(double);
 int abs(int);
@@ -92,7 +91,8 @@ void d3_UpdateDaylightPhase(char* now)
 		light = d3_CloudSkyLayer[DAYLIGHT_CUR_BYTE_OFF] * 0.003921569f;
 	}
 	if (((Slot_52a960*) d3_SceneContextSlots)[d3_CurrentContextIndex].f2c != 0 &&
-		(unsigned int) gm_GameTicks < (unsigned int) (g_7e4468 + g_7e446c)) {
+		(unsigned int) gm_GameTicks < (unsigned int) (gm_HourlyWeatherSlots.samples.lightning_times[0] +
+													  gm_HourlyWeatherSlots.samples.lightning_times[1])) {
 		d3_InterpolateSceneFog(0, 2, 1.0f);
 		d3_DaylightLightingFrozen = 1;
 		return;

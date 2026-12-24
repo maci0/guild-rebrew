@@ -20,7 +20,7 @@ typedef struct {
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern int g_14aadc0[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_ClearAndScrollSubform(int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
@@ -47,7 +47,7 @@ int d2_LayoutScrolledItemDialog(int dialogId, int formId, int altFormId, unsigne
 		items[i].x10 = 0x4b;
 		items[i].x14 = i * 0x70 + 0x28;
 		d2_DrawPersonCard(0x4b, i * 0x70 + 0x28, d2_CurrentWindowId, 0x56, &items[i], 1);
-		d2_CreateRightAlignedText(g_14aadc0[items[i].x2c], 0x14a, i * 0x70 + 0x28 + 0x1e, 200, 0x55);
+		d2_CreateRightAlignedText((int) txt_TextEntries[5800 + items[i].x2c], 0x14a, i * 0x70 + 0x28 + 0x1e, 200, 0x55);
 	}
 	d2_EnableDialogItems(n, items);
 	d2_Windows[d2_CurrentWindowId].scroll = y;

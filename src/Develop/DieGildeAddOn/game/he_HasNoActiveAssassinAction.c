@@ -1,4 +1,4 @@
-extern int he_AssassinActionActiveMessage;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -13,7 +13,7 @@ int he_HasNoActiveAssassinAction(void* entry)
 
 	match = he_HasActiveAction0x99(*(int*) ((char*) entry + 1));
 	if (match != 0) {
-		d2_ShowModalMessageBox(he_AssassinActionActiveMessage, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[TXT_ASSASSIN_ACTION_ACTIVE_MESSAGE], 0);
 	}
 	return match == 0;
 }

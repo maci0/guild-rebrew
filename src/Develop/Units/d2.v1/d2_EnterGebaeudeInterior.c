@@ -28,6 +28,7 @@ void d3_HideSubtreeEntries(int slots);
 void d2_RunSteinbruchInteriorHud(int building);
 void d2_RunRaeuberInteriorHud(int building);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char d3_Universes[];
 #define FLOOR_MODE_ADDRESS ((int) &d3_TerrainDetailSetting)
 #define INTERIOR_RESET_ADDRESS ((int) &d3_LastSceneScriptTick)
 #define ACTIVE_SKY_ADDRESS ((int) &d3_ActiveSky)
@@ -41,14 +42,14 @@ void d3_SetFloorTextureResolution(unsigned int resolution);
 #endif
 
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x58cdd0: paired native operands (D18) */
-#define CONTEXT_SKY_BASE 0xfe8278
-#define CONTEXT_SLOT_FLAG_BASE 0xfe8595
+#define CONTEXT_SKY_BASE ((int) &d3_Universes + 0xb8)
+#define CONTEXT_SLOT_FLAG_BASE ((int) &d3_Universes + 0x3d5)
 #elif defined(REBREW_GOLD)
-#define CONTEXT_SKY_BASE 0xfd7c58
-#define CONTEXT_SLOT_FLAG_BASE 0xfd7f75
+#define CONTEXT_SKY_BASE ((int) &d3_Universes + 0xb8)
+#define CONTEXT_SLOT_FLAG_BASE ((int) &d3_Universes + 0x3d5)
 #else
-#define CONTEXT_SKY_BASE 0x1043378
-#define CONTEXT_SLOT_FLAG_BASE 0x1043695
+#define CONTEXT_SKY_BASE ((int) &d3_Universes + 0xb8)
+#define CONTEXT_SLOT_FLAG_BASE ((int) &d3_Universes + 0x3d5)
 #endif
 /* ADDRESS: GOLDTL 0x005a80d0 */
 /* ADDRESS: GOLDDETL 0x0058cdd0 */
@@ -95,8 +96,8 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	saved.position_y = *(int*) &d3_SavedCameraPosY;
 	saved.position_z = *(int*) &d3_SavedCameraPosZ;
 	saved.rotation_x = *(int*) &d3_CameraTargetRotation;
-	saved.rotation_z = *(int*) &d3_CameraTargetRotZ;
 	saved.rotation_y = *(int*) &d3_CameraTargetRotY;
+	saved.rotation_z = *(int*) &d3_CameraTargetRotZ;
 	strcpy(ch_StepSampleName, "normal_s");
 	context_index = init_AllocateGebaeudeSceneSlot(buildingPtr);
 	context_offset = context_index * SCENE_CONTEXT_STRIDE;
@@ -241,10 +242,13 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	d3_CameraVerticalStep = 0;
 	if (graphics_script_id != -1) {
 		graphics_script = evt_FindScriptById(graphics_script_id);
-		if (graphics_script != 0) {
-			evt_RequestScriptExit(graphics_script);
-			evt_WaitForScriptExit(*(int*) (graphics_script + 0x100));
-		}
+	}
+	else {
+		graphics_script = 0;
+	}
+	if (graphics_script != 0) {
+		evt_RequestScriptExit(graphics_script);
+		evt_WaitForScriptExit(*(int*) (graphics_script + 0x100));
 	}
 	if (*&d3_ActiveScene != 0) {
 		scene_ui = *(int*) (*&d3_ActiveScene + 0x3c8);

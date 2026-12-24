@@ -21,9 +21,7 @@ typedef struct {
 
 extern int* lb_LobbyPlayerList;
 extern int d2_NetLobbyForm;
-extern char* txt_MaleTitleFirst;
-extern char* txt_FemaleTitleFirst;
-extern char* g_14b5d54;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int d2_LobbyPlayerSlotButtons[];
 extern char* d2_LobbyLocalPlayerEntry;
 extern int d2_NetLobbySelectedPlayerIdx;
@@ -64,9 +62,15 @@ void d2_PopulateNetLobbyPlayerList(void)
 		p = d3_GetSceneEntry(lb_LobbyPlayerList[i + 1]);
 		if (p != 0) {
 			h = d2_AddElementToWindow(5, y, ((D3_OBJECT_VIEW_TL*) p)->f_c + 0x59a, d2_CurrentWindowId);
-			sprintf(buf, "%s %s %s ", p[0x10] == 0 ? txt_MaleTitleFirst : txt_FemaleTitleFirst, p + 0x12, p + 0x22);
+			sprintf(
+				buf,
+				"%s %s %s ",
+				p[0x10] == 0 ? txt_TextEntries[TXT_MALE_TITLE_FIRST] : txt_TextEntries[TXT_FEMALE_TITLE_FIRST],
+				p + 0x12,
+				p + 0x22
+			);
 			if (((D3_OBJECT_VIEW_TL*) p)->f_4 != 0) {
-				strcat(buf, g_14b5d54);
+				strcat(buf, txt_TextEntries[17037]);
 			}
 			d2_ShowTxt(D2_CTRL_ARR[h].width + 10, y, buf, d2_CurrentWindowId);
 			y = y + D2_CTRL_ARR[h].height + 5;

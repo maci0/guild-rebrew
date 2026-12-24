@@ -89,10 +89,10 @@ typedef struct {
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 extern char d2_Windows[];
-extern char* txt_NoEntityName;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 int* d2_OpenJournalBook(unsigned int, int, char, ...);
 void d2_UpdatePagedPanel(int*);
 void d2_HandleBookPageButton(int*);
@@ -136,7 +136,6 @@ int d2_CreateRadioGroup(int, ...);
 void d3_CloseBookPagerDialog(int*);
 int gm_CheckEntityType(unsigned char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char* txt_TextEntries[];
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -144,11 +143,8 @@ extern short gm_GameTimeTailWord;
 extern int sv_SelectedBuilding;
 extern int io_RightButtonReleased;
 extern unsigned char io_LastKeyScancode;
-extern char* g_14abbb0;
-extern char* txt_FireWorkerConfirmMsg;
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x59a080: paired native  \
                                 operands (D18) */
-#else
 #endif
 /* ADDRESS: GOLDTL 0x005b7880 */
 /* ADDRESS: GOLD 0x005ac260 */
@@ -225,7 +221,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 	gm_FormatEntityTitleAndName(*(unsigned short*) (gebaeude + 0x25), 1, 2, zahl_b);
 	zeiger = gm_FindBuildingOwner((int) gebaeude);
 	if (zeiger == 0) {
-		strcpy(name_text, txt_NoEntityName);
+		strcpy(name_text, txt_TextEntries[TXT_NO_ENTITY_NAME]);
 	}
 	else {
 		gm_FormatEntityTitleAndName(*(unsigned short*) zeiger, 1, 1, name_text);
@@ -286,7 +282,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		else {
 			d2_AddToRadioGroup(radio_gruppe, zeilen[i].selection_element);
 		}
-		zeilen[i].name_label = d2_ShowTxt(x - 0x36, y - 0x11, txt_NoEntityName, d2_CurrentWindowId);
+		zeilen[i].name_label = d2_ShowTxt(x - 0x36, y - 0x11, txt_TextEntries[TXT_NO_ENTITY_NAME], d2_CurrentWindowId);
 		GUI(zeilen[i].selection_element).value_05c = 1;
 		GUI(zeilen[i].name_label).width = 0xa0;
 		GUI(zeilen[i].name_label).value_06c = 1;
@@ -434,7 +430,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 				zeiger != 0 && ((MSG*) (zeiger + 0x54))->b58 == 0x13 &&
 				((MSG*) (zeiger + 0x54))->row_action_flags[i] != 0
 			) {
-				strcpy(arbeiter_text, g_14abbb0);
+				strcpy(arbeiter_text, txt_TextEntries[6692]);
 				zeilen[i].row_state = 2;
 				d2_SetLabelText(zeilen[i].name_label, arbeiter_text);
 				GUI(zeilen[i].name_label).width = 0xa0;
@@ -455,7 +451,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 						zeilen[i].extra_element_ids[j] = -1;
 					}
 				}
-				strcpy(default_text, txt_NoEntityName);
+				strcpy(default_text, txt_TextEntries[TXT_NO_ENTITY_NAME]);
 				zeilen[i].row_state = 0;
 				d2_SetLabelText(zeilen[i].name_label, default_text);
 				GUI(zeilen[i].name_label).width = 0xa0;
@@ -543,7 +539,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 				}
 			}
 			else if (d2_CurrentElementId == handle_b && auswahl != -1) {
-				if (d2_ShowModalMessageBox(txt_FireWorkerConfirmMsg, 1) != 0) {
+				if (d2_ShowModalMessageBox(txt_TextEntries[TXT_FIRE_WORKER_CONFIRM], 1) != 0) {
 					for (i = 0; i < 3; i++) {
 						d2_SetForm(fenster[0x8a + i], 2);
 						io_AppendText(str_dollar_C);

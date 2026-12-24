@@ -1,16 +1,4 @@
-#pragma pack(push, 1)
-/* SIZE 0x11 */
-typedef struct {
-	unsigned char* seq;
-	char frame;
-	char b5;
-	unsigned short w6;
-	int looping;
-	char padc;
-	short x;
-	short y;
-} Anim;
-#pragma pack(pop)
+#include "Develop/Units/d2.v1/anim_slot.h"
 
 /* ADDRESS: GOLD 0x00f8a520 */
 /* ADDRESS: GOLDDE 0x00f8a520 */

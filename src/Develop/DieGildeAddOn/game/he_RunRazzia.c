@@ -37,18 +37,18 @@ void he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x534830: addresses read from its body (D18) */
 #define ADDR_6A5AD8 ((int) "Razzia")
-#define ADDR_7F4E0C 0x79ceac
-#define ADDR_85A20C 0x8022ac
+#define ADDR_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
+#define ADDR_85A20C ((int) gm_EntitySlotTable + 0x6556c)
 #elif defined(                                                                                                         \
 	REBREW_GOLD                                                                                                        \
 ) /* Gold twin GOLD 0x546410: pushes at 0x5464fd/0x546636/0x546e1b, mov 0x54691b, cmp 0x54694b */
 #define ADDR_6A5AD8 ((int) "Razzia")
-#define ADDR_7F4E0C 0x770cec
-#define ADDR_85A20C 0x7d60ec
+#define ADDR_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
+#define ADDR_85A20C ((int) gm_EntitySlotTable + 0x6556c)
 #else
 #define ADDR_6A5AD8 ((int) "Razzia")
-#define ADDR_7F4E0C 0x7f4e0c
-#define ADDR_85A20C 0x85a20c
+#define ADDR_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
+#define ADDR_85A20C ((int) gm_EntitySlotTable + 0x6556c)
 #endif
 /* ADDRESS: GOLDTL 0x0054e390 */
 /* ADDRESS: GOLDDETL 0x00534830 */

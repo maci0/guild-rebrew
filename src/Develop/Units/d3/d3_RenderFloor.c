@@ -223,8 +223,8 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 	}
 	else {
 		d3_FloorAmbient[0] = d3_SceneAmbientColor.x;
-		d3_FloorAmbient[1] = d3_SceneAmbientColorG;
-		d3_FloorAmbient[2] = d3_SceneAmbientColorB;
+		d3_FloorAmbient[1] = d3_SceneAmbientColor.y;
+		d3_FloorAmbient[2] = d3_SceneAmbientColor.z;
 		d3_FloorHighlight[0] = g_633b1c.x;
 		d3_FloorHighlight[1] = g_633b1c.y;
 		d3_FloorHighlight[2] = g_633b1c.z;

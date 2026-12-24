@@ -5,6 +5,7 @@ extern int d3_CameraDragActive;
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
+extern float d3_MouseDragRotation[3];
 /* Scene camera; inferred owner in d3_camera.h. */
 
 extern char io_TabKeyDown;
@@ -63,23 +64,24 @@ int d3_UpdateMouseDragCamera(void)
 		if (p != 0 && io_MiddleButtonHeld != 0) {
 			if (io_TabKeyDown != 0) {
 				d[0] = (float) ((int) my - d3_CameraDragLastY) * 0.0025f + *(float*) (p + 0x84);
-				*(float*) 0x7e26f0 = d[0];
+				*(float*) d3_MouseDragRotation = d[0];
 				sc = (double) *(float*) (p + 0x88);
-				*(float*) 0x7e26f4 = (float) sc;
+				*(float*) ((char*) d3_MouseDragRotation + 0x4) = (float) sc;
 				sc = (double) *(float*) (p + 0x8c);
-				*(float*) 0x7e26f8 = (float) sc;
-				*(float*) 0x7e26f0 = fmod(*(float*) 0x7e26f0, 6.2831854820251465);
+				*(float*) ((char*) d3_MouseDragRotation + 0x8) = (float) sc;
+				*(float*) d3_MouseDragRotation = fmod(*(float*) d3_MouseDragRotation, 6.2831854820251465);
 			}
 			else {
 				d[0] = (float) (double) *(float*) (p + 0x84);
 				i = (int) mx - d3_CameraDragLastX;
-				*(float*) 0x7e26f0 = d[0];
-				*(float*) 0x7e26f4 = *(float*) (p + 0x88) - (float) i * 0.0025f;
+				*(float*) d3_MouseDragRotation = d[0];
+				*(float*) ((char*) d3_MouseDragRotation + 0x4) = *(float*) (p + 0x88) - (float) i * 0.0025f;
 				sc = (double) *(float*) (p + 0x8c);
-				*(float*) 0x7e26f8 = (float) sc;
-				*(float*) 0x7e26f4 = fmod(*(float*) 0x7e26f4, 6.2831854820251465);
+				*(float*) ((char*) d3_MouseDragRotation + 0x8) = (float) sc;
+				*(float*) ((char*) d3_MouseDragRotation + 0x4) =
+					fmod(*(float*) ((char*) d3_MouseDragRotation + 0x4), 6.2831854820251465);
 			}
-			d3_SetObjectRotation(p, (float*) 0x7e26f0);
+			d3_SetObjectRotation(p, (float*) d3_MouseDragRotation);
 			p = d3_ActiveCamera;
 			if (main_FrameLoopDepth == main_BaseFrameLoopDepth &&
 				(*(int*) &d2_VisitedBuilding == 0 || *(int*) &d2_InteriorBuilding != 0)) {

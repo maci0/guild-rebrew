@@ -3,6 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
+extern int d3_SceneBackgroundColor;
 extern unsigned char g_633450;
 extern volatile int gm_GameTicks;
 
@@ -80,7 +81,7 @@ unsigned char d3_RenderSky(D3_GOLD_SKY_DOME* dome)
 			}
 			if (first_visible_layer != 0 && dome->vertex_count > 0 && d3_SceneRenderLock <= 1) {
 				d3_SceneRenderLock++;
-				d3d_BeginScene(d3_FogEnabled, *(int*) 0x6334a0, 0);
+				d3d_BeginScene(d3_FogEnabled, d3_SceneBackgroundColor, 0);
 				do {
 					d3_RenderSkyLayer((char*) dome, (char*) first_visible_layer);
 					first_visible_layer = first_visible_layer->next;

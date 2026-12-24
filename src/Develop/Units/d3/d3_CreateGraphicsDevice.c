@@ -7,6 +7,8 @@
 
 #include <stdlib.h>
 #include <string.h>
+extern int d3d_DeviceType;
+extern int d3d_PresentWindow;
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 typedef int (*INDEXFN)(int count, int ptr);
 typedef int(__stdcall* VTBLFN)(void* self, int a, int b, int c, int d, void* rec, int* out);
@@ -14,44 +16,45 @@ typedef int(__stdcall* VTBLFN)(void* self, int a, int b, int c, int d, void* rec
 extern char d3_ShowDisplaySetupDialog(int a, int b);
 
 #define DIRECT3D_INTERFACE_VA ((int) &d3_Direct3D8)
+extern int d3d_DeviceCaps[53];
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x4186b0: paired native operands (D18) */
 #define DISPLAY_ADAPTER_TABLE_VA ((int) &d3_DisplayAdapterTable)
-#define DEVICE_TYPE_VA 0x147362c
-#define PRESENT_WINDOW_HANDLE_VA 0x1473630
-#define SELECTED_DEVICE_CAPS_VA 0x1473640
+#define DEVICE_TYPE_VA ((int) &d3d_DeviceType)
+#define PRESENT_WINDOW_HANDLE_VA ((int) &d3d_PresentWindow)
+#define SELECTED_DEVICE_CAPS_VA ((int) d3d_DeviceCaps)
 #define CAPS_MAX_ACTIVE_LIGHTS_VA ((int) &d3d_CapsMaxActiveLights)
-#define PRESENT_BACK_BUFFER_HEIGHT_VA 0x1473724
-#define PRESENT_BACK_BUFFER_FORMAT_VA 0x1473728
-#define PRESENT_BACK_BUFFER_COUNT_VA 0x147372c
-#define PRESENT_MULTISAMPLE_TYPE_VA 0x1473730
-#define PRESENT_SWAP_EFFECT_VA 0x1473734
-#define PRESENT_DEVICE_WINDOW_VA 0x1473738
-#define PRESENT_WINDOWED_VA 0x147373c
-#define PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA 0x1473740
-#define PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA 0x1473744
-#define PRESENT_FLAGS_VA 0x1473748
-#define PRESENT_REFRESH_RATE_VA 0x147374c
-#define PRESENT_INTERVAL_VA 0x1473750
-#define SELECTED_DISPLAY_MODE_VA 0x1473760
+#define PRESENT_BACK_BUFFER_HEIGHT_VA ((int) d3d_PresentParams + 0x4)
+#define PRESENT_BACK_BUFFER_FORMAT_VA ((int) d3d_PresentParams + 0x8)
+#define PRESENT_BACK_BUFFER_COUNT_VA ((int) d3d_PresentParams + 0xc)
+#define PRESENT_MULTISAMPLE_TYPE_VA ((int) d3d_PresentParams + 0x10)
+#define PRESENT_SWAP_EFFECT_VA ((int) d3d_PresentParams + 0x14)
+#define PRESENT_DEVICE_WINDOW_VA ((int) d3d_PresentParams + 0x18)
+#define PRESENT_WINDOWED_VA ((int) d3d_PresentParams + 0x1c)
+#define PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA ((int) d3d_PresentParams + 0x20)
+#define PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA ((int) d3d_PresentParams + 0x24)
+#define PRESENT_FLAGS_VA ((int) d3d_PresentParams + 0x28)
+#define PRESENT_REFRESH_RATE_VA ((int) d3d_PresentParams + 0x2c)
+#define PRESENT_INTERVAL_VA ((int) d3d_PresentParams + 0x30)
+#define SELECTED_DISPLAY_MODE_VA ((int) &d3_ScreenWidth)
 #else
 #define DISPLAY_ADAPTER_TABLE_VA ((int) &d3_DisplayAdapterTable)
-#define DEVICE_TYPE_VA 0x14ce72c
-#define PRESENT_WINDOW_HANDLE_VA 0x14ce730
-#define SELECTED_DEVICE_CAPS_VA 0x14ce740
+#define DEVICE_TYPE_VA ((int) &d3d_DeviceType)
+#define PRESENT_WINDOW_HANDLE_VA ((int) &d3d_PresentWindow)
+#define SELECTED_DEVICE_CAPS_VA ((int) d3d_DeviceCaps)
 #define CAPS_MAX_ACTIVE_LIGHTS_VA ((int) &d3d_CapsMaxActiveLights)
-#define PRESENT_BACK_BUFFER_HEIGHT_VA 0x14ce824
-#define PRESENT_BACK_BUFFER_FORMAT_VA 0x14ce828
-#define PRESENT_BACK_BUFFER_COUNT_VA 0x14ce82c
-#define PRESENT_MULTISAMPLE_TYPE_VA 0x14ce830
-#define PRESENT_SWAP_EFFECT_VA 0x14ce834
-#define PRESENT_DEVICE_WINDOW_VA 0x14ce838
-#define PRESENT_WINDOWED_VA 0x14ce83c
-#define PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA 0x14ce840
-#define PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA 0x14ce844
-#define PRESENT_FLAGS_VA 0x14ce848
-#define PRESENT_REFRESH_RATE_VA 0x14ce84c
-#define PRESENT_INTERVAL_VA 0x14ce850
-#define SELECTED_DISPLAY_MODE_VA 0x14ce860
+#define PRESENT_BACK_BUFFER_HEIGHT_VA ((int) d3d_PresentParams + 0x4)
+#define PRESENT_BACK_BUFFER_FORMAT_VA ((int) d3d_PresentParams + 0x8)
+#define PRESENT_BACK_BUFFER_COUNT_VA ((int) d3d_PresentParams + 0xc)
+#define PRESENT_MULTISAMPLE_TYPE_VA ((int) d3d_PresentParams + 0x10)
+#define PRESENT_SWAP_EFFECT_VA ((int) d3d_PresentParams + 0x14)
+#define PRESENT_DEVICE_WINDOW_VA ((int) d3d_PresentParams + 0x18)
+#define PRESENT_WINDOWED_VA ((int) d3d_PresentParams + 0x1c)
+#define PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA ((int) d3d_PresentParams + 0x20)
+#define PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA ((int) d3d_PresentParams + 0x24)
+#define PRESENT_FLAGS_VA ((int) d3d_PresentParams + 0x28)
+#define PRESENT_REFRESH_RATE_VA ((int) d3d_PresentParams + 0x2c)
+#define PRESENT_INTERVAL_VA ((int) d3d_PresentParams + 0x30)
+#define SELECTED_DISPLAY_MODE_VA ((int) &d3_ScreenWidth)
 #endif
 /* ADDRESS: GOLDTL 0x0041a970 */
 /* ADDRESS: GOLDDETL 0x004186b0 */
@@ -126,10 +129,10 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 	*(int*) PRESENT_BACK_BUFFER_HEIGHT_VA = pos[1];
 	*(int*) &d3d_PresentParams = pos[0];
 	*(int*) PRESENT_BACK_BUFFER_FORMAT_VA = pos[3];
-	*(int*) PRESENT_BACK_BUFFER_COUNT_VA = triple_buffer + 1;
+	*(int*) PRESENT_WINDOWED_VA = windowed;
 	*(int*) PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA = pos[2] != 0;
 	*(int*) PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA = pos[2];
-	*(int*) PRESENT_WINDOWED_VA = windowed;
+	*(int*) PRESENT_BACK_BUFFER_COUNT_VA = triple_buffer + 1;
 	*(int*) PRESENT_FLAGS_VA = 0;
 	*(int*) PRESENT_INTERVAL_VA = 0;
 	*(int*) PRESENT_REFRESH_RATE_VA = 0;
@@ -245,7 +248,7 @@ success:
 	 * spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, SELECTED_DEVICE_CAPS_VA ; edi = destination
+		mov edi, offset d3d_DeviceCaps ; edi = destination
 		mov esi, csrc                    ; esi = source
 		mov ebx, ccnt                    ; ebx = byte count
 		lea ecx, [edi+edi*2]             ; ecx = 3 * destination
@@ -288,7 +291,7 @@ success:
 	 * spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, SELECTED_DISPLAY_MODE_VA ; edi = destination
+		mov edi, offset d3_ScreenWidth ; edi = destination
 		mov esi, csrc                     ; esi = source
 		mov ebx, ccnt                     ; ebx = byte count
 		lea ecx, [edi+edi*2]              ; ecx = 3 * destination

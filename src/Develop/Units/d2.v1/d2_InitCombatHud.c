@@ -1,6 +1,6 @@
 extern int d2_CombatTurnTimerGaugeId;
 extern char d2_CurrentWindowId[];
-extern char g_14a9a14[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char* d2_Controls;
 extern char str_dollar_C[];
 /* Build the two dialog windows for the current city record and initialize
@@ -71,8 +71,13 @@ void d2_InitCombatHud(void)
 	*(unsigned int*) ((int) &d2_CurrentWindowId + HUD_DIALOG_SLOT_OFF) = dialog;
 	d2_CenterForm(dialog, 3);
 	d2_SetForm(dialog, 0);
-	*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4) =
-		d2_AddWindowTextButton(0x10, 0xc, 0xbf, *(unsigned int*) &g_14a9a14, *(unsigned int*) &d2_CurrentWindowId);
+	*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4) = d2_AddWindowTextButton(
+		0x10,
+		0xc,
+		0xbf,
+		*(unsigned int*) &txt_TextEntries[4541],
+		*(unsigned int*) &d2_CurrentWindowId
+	);
 	*(unsigned int*) (*(unsigned int*) (int) &d2_Controls +
 					  *(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4) * HUD_CTRL_STRIDE + HUD_CTRL_FLAG_A) =
 		1;

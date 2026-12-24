@@ -4,7 +4,6 @@ extern int d3_ViewportRect[4];
 /* clang-format on */
 extern void* g_633418;
 extern int g_14661a4;
-extern float g_5ebbf8;
 #if defined(REBREW_GOLD)
 void d3d_LogResultError(const char*, int, const char*);
 void d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
@@ -26,7 +25,7 @@ char d3_RenderSkyLayer(char* dome, char* layer)
 	}
 	scale = *(float*) layer;
 	scale *= 0.5f;
-	scale *= g_5ebbf8;
+	scale *= 0.31830987f;
 	if (((unsigned char*) layer)[0x26] == 0) {
 		return 1;
 	}

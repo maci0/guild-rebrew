@@ -1,6 +1,8 @@
 #include "Develop/Units/d2.v1/rgb.h"
 
 #include <string.h>
+extern int shp_LoadedPalettePointer;
+extern unsigned short shp_LoadedPalette16[256];
 extern RGB_COLOR shp_KeyColor;
 extern char shp_ActivePalette[];
 
@@ -17,8 +19,8 @@ int d2_LoadPackedPalette16(unsigned char* src)
 		return 0;
 	}
 	memcpy((void*) shp_ActivePalette, src, 0x400);
-	out = (unsigned short*) 0x100efa0;
-	*(int*) 0x100f1b4 = (int) out;
+	out = (unsigned short*) shp_LoadedPalette16;
+	shp_LoadedPalettePointer = (int) out;
 	end = (unsigned short*) &shp_KeyColor;
 	p = src + 1;
 	do {

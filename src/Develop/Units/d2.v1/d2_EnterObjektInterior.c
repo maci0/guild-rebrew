@@ -1,9 +1,9 @@
 #if defined(REBREW_GOLD)
-#define OBJEKT_SCENE_DIRTY_FLAGS (0xfd7f75)
+#define OBJEKT_SCENE_DIRTY_FLAGS (((int) &d3_Universes + 0x3d5))
 #elif defined(REBREW_GOLDDETL)
-#define OBJEKT_SCENE_DIRTY_FLAGS (0xfe8595)
+#define OBJEKT_SCENE_DIRTY_FLAGS (((int) &d3_Universes + 0x3d5))
 #else
-#define OBJEKT_SCENE_DIRTY_FLAGS (0x1043695)
+#define OBJEKT_SCENE_DIRTY_FLAGS (((int) &d3_Universes + 0x3d5))
 #endif
 
 #if defined(REBREW_GOLD)
@@ -16,6 +16,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char d3_Universes[];
 /* clang-format on */
 extern unsigned int d3_LastSceneScriptTick;
 void init_LoadObjektScene(int objectTypeIndex);

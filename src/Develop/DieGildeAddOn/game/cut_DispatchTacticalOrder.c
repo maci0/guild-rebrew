@@ -6,7 +6,7 @@ extern int io_LeftButtonClicked;
 extern int sv_ClickedObjekt;
 extern char io_RightShiftKeyDown;
 extern int d3_ActiveScene;
-extern char* g_14a9a10;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern short io_ActiveCursorX;
 
 typedef struct {
@@ -100,7 +100,7 @@ char cut_DispatchTacticalOrder(char* context, char* targetEntity)
 				order_dispatched = 1;
 				goto end;
 			}
-			d2_ShowStatusBanner(g_14a9a10);
+			d2_ShowStatusBanner(txt_TextEntries[4540]);
 		}
 	}
 end:

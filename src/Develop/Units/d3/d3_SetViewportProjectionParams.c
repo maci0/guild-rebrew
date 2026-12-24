@@ -6,7 +6,7 @@ extern float d3_ViewportZNear;
 extern float d3_ViewportZFar;
 extern int d3_ViewportScreenWidth;
 extern int d3_ViewportScreenHeight;
-extern char g_63345c;
+extern char d3_HardwareAvailable;
 extern float d3_ViewportHalfWidth;
 extern float d3_ViewportCenterX;
 extern int g_fe73a4;
@@ -19,7 +19,6 @@ extern float d3_ProjectionScaleY;
 extern float d3_ViewportX;
 extern float d3_ViewportY;
 extern float g_fc2ddc;
-extern float g_5ebaa0;
 
 void d3d_SetViewportProjection(float, float, float, float, float, float);
 void d3_UpdateViewFrustum(void);
@@ -39,7 +38,7 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 		return;
 	}
 
-	if (g_63345c) {
+	if (d3_HardwareAvailable) {
 		d3d_SetViewportProjection(w, h, x, y, znear, zfar);
 	}
 
@@ -48,7 +47,7 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	d3_ViewportWidthF = w;
 	d3_ViewportHeightF = h;
 	d3_ViewportCenterX = (d3_ViewportHalfWidth = w * 0.5f) + x;
-	g_fe73a4 = (int) ((h + y) * g_5ebaa0);
+	g_fe73a4 = (int) ((h + y) * 65536.0f);
 	d3_ViewportZNear = znear;
 	d3_ViewportZFar = zfar;
 	d3_ViewportCenterY = (d3_ViewportHalfHeight = h * 0.5f) + y;

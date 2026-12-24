@@ -36,6 +36,7 @@ typedef struct {
 extern UI_FIELD d2_UiFields[];
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char d2_InputFields[];
 int d2_FindResourceByName(char* name);
 int d2_MeasureTextWidth(char* s, int font);
 #if defined(REBREW_GOLD)
@@ -57,14 +58,14 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 	char buf[24];
 
 	input_field_slot = 1;
-	while (((D2_INPUT_FIELD*) 0xfa6020)[input_field_slot].used != 0) {
+	while (((D2_INPUT_FIELD*) d2_InputFields)[input_field_slot].used != 0) {
 		input_field_slot++;
 	}
 	if (input_field_slot > 0x7f) {
 		ReportMessage("d2_OpenInputIcon(): Too many inputs on screen...");
 		return -1;
 	}
-	input_field = &((D2_INPUT_FIELD*) 0xfa6020)[input_field_slot];
+	input_field = &((D2_INPUT_FIELD*) d2_InputFields)[input_field_slot];
 	input_field->idx = input_field_slot;
 	input_field->x = x;
 	input_field->y = y;

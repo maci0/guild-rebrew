@@ -1,5 +1,5 @@
-extern char g_14aad40[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern unsigned int d2_SelectionDialogActiveTab;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern volatile unsigned int gm_GameTicks;
@@ -112,7 +112,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 			(((GuiWin*) d2_Windows)[d2_CurrentWindowId].width - 0xb9) / 2,
 			y,
 			0xbf,
-			*(int*) ((int) &g_14aad40 + d2_SelectionDialogTabs[i].bild * 4),
+			*(int*) ((int) &txt_TextEntries[5768] + d2_SelectionDialogTabs[i].bild * 4),
 			d2_CurrentWindowId
 		);
 #else
@@ -120,7 +120,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 			(((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0xb9) / 2,
 			y,
 			0xbf,
-			*(int*) ((int) &g_14aad40 + d2_SelectionDialogTabs[i].bild * 4),
+			*(int*) ((int) &txt_TextEntries[5768] + d2_SelectionDialogTabs[i].bild * 4),
 			d2_CurrentWindowId
 		);
 #endif

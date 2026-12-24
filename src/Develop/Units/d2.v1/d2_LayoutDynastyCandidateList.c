@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/client_types.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -8,8 +9,8 @@
 #define DYNASTY_LABELS ((int*) &txt_TextEntries[5777])
 #else
 #define DYNASTY_WINDOWS ((D2_WIN*) d2_Windows)
-#define DYNASTY_TITLE d2_DynastyTitleText
-#define DYNASTY_LABELS d2_DynastyLabelsText
+#define DYNASTY_TITLE ((int) txt_TextEntries[TXT_DYNASTY_TITLE])
+#define DYNASTY_LABELS ((int*) &txt_TextEntries[TXT_DYNASTY_LABELS])
 #endif
 /* SIZE 0x3cc */
 
@@ -26,9 +27,6 @@ typedef struct {
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-extern int d2_DynastyTitleText;
-extern int d2_DynastyLabelsText[];
-extern char* txt_TextEntries[];
 
 int d2_ClearAndScrollSubform(int, int, int);
 void d2_ShowCenteredText(int, int, int, int, int);

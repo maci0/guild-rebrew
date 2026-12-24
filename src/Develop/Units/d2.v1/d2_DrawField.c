@@ -87,7 +87,6 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 #if defined(REBREW_GOLD)
 #endif
 #if defined(REBREW_GOLD)
-extern double dbl_1e_6;
 #endif
 
 /* ADDRESS: GOLDTL 0x00466550 */
@@ -161,7 +160,7 @@ void d2_DrawField(int idx, int surf)
 				sprintf(buf, "%.1f kg", ((double) v * 0.001));
 			}
 			else {
-				sprintf(buf, "%.1f t", ((double) v * dbl_1e_6));
+				sprintf(buf, "%.1f t", ((double) v * 1.0e-6));
 			}
 		}
 		else if (flags & 8) {
@@ -222,7 +221,7 @@ void d2_DrawField(int idx, int surf)
 						(((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > dbl_1_0_alt)
 							  ? dbl_1_0_alt
 							  : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) *
-						 *(double*) &dbl_100_0);
+						 100.0);
 					sprintf(buf3, "%i%%", width);
 					d2_SelectFont(d2_DefaultFontId + 1);
 					d2_DrawWordWrappedText(

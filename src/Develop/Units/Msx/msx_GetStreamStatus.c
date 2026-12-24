@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
-typedef int(__stdcall* MSX_STREAM_STATUS_FN)(int);
-extern MSX_STREAM_STATUS_FN imp_AIL_stream_status;
+__declspec(dllimport) int __stdcall AIL_stream_status(int);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -12,7 +11,7 @@ int msx_GetStreamStatus(int streamIdArg)
 {
 	if (msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamIdArg) >= 0) {
-			return imp_AIL_stream_status(streamIdArg);
+			return AIL_stream_status(streamIdArg);
 		}
 	}
 	return -1;

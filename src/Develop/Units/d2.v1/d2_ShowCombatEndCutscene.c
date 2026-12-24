@@ -17,7 +17,7 @@ extern int io_RightButtonReleased;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
-extern char* d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 typedef struct {
 	unsigned char kind;
 	unsigned char unknown01[0x24c];
@@ -371,7 +371,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 					if (n < 1) {
 						n = 1;
 					}
-					sprintf(small, "%i %s$A", n, d2_ObjektNameTable[*(unsigned short*) item * 2]);
+					sprintf(small, "%i %s$A", n, txt_TextEntries[TXT_OBJEKT_NAMES + *(unsigned short*) item * 2]);
 					strcat(text_buf, small);
 					if (*(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c) == cut_CombatActive) {
 						cm_SendSellObjekt(
@@ -520,7 +520,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 					if (menge < 1) {
 						menge = 1;
 					}
-					sprintf(small, "%i %s$A", menge, d2_ObjektNameTable[*(unsigned short*) item * 2]);
+					sprintf(small, "%i %s$A", menge, txt_TextEntries[TXT_OBJEKT_NAMES + *(unsigned short*) item * 2]);
 					strcat(text_buf, small);
 					if (*(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c) == cut_CombatActive) {
 						cm_SendSellObjekt(

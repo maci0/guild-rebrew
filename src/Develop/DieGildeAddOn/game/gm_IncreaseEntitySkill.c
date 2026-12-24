@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_665368;
+static const float g_665368 = 42.0f;
 
 float gm_RandomFloat01(void);
 

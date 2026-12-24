@@ -5,6 +5,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d2.v1/d2_book_record.h"
 /* clang-format on */
+extern unsigned char d3_WBufferEnabled;
 int d3_FindSceneObjectByName(int, int);
 char d3_SetObjectVisible(char*, char);
 char* d3_CreateSceneModelObject(char*, float*, float*, char*);
@@ -80,7 +81,7 @@ char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
 	{
 		char flag;
 
-		flag = *(char*) 0x63342d;
+		flag = d3_WBufferEnabled;
 		if (flag != 0) {
 			book->f_272 = flag;
 			d3_SetZEnable(0);

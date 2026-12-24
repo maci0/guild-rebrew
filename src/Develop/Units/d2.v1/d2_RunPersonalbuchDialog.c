@@ -443,7 +443,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 			}
 		}
 	hire_done:
-		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == handle_f && meister.entity_record != 0) {
+		if (d2_DialogButtonAction != -1 && handle_f == d2_CurrentElementId && meister.entity_record != 0) {
 			if (d2_ShowModalMessageBox(txt_FireWorkerConfirmMsg, 1) != 0) {
 				for (j = 0; j < 3; j++) {
 					d2_SetForm(fenster[0x8a + j], 2);

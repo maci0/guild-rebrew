@@ -47,6 +47,7 @@ extern char d2_MenuPlayerSetup[];
 /* clang-format off */
 extern signed char gm_SelectedMissionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format on */
 
 #ifdef REBREW_GOLD
@@ -115,12 +116,12 @@ void gm_CreateSetupFamily(void)
 	child->look = p->look;
 	child->home = p->home;
 	child->parent = p->id;
-	strcpy(child->name, gm_FemaleNames[gm_RandomMod(0x70)]);
+	strcpy(child->name, txt_TextEntries[TXT_FEMALE_NAMES + gm_RandomMod(0x70)]);
 	gm_SelectEntityHeadSet(child->slot);
 	spouse->look = p->look;
 	spouse->home = p->home;
 	spouse->parent = p->id;
-	strcpy(spouse->name, g_14a5dbc[gm_RandomMod(0xbf)]);
+	strcpy(spouse->name, txt_TextEntries[679 + gm_RandomMod(0xbf)]);
 	gm_SelectEntityHeadSet(spouse->slot);
 	child->spouse = spouse->id;
 	spouse->spouse = child->id;

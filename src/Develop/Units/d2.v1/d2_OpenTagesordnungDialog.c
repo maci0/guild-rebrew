@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
-extern int g_14aa190;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void d2_RunAmtChamberMenu(void*, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -9,6 +9,6 @@ void d2_RunAmtChamberMenu(void*, int, int);
 /* ADDRESS: GOLDDE 0x005c1df0 */
 void d2_OpenTagesordnungDialog(void)
 {
-	d2_RunAmtChamberMenu((void*) d2_RunTagesordnungDialog, g_14aa190, 1);
+	d2_RunAmtChamberMenu((void*) d2_RunTagesordnungDialog, (int) txt_TextEntries[5020], 1);
 	d3_EndCameraAndUiMode();
 }

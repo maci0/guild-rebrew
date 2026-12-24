@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern int d2_SelectedEntityUiFlags;
-extern int g_14ad1d8;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -35,11 +35,11 @@ void d2_RunSchreibstubeMenu(char* e)
 	while (main_RunFrameLoop((void*) d2_RunSchreibstubeMenu, 0x67fff) != 0) {
 		d2_OpenContactEinkaufPanel(e);
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			prod = RegisterStatusText("contact_PRODUKTION_SCHREIBEN", g_14ad1d8, 0x13);
-			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			personal = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
-			meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0xc);
+			prod = RegisterStatusText("contact_PRODUKTION_SCHREIBEN", (int) txt_TextEntries[8110], 0x13);
+			lager = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			transport = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
+			personal = RegisterStatusText("ob_PERSONALBUCH", (int) txt_TextEntries[TXT_PERSONALBUCH], 0xc);
+			meister = RegisterStatusText("ob_MEISTERBRIEF", (int) txt_TextEntries[TXT_MEISTERBRIEF], 0xc);
 		}
 		if (sv_ClickedObjekt != 0 && (d2_SelectedEntityUiFlags & 0x200)) {
 			if (sv_ClickedObjekt == personal) {

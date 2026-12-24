@@ -158,9 +158,11 @@ int lb_ExLobbyServerCommand(unsigned int*, int);
 /* Office types/externs are target-independent; the office-query bodies
  * below compile for every target. Keep this include outside the guard. */
 #include "../DieGildeAddOn/game/aemter.h"
+extern char amt_OfficeFavorAdjustmentsByStat[];
+extern char amt_OfficeFavorAdjustmentsByTitle[];
 
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if !defined(REBREW_SERVER)
-extern char* txt_TextEntries_view_at_4660;
 
 char* gm_LookupEntityRecordById(int);
 void srv_FormatStatFamily(char* x, char* out);
@@ -1854,12 +1856,12 @@ void srv_FormatStatIdentity(unsigned char* entity, char* out)
 		name,
 		entity + 0x30,
 		entity[8],
-		txt_TextEntries_view_at_4644[entity[9]],
+		txt_TextEntries[1161 + entity[9]],
 		*(unsigned short*) (entity + 0xa),
-		txt_TextEntries_view_at_4632[entity[0xc]],
-		txt_TextEntries_view_at_1104[entity[0xd]],
-		txt_TextEntries_view_at_1216[entity[0x164]],
-		txt_TextEntries_view_at_2100[entity[0x165]]
+		txt_TextEntries[1158 + entity[0xc]],
+		txt_TextEntries[276 + entity[0xd]],
+		txt_TextEntries[304 + entity[0x164]],
+		txt_TextEntries[525 + entity[0x165]]
 	);
 }
 #endif
@@ -1921,10 +1923,10 @@ void srv_FormatStatAemter(unsigned char* entity, char* out)
 	sprintf(
 		out,
 		"%s\t%s\t%s\t%s\t",
-		amt_OfficeNames[entity[0x166]],
-		amt_OfficeNames[entity[0x167]],
-		amt_OfficeNames[entity[0x168]],
-		amt_OfficeNames[entity[0x169]]
+		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x166]],
+		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x167]],
+		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x168]],
+		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x169]]
 	);
 }
 #endif
@@ -1969,7 +1971,7 @@ void srv_FormatStatFamily(char* x, char* out)
 			sprintf(buf, "%i\t%s", *(int*) (e + 4), e + 0x30);
 		}
 		else {
-			sprintf(buf, "%i\t%s", -1, txt_TextEntries_view_at_4660);
+			sprintf(buf, "%i\t%s", -1, txt_TextEntries[1165]);
 		}
 		strcat(out, buf);
 	}
@@ -2352,21 +2354,12 @@ void srv_InitBuildingTypeTable(void)
 #pragma optimize("", on)
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4d4020: addresses read from its body (D18) */
-#define OFFICE_STAT_END 0x618078
-#define OFFICE_STAT_BASE 0x617e20
-#define OFFICE_STAT_VALUE 0x617e24
-#define OFFICE_RANK_BASE 0x618080
-#define OFFICE_RANK_VALUE 0x618084
-#define OFFICE_RANK_END 0x618148
-#else
-#define OFFICE_STAT_END 0x665190
-#define OFFICE_STAT_BASE 0x664f38
-#define OFFICE_STAT_VALUE 0x664f3c
-#define OFFICE_RANK_BASE 0x665198
-#define OFFICE_RANK_VALUE 0x66519c
-#define OFFICE_RANK_END 0x665260
-#endif
+#define OFFICE_STAT_END ((int) &amt_OfficeFavorAdjustmentsByStat + 0x258)
+#define OFFICE_STAT_BASE ((int) amt_OfficeFavorAdjustmentsByStat)
+#define OFFICE_STAT_VALUE ((int) amt_OfficeFavorAdjustmentsByStat + 0x4)
+#define OFFICE_RANK_BASE ((int) amt_OfficeFavorAdjustmentsByTitle)
+#define OFFICE_RANK_VALUE ((int) amt_OfficeFavorAdjustmentsByTitle + 0x4)
+#define OFFICE_RANK_END ((int) &amt_OfficeFavorAdjustmentsByTitle + 0xc8)
 /* ADDRESS: GOLDTL 0x004e7990 */
 /* ADDRESS: GOLDDETL 0x004d4020 */
 float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)

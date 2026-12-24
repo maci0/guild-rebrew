@@ -2,7 +2,7 @@
 void gm_SameEntityId();
 extern char gm_EntitySlotTable[];
 extern char gm_LocalPlayerSlot[];
-extern char g_14b5f00[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char he_GraveSlotTextIds[];
 typedef struct View {
 	int x0;
@@ -68,5 +68,5 @@ void d2_RunGraveyardDialog(unsigned char* input)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	d2_ShowModalMessageBox(*(int*) &g_14b5f00, 0);
+	d2_ShowModalMessageBox((int) txt_TextEntries[17144], 0);
 }

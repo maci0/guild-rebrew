@@ -3,7 +3,6 @@
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-#include <string.h>
 #include <windows.h>
 
 /* SIZE 0x20 */
@@ -91,7 +90,35 @@ extern unsigned int dd_HalfMaskHigh;
 void dd_SetSoftwareClipRect(int left, int top, int right, int bottom);
 void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, unsigned int blue);
 
-#pragma intrinsic(memset)
+/* Reads the MMX bit of CPUID function 1. Returns 0 on a processor without CPUID. */
+__inline static unsigned char dd_HasMmx(void)
+{
+#ifdef NOASM
+	return 1;
+#else
+	/* clang-format off */
+	__asm {
+		pushfd
+		pop ecx              ; ecx = flags
+		mov eax, ecx
+		xor eax, 0x200000    ; flip the ID bit
+		push eax
+		popfd
+		pushfd
+		pop eax
+		xor eax, ecx
+		test eax, 0x200000   ; the bit changes only when the processor has CPUID
+		mov eax, 0
+		je short NoCpuid
+		inc eax              ; function 1: feature flags
+		cpuid
+		test edx, 0x800000   ; bit 23: MMX
+		setne al
+	NoCpuid:
+	}
+	/* clang-format on */
+#endif
+}
 
 /* Creates the drawing surfaces for one display mode. Returns 0 on failure. */
 /* ADDRESS: GOLD 0x0041d2e0 */
@@ -107,7 +134,7 @@ char dd_InitDisplayMode(
 )
 {
 	DD_SURFACE_DESC desc;
-	BITMAPINFOHEADER bitmap;
+	BITMAPINFO bitmap;
 	DD_PIXEL_FORMAT format;
 	DD_CAPS caps;
 	HDC dc;
@@ -146,16 +173,54 @@ char dd_InitDisplayMode(
 	g_1463568 = rounded_bits / 8;
 	g_1464fac = g_1463568 * width;
 	g_146358c = g_1464fac * height;
-	/* The original sets this from the CPUID MMX bit in inline assembly and fails without MMX. */
-	g_631220 = 1;
+	g_631220 = dd_HasMmx();
 	dd_HasMode800x600 = 0;
 	dd_HasMode1024x768 = 0;
 	dd_HasMode1152x864 = 0;
+	if (g_631220 == 0) {
+		return 0;
+	}
 	dd_BuildGlyphIndexTable(dd_GlyphIndexTable);
 	g_631221 = 0;
 	if (g_14635ac == 4 || g_14635ac == 2) {
 		g_1463584 = m_alloc(g_146358c, "dd:membuff");
-		memset(g_1463584, 0, g_146358c);
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (g_1463584);
+			int fill_len_ = (int) (g_146358c);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, g_1463584   ; edi = destination
+			mov ebx, g_146358c   ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short FillTail1  ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		FillTail1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	switch (g_14635ac) {
 	case 3:
@@ -195,7 +260,48 @@ char dd_InitDisplayMode(
 				return 0;
 			}
 		}
-		memset(&desc, 0, sizeof(desc));
+		{
+			int fill_size = sizeof(desc);
+			DD_SURFACE_DESC* fill_to = &desc;
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fill_to);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, fill_to     ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail2  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail2:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		desc.size = sizeof(desc);
 		desc.flags = 0x21;
 		desc.caps = 0x2218;
@@ -281,7 +387,48 @@ char dd_InitDisplayMode(
 				return 0;
 			}
 		}
-		memset(&desc, 0, sizeof(desc));
+		{
+			int fill_size = sizeof(desc);
+			DD_SURFACE_DESC* fill_to = &desc;
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fill_to);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, fill_to     ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail3  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail3:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		desc.size = sizeof(desc);
 		desc.flags = 1;
 		desc.caps = 0x200;
@@ -310,7 +457,48 @@ char dd_InitDisplayMode(
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(DD_SOURCE, 0x55e, "dd_FrontBuffer->lpVtbl->SetClipper(dd_FrontBuffer, lpClipper)");
 		}
-		memset(&desc, 0, sizeof(desc));
+		{
+			int fill_size = sizeof(desc);
+			DD_SURFACE_DESC* fill_to = &desc;
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fill_to);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, fill_to     ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail4  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail4:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		desc.size = sizeof(desc);
 		desc.width = width;
 		desc.caps = 0x2040;
@@ -333,23 +521,63 @@ char dd_InitDisplayMode(
 		break;
 	case 0:
 		dc = GetDC(dd_Window);
-		bitmap.biSize = sizeof(bitmap);
-		bitmap.biWidth = width;
-		bitmap.biHeight = height;
-		bitmap.biPlanes = 1;
-		bitmap.biBitCount = (WORD) bits_per_pixel;
-		bitmap.biCompression = 0;
-		bitmap.biXPelsPerMeter = 0;
-		bitmap.biYPelsPerMeter = 0;
-		bitmap.biClrUsed = 0;
-		bitmap.biClrImportant = 0;
-		dd_DibSection = CreateDIBSection(dc, (BITMAPINFO*) &bitmap, 0, &g_1463584, 0, 0);
+		bitmap.bmiHeader.biSize = sizeof(bitmap.bmiHeader);
+		bitmap.bmiHeader.biWidth = width;
+		bitmap.bmiHeader.biHeight = height;
+		bitmap.bmiHeader.biPlanes = 1;
+		bitmap.bmiHeader.biBitCount = (WORD) bits_per_pixel;
+		bitmap.bmiHeader.biCompression = 0;
+		bitmap.bmiHeader.biXPelsPerMeter = 0;
+		bitmap.bmiHeader.biYPelsPerMeter = 0;
+		bitmap.bmiHeader.biClrUsed = 0;
+		bitmap.bmiHeader.biClrImportant = 0;
+		dd_DibSection = CreateDIBSection(dc, &bitmap, 0, &g_1463584, 0, 0);
 		if (dd_DibSection == 0) {
 			return 0;
 		}
 		ReleaseDC(dd_Window, dc);
-		memset(g_1463584, 0, bits_per_pixel / 8 * width * height);
-		if (bitmap.biHeight > 0) {
+		{
+			int fill_size = bits_per_pixel / 8 * width * height;
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (g_1463584);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, g_1463584   ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail5  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail5:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		if (bitmap.bmiHeader.biHeight > 0) {
 			g_14635a0 = (char*) g_1463584 + (height - 1) * g_1464fac;
 		}
 		else {
@@ -372,9 +600,9 @@ char dd_InitDisplayMode(
 			dd_BlueMask = 0xff;
 			break;
 		case 16:
-			g_1464fbc = 0;
-			g_1463579 = 10;
 			g_1463578 = 5;
+			g_1463579 = 10;
+			g_1464fbc = 0;
 			g_14650e4 = 3;
 			g_1463581 = 3;
 			g_1464fc4 = 3;
@@ -391,28 +619,66 @@ char dd_InitDisplayMode(
 		break;
 	}
 	if (bits_per_pixel > 8 && g_14635ac != 0) {
-		memset(&format, 0, sizeof(format));
+		{
+			int fill_size = sizeof(format);
+			DD_PIXEL_FORMAT* fill_to = &format;
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fill_to);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, fill_to     ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail6  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail6:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		format.size = sizeof(format);
 		d3d_LastResult = DD_METHOD(DD_GET_PIXEL_FORMAT, g_631210, 0x54)(g_631208, &format);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(DD_SOURCE, 0x5b7, "dd_FrontBuffer->lpVtbl->GetPixelFormat(dd_BackBuffer, &ddpf)");
 		}
-		red = format.red_mask;
-		dd_RedMask = red;
-		green = format.green_mask;
-		dd_GreenMask = green;
-		blue = format.blue_mask;
-		dd_BlueMask = blue;
+		dd_RedMask = red = format.red_mask;
+		dd_GreenMask = green = format.green_mask;
+		dd_BlueMask = blue = format.blue_mask;
 		for (i = 0; i < bits_per_pixel; i++) {
-			if ((unsigned char) (red & 1) != 1) {
+			if ((red & 1) != 1) {
 				red >>= 1;
 				g_1463579++;
 			}
-			if ((unsigned char) (green & 1) != 1) {
+			if ((green & 1) != 1) {
 				green >>= 1;
 				g_1463578++;
 			}
-			if ((unsigned char) (blue & 1) != 1) {
+			if ((blue & 1) != 1) {
 				blue >>= 1;
 				g_1464fbc++;
 			}
@@ -421,15 +687,15 @@ char dd_InitDisplayMode(
 		green_bits = 0;
 		blue_bits = 0;
 		for (i = 0; i < bits_per_pixel; i++) {
-			if ((unsigned char) (red & 1) == 1) {
+			if ((red & 1) == 1) {
 				red >>= 1;
 				red_bits++;
 			}
-			if ((unsigned char) (green & 1) == 1) {
+			if ((green & 1) == 1) {
 				green >>= 1;
 				green_bits++;
 			}
-			if ((unsigned char) (blue & 1) == 1) {
+			if ((blue & 1) == 1) {
 				blue >>= 1;
 				blue_bits++;
 			}

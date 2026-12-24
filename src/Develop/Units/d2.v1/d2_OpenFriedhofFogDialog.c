@@ -29,7 +29,6 @@ int d2_CheckActionBlocker(int, int);
 void cm_SendCopyEntityData(int*);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
-extern int g_14b55f8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* txt_TextEntries[];
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
@@ -120,7 +119,7 @@ void d2_OpenFriedhofFogDialog(int building)
 	query[2] = 0xa07c43b4;
 	query[3] = 1;
 	query[0x13] = 0x727;
-	rec = d2_RunCityScrollMapDialog(1, query, g_14b55f8, 0, 0);
+	rec = d2_RunCityScrollMapDialog(1, query, (int) txt_TextEntries[16566], 0, 0);
 	if (!rec) {
 		d3_EndCameraAndUiMode();
 		return;

@@ -3,8 +3,7 @@
 __declspec(dllimport) void __stdcall AIL_set_sample_volume(int, int);
 __declspec(dllimport) int __stdcall AIL_set_sample_pan(int, int);
 __declspec(dllimport) int __stdcall AIL_set_sample_loop_count(int, int);
-typedef int(__stdcall* MSX_SAMPLE_STATUS_FN)(int);
-extern MSX_SAMPLE_STATUS_FN imp_AIL_sample_status;
+__declspec(dllimport) int __stdcall AIL_sample_status(int);
 __declspec(dllimport) void __stdcall AIL_set_sample_playback_rate(int, int);
 __declspec(dllimport) int __stdcall AIL_sample_playback_rate(int);
 __declspec(dllimport) int __stdcall AIL_sample_volume(int);
@@ -189,7 +188,7 @@ int msx_GetSampleStatus(int sampleHandle)
 	int r = -1;
 
 	if (msx_Initialized != 0 && msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-		r = imp_AIL_sample_status(sampleHandle);
+		r = AIL_sample_status(sampleHandle);
 	}
 	return r;
 }

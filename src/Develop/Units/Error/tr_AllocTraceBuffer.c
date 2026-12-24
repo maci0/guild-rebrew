@@ -3,8 +3,8 @@
 
 extern char* err_TraceStackBase;
 extern char* err_TraceStackEnd;
-extern char* err_TraceGuardHeadStr;
-extern char* err_TraceGuardTailStr;
+char* err_TraceGuardHeadStr = "*bRaIn DeaD%&";
+char* err_TraceGuardTailStr = "%aRscH Ab :-)";
 
 char* strncpy(char* dst, const char* src, unsigned int n);
 

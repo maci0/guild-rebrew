@@ -21,13 +21,10 @@ typedef struct {
 #define HOUSES 768
 
 extern char* d2_CurrentWindow;
-extern int d2_AmtButton1Text;
-extern int d2_AmtButton2Text;
-extern int d2_AmtButton3Text;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char* txt_TextEntries[];
 extern unsigned char g_slot_table[];
 
 int amt_FindOfficeSlotByType(int, void*);
@@ -63,9 +60,9 @@ void d2_SetElementEnabled(int, int);
 #else
 #define AMT_ENTITIES ((ENTITY_RECORD*) gm_EntitySlotTable)
 #define AMT_FORM "locations\\rathaus\\amtsbewerbung2"
-#define AMT_BUTTON1 d2_AmtButton1Text
-#define AMT_BUTTON2 d2_AmtButton2Text
-#define AMT_BUTTON3 d2_AmtButton3Text
+#define AMT_BUTTON1 ((int) txt_TextEntries[TXT_AMT_BUTTON1])
+#define AMT_BUTTON2 ((int) txt_TextEntries[TXT_AMT_BUTTON2])
+#define AMT_BUTTON3 ((int) txt_TextEntries[TXT_AMT_BUTTON3])
 #define AMT_WINDOW_WIDTH (((int*) d2_CurrentWindow)[3])
 #endif
 

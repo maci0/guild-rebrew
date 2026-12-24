@@ -37,6 +37,7 @@ typedef struct copy_12_dwords {
 #pragma clang diagnostic pop
 #endif
 #include "../game/entity.h" /* NOLINT(readability-duplicate-include): This translation unit needs the entity declarations. */
+extern int ls_NetworkSaveRequest;
 extern char* txt_TextEntries[];
 
 ushort gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
@@ -5989,9 +5990,9 @@ void d2_ShowStatusBanner(char* a);
 #define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
 #else
 #define ADDR_79CCAA 0x79ccaa
-#define ADDR_79CD44 0x79cd44
+#define ADDR_79CD44 ((int) gm_EntitySlotTable + 0x4)
 #define ADDR_71DA90 ((int) he_ActionSlots + 0x22f50)
-#define ADDR_71C1A4 0x71c1a4
+#define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
 #endif
 extern int ai_SysMessageRoundFlag;
 extern char* ch_PathGridSceneCache;
@@ -6134,7 +6135,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 			d3_UpdateBuildingWimpelTextures(*(int*) ((char*) &packet + 0x11));
 			break;
 		case 15:
-			*(int*) SYSMSG_ADDRESS(0x774980, 0x71daa0, 0x6f25c8) = *(int*) ((char*) &packet + 0x11);
+			*(int*) &ls_NetworkSaveRequest = *(int*) ((char*) &packet + 0x11);
 			{
 				int n;
 				char c;

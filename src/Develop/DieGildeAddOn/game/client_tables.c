@@ -1135,6 +1135,12 @@ CharacterStatRecord gm_CategoryStatTemplates[35] = {
 
 #undef STAT_RECORD
 
+/* Groschen per unit of the currency objects, object type 61 first. */
+/* ADDRESS: GOLDTL 0x006996b0 */
+/* ADDRESS: GOLD 0x0061a980 */
+/* ADDRESS: GOLDDETL 0x00643c30 */
+int gm_CurrencyUnitValues[16] = {32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32};
+
 /* ADDRESS: GOLDTL 0x006a4770 */
 /* ADDRESS: GOLD 0x00625720 */
 /* ADDRESS: GOLDDETL 0x0064e9e0 */

@@ -17,13 +17,7 @@ extern unsigned short* cut_CombatDefenderEntity;
 #include "spiel.h"
 
 /* Inferred 32-slot entity lookup. */
-#ifdef REBREW_GOLD
 #define gm_SMALL_ENTITY_BASE ((int) gm_SmallEntityTable)
-#elif defined(REBREW_GOLDDETL)
-#define gm_SMALL_ENTITY_BASE 0x95c7c0
-#else
-#define gm_SMALL_ENTITY_BASE 0x9b4a40
-#endif
 
 /* ADDRESS: GOLDTL 0x004cef30 */
 /* ADDRESS: GOLDDETL 0x004bc490 */

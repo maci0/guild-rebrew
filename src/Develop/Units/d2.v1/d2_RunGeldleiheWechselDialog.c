@@ -16,8 +16,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* d2_CurrentWindow;
-extern int d2_WechselButton1Text;
-extern int d2_WechselButton2Text;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char str_empty[];
 
 int d2_LoadForm(int, int, char*);
@@ -44,6 +43,8 @@ void d2_ScrollWindow(int, int, int);
 void d2_RunWechselGebuehrenDialog(char*);
 void d2_ShowMoneyExchangeDialog(char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+extern GOLD_GUI_WINDOW d2_Windows[];
 extern char* txt_TextEntries[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -71,8 +72,8 @@ int gm_SumQueryEntryValues(int containerId);
 #else
 #define WECHSEL_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define WECHSEL_EMPTY str_empty
-#define WECHSEL_BUTTON1 d2_WechselButton1Text
-#define WECHSEL_BUTTON2 d2_WechselButton2Text
+#define WECHSEL_BUTTON1 ((int) txt_TextEntries[TXT_WECHSEL_BUTTON1])
+#define WECHSEL_BUTTON2 ((int) txt_TextEntries[TXT_WECHSEL_BUTTON2])
 #define WECHSEL_ACCEPT 2
 #define WECHSEL_FRAME d2_DrawPanelFrame
 #define WECHSEL_TEXT d2_ShowTxt
@@ -85,11 +86,7 @@ int gm_SumQueryEntryValues(int containerId);
 #define WECHSEL_FONT(id) (((D2_CONTROL_TL*) d2_Controls)[id].font)
 #define WECHSEL_WINDOW_X (*(int*) (d2_CurrentWindow + 4))
 #define WECHSEL_WINDOW_Y (*(int*) (d2_CurrentWindow + 8))
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x58b590: margins at 0xfbb748, pushes itself (D18) */
-#define WECHSEL_MARGIN(n) (*(int*) (0xfbb748 + i * 0x3cc + (n) * 4))
-#else
-#define WECHSEL_MARGIN(n) (*(int*) (0x10162e8 + i * 0x3cc + (n) * 4))
-#endif
+#define WECHSEL_MARGIN(n) (*(int*) (((int) d2_Windows + 0x3a8) + i * 0x3cc + (n) * 4))
 #endif
 #define WECHSEL_SELF ((void*) d2_RunGeldleiheWechselDialog)
 #if defined(REBREW_GOLDDETL)

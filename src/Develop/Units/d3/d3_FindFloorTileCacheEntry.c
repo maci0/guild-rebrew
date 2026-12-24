@@ -17,11 +17,10 @@ char* d3_FindFloorTileCacheEntry(
 )
 {
 	unsigned char patch[25];
-	volatile unsigned int patchSize;
-	volatile unsigned char* patchPtr;
-	unsigned int row, column, mask, side, key, count, slot_index;
-	char* entries;
-	char* entry;
+	unsigned int patchSize;
+	unsigned char* patchPtr;
+	unsigned int row, column, mask, side, key, slot_index;
+	FLOOR_TILE_SLOT* slot;
 	mask = dimension - 1;
 	side = extent + 1;
 	patchSize = 25;
@@ -74,13 +73,11 @@ char* d3_FindFloorTileCacheEntry(
 	if (checksum) {
 		*checksum = key;
 	}
-	count = GOLD_FLOOR_CACHE_CAPACITY;
-	entries = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
-	for (slot_index = 0; slot_index < count; ++slot_index) {
-		entry = entries + slot_index * 68;
-		if (*(void**) entry != 0 && *(unsigned int*) (entry + 8) == extent && *(unsigned int*) (entry + 12) == key) {
-			*(int*) (entry + 4) = *(int*) GOLD_D3_TICK_ADDRESS;
-			return entry;
+	slot = GOLD_FLOOR_CACHE_SLOTS;
+	for (slot_index = 0; slot_index < GOLD_FLOOR_CACHE_CAPACITY; ++slot_index, ++slot) {
+		if (slot->texture != 0 && slot->extent == extent && slot->checksum == key) {
+			GOLD_FLOOR_CACHE_SLOTS[slot_index].last_used_tick = *(unsigned int*) GOLD_D3_TICK_ADDRESS;
+			return (char*) &GOLD_FLOOR_CACHE_SLOTS[slot_index];
 		}
 	}
 	return 0;

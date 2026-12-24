@@ -5,6 +5,7 @@ extern volatile int tb_AnimationTicks;
 extern int d2_AnimLastTick;
 
 #if defined(REBREW_GOLD)
+extern char d2_AnimationSlots[];
 void d2_ClearAnimationSlot(int index);
 #else
 void d2_ClearAnimationSlot(int index);
@@ -45,7 +46,7 @@ void d2_UpdateAnimations(void)
 	delta = (unsigned int) (tb_AnimationTicks - d2_AnimLastTick) < 1U ? 1 : tb_AnimationTicks - d2_AnimLastTick;
 	d2_AnimLastTick = tb_AnimationTicks;
 	index = 0;
-	for (p = (char*) 0xf8a524; (int) p < 0xf8a634; index++, p += 0x11) {
+	for (p = d2_AnimationSlots + 4; (int) p < (int) (d2_AnimationSlots + 0x114); index++, p += 0x11) {
 		obj = *(char**) (p - 4);
 		if (obj == 0 || *(signed char*) p < 0) {
 			continue;

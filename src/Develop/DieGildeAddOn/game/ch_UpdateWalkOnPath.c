@@ -1,16 +1,13 @@
 extern char d3_Universes[];
 extern int ch_UpdateTime;
-extern char flt_64_0[];
 extern char d3_ActiveScene[];
 static const float flt_30_0 = 30.0f;
 static const float flt_15_0_alt = 15.0f;
 static const double dbl_3_0 = 3.0;
 static const float flt_50_0 = 50.0f;
-extern float g_662918;
 extern char ch_SceneDebugSwitch;
 extern float ch_WalkPathWorldOffset[3];
 static const float flt_24_0 = 24.0f;
-extern float g_662924;
 static const float flt_45_0 = 45.0f;
 static const float flt_75_0 = 75.0f;
 #include <math.h>
@@ -84,7 +81,7 @@ unsigned int ch_UpdateWalkOnPath(int walk_action, int supermap)
 			delay_or_x_delta_or_distance = (delay_or_x_delta_or_distance * *&dbl_3_0);
 		}
 		delay_or_y_delta_or_world_offset = *&flt_50_0 / *(float*) (supermap_or_scene_object + 0x10);
-		ct = *&g_662918;
+		ct = 2.0f;
 		if (ct < delay_or_y_delta_or_world_offset) {
 			delay_or_y_delta_or_world_offset = delay_or_x_delta_or_distance;
 		}
@@ -235,10 +232,10 @@ Lafter:
 				delay_or_x_delta_or_distance = *&flt_24_0;
 			}
 			else if (*(int*) (character + 4) & 0x10) {
-				delay_or_x_delta_or_distance = *(float*) &flt_64_0;
+				delay_or_x_delta_or_distance = 64.0f;
 			}
 			else {
-				delay_or_x_delta_or_distance = *&g_662924;
+				delay_or_x_delta_or_distance = 8.0f;
 			}
 		}
 		else if (*(int*) (character + 4) & 8) {

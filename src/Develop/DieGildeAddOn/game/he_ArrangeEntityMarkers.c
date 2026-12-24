@@ -5,7 +5,6 @@
 /* clang-format on */
 
 extern Rec7dc6e0 he_EntityMarkerSlots[64];
-extern float d3_TwoPi;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -50,7 +49,7 @@ void he_ArrangeEntityMarkers(char* entity)
 	for (i = 0; i < count; i++) {
 		slot = list[i];
 		d3_GetObjectVerticalBounds((char*) slot->d, &lo, &hi);
-		angle = (float) i * d3_TwoPi / (float) count;
+		angle = (float) i * 6.2831855f / (float) count;
 		out[0] = (float) sin(angle) * t + pos[0];
 		out[1] = (hi - lo) * 0.5 + pos[1];
 		out[2] = (float) cos(angle) * t + pos[2];

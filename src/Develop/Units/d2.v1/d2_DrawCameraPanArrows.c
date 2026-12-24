@@ -1,8 +1,9 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+extern int d2_CameraPanModeX;
+extern int d2_CameraPanModeY;
 /* clang-format on */
-extern char flt_525_0[];
 /* Draws the four direction arrows of the camera pad: each mode is 1 or 2
  * depending on whether the camera vector already sits at its limit. */
 
@@ -58,7 +59,7 @@ void d2_DrawCameraPanArrows(void)
 	c = 0;
 	d = 0;
 	rec = d2_GetResourceData(0x52c);
-	mode = *(int*) 0x6f22cc;
+	mode = d2_CameraPanModeX;
 	if (mode == -1) {
 		a = 1;
 		if (!SAME(0xfc)) {
@@ -79,7 +80,7 @@ void d2_DrawCameraPanArrows(void)
 			a = 1;
 		}
 	}
-	mode = *(int*) 0x6f22d0;
+	mode = d2_CameraPanModeY;
 	if (mode == -1) {
 		c = 1;
 		if (!SAME(0xb4)) {
@@ -184,22 +185,10 @@ void d2_DrawCameraPanArrows(void)
 	}
 	d2_SetClipRect(0, 0, *(int*) (d2_ScreenSurface + 4), *(int*) (d2_ScreenSurface + 8));
 	if (up == 2) {
-		d2_DrawSpriteFromSet(
-			d2_ViewportWidth / 2 - 0x14,
-			(*(float*) &flt_525_0 * d2_UiScale - 30.0f),
-			d2_ScreenSurface,
-			res,
-			0
-		);
+		d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (525.0f * d2_UiScale - 30.0f), d2_ScreenSurface, res, 0);
 	}
 	else if (up == 1) {
-		d2_DrawSpriteFromSet(
-			d2_ViewportWidth / 2 - 0x14,
-			(*(float*) &flt_525_0 * d2_UiScale - 30.0f),
-			d2_ScreenSurface,
-			res,
-			1
-		);
+		d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (525.0f * d2_UiScale - 30.0f), d2_ScreenSurface, res, 1);
 	}
 	if (left == 2) {
 		d2_DrawSpriteFromSet(8, d2_ScreenHeight / 2 + 0x14, d2_ScreenSurface, res, 2);

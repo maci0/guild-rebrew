@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char d3_SceneRenderListHeadSentinel[788];
 /* clang-format on */
 extern int g_fb9598;
 
@@ -12,7 +13,7 @@ void d3_UnlinkEffect(char* node)
 
 	prev = *(char**) (node + 0x318);
 	owner = *(char**) (node + 0x2f0);
-	if (prev == (char*) 0xfb95e0) {
+	if (prev == (char*) d3_SceneRenderListHeadSentinel) {
 		*(int*) (owner + 0xa4) = *(int*) (node + 0x314);
 	}
 	else {

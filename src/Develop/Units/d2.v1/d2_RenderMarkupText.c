@@ -2,6 +2,11 @@
 
 #include <stdio.h>
 #include <string.h>
+extern char d2_InputFields[];
+extern char d2_MarkupTokens[];
+extern Win_1015f40 d2_Windows[0x60];
+extern int d2_MarkupRunCount;
+extern int d2_MarkupTextColor;
 extern int d2_WinIconsResourceId;
 extern char txt_TextRecords[][0x50];
 extern char* txt_TextEntries[];
@@ -35,7 +40,7 @@ int _isctype(int c, int type);
 #define MARKUP_APPEND(x, y, img, win) d2_AppendWindowText((x), (y), (char*) (img), (win))
 #define MARKUP_EDIT_TEXT(img, text) d2_SetEditControlText((img), (char*) (text))
 #define MARKUP_EQUALIZE d2_EqualizeWindowButtonWidths
-#define MARKUP_WINDOW(win) ((win) * 0x3c4 + 0xf8f120)
+#define MARKUP_WINDOW(win) ((win) * 0x3c4 + ((int) d2_Windows))
 #define MARKUP_POS(slot, gold, tl) (*(short*) ((slot) + (gold)))
 #define MARKUP_COUNT(slot) (*(short*) ((slot) + 0x1c))
 #define MARKUP_ITEM_FIELD(id, gold, tl) (MARKUP_ITEMS[id].gold)
@@ -55,27 +60,27 @@ int _isctype(int c, int type);
 #define MARKUP_CTYPE (crt_CtypeTablePtr)
 #define MARKUP_MB_CUR_MAX (crt_MbCurMax)
 #define MARKUP_FILE_TABLE (*(int*) &d2_FileObjTable)
-#define MARKUP_RUNS (*(int*) 0x6ed954)
+#define MARKUP_RUNS (d2_MarkupRunCount)
 #define MARKUP_SKIP_DRAW (d2_SuppressTextOutput)
-#define MARKUP_COLOR (*(int*) 0x6ed9c0)
-#define MARKUP_TEXT 0xf8abe0
-#define MARKUP_TEXT_END 0xf8abe2
-#define MARKUP_RGB 0xf8ace0
-#define MARKUP_BLUE 0xf8ace2
-#define MARKUP_STYLE 0xf8ace4
-#define MARKUP_WIDTH 0xf8ace8
+#define MARKUP_COLOR (d2_MarkupTextColor)
+#define MARKUP_TEXT ((int) d2_MarkupTokens)
+#define MARKUP_TEXT_END ((int) d2_MarkupTokens + 0x2)
+#define MARKUP_RGB ((int) d2_MarkupTokens + 0x100)
+#define MARKUP_BLUE ((int) d2_MarkupTokens + 0x102)
+#define MARKUP_STYLE ((int) d2_MarkupTokens + 0x104)
+#define MARKUP_WIDTH ((int) d2_MarkupTokens + 0x108)
 #define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
 #define MARKUP_TAB_TEXT ((int) "M")
 #define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
 #define MARKUP_IMAGE_TABLE ((int) "")
-#define MARKUP_FIELD_WIDTH 0xfa6030
-#define MARKUP_FIELD_TEXT_BUFFER 0xfa604c
-#define MARKUP_FIELD_CONTROL 0xfa6154
-#define MARKUP_FIELD_FONT 0xfa6158
-#define MARKUP_FIELD_ID 0xfa6168
-#define MARKUP_FIELD_LABEL 0xfa616c
-#define MARKUP_FIELD_INDEX 0xfa6170
-#define MARKUP_FIELD_CURSOR 0xfa6174
+#define MARKUP_FIELD_WIDTH ((int) d2_InputFields + 0x10)
+#define MARKUP_FIELD_TEXT_BUFFER ((int) d2_InputFields + 0x2c)
+#define MARKUP_FIELD_CONTROL ((int) &d2_InputFields + 0x134)
+#define MARKUP_FIELD_FONT ((int) &d2_InputFields + 0x138)
+#define MARKUP_FIELD_ID ((int) &d2_InputFields + 0x148)
+#define MARKUP_FIELD_LABEL ((int) &d2_InputFields + 0x14c)
+#define MARKUP_FIELD_INDEX ((int) &d2_InputFields + 0x150)
+#define MARKUP_FIELD_CURSOR ((int) &d2_InputFields + 0x154)
 #define MARKUP_TEXT_IDS ((int) txt_TextEntries)
 #define MARKUP_FONT_NAME "_FONT"
 #define MARKUP_IMAGE_NAME "_BUTTON_RED"
@@ -150,7 +155,7 @@ int d2_GetResourceData(int table, int index);
 #define MARKUP_APPEND(x, y, img, win) d2_AddWindowText((y), (x), (img), (win))
 #define MARKUP_EDIT_TEXT d2_SetEditControlText
 #define MARKUP_EQUALIZE d2_NormalizeWindowButtonWidths
-#define MARKUP_WINDOW(win) ((win) * 0x3cc + 0x1015f40)
+#define MARKUP_WINDOW(win) ((win) * 0x3cc + ((int) d2_Windows))
 #define MARKUP_POS(slot, gold, tl) (*(int*) ((slot) + (tl)))
 #define MARKUP_COUNT(slot) (*(int*) ((slot) + 0x2c))
 #define MARKUP_ITEM_FIELD(id, gold, tl) (MARKUP_ITEMS[id].tl)
@@ -171,24 +176,24 @@ int d2_GetResourceData(int table, int index);
 #define MARKUP_RUNS d2_MarkupRunCount
 #define MARKUP_SKIP_DRAW d2_SuppressTextOutput
 #define MARKUP_COLOR d2_MarkupTextColor
-#define MARKUP_TEXT 0x10119e0
+#define MARKUP_TEXT ((int) d2_MarkupTokens)
 #define MARKUP_TEXT_END ((int) txt_TextRecords + 0x19ae2)
 #define MARKUP_RGB ((int) txt_TextRecords + 0x19be0)
 #define MARKUP_BLUE ((int) txt_TextRecords + 0x19be2)
-#define MARKUP_STYLE 0x1011ae4
-#define MARKUP_WIDTH 0x1011ae8
+#define MARKUP_STYLE ((int) d2_MarkupTokens + 0x104)
+#define MARKUP_WIDTH ((int) d2_MarkupTokens + 0x108)
 #define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
 #define MARKUP_TAB_TEXT ADDR_67D52C
 #define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
 #define MARKUP_IMAGE_TABLE ((int) "")
-#define MARKUP_FIELD_WIDTH 0x102d150
+#define MARKUP_FIELD_WIDTH ((int) d2_InputFields + 0x10)
 #define MARKUP_FIELD_TEXT_BUFFER ((int) txt_TextRecords + 0x3526c)
-#define MARKUP_FIELD_CONTROL 0x102d274
+#define MARKUP_FIELD_CONTROL ((int) &d2_InputFields + 0x134)
 #define MARKUP_FIELD_FONT ((int) txt_TextRecords + 0x35378)
-#define MARKUP_FIELD_ID 0x102d288
-#define MARKUP_FIELD_LABEL 0x102d28c
-#define MARKUP_FIELD_INDEX 0x102d290
-#define MARKUP_FIELD_CURSOR 0x102d294
+#define MARKUP_FIELD_ID ((int) &d2_InputFields + 0x148)
+#define MARKUP_FIELD_LABEL ((int) &d2_InputFields + 0x14c)
+#define MARKUP_FIELD_INDEX ((int) &d2_InputFields + 0x150)
+#define MARKUP_FIELD_CURSOR ((int) &d2_InputFields + 0x154)
 #define MARKUP_TEXT_IDS ((int) txt_TextEntries)
 #define MARKUP_FONT_NAME "_FONT"
 #define MARKUP_IMAGE_NAME "_IMG"
@@ -225,27 +230,23 @@ int d2_GetResourceData(int table, int index);
  * glyph buffer and emits the runs through the draw helpers. */
 #if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x45fc20: addresses read from its body (D18) */
 #define ADDR_67D52C ((int) "M")
-#else
-#define ADDR_67D52C ((int) "M")
-#endif
 #endif
 #if defined(REBREW_GOLDDETL)
 #undef MARKUP_WINDOW
-#define MARKUP_WINDOW(win) ((win) * 0x3cc + 0xfbb3a0)
+#define MARKUP_WINDOW(win) ((win) * 0x3cc + ((int) d2_Windows))
 #undef MARKUP_TEXT
-#define MARKUP_TEXT 0xfb6e60
+#define MARKUP_TEXT ((int) d2_MarkupTokens)
 #undef MARKUP_TEXT_END
-#define MARKUP_TEXT_END 0xfb6e62
+#define MARKUP_TEXT_END ((int) d2_MarkupTokens + 0x2)
 #undef MARKUP_RGB
-#define MARKUP_RGB 0xfb6f60
+#define MARKUP_RGB ((int) d2_MarkupTokens + 0x100)
 #undef MARKUP_BLUE
-#define MARKUP_BLUE 0xfb6f62
+#define MARKUP_BLUE ((int) d2_MarkupTokens + 0x102)
 #undef MARKUP_STYLE
-#define MARKUP_STYLE 0xfb6f64
+#define MARKUP_STYLE ((int) d2_MarkupTokens + 0x104)
 #undef MARKUP_WIDTH
-#define MARKUP_WIDTH 0xfb6f68
+#define MARKUP_WIDTH ((int) d2_MarkupTokens + 0x108)
 #undef MARKUP_UNKNOWN_COMMAND
 #define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
 #undef MARKUP_MISSING_BRACKET
@@ -253,21 +254,21 @@ int d2_GetResourceData(int table, int index);
 #undef MARKUP_IMAGE_TABLE
 #define MARKUP_IMAGE_TABLE ((int) "")
 #undef MARKUP_FIELD_WIDTH
-#define MARKUP_FIELD_WIDTH 0xfd25b0
+#define MARKUP_FIELD_WIDTH ((int) d2_InputFields + 0x10)
 #undef MARKUP_FIELD_TEXT_BUFFER
-#define MARKUP_FIELD_TEXT_BUFFER 0xfd25cc
+#define MARKUP_FIELD_TEXT_BUFFER ((int) d2_InputFields + 0x2c)
 #undef MARKUP_FIELD_CONTROL
-#define MARKUP_FIELD_CONTROL 0xfd26d4
+#define MARKUP_FIELD_CONTROL ((int) d2_InputFields + 0x134)
 #undef MARKUP_FIELD_FONT
-#define MARKUP_FIELD_FONT 0xfd26d8
+#define MARKUP_FIELD_FONT ((int) d2_InputFields + 0x138)
 #undef MARKUP_FIELD_ID
-#define MARKUP_FIELD_ID 0xfd26e8
+#define MARKUP_FIELD_ID ((int) d2_InputFields + 0x148)
 #undef MARKUP_FIELD_LABEL
-#define MARKUP_FIELD_LABEL 0xfd26ec
+#define MARKUP_FIELD_LABEL ((int) d2_InputFields + 0x14c)
 #undef MARKUP_FIELD_INDEX
-#define MARKUP_FIELD_INDEX 0xfd26f0
+#define MARKUP_FIELD_INDEX ((int) d2_InputFields + 0x150)
 #undef MARKUP_FIELD_CURSOR
-#define MARKUP_FIELD_CURSOR 0xfd26f4
+#define MARKUP_FIELD_CURSOR ((int) d2_InputFields + 0x154)
 #undef MARKUP_TEXT_IDS
 #define MARKUP_TEXT_IDS ((int) txt_TextEntries)
 #endif

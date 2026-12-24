@@ -33,6 +33,13 @@ extern unsigned char* gm_FilterCursor;
 #include "entity.h"
 #include "game_data.h"
 
+/* The servers link these constants by name; the clients hold them as literals. */
+#if !defined(REBREW_SERVER)
+#define g_const_42_0 42.0f
+#define g_const_neg_1_0 (-1.0f)
+#define gm_ItemPricePercentToRatio 0.01f
+#endif
+
 #define Record LinkedNode
 
 void m_FreeTracked(void*);
@@ -4075,13 +4082,6 @@ void gm_KillSpieler(unsigned int index, int removeMode)
 /* Per-slot id list at slot + 0x5c: GOLDDETL lea edi,[ebp+0x79cd9c] at 0x4f1feb,
  * GOLDTL lea edi,[ebp+0x7f4cfc] at 0x506c6b, GOLD and GOLDDE lea edi,[ebp+0x770bdc]
  * at 0x503e1b. gm_EntitySlotTable + 0x5c + v12 is scheduled differently. */
-#if defined(REBREW_GOLDDETL)
-#define KILL_SLOT_IDS 0x79cd9c
-#elif defined(REBREW_GOLD)
-#define KILL_SLOT_IDS 0x770bdc
-#else
-#define KILL_SLOT_IDS 0x7f4cfc
-#endif
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 void gm_CleanupPlayerActions(void*);
@@ -4186,15 +4186,11 @@ void gm_KillSpieler(int slotIndex, int removeMode)
 		for (v9 = 0; v9 < 0x87; v9++) {
 			v10[v9] = 0;
 		}
-		v9 = 8;
-		v14 = (unsigned int*) (KILL_SLOT_IDS + v12);
-		*(unsigned short*) ent = 0xffff;
-		*(int*) (gm_EntityIdField + v12) = -1;
-		do {
-			*v14 = 0xffffffff;
-			v14 += 1;
-			v9 -= 1;
-		} while (v9 != 0);
+		*(unsigned short*) (gm_EntitySlotTable + v12) = 0xffff;
+		*(int*) (gm_EntitySlotTable + v12 + 4) = -1;
+		for (v9 = 0; v9 < 8; v9++) {
+			((int*) (gm_EntitySlotTable + v12 + 0x5c))[v9] = -1;
+		}
 		if (removeMode != 1) {
 			return;
 		}

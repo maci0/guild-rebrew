@@ -112,7 +112,7 @@ extern char* lpObjektePROT;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern int ai_DispatchedTradeCount;
-extern float flt_1_25;
+static const float flt_1_25 = 1.25f;
 
 double gm_RandomFloat01(void);
 int ai_GetMaxActiveTradeActions(void);
@@ -133,42 +133,16 @@ int gm_GetStorageSlotCapacity(void*, int);
 char* he_fn_Handlung(void);
 char* he_StartHandlungSearch(int, int, int, int, int);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x47a0f0: addresses read from its body (D18) */
-#define ADDR_100B0FC 0xfb2c3c
-#define PRODUCTION_GOODS_COUNT_ADDR 0xfb2bec
-#define ADDR_100B0C0 ((int) ai_ResourceRequests)
-#define ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
-#elif defined(REBREW_GOLD)
-#define ADDR_100B0FC 0xf86a7c
-#define PRODUCTION_GOODS_COUNT_ADDR 0xf86a2c
-#define ADDR_100B0C0 0xf86a40
-#define ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
-#else
-#define ADDR_100B0FC 0x100b0fc
+#define ADDR_100B0FC ((int) ai_ResourceRequests + 0x3c)
 #define PRODUCTION_GOODS_COUNT_ADDR ((int) &ai_ProductionGoodsCount)
 #define ADDR_100B0C0 ((int) ai_ResourceRequests)
 #define ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
-#endif
 #define TOWN_STOCK_TABLE_BASE ((int) ai_ProductionGoodsPlans)
-#if defined(REBREW_GOLDDETL)
 #define TRADE_MARKET ((int) &ai_CurrentMeisterBuilding)
 #define TRADE_ENTITIES ((int) gm_EntitySlotTable)
 #define TRADE_PRODUCER_END ((int) ai_ProductionGoodsPlans + 0x3c)
-#define TRADE_QUANTITY 0xfb2c14
+#define TRADE_QUANTITY ((int) ai_ResourceRequests + 0x14)
 #define TRADE_COUNT ((int) &ai_MeisterTradeAbortFlag)
-#elif defined(REBREW_GOLD)
-#define TRADE_MARKET ((int) &ai_CurrentMeisterBuilding)
-#define TRADE_ENTITIES ((int) gm_EntitySlotTable)
-#define TRADE_PRODUCER_END ((int) ai_ProductionGoodsPlans + 0x3c)
-#define TRADE_QUANTITY 0xf86a54
-#define TRADE_COUNT ((int) &ai_MeisterTradeAbortFlag)
-#else
-#define TRADE_MARKET ((int) &ai_CurrentMeisterBuilding)
-#define TRADE_ENTITIES ((int) gm_EntitySlotTable)
-#define TRADE_PRODUCER_END ((int) ai_ProductionGoodsPlans + 0x3c)
-#define TRADE_QUANTITY 0x100b0d4
-#define TRADE_COUNT ((int) &ai_MeisterTradeAbortFlag)
-#endif
 /* ADDRESS: GOLDTL 0x0048b220 */
 /* ADDRESS: GOLDDETL 0x0047a0f0 */
 /* ADDRESS: GOLDDE 0x0048bc80 */

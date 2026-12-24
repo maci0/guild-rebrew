@@ -22,8 +22,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 			out = (unsigned short*) output;
 			columns = *(unsigned int*) ((char*) d3_FloorLight + 0x10);
 			do {
-				result = *(unsigned int*) a;
-				blue = result;
+				blue = *(unsigned int*) a;
 				blue &= 255;
 				result = ((unsigned int*) d3_FloorBlueTable)[blue];
 				pixel = *(unsigned int*) a;

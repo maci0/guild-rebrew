@@ -76,19 +76,21 @@ extern unsigned int d3_LastSceneScriptTick;
 char* strcpy(char*, const char*);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char d3_Universes[];
+extern int gm_VisitMessage;
 /* clang-format on */
 void d3_ClearAuxSlotState(char*);
 #if defined(REBREW_GOLDDETL)
-#define VISIT_MSG 0x71d7ec
-#define VISIT_FLAGS 0xfe8595
+#define VISIT_MSG ((int) &gm_VisitMessage)
+#define VISIT_FLAGS ((int) &d3_Universes + 0x3d5)
 #define VISIT_STRIDE 0x3dc
 #elif defined(REBREW_GOLD)
-#define VISIT_MSG 0x6f2314
-#define VISIT_FLAGS 0xfd7f75
+#define VISIT_MSG ((int) &gm_VisitMessage)
+#define VISIT_FLAGS ((int) &d3_Universes + 0x3d5)
 #define VISIT_STRIDE 0x3e0
 #else
-#define VISIT_MSG 0x7746d0
-#define VISIT_FLAGS 0x1043695
+#define VISIT_MSG ((int) &gm_VisitMessage)
+#define VISIT_FLAGS ((int) &d3_Universes + 0x3d5)
 #define VISIT_STRIDE 0x3dc
 #endif
 /* ADDRESS: GOLDTL 0x005a76b0 */

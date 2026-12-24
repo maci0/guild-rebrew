@@ -31,7 +31,7 @@ typedef struct {
 } Screen;
 
 extern char* d2_CurrentWindow;
-extern int d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void d2_SetForm(int, int);
 int d2_AddWindowField(int, int, int, int, int);
@@ -75,7 +75,7 @@ void d2_PopulateGeldleiheRows(Row* rows, int window, int form, int a4)
 		((D2_CONTROL_TL*) d2_Controls)[rows[i].icon].value_054 = 1;
 		rows[i].name =
 			d2_ShowTxt((((Screen*) d2_CurrentWindow)->width - 0xbe) >> 1, i * 0x4c + 0x30, "", d2_CurrentWindowId);
-		io_FormatTextBuffer(buf, "%S", d2_ObjektNameTable[rows[i].id * 2]);
+		io_FormatTextBuffer(buf, "%S", (int) txt_TextEntries[TXT_OBJEKT_NAMES + rows[i].id * 2]);
 		d2_SetLabelText(rows[i].name, buf);
 		d2_SetElementFont(rows[i].icon, 0x54);
 		d2_SetElementFont(rows[i].name, 0x54);

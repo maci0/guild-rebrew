@@ -1,7 +1,5 @@
-extern int g_7e4408[];
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 extern int gm_SnowProbability[];
-extern int g_7e4468;
-extern int g_7e446c;
 /* clang-format off */
 extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -22,17 +20,18 @@ int sb_PlayVoice(int, char*, int, int, int, int, int);
 /* ADDRESS: GOLDDE 0x00530670 */
 void d3_UpdateLightningAndThunder(void)
 {
-	if (d3_RainEffect != 0) {
-		d3_RenderRainLines(d3_RainEffect);
+	if (gm_HourlyWeatherSlots.rain_effect != 0) {
+		d3_RenderRainLines(gm_HourlyWeatherSlots.rain_effect);
 	}
-	if (d3_SnowEffect != 0) {
-		d3_RenderSnowLines(d3_SnowEffect);
+	if (gm_HourlyWeatherSlots.snow_effect != 0) {
+		d3_RenderSnowLines(gm_HourlyWeatherSlots.snow_effect);
 	}
-	if (g_7e4408[(unsigned short) (*(int*) &gm_GameTimeHour)] != 0) {
+	if (gm_HourlyWeatherSlots.samples.weather_variant_by_hour[(unsigned short) (*(int*) &gm_GameTimeHour)] != 0) {
 		if (gm_RandomMod(300) == 0 ||
-			(g_7e4408[(unsigned short) (*(int*) &gm_GameTimeHour)] == 3 && gm_RandomMod(100) == 0)) {
-			g_7e4468 = gm_GameTicks;
-			g_7e446c = gm_RandomMod(8) + 8;
+			(gm_HourlyWeatherSlots.samples.weather_variant_by_hour[(unsigned short) (*(int*) &gm_GameTimeHour)] == 3 &&
+			 gm_RandomMod(100) == 0)) {
+			gm_HourlyWeatherSlots.samples.lightning_times[0] = gm_GameTicks;
+			gm_HourlyWeatherSlots.samples.lightning_times[1] = gm_RandomMod(8) + 8;
 			sb_PlayVoice(d3snd_ThunderSampleBank, "DonnerMittel_s", 1, 0x3f, (127.0f * d3snd_AmbientVolumeScale), 0, 0);
 		}
 	}

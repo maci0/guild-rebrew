@@ -3,26 +3,16 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
+extern unsigned char d3_FloorBlendWeights32[4096];
+extern unsigned char d3_FloorBlendWeights64[16384];
+extern unsigned char dd_CpuHasMmx;
+extern void* d3_BlitWeightedFloorRowsProc;
 extern void d3_BlitWeightedFloorRows16NoMMX(
 	char* output,
 	unsigned char* weights,
 	unsigned char** sources,
 	unsigned int size
 );
-
-/* SIZE 0x44 */
-typedef struct {
-	int f0;
-	int f4;
-	int f8;
-	char pad0c[0x18];
-	char patches[25];
-	char pad3d[3];
-	unsigned char f40;
-	char pad41[3];
-} FLOOR_TILE_SLOT;
-
-#define GOLD_FLOOR_CACHE_SLOTS (*(FLOOR_TILE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS)
 
 /* Inferred from the floor-cache allocation and weight-table setup. */
 /* ADDRESS: GOLD 0x0043f180 */
@@ -35,10 +25,10 @@ void d3_InitFloorTileCache(unsigned int count)
 	GOLD_FLOOR_CACHE_CAPACITY = count;
 	GOLD_FLOOR_CACHE_SLOTS = m_alloc(count * sizeof(FLOOR_TILE_SLOT), "d3_fl:TextureCache");
 	for (i = 0; i < GOLD_FLOOR_CACHE_CAPACITY; i++) {
-		GOLD_FLOOR_CACHE_SLOTS[i].f0 = 0;
+		GOLD_FLOOR_CACHE_SLOTS[i].texture = 0;
 		GOLD_FLOOR_CACHE_SLOTS[i].f40 = 0;
-		GOLD_FLOOR_CACHE_SLOTS[i].f4 = 0;
-		GOLD_FLOOR_CACHE_SLOTS[i].f8 = 0;
+		GOLD_FLOOR_CACHE_SLOTS[i].last_used_tick = 0;
+		GOLD_FLOOR_CACHE_SLOTS[i].extent = 0;
 		{
 			char* dst = GOLD_FLOOR_CACHE_SLOTS[i].patches;
 			int n = sizeof(GOLD_FLOOR_CACHE_SLOTS[i].patches);
@@ -79,12 +69,12 @@ void d3_InitFloorTileCache(unsigned int count)
 #endif
 		}
 	}
-	d3_BuildFloorBlendWeights((unsigned char*) 0xfbcd40, 64);
-	d3_BuildFloorBlendWeights((unsigned char*) 0xfbbd40, 32);
+	d3_BuildFloorBlendWeights((unsigned char*) d3_FloorBlendWeights64, 64);
+	d3_BuildFloorBlendWeights((unsigned char*) d3_FloorBlendWeights32, 32);
 	d3_BuildFloorBlendWeights((unsigned char*) 0xfbb900, 16);
-	flag = *(unsigned char*) 0x631220;
-	*(void**) 0x5fb970 = (void*) d3_BlitWeightedFloorRows16;
+	flag = dd_CpuHasMmx;
+	d3_BlitWeightedFloorRowsProc = (void*) d3_BlitWeightedFloorRows16;
 	if (flag == 0) {
-		*(void**) 0x5fb970 = (void*) d3_BlitWeightedFloorRows16NoMMX;
+		d3_BlitWeightedFloorRowsProc = (void*) d3_BlitWeightedFloorRows16NoMMX;
 	}
 }

@@ -1,3 +1,6 @@
+extern unsigned char* d3_Palettes;
+extern unsigned int d3_PaletteCapacity;
+extern unsigned int d3_PaletteCount;
 /* ADDRESS: GOLDTL 0x0045c250 */
 /* ADDRESS: GOLDDE 0x0045fdd0 */
 int d3_LerpRangeInt(float a, float b, float c, float d)
@@ -24,9 +27,6 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 	unsigned int used;
 	unsigned char* rgb;
 	unsigned int level;
-	float blueValue;
-	float greenValue;
-	float redValue;
 
 	idx = 0;
 	used = 0x100 - (unsigned int) entry[0xc1];
@@ -45,15 +45,11 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 		((unsigned char*) entry)[idx * 3 + 4] = r;
 		((unsigned char*) entry)[idx * 3 + 5] = g;
 		((unsigned char*) entry)[idx * 3 + 6] = b;
-		greenValue = g;
-		blueValue = b;
-		level = 0;
-		redValue = r;
-		for (; level < 0x3f; level++) {
+		for (level = 0; level < 0x3f; level++) {
 			((unsigned short*) entry[0])[level * 0x100 + idx] = d2_PackColorForPixelFormat(
-				d3_LerpRangeInt(0.0f, redValue, 62.0f, level),
-				d3_LerpRangeInt(0.0f, greenValue, 62.0f, level),
-				d3_LerpRangeInt(0.0f, blueValue, 62.0f, level)
+				d3_LerpRangeInt(0.0f, r, 62.0f, level),
+				d3_LerpRangeInt(0.0f, g, 62.0f, level),
+				d3_LerpRangeInt(0.0f, b, 62.0f, level)
 			);
 		}
 		entry[0xc1]--;
@@ -77,12 +73,12 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 	unsigned char* palPtr;
 	unsigned char cr;
 
-	palCount = *(unsigned int*) 0xfb91b0;
+	palCount = d3_PaletteCount;
 	entry = 0;
 	if (palCount > 0) {
-		palBase = *(unsigned char**) 0xfb91a4;
+		palBase = d3_Palettes;
 		if (colorCount > *(unsigned int*) (palBase + palCount * 0x308 + 0x304)) {
-			if (palCount == *(unsigned int*) 0xfb9078) {
+			if (palCount == d3_PaletteCapacity) {
 				return 0;
 			}
 		}
@@ -115,9 +111,9 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 					}
 				}
 			}
-			palCount = *(unsigned int*) 0xfb91b0;
+			palCount = d3_PaletteCount;
 			if (colorCount - (unsigned int) matches <= *(unsigned int*) palPtr) {
-				entry = (int*) (*(unsigned char**) 0xfb91a4 + i * 0x308);
+				entry = (int*) (d3_Palettes + i * 0x308);
 				break;
 			}
 			i++;
@@ -129,14 +125,13 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 		}
 	}
 	if (entry == 0) {
-		*(int*) (*(unsigned char**) 0xfb91a4 + *(unsigned int*) 0xfb91b0 * 0x308) =
-			(int) m_alloc(0x8200, "d3_ts:HiColTab");
-		*(unsigned int*) (*(unsigned char**) 0xfb91a4 + *(unsigned int*) 0xfb91b0 * 0x308 + 0x304) = 0x100;
-		entry = (int*) (*(unsigned char**) 0xfb91a4 + *(unsigned int*) 0xfb91b0 * 0x308);
+		*(int*) (d3_Palettes + d3_PaletteCount * 0x308) = (int) m_alloc(0x8200, "d3_ts:HiColTab");
+		*(unsigned int*) (d3_Palettes + d3_PaletteCount * 0x308 + 0x304) = 0x100;
+		entry = (int*) (d3_Palettes + d3_PaletteCount * 0x308);
 		if (colorCount < 0x100) {
 			d3_AddPaletteColor(0, 0, 0, entry);
 		}
-		(*(unsigned int*) 0xfb91b0)++;
+		(d3_PaletteCount)++;
 	}
 	src = colors + 1;
 	c = 0;

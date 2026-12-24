@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char* g_14ad660;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void he_FreeAction(char*);
 void he_RegisterApEvent(int, char*, int, int);
@@ -19,7 +19,12 @@ void he_RunPeriodicApDrain(char* e)
 		he_FreeAction(e);
 		break;
 	case 0:
-		he_RegisterApEvent(((HE_ACTION_RECORD*) e)->house, g_14ad660, -((HE_ACTION_RECORD*) e)->f_ac.s32, 0);
+		he_RegisterApEvent(
+			((HE_ACTION_RECORD*) e)->house,
+			txt_TextEntries[8400],
+			-((HE_ACTION_RECORD*) e)->f_ac.s32,
+			0
+		);
 		if (--((HE_ACTION_RECORD*) e)->f_b0 == 0) {
 			he_FreeAction(e);
 			break;

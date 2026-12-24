@@ -21,7 +21,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern int g_14abd04;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -96,7 +96,7 @@ void d2_OpenRaubzugDialog(int unused, char* e)
 					d3snd_PlayWorkerOrderVoice();
 				}
 				else {
-					d2_ShowModalMessageBox((char*) g_14abd04, 0);
+					d2_ShowModalMessageBox(txt_TextEntries[6777], 0);
 				}
 				d2_DialogCloseRequested = 1;
 			}

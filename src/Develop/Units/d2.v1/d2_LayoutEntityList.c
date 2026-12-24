@@ -4,7 +4,7 @@
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
-extern int d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 void d2_PositionControl(D2_COORD, D2_COORD, int);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -49,7 +49,7 @@ void d2_LayoutEntityList(D2_ENTITY_ROW* rows)
 				strcpy(name_a, "ZZZZZZZZZ");
 			}
 			else {
-				strcpy(name_a, *(char**) &d2_ObjektNameTable[rows[i].key * 2]);
+				strcpy(name_a, *(char**) &txt_TextEntries[TXT_OBJEKT_NAMES + rows[i].key * 2]);
 			}
 			if (rows[j].key == *(unsigned short*) (((char (*)[0x2f4]) gm_TownTable)[gm_ActiveTownIndex] + 0x54)) {
 				strcpy(name_b, "AAAAAAAAA");
@@ -58,7 +58,7 @@ void d2_LayoutEntityList(D2_ENTITY_ROW* rows)
 				strcpy(name_b, "ZZZZZZZZZ");
 			}
 			else {
-				strcpy(name_b, *(char**) &d2_ObjektNameTable[rows[j].key * 2]);
+				strcpy(name_b, *(char**) &txt_TextEntries[TXT_OBJEKT_NAMES + rows[j].key * 2]);
 			}
 			/* NOLINTNEXTLINE(bugprone-suspicious-string-compare): native compares with 1 */
 			if (strcmp(name_a, name_b) == 1) {

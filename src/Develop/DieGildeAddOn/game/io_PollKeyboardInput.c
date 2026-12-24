@@ -26,19 +26,13 @@ struct DevData {
 #endif
 
 #include "Develop/DieGildeAddOn/game/client_input.h"
+extern unsigned char io_KeyDownTable[256];
+extern unsigned char io_KeyUpTable[256];
 
 extern int io_InputSuspended;
 extern int io_RepeatKeyTick;
-#if defined(REBREW_GOLD)
-#define IO_KEY_DOWN_ADDRESS 0x14681c0
-#define IO_KEY_UP_ADDRESS 0x1468420
-#elif defined(REBREW_GOLDDETL)
-#define IO_KEY_DOWN_ADDRESS 0x1474600
-#define IO_KEY_UP_ADDRESS 0x1474860
-#else
-#define IO_KEY_DOWN_ADDRESS 0x14cf700
-#define IO_KEY_UP_ADDRESS 0x14cf960
-#endif
+#define IO_KEY_DOWN_ADDRESS ((int) io_KeyDownTable)
+#define IO_KEY_UP_ADDRESS ((int) io_KeyUpTable)
 
 /* Drain the keyboard device. The loop is a do/while on the HRESULT so
  * the failure path is a jl to the tail and GetDeviceData is emitted

@@ -29,8 +29,7 @@ typedef struct {
 
 extern int d2_FormPageWindows[];
 extern char d2_Windows[];
-extern int d2_ObjektNameTable[];
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int d2_AddWindowField(int, int, int, int, int);
@@ -263,7 +262,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 		sprintf(
 			D2_CTL_NAME(r->icon),
 			"%s~ %li %s",
-			((unsigned int*) d2_ObjektNameTable)[r->item_type_id * 2],
+			((unsigned int*) &txt_TextEntries[TXT_OBJEKT_NAMES])[r->item_type_id * 2],
 			r->item_quantity,
 			txt_TextEntries[16360]
 		);

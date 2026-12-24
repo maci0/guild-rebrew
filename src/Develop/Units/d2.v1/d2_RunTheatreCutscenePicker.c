@@ -69,8 +69,8 @@ void d2_RunTheatreCutscenePicker(void)
 				*(int*) (m + 0x38) = ((EntityStruct*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 				m[0x7c] = gm_RandomMod(5);
 				i = 0;
-				p = 0x7f4e06;
-				while (p < 0x85a206) {
+				p = ((int) gm_EntitySlotTable + 0x166);
+				while (p < ((int) &gm_EntitySlotTable + 0x65566)) {
 					if (*(char*) p == 0xd) {
 						*(int*) (m + 0x3c) = ((EntityStruct*) gm_EntitySlotTable)[i].entity_id;
 						break;
@@ -79,8 +79,8 @@ void d2_RunTheatreCutscenePicker(void)
 					i++;
 				}
 				i = 0;
-				p = 0x7f4e06;
-				while (p < 0x85a206) {
+				p = ((int) gm_EntitySlotTable + 0x166);
+				while (p < ((int) &gm_EntitySlotTable + 0x65566)) {
 					if (*(char*) p == 0xf) {
 						*(int*) (m + 0x40) = ((EntityStruct*) gm_EntitySlotTable)[i].entity_id;
 						break;
@@ -89,8 +89,8 @@ void d2_RunTheatreCutscenePicker(void)
 					i++;
 				}
 				i = 0;
-				p = 0x7f4e06;
-				while (p < 0x85a206) {
+				p = ((int) gm_EntitySlotTable + 0x166);
+				while (p < ((int) &gm_EntitySlotTable + 0x65566)) {
 					if (*(char*) p == 0xe) {
 						*(int*) (m + 0x44) = ((EntityStruct*) gm_EntitySlotTable)[i].entity_id;
 						break;
@@ -152,7 +152,7 @@ void d2_RunTheatreCutscenePicker(void)
 				types[2] = 0xc;
 				i = 0;
 				p = ((int) gm_EntitySlotTable + 0x2);
-				while (i < 8 && p < ((int) g_entity_base + 0x2)) {
+				while (i < 8 && p < ((int) gm_EntitySlotTable + 0x65402)) {
 					if (*(char*) p == 6 || *(char*) p == 7 || *(char*) p == 5 || *(char*) p == 4) {
 						*(int*) (m + 0x34 + i * 4) = *(int*) (p + 2);
 						i++;

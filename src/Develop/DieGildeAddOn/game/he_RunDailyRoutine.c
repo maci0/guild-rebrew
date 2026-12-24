@@ -13,7 +13,6 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
-extern float flt_7000_0;
 extern char* lpGebaeudePROT;
 extern char str_empty[];
 extern unsigned char gm_ClientModeFlags;
@@ -128,7 +127,7 @@ void he_RunDailyRoutine(char* action)
 									(home_world_position[0] - current_building_world_position[0]) *
 										(home_world_position[0] - current_building_world_position[0])
 								);
-								if (!(dist < flt_7000_0)) {
+								if (!(dist < 7000.0f)) {
 									goto store0;
 								}
 							}

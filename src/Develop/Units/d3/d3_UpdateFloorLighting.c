@@ -7,7 +7,6 @@
 
 /* Compiler float/double pools and lighting constants. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_neg_4_0;
 extern float d3_UnitAxisVectors[3];
 #include "Develop/client_types.h"
 extern VECTOR3 d3_SceneLightingVec;
@@ -128,7 +127,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 			grad += grad;
 			lum = *(char**) (self + 0x10);
 			bmp = (char*) ((D3_FLOOR_TL*) self)->lightMask;
-			ka = *(float*) (self + 0x78) * *(float*) (self + 0x60) * flt_neg_4_0;
+			ka = *(float*) (self + 0x78) * *(float*) (self + 0x60) * -4.0f;
 			kb = *(float*) (self + 0x84) * *(float*) (self + 0x60);
 			kb += kb;
 			if (w > 0) {
@@ -206,7 +205,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 									d3_FloatToInt(
 										&grn,
 										d3_SceneLightingVec.y +
-											(shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG)
+											(shade * *(float*) (self + 0x94) + d3_SceneAmbientColor.y)
 									);
 									if ((unsigned int) grn > 0xff) {
 										grn = 0xff;
@@ -214,7 +213,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 									d3_FloatToInt(
 										&blu,
 										d3_SceneLightingVec.z +
-											(shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB)
+											(shade * *(float*) (self + 0x98) + d3_SceneAmbientColor.z)
 									);
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
@@ -226,12 +225,12 @@ void d3_UpdateFloorLighting(char* floor_data)
 										red = 0xff;
 									}
 									red = red & 0xff;
-									d3_FloatToInt(&grn, shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG);
+									d3_FloatToInt(&grn, shade * *(float*) (self + 0x94) + d3_SceneAmbientColor.y);
 									if ((unsigned int) grn > 0xff) {
 										grn = 0xff;
 									}
 									grn = grn & 0xff;
-									d3_FloatToInt(&blu, shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB);
+									d3_FloatToInt(&blu, shade * *(float*) (self + 0x98) + d3_SceneAmbientColor.z);
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
 									}
@@ -279,7 +278,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 									d3_FloatToInt(
 										&grn,
 										d3_SceneLightingVec.y +
-											(shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG)
+											(shade * *(float*) (self + 0x94) + d3_SceneAmbientColor.y)
 									);
 									if ((unsigned int) grn > 0xff) {
 										grn = 0xff;
@@ -287,7 +286,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 									d3_FloatToInt(
 										&blu,
 										d3_SceneLightingVec.z +
-											(shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB)
+											(shade * *(float*) (self + 0x98) + d3_SceneAmbientColor.z)
 									);
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
@@ -299,12 +298,12 @@ void d3_UpdateFloorLighting(char* floor_data)
 										red = 0xff;
 									}
 									red = red & 0xff;
-									d3_FloatToInt(&grn, shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG);
+									d3_FloatToInt(&grn, shade * *(float*) (self + 0x94) + d3_SceneAmbientColor.y);
 									if ((unsigned int) grn > 0xff) {
 										grn = 0xff;
 									}
 									grn = grn & 0xff;
-									d3_FloatToInt(&blu, shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB);
+									d3_FloatToInt(&blu, shade * *(float*) (self + 0x98) + d3_SceneAmbientColor.z);
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
 									}

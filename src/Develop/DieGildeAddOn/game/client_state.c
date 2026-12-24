@@ -4,6 +4,26 @@ extern int io_ActiveInputState[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
+/* Mouse and network input of one frame. */
+typedef struct {
+	short cursor[3];
+	short sync_position[3];
+	int left_clicked;
+	int left_held;
+	int left_double_clicked;
+	int left_pressed;
+	int left_drag_lock;
+	int right_released;
+	int right_held;
+	int middle_held;
+	int right_pressed;
+	int sync_state[4];
+	int wheel_up;
+	int wheel_down;
+	int pending;
+} IO_INPUT_STATE;
+extern IO_INPUT_STATE io_QueuedInputStates[32];
+
 struct IO_CURSOR_STATE {
 	int v[0x13];
 };
@@ -34,59 +54,46 @@ void io_ResetInputToCursor(void)
 	io_PollKeyboardInput();
 }
 
-#if defined(REBREW_GOLD)
-#define IO_QUEUED_PENDING_BASE 0x1467488
-#define IO_QUEUED_COORD_BASE 0x1467446
-#elif defined(REBREW_GOLDDETL)
-#define IO_QUEUED_PENDING_BASE 0x14738c8
-#define IO_QUEUED_COORD_BASE 0x1473886
-#else
-#define IO_QUEUED_PENDING_BASE 0x14ce9c8
-#define IO_QUEUED_COORD_BASE 0x14ce986
-#endif
-
 /* ADDRESS: GOLDTL 0x00412630 */
 /* ADDRESS: GOLDDETL 0x00411160 */
 /* ADDRESS: GOLDDE 0x00411440 */
 void io_PopQueuedInputState(void)
 {
 	int i;
-	unsigned char* rec;
 
-	if (*&CursorOsBypass != 0) {
-		(&io_ActiveCursorX)[0] = ((short*) io_PolledCursorState)[0];
-		(&io_ActiveCursorX)[1] = ((short*) io_PolledCursorState)[1];
-		(&io_ActiveCursorX)[2] = ((short*) io_PolledCursorState)[2];
+	if (CursorOsBypass != 0) {
+		((IO_INPUT_STATE*) &io_ActiveCursorX)->cursor[0] = ((short*) io_PolledCursorState)[0];
+		((IO_INPUT_STATE*) &io_ActiveCursorX)->cursor[1] = ((short*) io_PolledCursorState)[1];
+		((IO_INPUT_STATE*) &io_ActiveCursorX)->cursor[2] = ((short*) io_PolledCursorState)[2];
 	}
 	i = 0;
-	((int*) &io_ActiveCursorX)[3] = 0;
-	((int*) &io_ActiveCursorX)[6] = 0;
-	((int*) &io_ActiveCursorX)[8] = 0;
-	((int*) &io_ActiveCursorX)[11] = 0;
-	((int*) &io_ActiveCursorX)[12] = 0;
-	((int*) &io_ActiveCursorX)[15] = 0;
+	((IO_INPUT_STATE*) &io_ActiveCursorX)->left_clicked = 0;
+	((IO_INPUT_STATE*) &io_ActiveCursorX)->left_pressed = 0;
+	((IO_INPUT_STATE*) &io_ActiveCursorX)->right_released = 0;
+	((IO_INPUT_STATE*) &io_ActiveCursorX)->right_pressed = 0;
+	((IO_INPUT_STATE*) &io_ActiveCursorX)->sync_state[0] = 0;
+	((IO_INPUT_STATE*) &io_ActiveCursorX)->sync_state[3] = 0;
 	for (; i < 32; i++) {
-		if (*(int*) (IO_QUEUED_PENDING_BASE + i * 0x4c) != 0) {
-			rec = (unsigned char*) (IO_QUEUED_COORD_BASE + i * 0x4c);
-			*&io_LeftButtonClicked = *(int*) (rec + 6);
-			*&io_LeftButtonHeld = *(int*) (rec + 0xa);
-			*&io_LeftButtonDoubleClicked = *(int*) (rec + 0xe);
-			*&io_LeftButtonPressed = *(int*) (rec + 0x12);
-			*&io_LeftButtonDragLock = *(int*) (rec + 0x16);
-			*&io_RightButtonReleased = *(int*) (rec + 0x1a);
-			*&io_RightButtonHeld = *(int*) (rec + 0x1e);
-			*&io_MiddleButtonHeld = *(int*) (rec + 0x22);
-			*&io_RightButtonPressed = *(int*) (rec + 0x26);
-			*(int*) &io_NetSyncMouseState0 = *(int*) (rec + 0x2a);
-			*(int*) &io_NetSyncMouseState1 = *(int*) (rec + 0x2e);
-			*(int*) &io_NetSyncMouseState2 = *(int*) (rec + 0x32);
-			*(int*) &io_NetSyncMouseState3 = *(int*) (rec + 0x36);
-			*&io_MouseWheelDown = *(int*) (rec + 0x3e);
-			*&io_MouseWheelUp = *(int*) (rec + 0x3a);
-			*(short*) &io_NetSyncStateShort0 = *(short*) (rec + 0);
-			*(short*) &io_NetSyncStateShort2 = *(short*) (rec + 2);
-			*(short*) &io_NetSyncStateShort4 = *(short*) (rec + 4);
-			*(int*) (IO_QUEUED_PENDING_BASE + i * 0x4c) = 0;
+		if (io_QueuedInputStates[i].pending != 0) {
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->left_clicked = io_QueuedInputStates[i].left_clicked;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->left_held = io_QueuedInputStates[i].left_held;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->left_double_clicked = io_QueuedInputStates[i].left_double_clicked;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->left_pressed = io_QueuedInputStates[i].left_pressed;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->left_drag_lock = io_QueuedInputStates[i].left_drag_lock;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->right_released = io_QueuedInputStates[i].right_released;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->right_held = io_QueuedInputStates[i].right_held;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->middle_held = io_QueuedInputStates[i].middle_held;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->right_pressed = io_QueuedInputStates[i].right_pressed;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->sync_state[0] = io_QueuedInputStates[i].sync_state[0];
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->sync_state[1] = io_QueuedInputStates[i].sync_state[1];
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->sync_state[2] = io_QueuedInputStates[i].sync_state[2];
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->sync_state[3] = io_QueuedInputStates[i].sync_state[3];
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->wheel_down = io_QueuedInputStates[i].wheel_down;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->wheel_up = io_QueuedInputStates[i].wheel_up;
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->sync_position[0] = io_QueuedInputStates[i].sync_position[0];
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->sync_position[1] = io_QueuedInputStates[i].sync_position[1];
+			((IO_INPUT_STATE*) &io_ActiveCursorX)->sync_position[2] = io_QueuedInputStates[i].sync_position[2];
+			io_QueuedInputStates[i].pending = 0;
 			io_PollKeyboardInput();
 			return;
 		}

@@ -7,6 +7,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 #include "Develop/DieGildeAddOn/game/client_actions.h"
+extern char gm_TownTable[];
 void* d2_LoadForm(short a, short b, char* c);
 void d2_CenterDialogWindows(int a);
 void d2_SetForm(int a, int b);
@@ -28,7 +29,7 @@ void d2_DestroyForm(int a);
 
 #if defined(REBREW_GOLD)
 #define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
-#define FREIGABE_REGIONS 0x7e3f94
+#define FREIGABE_REGIONS ((int) gm_TownTable + 0x54)
 #define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 0
 #define FREIGABE_CONTROL d2_SetElementValue
@@ -61,7 +62,7 @@ void d2_DestroyForm(int a);
 
 #if defined(REBREW_GOLD)
 #define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
-#define FREIGABE_REGIONS 0x7e3f94
+#define FREIGABE_REGIONS ((int) gm_TownTable + 0x54)
 #define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 0
 #define FREIGABE_CONTROL d2_SetElementValue

@@ -11,9 +11,9 @@ struct gadget {
 	char pad1d4[0x120];
 };
 
-#include "Develop/Units/d2.v1/d2_gui.h"
-extern char* g_14a5ad8[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char g_7e23e3;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char d2_MenuPlayerSetup[];
@@ -34,7 +34,6 @@ unsigned char gm_GetRangeStatId(int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define g_14a5ad8 ((char**) ((char*) txt_TextEntries + 0x7b8))
 #define g_7e23e3 (*(char*) ((char*) d2_MenuPlayerSetup + 0x3))
 #define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
@@ -48,7 +47,6 @@ void d2_DestroyForm(int);
 #endif
 
 #if defined(REBREW_GOLD)
-extern char g_6250b4[];
 struct control {
 	char prefix[0x4c];
 	int value;
@@ -59,7 +57,6 @@ struct control {
 	char tail[0x128];
 };
 
-extern char* g_143a978[];
 extern int g_5fe710;
 extern unsigned char g_75e5a3;
 
@@ -94,7 +91,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 	entries[8] = 13;
 	entries[9] = 14;
 	entries[10] = 15;
-	window = d2_LoadForm(0, 0, g_6250b4);
+	window = d2_LoadForm(0, 0, "Menu\\CHOOSEPROFESSION");
 	d2_CenterDialogWindows(window);
 	d2_SetForm(window, 0);
 	io_AppendText((char*) 0x1afa);
@@ -112,7 +109,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 		entries[i + 11] = id;
 		((struct control*) d2_Controls)[id].value = 1;
 		((struct control*) d2_Controls)[id].flags = columns;
-		src = g_143a978[profession];
+		src = txt_TextEntries[494 + profession];
 		dst = ((struct control*) d2_Controls)[id].label;
 		do {
 			ch = *src++;
@@ -173,7 +170,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 		ids[i] = id;
 		PROFESSION_CONTROL_VALUE(id) = 1;
 		PROFESSION_CONTROL_FLAGS(id) = 3;
-		strcpy(PROFESSION_CONTROL_LABEL(id), g_14a5ad8[t]);
+		strcpy(PROFESSION_CONTROL_LABEL(id), txt_TextEntries[494 + t]);
 		PROFESSION_CONTROL_COLOR(id) = 0x56;
 		d2_AddToRadioGroup(list, id);
 	}

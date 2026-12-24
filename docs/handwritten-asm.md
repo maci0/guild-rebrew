@@ -115,7 +115,7 @@ assembler parser, used by clang-tidy, has no `$`).
 
 ## Block-fill and block-copy prelude
 
-- 387 blocks in 153 files (`and ecx, 3 ` in `src/`) across all client targets
+- 410 blocks in 156 files (`and ecx, 3 ` in `src/`) across all client targets
   and the servers; the
   per-function rows are in `rebrew-functions.toml` with the shared blocker
   text pointing at section 6b of the archived codegen-walls notes.
@@ -150,6 +150,13 @@ assembler parser, used by clang-tidy, has no `$`).
   `src/Develop/Units/d3/d3_float_to_int.h`, used at 58 places in 13 files and
   in d3_RasterizeHeightTriangle. 24 places in d3_RenderFloor have no C yet.
 - NOASM: rounds half to even with `floor`.
+
+## dd_InitDisplayMode
+
+GOLD and GOLDDE 0x41d2e0 read the MMX bit of CPUID function 1 through
+`pushfd`, `popfd` and `cpuid`, which no C spelling of MSVC 6 emits. The function
+returns 0 without MMX. The C keeps the check in the inline helper `dd_HasMmx`;
+its NOASM body returns 1.
 
 ## d2_ShowHistoryScrollDialog
 

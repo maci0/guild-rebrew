@@ -1,7 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
-extern int g_14ab8c8;
-extern int g_14ab89c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -15,8 +14,8 @@ void d2_RunKircheAltarMenu(int building, int msg)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunKircheAltarMenu, 0x67fff) != 0) {
-		x = RegisterStatusText("contact_TOP5", g_14ab8c8, 0x16);
-		y = RegisterStatusText("contact_ABLASS", g_14ab89c, 0x16);
+		x = RegisterStatusText("contact_TOP5", (int) txt_TextEntries[6506], 0x16);
+		y = RegisterStatusText("contact_ABLASS", (int) txt_TextEntries[6495], 0x16);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
 				d2_ShowKircheTop5();

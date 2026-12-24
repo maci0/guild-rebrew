@@ -13,8 +13,8 @@ extern int d2_InfoPanelFormId;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/client_types.h"
-extern int g_14b5e84;
 extern int d2_InfoPanelTradeRouteBtnId;
 extern int d2_TransporterPanelWinId;
 extern int g_6b5c48;
@@ -66,7 +66,7 @@ void d2_OpenTransporterInfoPanel(unsigned short* e)
 			id = d2_AddElementToWindow(x, 0x30, *e + 0xdf, d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[id].value_05c = 1;
 			if (*parent == gm_LocalPlayerSlot) {
-				d2_InfoPanelTradeRouteBtnId = d2_CreateWindowTextButton(x, 0xac, g_14b5e84);
+				d2_InfoPanelTradeRouteBtnId = d2_CreateWindowTextButton(x, 0xac, (int) txt_TextEntries[17113]);
 			}
 			d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x66, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 			d2_SetElementValue(d2_CurrentValueBar, 0, 0x64, *((unsigned char*) e + 0x12));

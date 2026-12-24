@@ -53,6 +53,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 unsigned short gm_RandomMod(int);
 int cm_RequestSpawnBuildingCharacter(int, int, int);
 
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* ADDRESS: GOLDDETL 0x0053fac0 */
 /* ADDRESS: GOLDDE 0x00551440 */
 int he_TryDispatchNpcAction(char* s, int n, int m)
@@ -67,7 +68,7 @@ int he_TryDispatchNpcAction(char* s, int n, int m)
 	tgt = -1;
 	flt[0] = 0x20a0;
 	flt[1] = 0x402c20;
-	if (n + (d3_SnowEffect != 0) + (d3_RainEffect != 0 ? 2 : 0) * 2 >= 10) {
+	if (n + (gm_HourlyWeatherSlots.snow_effect != 0) + (gm_HourlyWeatherSlots.rain_effect != 0 ? 2 : 0) * 2 >= 10) {
 		goto fail;
 	}
 	if (s[9] != 0) {

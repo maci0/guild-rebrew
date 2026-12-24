@@ -2,7 +2,6 @@
 
 float d3_SignedPlanarAngle(int, int);
 
-extern char d3_NegPi[];
 extern char d3_TwoPi[];
 /* ADDRESS: GOLD 0x00453b30 */
 /* ADDRESS: GOLDTL 0x004514d0 */
@@ -13,7 +12,7 @@ float d3_WrapYawDelta(int left, int right)
 	float value;
 
 	value = d3_SignedPlanarAngle(left, right);
-	if (value < *(float*) d3_NegPi) {
+	if (value < -3.1415927f) {
 		value = value + *(float*) d3_TwoPi;
 	}
 	return value;

@@ -28,6 +28,19 @@ struct D3_VERTEX_BUFFER {
 	D3_VERTEX_BUFFER_VTABLE* vtbl;
 };
 
+/* ID3DXMesh */
+typedef struct D3_X_MESH D3_X_MESH;
+
+typedef struct D3_X_MESH_VTABLE {
+	void* methods00[4];
+	int(__stdcall* GetNumFaces)(D3_X_MESH*);
+	int(__stdcall* GetNumVertices)(D3_X_MESH*);
+} D3_X_MESH_VTABLE;
+
+struct D3_X_MESH {
+	D3_X_MESH_VTABLE* vtbl;
+};
+
 /* One indexed draw call of a water cell. SIZE 0x14 */
 typedef struct WATER_DRAW_RECORD {
 	int first_vertex;
@@ -44,7 +57,8 @@ typedef struct D3_FLOOR_MESH {
 	int* blendVertices;            /* +0x08 */
 	unsigned short* uniqueIndices; /* +0x0c */
 	unsigned short* blendIndices;  /* +0x10 */
-	unsigned char pad_14[0x8];     /* +0x14 */
+	D3_X_MESH* uniqueMesh;         /* +0x14 */
+	D3_X_MESH* blendMesh;          /* +0x18 */
 	int state;                     /* +0x1c */
 	int uniqueVertexCount;         /* +0x20 */
 	int blendVertexCount;          /* +0x24 */
@@ -65,9 +79,17 @@ typedef struct D3_FLOOR_CELL {
 	WATER_DRAW_RECORD* waterDrawRecords; /* +0x1b4 */
 	D3_FLOOR_WATER_ROW* waterSpanMap;    /* +0x1b8 */
 	char waterCellEnabled;               /* +0x1bc */
-	unsigned char pad_1bd[0x31];         /* +0x1bd */
-	char waterSurfaceEnabled;            /* +0x1ee */
-	unsigned char pad_1ef[0x5];          /* +0x1ef */
+	unsigned char pad_1bd[0x3];          /* +0x1bd */
+	float viewCenter[3];                 /* +0x1c0 */
+	unsigned char pad_1cc[0x10];         /* +0x1cc */
+	float viewDistance;                  /* +0x1dc */
+	float nearestDepth;                  /* +0x1e0 */
+	float farthestDepth;                 /* +0x1e4 */
+	unsigned char pad_1e8[0x6];          /* +0x1e8 */
+	unsigned char visible;               /* +0x1ee */
+	unsigned char pad_1ef[0x2];          /* +0x1ef */
+	unsigned char clipFlags;             /* +0x1f1 */
+	unsigned char pad_1f2[0x2];          /* +0x1f2 */
 } D3_FLOOR_CELL;
 #pragma pack(pop)
 

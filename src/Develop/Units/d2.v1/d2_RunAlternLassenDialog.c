@@ -14,7 +14,7 @@ extern int dword_14ce8e0;
 extern int dword_67d370;
 extern unsigned short word_774970;
 extern unsigned char byte_7f4e28[];
-extern int dword_14b556c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int dword_7f4c00;
 extern int dword_7f4c04;
 extern int dword_7f4c08;
@@ -107,7 +107,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 	query[0] = 1;
 	query[1] = 0x400;
 	query[4] = 6;
-	hdl = (struct hand_s*) d2_OpenTargetPicker((char*) query, d2_AlternLassenTitleTextId, 0, 0);
+	hdl = (struct hand_s*) d2_OpenTargetPicker((char*) query, (int) txt_TextEntries[TXT_ALTERN_LASSEN_TITLE], 0, 0);
 	if (hdl == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -149,7 +149,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 				} while ((int) pe < ((int) g_entity_base + 0x188));
 				if (denied == 0) {
 					if (found == 0) {
-						d2_ShowModalMessageBox((char*) dword_14b556c, 0);
+						d2_ShowModalMessageBox(txt_TextEntries[16531], 0);
 					}
 					else {
 						struct msg_s msg;

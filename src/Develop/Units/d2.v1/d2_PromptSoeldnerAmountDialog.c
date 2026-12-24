@@ -13,8 +13,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern int d2_SoeldnerMessageText;
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int gm_CheckEntityStock(Player*, int, char);
 int d2_LoadForm(int, int, char*);
@@ -41,7 +40,7 @@ void d2_DestroyForm(int);
 #define SOELDNER_FORM "misc\\Messagebox"
 #define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
 #define SOELDNER_LOOP main_LoopFlags
-#define SOELDNER_MESSAGE d2_SoeldnerMessageText
+#define SOELDNER_MESSAGE ((int) txt_TextEntries[TXT_SOELDNER_MESSAGE])
 #define SOELDNER_KEY io_LastKeyScancode
 #define SOELDNER_ACCEPT 2
 #endif

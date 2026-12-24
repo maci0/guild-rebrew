@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char d2_MouseRects[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -29,7 +30,7 @@ int d2_HitTestGui(short x, short y);
 int d2_UpdateSelectedControl(void);
 SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 
-#define MOUSE_RECT_TABLE ((MouseRect*) 0xf8a680)
+#define MOUSE_RECT_TABLE ((MouseRect*) d2_MouseRects)
 extern D2_RADIO_GROUP g_00fa5aa4[8];
 #define MOUSE_RADIO g_00fa5aa4
 #define MOUSE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
@@ -115,11 +116,7 @@ typedef D2_HUD_RECT_SLOT MouseRect;
 #define MOUSE_FORM_ID (he_ActivePromptActorId)
 #define MOUSE_SOUND_BANK (d2_MouseSoundBank)
 #define MOUSE_CLICK_SOUND ("MausclickLinks_s_01")
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x467b80 pushes 0x6280a4 (D18) */
 #define MOUSE_ALTERNATE_SOUND "MausclickRechts_s_01"
-#else
-#define MOUSE_ALTERNATE_SOUND "MausclickRechts_s_01"
-#endif
 #define MOUSE_PREVIOUS_BUTTON (d2_MousePreviousButton)
 #define MOUSE_PRESSED_CHILD (d2_MousePressedChildId)
 #define MOUSE_HOVERED_CONTROL (tp_d2_HoveredControl)

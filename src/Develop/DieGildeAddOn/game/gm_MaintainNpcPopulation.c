@@ -2,7 +2,7 @@ extern unsigned char g_7f4ca0[];
 extern unsigned char g_85a0a0[];
 extern unsigned char g_85a0a2[];
 extern unsigned char g_773d75;
-extern int g_aed32c;
+extern int cm_PacketDeltaBase;
 
 int gm_RandomMod(unsigned short);
 int gm_IsEntityOrphaned(unsigned char*);
@@ -98,9 +98,9 @@ void gm_MaintainNpcPopulation(void)
 			pair[0] = 2;
 			cm_BeginPacketFieldDelta((char*) e, *(int*) (e + 4));
 			p = (int) (s - 2);
-			cm_AppendCommandSyncField(1, 1, p - g_aed32c + 2, (char*) &pair[1]);
+			cm_AppendCommandSyncField(1, 1, p - cm_PacketDeltaBase + 2, (char*) &pair[1]);
 			if (e[0xd] < 2) {
-				cm_AppendCommandSyncField(1, 1, p - g_aed32c + 0xd, (char*) &pair[0]);
+				cm_AppendCommandSyncField(1, 1, p - cm_PacketDeltaBase + 0xd, (char*) &pair[0]);
 			}
 			cm_SendSetAttribute();
 			cm_RequestTransferCurrencyNoKill(
@@ -168,7 +168,7 @@ void gm_MaintainNpcPopulation(void)
 					((passes & 0xffff) + 0x400) * 0x40
 				);
 				cm_BeginPacketFieldDelta((char*) handle, *(int*) (handle + 4));
-				cm_AppendCommandSyncField(1, 1, handle - g_aed32c + 0x167, (char*) &pair[1]);
+				cm_AppendCommandSyncField(1, 1, handle - cm_PacketDeltaBase + 0x167, (char*) &pair[1]);
 				cm_SendSetAttribute();
 			}
 		}

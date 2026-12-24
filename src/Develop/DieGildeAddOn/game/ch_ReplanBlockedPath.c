@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #include <math.h>
+extern struct path_421350 ch_WalkPathState;
 extern char ch_WalkPathCells[];
 extern float ch_WalkPathWorldOffset[3];
 extern char d3_Universes[];
@@ -30,21 +31,21 @@ char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 #define m_alloc(size, tag) ((unsigned int) m_alloc(size, tag))
 #define m_FreeTracked(ptr) m_FreeTracked((void*) (ptr))
 #define CH_PATH_CONTEXT_STRIDE 0x3e0
-#define CH_PATH_RESULT 0x14696e0
-#define CH_PATH_STORAGE 0x14686e0
+#define CH_PATH_RESULT ((int) &ch_WalkPathState)
+#define CH_PATH_STORAGE ((int) ch_WalkPathCells)
 #define CH_PATH_OFFSET_X ((int) ch_WalkPathWorldOffset)
 #define CH_PATH_OFFSET_Y ((int) ch_WalkPathWorldOffset + 0x4)
 #define CH_PATH_OFFSET_Z ((int) ch_WalkPathWorldOffset + 0x8)
 #elif defined(REBREW_GOLDDETL)
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
-#define CH_PATH_RESULT 0x01475b20
-#define CH_PATH_STORAGE 0x01474b20
+#define CH_PATH_RESULT ((int) &ch_WalkPathState)
+#define CH_PATH_STORAGE ((int) ch_WalkPathCells)
 #define CH_PATH_OFFSET_X ((int) ch_WalkPathWorldOffset)
 #define CH_PATH_OFFSET_Y ((int) ch_WalkPathWorldOffset + 0x4)
 #define CH_PATH_OFFSET_Z ((int) ch_WalkPathWorldOffset + 0x8)
 #else
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
-#define CH_PATH_RESULT 0x014d0c20
+#define CH_PATH_RESULT ((int) &ch_WalkPathState)
 #define CH_PATH_STORAGE ((int) ch_WalkPathCells)
 #define CH_PATH_OFFSET_X ((int) ch_WalkPathWorldOffset)
 #define CH_PATH_OFFSET_Y ((int) ch_WalkPathWorldOffset + 0x4)
@@ -415,10 +416,7 @@ check_blocker_scan_result:
 			);
 			character_radius_or_path_count = grid_search_radius;
 			if (coordinate_found) {
-				index_or_path_work = grid_search_radius;
-				if (index_or_path_work > 9) {
-					index_or_path_work = 9;
-				}
+				index_or_path_work = (((9) < (grid_search_radius)) ? (9) : (grid_search_radius));
 				if ((context_action_or_path_work) && (*(int*) (context_action_or_path_work + 0x154) != -1)) {
 					grid_value_or_path_address = 0;
 				}

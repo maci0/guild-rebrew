@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/script_flags.h"
+extern char evt_CallArguments[8][96];
 extern int* evt_CommandLineArgs;
 extern int* evt_ScriptErrorLog;
 extern int evt_ScriptErrorCount;
@@ -11,11 +12,7 @@ void evt_EnterFunction(int context, int script_function);
 int sprintf(char* a0, const char* a1, ...);
 char* strcpy(char* a0, const char* a1);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x422da0: addresses read from its body (D18) */
-#define ADDR_14CB540 0x14704c0
-#else
-#define ADDR_14CB540 0x14cb540
-#endif
+#define ADDR_14CB540 ((int) evt_CallArguments)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00429ab0 */
 /* ADDRESS: GOLDDE 0x00429ab0 */

@@ -39,58 +39,6 @@ extern unsigned int dd_BlueMask;
 int d2_LockSurface(LockedSurface*);
 void d2_UnlockSurface(LockedSurface*);
 void d3_ScaleSurface(void* destination, void* source);
-
-/* Samples the screen down to 320x240, then scales that to the 160x120 preview. */
-/* ADDRESS: GOLD 0x005d72b0 */
-/* ADDRESS: GOLDDE 0x005d7160 */
-void ls_CaptureSavePreview(void)
-{
-	SurfaceDesc dst;
-	SurfaceDesc src;
-	float step;
-	float x;
-	float y;
-	unsigned short* pixels;
-	int i;
-	int row;
-	int column;
-
-	i = 0;
-	y = 0.0f;
-	step = d2_ViewportWidth * (1.0f / 320.0f);
-	if (d2_LockSurface((LockedSurface*) d2_ScreenSurface) != 0) {
-		pixels = m_alloc(320 * 240 * sizeof(unsigned short), "!f3:ScreenShot");
-		for (row = 0; row < 240; row++) {
-			x = 0.0f;
-			for (column = 0; column < 320; column++) {
-				pixels[i++] = ((LockedSurface*) d2_ScreenSurface)
-								  ->bits[((LockedSurface*) d2_ScreenSurface)->pitch * (int) y + (int) x];
-				x += step;
-			}
-			y += step;
-		}
-		d2_UnlockSurface((LockedSurface*) d2_ScreenSurface);
-		memset(&src, 0, sizeof(src));
-		src.size = sizeof(src);
-		src.width = 320;
-		src.height = 240;
-		src.pitch = 320 * sizeof(unsigned short);
-		src.surface = pixels;
-		src.bit_count = 16;
-		src.red_mask = dd_RedMask;
-		src.green_mask = dd_GreenMask;
-		src.blue_mask = dd_BlueMask;
-		memset(&dst, 0, sizeof(dst));
-		dst.size = sizeof(dst);
-		dst.width = 160;
-		dst.height = 120;
-		dst.pitch = 160 * sizeof(unsigned short);
-		dst.surface = ls_SavePreviewPixels;
-		dst.bit_count = 16;
-		d3_ScaleSurface(&dst, &src);
-		m_FreeTracked(pixels);
-	}
-}
 #else
 /* SIZE 0x5c */
 typedef struct {
@@ -127,11 +75,145 @@ long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, Rect*, void*, void*, Rec
 void d2_LockSurface(Tex*);
 void d2_UnlockSurface(Tex*);
 void d2_ReleaseSurface(Tex*);
+#endif
 
+/* Fills the 160x120 preview from the screen. The original client samples 320x240 first. */
+/* ADDRESS: GOLD 0x005d72b0 */
+/* ADDRESS: GOLDDE 0x005d7160 */
 /* ADDRESS: GOLDTL 0x005e3d20 */
 /* ADDRESS: GOLDDETL 0x005c5270 */
 void ls_CaptureSavePreview(void)
 {
+#if defined(REBREW_GOLD)
+	SurfaceDesc dst;
+	SurfaceDesc src;
+	float step;
+	float x;
+	float y;
+	unsigned short* pixels;
+	int i;
+	int row;
+	int column;
+	int offset;
+
+	i = 0;
+	y = 0.0f;
+	step = d2_ViewportWidth * (1.0f / 320.0f);
+	if (d2_LockSurface((LockedSurface*) d2_ScreenSurface) != 0) {
+		pixels = m_alloc(320 * 240 * sizeof(unsigned short), "!f3:ScreenShot");
+		for (row = 0; row < 240; row++) {
+			x = 0.0f;
+			offset = ((LockedSurface*) d2_ScreenSurface)->pitch * (int) y;
+			for (column = 0; column < 320; column++) {
+				pixels[i++] = ((LockedSurface*) d2_ScreenSurface)->bits[offset + (int) x];
+				x += step;
+			}
+			y += step;
+		}
+		d2_UnlockSurface((LockedSurface*) d2_ScreenSurface);
+		{
+			int fill_size = sizeof(src);
+			SurfaceDesc* fill_to = &src;
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fill_to);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, fill_to     ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail1  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		src.size = sizeof(src);
+		src.width = 320;
+		src.height = 240;
+		src.pitch = 320 * sizeof(unsigned short);
+		src.surface = pixels;
+		src.red_mask = dd_RedMask;
+		src.green_mask = dd_GreenMask;
+		src.blue_mask = dd_BlueMask;
+		src.bit_count = 16;
+		{
+			int fill_size = sizeof(dst);
+			SurfaceDesc* fill_to = &dst;
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fill_to);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, fill_to     ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail2  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail2:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		dst.size = sizeof(dst);
+		dst.width = 160;
+		dst.height = 120;
+		dst.pitch = 160 * sizeof(unsigned short);
+		dst.surface = ls_SavePreviewPixels;
+		dst.bit_count = 16;
+		d3_ScaleSurface(&dst, &src);
+		m_FreeTracked(pixels);
+	}
+#else
 	Rect src;
 	Rect dst;
 	TexDesc d;
@@ -171,5 +253,5 @@ void ls_CaptureSavePreview(void)
 	d2_UnlockSurface(small);
 	d2_ReleaseSurface(small);
 	d2_ReleaseSurface(big);
-}
 #endif
+}

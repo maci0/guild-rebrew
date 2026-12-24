@@ -1,3 +1,4 @@
+extern char gm_TownTable[];
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -21,7 +22,6 @@ typedef struct {
 } Msg5c23b0;
 
 extern unsigned short g_7e3f94;
-extern double g_5eb8e8;
 extern int g_14400d8;
 
 int d2_LoadForm(short, short, char*);
@@ -66,7 +66,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			*(unsigned short*) ((char*) &g_7e3f94 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
 		)
 	);
-	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * g_5eb8e8), v);
+	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * 1.5), v);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);
 	do {
@@ -138,9 +138,9 @@ void d2_DestroyForm(int);
 extern char* txt_SellBuildingConfirmMsg;
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a47f0: addresses read from its body (D18) */
-#define ADDR_8680B4 0x810154
+#define ADDR_8680B4 ((int) gm_TownTable + 0x54)
 #else
-#define ADDR_8680B4 0x8680b4
+#define ADDR_8680B4 ((int) &gm_TownTable + 0x54)
 #endif
 /* ADDRESS: GOLDTL 0x005c23b0 */
 /* ADDRESS: GOLDDETL 0x005a47f0 */

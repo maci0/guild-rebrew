@@ -5,16 +5,7 @@
 /* clang-format on */
 
 extern int sv_ClickedObjekt;
-extern int g_14a7e50;
-extern int g_14a7e58;
-extern int g_14a7e60;
-extern int g_14a7e68;
-extern int g_14a7e70;
-extern int g_14a7e78;
-extern int g_14a9098;
-extern int g_14a7e80;
-extern int g_14a554c;
-extern int g_14a7860;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 char* RegisterStatusText(char*, int, int);
 
@@ -29,19 +20,19 @@ void d2_HandleMarketSquareObjects(int buildingId)
 	a = 0;
 	c = 0;
 	b = 0;
-	RegisterStatusText("ob_MARKTSTAND_TISCHLER_SCHMIEDE", g_14a7e50, 0x10);
-	RegisterStatusText("ob_MARKTSTAND_STEINMETZ_WIRT", g_14a7e58, 0x10);
-	RegisterStatusText("ob_MARKTSTAND_PARFUM_KRAEUTER", g_14a7e60, 0x10);
-	RegisterStatusText("ob_MARKTSTAND_ROHSTOFFE", g_14a7e68, 0x10);
-	RegisterStatusText("ob_MARKTSTAND_IMPORTEUR", g_14a7e70, 0x10);
-	RegisterStatusText("ob_MARKTSTAND_KIRCHE", g_14a7e78, 0x10);
-	RegisterStatusText("ob_MARKTSTAND_OKKULT", g_14a9098, 0x10);
-	RegisterStatusText("ob_SCHWARZES_BRETT", g_14a7e80, 0x10);
-	RegisterStatusText("ob_TRIBUENE", g_14a554c, 0x10);
+	RegisterStatusText("ob_MARKTSTAND_TISCHLER_SCHMIEDE", (int) txt_TextEntries[2764], 0x10);
+	RegisterStatusText("ob_MARKTSTAND_STEINMETZ_WIRT", (int) txt_TextEntries[2766], 0x10);
+	RegisterStatusText("ob_MARKTSTAND_PARFUM_KRAEUTER", (int) txt_TextEntries[2768], 0x10);
+	RegisterStatusText("ob_MARKTSTAND_ROHSTOFFE", (int) txt_TextEntries[2770], 0x10);
+	RegisterStatusText("ob_MARKTSTAND_IMPORTEUR", (int) txt_TextEntries[2772], 0x10);
+	RegisterStatusText("ob_MARKTSTAND_KIRCHE", (int) txt_TextEntries[2774], 0x10);
+	RegisterStatusText("ob_MARKTSTAND_OKKULT", (int) txt_TextEntries[3934], 0x10);
+	RegisterStatusText("ob_SCHWARZES_BRETT", (int) txt_TextEntries[2776], 0x10);
+	RegisterStatusText("ob_TRIBUENE", (int) txt_TextEntries[139], 0x10);
 	if (strcmp(((char (*)[0x2f4]) gm_TownTable)[gm_ActiveTownIndex], "Nuernberg") == 0) {
-		a = RegisterStatusText("contact_MARKTFLECKEN_01", g_14a7860, 0x10);
-		b = RegisterStatusText("contact_MARKTFLECKEN_02", g_14a7860, 0x10);
-		c = RegisterStatusText("contact_MARKTFLECKEN_03", g_14a7860, 0x10);
+		a = RegisterStatusText("contact_MARKTFLECKEN_01", (int) txt_TextEntries[2384], 0x10);
+		b = RegisterStatusText("contact_MARKTFLECKEN_02", (int) txt_TextEntries[2384], 0x10);
+		c = RegisterStatusText("contact_MARKTFLECKEN_03", (int) txt_TextEntries[2384], 0x10);
 	}
 	if (((char*) sv_ClickedObjekt) == 0) {
 		return;

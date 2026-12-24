@@ -27,7 +27,6 @@ void d3_SetNodePosition(char* p, int* v);
 extern int d3_CameraPanLastTick;
 extern float d3_CameraPanVelY;
 extern float d3_CameraPanVelX;
-extern float flt_1_0;
 extern float g_773e24[3];
 extern float g_774748;
 extern float g_773df4;

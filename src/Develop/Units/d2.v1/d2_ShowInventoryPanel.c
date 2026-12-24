@@ -25,7 +25,7 @@ extern int d2_InventoryPanelWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
-extern int g_14a92bc;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -85,7 +85,7 @@ void d2_ShowInventoryPanel(void)
 							d2_SetFormVisibility(dlg, 1);
 						}
 						else {
-							d2_ShowModalMessageBox(g_14a92bc, 0);
+							d2_ShowModalMessageBox((int) txt_TextEntries[4071], 0);
 						}
 					}
 				}

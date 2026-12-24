@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
@@ -23,8 +24,6 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 int cm_SendSetHE(int, int);
 void d2_ShowModalMessageBox(int, int);
 
-extern int g_144019c;
-extern int g_14401a0;
 /* ADDRESS: GOLD 0x005b83f0 */
 /* ADDRESS: GOLDDE 0x005b82a0 */
 void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
@@ -85,7 +84,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 						do {
 							if (ent->f_ac.s32 == e->entity_id.s32) {
 								ent->pending_command_id = cm_SendSetHE(-1, (int) ent);
-								d2_ShowModalMessageBox(g_144019c, 4);
+								d2_ShowModalMessageBox((int) txt_TextEntries[6135], 4);
 								break;
 							}
 							ent = he_fn_Handlung();
@@ -94,7 +93,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 					d2_DialogCloseRequested = 1;
 				}
 				else {
-					d2_ShowModalMessageBox(g_14401a0, 4);
+					d2_ShowModalMessageBox((int) txt_TextEntries[6136], 4);
 				}
 				d2_SetFormVisibility(win, 1);
 			}

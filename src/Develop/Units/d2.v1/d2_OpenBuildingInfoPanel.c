@@ -5,10 +5,7 @@
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
-extern int g_14ad0c8;
-extern int g_14ad0cc;
-extern int g_14ad0d0;
-extern int g_14ad0dc;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int d2_InfoPanelBuildBtnId;
 extern int d2_InfoPanelPickerBtnId;
 extern int d2_InfoPanelPlantingBtnId;
@@ -54,8 +51,8 @@ void d2_OpenBuildingInfoPanel(void)
 		}
 		d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, "panel\\infopanel_standard");
 		d2_SetForm(d2_InfoPanelFormId, 0);
-		d2_InfoPanelBuildBtnId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0c8);
-		d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, g_14ad0dc);
+		d2_InfoPanelBuildBtnId = d2_CreateWindowTextButton(0, 0x8c, (int) txt_TextEntries[8042]);
+		d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, (int) txt_TextEntries[8047]);
 		return;
 	}
 	if (*(unsigned short*) (d2_InteriorBuilding + 0x27) != gm_LocalPlayerSlot) {
@@ -76,11 +73,11 @@ void d2_OpenBuildingInfoPanel(void)
 	);
 	d2_CurrentValueBar = d2_AddWindowValueGauge(0x15, 0x7a, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 	d2_SetElementValue(d2_CurrentValueBar, 0, 0x64, pct);
-	d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0cc);
+	d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, (int) txt_TextEntries[8043]);
 	if (*d2_InteriorBuilding == 0x1e) {
-		d2_InfoPanelPlantingBtnId = d2_CreateWindowTextButton(0, 0xa6, g_14ad0d0);
+		d2_InfoPanelPlantingBtnId = d2_CreateWindowTextButton(0, 0xa6, (int) txt_TextEntries[8044]);
 	}
 	else {
-		d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, g_14ad0dc);
+		d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, (int) txt_TextEntries[8047]);
 	}
 }

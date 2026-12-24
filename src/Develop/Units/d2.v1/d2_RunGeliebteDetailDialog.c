@@ -7,10 +7,7 @@
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-
-extern int g_14abc88;
-extern int g_14abc90;
-extern int g_14abc94;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask;
 extern int gm_TargetPersonFilter;
@@ -79,7 +76,7 @@ void d2_RunGeliebteDetailDialog(int local_player_entity, unsigned short* partner
 	d2_SetForm(dialog, 1);
 	io_AppendText("$C$Z$[%1N3$]", *displayed_partner);
 	d2_SetForm(dialog, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, pair, 2, g_14abc90, g_14abc94);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, pair, 2, (int) txt_TextEntries[6748], (int) txt_TextEntries[6749]);
 	id_a = pair[0];
 	id_b = pair[1];
 	d2_SetForm(dialog, 2);
@@ -127,7 +124,7 @@ void d2_RunGeliebteDetailDialog(int local_player_entity, unsigned short* partner
 					flags[3] = gm_TargetPersonFilter;
 					io_FormatTextBuffer(cmd, 0x1a53);
 					io_FormatTextBuffer(buf, 0x1a54);
-					picked_target = d2_OpenTargetPicker(flags, g_14abc88, 0, 0);
+					picked_target = d2_OpenTargetPicker(flags, (int) txt_TextEntries[6746], 0, 0);
 					if (picked_target != 0) {
 						io_FormatTextBuffer(title, 0x1a5b, 2, *displayed_partner, *picked_target);
 						if (d2_ShowModalMessageBox(title, 1) &&
