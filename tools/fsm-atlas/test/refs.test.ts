@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { enclosingFunction, mapInFunction, moveLine, movePaths, moveRefs, parseDiff, renamedPaths } from "../src/refs";
+import { enclosingFunction, foldedPaths, mapInFunction, mergeRows, moveLine, movePaths, moveRefs, parseDiff, renamedPaths } from "../src/refs";
 
 const changes = parseDiff(
   [
@@ -110,4 +110,35 @@ test("a line rewritten in the moved function is not relocated", () => {
   const newText = ["int f(int a)", "{", "\treturn a * 2;", "}"].join("\n");
   expect(mapInFunction(oldText, 1, newText, 1, 3)).toBeUndefined();
   expect(mapInFunction(oldText, 1, newText, 1, 2)).toBe(2);
+});
+
+test("a deleted file follows its functions to the file that took most of them", () => {
+  const there = new Set(["src/new.c", "src/other.c", "src/back.c"]);
+  const rows = {
+    "GOLD.0x1": { file: "src/new.c", moved_from: "src/old.c" },
+    "GOLD.0x2": { file: "src/other.c", moved_from: "src/old.c" },
+    "GOLDDE.0x1": { file: "src/new.c", moved_from: "src/old.c" },
+    "GOLD.0x3": { file: "src/new.c", moved_from: "src/back.c" },
+    "GOLD.0x4": { file: "src/lost.c", moved_from: "src/gone.c" },
+    format: 3,
+  };
+  expect([...foldedPaths(rows, (p) => there.has(p))]).toEqual([["src/old.c", "src/new.c"]]);
+});
+
+test("rows of folded files merge: the stronger ruling, then the file's own", () => {
+  const first = [
+    { file: "old_a.c", verdict: "part-of", machine: "m1" },
+    { file: "old_b.c", verdict: "part-of", machine: "m2" },
+    { file: "old_c.c", verdict: "lookup" },
+  ];
+  const second = [
+    { file: "a.c", verdict: "stateless" },
+    { file: "b.c", verdict: "part-of", machine: "m3" },
+  ];
+  const folded = new Map([["old_a.c", "a.c"], ["old_b.c", "b.c"], ["old_c.c", "c.c"]]);
+  const review: string[] = [];
+  const out = mergeRows(new Map([["x", first], ["y", second]]), folded, review);
+  expect(out.get("x")).toEqual([{ ...first[0], file: "a.c" }, { ...first[2], file: "c.c" }]);
+  expect(out.get("y")).toEqual([second[1]]);
+  expect(review).toEqual(["b.c: ruled by m3, dropped m2"]);
 });

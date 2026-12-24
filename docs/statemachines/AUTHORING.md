@@ -95,7 +95,9 @@ files without a row only lower the percentage.
 C edits move lines. `bun run refs` (in `tools/fsm-atlas`) shifts every
 `file.c:line` reference from the commit in `refs-rev.txt` to `HEAD`, gives
 renamed files their new path, and lists references whose line was edited; check
-those by hand.
+those by hand. A deleted file passes its ledger row and sources to the file that
+holds its functions now. When both have a row, the stronger ruling stays, and a
+dropped row of another machine is listed.
 
 `native.json` rules on functions of the shipped programs that have no source
 file, keyed by `module` and `va`. It also accepts `twin` (the same function in

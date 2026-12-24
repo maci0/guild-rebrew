@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ATLAS, ROOT } from "./cli";
 import { SRC_ROOT } from "./scan";
@@ -120,6 +120,42 @@ export function movePaths(text: string, paths: Map<string, string>): string {
   });
 }
 
+// Old path to current file of every deleted file whose functions moved, read from the
+// `file` and `moved_from` fields of the function metadata. Functions that went to
+// several files count for the file that took most of them.
+export function foldedPaths(metadata: Record<string, unknown>, exists: (path: string) => boolean): Map<string, string> {
+  const votes = new Map<string, Map<string, number>>();
+  for (const row of Object.values(metadata)) {
+    const { file, moved_from: from } = (row ?? {}) as { file?: unknown; moved_from?: unknown };
+    if (typeof file !== "string" || typeof from !== "string" || exists(from) || !exists(file)) continue;
+    const to = votes.get(from) ?? new Map<string, number>();
+    votes.set(from, to.set(file, (to.get(file) ?? 0) + 1));
+  }
+  return new Map([...votes].map(([from, to]) => [from, [...to].reduce((a, b) => (b[1] > a[1] ? b : a))[0]]));
+}
+
+const RANK = ["machine", "part-of", "lookup", "stateless"];
+type Row = { file: string; verdict: string; machine?: string };
+
+// Gives the coverage rows of folded files to the file that holds the functions now.
+// Where that file has its own row, the stronger ruling stays and at equal strength
+// its own; a dropped row that named another machine is reported.
+export function mergeRows(files: Map<string, Row[]>, folded: Map<string, string>, review: string[] = []): Map<string, Row[]> {
+  const all = [...files.values()].flat();
+  const best = new Map(all.filter((r) => !folded.has(r.file)).map((r) => [r.file, r]));
+  for (const row of all) {
+    const file = folded.get(row.file);
+    if (file === undefined) continue;
+    const own = best.get(file);
+    const wins = !own || RANK.indexOf(row.verdict) < RANK.indexOf(own.verdict);
+    const [kept, lost] = wins ? [row, own] : [own, row];
+    best.set(file, kept);
+    if (lost?.machine && lost.machine !== kept.machine) review.push(`${file}: ruled by ${kept.machine ?? kept.verdict}, dropped ${lost.machine}`);
+  }
+  const target = new Map([...best].map(([file, row]) => [row, file]));
+  return new Map([...files].map(([name, rows]) => [name, rows.flatMap((r) => (target.has(r) ? [{ ...r, file: target.get(r) ?? r.file }] : []))]));
+}
+
 // New number of an old line. `edited` marks a line the diff replaced or removed.
 export function moveLine(hunks: Hunk[], line: number): { line: number; edited: boolean } {
   let offset = 0;
@@ -186,6 +222,10 @@ export function updateRefs(from?: string): void {
     changes.set(name, hunks);
     if (change.path) paths.set(change.path, to);
   }
+  const inTree = (path: string): boolean => existsSync(join(ROOT, path));
+  const metadata = Bun.TOML.parse(readFileSync(join(ROOT, "rebrew-functions.toml"), "utf8")) as Record<string, unknown>;
+  const folded = foldedPaths(metadata, inTree);
+  for (const path of paths.keys()) folded.delete(path);
   const hostText = new Map<string, string>();
   for (const [, change] of changes) {
     if (!change.deleted || change.ambiguous || change.relocate || !change.path) continue;
@@ -222,12 +262,19 @@ export function updateRefs(from?: string): void {
     const path = join(ATLAS, f);
     const text = readFileSync(path, "utf8");
     const edited: string[] = [];
-    const moved = movePaths(moveRefs(text, changes, edited), paths);
+    const renamed = movePaths(moveRefs(text, changes, edited), paths);
+    const moved = f.startsWith("data/") ? movePaths(renamed, folded) : renamed;
     for (const e of edited) console.log(`review ${f}: ${e}${e.endsWith(")") ? "" : " (the line was edited)"}`);
     if (moved === text) continue;
     writeFileSync(path, moved);
     updated++;
   }
+  const ledger = new Map(files.filter((f) => f.startsWith("coverage/")).map((f) => [f, JSON.parse(readFileSync(join(ATLAS, f), "utf8")) as Row[]]));
+  const review: string[] = [];
+  for (const [f, rows] of mergeRows(ledger, folded, review)) {
+    if (JSON.stringify(rows) !== JSON.stringify(ledger.get(f))) writeFileSync(join(ATLAS, f), `${JSON.stringify(rows, null, 2)}\n`);
+  }
+  for (const r of review) console.log(`review coverage: ${r}`);
   writeFileSync(REV_FILE, `${head}\n`);
   console.log(`${changes.size} changed C files, ${updated} definition files updated, now at ${head.slice(0, 9)}`);
 }
