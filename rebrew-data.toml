@@ -7640,15 +7640,15 @@ built_va = "0x87fe14"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00772f40"]
-file = "src/Develop/DieGildeAddOn/command/cm_SendUpdateCutsceneEntitySlot.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cut_ActiveCutscene"
 kind = "GLOBAL"
 type = "int *"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T16:45:09+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:26:29+00:00"
 size = 4
-moved_from = "src/Develop/DieGildeAddOn/command/cm_scoped_tu_merged.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendUpdateCutsceneEntitySlot.c"
 storage_kind = "object"
 
 ["GOLDTL.0x00772f40".verification]
