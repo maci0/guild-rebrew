@@ -21,7 +21,7 @@
       "module": "GOLDTL",
       "va": "0x00411340",
       "basis": "source",
-      "status": "EXACT"
+      "status": "RELOC"
     }
   ],
   "variables": [
