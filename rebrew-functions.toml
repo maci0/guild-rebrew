@@ -1121429,12 +1121429,13 @@ updated_by = "verify"
 size = 45
 status = "EXACT"
 ghidra = "find_by_id"
-updated_by = "verify"
-updated_at = "2026-12-22T22:26:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:18:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 symbol = "_gm_LookupWeaponSpec"
 kind = "FUNCTION"
 name = "gm_LookupWeaponSpec"
+moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
 ["SERVER.0x1000c670".verification]
 source_hash = "f41d36c6b5c874e91f9a1a2f5b1c1ffdaea943ede86a2d330f6ccfc91e1bde5b"
@@ -1122592,12 +1122593,13 @@ updated_by = "verify"
 ["SERVER.0x1000c6a0"]
 size = 102
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-22T22:26:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:18:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 symbol = "_gm_GetEquippedCombatGear"
 kind = "FUNCTION"
 name = "gm_GetEquippedCombatGear"
+moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
 ["SERVER.0x1000c6a0".verification]
 source_hash = "f41d36c6b5c874e91f9a1a2f5b1c1ffdaea943ede86a2d330f6ccfc91e1bde5b"
@@ -1123755,12 +1123757,13 @@ updated_by = "verify"
 ["SERVER.0x1000c710"]
 size = 752
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-22T22:26:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:18:30+00:00"
+file = "src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c"
 symbol = "_ahm_GetCommandPayloadSize"
 kind = "FUNCTION"
 name = "ahm_GetCommandPayloadSize"
+moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
 ["SERVER.0x1000c710".verification]
 source_hash = "f41d36c6b5c874e91f9a1a2f5b1c1ffdaea943ede86a2d330f6ccfc91e1bde5b"
@@ -1358170,13 +1358173,14 @@ updated_by = "verify"
 ["SERVERDE.0x1000b930"]
 size = 45
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:18:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 name = "gm_LookupWeaponSpec"
 kind = "FUNCTION"
 symbol = "_gm_LookupWeaponSpec"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
 ["SERVERDE.0x1000b930".verification]
 source_hash = "6fa48a31fc86058e31b6f25520beb76c9f7f109719375019b3e4a0dbdbeb70d7"
@@ -1358239,13 +1358243,14 @@ updated_by = "verify"
 ["SERVERDE.0x1000b960"]
 size = 105
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:18:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c"
 symbol = "_gm_GetEquippedCombatGear"
 name = "gm_GetEquippedCombatGear"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
 ["SERVERDE.0x1000b960".verification]
 source_hash = "6fa48a31fc86058e31b6f25520beb76c9f7f109719375019b3e4a0dbdbeb70d7"
@@ -1358308,13 +1358313,14 @@ updated_by = "verify"
 ["SERVERDE.0x1000b9d0"]
 size = 752
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:18:43+00:00"
+file = "src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c"
 name = "ahm_GetCommandPayloadSize"
 kind = "FUNCTION"
 symbol = "_ahm_GetCommandPayloadSize"
 similarity = 57.931034
+moved_from = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 
 ["SERVERDE.0x1000b9d0".verification]
 source_hash = "6fa48a31fc86058e31b6f25520beb76c9f7f109719375019b3e4a0dbdbeb70d7"
