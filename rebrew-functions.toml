@@ -1371973,19 +1371973,19 @@ source_hash = "36a681e497586e0db0521c7f779ede90a4297e7d0fc8b77aae701790dd3c4c27"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x40181f, 0x401930, 0x401959, 0x40197f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_anim_frames.c".d3_CreateObjectAnimation.GOLDTL]
-source_hash = "880c1d7e5af75d916620105c9367157fc23dd73f3cae801fa7d1d3cc609344e5"
+source_hash = "998883805de123b4f461891976c693f9054c67199b47b2ed4264af99b27d5553"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433a9a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_anim_frames.c".d3_CreateObjectAnimation.GOLD]
-source_hash = "880c1d7e5af75d916620105c9367157fc23dd73f3cae801fa7d1d3cc609344e5"
+source_hash = "998883805de123b4f461891976c693f9054c67199b47b2ed4264af99b27d5553"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433e33, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_anim_frames.c".d3_CreateObjectAnimation.GOLDDETL]
-source_hash = "880c1d7e5af75d916620105c9367157fc23dd73f3cae801fa7d1d3cc609344e5"
+source_hash = "998883805de123b4f461891976c693f9054c67199b47b2ed4264af99b27d5553"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x42d05a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_anim_frames.c".d3_CreateObjectAnimation.GOLDDE]
-source_hash = "880c1d7e5af75d916620105c9367157fc23dd73f3cae801fa7d1d3cc609344e5"
+source_hash = "998883805de123b4f461891976c693f9054c67199b47b2ed4264af99b27d5553"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433e33, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c".ai_MeisterTradeFernEinkauf.GOLDDE]
