@@ -288,6 +288,6 @@
     "The purpose of sv_SelectionGuardFlag is not visible in this function.",
     "Every handled click on a scene object stores the hovered Gebaeude and the hovered Objekt (either may be null) into the two selection globals at 0x7e2aa0 and 0x7e2a9c, so clicking something else drops the previous building or item selection.",
     "With addresses masked, GoldDETL 0x518f50 is instruction for instruction equal to GoldTL. Gold 0x52aea0 is equal except for the flag test of the camera flight: Gold tests bit 1 of +0x211 (0x0052b0fb) where GoldTL tests bit 0x40 of +0x214 (0x0053082b).",
-    "The building-entry path (d2_InsideBuildingActive with d2_EnteredBuildingEntity, d2_EnteredBuildingObjekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag."
+    "The building-entry path (d2_InsideBuildingActive with d2_EnteredBuilding.entity, d2_EnteredBuilding.objekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag."
   ]
 }

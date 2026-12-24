@@ -141,7 +141,7 @@
       "id": "resolve",
       "label": "Resolve target and route",
       "kind": "choice",
-      "doc": "The building and room are stored in d2_EnteredBuildingEntity and d2_EnteredBuildingObjekt and the flag is set to 1 before the routing below."
+      "doc": "The building and room are stored in d2_EnteredBuilding.entity and d2_EnteredBuilding.objekt and the flag is set to 1 before the routing below."
     },
     {
       "id": "pending",

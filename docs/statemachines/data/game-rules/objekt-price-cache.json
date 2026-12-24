@@ -109,7 +109,7 @@
       "guard": "!subtype_3",
       "returns": "(price_cache << 5) * percent * 0.01",
       "doc": "Later queries scale the cached base price by the percentage.",
-      "src": "eval_ObjektPreis2Credits.c:138"
+      "src": "spiel.c:12299"
     },
     {
       "from": "cached",

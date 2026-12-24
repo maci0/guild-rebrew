@@ -45,7 +45,7 @@
         "2": "low",
         "4": "high"
       },
-      "doc": "d3_LODMode, the engine's model detail mode before and after the call."
+      "doc": "d3_ModelDetailMode, the engine's model detail mode before and after the call."
     },
     {
       "name": "in_building",

@@ -103,7 +103,7 @@
         "d3_ToggleSceneObjFlag"
       ],
       "doc": "The day has passed its midpoint: the same nodes get a negative random rate, the opposite direction of the morning change.",
-      "src": "d3_UpdateDaylightPhase.c:118"
+      "src": "d3_UpdateDaylightPhase.c:129"
     },
     {
       "from": "stage1",
@@ -124,7 +124,7 @@
       "to": "stage2",
       "event": "phase-change",
       "doc": "Both changes of this cycle are done.",
-      "src": "d3_UpdateDaylightPhase.c:120"
+      "src": "d3_UpdateDaylightPhase.c:131"
     },
     {
       "from": "*",

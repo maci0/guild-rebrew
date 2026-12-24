@@ -218,7 +218,7 @@
         "gm_KillSpieler"
       ],
       "doc": "The alchemist is dismissed. Every known recipe is removed from the laboratory's product list, the whole record is zeroed and the character is removed from the game.",
-      "src": "ahm_HandleFireCommand.c:19"
+      "src": "alchemistry_logic.c:1772"
     },
     {
       "from": "vacant",

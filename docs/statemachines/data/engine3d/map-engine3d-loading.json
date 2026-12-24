@@ -54,7 +54,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_ReloadSceneTextureSurfaces",
+      "function": "d3_ReloadAllTextures",
       "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLDTL",
       "va": "0x0045cfa0",

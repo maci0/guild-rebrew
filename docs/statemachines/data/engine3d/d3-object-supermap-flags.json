@@ -257,7 +257,7 @@
         "layer = 3"
       ],
       "doc": "Parts of a type 0x1f building go on both transient layers.",
-      "src": "d3_ClassifyBuildingSceneObject.c:13"
+      "src": "d3_ClassifyBuildingSceneObject.c:44"
     },
     {
       "from": "solid",

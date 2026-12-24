@@ -136,14 +136,14 @@
       "event": "tick",
       "guard": "clicked == 0",
       "doc": "Nothing was clicked. Only the hover names are refreshed.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:47"
     },
     {
       "from": "idle",
       "to": "route",
       "event": "tick",
       "doc": "The player clicked a scene object.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:50"
     },
     {
       "from": "route",
@@ -153,7 +153,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for joiner and smith goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:51"
     },
     {
       "from": "s92",
@@ -170,7 +170,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for stonemason and innkeeper goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:54"
     },
     {
       "from": "s93",
@@ -187,7 +187,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for perfume and herbs.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:57"
     },
     {
       "from": "s94",
@@ -204,7 +204,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for raw materials.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:60"
     },
     {
       "from": "s95",
@@ -221,7 +221,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for imported goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:63"
     },
     {
       "from": "s96",
@@ -238,7 +238,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for church goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:66"
     },
     {
       "from": "s97",
@@ -255,7 +255,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for occult goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:69"
     },
     {
       "from": "s2db",
@@ -272,7 +272,7 @@
         "d2_RunSchwarzesBrettDialog"
       ],
       "doc": "The notice board or its contact spot was clicked.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:75"
     },
     {
       "from": "brett",
@@ -289,7 +289,7 @@
         "d2_ShowBardPoemDialog"
       ],
       "doc": "The player clicked the Tribuene (stage), so the bard recites a poem.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:78"
     },
     {
       "from": "poem",
@@ -306,7 +306,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "A Nuernberg contact spot with a stored entity was clicked.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:83"
     },
     {
       "from": "contact",
@@ -325,6 +325,6 @@
   "notes": [
     "RELOC in GOLDTL and GOLDDETL (0x00588840, 734 bytes). No GOLD row exists for this function.",
     "The opened panels run inside the call. The states for them stand for the time the callee is on screen.",
-    "The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_QueryEntities(market object list, 1, 0, type) and runs d2_RunTradeInventoryPanel(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_MarketDefaults (spiel_data.c:92-178) names its stall in the target field, and spiel.c:1813-1825 puts the good into that stall object (so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock."
+    "The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_QueryEntities(market object list, 1, 0, type) and runs d2_RunTradeInventoryPanel(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_ProducerInitDataTable (spiel_data.c:92-178) names its stall in the target field, and spiel.c:1813-1825 puts the good into that stall object (so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock."
   ]
 }

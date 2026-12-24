@@ -124,13 +124,13 @@
       "id": "c-15e",
       "label": "0x15e, 0x160",
       "value": "0x15e",
-      "doc": "Objects 0x15e and 0x160 start with 15 in their second data field. Both are market products in gm_MarketDefaults, the meaning of the 15 is unknown here."
+      "doc": "Objects 0x15e and 0x160 start with 15 in their second data field. Both are market products in gm_ProducerInitDataTable, the meaning of the 15 is unknown here."
     },
     {
       "id": "c-174",
       "label": "0x174, 0x176",
       "value": "0x174",
-      "doc": "Objects 0x174 and 0x176 start with 6 in their second data field. Both are market products in gm_MarketDefaults, the meaning of the 6 is unknown here."
+      "doc": "Objects 0x174 and 0x176 start with 6 in their second data field. Both are market products in gm_ProducerInitDataTable, the meaning of the 6 is unknown here."
     },
     {
       "id": "c-24b",

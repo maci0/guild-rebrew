@@ -37,7 +37,7 @@
       "basis": "source"
     },
     {
-      "function": "gm_CleanupBuildingEntity",
+      "function": "gm_FreeGebaeude",
       "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10017240",
@@ -174,7 +174,7 @@
       "event": "set-wohnsitz",
       "guard": "is_house && !has_room",
       "doc": "The house is full, so the command is refused with the log line \"Residence is full\" and nothing changes.",
-      "src": "command.c:13398"
+      "src": "command.c:12425"
     },
     {
       "from": "housed",
@@ -182,7 +182,7 @@
       "event": "set-wohnsitz",
       "guard": "is_house && !has_room",
       "doc": "The new house is full, so the command is refused and the character keeps his home.",
-      "src": "command.c:13398"
+      "src": "command.c:12425"
     },
     {
       "from": "homeless",
@@ -192,14 +192,14 @@
         "residents = residents + (is_house ? 1 : 0)"
       ],
       "doc": "The character gets the building as home. A house counts one more resident; any other building is linked without a count.",
-      "src": "command.c:13426"
+      "src": "command.c:12443"
     },
     {
       "from": "housed",
       "to": "housed",
       "event": "set-wohnsitz",
       "doc": "The character moves. The new house gains a resident and the old one, if it is a house with residents, loses one.",
-      "src": "command.c:13426"
+      "src": "command.c:12443"
     },
     {
       "from": "homeless",
@@ -245,6 +245,6 @@
     "When gm_AssignBuildingOwner (GoldTL 0x005059b0) moves a residence to another slot, it clears the old owner's home pointer if it names that building (0x00505a54-0x00505a5d) and does not search the old owner's remaining residences. A dynasty that owns a second residence, for example after the head changes identity and a house changes hands, stays without a home pointer until it is assigned another residence.",
     "gm_ChangePlayerIdentityImpl copies the old head's +0x170 into the heir's record (spiel.c:10790).",
     "ahm_ExAllocAlchemist sets +0x170 and +0x16c of a new alchemist to its building (alchemistry_logic.c:1268), gm_AllocSpieler clears both when a slot is taken (spiel.c:10979), and loading a game clears the field (loadsave.c:123, 4855, 5790).",
-    "gm_CleanupBuildingEntity clears the pointer through g_entity_records (spiel.c:4511). In the server binary that loop reads [0x10035a0c + 4 + n * 0x21c] (SERVER 0x100172ae to 0x100172cb), which is slot +0x170 because g_slot_table starts at 0x100358a0, so it is the home pointer modelled here."
+    "gm_FreeGebaeude clears the pointer through g_entity_records (spiel.c:4511). In the server binary that loop reads [0x10035a0c + 4 + n * 0x21c] (SERVER 0x100172ae to 0x100172cb), which is slot +0x170 because g_slot_table starts at 0x100358a0, so it is the home pointer modelled here."
   ]
 }

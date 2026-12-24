@@ -22,7 +22,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_RenderSky",
+      "function": "d3_UpdateAndRenderSky",
       "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLD",
       "va": "0x0045d4f0",
@@ -73,7 +73,7 @@
     {
       "id": "sky",
       "label": "Sky pass request",
-      "doc": "d3_UpdateAndRenderSky or GOLD d3_RenderSky."
+      "doc": "d3_UpdateAndRenderSky."
     },
     {
       "id": "relight-begin",
@@ -143,8 +143,8 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "doc": "GOLD d3_RenderSky additionally increments the lock around its layers and decrements it after (d3_sky.c:529, :536).",
-      "src": "d3_UpdateAndRenderSky.c:103"
+      "doc": "GOLD d3_UpdateAndRenderSky additionally increments the lock around its layers and decrements it after (d3_sky.c:529, :536).",
+      "src": "d3_sky.c:630"
     },
     {
       "from": "held",
@@ -154,7 +154,7 @@
         "sky_drawn = 0"
       ],
       "doc": "Nested deeper than one level: layers are advanced but not drawn.",
-      "src": "d3_UpdateAndRenderSky.c:103"
+      "src": "d3_sky.c:630"
     },
     {
       "from": "free",

@@ -5,7 +5,7 @@
   "parent": "map-engine3d-objects",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through gv_SpawnIfPending, which calls d3_ReleaseAGFMesh. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.",
+  "summary": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through d3_ReleaseModelIfUsed, which calls d3_ReleaseAGFMesh. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.",
   "stateVar": "gm_QueuedAnimalModelCount",
   "sources": [
     {
@@ -98,10 +98,10 @@
       "to": "drained",
       "event": "spawn",
       "calls": [
-        "gv_SpawnIfPending",
+        "d3_ReleaseModelIfUsed",
         "d3_ReleaseAGFMesh"
       ],
-      "doc": "Every non-null entry is passed to gv_SpawnIfPending, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and the entry is then set to 0.",
+      "doc": "Every non-null entry is passed to d3_ReleaseModelIfUsed, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and the entry is then set to 0.",
       "src": "anm_animal_queue.c:25"
     },
     {

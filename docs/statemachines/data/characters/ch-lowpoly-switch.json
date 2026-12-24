@@ -121,7 +121,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:174",
+      "src": "character_c/ch_Updatelowpoly.c:383",
       "doc": "Simple models are switched off, so the detailed model is always used."
     },
     {
@@ -151,7 +151,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:174",
+      "src": "character_c/ch_Updatelowpoly.c:323",
       "doc": "The camera is close to the character in the city, so the detailed model is used."
     },
     {
@@ -175,7 +175,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:174",
+      "src": "character_c/ch_Updatelowpoly.c:301",
       "doc": "The character is in the city but hidden or outside the drawn sector, so both models are off."
     },
     {
@@ -196,7 +196,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:174",
+      "src": "character_c/ch_Updatelowpoly.c:377",
       "doc": "The character is hidden or outside the drawn scene, so both models are off."
     }
   ],

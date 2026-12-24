@@ -112,7 +112,7 @@
         "ret = 1"
       ],
       "doc": "A texture backed surface is locked and its pixel pointer and size are stored.",
-      "src": "d2_LockSurface.c:128"
+      "src": "GFX.c:1013"
     },
     {
       "from": "unlocked",
@@ -133,7 +133,7 @@
         "ret = 1"
       ],
       "doc": "A plain surface is locked, or the surface has no device object at all and is only marked ready.",
-      "src": "d2_LockSurface.c:141"
+      "src": "GFX.c:1026"
     },
     {
       "from": "locked",
@@ -144,7 +144,7 @@
         "ret = 0"
       ],
       "doc": "The open test comes before the ready test, so a locked surface whose open field was cleared also refuses the call.",
-      "src": "d2_LockSurface.c:121"
+      "src": "GFX.c:1006"
     },
     {
       "from": "locked",
@@ -164,7 +164,7 @@
         "ret = 1"
       ],
       "doc": "The device object is unlocked and the pixel pointer and sizes are cleared.",
-      "src": "d2_UnlockSurface.c:62"
+      "src": "GFX.c:1066"
     },
     {
       "from": "unlocked",

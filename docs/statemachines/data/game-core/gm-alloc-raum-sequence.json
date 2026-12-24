@@ -77,7 +77,7 @@
     {
       "id": "stall-setup",
       "label": "Fill market stall",
-      "doc": "Object 0x116 gets limits 0xc and 0 and amount 3. A missing 0x116 reports 'ob_LAGERFLAECHE_ALLGEMEIN is missing in ob_MARKTSTAND!'. A 0xff container is created and, for every market slot of the active town whose stall id (+0x3c) is this room type and whose available flag (+4) is set, the product of the matching gm_MarketDefaults row is created in it. At most 0x10 products, beyond that the servers log 'Too many objects in Marktstand'."
+      "doc": "Object 0x116 gets limits 0xc and 0 and amount 3. A missing 0x116 reports 'ob_LAGERFLAECHE_ALLGEMEIN is missing in ob_MARKTSTAND!'. A 0xff container is created and, for every market slot of the active town whose stall id (+0x3c) is this room type and whose available flag (+4) is set, the product of the matching gm_ProducerInitDataTable row is created in it. At most 0x10 products, beyond that the servers log 'Too many objects in Marktstand'."
     },
     {
       "id": "done",

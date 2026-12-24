@@ -5,7 +5,7 @@
   "parent": "d3-texture-bank-reload",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * render textures (floor tiles) so a new texture of the same width and format can take them instead of creating new ones. Released surfaces are stored in the first free slot, or in place of the oldest slot when the pool is full; a request takes a matching slot or creates a new surface. The pool is created by d3_InitTextureStorage and emptied by d3_ReleaseAllRenderTextures.",
+  "summary": "GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * render textures (floor tiles) so a new texture of the same width and format can take them instead of creating new ones. Released surfaces are stored in the first free slot, or in place of the oldest slot when the pool is full; a request takes a matching slot or creates a new surface. The pool is created by d3_InitTextures and emptied by d3_ReleaseAllRenderTextures.",
   "stateVar": "g_fb907c (slots in use) against g_fb9080 (capacity)",
   "sources": [
     {
@@ -49,7 +49,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_ReleaseSceneResourceData",
+      "function": "d3_ReleaseTextureData",
       "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045fb40",
@@ -77,7 +77,7 @@
       "type": "int",
       "init": 4,
       "min": 0,
-      "doc": "Number of slots, the mode argument passed by d3_InitTextureStorage (g_fb9080)."
+      "doc": "Number of slots, the mode argument passed by d3_InitTextures (g_fb9080)."
     },
     {
       "name": "older_slot",
@@ -150,7 +150,7 @@
         "used = 0"
       ],
       "doc": "The slot array is allocated with 20 bytes per slot and all slots empty.",
-      "src": "d3_InitSurfaceCache.c:28"
+      "src": "ts_texture.c:208"
     },
     {
       "from": "off",
@@ -160,7 +160,7 @@
         "used = 0"
       ],
       "doc": "A capacity of 0 leaves the slot pointer at 0, so nothing is cached.",
-      "src": "d3_InitSurfaceCache.c:31"
+      "src": "ts_texture.c:211"
     },
     {
       "from": "off",
@@ -269,7 +269,7 @@
         "used = 0"
       ],
       "doc": "Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset.",
-      "src": "d3_InitSurfaceCache.c:51"
+      "src": "ts_texture.c:228"
     },
     {
       "from": "full",
@@ -279,12 +279,12 @@
         "used = 0"
       ],
       "doc": "Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset.",
-      "src": "d3_InitSurfaceCache.c:51"
+      "src": "ts_texture.c:228"
     }
   ],
   "notes": [
     "Slot layout: +0 surface interface, +4 second interface, +8 width (0 = empty), +0xc store tick (0x63343c), +0x10 format bit (texture+0x68 bit 2), +0x11 bit 3 of texture+0x68. Slot array 0x633f08.",
-    "d3_ReleaseSceneResourceData (d3_ReleaseSceneResourceData.c:13) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.",
+    "d3_ReleaseTextureData (ts_texture.c:513) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.",
     "When the pool is not full but no slot has width 0 (lines 147 to 160), the released surfaces are neither cached nor released; with consistent bookkeeping this branch is not reached.",
     "d3_EvictOrCacheSurface and d3_AcquireCachedSurface were read from native code (0x0045f780, 0x0045f8c0); both follow the C bodies."
   ]

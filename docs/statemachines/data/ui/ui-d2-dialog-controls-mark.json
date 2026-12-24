@@ -38,7 +38,7 @@
     {
       "id": "mark",
       "label": "d2_MarkDialogFormControls(1)",
-      "doc": "Called from ls_QuickSave.c:27, d2_UpdateProgressOverlay.c:107 and d2_EnterMenuScreen.c:33."
+      "doc": "Called from d2_UpdateProgressOverlay.c:107 and d2_EnterMenuScreen.c:33."
     },
     {
       "id": "restore",

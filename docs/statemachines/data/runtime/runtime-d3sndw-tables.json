@@ -98,7 +98,7 @@
         "ret = 0"
       ],
       "doc": "Fewer than five slots are refused.",
-      "src": "d3sndw_Init.c:22"
+      "src": "d3sndw_Init.c:23"
     },
     {
       "from": "down",
@@ -113,7 +113,7 @@
         "m_alloc"
       ],
       "doc": "No memory for the sine table. The slot count was already stored.",
-      "src": "d3sndw_Init.c:27"
+      "src": "d3sndw_Init.c:28"
     },
     {
       "from": "down",
@@ -129,7 +129,7 @@
         "m_FreeTracked"
       ],
       "doc": "No memory for the water id table. The sine table is freed again.",
-      "src": "d3sndw_Init.c:88"
+      "src": "d3sndw_Init.c:126"
     },
     {
       "from": "down",
@@ -145,7 +145,7 @@
         "m_FreeTracked"
       ],
       "doc": "No memory for the state table. The two earlier tables are freed again.",
-      "src": "d3sndw_Init.c:81"
+      "src": "d3sndw_Init.c:119"
     },
     {
       "from": "down",
@@ -160,7 +160,7 @@
         "sin"
       ],
       "doc": "All tables are allocated and the sine table filled in steps of 2 pi / n.",
-      "src": "d3sndw_Init.c:79"
+      "src": "d3sndw_Init.c:117"
     },
     {
       "from": "ready",
@@ -186,7 +186,7 @@
         "ret = 0"
       ],
       "doc": "A second init with fewer than five slots is refused and the old tables stay.",
-      "src": "d3sndw_Init.c:22"
+      "src": "d3sndw_Init.c:23"
     },
     {
       "from": "ready",
@@ -223,6 +223,6 @@
   ],
   "notes": [
     "d3sndw_Shutdown does not reset d3sndw_SlotCount.",
-    "The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init.c:82 to d3sndw_Init.c:85), as in the binary."
+    "The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init.c:120 to d3sndw_Init.c:123), as in the binary."
   ]
 }

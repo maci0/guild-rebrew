@@ -274,7 +274,7 @@
     {
       "id": "anm-queued-animal-models",
       "label": "Queued animal models",
-      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through gv_SpawnIfPending, which calls d3_ReleaseAGFMesh. The queue count only grows.",
+      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through d3_ReleaseModelIfUsed, which calls d3_ReleaseAGFMesh. The queue count only grows.",
       "machine": "anm-queued-animal-models"
     },
     {

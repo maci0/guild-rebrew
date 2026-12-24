@@ -236,7 +236,7 @@
         "ls_PrepareSavedSceneRefs"
       ],
       "doc": "The save starts: the title is stored and the scene references are detached for writing.",
-      "src": "ls_SaveGame.c:42"
+      "src": "loadsave.c:177"
     },
     {
       "from": "header",
@@ -711,7 +711,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The walking figures cannot be written, so the game is not saved. ls_SaveFiguresAndAnimQueue reported a write error and the file is closed.",
-      "src": "ls_SaveGame.c:155"
+      "src": "loadsave.c:290"
     },
     {
       "from": "figures",
@@ -721,7 +721,7 @@
         "ls_SaveFiguresAndAnimQueue"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "ls_SaveGame.c:155"
+      "src": "loadsave.c:290"
     },
     {
       "from": "missions",
