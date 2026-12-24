@@ -233,8 +233,6 @@ function(rebrew_client_path_order sources)
       "Units/Msx/msx_OpenDigOutput.c|Units/m_alloc/msx_OpenDigOutput.c"
       "Units/Msx/msx_ReleaseWaveDriver.c|Units/m_alloc/msx_ReleaseWaveDriver.c"
       "Units/Msx/msx_ResumeSample.c|Units/Msx/msx_StopSamplePlayback.c"
-      "Units/Msx/msx_SetAmbientVolume.c|Units/Msx/msx_SetAmbientVolumeImpl.c"
-      "Units/Msx/msx_SetFadeDuration.c|Units/Msx/msx_SetAudioFadeDuration.c"
       "Units/Msx/sb_Init.c|Units/m_alloc/sb_Init.c"
       "Units/Msx/sb_LoadEntry.c|Units/m_alloc/sb_LoadEntry.c"
       "Units/Msx/sb_LoadSampleBank.c|Units/Msx/sb_LoadSampleBankFromFile.c"
