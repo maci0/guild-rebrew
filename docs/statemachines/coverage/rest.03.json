@@ -613,11 +613,6 @@
     "reason": "Sums the owner's typed wealth and, when asked, the season price of every item in the building's store object 0x2a."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcPersonBirthDate.c",
-    "verdict": "stateless",
-    "reason": "Derives a day and month of birth from a person's birth season and a seed (NEAR_MATCHING), only for persons with health byte 0."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcRelativePopulationDifference.c",
     "verdict": "stateless",
     "reason": "Returns the reference population minus the city population, relative to the city population, clamped to -1..1."

@@ -929,12 +929,6 @@
     "reason": "GOLD: clamps a rectangle to the clip area and stores it with its owning control in the first free of 0x300 dirty rectangle slots, skipping controls that are not visible."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_QueueScaledQuad.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-quad-queue",
-    "reason": "Queues a scaled quad into d2_QueuedQuads, flushing when the count reaches 0x400, then increments d2_QueuedQuadCount and d2_DrawDepthIndex."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_QueueTexturedQuad.c",
     "verdict": "part-of",
     "machine": "ui-d2-quad-queue",

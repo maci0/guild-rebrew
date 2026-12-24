@@ -348,11 +348,6 @@
     "reason": "Replaces the alpha byte of the six vertex colors of a screen quad."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetQuadVertexColor.c",
-    "verdict": "stateless",
-    "reason": "Sets the six vertex colors of a screen quad to the opaque RGB color."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_SetRadioGroupEnabled.c",
     "verdict": "stateless",
     "reason": "Sets the disabled flag of every control in radio group g to the inverse of flag."

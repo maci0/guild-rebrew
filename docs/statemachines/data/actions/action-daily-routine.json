@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDailyRoutine.c",
+      "file": "src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c",
       "function": "he_RunDailyRoutine",
       "module": "GOLDTL",
       "va": "0x00567590",
