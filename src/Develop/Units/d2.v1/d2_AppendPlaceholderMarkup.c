@@ -78,7 +78,11 @@ char* _itoa(int, char*, int);
 int d2_AppendPlaceholderMarkup(int text_id)
 {
 	char zahl_buf[0xc];
+	int grammatik_zustand = 0;
+	int art = 0;
+	int erfolg_flag = 0;
 	char muster[0x10] = "XXXXXXXXX";
+	int i = 0;
 	TEXT_TIME spielzeit;
 	short datum[6];
 	char itoa_buf[0x14];
@@ -91,10 +95,6 @@ int d2_AppendPlaceholderMarkup(int text_id)
 	char haupt_buf[0x17d0];
 	char zwischen_buf[0x17d0];
 	int window_offset;
-	int i;
-	int grammatik_zustand;
-	int art;
-	int erfolg_flag;
 	char* vorlage;
 	char* wort;
 	int ergebnis;
@@ -107,10 +107,6 @@ int d2_AppendPlaceholderMarkup(int text_id)
 	char c;
 
 	memset(&spielzeit, 0, 0xe);
-	grammatik_zustand = 0;
-	art = 0;
-	erfolg_flag = 0;
-	i = 0;
 	spielzeit.tag = 4;
 	memset(&person, 0, sizeof(person));
 	person.kind = 0xb;
