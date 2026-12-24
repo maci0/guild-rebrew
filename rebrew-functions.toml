@@ -1374024,11 +1374024,11 @@ source_hash = "38be5aa7e7be017bbc3eb727fbb2facf064dbb412fc6551313c8f91034bd21e5"
 evidence = "Native 0x43ed70 uses 35 MMX instructions, which MSVC 6 does not emit from C, saves ebp with push and uses it as a data pointer inside an ebp frame."
 
 [source.definitions."src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c".d3_RenderSortedTrianglesHW.GOLD]
-source_hash = "5414c9a9985462feace0fa400a48d6c20a233933df44eb43ed7babf22241fe02"
+source_hash = "3e4daa544d39b674c67a67a5b8c00583fd458468a0d8d3c055282c79b35caf29"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43ae81, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c".d3_RenderSortedTrianglesHW.GOLDDE]
-source_hash = "5414c9a9985462feace0fa400a48d6c20a233933df44eb43ed7babf22241fe02"
+source_hash = "3e4daa544d39b674c67a67a5b8c00583fd458468a0d8d3c055282c79b35caf29"
 evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43ae81, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c".d3_EmitVertex.GOLD]

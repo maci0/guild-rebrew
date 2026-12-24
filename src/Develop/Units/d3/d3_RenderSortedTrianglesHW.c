@@ -80,9 +80,15 @@ __inline static void d3_EmitVertex(D3_SCREEN_VERTEX* out, D3_QUEUE_VERTEX* verte
 #endif
 }
 
-/* Writes one screen vertex of a clipped triangle; vertex_ names a pointer variable. Clobbers eax, ecx, edx, esi and edi.
- * Asm because the original is (docs/handwritten-asm.md). A macro because native reads the caller's variable, not a
- * copy. */
+/* Draws the sorted queue from the first entry to the last, one batch per texture. */
+/* ADDRESS: GOLD 0x0043a7d0 */
+/* ADDRESS: GOLDDE 0x0043a7d0 */
+void d3_RenderSortedTrianglesHW(void)
+{
+	/* Writes one screen vertex of a clipped triangle; vertex_ names a pointer variable. Clobbers eax, ecx, edx, esi
+	 * and edi. Asm because the original is (docs/handwritten-asm.md). A macro because native reads the caller's
+	 * variable, not a copy. Order: 1 / z starts, then u, v, screen x and y, color and specular move, then 1 / z and the
+	 * depth are stored. */
 #ifdef NOASM
 #define D3_EMIT_CLIPPED_VERTEX(out_, vertex_)                                                                          \
 	do {                                                                                                               \
@@ -97,7 +103,7 @@ __inline static void d3_EmitVertex(D3_SCREEN_VERTEX* out, D3_QUEUE_VERTEX* verte
 		out->depth = ((vertex_)->z + d3_TriangleDepthOffset) * d3_DepthScale;                                          \
 	} while (0)
 #else
-/* clang-format off */
+	/* clang-format off */
 #define D3_EMIT_CLIPPED_VERTEX(out_, vertex_) \
 	do { \
 		float* v = &(vertex_)->clip_v; \
@@ -108,21 +114,21 @@ __inline static void d3_EmitVertex(D3_SCREEN_VERTEX* out, D3_QUEUE_VERTEX* verte
 		__asm { mov ecx, u } \
 		__asm { mov edx, v } \
 		__asm { fld1 } \
-		__asm { fdiv dword ptr [esi+8] } /* 1 / z while the integer moves run */ \
-		__asm { mov eax, [ecx] } /* u */ \
+		__asm { fdiv dword ptr [esi+8] } \
+		__asm { mov eax, [ecx] } \
 		__asm { mov [edi+24], eax } \
-		__asm { mov eax, [edx] } /* v */ \
+		__asm { mov eax, [edx] } \
 		__asm { mov [edi+28], eax } \
-		__asm { mov eax, [esi+16] } /* screen x and y */ \
+		__asm { mov eax, [esi+16] } \
 		__asm { mov [edi], eax } \
 		__asm { mov eax, [esi+20] } \
 		__asm { mov [edi+4], eax } \
-		__asm { mov eax, [esi+64] } /* color */ \
+		__asm { mov eax, [esi+64] } \
 		__asm { mov [edi+16], eax } \
-		__asm { mov eax, [esi+76] } /* specular */ \
+		__asm { mov eax, [esi+76] } \
 		__asm { mov [edi+20], eax } \
-		__asm { fstp dword ptr [edi+12] } /* 1 / z */ \
-		__asm { fld dword ptr [esi+8] } /* depth */ \
+		__asm { fstp dword ptr [edi+12] } \
+		__asm { fld dword ptr [esi+8] } \
 		__asm { fadd d3_TriangleDepthOffset } \
 		__asm { fmul d3_DepthScale } \
 		__asm { fstp dword ptr [edi+8] } \
@@ -130,11 +136,6 @@ __inline static void d3_EmitVertex(D3_SCREEN_VERTEX* out, D3_QUEUE_VERTEX* verte
 /* clang-format on */
 #endif
 
-/* Draws the sorted queue from the first entry to the last, one batch per texture. */
-/* ADDRESS: GOLD 0x0043a7d0 */
-/* ADDRESS: GOLDDE 0x0043a7d0 */
-void d3_RenderSortedTrianglesHW(void)
-{
 	D3_SCREEN_VERTEX fan;
 	D3_SCREEN_VERTEX* second;
 	D3_SCREEN_VERTEX* third;
