@@ -6,6 +6,12 @@ unsigned short gm_RandomMod(int modulus);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, int flags);
 
+/* one bit per building category */
+typedef struct {
+	int low;
+	int high;
+} CATEGORY_MASK;
+
 /* ADDRESS: GOLD 0x004a6570 */
 /* ADDRESS: GOLDTL 0x004a5fe0 */
 /* ADDRESS: GOLDDETL 0x004949e0 */
@@ -13,8 +19,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, int flags
 int ai_CollectMatchingBuildings(
 	unsigned short* actor,
 	int arg1,
-	int arg2,
-	int mask,
+	CATEGORY_MASK categories,
 	float minFavor,
 	float maxFavor,
 	int maxCount,
@@ -34,8 +39,8 @@ int ai_CollectMatchingBuildings(
 	step = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 	flag = 0;
 	buf[5] = 0;
-	buf[2] = arg2;
-	buf[3] = mask | 0x80000000;
+	buf[2] = categories.low;
+	buf[3] = categories.high | 0x80000000;
 	buf[4] = arg1;
 	if ((minFavor > 0.0 || maxFavor < 100.0) && minFavor < maxFavor) {
 		flag = 1;

@@ -4,7 +4,13 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int ai_CollectMatchingBuildings(unsigned short*, int, int, int, float, float, int, int*);
+/* one bit per building category */
+typedef struct {
+	int low;
+	int high;
+} CATEGORY_MASK;
+
+int ai_CollectMatchingBuildings(unsigned short*, int, CATEGORY_MASK, float, float, int, int*);
 void gm_AddTime(void*, int, int, int);
 void he_FreeAction(char*);
 
@@ -13,14 +19,23 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLDDE 0x005706e0 */
 void he_StartDeathPact(char* action)
 {
+	CATEGORY_MASK categories;
 	int count;
-	unsigned short* actor;
 
 	if (((HE_ACTION_RECORD*) action)->flags.u8 & 4) {
 		return;
 	}
-	actor = (unsigned short*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house];
-	count = ai_CollectMatchingBuildings(actor, 5, 4, 0, 0.0f, 0.0f, 5, (int*) (action + 0xb4));
+	categories.low = 4;
+	categories.high = 0;
+	count = ai_CollectMatchingBuildings(
+		(unsigned short*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house],
+		5,
+		categories,
+		0.0f,
+		0.0f,
+		5,
+		(int*) (action + 0xb4)
+	);
 	if (count == 0) {
 		he_FreeAction(action);
 		return;
