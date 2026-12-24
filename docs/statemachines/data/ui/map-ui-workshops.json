@@ -78,7 +78,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c",
+      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
       "function": "d2_UpdateWorkerOverlaySlots",
       "module": "GOLDTL",
       "va": "0x005b6130",

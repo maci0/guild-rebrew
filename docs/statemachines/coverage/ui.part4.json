@@ -158,12 +158,6 @@
   "machine": "ui-d2-person-dialog"
  },
  {
-  "file": "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-personalbuch-dialog",
-  "reason": "Primary source of ui-d2-personalbuch-dialog. Also a source of ui-d2-personalbuch-dialog-row-state."
- },
- {
   "file": "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c",
   "verdict": "machine",
   "machine": "ui-d2-player-editor-dialog"
@@ -359,12 +353,6 @@
   "file": "src/Develop/Units/d2.v1/d2_RunSocialActionsHud.c",
   "verdict": "machine",
   "machine": "ui-d2-social-actions-hud"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-soeldnerbuch-dialog",
-  "reason": "Primary source of ui-d2-soeldnerbuch-dialog. Also a source of ui-d2-soeldnerbuch-dialog-row."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c",

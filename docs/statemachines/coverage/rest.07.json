@@ -318,11 +318,6 @@
     "reason": "Returns the index of the used route radio slot whose value is the given route stop, or -1."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_FindResourceByName.c",
-    "verdict": "lookup",
-    "reason": "Returns the index of the first non-empty 0x54 byte resource table row whose name equals the string, or -1."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_FindSelectedListRow.c",
     "verdict": "part-of",
     "machine": "ui-d2-geldleihe-wechsel-dialog",
@@ -676,12 +671,6 @@
     "file": "src/Develop/Units/d2.v1/d2_InitWindowBounds.c",
     "verdict": "stateless",
     "reason": "Copies the size of a window's background resource into the window record and sets its fixed margins (0x18, 0x18, 0x1b, 0xb) when the window has a background."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-worker-overlay-slot",
-    "reason": "Resets the three cart overlay slots, collects up to three carts of the building and adds for each a frame, worker head, cart picture, destination label and (when the destination is another place) a clickable target button whose ids the overlay update reads."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_InsertControlAfterWindow.c",

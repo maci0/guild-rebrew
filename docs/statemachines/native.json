@@ -1739,7 +1739,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005b6130",
   "function": "d2_UpdateWorkerOverlaySlots",
-  "file": "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c",
+  "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
   "reason": "Same calls in the same order. Some code differs between the editions."
  },
  {
@@ -1749,7 +1749,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005b7880",
   "function": "d2_RunSoeldnerbuchDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c",
+  "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1759,7 +1759,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005b88b0",
   "function": "d2_RunPersonalbuchDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c",
+  "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
   "reason": "Same calls, constants and texts."
  },
  {
