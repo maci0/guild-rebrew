@@ -239,7 +239,7 @@
     }
   ],
   "notes": [
-    "The function exists only in GOLD (0x005a5d10, RELOC).",
+    "Addresses: GOLD 0x005a5d10, GOLDDE 0x005a5bc0, GOLDTL 0x005af140 and GOLDDETL 0x00593b40.",
     "The body never writes d2_DialogCloseRequested. The loop ends when a sub dialog or the frame loop requests the close.",
     "The status texts are registered on the scene objects named by the GOLD strings \"contact_ENTFUEHREN\" (abduct), \"contact_LOESEGELD\" (ransom) and \"contact_AUSBRECHEN\" (break out), read from Europa1400Gold.exe."
   ]

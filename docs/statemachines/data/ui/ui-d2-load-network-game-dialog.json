@@ -169,7 +169,7 @@
     }
   ],
   "notes": [
-    "The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD (520 bytes), GOLDDETL and GOLDTL (513 bytes). GOLD reads the hover parent and windows through fixed addresses.",
+    "Addresses: GOLD 0x005d4400, GOLDDE 0x005d42b0, GOLDTL 0x005e0930 and GOLDDETL 0x005c1e90; 520 bytes in GOLD and GOLDDE, 513 bytes in GOLDTL and GOLDDETL. GOLD and GOLDDE use their own window and control table layout (the REBREW_GOLD macros in the C file).",
     "A left press that hits no slot skips the rest of the frame body with continue."
   ]
 }

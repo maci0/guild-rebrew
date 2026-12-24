@@ -1,11 +1,11 @@
 {
   "id": "ui-d2-host-network-game",
-  "title": "Host a network game (GOLD)",
+  "title": "Host a network game",
   "level": 3,
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "GOLD main menu path for hosting a network game. The player first picks the number of players, then the city and character. If both dialogs are confirmed the local session record is filled and published, otherwise the menu backdrop is restored.",
+  "summary": "Main menu path for hosting a network game. The player first picks the number of players, then the city and character. If both dialogs are confirmed the local session record is filled and published, otherwise the menu backdrop is restored.",
   "sources": [
     {
       "function": "d2_StartLocalSessionSetup",
@@ -153,7 +153,7 @@
     }
   ],
   "notes": [
-    "The function exists in GOLD only (RELOC, 370 bytes). The add-on editions host through d2_RunLoadNetworkGameDialog and related menu code.",
+    "d2_StartLocalSessionSetup.c holds one body for all four clients: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90. In GOLD and GOLDDE the call of d2_ClearBackdropResource reaches the empty function d2_NoOp.",
     "Reading client mode flag 0x10 as hosting is inferred from this function only."
   ]
 }

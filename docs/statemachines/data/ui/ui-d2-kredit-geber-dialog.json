@@ -223,7 +223,7 @@
     }
   ],
   "notes": [
-    "GOLD accepts button action 0 instead of 2 (KREDIT_ACCEPT) and uses d2_DrawPanelFrame, d2_GetFormWindow and d2_CreateWindowScrollbar. GOLD.d2_RunKreditGeberDialog.c holds the same body with the GOLD address.",
+    "GOLD accepts button action 0 instead of 2 (KREDIT_ACCEPT) and uses d2_DrawPanelFrame, d2_GetFormWindow and d2_CreateWindowScrollbar. Addresses: GOLD 0x0059bc20, GOLDDE 0x0059bad0, GOLDTL 0x005a4e00 and GOLDDETL 0x00589b10.",
     "The loop calls main_RunFrameLoop before the first rebuild, so the list appears after the first frame.",
     "In the dirty state the rebuild and the button test run in the same frame. A button press in that frame is tested against the fresh rows."
   ]

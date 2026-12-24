@@ -146,6 +146,6 @@
     }
   ],
   "notes": [
-    "GOLD only (0x004b3d50, RELOC)."
+    "Addresses: GOLD 0x004b3d50, GOLDDE 0x004b3d50, GOLDTL 0x004b3ec0 and GOLDDETL 0x004a21b0."
   ]
 }
