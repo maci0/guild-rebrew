@@ -6,10 +6,10 @@ symbol = "D3_OBJECT"
 size = 552
 native_size = 552
 extent = "allocation"
-evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24: only declarations of the Gold clients changed in the included d3_d3d.h; definition, extent and offsets unchanged."
+evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24: only declarations of the Gold clients changed in the included d3_d3d.h; definition, extent and offsets unchanged. Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "58d523b216451330ded01c16060744a2939bc6760a429f97f0afb4079c7f575e"
-headers_hash = "952d7c84b8baac4f84b0980d36ed6766d27ee18e1d8fb418d447a307f1c91578"
+source_hash = "4df76c3c5bdbb5fe3b6a6d15771180b1581fc60d015d5d50aa4c10ad69984676"
+headers_hash = "9ee0415f17a5aae42d8886fd7f389455a3985b55541d346cb317a58f8fa2027e"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -23,10 +23,10 @@ symbol = "D3_OBJECT"
 size = 552
 native_size = 552
 extent = "allocation"
-evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after the header split; the definition is unchanged."
+evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after the header split; the definition is unchanged. Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "58d523b216451330ded01c16060744a2939bc6760a429f97f0afb4079c7f575e"
-headers_hash = "952d7c84b8baac4f84b0980d36ed6766d27ee18e1d8fb418d447a307f1c91578"
+source_hash = "4df76c3c5bdbb5fe3b6a6d15771180b1581fc60d015d5d50aa4c10ad69984676"
+headers_hash = "9ee0415f17a5aae42d8886fd7f389455a3985b55541d346cb317a58f8fa2027e"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -39,10 +39,10 @@ symbol = "D3_OBJECT_DRAW_DATA"
 size = 5696
 native_size = 5696
 extent = "allocation"
-evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24: only declarations of the Gold clients changed in the included d3_d3d.h; definition, extent and offsets unchanged."
+evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24: only declarations of the Gold clients changed in the included d3_d3d.h; definition, extent and offsets unchanged. Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "58d523b216451330ded01c16060744a2939bc6760a429f97f0afb4079c7f575e"
-headers_hash = "952d7c84b8baac4f84b0980d36ed6766d27ee18e1d8fb418d447a307f1c91578"
+source_hash = "4df76c3c5bdbb5fe3b6a6d15771180b1581fc60d015d5d50aa4c10ad69984676"
+headers_hash = "9ee0415f17a5aae42d8886fd7f389455a3985b55541d346cb317a58f8fa2027e"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -54,25 +54,24 @@ symbol = "D3_OBJECT_DRAW_DATA"
 size = 2416
 native_size = 2416
 extent = "allocation"
-evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after the header split; the definition is unchanged."
+evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after the header split; the definition is unchanged. Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "58d523b216451330ded01c16060744a2939bc6760a429f97f0afb4079c7f575e"
-headers_hash = "952d7c84b8baac4f84b0980d36ed6766d27ee18e1d8fb418d447a307f1c91578"
+source_hash = "4df76c3c5bdbb5fe3b6a6d15771180b1581fc60d015d5d50aa4c10ad69984676"
+headers_hash = "9ee0415f17a5aae42d8886fd7f389455a3985b55541d346cb317a58f8fa2027e"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object_draw_data".GOLD.offsets]
-
 [types."d3.draw_part".GOLDTL]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_DRAW_PART"
 size = 1188
 native_size = 1188
 extent = "stride"
-evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24: only declarations of the Gold clients changed in the included d3_d3d.h; definition, extent and offsets unchanged."
+evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24: only declarations of the Gold clients changed in the included d3_d3d.h; definition, extent and offsets unchanged. Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "58d523b216451330ded01c16060744a2939bc6760a429f97f0afb4079c7f575e"
-headers_hash = "952d7c84b8baac4f84b0980d36ed6766d27ee18e1d8fb418d447a307f1c91578"
+source_hash = "4df76c3c5bdbb5fe3b6a6d15771180b1581fc60d015d5d50aa4c10ad69984676"
+headers_hash = "9ee0415f17a5aae42d8886fd7f389455a3985b55541d346cb317a58f8fa2027e"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -84,15 +83,14 @@ symbol = "D3_DRAW_PART"
 size = 408
 native_size = 408
 extent = "stride"
-evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after the header split; the definition is unchanged."
+evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after the header split; the definition is unchanged. Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "58d523b216451330ded01c16060744a2939bc6760a429f97f0afb4079c7f575e"
-headers_hash = "952d7c84b8baac4f84b0980d36ed6766d27ee18e1d8fb418d447a307f1c91578"
+source_hash = "4df76c3c5bdbb5fe3b6a6d15771180b1581fc60d015d5d50aa4c10ad69984676"
+headers_hash = "9ee0415f17a5aae42d8886fd7f389455a3985b55541d346cb317a58f8fa2027e"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.draw_part".GOLD.offsets]
-
 [types."d3.animation-options".GOLDTL]
 file = "src/Develop/Units/d3/d3_animation_options.h"
 symbol = "D3_ANIMATION_OPTIONS"
@@ -201,10 +199,10 @@ symbol = "D3_OBJECT_AUX_SLOT"
 size = 156
 native_size = 156
 extent = "stride"
-evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24: only declarations of the Gold clients changed in the included d3_d3d.h; definition, extent and offsets unchanged."
+evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24: only declarations of the Gold clients changed in the included d3_d3d.h; definition, extent and offsets unchanged. Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "58d523b216451330ded01c16060744a2939bc6760a429f97f0afb4079c7f575e"
-headers_hash = "952d7c84b8baac4f84b0980d36ed6766d27ee18e1d8fb418d447a307f1c91578"
+source_hash = "4df76c3c5bdbb5fe3b6a6d15771180b1581fc60d015d5d50aa4c10ad69984676"
+headers_hash = "9ee0415f17a5aae42d8886fd7f389455a3985b55541d346cb317a58f8fa2027e"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -216,15 +214,14 @@ symbol = "D3_OBJECT_AUX_SLOT"
 size = 128
 native_size = 128
 extent = "stride"
-evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after the header split; the definition is unchanged."
+evidence = "Reviewed current d3_object.h definition after header/extern drift; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Measured with the floor records and the water header of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after the header split; the definition is unchanged. Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "58d523b216451330ded01c16060744a2939bc6760a429f97f0afb4079c7f575e"
-headers_hash = "952d7c84b8baac4f84b0980d36ed6766d27ee18e1d8fb418d447a307f1c91578"
+source_hash = "4df76c3c5bdbb5fe3b6a6d15771180b1581fc60d015d5d50aa4c10ad69984676"
+headers_hash = "9ee0415f17a5aae42d8886fd7f389455a3985b55541d346cb317a58f8fa2027e"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object_aux_slot".GOLD.offsets]
-
 [types."amt.office_slot".SERVER]
 file = "src/Develop/DieGildeAddOn/game/aemter.h"
 symbol = "OFFICE_SLOT"
@@ -355,10 +352,10 @@ symbol = "CH_DUMMY_PICKS"
 size = 132
 native_size = 132
 extent = "allocation"
-evidence = "Reviewed current CH_DUMMY_PICKS after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Reviewed current CH_DUMMY_PICKS after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
 source_hash = "0419e0ffb54c642b5b1fa17541b30b794a19acdfd73fe7d35278052769f6972f"
-headers_hash = "c5c60e9a945187576f987effe8be68ed90e4a4b08fdd099ae703ae5a1a586d2b"
+headers_hash = "913d2c6342b2179e2a2a560773f51cc7e479922ecec51d6b9e5dc45fb44b6ef5"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -372,10 +369,10 @@ symbol = "CH_DUMMY_PICKS"
 size = 132
 native_size = 132
 extent = "allocation"
-evidence = "Reviewed current CH_DUMMY_PICKS after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Reviewed current CH_DUMMY_PICKS after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
 source_hash = "0419e0ffb54c642b5b1fa17541b30b794a19acdfd73fe7d35278052769f6972f"
-headers_hash = "c5c60e9a945187576f987effe8be68ed90e4a4b08fdd099ae703ae5a1a586d2b"
+headers_hash = "913d2c6342b2179e2a2a560773f51cc7e479922ecec51d6b9e5dc45fb44b6ef5"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -388,10 +385,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after command.h changed the cm_SendChainRecordLookup prototype; Kind unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Reviewed current Kind after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after command.h changed the cm_SendChainRecordLookup prototype; Kind unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
 source_hash = "a8597cf2dc807a45f4a3d2015d96c7cac60a6ea7a3ce07d26a23d13275e42cab"
-headers_hash = "9c61b1cdf9e64e7765dbce1dff38a2472e77ddd60c08b9e997b73ee6895fd03f"
+headers_hash = "06271c880f62fadb361a5650e5eba9cb8964c0ab902b36fe7a37f20101688d65"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -403,15 +400,14 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after command.h changed the cm_SendChainRecordLookup prototype; Kind unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Reviewed current Kind after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after command.h changed the cm_SendChainRecordLookup prototype; Kind unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
 source_hash = "a8597cf2dc807a45f4a3d2015d96c7cac60a6ea7a3ce07d26a23d13275e42cab"
-headers_hash = "9c61b1cdf9e64e7765dbce1dff38a2472e77ddd60c08b9e997b73ee6895fd03f"
+headers_hash = "06271c880f62fadb361a5650e5eba9cb8964c0ab902b36fe7a37f20101688d65"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."event.validator_view".GOLD.offsets]
-
 [types."client.timer_callback_slot".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_timer.h"
 symbol = "TIMER_CALLBACK_SLOT"
@@ -557,10 +553,10 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 988
 native_size = 988
 extent = "allocation"
-evidence = "Reviewed current D3_UNIVERSE_VIEW after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Reviewed current D3_UNIVERSE_VIEW after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
 source_hash = "db7cd8997037b9754770f8259658b3ef6076b040e52a25d64c899a971cc33f5b"
-headers_hash = "cd710e703033074086402c7777cbeee8a326dc7beeed96ab29ba1bcf5fe9d803"
+headers_hash = "2ef4258ebb0d8e2020432125a1935f037e05174df05c5e3e417cf81f2fe5f618"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -572,15 +568,14 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 992
 native_size = 992
 extent = "allocation"
-evidence = "Reviewed current D3_UNIVERSE_VIEW after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Reviewed current D3_UNIVERSE_VIEW after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
 source_hash = "db7cd8997037b9754770f8259658b3ef6076b040e52a25d64c899a971cc33f5b"
-headers_hash = "cd710e703033074086402c7777cbeee8a326dc7beeed96ab29ba1bcf5fe9d803"
+headers_hash = "2ef4258ebb0d8e2020432125a1935f037e05174df05c5e3e417cf81f2fe5f618"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.universe-view".GOLD.offsets]
-
 [types."lc.gebaeude-bauplatz-result".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_placement.h"
 symbol = "LC_GEBAEUDE_BAUPLATZ"
@@ -661,15 +656,15 @@ name = 272
 desc = 528
 info = 780
 [types."dd.driver_record".GOLD]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 symbol = "DD_DRIVER"
 size = 532
 native_size = 532
 extent = "stride"
-evidence = "Gold 0x41ce00 advances the driver name by 0x214. 0x41cdda loads the GUID pointer at name - 0x114. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after rewriting the callbacks of the file; definition, native extent and offsets unchanged. Rebound 2026-12-24 after fixed addresses in its file became names; definition, native extent and offsets unchanged. Rebound 2026-12-24 after the header split; the definition is unchanged. Rebound 2026-12-24 after a statement order changed in the file; the definition is unchanged. Rebound 2026-12-25 after dd_ExtractDeviceCaps changed in the file; the definition is unchanged. Rebound 2026-12-25 after the device and present functions changed in the file; the definition is unchanged. Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Gold 0x41ce00 advances the driver name by 0x214. 0x41cdda loads the GUID pointer at name - 0x114. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after rewriting the callbacks of the file; definition, native extent and offsets unchanged. Rebound 2026-12-24 after fixed addresses in its file became names; definition, native extent and offsets unchanged. Rebound 2026-12-24 after the header split; the definition is unchanged. Rebound 2026-12-24 after a statement order changed in the file; the definition is unchanged. Rebound 2026-12-25 after dd_ExtractDeviceCaps changed in the file; the definition is unchanged. Rebound 2026-12-25 after the device and present functions changed in the file; the definition is unchanged. Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; the struct stands in the unit file"
 cflags = "/O2 /Gd"
-source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
-headers_hash = "13f1cabc009a5eae47215076759304c46fd85db750c4b1bb942a12a30c6ee92c"
+source_hash = "19b9c07dcd7b2b66990c01eeba546d6df2ca49256df8d5ff231e18cf93fc6f5a"
+headers_hash = "65384cef068a523c499f5faa9422664519b5c231da9b417b3021d6133c7d71e4"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -757,9 +752,9 @@ symbol = "SCENE_RESOURCE"
 size = 128
 native_size = 128
 extent = "stride"
-evidence = "Gold native 0x461080 advances array [0xfb9074] by 0x80; worker 0x460e40 and release helper 0x461130 access these offsets. Inferred names; stride only, allocation bounds and storage owner unknown. .scratch/goal83-gold-finalizers/{finalizer,worker}.asm Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged. Gold 0x43dde3 and 0x43ddea read the alpha and color-control bytes at 0x6c and 0x6e. Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Gold native 0x461080 advances array [0xfb9074] by 0x80; worker 0x460e40 and release helper 0x461130 access these offsets. Inferred names; stride only, allocation bounds and storage owner unknown. .scratch/goal83-gold-finalizers/{finalizer,worker}.asm Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged. Gold 0x43dde3 and 0x43ddea read the alpha and color-control bytes at 0x6c and 0x6e. Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "05133335da40736acab6ff9dfdd7f2a3ae3fac6cbfda9c2d65702e0ee9693d4c"
+source_hash = "2878451b68ce9811044369ad8dc0524094b7634026b7fa9a6e22090fe51acea8"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
@@ -786,9 +781,9 @@ symbol = "SCENE_PROGRESS_CONTEXT"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "T&L 0x43ac00 builds a 20-byte stack callback context; 0x43aad0 consumes cdecl callback at +0, integer fields +4/+8/+0xc and skip byte +0x10. Full 123 and 292-byte objects preserved by .scratch/goal83-scene-contracts/normalized-preservation.json; inferred names, not persistent storage. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged. Rechecked unchanged layout after texture memory and terrain memory prototype corrections. Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound The DirectDraw port and later formatting leave the reviewed instruction block intact.; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "T&L 0x43ac00 builds a 20-byte stack callback context; 0x43aad0 consumes cdecl callback at +0, integer fields +4/+8/+0xc and skip byte +0x10. Full 123 and 292-byte objects preserved by .scratch/goal83-scene-contracts/normalized-preservation.json; inferred names, not persistent storage. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged. Rechecked unchanged layout after texture memory and terrain memory prototype corrections. Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound The DirectDraw port and later formatting leave the reviewed instruction block intact.; size, native extent and modeled offsets unchanged (compiler-checked). Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "200b388391b66c889d724773fe5f6f8f0e109bb534580252dd4a81159389a44b"
+source_hash = "570d30ad82d913501331801a0a8450ffbf02f35162f2d5ed4f09e537a4b39901"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -805,30 +800,28 @@ symbol = "D2_TEXT_WINDOW"
 size = 972
 native_size = 972
 extent = "allocation"
-evidence = "GoldTL d2_ShowTxt at 0x46fac0 uses a 0x3cc-byte window stride, with the children at 0x28, count at 0x2c, and active flag at 0x290. Rebound after the d2_gui.h macro got its own name Rebound Measured with the raw addresses, folded callees and matching edits of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after d2_gui.h gained prototypes and a struct tag, and after edits of the owning files on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the gauge prototypes in d2_gui.h took an untyped pointer; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "GoldTL d2_ShowTxt at 0x46fac0 uses a 0x3cc-byte window stride, with the children at 0x28, count at 0x2c, and active flag at 0x290. Rebound after the d2_gui.h macro got its own name Rebound Measured with the raw addresses, folded callees and matching edits of this batch.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after d2_gui.h gained prototypes and a struct tag, and after edits of the owning files on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the gauge prototypes in d2_gui.h took an untyped pointer; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
 source_hash = "445af41df885e7ea6e47329496885dffd127ef2e231573c82ad4a4eb5affc2bf"
-headers_hash = "b0a2718638b4be37a12da1c8b7b44f9fb860eae200cd175829c37985bb55b1eb"
+headers_hash = "278e48b6108cfa6a5081b53d69ee6a0cd317df30fb1dc5f554663847781aeaca"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d2.text-window.tl".GOLDTL.offsets]
-
 [types."d2.text-entry.tl".GOLDTL]
 file = "src/Develop/Units/d2.v1/d2_gui.h"
 symbol = "D2_CONTROL_TL"
 size = 756
 native_size = 756
 extent = "allocation"
-evidence = "The GoldTL control stride is 0x2f4. The renderer at 0x46a110 reads the overlay sprite ID at 0x1e4 and adds the offsets at 0x1e8 and 0x1ec to the control position. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after d2_gui.h gained prototypes and a struct tag, and after edits of the owning files on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the gauge prototypes in d2_gui.h took an untyped pointer; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "The GoldTL control stride is 0x2f4. The renderer at 0x46a110 reads the overlay sprite ID at 0x1e4 and adds the offsets at 0x1e8 and 0x1ec to the control position. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after d2_gui.h gained prototypes and a struct tag, and after edits of the owning files on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the gauge prototypes in d2_gui.h took an untyped pointer; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "637806585c88014a5773e940118a8239783589c90b6d8f28abad8879870aa4ae"
+source_hash = "a18de5d7dc9d919abb5a22db7a143f47b7ad6e90941f689e1985857e05386b70"
 headers_hash = "e508d42f90c3008708a18226c880516a97f1e47cba51f96e9950ebccab15482e"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d2.text-entry.tl".GOLDTL.offsets]
-
 [types."ch.action_record".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/ch_action.h"
 symbol = "CH_ACTION"
@@ -1168,10 +1161,10 @@ symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
 source_hash = "5393b5c303350e207d684421599d983fda1af739da67bf56f4c271cf86b563ba"
-headers_hash = "cd710e703033074086402c7777cbeee8a326dc7beeed96ab29ba1bcf5fe9d803"
+headers_hash = "ecd1156f556ab39837286d8f54c698bbbe3e30536827b72225179dd7ac8797ee"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -1183,15 +1176,14 @@ symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
 source_hash = "5393b5c303350e207d684421599d983fda1af739da67bf56f4c271cf86b563ba"
-headers_hash = "cd710e703033074086402c7777cbeee8a326dc7beeed96ab29ba1bcf5fe9d803"
+headers_hash = "ecd1156f556ab39837286d8f54c698bbbe3e30536827b72225179dd7ac8797ee"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types.entity_defect_word.GOLDDETL.offsets]
-
 [types."d3.flight_keyframe".GOLD]
 file = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 symbol = "D3_FLIGHT_KEYFRAME"
@@ -1216,15 +1208,14 @@ symbol = "MAIN_GRAPHICS_CONFIG"
 size = 96
 native_size = 96
 extent = "allocation"
-evidence = "Gold 0x531fc7..0x532042 sets up the 96-byte graphics configuration. The move preserves the structure and field offsets. Rebound after each edit of the owning file through 2026-12-24; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after d2_gui.h gained prototypes and a struct tag, and after edits of the owning files on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after prototypes in ch_action.h and d2_gui.h changed on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
+evidence = "Gold 0x531fc7..0x532042 sets up the 96-byte graphics configuration. The move preserves the structure and field offsets. Rebound after each edit of the owning file through 2026-12-24; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after d2_gui.h gained prototypes and a struct tag, and after edits of the owning files on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after prototypes in ch_action.h and d2_gui.h changed on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "2244e1eba56108e02b42a3b863cd07753c7ab5340bbecf7a5d722d01362822de"
-headers_hash = "e11826c797184e2fe02eae48394648d68e04e4836cd65610ec08ad396bdcce1e"
+source_hash = "4c64e785503699b2088be1037b68fd9ca25edbe096b37ab8a7f629caa7af9a10"
+headers_hash = "7b02026c114a48bc0ff12178ebdddc04d58a3b1ea66972a596e9b32d237b0ff1"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."main.graphics_config.gold".GOLD.offsets]
-
 [types."d2.radio_slot".GOLDTL]
 file = "src/Develop/Units/d2.v1/d2_radio_slot.h"
 symbol = "D2_RADIO_SLOT"
