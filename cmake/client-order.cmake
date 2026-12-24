@@ -28,6 +28,7 @@ function(rebrew_client_path_order sources)
       "DieGildeAddOn/game/SetParticlePos.c|Units/m_alloc/SetParticlePos.c"
       "DieGildeAddOn/game/TakeObjectScript.c|DieGildeAddOn/game/character_c/TakeObjectScript.c"
       "DieGildeAddOn/game/TriggerEmitter.c|Units/m_alloc/TriggerEmitter.c"
+      "DieGildeAddOn/game/aemter.c|DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
       "DieGildeAddOn/game/aip_exec_privileges.c|DieGildeAddOn/game/gm_consolidated.c"
       "DieGildeAddOn/game/amt_ExecGebaeudeBauen.c|DieGildeAddOn/game/aemter_c/amt_ExecGebaeudeBauen.c"
       "DieGildeAddOn/game/amt_GetDesireByName.c|DieGildeAddOn/game/aemter_c/amt_GetDesireByName.c"

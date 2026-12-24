@@ -219926,12 +219926,13 @@ updated_by = "test"
 size = 174
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:58:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
+updated_at = "2026-12-24T23:36:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_NotifyLowRankEligibility"
 kind = "FUNCTION"
 name = "amt_NotifyLowRankEligibility"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
 
 ["GOLD.0x004ea8e0".verification]
 source_hash = "88135344facb75428520865745473016c1e08d826742785b7bc4c295770f0867"
@@ -219959,12 +219960,13 @@ measured_at = "2026-12-24T20:27:36+00:00"
 size = 108
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
+updated_at = "2026-12-24T23:36:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_CalcTotalOfficeSalaries"
 kind = "FUNCTION"
 name = "amt_CalcTotalOfficeSalaries"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
 
 ["GOLD.0x004ea990".verification]
 source_hash = "6711325af548bd3d2206f27985bc146513bb381514f32e8807f52851453ef024"
@@ -219992,12 +219994,13 @@ measured_at = "2026-12-24T20:27:36+00:00"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
+updated_at = "2026-12-24T23:36:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_TriggerOfficeActionByType"
 kind = "FUNCTION"
 name = "amt_TriggerOfficeActionByType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
 
 ["GOLD.0x004eaa00".verification]
 source_hash = "b5b578ee8d320eb45d0495759ac6fb0e4d4113bfe440413924334a714d364465"
@@ -465891,13 +465894,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004ea8e0"]
 size = 174
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_NotifyLowRankEligibility"
 kind = "FUNCTION"
 symbol = "_amt_NotifyLowRankEligibility"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
 
 ["GOLDDE.0x004ea8e0".verification]
 source_hash = "88135344facb75428520865745473016c1e08d826742785b7bc4c295770f0867"
@@ -465924,13 +465928,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ea990"]
 size = 108
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_CalcTotalOfficeSalaries"
 kind = "FUNCTION"
 symbol = "_amt_CalcTotalOfficeSalaries"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
 
 ["GOLDDE.0x004ea990".verification]
 source_hash = "6711325af548bd3d2206f27985bc146513bb381514f32e8807f52851453ef024"
@@ -465957,13 +465962,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004eaa00"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_TriggerOfficeActionByType"
 kind = "FUNCTION"
 symbol = "_amt_TriggerOfficeActionByType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
 
 ["GOLDDE.0x004eaa00".verification]
 source_hash = "b5b578ee8d320eb45d0495759ac6fb0e4d4113bfe440413924334a714d364465"
@@ -627860,13 +627866,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004d8ab0"]
 size = 174
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_NotifyLowRankEligibility"
 kind = "FUNCTION"
 symbol = "_amt_NotifyLowRankEligibility"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
 
 ["GOLDDETL.0x004d8ab0".verification]
 source_hash = "88135344facb75428520865745473016c1e08d826742785b7bc4c295770f0867"
@@ -627893,13 +627900,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004d8b60"]
 size = 108
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_CalcTotalOfficeSalaries"
 kind = "FUNCTION"
 symbol = "_amt_CalcTotalOfficeSalaries"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
 
 ["GOLDDETL.0x004d8b60".verification]
 source_hash = "6711325af548bd3d2206f27985bc146513bb381514f32e8807f52851453ef024"
@@ -627926,13 +627934,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004d8bd0"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_TriggerOfficeActionByType"
 kind = "FUNCTION"
 symbol = "_amt_TriggerOfficeActionByType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
 
 ["GOLDDETL.0x004d8bd0".verification]
 source_hash = "b5b578ee8d320eb45d0495759ac6fb0e4d4113bfe440413924334a714d364465"
@@ -866905,12 +866914,13 @@ updated_by = "test"
 size = 174
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:58:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
+updated_at = "2026-12-24T23:36:11+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_NotifyLowRankEligibility"
 kind = "FUNCTION"
 name = "amt_NotifyLowRankEligibility"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
 
 ["GOLDTL.0x004ec660".verification]
 source_hash = "88135344facb75428520865745473016c1e08d826742785b7bc4c295770f0867"
@@ -866938,12 +866948,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 108
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
+updated_at = "2026-12-24T23:36:11+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_CalcTotalOfficeSalaries"
 kind = "FUNCTION"
 name = "amt_CalcTotalOfficeSalaries"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c"
 
 ["GOLDTL.0x004ec710".verification]
 source_hash = "6711325af548bd3d2206f27985bc146513bb381514f32e8807f52851453ef024"
@@ -866971,12 +866982,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
+updated_at = "2026-12-24T23:36:11+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_TriggerOfficeActionByType"
 kind = "FUNCTION"
 name = "amt_TriggerOfficeActionByType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c"
 
 ["GOLDTL.0x004ec780".verification]
 source_hash = "b5b578ee8d320eb45d0495759ac6fb0e4d4113bfe440413924334a714d364465"

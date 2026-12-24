@@ -14,7 +14,6 @@
 /* Global variable stubs */
 #include <time.h>
 
-int amt_RoleCountsByLevel[10] = {0};
 char g_gap_10035410[28] = {0};
 int gm_DefaultBuildingItems[1] = {0};
 int gm_ShapeBankIndex = 0;
