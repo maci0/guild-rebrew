@@ -22,7 +22,6 @@ void gm_FormatEntityTitleAndName(int id, int a, int b, char* gear_icons);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 #if defined(REBREW_GOLD)
-#define WORKER_SLOTS_BASE 0x75f280
 #define WORKER_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
 #define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
@@ -39,13 +38,10 @@ typedef struct {
 	char pad20[8];
 } WorkerRow;
 extern WorkerRow d2_PlayerBarWorkerSlots[32];
-#define WORKER_SLOTS_BASE ((int) d2_PlayerBarWorkerSlots)
 #define WORKER_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define WORKER_ENTITY_END (WORKER_ENTITY_BASE + 0x65565)
 #define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
 #define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
 #endif
-#define ADDR_7E30D0 (WORKER_SLOTS_BASE + 0x10)
 int* gm_GetEquippedCombatGear(char*);
 #include "Develop/client_types.h"
 extern s_7e2ac0 he_ActionJobNames[48];

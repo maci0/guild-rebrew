@@ -77,6 +77,7 @@ void d3_ResetRenderGeometryScratch(void);
 extern char d3_SceneRootSentinel[];
 extern char d3_AnimListSentinel[];
 extern char d3_ModelListSentinel[];
+extern char d3_ModelListTailSentinel[];
 extern int d3_ObjectBasePathDir;
 /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
  * destination boundary, then dwords, then the tail. Inputs: edi destination,
@@ -203,9 +204,9 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	*(int*) ((char*) d3_SceneRootSentinel + 0x1f4) = ((int) &d3_SceneObjectHeadSentinel);
 	*(int*) &d3_ActiveCamera = 0;
 	*(int*) &d3_ModelListHead = (int) d3_ModelListSentinel;
-	*(int*) 0xfc3000 = 0;
+	*(int*) (d3_ModelListTailSentinel + 0x200) = 0;
 	*(int*) ((char*) d3_ModelListSentinel + 0x1fc) = 0;
-	*(int*) ((char*) d3_ModelListSentinel + 0x200) = 0xfc2e00;
+	*(int*) ((char*) d3_ModelListSentinel + 0x200) = (int) d3_ModelListTailSentinel;
 	*(int*) ((char*) d3_AnimListSentinel + 0x160) = 0;
 	*(int*) ((int) &d3_AnimListTailSentinel + 0x164) = 0;
 	*(int*) &d3_AnimListHead = (int) d3_AnimListSentinel;
@@ -254,7 +255,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 		d3_InitConfig.h
 	);
 	d3_CurrentContextIndex = 0;
-	*(float*) 0xfe7600 = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
+	d3_ViewportHalfFovX = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
 	d3_ViewportHalfFovY = atan2(d3_ViewportHalfHeight, d3_ProjectionScaleY);
 	{
 		int len;
@@ -262,7 +263,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 		len = 0xf800;
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (0xfd7ba0);
+			char* fill_dst_ = (char*) d3_Universes;
 			int fill_len_ = (int) (len);
 
 			while (fill_len_-- > 0) {

@@ -67,7 +67,7 @@ void evt_RegisterSceneCommands(void)
 	evt_ImportCommand("GetRndObjectHandle", (void*) GetRndObjectHandle, 1, 1, 6);
 	evt_ImportCommand("GetRndSubObjectHandle", (void*) GetRndSubObjectHandle, 1, 2, 1, 6);
 	evt_ImportCommand("GetSubObjectHandle", (void*) ecmd_GetSubObjectHandle, 1, 2, 1, 6);
-	evt_ImportCommand("SetNoTextures", (void*) 0x0040e620, 5, 1, 1);
+	evt_ImportCommand("SetNoTextures", (void*) SetNoTextures, 5, 1, 1);
 	evt_ImportCommand("SetLightSet", (void*) SetLightSet, 5, 1, 1);
 	evt_ImportCommand("SetFogSet", (void*) SetFogSet, 5, 3, 1, 1, 1);
 	evt_ImportCommand("CameraFlight", (void*) CameraFlight, 5, 3, 1, 6, 6);
@@ -100,12 +100,12 @@ void evt_RegisterSceneCommands(void)
 	evt_ImportCommand("SetEmitterInitFill", (void*) evt_SetEmitterInitFill, 1, 2, 1, 1);
 	evt_ImportCommand("SetEmitterRebirthFill", (void*) evt_SetEmitterRebirthFill, 1, 2, 1, 1);
 	evt_ImportCommand("SetEmitterTextureMode", (void*) SetEmitterTextureMode, 1, 2, 1, 1);
-	evt_ImportCommand("SetEmitterIsTrigger", (void*) 0x0040f7a0, 1, 2, 1, 1);
+	evt_ImportCommand("SetEmitterIsTrigger", (void*) SetEmitterIsTrigger, 1, 2, 1, 1);
 	evt_ImportCommand("SetEmitterTriggerOnce", (void*) evt_SetEmitterTriggerOnce, 1, 2, 1, 1);
-	evt_ImportCommand("SetEmitterMaxTrigger", (void*) 0x0040f850, 1, 2, 1, 1);
+	evt_ImportCommand("SetEmitterMaxTrigger", (void*) SetEmitterMaxTrigger, 1, 2, 1, 1);
 	evt_ImportCommand("TriggerEmitter", (void*) d3_TriggerEmitter, 1, 1, 1);
 	evt_ImportCommand("SetParticlePos", (void*) SetParticlePos, 1, 4, 1, 1, 1, 1);
-	evt_ImportCommand("SelectAllTextureSets", (void*) 0x0040e5a0, 1, 2, 6, 1);
+	evt_ImportCommand("SelectAllTextureSets", (void*) SelectAllTextureSets, 1, 2, 6, 1);
 }
 #else
 

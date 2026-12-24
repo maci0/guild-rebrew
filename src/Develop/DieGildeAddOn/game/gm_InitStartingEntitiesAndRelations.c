@@ -123,14 +123,7 @@ int lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, char**);
 void d3_ComputeObjectYawToTarget(float*, int);
 
-/* gm_EntitySlotTable + 0x65402: native compares against the folded constant. */
-#if defined(REBREW_GOLDDETL)
-#define ENTITY_SLOTS_END_ID 0x802142
-#elif defined(REBREW_GOLD)
-#define ENTITY_SLOTS_END_ID 0x7d5f82
-#else
-#define ENTITY_SLOTS_END_ID 0x85a0a2
-#endif
+#define ENTITY_SLOTS_END_ID ((int) (gm_EntitySlotTable + 0x65402))
 /* ADDRESS: GOLDTL 0x00512ee0 */
 /* ADDRESS: GOLDDETL 0x004fda80 */
 /* ADDRESS: GOLDDE 0x0050f910 */

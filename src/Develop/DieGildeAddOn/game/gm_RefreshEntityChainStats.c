@@ -85,11 +85,7 @@ extern char* cm_PacketDeltaBase;
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-#if defined(REBREW_GOLD)
-#define dbl_0_95 (*(double*) 0x5ece68)
-#else
 extern double dbl_0_95;
-#endif
 
 void cm_BeginPacketFieldDelta(char*, int);
 int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);

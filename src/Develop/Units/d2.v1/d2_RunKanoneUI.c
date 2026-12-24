@@ -96,7 +96,7 @@ int d2_OnKanoneSlotUpdate(struct DATENSATZ_KOPIE* datensatz);
 #define KANONE_FLAG_BYTE ((int) &io_KeyDownTable + 0x2f)
 #define KANONE_CB_ARG ((int) d2_KanoneState)
 #define KANONE_TBL_STRIDE 0x2bc
-#define KANONE_VEC_9C 0x618e00
+#define KANONE_VEC_9C ((int) d2_CannonBarrelBasePos)
 #else
 #define KANONE_FLAG_BYTE ((int) &io_KeyDownTable + 0x2f)
 #define KANONE_CB_ARG ((int) d2_KanoneState)

@@ -41,22 +41,22 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	}
 	pitch = d2_RenderSurfaceWidth;
 	adj = pitch - ((unsigned short*) src)[3];
-	*(unsigned int*) 0xf8a118 = ((unsigned short*) src)[5];
+	d2_RleSpriteRows = ((unsigned short*) src)[5];
 	clipTop = d2_ClipTop - curY;
 	dst = (char*) dstBase + x;
-	*(int*) 0x5feee0 = 0x32;
+	d2_RleSpriteDataOffset = 0x32;
 	if (clipTop > 0) {
-		*(int*) 0x5feee0 = *(int*) (src + ((unsigned short*) src)[0x15] + clipTop * 4);
-		*(unsigned int*) 0xf8a118 -= (unsigned int) clipTop;
+		d2_RleSpriteDataOffset = *(int*) (src + ((unsigned short*) src)[0x15] + clipTop * 4);
+		d2_RleSpriteRows -= (unsigned int) clipTop;
 		curY = d2_ClipTop;
 	}
 	bottom = curY + ((unsigned short*) src)[5];
 	over = bottom - d2_ClipBottom;
 	if (over > 0) {
-		*(unsigned int*) 0xf8a118 -= (unsigned int) over;
+		d2_RleSpriteRows -= (unsigned int) over;
 	}
 	dst += (unsigned int) d2_RenderSurfaceWidth * (unsigned int) curY;
-	rows = *(unsigned int*) 0xf8a118;
+	rows = d2_RleSpriteRows;
 	if (rows == 0) {
 		return;
 	}

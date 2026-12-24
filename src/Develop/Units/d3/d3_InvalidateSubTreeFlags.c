@@ -1,6 +1,7 @@
 #ifdef REBREW_GOLD
+char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
 #define CAMERA_HELPER_LIST ((int) &d3_ActiveScene)
-#define CAMERA_HELPER_CALLBACK 0x43b670
+#define CAMERA_HELPER_CALLBACK ((int) d3_InvalidateNodeRenderCacheCallback)
 #else
 extern int d3_ActiveScene;
 char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);

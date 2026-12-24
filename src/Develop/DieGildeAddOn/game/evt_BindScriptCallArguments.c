@@ -1,7 +1,7 @@
 #include <string.h>
 
 extern int* evt_CommandLineArgs;
-extern char g_1460400[];
+extern char evt_StringArguments[];
 
 void evt_LogScriptError(char* s, unsigned int pos, const char* msg);
 int evt_EvaluateExpression(char* pEnd);
@@ -90,7 +90,7 @@ void evt_EnterFunction(EvtContext* context, EvtFunction* script_function)
 	else {
 		for (k = 0; k < script_function->argc; k++) {
 			if (script_function->types[k] == 6) {
-				strcpy(storage[k], &g_1460400[k * 0x60]);
+				strcpy(storage[k], &evt_StringArguments[k * 0x60]);
 			}
 			else {
 				args[k] = ((int*) evt_CommandLineArgs)[k];

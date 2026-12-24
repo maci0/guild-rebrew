@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 /* Inferred 0x4c queued snapshot view; remaining storage ownership is unknown. */
+extern char io_QueuedInputStates[32][76];
 typedef struct GOLD_INPUT_SNAPSHOT {
 	short coordinate[6];
 	int value[15];
@@ -12,12 +13,12 @@ typedef struct GOLD_INPUT_SNAPSHOT {
 void io_PollInputSnapshots(void)
 {
 	GOLD_INPUT_SNAPSHOT* current = (GOLD_INPUT_SNAPSHOT*) &io_CursorXGold;
-	GOLD_INPUT_SNAPSHOT* snapshots = (GOLD_INPUT_SNAPSHOT*) 0x1467440;
+	GOLD_INPUT_SNAPSHOT* snapshots = (GOLD_INPUT_SNAPSHOT*) io_QueuedInputStates;
 	int i;
 	if (CursorOsBypass) {
 		io_CursorXGold = io_PolledCursorX;
 		io_CursorYGold = CursorY1;
-		current->coordinate[2] = *(short*) 0x14683c4;
+		current->coordinate[2] = (&io_PolledCursorX)[2];
 	}
 	current->value[0] = 0;
 	current->value[3] = 0;

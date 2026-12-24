@@ -5,14 +5,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-#if defined(REBREW_GOLD)
-/* Native Gold camera and viewport views; particle and matrix layouts agree. */
-#define d3_ViewportLeft (*(int*) 0xfc2930)
-#define d3_ViewportTop (*(int*) 0xfc2934)
-#define d3_ViewportRight (*(int*) 0xfc2938)
-#define d3_ViewportBottom (*(int*) 0xfc293c)
-#endif
-
 /* SIZE 0x28 */
 typedef struct {
 	float x;     /* +0x00 */

@@ -2,7 +2,9 @@
 #include <mmintrin.h>
 /* clang-format on */
 typedef void (*BLIT_FN)(short*, int*, int**, unsigned int);
-extern int g_fbb900, g_fbbd40, g_fbcd40;
+extern unsigned char d3_FloorBlendWeights16[1024];
+extern unsigned char d3_FloorBlendWeights32[4096];
+extern unsigned char d3_FloorBlendWeights64[16384];
 extern unsigned int g_fbb870, d3_FloorTexelBytes, d3_FloorWeightPitch, d3_FloorSourcePitch, d3_FloorOutputPitch;
 extern BLIT_FN g_5fb970;
 extern unsigned char g_631220;
@@ -16,9 +18,9 @@ void d3_BlitFloorTileCells(char* buffer, char* desc)
 	int* lut;
 	unsigned int off;
 	unsigned char* m;
-	corners[0] = &g_fbb900;
-	corners[1] = &g_fbbd40;
-	corners[2] = &g_fbcd40;
+	corners[0] = (int*) d3_FloorBlendWeights16;
+	corners[1] = (int*) d3_FloorBlendWeights32;
+	corners[2] = (int*) d3_FloorBlendWeights64;
 	ratio = *(unsigned int*) (desc + 12) / *(unsigned int*) (desc + 16);
 	g_fbb870 = ratio;
 	/* NOLINTNEXTLINE(misc-redundant-expression): the redundant test reproduces the native code */

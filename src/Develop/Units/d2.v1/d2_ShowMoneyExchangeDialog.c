@@ -49,11 +49,6 @@ int main_RunFrameLoop(void*, int);
 void d3_EndCameraAndUiMode(void);
 char* itoa(int, char*, int);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x58a6e0: addresses read from its body (D18) */
-#define ADDR_8680B4 0x810154
-#else
-#define ADDR_8680B4 0x8680b4
-#endif
 #define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
 #define EXCH_TOOLTIP (*(char**) ((char*) txt_TextEntries + 0x63dc))
 #define EXCH_SAME_CURRENCY (*(char**) ((char*) txt_TextEntries + 0x63f0))
@@ -65,7 +60,7 @@ char* itoa(int, char*, int);
 #define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define EXCH_EMPTY ""
 #define EXCH_LOG "kredit"
-#define EXCH_REGIONS 0x7e3f94
+#define EXCH_REGIONS ((int) (gm_TownTable + 0x54))
 #define EXCH_PLAYER_ID (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id.s32)
 #define EXCH_PLAYER_LIST (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].linked_list_head)
 #define EXCH_HOVER (*(char*) d2_HoverTextBuffer)
@@ -86,7 +81,7 @@ char* itoa(int, char*, int);
 #define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define EXCH_EMPTY str_empty
 #define EXCH_LOG "kredit"
-#define EXCH_REGIONS ADDR_8680B4
+#define EXCH_REGIONS ((int) (gm_TownTable + 0x54))
 #define EXCH_PLAYER_ID (*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
 #define EXCH_PLAYER_LIST (*(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18))
 #define EXCH_HOVER (d2_HoverTextBuffer[0])

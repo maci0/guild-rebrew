@@ -2,6 +2,7 @@
 extern char* d3_ComputeNodeBoundsBox(char* object, char* mesh, float* matrix);
 extern void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix);
 extern void d3_ReleaseStockModel(int);
+extern float d3_GetModelRadius(int unused, char* node);
 extern void d3_TransformMeshNormalsToView(char* object, char* mesh);
 
 extern int g_fc4c40;
@@ -45,7 +46,7 @@ int d3_LoadCachedModel(int model_asset_name, int texture_asset_name)
 			*(int*) (model_template + 0x1ec) = ((int) d3_TransformMeshNormalsToView);
 			*(int*) (model_template + 0x1f0) = ((int) d3_BlendObjectMorphVertices);
 			*(int*) (model_template + 0x1f4) = ((int) d3_ComputeNodeBoundsBox);
-			*(int*) (model_template + 0x1f8) = 0x44df20;
+			*(int*) (model_template + 0x1f8) = ((int) d3_GetModelRadius);
 		}
 		else {
 			if (loaded_texture_set != 0) {

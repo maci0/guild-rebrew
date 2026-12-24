@@ -23,6 +23,20 @@ typedef struct TaskNode {
 } TaskNode;
 
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* Same prototypes twice: their order decides which registers hold the callbacks. */
+#if defined(REBREW_GOLD)
+void d2_FreeTutorialNodes(int*);
+extern int d2_CheckTutCh3Action155Gate(int* m);
+extern int d2_CheckTutCh3Cat0aBuildGate(int* m);
+extern int d2_CheckTutCh3Msg26Node1d0Gate(int* msg);
+extern void cm_SendPlayerReturnToBuilding(int unused);
+extern int d2_GetTutSubStepIndex(void);
+extern int d2_CheckTutCh3Cat12BuyGate(int* m);
+extern int d2_GetTutCh3SubStep(void);
+extern int d2_IsTutorialStepAllowed(int* step);
+extern void d2_FocusTutorialBuilding0x12(int a);
+extern int d2_AdvanceTutCh3BookCue(void);
+#else
 extern int d2_AdvanceTutCh3BookCue(void);
 extern int d2_CheckTutCh3Cat0aBuildGate(int* m);
 extern int d2_CheckTutCh3Cat12BuyGate(int* m);
@@ -34,6 +48,7 @@ extern void d2_FocusTutorialBuilding0x12(int a);
 extern int d2_IsTutorialStepAllowed(int* step);
 extern int d2_CheckTutCh3Action155Gate(int* m);
 void d2_FreeTutorialNodes(int*);
+#endif
 
 #pragma optimize("y", off)
 
@@ -102,18 +117,8 @@ void d2_FreeTutorialNodes(int*);
 #define TUTORIAL_CALLBACK_GET_CHAPTER_3_SUBSTEP_VA ((int) d2_GetTutCh3SubStep)
 #define TUTORIAL_CALLBACK_IS_TUTORIAL_STEP_ALLOWED_VA ((int) d2_IsTutorialStepAllowed)
 #define TUTORIAL_CALLBACK_CHECK_MSG_26_NODE_1D0_GATE_VA ((int) d2_CheckTutCh3Msg26Node1d0Gate)
-/* Without T&L, symbols for these two change the register choice; the numbers are native
- * addresses, valid only at native layout. */
-#if defined(REBREW_GOLDDE)
-#define TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA 0x5774d0
-#define TUTORIAL_CALLBACK_RETURN_PLAYER_TO_BUILDING_VA 0x577110
-#elif defined(REBREW_GOLD)
-#define TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA 0x577790
-#define TUTORIAL_CALLBACK_RETURN_PLAYER_TO_BUILDING_VA 0x5773d0
-#else
 #define TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA ((int) d2_FocusTutorialBuilding0x12)
 #define TUTORIAL_CALLBACK_RETURN_PLAYER_TO_BUILDING_VA ((int) cm_SendPlayerReturnToBuilding)
-#endif
 
 /* ADDRESS: GOLD 0x00579830 */
 /* ADDRESS: GOLDTL 0x00581e20 */

@@ -4,6 +4,7 @@
 extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 
 typedef struct Glyph {
 	unsigned short id;
@@ -42,7 +43,7 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 void d2_DrawTextButton(int slotIndex, int surface)
 {
 #if defined(REBREW_GOLD)
-	char* slot;
+	D2_GUI_CONTROL* slot;
 	char* font;
 	GlyphGold* leftGlyph;
 	GlyphGold* rightGlyph;
@@ -55,58 +56,47 @@ void d2_DrawTextButton(int slotIndex, int surface)
 
 	glyphBase = 0;
 	color = 8;
-	slot = (char*) &d2_Controls[slotIndex];
-	flags = *(int*) (slot + 0x1c0);
-	if ((flags & 2) && *(int*) 0x6ed9dc == 0) {
-		if (!(((char*) &d2_Controls[*(int*) 0x5fe710] != slot) && *(int*) (slot + 0x28) == 0) &&
-			*(int*) (slot + 0x3c) == 0) {
+	slot = &((D2_GUI_CONTROL*) d2_Controls)[slotIndex];
+	flags = slot->flags_1d0;
+	if ((flags & 2) && tp_d2_SelectedControl == 0) {
+		if (!((&((D2_GUI_CONTROL*) d2_Controls)[d2_CurrentElementId] != slot) && slot->value_038 == 0) &&
+			slot->disabled == 0) {
 			if (flags & 1) {
-				*(int*) (slot + 0x2c) = 1;
+				slot->value_03c = 1;
 			}
 		}
 		else if (flags & 1) {
-			*(int*) (slot + 0x2c) = 0;
+			slot->value_03c = 0;
 		}
 	}
-	if (!(flags & 2) && *(int*) (slot + 0x48) != 0 && *(int*) (slot + 0x3c) == 0) {
-		*(int*) (slot + 0x2c) = *(int*) (slot + 0x28);
+	if (!(flags & 2) && slot->value_058 != 0 && slot->disabled == 0) {
+		slot->value_03c = slot->value_038;
 	}
-	if (*(int*) (slot + 0x2c) != 0) {
+	if (slot->value_03c != 0) {
 		color = 10;
 	}
-	else if (*(int*) (slot + 0x50) != 0) {
+	else if (slot->value_060 != 0) {
 		color = 9;
 	}
-	d2_SelectFont(*(short*) (slot + 0x74));
-	font = *(char**) (slot + 0x0c);
+	d2_SelectFont(slot->font);
+	font = (char*) slot->data;
 	leftGlyph = d2_GetResourceBankEntry(font, 0);
 	rightGlyph = d2_GetResourceBankEntry(font, 1);
 	middleGlyph = d2_GetResourceBankEntry(font, 2);
-	innerWidth = (*(short*) (slot + 0x14) - rightGlyph->width) - leftGlyph->width;
-	if (*(int*) (slot + 0x2c) != 0) {
+	innerWidth = (slot->width - rightGlyph->width) - leftGlyph->width;
+	if (slot->value_03c != 0) {
 		glyphBase = 3;
 	}
-	d2_DrawSpriteFromSet(*(short*) (slot + 0x10), *(short*) (slot + 0x12), surface, font, glyphBase);
-	d2_DrawSpriteFromSet(
-		(*(short*) (slot + 0x14) - rightGlyph->width) + *(short*) (slot + 0x10),
-		*(short*) (slot + 0x12),
-		surface,
-		font,
-		glyphBase + 1
-	);
+	d2_DrawSpriteFromSet(slot->x, slot->y, surface, font, glyphBase);
+	d2_DrawSpriteFromSet((slot->width - rightGlyph->width) + slot->x, slot->y, surface, font, glyphBase + 1);
 
-	d2_SetClipRect(
-		*(short*) (slot + 0x10) + leftGlyph->width - 1,
-		d2_ClipTop,
-		*(short*) (slot + 0x10) + leftGlyph->width + innerWidth,
-		d2_ClipBottom
-	);
+	d2_SetClipRect(slot->x + leftGlyph->width - 1, d2_ClipTop, slot->x + leftGlyph->width + innerWidth, d2_ClipBottom);
 	i = 0;
 	if (0.0 < (double) (innerWidth / middleGlyph->width) + 0.5) {
 		do {
 			d2_DrawSpriteFromSet(
-				middleGlyph->width * i + leftGlyph->width + *(short*) (slot + 0x10),
-				*(short*) (slot + 0x12),
+				middleGlyph->width * i + leftGlyph->width + slot->x,
+				slot->y,
 				surface,
 				font,
 				glyphBase + 2
@@ -115,12 +105,12 @@ void d2_DrawTextButton(int slotIndex, int surface)
 		} while ((double) i < (double) (innerWidth / middleGlyph->width) + 0.5);
 	}
 	d2_DrawWordWrappedText(
-		*(short*) (slot + 0x10),
-		((leftGlyph->height >> 1) - d2_FontHeight / 2) + 1 + *(short*) (slot + 0x12),
-		*(short*) (slot + 0x14),
-		*(short*) (slot + 0x16),
+		slot->x,
+		((leftGlyph->height >> 1) - d2_FontHeight / 2) + 1 + slot->y,
+		slot->width,
+		slot->height,
 		surface,
-		slot + 0x7c,
+		(char*) &slot->payload,
 		color
 	);
 #else

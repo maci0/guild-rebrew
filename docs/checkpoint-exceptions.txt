@@ -282,3 +282,5 @@ GOLDTL 0x00538110 Behaviour fix 2026-12-24: main_ToggleSiblingWindowCallback EXA
 GOLDTL 0x00590650 Behaviour fix 2026-12-24: main_ClearStartupBuffer EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x005bebc0 Behaviour fix 2026-12-24: d2_ResetAuxiliaryDialogSlots EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x005ccbe0 Behaviour fix 2026-12-24: d2_ClearTabGroups EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLD 0x0046bf50 Behaviour fix 2026-12-24: d2_DrawTextButton RELOC to NEAR_MATCHING; two fixed native addresses became the variables, graded similarity falls from 100 to 98.04 (16 instructions).
+GOLDDE 0x0046bf60 Behaviour fix 2026-12-24: d2_DrawTextButton RELOC to NEAR_MATCHING; two fixed native addresses became the variables, graded similarity falls from 100 to 98.04 (16 instructions).

@@ -11,6 +11,7 @@ typedef void (*dispose_fn_4398d0)(char* obj);
 extern int d3_SceneResourceCount;
 extern void* d3_SceneResourceTable;
 extern char d3_Universes[];
+extern char g_fb9900[];
 
 void d3_SelectSceneContext(int a, int b);
 void d3_FreeObjectAnimation(char* obj);
@@ -58,13 +59,13 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	if (obj->f_218.s32 == 1 && obj->f_21c != 1) {
 		obj->f_218.s32 = obj->f_21c;
 	}
-	if (*(char**) 0xfb9900 == ((char*) obj)) {
+	if (*(char**) g_fb9900 == ((char*) obj)) {
 		p = *(char**) &d3_SceneResourceTable;
 		if (p != 0) {
 			m_FreeTracked(p);
 			d3_SceneResourceTable = 0;
 		}
-		*(void**) 0xfb9900 = 0;
+		*(void**) g_fb9900 = 0;
 		*(void**) &d3_SceneResourceCount = 0;
 	}
 	for (p = *(char**) (u + 0xa4); p != (char*) d3_SceneRenderListTailSentinel; p = next) {

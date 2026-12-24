@@ -43,27 +43,27 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
-	*(int*) 0xf8a114 = (pitch - ((short*) shape)[3]) << 1;
+	d2_RleSpriteRowSkip = (pitch - ((short*) shape)[3]) << 1;
 	d2_RleSpriteRows = sh;
-	*(int*) 0x5feee0 = 0x32;
+	d2_RleSpriteDataOffset = 0x32;
 	dst = (unsigned int*) (dstBase + (x << 1));
 	clipTop = d2_ClipTop - y;
 	if (clipTop > 0) {
-		*(int*) 0x5feee0 = *(int*) ((char*) shape + clipTop * 4 + *(int*) ((char*) shape + 0x2a));
+		d2_RleSpriteDataOffset = *(int*) ((char*) shape + clipTop * 4 + *(int*) ((char*) shape + 0x2a));
 		d2_RleSpriteRows -= clipTop;
 		y = d2_ClipTop;
 	}
 	over = y + sh - d2_ClipBottom;
 	if (over > 0) {
-		*(int*) 0xf8a118 -= over;
+		d2_RleSpriteRows -= over;
 	}
 	rows = d2_RleSpriteRows;
 	if (rows == 0) {
 		return;
 	}
 	dst = (unsigned int*) ((char*) dst + d2_RenderSurfaceWidth * 2 * y);
-	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
-	*(unsigned short*) 0x6f044e = sh;
+	d2_LastDrawnShapeWidth = ((unsigned short*) shape)[3];
+	d2_LastDrawnShapeHeight = sh;
 	src = (unsigned char*) shape + d2_RleSpriteDataOffset;
 	switch (((char*) shape)[0xd]) {
 	case 1:
@@ -150,7 +150,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				cnt = *(unsigned int*) (src + 4);
 				src += 8;
 				for (; cnt != 0; cnt--) {
-					*(unsigned short*) dst = (*(unsigned short**) 0xf8a644)[*src++];
+					*(unsigned short*) dst = (shp_PaletteLookup16)[*src++];
 					dst = (unsigned int*) ((char*) dst + 2);
 				}
 				spans--;

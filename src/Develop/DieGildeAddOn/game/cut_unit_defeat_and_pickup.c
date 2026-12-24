@@ -36,12 +36,6 @@ void* gm_GetEquippedCombatGear(char*);
 void d3_SpawnBlutEffect(int, int, float, float, float, float);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
-#ifdef REBREW_GOLD
-#define VA_4CF9F0 0x4ceb70
-#else
-#define VA_4CF9F0 0x4cf9f0
-#endif
-
 int ch_RunDeathFallAction(void);
 char* ch_CreateQueuedAction(char*, int (*)(void), int, int, int);
 void sb_PlayVoice(int, char*, int, int, int, int, int);

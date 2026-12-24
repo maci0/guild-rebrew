@@ -3,6 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
+extern unsigned char d3_FloorBlendWeights16[1024];
 extern unsigned char d3_FloorBlendWeights32[4096];
 extern unsigned char d3_FloorBlendWeights64[16384];
 extern unsigned char dd_CpuHasMmx;
@@ -69,9 +70,9 @@ void d3_InitFloorTileCache(unsigned int count)
 #endif
 		}
 	}
-	d3_BuildFloorBlendWeights((unsigned char*) d3_FloorBlendWeights64, 64);
-	d3_BuildFloorBlendWeights((unsigned char*) d3_FloorBlendWeights32, 32);
-	d3_BuildFloorBlendWeights((unsigned char*) 0xfbb900, 16);
+	d3_BuildFloorBlendWeights(d3_FloorBlendWeights64, 64);
+	d3_BuildFloorBlendWeights(d3_FloorBlendWeights32, 32);
+	d3_BuildFloorBlendWeights(d3_FloorBlendWeights16, 16);
 	flag = dd_CpuHasMmx;
 	d3_BlitWeightedFloorRowsProc = (void*) d3_BlitWeightedFloorRows16;
 	if (flag == 0) {
