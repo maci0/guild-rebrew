@@ -60089,13 +60089,14 @@ kind = "FUNCTION"
 ["GOLD.0x00432750"]
 size = 5056
 status = "SIZE_MISMATCH"
-updated_by = "verify"
-updated_at = "2026-12-02T08:38:59+00:00"
-file = "src/Develop/Units/d3/d3_AdvanceSceneObjectAnimation.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T15:56:43+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_UpdateSceneObjectAnimCallback"
 symbol = "_d3_UpdateSceneObjectAnimCallback"
 kind = "FUNCTION"
 similarity = 54.551221
+moved_from = "src/Develop/Units/d3/d3_AdvanceSceneObjectAnimation.c"
 
 ["GOLD.0x00432750".verification]
 source_hash = "a4334bddeff74bdf00adfa65595d647b0edac6c988c7f90b7dcc1a5f2687fb54"
@@ -293623,13 +293624,14 @@ updated_by = "test"
 ["GOLD.0x00561c40"]
 size = 120
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T18:40:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T15:56:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 name = "he_StartEinbruch"
 kind = "FUNCTION"
 symbol = "_he_StartEinbruch"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c"
 
 ["GOLD.0x00561c40".verification]
 source_hash = "c63312c7574f6ca0d66b8dec24a2a31ea9c89586a04a38490ebb139098273f8c"
@@ -396212,13 +396214,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00432750"]
 size = 5056
 status = "SIZE_MISMATCH"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_AdvanceSceneObjectAnimation.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T15:56:48+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_UpdateSceneObjectAnimCallback"
 kind = "FUNCTION"
 symbol = "_d3_UpdateSceneObjectAnimCallback"
 similarity = 54.551221
+moved_from = "src/Develop/Units/d3/d3_AdvanceSceneObjectAnimation.c"
 
 ["GOLDDE.0x00432750".verification]
 source_hash = "a4334bddeff74bdf00adfa65595d647b0edac6c988c7f90b7dcc1a5f2687fb54"
@@ -500754,13 +500757,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x005619a0"]
 size = 120
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T15:57:05+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 name = "he_StartEinbruch"
 kind = "FUNCTION"
 symbol = "_he_StartEinbruch"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c"
 
 ["GOLDDE.0x005619a0".verification]
 source_hash = "6482720294b0121b48815c3f3fd8a08ea618e9c0e52a1605b4b926757038e177"
@@ -556696,13 +556700,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x0042ba40"]
 size = 4850
 status = "SIZE_MISMATCH"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:00:05+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_UpdateSceneObjectAnimCallback"
 kind = "FUNCTION"
 symbol = "_d3_UpdateSceneObjectAnimCallback"
 similarity = 54.143646
+moved_from = "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c"
 
 ["GOLDDETL.0x0042ba40".verification]
 source_hash = "305e069acee31b32f87ce81ca0addd128182c7997e3c0d9ea890d2c6a68f706a"
@@ -663195,13 +663200,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x0054ffb0"]
 size = 120
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-28T21:00:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T15:57:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 name = "he_StartEinbruch"
 kind = "FUNCTION"
 symbol = "_he_StartEinbruch"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c"
 
 ["GOLDDETL.0x0054ffb0".verification]
 source_hash = "c63312c7574f6ca0d66b8dec24a2a31ea9c89586a04a38490ebb139098273f8c"
@@ -754956,13 +754962,14 @@ status = "SIZE_MISMATCH"
 blocker = "Native uses a 0xb0 frame and subtracts the prior timestamp before storing the new timestamp. Moving the C delta assignment before the store gains 4 matching bytes in both bound editions, retaining 4849/4850 bytes and the 0xb8 frame. Object pointer and delta register assignments still differ."
 blocker_delta = 1
 note = "Goal72 separate native entry: Large following update callback; no detailed role/name adopted in this bounded mapping batch. Reviewed split of old 4976-byte span at 432410:111-byte lookup plus1NOP, then4850-byte callback plus14NOP. Independent frames/returns, bounded branches and two callback PUSH references; no former source/status claim was truncated. Evidence .scratch/goal72/large/boundary-manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "blocker"
-updated_at = "2026-12-21T11:01:11+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:00:00+00:00"
 name = "d3_UpdateSceneObjectAnimCallback"
-file = "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 symbol = "_d3_UpdateSceneObjectAnimCallback"
 kind = "FUNCTION"
 similarity = 54.143646
+moved_from = "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c"
 
 ["GOLDTL.0x00432480".verification]
 source_hash = "305e069acee31b32f87ce81ca0addd128182c7997e3c0d9ea890d2c6a68f706a"
@@ -914086,13 +914093,14 @@ updated_by = "test"
 size = 120
 status = "RELOC"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
-updated_by = "rename"
-updated_at = "2026-11-26T23:08:23+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T15:56:59+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c"
+file = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 name = "he_StartEinbruch"
 symbol = "_he_StartEinbruch"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c"
 
 [["GOLDTL.0x00569f70".status_history]]
 old_status = "MISSING_SIZE"

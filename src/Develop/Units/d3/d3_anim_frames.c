@@ -1,8 +1,8 @@
 /* The native callers 0x434970, 0x436A00 and 0x4339E0 keep live register state across
  * calls to 0x4321A0 (d3_StepAnimFrame), which MSVC 6 only emits when the
- * callee is defined in the same translation unit. The Gold scene callback
- * 0x432750 keeps edx across its call in the same way. The bodies live in this
- * file in ascending VA order. */
+ * callee is defined in the same translation unit. The scene callback 0x432480
+ * (Gold 0x432750) keeps edx across its call in the same way. The bodies live
+ * in this file in ascending VA order. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
@@ -48,735 +48,785 @@ int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
 	return v + 1;
 }
 
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_gold_cache_views.h"
-
 #include <math.h>
-extern void d3_EvaluateAnimationPosition(char*, char*, int, int, float*);
+
+/* Inferred names. One tracked point of a building frame. */
+typedef struct ANIM_TRACK {
+	float unbekannt_00[3]; /* 0x00 */
+	float position[3];     /* 0x0c */
+} ANIM_TRACK;
+
+/* SIZE 0xc0 */
+typedef struct ANIM_FRAME {
+	int unbekannt_00;        /* 0x00 */
+	int duration;            /* 0x04 */
+	char unbekannt_08[0x40]; /* 0x08 */
+	ANIM_TRACK tracks[5];    /* 0x48 */
+} ANIM_FRAME;
+
+/* SIZE 0x7c */
+typedef struct ANIM_SLOT {
+	int frame;                    /* 0x00 */
+	int next_frame;               /* 0x04 */
+	int time;                     /* 0x08 */
+	int start_frame;              /* 0x0c */
+	int unbekannt_10;             /* 0x10 */
+	int grab_frame;               /* 0x14 */
+	int release_frame;            /* 0x18 */
+	int track;                    /* 0x1c */
+	float node_position[4];       /* 0x20 */
+	char* node;                   /* 0x30 */
+	unsigned int fade_start;      /* 0x34 */
+	unsigned int fade_end;        /* 0x38 */
+	unsigned int update_interval; /* 0x3c */
+	float weight;                 /* 0x40 */
+	float weight_from;            /* 0x44 */
+	float weight_to;              /* 0x48 */
+	float target[4];              /* 0x4c */
+	float target_radius;          /* 0x5c */
+	float speed;                  /* 0x60 */
+	float time_rest;              /* 0x64 */
+	D3_ANIM* anim;                /* 0x68 */
+	D3_ANIMATION_OPTIONS options; /* 0x6c */
+	int unbekannt_78;             /* 0x78 */
+} ANIM_SLOT;
+
+/* SIZE 0x58 */
+typedef struct WALK_KEY {
+	int duration;          /* 0x00 */
+	float position[4];     /* 0x04 */
+	float rotation[3];     /* 0x14 */
+	float position_in[4];  /* 0x20 */
+	float position_out[4]; /* 0x30 */
+	float rotation_in[3];  /* 0x40 */
+	float rotation_out[3]; /* 0x4c */
+} WALK_KEY;
+
+/* SIZE 0x44 */
+typedef struct WALK_STATE {
+	int count;                    /* 0x00 */
+	int frame;                    /* 0x04 */
+	int next_frame;               /* 0x08 */
+	int time;                     /* 0x0c */
+	unsigned int update_interval; /* 0x10 */
+	float position[3];            /* 0x14 */
+	float rotation[3];            /* 0x20 */
+	D3_ANIMATION_OPTIONS options; /* 0x2c */
+	float speed;                  /* 0x38 */
+	float time_rest;              /* 0x3c */
+	WALK_KEY* keys;               /* 0x40 */
+} WALK_STATE;
+
+/* options.layer */
+#define OPT_PINGPONG 1
+#define OPT_REVERSE 2
+#define OPT_SPLINE 4
+#define OPT_KEEP 8
+#define OPT_STOP 0x10
+#define OPT_DONE 0x20
+
+/* Byte 8 of the options. */
+#define OPT_STATUS(p) (*(unsigned char*) ((char*) &(p)->options + 8))
+#define ST_ACTIVE 2
+#define ST_TARGET 4
+#define ST_REACHED 8
+#define ST_FIRST_PASS 0x10
+#define ST_ENDS_CLEARED 0x20
+#define ST_ATTACHED 0x40
+
+/* The two axis bits of the options as a signed field. */
+#define OPT_AXES(p) ((*(int*) ((char*) &(p)->options + 4) << 30) >> 30)
+
+#define OBJ_DATA(o) (*(char**) ((o) + 0x1ec))
+#define OBJ_WALK(o) (*(WALK_STATE**) ((o) + 0x1d0))
+#define OBJ_TICK(o) (*(unsigned int*) ((o) + 0x40))
+#define OBJ_LAST_UPDATE(o) (*(unsigned int*) ((o) + 0x44))
+#define OBJ_KIND(o) (*(int*) ((o) + 0x218))
+
+/* Building parts: animation records at +0xf4 and three slots per part. */
+#if defined(REBREW_GOLD)
+#define PART_COUNT(data) (*(unsigned char*) ((data) + 0x96c))
+#define PART_FLAGS(data) ((data)[0x96d])
+#define PART_STRIDE 0x198
+#define PART_SLOTS_OFFSET 0x110
+#else
+#define PART_COUNT(data) (*(unsigned char*) ((data) + 0x163c))
+#define PART_FLAGS(data) ((data)[0x163d])
+#define PART_STRIDE 0x4a4
+#define PART_SLOTS_OFFSET 0x41c
+#endif
+#define PART_ANIMATIONS(data, i) ((data) + (i) * PART_STRIDE + 0xf4)
+#define PART_SLOTS(data, i) ((ANIM_SLOT*) ((data) + (i) * PART_STRIDE + PART_SLOTS_OFFSET))
+#define PART_SLOT_COUNT(data, i) ((data)[(i) * PART_STRIDE + PART_SLOTS_OFFSET + 0x178])
+#define FRAMES(anim) ((ANIM_FRAME*) (anim)->frame_data)
 
 void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 void d3_TransformDirection(char*, float*, float*);
 void d3_ComputeSplineTangents(void*, void*, void*);
+#if defined(REBREW_GOLD)
+void d3_EvaluateAnimationPosition(char*, char*, int, int, float*);
 void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame);
+#define d3_EvalAnimSlotPosition d3_EvaluateAnimationPosition
+#else
+void d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
+#endif
 
-#define d3_EvalAnimSlotPosition ((void (*)(char*, char*, int, int, float*)) d3_EvaluateAnimationPosition)
-
-#define SI(p) (*(int*) (p))
-#define SF(p) (*(float*) (p))
-#define SB(p) (*(unsigned char*) (p))
-#define SP(p) (*(char**) (p))
-#define QI(p, n) (*(int*) ((char*) (p) + (n)))
-#define WR(e) ((sfr) + (e) * 0x58)
-/* Key frame e of the walk state, and the one whose index is stored at offset n. */
-#define KEY(e) (SP(st + 0x40) + (e) * 0x58)
-#define KEY_AT(n) KEY(SI(st + (n)))
-#define BF(e) ((frames) + (e) * 0xc0)
-
-/* Inferred Gold scene callback; clocks, animation poses and expiry updates. */
+/*
+ * Scene walk callback: advances the building animation clocks and the walk
+ * state of one object. Gold also refreshes its lighting when an update is
+ * overdue.
+ *
+ * The millisecond stamp drives both halves. Half one walks the animation slots
+ * of the drawing parts; half two walks the keyframe path at o+0x1d0. Both
+ * carry the fraction of the clock into the whole-unit counter, move the frame
+ * cursor through d3_StepAnimFrame, and finish by pushing the frame position
+ * and rotation into the object.
+ */
 /* ADDRESS: GOLD 0x00432750 */
+/* ADDRESS: GOLDTL 0x00432480 */
+/* ADDRESS: GOLDDETL 0x0042ba40 */
 /* ADDRESS: GOLDDE 0x00432750 */
 char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 {
-	char* slot;
-	char* owner;
-	char* st;
-	unsigned char flags;
-	int cur;
-	int prev;
-	char* nd;
-	float f;
 	unsigned int now;
-	int delta, i, j, boff, hi, lo, max, bit, off, r, cnt, saved;
-	unsigned char n;
-	char *ext, *frames, *sfr, *bld;
-	float t;
-	signed char completed;
-	float fractionCurrent, fractionNext;
-	float negative[4], tangent[4], vector[4], sampled[6];
-	unsigned char buildingExpired, walkExpired, detached;
-	unsigned char signBit;
-	char *specialFrame, *selected;
-	unsigned char f74;
-	int zero;
+	unsigned int delta;
+	int max;
+	int last;
+	unsigned char keep_textures;
+#if defined(REBREW_GOLD)
+	unsigned char slot_expired;
+	unsigned char walk_expired;
+#endif
+	char completed;
+#if defined(REBREW_GOLD)
+	char* morph_frame;
+#endif
+	float vec[4];
+	float current;
+	float next;
+	int i;
+	int j;
+	WALK_STATE* walk;
 
 	now = (unsigned int) ctx & 0x7fffffff;
-	signBit = ((unsigned int) ctx >> 31) & 1;
-	prev = SI(o + 0x40);
-	delta = (int) now - prev;
-	SI(o + 0x40) = now;
+#if defined(REBREW_GOLD)
+	keep_textures = ((unsigned int) ctx >> 31) & 1;
+#endif
+	delta = now - OBJ_TICK(o);
+	OBJ_TICK(o) = now;
 	if (delta == 0) {
 		return 1;
 	}
-	buildingExpired = 0;
-	walkExpired = 0;
-	specialFrame = 0;
-	ext = SP(o + 0x1ec);
-	if (ext != 0) {
-		if (!signBit && SI(o + 0x1cc) != 0 && !(SB(ext + 0x96d) & 0x40) && SI(o + 0x218) == 4) {
+#if defined(REBREW_GOLD)
+	slot_expired = 0;
+	walk_expired = 0;
+	morph_frame = 0;
+#endif
+	if (OBJ_DATA(o) != 0) {
+#if !defined(REBREW_GOLD)
+		keep_textures = (unsigned char) ((unsigned int) ctx >> 31);
+		if (!(keep_textures & 1) && *(int*) (o + 0x1cc) != 0 && !(PART_FLAGS(OBJ_DATA(o)) & 0x40) && OBJ_KIND(o) == 4) {
+#else
+		if (!keep_textures && *(int*) (o + 0x1cc) != 0 && !(PART_FLAGS(OBJ_DATA(o)) & 0x40) && OBJ_KIND(o) == 4) {
+#endif
 			d3_UpdateAnimatedTextures(o, now);
 		}
-		i = 0;
-		ext = SP(o + 0x1ec);
-		n = (unsigned char) SB(ext + 0x96c);
-		if (n > 0) {
-			boff = 0;
-		bldloop:
-			bld = ext + boff;
-			if (SB(bld + 0x288) != 0) {
-				j = 0;
-			slotloop:
-				slot = SP(o + 0x1ec) + boff + 0x110 + j;
-				owner = SP(slot + 0x68);
-				if (owner == 0 || (SB(slot + 0x74) & 2) == 0) {
-					goto slotnext;
-				}
-				if (now - *(unsigned int*) (o + 0x44) > *(unsigned int*) (slot + 0x3c)) {
-					buildingExpired = 1;
-				}
-				flags = SB(slot + 0x6d);
-				lo = ((D3_ANIM*) owner)->first_frame;
-				zero = 0;
-				if (flags & 0x10) {
-					hi = ((D3_ANIM*) owner)->frame_count - 1;
-					if (SB(owner + 0x169) == 0) {
-						SI(slot + 0xc) = zero;
-					}
-				}
-				else {
-					hi = ((D3_ANIM*) owner)->last_frame;
-				}
-				max = ((D3_ANIM*) owner)->frame_count;
-				SB(slot + 0x6d) = (flags & ~0x20);
-				((D3_ANIM*) owner)->last_used_tick = (*(int*) GOLD_D3_TICK_ADDRESS);
-				d3_InvalidateSubTreeFlags((int) o, 1);
+		for (i = 0; i < PART_COUNT(OBJ_DATA(o)); i++) {
+			if (PART_SLOT_COUNT(OBJ_DATA(o), i) != 0) {
+				for (j = 0; j < 3; j++) {
+					ANIM_SLOT* slot;
+					D3_ANIM* anim;
+					unsigned char status;
+#if defined(REBREW_GOLD)
+					unsigned char removed;
+#endif
+					int lo;
+					int hi;
+					int time;
 
-				/* interval to clock fraction */
-				cur = SI(slot + 0x34);
-				prev = SI(slot + 0x38);
-				completed = 0;
-				if (cur != prev) {
-					if ((unsigned int) prev <= now) {
-						f = SF(slot + 0x48);
-						SI(slot + 0x38) = zero;
-						SI(slot + 0x34) = zero;
-						SF(slot + 0x40) = f;
-						if (f == 0.0) {
-							completed = 1;
+					slot = PART_SLOTS(OBJ_DATA(o), i) + j;
+					anim = slot->anim;
+					if (anim != 0 && (OPT_STATUS(slot) & ST_ACTIVE) > 0) {
+#if defined(REBREW_GOLD)
+						if (now - OBJ_LAST_UPDATE(o) > slot->update_interval) {
+							slot_expired = 1;
 						}
-					}
-					else {
-						SF(slot + 0x40) = SF(slot + 0x44) + (SF(slot + 0x48) - SF(slot + 0x44)) *
-																((float) (unsigned int) ((int) now - cur) /
-																 (float) (unsigned int) (prev - cur));
-					}
-				}
+#endif
+						lo = anim->first_frame;
+						if (slot->options.layer & OPT_STOP) {
+							hi = anim->frame_count - 1;
+							if (anim->loop == 0) {
+								slot->start_frame = 0;
+							}
+						}
+						else {
+							hi = anim->last_frame;
+						}
+						max = anim->frame_count;
+						slot->options.layer &= ~OPT_DONE;
+						anim->last_used_tick = d3_CurrentTick;
+						d3_InvalidateSubTreeFlags((int) o, 1);
 
-				/* clock carry */
-				f74 = SB(slot + 0x74);
-				saved = delta;
-				bit = (f74 >> 1) & 1;
-				flags = SB(slot + 0x6d);
-				f = (float) bit * SF(slot + 0x60) * (float) saved + SF(slot + 0x64);
-				SF(slot + 0x64) = f;
-				if (flags & 2) {
-					SI(slot + 8) -= (int) f;
-				}
-				else {
-					SI(slot + 8) += (int) f;
-				}
-				SF(slot + 0x64) = f - (float) (int) f;
-
-				/* cursor step, retried until the cursor lands in range */
-			adv:
-				flags = SB(slot + 0x6d);
-				off = SI(slot + 8);
-				if (flags & 2) {
-					if (off >= 0) {
-						goto geom;
-					}
-					if (SI(slot + 4) <= lo) {
-						f74 &= ~0x10;
-						SB(slot + 0x74) = f74;
-						if (flags & 1) {
-							SI(slot + 8) = -off;
-							SI(slot) = lo;
-							flags &= ~2;
-							SB(slot + 0x6d) = flags;
-							SI(slot + 4) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (slot + 0x6c), lo, lo, hi, max);
-							if ((unsigned char) SB(slot + 0x6c) > 0) {
-								SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
-								if (SB(slot + 0x6c) == 1) {
-									SB(slot + 0x6d) = flags | 0x10;
+						completed = 0;
+						if (slot->fade_start != slot->fade_end) {
+							if (slot->fade_end <= now) {
+								slot->fade_start = slot->fade_end = 0;
+								slot->weight = slot->weight_to;
+								if (slot->weight == 0.0) {
+									completed = 1;
 								}
 							}
-							goto geom;
-						}
-						if ((unsigned char) SB(slot + 0x6c) > 0) {
-							SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
-							if (SB(slot + 0x6c) == 1) {
-								SB(slot + 0x6d) = flags | 0x10;
+							else {
+								slot->weight = slot->weight_from + (slot->weight_to - slot->weight_from) *
+																	   ((float) (now - slot->fade_start) /
+																		(float) (slot->fade_end - slot->fade_start));
 							}
 						}
-						SI(slot) = hi;
-						frames = ((D3_ANIM*) owner)->frame_data;
-						SI(slot + 8) = QI(BF(hi), 4) + off;
-						goto clamp1;
-					}
-					SI(slot) = SI(slot) - 1;
-					SI(slot + 4) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (slot + 0x6c), SI(slot), lo, hi, max);
-					frames = ((D3_ANIM*) owner)->frame_data;
-					SI(slot + 8) = QI(frames + SI(slot + 4) * 0xc0, 4) + off;
-					goto geom;
-				}
 
-				/* forward step */
-				cur = SI(slot);
-				frames = ((D3_ANIM*) owner)->frame_data;
-				if (SI(slot + 8) < QI(BF(cur), 4)) {
-					goto geom;
-				}
-				prev = cur + 1;
-				if (hi > prev) {
-					goto fwdadv;
-				}
-				if (1) {
-					if (flags & 0x10) {
-						completed = 1;
-						saved = hi;
-						SI(slot + 8) = QI(BF(cur), 4) - 1;
-					}
-					else if (flags & 1) {
-						flags |= 2;
-						SB(slot + 0x6d) = flags;
-						off = QI(BF(cur), 4) - ((f74 >> 1) & 1) - 1;
-						SI(slot) = SI(slot + 4);
-						SI(slot + 8) = off;
-						if ((unsigned char) SB(slot + 0x6c) > 0) {
-							SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
-							if (SB(slot + 0x6c) == 1) {
-								SB(slot + 0x6d) = flags | 0x10;
+						status = OPT_STATUS(slot);
+						slot->time_rest = (float) ((status >> 1) & 1) * slot->speed * (float) delta + slot->time_rest;
+						if (slot->options.layer & OPT_REVERSE) {
+							slot->time -= (int) slot->time_rest;
+						}
+						else {
+							slot->time += (int) slot->time_rest;
+						}
+						slot->time_rest -= (float) (int) slot->time_rest;
+
+						do {
+							if (slot->options.layer & OPT_REVERSE) {
+								if (slot->time < 0) {
+									if (slot->next_frame <= lo) {
+										status &= ~ST_FIRST_PASS;
+										OPT_STATUS(slot) = status;
+										if (slot->options.layer & OPT_PINGPONG) {
+											slot->time = -slot->time;
+											slot->options.layer &= ~OPT_REVERSE;
+											slot->frame = lo;
+											slot->next_frame = d3_StepAnimFrame(slot->options, lo, lo, hi, max);
+											if (slot->options.mode > 0) {
+												slot->options.mode--;
+												if (slot->options.mode == 1) {
+													slot->options.layer |= OPT_STOP;
+												}
+											}
+										}
+										else {
+											if (slot->options.mode > 0) {
+												slot->options.mode--;
+												if (slot->options.mode == 1) {
+													slot->options.layer |= OPT_STOP;
+												}
+											}
+											slot->frame = hi;
+											slot->time += FRAMES(anim)[hi].duration;
+											slot->next_frame =
+												d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
+										}
+									}
+									else {
+										slot->frame--;
+										slot->next_frame = d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
+										slot->time += FRAMES(anim)[slot->next_frame].duration;
+									}
+								}
+							}
+							else if (slot->time >= FRAMES(anim)[slot->frame].duration) {
+								if (slot->frame + 1 >= hi) {
+									if (slot->options.layer & OPT_STOP) {
+										slot->time = FRAMES(anim)[slot->frame].duration - 1;
+										completed = 1;
+										last = hi;
+									}
+									else if (slot->options.layer & OPT_PINGPONG) {
+										slot->options.layer |= OPT_REVERSE;
+										slot->time = FRAMES(anim)[slot->frame].duration - ((status >> 1) & 1) - 1;
+										slot->frame = slot->next_frame;
+										if (slot->options.mode > 0) {
+											slot->options.mode--;
+											if (slot->options.mode == 1) {
+												slot->options.layer |= OPT_STOP;
+											}
+										}
+									}
+									else {
+										status &= ~ST_FIRST_PASS;
+										OPT_STATUS(slot) = status;
+										if (slot->options.mode > 0) {
+											slot->options.mode--;
+											if (slot->options.mode == 1) {
+												slot->options.layer |= OPT_STOP;
+											}
+										}
+										slot->time -= FRAMES(anim)[slot->frame].duration;
+										slot->frame = lo;
+										if (anim->loop == 0) {
+											d3_ApplyAnimDelta(o, (char*) slot, slot->start_frame, hi, OPT_AXES(slot));
+										}
+									}
+								}
+								else {
+									slot->time -= FRAMES(anim)[slot->frame].duration;
+									slot->frame++;
+								}
+								slot->next_frame = d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
+							}
+
+							status = OPT_STATUS(slot);
+							if (status & ST_TARGET) {
+								float position[4];
+
+								time = FRAMES(anim)[slot->frame].duration / 2;
+								if (slot->time >= 0 && slot->time < FRAMES(anim)[slot->frame].duration) {
+									time = slot->time;
+								}
+								d3_EvalAnimSlotPosition(o, (char*) slot, slot->frame, time, position);
+								if (fabs(position[0] - slot->target[0]) < slot->target_radius &&
+									fabs(position[2] - slot->target[2]) < slot->target_radius) {
+									slot->time = time;
+									OPT_STATUS(slot) |= ST_REACHED;
+									completed = 1;
+								}
+							}
+						} while (!completed && (slot->time < 0 ||
+												(slot->time >= FRAMES(anim)[slot->frame].duration &&
+												 !(slot->options.layer & OPT_REVERSE)) ||
+												(slot->time >= FRAMES(anim)[slot->next_frame].duration &&
+												 (slot->options.layer & OPT_REVERSE))));
+
+						if (anim->loop != 0) {
+							d3_AccumulateAnimDelta(o, (char*) slot, slot->time, slot->frame, OPT_AXES(slot));
+						}
+						if (slot->grab_frame != -1 && slot->release_frame != -1 && slot->track != -1 &&
+							slot->node != 0 && slot->frame >= slot->grab_frame) {
+							char* node;
+							float offset[4];
+
+							node = slot->node;
+							if (slot->frame >= slot->release_frame) {
+								if (OPT_STATUS(slot) & ST_ATTACHED) {
+									OPT_STATUS(slot) &= ~ST_ATTACHED;
+									slot->node = 0;
+									slot->grab_frame = slot->release_frame = slot->track = -1;
+								}
+							}
+							else {
+								float point[4];
+								float world[4];
+								float grab[4];
+
+								if (!(OPT_STATUS(slot) & ST_ATTACHED)) {
+									OPT_STATUS(slot) |= ST_ATTACHED;
+									slot->node_position[0] = *(float*) (node + 0x4c);
+									slot->node_position[1] = *(float*) (node + 0x50);
+									slot->node_position[2] = *(float*) (node + 0x54);
+								}
+								d3_LerpVec3(
+									FRAMES(anim)[slot->frame].tracks[slot->track].position,
+									FRAMES(anim)[slot->next_frame].tracks[slot->track].position,
+									(float) slot->time / (float) FRAMES(anim)[slot->frame].duration,
+									point
+								);
+								grab[0] = FRAMES(anim)[slot->grab_frame].tracks[slot->track].position[0];
+								grab[1] = FRAMES(anim)[slot->grab_frame].tracks[slot->track].position[1];
+								grab[2] = FRAMES(anim)[slot->grab_frame].tracks[slot->track].position[2];
+								offset[0] = grab[0] - point[0];
+								offset[1] = grab[1] - point[1];
+								offset[2] = grab[2] - point[2];
+								d3_TransformDirection(o, offset, world);
+								offset[0] = world[0] * *(float*) (node + 0x18c) + world[1] * *(float*) (node + 0x19c) +
+											world[2] * *(float*) (node + 0x1ac);
+								offset[1] = world[0] * *(float*) (node + 0x190) + world[1] * *(float*) (node + 0x1a0) +
+											world[2] * *(float*) (node + 0x1b0);
+								offset[2] = world[0] * *(float*) (node + 0x194) + world[1] * *(float*) (node + 0x1a4) +
+											world[2] * *(float*) (node + 0x1b4);
+								offset[0] += slot->node_position[0];
+								offset[1] += slot->node_position[1];
+								offset[2] += slot->node_position[2];
+								d3_SetNodePosition(node, offset);
 							}
 						}
-					}
-					else {
-						f74 &= ~0x10;
-						SB(slot + 0x74) = f74;
-						if ((unsigned char) SB(slot + 0x6c) > 0) {
-							SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
-							if (SB(slot + 0x6c) == 1) {
-								SB(slot + 0x6d) = flags | 0x10;
+#if defined(REBREW_GOLD)
+						removed = 0;
+#endif
+						if (completed) {
+							OPT_STATUS(slot) &= ~ST_ACTIVE;
+							if (!(slot->options.layer & OPT_KEEP)) {
+#if defined(REBREW_GOLD)
+								removed = 1;
+#endif
+								if (anim->loop == 0) {
+									d3_ApplyAnimDelta(o, (char*) slot, slot->start_frame, last, OPT_AXES(slot));
+								}
+								d3_RemoveObjectAnimation(PART_ANIMATIONS(OBJ_DATA(o), i), (char*) anim);
+							}
+							else {
+								slot->options.layer |= OPT_DONE;
 							}
 						}
-						SI(slot + 8) -= QI(BF(cur), 4);
-						SI(slot) = lo;
-						if (SB(owner + 0x169) == 0) {
-							d3_ApplyAnimDelta(o, slot, SI(slot + 0xc), hi, (SI(slot + 0x70) << 30) >> 30);
+#if defined(REBREW_GOLD)
+						if (slot_expired && !removed) {
+							morph_frame = (char*) &FRAMES(slot->anim)[slot->frame];
 						}
+#endif
 					}
 				}
-				else {
-					goto fwdadv;
-				}
-				goto clamp1;
-			fwdadv:
-				SI(slot + 8) -= QI(BF(cur), 4);
-				SI(slot) = prev;
-			clamp1:
-				SI(slot + 4) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (slot + 0x6c), SI(slot), lo, hi, max);
-
-			geom:
-				f74 = SB(slot + 0x74);
-				if (f74 & 4) {
-					frames = ((D3_ANIM*) owner)->frame_data;
-					cur = SI(slot);
-					r = QI(BF(cur), 4) / 2;
-					if (SI(slot + 8) >= 0 && SI(slot + 8) < QI(BF(cur), 4)) {
-						r = SI(slot + 8);
-					}
-					d3_EvaluateAnimationPosition(o, slot, cur, r, sampled);
-					if (fabs(SF(slot + 0x4c) - sampled[0]) < SF(slot + 0x5c) &&
-						fabs(SF(slot + 0x54) - sampled[2]) < SF(slot + 0x5c)) {
-						SI(slot + 8) = r;
-						SB(slot + 0x74) |= 8;
-						completed = 1;
-					}
-				}
-				if (completed) {
-					goto post;
-				}
-				off = SI(slot + 8);
-				if (off < 0) {
-					goto adv;
-				}
-				frames = ((D3_ANIM*) owner)->frame_data;
-				if (off >= QI(BF(SI(slot)), 4)) {
-					if (!(SB(slot + 0x6d) & 2)) {
-						goto adv;
-					}
-				}
-				if (off < QI(BF(SI(slot + 4)), 4)) {
-					goto post;
-				}
-				if (SB(slot + 0x6d) & 2) {
-					goto adv;
-				}
-
-			post:
-				if (SB(owner + 0x169) != 0) {
-					d3_AccumulateAnimDelta(o, slot, SI(slot + 8), SI(slot), (SI(slot + 0x70) << 30) >> 30);
-				}
-				if (SI(slot + 0x14) != -1 && SI(slot + 0x18) != -1 && SI(slot + 0x1c) != -1 && SI(slot + 0x30) != 0 &&
-					SI(slot) >= SI(slot + 0x14)) {
-					nd = SP(slot + 0x30);
-					cur = SI(slot);
-					f74 = SB(slot + 0x74);
-					if (cur >= SI(slot + 0x18)) {
-						if (f74 & 0x40) {
-							SB(slot + 0x74) = f74 & ~0x40;
-							SI(slot + 0x30) = 0;
-							SI(slot + 0x1c) = -1;
-							SI(slot + 0x18) = -1;
-							SI(slot + 0x14) = -1;
-						}
-					}
-					else {
-						float tangent[3];
-						if (!(f74 & 0x40)) {
-							f74 |= 0x40;
-							SB(slot + 0x74) = f74;
-							SI(slot + 0x20) = QI(nd, 0x4c);
-							SI(slot + 0x24) = QI(nd, 0x50);
-							SI(slot + 0x28) = QI(nd, 0x54);
-						}
-						frames = ((D3_ANIM*) owner)->frame_data;
-						prev = SI(slot + 4);
-						t = (float) SI(slot + 8) / (float) QI(BF(cur), 4);
-						d3_LerpVec3(
-							(float*) (BF(cur) + SI(slot + 0x1c) * 0x18 + 0x54),
-							(float*) (BF(prev) + SI(slot + 0x1c) * 0x18 + 0x54),
-							t,
-							vector
-						);
-						frames = ((D3_ANIM*) owner)->frame_data;
-						tangent[0] = SF(BF(SI(slot + 0x14)) + SI(slot + 0x1c) * 0x18 + 0x54) - vector[0];
-						tangent[1] = SF(BF(SI(slot + 0x14)) + SI(slot + 0x1c) * 0x18 + 0x58) - vector[1];
-						tangent[2] = SF(BF(SI(slot + 0x14)) + SI(slot + 0x1c) * 0x18 + 0x5c) - vector[2];
-						d3_TransformDirection(o, tangent, vector);
-						tangent[0] =
-							SF(nd + 0x1ac) * vector[2] + SF(nd + 0x19c) * vector[1] + SF(nd + 0x18c) * vector[0];
-						tangent[1] =
-							SF(nd + 0x1b0) * vector[2] + SF(nd + 0x1a0) * vector[1] + SF(nd + 0x190) * vector[0];
-						tangent[2] =
-							SF(nd + 0x1b4) * vector[2] + SF(nd + 0x1a4) * vector[1] + SF(nd + 0x194) * vector[0];
-						tangent[0] += SF(slot + 0x20);
-						tangent[1] += SF(slot + 0x24);
-						tangent[2] += SF(slot + 0x28);
-						d3_SetNodePosition(nd, tangent);
-					}
-				}
-
-				detached = 0;
-				if (completed) {
-					f74 = SB(slot + 0x74) & ~2;
-					SB(slot + 0x74) = f74;
-					if (!(SB(slot + 0x6d) & 8)) {
-						if (SB(owner + 0x169) == 0) {
-							d3_ApplyAnimDelta(o, slot, SI(slot + 0xc), saved, (SI(slot + 0x70) << 30) >> 30);
-						}
-						detached = 1;
-						d3_RemoveObjectAnimation(SP(o + 0x1ec) + boff + 0xf4, owner);
-					}
-					else {
-						SB(slot + 0x6d) |= 0x20;
-					}
-				}
-
-				if (buildingExpired && !detached) {
-					specialFrame = SP(SP(slot + 0x68) + 0x15c) + SI(slot) * 0xc0;
-				}
-
-			slotnext:
-				j += 0x7c;
-				if (0x174 > j) {
-					goto slotloop;
-				}
-			}
-			ext = SP(o + 0x1ec);
-			boff += 0x198;
-			i++;
-			if (i < (unsigned char) SB(ext + 0x96c)) {
-				goto bldloop;
 			}
 		}
 	}
 
-	/* half two: walk state */
 	d3_UpdateObjectAnimPose((int) o);
-	st = SP(o + 0x1d0);
-	if (st == 0) {
-		goto finish;
-	}
-	if (!(SB(st + 0x34) & 2)) {
-		goto finish;
-	}
-	cnt = SI(st);
-	hi = cnt - 1;
-	sfr = SP(st + 0x40);
-	flags = SB(st + 0x2d) & ~0x20;
-	SB(st + 0x2d) = flags;
-	flags >>= 1;
-	flags &= 1;
-	if (flags) {
-		cur = SI(st + 8);
-		fractionNext = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
-		fractionCurrent = 1.0f - fractionNext;
-	}
-	else {
-		cur = SI(st + 4);
-		fractionCurrent = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
-		fractionNext = 1.0f - fractionCurrent;
-	}
+	walk = OBJ_WALK(o);
+	if (walk != 0 && (OPT_STATUS(walk) & ST_ACTIVE)) {
+		unsigned char reverse;
+		int next_frame;
 
-	if (SB(st + 0x2d) & 4) {
-		if (flags) {
-			negative[0] = -SF(KEY_AT(8) + 0x20);
-			negative[1] = -SF(KEY_AT(8) + 0x24);
-			negative[2] = -SF(KEY_AT(8) + 0x28);
-			tangent[0] = -SF(KEY_AT(8) + 0x30);
-			tangent[1] = -SF(KEY_AT(8) + 0x34);
-			tangent[2] = -SF(KEY_AT(8) + 0x38);
-			vector[0] =
-				d3_EvalHermiteSpline(SF(KEY_AT(4) + 4), SF(KEY_AT(8) + 4), tangent[0], negative[0], fractionCurrent);
-			vector[1] =
-				d3_EvalHermiteSpline(SF(KEY_AT(4) + 8), SF(KEY_AT(8) + 8), tangent[1], negative[1], fractionCurrent);
-			vector[2] = d3_EvalHermiteSpline(
-				SF(KEY_AT(4) + 0xc),
-				SF(KEY_AT(8) + 0xc),
-				tangent[2],
-				negative[2],
-				fractionCurrent
-			);
-			vector[0] += SF(st + 0x14);
-			vector[1] += SF(st + 0x18);
-			vector[2] += SF(st + 0x1c);
-			d3_SetNodePosition(o, vector);
-			if (SI(o + 0x218) < 5) {
-				negative[0] = -SF(KEY_AT(8) + 0x40);
-				negative[1] = -SF(KEY_AT(8) + 0x44);
-				negative[2] = -SF(KEY_AT(8) + 0x48);
-				tangent[0] = -SF(KEY_AT(8) + 0x4c);
-				tangent[1] = -SF(KEY_AT(8) + 0x50);
-				tangent[2] = -SF(KEY_AT(8) + 0x54);
-				vector[0] = d3_EvalHermiteSpline(
-					SF(KEY_AT(4) + 0x14),
-					SF(KEY_AT(8) + 0x14),
-					tangent[0],
-					negative[0],
-					fractionCurrent
+		max = walk->count;
+		reverse = walk->options.layer & ~OPT_DONE;
+		walk->options.layer = reverse;
+		reverse = (reverse >> 1) & 1;
+		if (reverse) {
+			next = (float) walk->time / (float) walk->keys[walk->next_frame].duration;
+			current = 1.0f - next;
+		}
+		else {
+			current = (float) walk->time / (float) walk->keys[walk->frame].duration;
+			next = 1.0f - current;
+		}
+
+		if (walk->options.layer & OPT_SPLINE) {
+			if (reverse) {
+				float in[4];
+				float out[4];
+
+				in[0] = -walk->keys[walk->next_frame].position_in[0];
+				in[1] = -walk->keys[walk->next_frame].position_in[1];
+				in[2] = -walk->keys[walk->next_frame].position_in[2];
+				out[0] = -walk->keys[walk->next_frame].position_out[0];
+				out[1] = -walk->keys[walk->next_frame].position_out[1];
+				out[2] = -walk->keys[walk->next_frame].position_out[2];
+				out[0] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[0],
+					walk->keys[walk->next_frame].position[0],
+					out[0],
+					in[0],
+					current
 				);
-				vector[1] = d3_EvalHermiteSpline(
-					SF(KEY_AT(4) + 0x18),
-					SF(KEY_AT(8) + 0x18),
-					tangent[1],
-					negative[1],
-					fractionCurrent
+				out[1] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[1],
+					walk->keys[walk->next_frame].position[1],
+					out[1],
+					in[1],
+					current
 				);
-				vector[2] = d3_EvalHermiteSpline(
-					SF(KEY_AT(4) + 0x1c),
-					SF(KEY_AT(8) + 0x1c),
-					tangent[2],
-					negative[2],
-					fractionCurrent
+				out[2] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[2],
+					walk->keys[walk->next_frame].position[2],
+					out[2],
+					in[2],
+					current
 				);
-				vector[0] += SF(st + 0x20);
-				vector[1] += SF(st + 0x24);
-				vector[2] += SF(st + 0x28);
-				d3_SetObjectRotation(o, vector);
+				out[0] += walk->position[0];
+				out[1] += walk->position[1];
+				out[2] += walk->position[2];
+				d3_SetNodePosition(o, out);
+				if (OBJ_KIND(o) < 5) {
+					in[0] = -walk->keys[walk->next_frame].rotation_in[0];
+					in[1] = -walk->keys[walk->next_frame].rotation_in[1];
+					in[2] = -walk->keys[walk->next_frame].rotation_in[2];
+					out[0] = -walk->keys[walk->next_frame].rotation_out[0];
+					out[1] = -walk->keys[walk->next_frame].rotation_out[1];
+					out[2] = -walk->keys[walk->next_frame].rotation_out[2];
+					out[0] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[0],
+						walk->keys[walk->next_frame].rotation[0],
+						out[0],
+						in[0],
+						current
+					);
+					out[1] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[1],
+						walk->keys[walk->next_frame].rotation[1],
+						out[1],
+						in[1],
+						current
+					);
+					out[2] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[2],
+						walk->keys[walk->next_frame].rotation[2],
+						out[2],
+						in[2],
+						current
+					);
+					out[0] += walk->rotation[0];
+					out[1] += walk->rotation[1];
+					out[2] += walk->rotation[2];
+					d3_SetObjectRotation(o, out);
+				}
+			}
+			else {
+				vec[0] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[0],
+					walk->keys[walk->next_frame].position[0],
+					walk->keys[walk->frame].position_in[0],
+					walk->keys[walk->frame].position_out[0],
+					current
+				);
+				vec[1] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[1],
+					walk->keys[walk->next_frame].position[1],
+					walk->keys[walk->frame].position_in[1],
+					walk->keys[walk->frame].position_out[1],
+					current
+				);
+				vec[2] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[2],
+					walk->keys[walk->next_frame].position[2],
+					walk->keys[walk->frame].position_in[2],
+					walk->keys[walk->frame].position_out[2],
+					current
+				);
+				vec[0] += walk->position[0];
+				vec[1] += walk->position[1];
+				vec[2] += walk->position[2];
+				d3_SetNodePosition(o, vec);
+				if (OBJ_KIND(o) < 5) {
+					vec[0] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[0],
+						walk->keys[walk->next_frame].rotation[0],
+						walk->keys[walk->frame].rotation_in[0],
+						walk->keys[walk->frame].rotation_out[0],
+						current
+					);
+					vec[1] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[1],
+						walk->keys[walk->next_frame].rotation[1],
+						walk->keys[walk->frame].rotation_in[1],
+						walk->keys[walk->frame].rotation_out[1],
+						current
+					);
+					vec[2] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[2],
+						walk->keys[walk->next_frame].rotation[2],
+						walk->keys[walk->frame].rotation_in[2],
+						walk->keys[walk->frame].rotation_out[2],
+						current
+					);
+					vec[0] += walk->rotation[0];
+					vec[1] += walk->rotation[1];
+					vec[2] += walk->rotation[2];
+					d3_SetObjectRotation(o, vec);
+				}
 			}
 		}
 		else {
-			vector[0] = d3_EvalHermiteSpline(
-				SF(KEY_AT(4) + 4),
-				SF(KEY_AT(8) + 4),
-				SF(KEY_AT(4) + 0x20),
-				SF(KEY_AT(4) + 0x30),
-				fractionCurrent
-			);
-			vector[1] = d3_EvalHermiteSpline(
-				SF(KEY_AT(4) + 8),
-				SF(KEY_AT(8) + 8),
-				SF(KEY_AT(4) + 0x24),
-				SF(KEY_AT(4) + 0x34),
-				fractionCurrent
-			);
-			vector[2] = d3_EvalHermiteSpline(
-				SF(KEY_AT(4) + 0xc),
-				SF(KEY_AT(8) + 0xc),
-				SF(KEY_AT(4) + 0x28),
-				SF(KEY_AT(4) + 0x38),
-				fractionCurrent
-			);
-			vector[0] += SF(st + 0x14);
-			vector[1] += SF(st + 0x18);
-			vector[2] += SF(st + 0x1c);
-			d3_SetNodePosition(o, vector);
-			if (SI(o + 0x218) < 5) {
-				vector[0] = d3_EvalHermiteSpline(
-					SF(KEY_AT(4) + 0x14),
-					SF(KEY_AT(8) + 0x14),
-					SF(KEY_AT(4) + 0x40),
-					SF(KEY_AT(4) + 0x4c),
-					fractionCurrent
-				);
-				vector[1] = d3_EvalHermiteSpline(
-					SF(KEY_AT(4) + 0x18),
-					SF(KEY_AT(8) + 0x18),
-					SF(KEY_AT(4) + 0x44),
-					SF(KEY_AT(4) + 0x50),
-					fractionCurrent
-				);
-				vector[2] = d3_EvalHermiteSpline(
-					SF(KEY_AT(4) + 0x1c),
-					SF(KEY_AT(8) + 0x1c),
-					SF(KEY_AT(4) + 0x48),
-					SF(KEY_AT(4) + 0x54),
-					fractionCurrent
-				);
-				vector[0] += SF(st + 0x20);
-				vector[1] += SF(st + 0x24);
-				vector[2] += SF(st + 0x28);
-				d3_SetObjectRotation(o, vector);
+			float part[4];
+
+			vec[0] = walk->keys[walk->frame].position[0] * next;
+			vec[1] = walk->keys[walk->frame].position[1] * next;
+			vec[2] = walk->keys[walk->frame].position[2] * next;
+			part[0] = walk->keys[walk->next_frame].position[0] * current;
+			part[1] = walk->keys[walk->next_frame].position[1] * current;
+			part[2] = walk->keys[walk->next_frame].position[2] * current;
+			vec[0] += part[0];
+			vec[1] += part[1];
+			vec[2] += part[2];
+			if (!CompareVector3WithinTolerance(vec, (float*) d3_ZeroVec4, 0.0f)) {
+				vec[0] += walk->position[0];
+				vec[1] += walk->position[1];
+				vec[2] += walk->position[2];
+				d3_SetNodePosition(o, vec);
+			}
+			if (OBJ_KIND(o) < 5) {
+				vec[0] = walk->keys[walk->frame].rotation[0] * next;
+				vec[1] = walk->keys[walk->frame].rotation[1] * next;
+				vec[2] = walk->keys[walk->frame].rotation[2] * next;
+				part[0] = walk->keys[walk->next_frame].rotation[0] * current;
+				part[1] = walk->keys[walk->next_frame].rotation[1] * current;
+				part[2] = walk->keys[walk->next_frame].rotation[2] * current;
+				vec[0] += part[0];
+				vec[1] += part[1];
+				vec[2] += part[2];
+				vec[0] += walk->rotation[0];
+				vec[1] += walk->rotation[1];
+				vec[2] += walk->rotation[2];
+				d3_SetObjectRotation(o, vec);
 			}
 		}
-	}
-	else {
-		vector[0] = SF(KEY_AT(4) + 4) * fractionNext + SF(KEY_AT(8) + 4) * fractionCurrent;
-		vector[1] = SF(KEY_AT(4) + 8) * fractionNext + SF(KEY_AT(8) + 8) * fractionCurrent;
-		vector[2] = SF(KEY_AT(4) + 0xc) * fractionNext + SF(KEY_AT(8) + 0xc) * fractionCurrent;
-		if (CompareVector3WithinTolerance(vector, (float*) d3_ZeroVec4, 0.0f) == 0) {
-			vector[0] += SF(st + 0x14);
-			vector[1] += SF(st + 0x18);
-			vector[2] += SF(st + 0x1c);
-			d3_SetNodePosition(o, vector);
-		}
-		if (SI(o + 0x218) < 5) {
-			vector[0] = SF(KEY_AT(4) + 0x14) * fractionNext + SF(KEY_AT(8) + 0x14) * fractionCurrent + SF(st + 0x20);
-			vector[1] = SF(KEY_AT(4) + 0x18) * fractionNext + SF(KEY_AT(8) + 0x18) * fractionCurrent + SF(st + 0x24);
-			vector[2] = SF(KEY_AT(4) + 0x1c) * fractionNext + SF(KEY_AT(8) + 0x1c) * fractionCurrent + SF(st + 0x28);
-			d3_SetObjectRotation(o, vector);
-		}
-	}
 
-	/* drop the frame table of the segment that just ended */
-	flags = SB(st + 0x2d);
-	completed = 0;
-	if ((flags & 4) && (flags & 0x10) && !(flags & 1) && !(SB(st + 0x34) & 0x20)) {
-		cur = SI(st);
-		if (SI(st + 4) < cur - 1) {
-			SB(st + 0x34) |= 0x20;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x38) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x34) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x30) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x80) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x7c) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x78) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x18) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x14) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x10) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x64) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x60) = 0;
-			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x5c) = 0;
+		completed = 0;
+		if ((walk->options.layer & OPT_SPLINE) && (walk->options.layer & OPT_STOP) &&
+			!(walk->options.layer & OPT_PINGPONG) && !(OPT_STATUS(walk) & ST_ENDS_CLEARED) &&
+			walk->frame < walk->count - 1) {
+			OPT_STATUS(walk) |= ST_ENDS_CLEARED;
+			walk->keys[walk->count - 1].position_in[0] = 0;
+			walk->keys[walk->count - 1].position_in[1] = 0;
+			walk->keys[walk->count - 1].position_in[2] = 0;
+			walk->keys[walk->count - 2].position_out[0] = 0;
+			walk->keys[walk->count - 2].position_out[1] = 0;
+			walk->keys[walk->count - 2].position_out[2] = 0;
+			walk->keys[walk->count - 1].rotation_in[0] = 0;
+			walk->keys[walk->count - 1].rotation_in[1] = 0;
+			walk->keys[walk->count - 1].rotation_in[2] = 0;
+			walk->keys[walk->count - 2].rotation_out[0] = 0;
+			walk->keys[walk->count - 2].rotation_out[1] = 0;
+			walk->keys[walk->count - 2].rotation_out[2] = 0;
 		}
-	}
 
-	if (now - *(unsigned int*) (o + 0x44) > *(unsigned int*) (st + 0x10)) {
-		walkExpired = 1;
-	}
+#if defined(REBREW_GOLD)
+		if (now - OBJ_LAST_UPDATE(o) > walk->update_interval) {
+			walk_expired = 1;
+		}
+#endif
+		walk->time_rest = (float) ((OPT_STATUS(walk) >> 1) & 1) * walk->speed * (float) delta + walk->time_rest;
+		if (walk->options.layer & OPT_REVERSE) {
+			walk->time -= (int) walk->time_rest;
+		}
+		else {
+			walk->time += (int) walk->time_rest;
+		}
+		walk->time_rest -= (float) (int) walk->time_rest;
 
-	/* walk clock carry */
-	flags = SB(st + 0x34);
-	saved = delta;
-	bit = (flags >> 1) & 1;
-	n = SB(st + 0x2d);
-	f = (float) bit * SF(st + 0x38) * (float) saved + SF(st + 0x3c);
-	SF(st + 0x3c) = f;
-	if (n & 2) {
-		SI(st + 0xc) -= (int) f;
+		do {
+			if (walk->options.layer & OPT_REVERSE) {
+				if (walk->time >= 0) {
+					continue;
+				}
+				next_frame = walk->next_frame;
+				if (next_frame <= 0) {
+					if (walk->options.layer & OPT_STOP) {
+						walk->frame = 0;
+						walk->time = 0;
+						completed = 1;
+					}
+					else if (walk->options.layer & OPT_PINGPONG) {
+						walk->time = -walk->time;
+						OPT_STATUS(walk) &= ~ST_FIRST_PASS;
+						walk->frame = 0;
+						walk->options.layer &= ~OPT_REVERSE;
+						if (walk->options.mode > 0) {
+							walk->options.mode--;
+							if (walk->options.mode == 1) {
+								walk->options.layer |= OPT_STOP;
+							}
+						}
+					}
+					else {
+						walk->frame = max - 1;
+						walk->time += walk->keys[walk->frame].duration;
+						OPT_STATUS(walk) &= ~ST_FIRST_PASS;
+						if (walk->options.mode > 0) {
+							walk->options.mode--;
+							if (walk->options.mode == 1) {
+								walk->options.layer |= OPT_STOP;
+							}
+						}
+					}
+				}
+				else if (walk->frame - 1 == 0 && (walk->options.layer & OPT_STOP)) {
+					completed = 1;
+					walk->frame = 0;
+					walk->time = 0;
+				}
+				else {
+					OPT_STATUS(walk) &= ~ST_FIRST_PASS;
+					walk->time += walk->keys[next_frame].duration;
+					walk->frame--;
+				}
+				walk->next_frame = d3_StepAnimFrame(walk->options, walk->frame, 0, max - 1, max);
+			}
+			else {
+				if (walk->time < walk->keys[walk->frame].duration) {
+					continue;
+				}
+				if (walk->frame + 1 >= max - 1 && (walk->options.layer & OPT_PINGPONG)) {
+					walk->options.layer |= OPT_REVERSE;
+					walk->time = walk->keys[walk->frame].duration - ((OPT_STATUS(walk) >> 1) & 1) - 1;
+					walk->frame = walk->next_frame;
+				}
+				else if (
+					walk->frame < max - 1 && (walk->frame + 1 < max - 1 || !(walk->options.layer & OPT_STOP) ||
+											  (walk->options.layer & OPT_PINGPONG))
+				) {
+					if ((OPT_STATUS(walk) & ST_FIRST_PASS) && !(walk->options.layer & (OPT_STOP | OPT_PINGPONG)) &&
+						(walk->options.layer & OPT_SPLINE)) {
+						d3_ComputeSplineTangents(&walk->keys[walk->count - 1], &walk->keys[0], &walk->keys[1]);
+						OPT_STATUS(walk) &= ~ST_FIRST_PASS;
+					}
+					walk->time -= walk->keys[walk->frame].duration;
+					walk->frame++;
+				}
+				else if (walk->options.layer & OPT_STOP) {
+					if (walk->options.layer & OPT_PINGPONG) {
+					turn:
+						walk->options.layer |= OPT_REVERSE;
+						walk->time = walk->keys[walk->frame].duration - ((OPT_STATUS(walk) >> 1) & 1) - 1;
+						walk->frame = walk->next_frame;
+					}
+					else {
+						completed = 1;
+						walk->frame = walk->count - 1;
+						walk->time = walk->keys[walk->frame].duration - 1;
+					}
+				}
+				else if (walk->options.layer & OPT_PINGPONG) {
+					goto turn;
+				}
+				else {
+					walk->time -= walk->keys[walk->frame].duration;
+					walk->frame = 0;
+					if (walk->options.mode > 0) {
+						walk->options.mode--;
+						if (walk->options.mode == 1) {
+							walk->options.layer |= OPT_STOP;
+						}
+					}
+				}
+				walk->next_frame = d3_StepAnimFrame(walk->options, walk->frame, 0, max - 1, max);
+			}
+			if (completed) {
+				vec[0] = walk->keys[walk->next_frame].position[0] + walk->position[0];
+				vec[1] = walk->keys[walk->next_frame].position[1] + walk->position[1];
+				vec[2] = walk->keys[walk->next_frame].position[2] + walk->position[2];
+				d3_SetNodePosition(o, vec);
+				vec[0] = walk->keys[walk->next_frame].rotation[0] + walk->rotation[0];
+				vec[1] = walk->keys[walk->next_frame].rotation[1] + walk->rotation[1];
+				vec[2] = walk->keys[walk->next_frame].rotation[2] + walk->rotation[2];
+				d3_SetObjectRotation(o, vec);
+				if (!(walk->options.layer & OPT_KEEP)) {
+					d3_FreeObjectAnimation(o);
+				}
+				else {
+					OPT_STATUS(walk) &= ~ST_ACTIVE;
+					walk->options.layer |= OPT_DONE;
+				}
+#if !defined(REBREW_GOLD)
+				return 1;
+#else
+				break;
+#endif
+			}
+		} while (walk->time < 0 ||
+				 (walk->time >= walk->keys[walk->frame].duration && !(walk->options.layer & OPT_REVERSE)) ||
+				 (walk->time >= walk->keys[walk->next_frame].duration && (walk->options.layer & OPT_REVERSE)));
+#if defined(REBREW_GOLD)
 	}
-	else {
-		SI(st + 0xc) += (int) f;
-	}
-	SF(st + 0x3c) = f - (float) (int) f;
+	if ((walk_expired || slot_expired) && !keep_textures && OBJ_KIND(o) == 4 && OBJ_DATA(o) != 0 &&
+		*(char**) (o + 0x1cc) != 0 && !(PART_FLAGS(OBJ_DATA(o)) & 0x40)) {
+		if (morph_frame != 0) {
+			ANIM_SLOT* base;
 
-	flags = SB(st + 0x2d);
-adv2:
-	if (flags & 2) {
-		if (SI(st + 0xc) >= 0) {
-			goto chk2;
-		}
-		if (SI(st + 8) > 0) {
-			goto back2;
-		}
-		if (flags & 0x10) {
-			SI(st + 4) = 0;
-			SI(st + 0xc) = 0;
-			completed = 1;
-			goto cl2;
-		}
-		if (flags & 1) {
-			SI(st + 0xc) = -SI(st + 0xc);
-			SB(st + 0x34) &= ~0x10;
-			flags &= ~2;
-			SB(st + 0x2d) = flags;
-			SI(st + 4) = 0;
-			goto dec2c;
-		}
-		prev = cnt - 1;
-		SI(st + 4) = prev;
-		SI(st + 0xc) = SI(st + 0xc) + QI(KEY(prev), 0);
-		SB(st + 0x34) &= ~0x10;
-		goto dec2c;
-	back2:
-		prev = SI(st + 4) - 1;
-		if (prev == 0 && (flags & 0x10)) {
-			completed = 1;
-			SI(st + 4) = 0;
-			SI(st + 0xc) = 0;
-			goto cl2;
-		}
-		SB(st + 0x34) &= ~0x10;
-		SI(st + 0xc) = SI(st + 0xc) + QI(KEY_AT(8), 0);
-		SI(st + 4) = prev;
-		goto cl2;
-	dec2c:
-		if ((unsigned char) SB(st + 0x2c) > 0) {
-			SB(st + 0x2c) = (SB(st + 0x2c) - 1);
-			if (SB(st + 0x2c) == 1) {
-				SB(st + 0x2d) = flags | 0x10;
+			base = (ANIM_SLOT*) d3_SelectBaseMorphSlot(*(char**) (o + 0x1cc));
+			if (base != 0) {
+				morph_frame = (char*) &FRAMES(base->anim)[base->frame];
 			}
 		}
-	cl2:
-		SI(st + 8) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (st + 0x2c), SI(st + 4), 0, cnt - 1, cnt);
-		goto place2;
-	}
-
-	/* forward step */
-	cur = SI(st + 4);
-	off = SI(st + 0xc);
-	if (off < QI(KEY(cur), 0)) {
-		goto chk2;
-	}
-	prev = cur + 1;
-	if (prev < hi) {
-		goto fwd2;
-	}
-	if (!(flags & 1)) {
-		goto fwd2;
-	}
-reverse2:
-	SB(st + 0x2d) = (flags | 2);
-	SI(st + 4) = SI(st + 8);
-	SI(st + 0xc) = QI(KEY(cur), 0) - ((SB(st + 0x34) >> 1) & 1) - 1;
-	goto cl2b;
-fwd2:
-	if (cur < hi) {
-		if (!(prev < hi)) {
-			if (!(flags & 0x10)) {
-				goto prune;
-			}
-			if (!(flags & 1)) {
-				goto reset;
-			}
-		}
-	prune:
-		if ((SB(st + 0x34) & 0x10) && !(flags & 0x11) && (flags & 4)) {
-			d3_ComputeSplineTangents(KEY(SI(st) - 1), KEY(0), KEY(1));
-			SB(st + 0x34) &= ~0x10;
-		}
-		SI(st + 0xc) = SI(st + 0xc) - QI(KEY_AT(4), 0);
-		SI(st + 4) = SI(st + 4) + 1;
-		goto cl2b;
-	}
-
-reset:
-	if (flags & 0x10) {
-		if (flags & 1) {
-			goto reverse2;
-		}
-		completed = 1;
-		SI(st + 4) = SI(st) - 1;
-		SI(st + 0xc) = QI(KEY_AT(4), 0) - 1;
-		goto cl2b;
-	}
-	if (flags & 1) {
-		goto reverse2;
-	}
-	SI(st + 0xc) = off - QI(KEY(cur), 0);
-	SI(st + 4) = 0;
-	if ((unsigned char) SB(st + 0x2c) > 0) {
-		SB(st + 0x2c) = (SB(st + 0x2c) - 1);
-		if (SB(st + 0x2c) == 1) {
-			SB(st + 0x2d) = flags | 0x10;
-		}
-	}
-
-cl2b:
-	SI(st + 8) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (st + 0x2c), SI(st + 4), 0, hi, cnt);
-	goto place2;
-
-place2:
-	if (completed) {
-		vector[0] = SF(KEY_AT(8) + 4) + SF(st + 0x14);
-		vector[1] = SF(KEY_AT(8) + 8) + SF(st + 0x18);
-		vector[2] = SF(KEY_AT(8) + 0xc) + SF(st + 0x1c);
-		d3_SetNodePosition(o, vector);
-		vector[0] = SF(KEY_AT(8) + 0x14) + SF(st + 0x20);
-		vector[1] = SF(KEY_AT(8) + 0x18) + SF(st + 0x24);
-		vector[2] = SF(KEY_AT(8) + 0x1c) + SF(st + 0x28);
-		d3_SetObjectRotation(o, vector);
-		if (SB(st + 0x2d) & 8) {
-			SB(st + 0x34) &= ~2;
-			SB(st + 0x2d) |= 0x20;
-			goto finish;
-		}
-		d3_FreeObjectAnimation(o);
-		goto finish;
-	}
-
-chk2:
-	if (SI(st + 0xc) < 0) {
-		flags = SB(st + 0x2d);
-		goto adv2;
-	}
-	if (SI(st + 0xc) >= QI(KEY_AT(4), 0)) {
-		if (!(SB(st + 0x2d) & 2)) {
-			flags = SB(st + 0x2d);
-			goto adv2;
-		}
-	}
-	if (SI(st + 0xc) >= QI(KEY_AT(8), 0)) {
-		goto finish;
-	}
-	if (SB(st + 0x2d) & 2) {
-		flags = SB(st + 0x2d);
-		goto adv2;
-	}
-	goto finish;
-finish:
-	if ((walkExpired || buildingExpired) && !signBit && SI(o + 0x218) == 4 && SP(o + 0x1ec) != 0 &&
-		SP(o + 0x1cc) != 0 && !(SB(SP(o + 0x1ec) + 0x96d) & 0x40)) {
-		if (specialFrame != 0) {
-			selected = d3_SelectBaseMorphSlot(SP(o + 0x1cc));
-			if (selected != 0) {
-				specialFrame = SP(SP(selected + 0x68) + 0x15c) + SI(selected) * 0xc0;
-			}
-		}
-		d3_UpdateAnimatedObjectLighting(o, specialFrame);
+		d3_UpdateAnimatedObjectLighting(o, morph_frame);
+#endif
 	}
 	return 1;
 }
-#endif
 
 #if defined(REBREW_GOLD)
 /* Gold also accepts object kind 4 at +0x21c. */
