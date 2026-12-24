@@ -3,14 +3,8 @@
 # This adds no provider to either edition.
 function(rebrew_client_path_order sources)
   set(relocated
-      "DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c|Units/d3/plt_ExecutePlantSlotCommand.c"
       "DieGildeAddOn/auxillary/plt_UpdatePlantStages.c|Units/d3/plt_UpdatePlantStages.c"
-      "DieGildeAddOn/command/cm_ExAddCutsceneParticipant.c|DieGildeAddOn/command/command_c/cm_ExAddCutsceneParticipant.c"
-      "DieGildeAddOn/command/cm_ExChrGotoBuilding.c|DieGildeAddOn/command/command_c/cm_ExChrGotoBuilding.c"
-      "DieGildeAddOn/command/cm_ExChrWalkToDummy.c|DieGildeAddOn/command/command_c/cm_ExChrWalkToDummy.c"
-      "DieGildeAddOn/command/cm_ExCreateCutsceneEntry.c|DieGildeAddOn/command/command_c/cm_ExCreateCutsceneEntry.c"
       "DieGildeAddOn/command/cm_ExCutsceneReady.c|DieGildeAddOn/command/command_c/cm_ExCutsceneReady.c"
-      "DieGildeAddOn/command/cm_ExSendCutInfo.c|DieGildeAddOn/command/command_c/cm_ExSendCutInfo.c"
       "DieGildeAddOn/command/cm_ExSetLaw.c|DieGildeAddOn/command/command_c/cm_ExSetLaw.c"
       "DieGildeAddOn/command/cm_ExSwapEntityModel.c|Units/d3/cm_ExSwapEntityModel.c"
       "DieGildeAddOn/command/cm_RequestSellObjekt.c|DieGildeAddOn/command/command_c/cm_RequestSellObjekt.c"

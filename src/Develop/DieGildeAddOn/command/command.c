@@ -1901,6 +1901,7 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_assign_office_body.h"
 #include "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h"
@@ -1921,15 +1922,24 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
+#include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/client_table_names.h"
+#include "Develop/DieGildeAddOn/game/cutscene.h"
+#include "Develop/DieGildeAddOn/game/cutscene_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/evidence_link.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/route_point.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/Error/error_message.h"
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/net/nt_connection.h"
 
@@ -1980,6 +1990,31 @@ int amt_ValidateOfficeRequest(char*);
 int d2_IsPrivilegeMessageEnabled(int);
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
+CUTSCENE_RECORD* cut_FindCutsceneById(int id);
+extern int g_633444;
+extern int g_6f0748;
+extern unsigned char* g_7e3f30;
+extern signed char g_76fa60[];
+int plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, int footprint_width);
+char* plt_FindRecord(char* base, unsigned int type1, unsigned int type2);
+char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode);
+char* plt_FindPlantInfo(int key);
+void d3_SelectSceneContext(int a, int b);
+void init_SetPflanzenMap(char* slot, int mode);
+char* ch_CreateAction(char*, int, ...);
+int ch_FindCharacterByName(void* name);
+int init_EnsureObjektSceneContext(char*);
+int init_AllocateGebaeudeSceneSlot(char*);
+void d3_UpdateEntityTextureVariant(char*);
+void d3_TransformPoint(char*, char*, char*);
+char* init_SpawnBuildingCharacter(int, int, int, int, int);
+int d3_GetContextIndex(int);
+char* ch_UseGate(char*, char*, char*, int, int, int);
+char* d3_FindSceneObjectByPtrOrName(char*, int, int, char*);
+char* strupr(char*);
+/* tp_ch_PathGrid is a byte array of 0x3dc-byte (GOLD 0x3e0) scene-context slots; slot k is at byte offset k*stride*4, not a char* array. */
+extern char tp_ch_PathGrid[];
+int sprintf(char*, const char*, ...);
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -10677,6 +10712,98 @@ int cm_ExRemoveStraftat(char* request, char* output)
 	}
 	return 0;
 }
+
+/* ADDRESS: GOLD 0x004c90d0 */
+/* ADDRESS: GOLDTL 0x004c9c70 */
+/* ADDRESS: GOLDDETL 0x004b7450 */
+/* ADDRESS: GOLDDE 0x004c90d0 */
+int cm_ExLinkEvidence(CM_LINK_EVIDENCE_CMD* command, char* response)
+{
+	int index;
+
+	index = gs_AllocEvidenceSlot(command->owner_id, command->key);
+	if (index > -1) {
+		cm_CrimeEvidenceLinks[index].owner = command->owner_id;
+		cm_CrimeEvidenceLinks[index].key = command->key;
+	}
+	if (response != 0) {
+		*response = 1;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c9110 */
+/* ADDRESS: GOLDTL 0x004c9cb0 */
+/* ADDRESS: GOLDDETL 0x004b7490 */
+/* ADDRESS: GOLDDE 0x004c9110 */
+int cm_ExClearEvidenceLink(CM_CLEAR_EVIDENCE_LINK_CMD* command, char* response)
+{
+	int i;
+
+	for (i = 0; i < 0x800; i++) {
+		if (cm_CrimeEvidenceLinks[i].owner == command->owner_id && cm_CrimeEvidenceLinks[i].key == command->key) {
+			cm_CrimeEvidenceLinks[i].owner = -1;
+			cm_CrimeEvidenceLinks[i].key = -1;
+			if (response != 0) {
+				*response = 1;
+			}
+			return 0;
+		}
+	}
+	return 1;
+}
+
+struct cut_4c9d10 {
+	int f0;
+	int time;
+	int ready;
+	int fc;
+	int id;
+	int rest[210];
+};
+/* ADDRESS: GOLD 0x004c9170 */
+/* ADDRESS: GOLDTL 0x004c9d10 */
+/* ADDRESS: GOLDDETL 0x004b74f0 */
+/* ADDRESS: GOLDDE 0x004c9170 */
+int cm_ExSendCutInfo(char* cmd, char* out)
+{
+	char buf[0x100];
+	int i;
+
+	for (i = 0; i < 16; i++) {
+		if (((struct cut_4c9d10*) cut_ParticipantSlots)[i].id == *(int*) (cmd + 0x10)) {
+			if (cut_ActiveCutscene != 0 && *cut_ActiveCutscene == *(int*) (cmd + 0x14)) {
+				((struct cut_4c9d10*) cut_ParticipantSlots)[i] = (*(struct cut_4c9d10*) cm_IncomingPacketData);
+				((struct cut_4c9d10*) cut_ParticipantSlots)[i].fc = 0;
+				sprintf(
+					buf,
+					"cm_ExSendCutInfo: PlayerId:%i Valid:%i  Ready:%i  Time:%i",
+					((struct cut_4c9d10*) cut_ParticipantSlots)[i].id,
+					((struct cut_4c9d10*) cut_ParticipantSlots)[i].ready,
+					((struct cut_4c9d10*) cut_ParticipantSlots)[i].time,
+					gm_GameTicks
+				);
+			}
+			break;
+		}
+	}
+	if (i >= 16) {
+		if (cut_ActiveCutscene != 0 && *cut_ActiveCutscene == *(int*) (cmd + 0x14)) {
+			sprintf(
+				buf,
+				"cm_ExSendCutInfo(): io-buffer has not been written, because player not found (player id %i)",
+				*(int*) (cmd + 0x10)
+			);
+		}
+		return 1;
+	}
+	if (out != 0) {
+		out[0] = 1;
+		out[1] = 8;
+		*(struct cut_4c9d10**) (out + 6) = &((struct cut_4c9d10*) cut_ParticipantSlots)[i];
+	}
+	return 0;
+}
 #endif
 
 /* Writes the next cutscene ID at packet offset 0x10
@@ -10757,6 +10884,72 @@ int cm_ExAllocCutscene(int* obj, char* result)
 }
 #endif
 
+#if !defined(REBREW_SERVER)
+/* Inferred name. */
+/* ADDRESS: GOLDTL 0x004c9ee0 */
+/* ADDRESS: GOLDDETL 0x004b76c0 */
+/* ADDRESS: GOLDDE 0x004c9340 */
+int cm_ExCreateCutsceneEntry(char* command, char* result)
+{
+	unsigned int payload[69];
+	char* entry;
+
+	(void) command;
+	memcpy(payload, cm_IncomingPacketData, sizeof(payload));
+	entry = cut_AllocCutscene(payload);
+	if (entry == 0) {
+		ReportMessage("cm_ExAllocCutscene(): Cutscene-Queue is full!");
+		return 1;
+	}
+	if (gm_ClientModeFlags & 4) {
+		entry[0x26] |= 0x80;
+	}
+	if (result != 0) {
+		result[0] = 1;
+		result[1] = 9;
+		*(char**) (result + 6) = entry;
+	}
+	return 0;
+}
+
+/* Inferred name. */
+/* ADDRESS: GOLD 0x004c93b0 */
+/* ADDRESS: GOLDTL 0x004c9f50 */
+/* ADDRESS: GOLDDETL 0x004b7730 */
+/* ADDRESS: GOLDDE 0x004c93b0 */
+int cm_ExAddCutsceneParticipant(char* command, char* result)
+{
+	if ((char*) cut_FindCutsceneById(*(int*) (command + 0x10)) == 0) {
+		return 1;
+	}
+	if (!cut_AddParticipant(*(int*) (command + 0x10), *(int*) (command + 0x14))) {
+		return 1;
+	}
+	if (result != 0) {
+		result[0] = 1;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c9400 */
+/* ADDRESS: GOLDTL 0x004c9fa0 */
+/* ADDRESS: GOLDDETL 0x004b7780 */
+/* ADDRESS: GOLDDE 0x004c9400 */
+int cm_ExRemoveCutsceneParticipant(CM_CUTSCENE_PARTICIPANT_CMD* request, char* output)
+{
+	if ((char*) cut_FindCutsceneById(request->cutscene_id) == 0) {
+		return 1;
+	}
+	if (cut_RemoveParticipant(request->cutscene_id, request->participant_id) == 0) {
+		return 1;
+	}
+	if (output != 0) {
+		*output = 1;
+	}
+	return 0;
+}
+#endif
+
 /* ADDRESS: GOLDDETL 0x004b77d0 */
 /* ADDRESS: SERVERDE 0x1000dfe0 */
 /* ADDRESS: GOLDDE 0x004c9450 */
@@ -10822,6 +11015,114 @@ ok:
 	}
 	return 0;
 }
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004c9520 */
+/* ADDRESS: GOLDTL 0x004ca0c0 */
+/* ADDRESS: GOLDDETL 0x004b78a0 */
+/* ADDRESS: GOLDDE 0x004c9520 */
+int plt_ExecutePlantSlotCommand(int cmd, char* result)
+{
+	char status;
+	char* entity;
+	char* rec;
+	char* found;
+	int needs_create;
+	int saved;
+
+	saved = g_633444;
+	status = '\x02';
+	found = (char*) 0x0;
+	needs_create = 0;
+
+	if (nt_ClientSocket != -1) {
+		g_6f0748 = *(int*) (cmd + 0x10);
+	}
+	entity = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
+	if (entity != 0) {
+		rec = plt_FindPlantInfo((int) *(unsigned short*) (cmd + 0x1a));
+
+		if ((rec == (char*) 0x0) || (*(unsigned char*) (cmd + 0x1c) != 0) ||
+			(plt_CheckZoneAvailability(
+				 (int) *(void**) (entity + 0x71),
+				 *(unsigned char*) (cmd + 0x18),
+				 *(unsigned char*) (cmd + 0x19),
+				 (unsigned char) rec[0x42]
+			 ) != 0)) {
+			needs_create = 1;
+		}
+
+		if (*(unsigned char*) (cmd + 0x1c) != 0) {
+			found = plt_FindRecord(
+				(char*) *(void**) (entity + 0x71),
+				*(unsigned char*) (cmd + 0x18),
+				*(unsigned char*) (cmd + 0x19)
+			);
+			if ((found != (char*) 0x0) && (*(int*) (found + 0x10) != -1)) {
+				return 1;
+			}
+		}
+		else if (*(int*) (cmd + 0x1d) != -1) {
+			found = plt_FindRecord(
+				(char*) *(void**) (entity + 0x71),
+				*(unsigned char*) (cmd + 0x18),
+				*(unsigned char*) (cmd + 0x19)
+			);
+			if (found != (char*) 0x0 && *(int*) (found + 0x10) == *(int*) (cmd + 0x1d)) {
+				d3_SelectSceneContext(
+					(int) g_76fa60
+						[((unsigned char*) g_7e3f30 + *(unsigned char*) entity)[*(unsigned char*) entity * 0x24c]],
+					1
+				);
+				d3_DestroyObject((D3_OBJECT*) *(void**) (found + 0x14));
+				*(void**) (found + 0x14) = 0;
+				init_SetPflanzenMap(found, 0);
+				*(int*) (found + 0x10) = -1;
+				d3_SelectSceneContext(saved, 1);
+			}
+			if (result == (char*) 0x0) {
+				return 0;
+			}
+			*(char**) (result + 6) = found;
+			*result = '\x01';
+			result[1] = '\x05';
+			return 0;
+		}
+
+		if (needs_create != 0) {
+			d3_SelectSceneContext(
+				(int)
+					g_76fa60[((unsigned char*) g_7e3f30 + *(unsigned char*) entity)[*(unsigned char*) entity * 0x24c]],
+				1
+			);
+			found = plt_SetPlantMapSlot(
+				*(void**) (entity + 0x71),
+				*(unsigned char*) (cmd + 0x18),
+				*(unsigned char*) (cmd + 0x19),
+				*(unsigned short*) (cmd + 0x1a),
+				*(unsigned char*) (cmd + 0x1c)
+			);
+			d3_SelectSceneContext(saved, 1);
+		}
+
+		if (found != (char*) 0x0) {
+			status = '\x01';
+			*(int*) (found + 4) = *(int*) (entity + 1);
+			if (*(unsigned char*) (cmd + 0x1c) != 0) {
+				*(int*) (found + 0x10) = *(int*) (cmd + 0x1d);
+			}
+		}
+	}
+
+	if (result != (char*) 0x0) {
+		*(char**) (result + 6) = found;
+		*result = status;
+		result[1] = '\x05';
+	}
+
+	return 0;
+}
+#endif
 
 /* Chain handler: performs a record/zone lookup for a filtered entity.
  * Searches the plant record table, checks zone availability, and
@@ -10988,6 +11289,713 @@ int cm_ExAllocThemaPredigt(char* x, char* out)
 		out[0] = 1;
 		out[1] = 3;
 		*(char**) (out + 6) = obj;
+	}
+	return 0;
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x004ca360 */
+/* ADDRESS: GOLDDETL 0x004b7b40 */
+/* ADDRESS: GOLDDE 0x004c97c0 */
+/* ADDRESS: GOLD 0x004c97c0 */
+int cm_ExWalkToDummyAction(void* cmd, char* out)
+{
+	char buf[0x80];
+	int handle;
+
+	sprintf(buf, "sp_%i", *(int*) ((char*) cmd + 0x10));
+	handle = ch_FindCharacterByName(buf);
+	if (handle == 0) {
+		return 0;
+	}
+	ch_CreateAction(
+		(char*) handle,
+		0x2d,
+		*(int*) ((char*) cmd + 0x14),
+		*(int*) ((char*) cmd + 0x18),
+		*(int*) ((char*) cmd + 0x1c)
+	);
+	if (out != 0) {
+		out[0] = 2;
+		out[1] = 0;
+		*(int*) (out + 6) = 0;
+	}
+	return 0;
+}
+
+#if defined(REBREW_GOLD)
+#define CHR_DUMMY_SCENE_STRIDE 992
+#else
+#define CHR_DUMMY_SCENE_STRIDE 988
+#endif
+/* ADDRESS: GOLD 0x004c9830 */
+/* ADDRESS: GOLDTL 0x004ca3d0 */
+/* ADDRESS: GOLDDETL 0x004b7bb0 */
+/* ADDRESS: GOLDDE 0x004c9830 */
+int cm_ExChrWalkToDummy(char* command, char* result)
+{
+	int saved;
+	char buf[0x80];
+	char* character;
+	char* s;
+	char* r;
+	char* dummy;
+	char* queuedWalk;
+	int k;
+
+	s = 0;
+	r = 0;
+	sprintf(buf, "sp_%i", *(int*) (command + 0x10));
+	character = (char*) ch_FindCharacterByName(buf);
+	if (character == 0) {
+		return 1;
+	}
+	if (*(int*) (command + 0x18) != -1) {
+		s = (char*) gm_FindRecordById(*(int*) (command + 0x18));
+	}
+	else {
+		r = (char*) gm_SearchTable67(*(int*) (command + 0x14));
+	}
+	saved = d3_CurrentContextIndex;
+	if (*(int*) (command + 0x18) != -1) {
+		k = init_EnsureObjektSceneContext(s);
+	}
+	else if (*(int*) (command + 0x14) != -1) {
+		k = init_AllocateGebaeudeSceneSlot(r);
+	}
+	else {
+		k = 0;
+	}
+	if (k == -1) {
+		return 2;
+	}
+	if (ch_SceneBusyTable[k * CHR_DUMMY_SCENE_STRIDE] != 0) {
+		return 3;
+	}
+	if (command[0x1c] != 0) {
+		d3_SelectSceneContext(k, 1);
+		dummy = d3_FindSceneObject(0, 0x160, 0, command + 0x1c);
+		d3_SelectSceneContext(saved, 1);
+		if (dummy == 0) {
+			return 4;
+		}
+		ch_QueueStandUpAnimation(character, "sitzend/aufstehen");
+		queuedWalk = ch_QueueWalkToDummy(character, dummy);
+		if (queuedWalk != 0) {
+			strcpy(queuedWalk + 0x70, "cm_ExChrWalkToDummy");
+		}
+	}
+	else {
+		ch_QueueStandUpAnimation(character, "sitzend/aufstehen");
+		ch_CreateAction(character, 0x39, k);
+	}
+	if (result != 0) {
+		result[0] = 1;
+		result[1] = 0;
+		*(int*) (result + 6) = 0;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c99b0 */
+/* ADDRESS: GOLDTL 0x004ca560 */
+/* ADDRESS: GOLDDETL 0x004b7d40 */
+/* ADDRESS: GOLDDE 0x004c99b0 */
+int cm_ExChrGotoSceneObject(char* x, char* out)
+{
+	char buf[0x80];
+	char* o;
+	int id;
+	BUILDING_RECORD* s;
+	OBJECT_INSTANCE* d;
+	char* r;
+	char* t;
+	char* m;
+	int k;
+	int dk;
+	int saved;
+
+	s = 0;
+	d = 0;
+	id = -1;
+	sprintf(buf, "sp_%i", *(int*) (x + 0x10));
+	o = (char*) ch_FindCharacterByName(buf);
+	if (o == 0) {
+		return 1;
+	}
+	if (*(int*) (x + 0x14) != -1) {
+		s = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (x + 0x14));
+		if (s == 0) {
+			return 2;
+		}
+	}
+	if (*(int*) (x + 0x18) != -1) {
+		d = (OBJECT_INSTANCE*) gm_QueryEntities(s->object_list_head.s32, 1, 1, *(int*) (x + 0x18));
+		if (d == 0) {
+			return 3;
+		}
+	}
+	if (d != 0 && d->type.s16 != 0xfd) {
+		k = init_EnsureObjektSceneContext((char*) d);
+	}
+	else if (s != 0 && gm_CheckEntityType((char*) s) != 0) {
+		k = init_AllocateGebaeudeSceneSlot((char*) s);
+		d = (OBJECT_INSTANCE*) gm_QueryEntities(s->object_list_head.s32, 1, 0, 0xfd);
+	}
+	else {
+		k = 0;
+	}
+	if (k >= 0) {
+		dk = -1;
+		if (d != 0) {
+			dk = d->entity_id.s32;
+		}
+		if (s != 0) {
+			id = s->entity_id.s32;
+		}
+		if (k != 0) {
+			t = (char*) gm_LookupEntityRecordById(*(int*) (x + 0x10));
+			if (t != 0) {
+				d3_UpdateEntityTextureVariant(t);
+			}
+		}
+		ch_CreateAction(o, 0x38, 0);
+		if (k != 0) {
+			r = ch_CreateAction(o, 0x33, k, id, dk);
+			if (r != 0) {
+				strcpy(r + 0xf0, x + 0x1c);
+			}
+		}
+		else if (s->scene_object.s32 != 0) {
+			r = ch_CreateAction(o, 0x33, 0, -1, -1);
+			if (r != 0) {
+				saved = d3_CurrentContextIndex;
+				d3_SelectSceneContext(0, 1);
+				m = d3_FindSceneObject((char*) s->scene_object.s32, 0x100, 0, x + 0x1c);
+				if (m != 0) {
+					d3_TransformPoint(m, m + 0x4c, r + 0x180);
+					r[0x17c] = 1;
+				}
+				else {
+					strcpy(r + 0xf0, x + 0x1c);
+				}
+				d3_SelectSceneContext(saved, 1);
+			}
+		}
+		ch_CreateAction(o, 0x38, 1);
+	}
+	if (out != 0) {
+		out[0] = 2;
+		out[1] = 0;
+		*(int*) (out + 6) = 0;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c9c10 */
+/* ADDRESS: GOLDTL 0x004ca7c0 */
+/* ADDRESS: GOLDDETL 0x004b7fa0 */
+/* ADDRESS: GOLDDE 0x004c9c10 */
+int cm_ExCancelCharacterActions(CM_CANCEL_CHARACTER_ACTIONS_CMD* command, char* result)
+{
+	char buf[0x80];
+	char* character;
+
+	sprintf(buf, "sp_%i", command->character_id);
+	character = (char*) ch_FindCharacterByName(buf);
+	if (character == 0) {
+		return 2;
+	}
+	ch_CancelActionQueue(character);
+	if (result != 0) {
+		result[0] = 2;
+		result[1] = 0;
+		*(int*) (result + 6) = 0;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c9c80 */
+/* ADDRESS: GOLDTL 0x004ca830 */
+/* ADDRESS: GOLDDETL 0x004b8010 */
+/* ADDRESS: GOLDDE 0x004c9c80 */
+int cm_SetCharacterPosition(char* packet, char* result)
+{
+	char character_name[0x80];
+	char* character;
+
+	sprintf(character_name, "sp_%i", *(int*) (packet + 0x10));
+	character = (char*) ch_FindCharacterByName(character_name);
+	if (character == 0) {
+		return 1;
+	}
+	ch_SetPosition(character, (float*) (packet + 0x14), 1);
+	if (result != 0) {
+		result[0] = 2;
+		result[1] = 0;
+		*(int*) (result + 6) = 0;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c9d00 */
+/* ADDRESS: GOLDTL 0x004ca8b0 */
+/* ADDRESS: GOLDDETL 0x004b8090 */
+/* ADDRESS: GOLDDE 0x004c9d00 */
+int cm_ExCreateAction0x38(char* x, char* out)
+{
+	char buf[0x80];
+	char* o;
+
+	sprintf(buf, "sp_%i", *(int*) (x + 0x10));
+	o = (char*) ch_FindCharacterByName(buf);
+	if (o == 0) {
+		return 1;
+	}
+	ch_CreateAction(o, 0x38, *(int*) (x + 0x14));
+	if (out != 0) {
+		out[0] = 2;
+		out[1] = 0;
+		*(int*) (out + 6) = 0;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c9d80 */
+/* ADDRESS: GOLDTL 0x004ca930 */
+/* ADDRESS: GOLDDETL 0x004b8110 */
+/* ADDRESS: GOLDDE 0x004c9d80 */
+int cm_ExSpawnBuildingCharacter(char* params, char* out)
+{
+	char* result;
+
+	result =
+		init_SpawnBuildingCharacter(*(int*) (params + 0x10), *(int*) (params + 0x14), *(int*) (params + 0x18), 0, 0);
+	if (result == 0) {
+		return 1;
+	}
+	if (out != 0) {
+		out[0] = 2;
+		out[1] = 7;
+		*(char**) (out + 6) = result;
+	}
+	return 0;
+}
+
+#pragma pack(push, 1)
+/* SIZE 0xb, block copied to a record at +0xf0 */
+typedef struct {
+	int a;
+	int b;
+	short c;
+	char d;
+} TLBLK11;
+#pragma pack(pop)
+/* 18-byte block copied to record at +0xf0. */
+typedef struct {
+	int a;
+	int b;
+	int c;
+	int d;
+	short e;
+} TLBLK18;
+#if defined(REBREW_GOLD)
+extern char* lpObjektePROT;
+#endif
+#if defined(REBREW_GOLD)
+#define PATHGRID_STRIDE 248
+#else
+#define PATHGRID_STRIDE 247
+#endif
+/* ADDRESS: GOLDTL 0x004ca970 */
+/* ADDRESS: GOLDDETL 0x004b8150 */
+/* ADDRESS: GOLDDE 0x004c9dc0 */
+int cm_ExChrGotoBuilding(char* e, char* out)
+{
+	BUILDING_RECORD* C;
+	int row;
+	int col;
+	float height;
+	BUILDING_RECORD* B;
+	float pos[4];
+	int saved;
+	BUILDING_RECORD* A;
+	char buf[0x80];
+	char buf2[0x80];
+	char* o;
+	char* u;
+	OBJECT_INSTANCE* q;
+	char* r;
+	char* m;
+	char* name;
+	int k;
+
+	C = 0;
+	u = 0;
+	/* The original's code shows that the compiler removed a loop somewhere in this function; what it did is unknown. */
+	for (k = 0; k < 1; k++) {
+	}
+	sprintf(buf2, "sp_%i", *(int*) (e + 0x10));
+	o = (char*) ch_FindCharacterByName(buf2);
+	if (o == 0) {
+		return 1;
+	}
+	A = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
+	if (*(int*) (e + 0x14) != -1) {
+		B = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0x14));
+		if (B == 0) {
+			return 1;
+		}
+	}
+	else {
+		B = A;
+	}
+	if (((CH_CHARACTER_RECORD*) o)->f_2c != -1) {
+		C = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((CH_CHARACTER_RECORD*) o)->f_2c);
+	}
+
+	saved = d3_CurrentContextIndex;
+	if (C != 0 && gm_CheckEntityType((char*) C) != 0) {
+		k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->f_88);
+		d3_SelectSceneContext(k, 1);
+		if (k < 0) {
+			goto end;
+		}
+		if (((CH_CHARACTER_RECORD*) o)->f_30 != -1) {
+			q = (OBJECT_INSTANCE*) gm_QueryEntities(C->object_list_head.s32, 1, 1, ((CH_CHARACTER_RECORD*) o)->f_30);
+			if (q != 0 && q->type.u16 != 0xfd) {
+				name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
+				sprintf(buf, "dummy_gate_ob_%s", strupr(name + 1));
+				q = (OBJECT_INSTANCE*) gm_QueryEntities(C->object_list_head.s32, 1, 0, 0xfd);
+				k = init_AllocateGebaeudeSceneSlot((char*) C);
+				if (k >= 0 && q != 0) {
+					ch_QueueStandUpAnimation(o, "sitzend/aufstehen");
+					r = ch_UseGate(o, buf, "dummy_gate_ob_AUSSEN_RAUM", k, C->entity_id.s32, q->entity_id.s32);
+					if (r != 0) {
+						name = e + 0x3d;
+						m = r + 0x70;
+						while ((*m++ = *name++) != 0) {
+						}
+					}
+				}
+			}
+		}
+
+		if (B->entity_id.s32 != C->entity_id.s32) {
+			k = init_AllocateGebaeudeSceneSlot((char*) C);
+			if (k < 0) {
+				goto end;
+			}
+			d3_SelectSceneContext(k, 1);
+			u = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY");
+			if (u != 0) {
+				m = *(char**) (tp_ch_PathGrid + k * PATHGRID_STRIDE * 4);
+				d3_TransformPoint(u, u + 0x4c, (char*) pos);
+				if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
+					r = ch_CreateAction(o, 0x2d, col, row, k);
+					if (r != 0) {
+						strcpy(r + 0x70, e + 0x3d);
+					}
+				}
+			}
+
+			ch_CreateAction(o, 0x38, 0);
+			r = ch_CreateAction(o, 0x33, 0, -1, -1);
+			ch_CreateAction(o, 0x38, 1);
+			if (r == 0) {
+				d3_SelectSceneContext(saved, 1);
+				return 1;
+			}
+			strcpy(r + 0x70, e + 0x3d);
+			if (C->scene_object.s32 != 0) {
+				d3_SelectSceneContext(0, 1);
+				u = d3_FindSceneObject((char*) C->scene_object.s32, 0x100, 0, "dummy_TUER");
+				if (u == 0) {
+					u = d3_FindSceneObjectByPtrOrName(B->scene_object.p, 0x100, 0, "dummy_TUER");
+				}
+				if (u != 0) {
+					d3_TransformPoint(u, u + 0x4c, (char*) pos);
+				}
+				else {
+					d3_TransformPoint(C->scene_object.p, C->scene_object.p + 0x4c, (char*) pos);
+				}
+				*(float*) (r + 0x180) = pos[0];
+				*(float*) (r + 0x184) = pos[1];
+				*(float*) (r + 0x188) = pos[2];
+				r[0x17c] = 1;
+			}
+		}
+	}
+	else {
+		if (((CH_CHARACTER_RECORD*) o)->f_2c != A->entity_id.s32 && ((CH_CHARACTER_RECORD*) o)->f_2c != -1) {
+			k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->f_88);
+			if (k < 0) {
+				goto end;
+			}
+			d3_SelectSceneContext(k, 1);
+			ch_QueueStandUpAnimation(o, "sitzend/aufstehen");
+			u = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG");
+			if (u != 0) {
+				m = *(char**) (tp_ch_PathGrid + k * PATHGRID_STRIDE * 4);
+				d3_TransformPoint(u, u + 0x4c, (char*) pos);
+				if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
+					r = ch_CreateAction(o, 0x2d, col, row, k);
+					if (r != 0) {
+						name = e + 0x3d;
+						m = r + 0x70;
+						while ((*m++ = *name++) != 0) {
+						}
+					}
+				}
+			}
+
+			ch_CreateAction(o, 0x38, 0);
+			r = ch_CreateAction(o, 0x33, 0, -1, -1);
+			ch_CreateAction(o, 0x38, 1);
+			if (r != 0) {
+				name = e + 0x3d;
+				m = r + 0x70;
+				while ((*m++ = *name++) != 0) {
+				}
+				strcpy(r + 0xf0, "dummy_TUER");
+				if (C != 0) {
+					u = d3_FindSceneObject((char*) C->scene_object.s32, 0x100, 0, "dummy_TUER");
+					if (u != 0) {
+						d3_TransformPoint(u, u + 0x4c, (char*) pos);
+					}
+					else if (C->scene_object.s32 != 0) {
+						d3_TransformPoint(C->scene_object.p, C->scene_object.p + 0x4c, (char*) pos);
+					}
+					else {
+						ReportMessage("cm_ExChrGotoBuilding(): start->D3Object is NULL!");
+					}
+					r[0x17c] = 1;
+					*(float*) (r + 0x180) = pos[0];
+					*(float*) (r + 0x184) = pos[1];
+					*(float*) (r + 0x188) = pos[2];
+				}
+			}
+		}
+	}
+
+	if (gm_CheckEntityType((char*) B) == 0) {
+		d3_SelectSceneContext(0, 1);
+		if (e[0x1d]) {
+			u = d3_FindSceneObject(0, 0x100, 0, e + 0x1d);
+		}
+		else if (B->scene_object.s32 != 0) {
+			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0) {
+				u = he_PickRandomTransporterDummy(B->scene_object.p);
+			}
+			else {
+				u = d3_FindSceneObject((char*) B->scene_object.s32, 0x100, 0, "dummy_TUER");
+				if (u == 0) {
+					u = d3_FindSceneObjectByPtrOrName(B->scene_object.p, 0x100, 0, "dummy_TUER");
+				}
+			}
+			if (u == 0) {
+				u = B->scene_object.p;
+			}
+		}
+		if (u != 0) {
+			m = *(char**) tp_ch_PathGrid;
+			d3_TransformPoint(u, u + 0x4c, (char*) pos);
+			if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
+				r = ch_CreateAction(o, 0x2d, col, row, 0);
+				if (r != 0) {
+					strcpy(r + 0x70, e + 0x3d);
+				}
+			}
+		}
+
+		if (e[0x1c] != 0) {
+			goto saved_exit;
+		}
+		if (*(int*) (e + 0x18) != -1) {
+			k = init_EnsureObjektSceneContext(
+				(char*) gm_QueryEntities(B->object_list_head.s32, 1, 1, *(int*) (e + 0x18))
+			);
+		}
+		else {
+			k = 0;
+		}
+		if (k >= 0) {
+			if (*(int*) (e + 0x18) == -1) {
+				ReportMessage("cm_ExChrGotoBuilding(): invalid room-id (cm_ID_NONE)");
+			}
+			else if ((char*) gm_QueryEntities(B->object_list_head.s32, 1, 1, *(int*) (e + 0x18)) == 0) {
+				ReportMessage("cm_ExChrGotoBuilding(): invalid room-id (raum==NULL)");
+			}
+			ch_CreateAction(o, 0x38, 0);
+			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, *(int*) (e + 0x18));
+			if (r != 0) {
+				strcpy(r + 0x70, e + 0x3d);
+			}
+			ch_CreateAction(o, 0x38, 1);
+		}
+		else {
+			ReportMessage("cm_ExChrGotoBuilding(): Could not find universe...");
+		}
+		r = ch_CreateAction(o, 0x39, k);
+		if (r != 0) {
+			strcpy(r + 0x70, e + 0x3d);
+		}
+	}
+	else {
+		if (B->entity_id.s32 != ((CH_CHARACTER_RECORD*) o)->f_2c) {
+			d3_SelectSceneContext(0, 1);
+			u = d3_FindSceneObject((char*) B->scene_object.s32, 0x100, 0, "dummy_TUER");
+			if (u == 0) {
+				u = d3_FindSceneObjectByPtrOrName(B->scene_object.p, 0x100, 0, "dummy_TUER");
+			}
+			if (u != 0) {
+				m = *(char**) tp_ch_PathGrid;
+				d3_TransformPoint(u, u + 0x4c, (char*) pos);
+				if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
+					r = ch_CreateAction(o, 0x2d, col, row, 0);
+					if (r != 0) {
+						strcpy(r + 0x70, e + 0x3d);
+					}
+				}
+			}
+		}
+		if (e[0x1c] != 0) {
+			goto saved_exit;
+		}
+
+		q = (OBJECT_INSTANCE*) gm_QueryEntities(B->object_list_head.s32, 1, 1, *(int*) (e + 0x18));
+		if (q == 0) {
+			q = (OBJECT_INSTANCE*) gm_QueryEntities(B->object_list_head.s32, 1, 0, 0xfd);
+		}
+		if (q == 0) {
+			k = init_AllocateGebaeudeSceneSlot((char*) B);
+			if (k < 0) {
+				goto saved_exit;
+			}
+			ch_CreateAction(o, 0x38, 0);
+			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, -1);
+			if (r != 0) {
+				strcpy(r + 0x70, e + 0x3d);
+				strcpy(r + 0xf0, "dummy_TRANSPORTER");
+			}
+			ch_CreateAction(o, 0x38, 1);
+		}
+		else if (q->type.u16 == 0xfd) {
+			if (B->entity_id.s32 == ((CH_CHARACTER_RECORD*) o)->f_2c) {
+				goto saved_exit;
+			}
+			k = init_AllocateGebaeudeSceneSlot((char*) B);
+			if (k < 0) {
+				goto end;
+			}
+			ch_CreateAction(o, 0x38, 0);
+			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, q->entity_id.s32);
+			if (r != 0) {
+				strcpy(r + 0x70, e + 0x3d);
+				strcpy(r + 0xf0, "dummy_TRANSPORTER_ENTRY");
+			}
+			ch_CreateAction(o, 0x38, 1);
+			d3_SelectSceneContext(k, 1);
+			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0) {
+				u = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER");
+			}
+			else {
+				u = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG");
+			}
+			if (u == 0) {
+				goto saved_exit;
+			}
+			m = *(char**) (tp_ch_PathGrid + k * PATHGRID_STRIDE * 4);
+			d3_TransformPoint(u, u + 0x4c, (char*) pos);
+			if (d3sm_3D2SuperMap((float*) m, pos, &col, &row, &height) != 0) {
+				r = ch_CreateAction(o, 0x2d, col, row, k);
+				if (r != 0) {
+					strcpy(r + 0x70, e + 0x3d);
+				}
+			}
+		}
+		else {
+			k = init_EnsureObjektSceneContext((char*) q);
+			name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
+			sprintf(buf, "dummy_gate_ob_%s", strupr(name + 1));
+			if (C != 0) {
+				r = ch_UseGate(o, "dummy_EINGANG", buf, k, C->entity_id.s32, q->entity_id.s32);
+				if (r != 0) {
+					strcpy(r + 0x70, e + 0x3d);
+				}
+			}
+		}
+	}
+
+saved_exit:
+	d3_SelectSceneContext(saved, 1);
+	if (out != 0) {
+		out[0] = 1;
+		out[1] = 7;
+		*(char**) (out + 6) = o;
+	}
+end:
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004ca8a0 */
+/* ADDRESS: GOLDTL 0x004cb450 */
+/* ADDRESS: GOLDDETL 0x004b8c30 */
+/* ADDRESS: GOLDDE 0x004ca8a0 */
+int cm_ExUseGate(char* command, char* result)
+{
+	char source_gate_name[0x80];
+	char character_lookup_name[0x80];
+	char destination_gate_name[0x80];
+	char* character;
+	BUILDING_RECORD* building;
+	OBJECT_INSTANCE* destination_gate_object;
+	OBJECT_INSTANCE* source_gate_object;
+	char* prototype_record;
+	int source_gate_entity_id;
+	int destination_scene_index;
+	sprintf(character_lookup_name, "sp_%i", *(int*) (command + 0x10));
+	character = (char*) ch_FindCharacterByName(character_lookup_name);
+	if (!character) {
+		return 1;
+	}
+	building = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (command + 0x14));
+	destination_gate_object =
+		(OBJECT_INSTANCE*) gm_QueryEntities(building->object_list_head.s32, 1, 1, *(int*) (command + 0x18));
+	source_gate_entity_id = ((CH_CHARACTER_RECORD*) character)->f_30;
+	if (source_gate_entity_id != -1) {
+		source_gate_object =
+			(OBJECT_INSTANCE*) gm_QueryEntities(building->object_list_head.s32, 1, 1, source_gate_entity_id);
+	}
+	else {
+		source_gate_object = (OBJECT_INSTANCE*) gm_QueryEntities(building->object_list_head.s32, 1, 0, 0xfd);
+	}
+	if (destination_gate_object->type.u16 == 0xfd) {
+		destination_scene_index = init_AllocateGebaeudeSceneSlot((char*) building);
+		sprintf(destination_gate_name, "dummy_gate_ob_AUSSEN_RAUM");
+	}
+	else {
+		prototype_record = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[destination_gate_object->type.u16];
+		destination_scene_index = init_EnsureObjektSceneContext((char*) destination_gate_object);
+		sprintf(destination_gate_name, "dummy_gate_ob_%s", strupr(prototype_record + 1));
+	}
+	prototype_record = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[source_gate_object->type.u16];
+	sprintf(source_gate_name, "dummy_gate_ob_%s", strupr(prototype_record + 1));
+	if (destination_scene_index >= 0) {
+		ch_UseGate(
+			character,
+			source_gate_name,
+			destination_gate_name,
+			destination_scene_index,
+			building->entity_id.s32,
+			destination_gate_object->entity_id.s32
+		);
+	}
+	if (result) {
+		result[0] = 2;
+		result[1] = 0;
+		*(int*) (result + 6) = 0;
 	}
 	return 0;
 }

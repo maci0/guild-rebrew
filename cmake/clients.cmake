@@ -101,7 +101,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
     src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
-    src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
+    src/Develop/DieGildeAddOn/command/cm_ExReplaceCharacterModel.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
     src/Develop/Units/d3/d3_ReloadTextureSurfaces.c)
   # Keep the shared scene reader before the shadow map builder in Gold.
