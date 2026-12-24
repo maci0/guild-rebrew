@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { enclosingFunction, foldedPaths, mapInFunction, mergeRows, moveLine, movePaths, moveRefs, parseDiff, renamedPaths } from "../src/refs";
+import { enclosingFunction, foldedPaths, git, mapInFunction, mergeRows, moveLine, movePaths, moveRefs, parseDiff, renamedPaths } from "../src/refs";
 
 const changes = parseDiff(
   [
@@ -110,6 +110,13 @@ test("a line rewritten in the moved function is not relocated", () => {
   const newText = ["int f(int a)", "{", "\treturn a * 2;", "}"].join("\n");
   expect(mapInFunction(oldText, 1, newText, 1, 3)).toBeUndefined();
   expect(mapInFunction(oldText, 1, newText, 1, 2)).toBe(2);
+});
+
+test("a function that is gone from the tree has no hits, other git errors stop", () => {
+  const file = "tools/fsm-atlas/package.json";
+  expect(git("grep", "-n", "no such text", "HEAD", "--", file)).toBe("");
+  expect(git("grep", "-c", "fsm-atlas", "HEAD", "--", file)).not.toBe("");
+  expect(() => git("grep", "-n", "text", "no-such-revision", "--", file)).toThrow("git grep");
 });
 
 test("a deleted file follows its functions to the file that took most of them", () => {
