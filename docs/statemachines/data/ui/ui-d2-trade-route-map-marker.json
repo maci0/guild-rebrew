@@ -9,7 +9,6 @@
   "stateVar": "d2_Controls[marker].value_03c",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c",
       "function": "d2_UpdateRouteMapControlStates",
       "module": "GOLDTL",
       "va": "0x004bfca0",
@@ -59,7 +58,7 @@
       "event": "frame",
       "guard": "picked || on_route",
       "doc": "The building was picked or became a stop, so its marker lights up.",
-      "src": "d2_UpdateRouteMapControlStates.c:63"
+      "src": "d2_UpdateRouteMapControlStates:40"
     },
     {
       "from": "lit",
@@ -67,14 +66,14 @@
       "event": "frame",
       "guard": "!picked && !on_route",
       "doc": "The stop was removed or another building was picked, so the marker goes back to normal.",
-      "src": "d2_UpdateRouteMapControlStates.c:38"
+      "src": "d2_UpdateRouteMapControlStates:15"
     },
     {
       "from": "lit",
       "to": "lit",
       "event": "frame",
       "doc": "The building is still picked or a stop of the route, so its marker stays lit.",
-      "src": "d2_UpdateRouteMapControlStates.c:47"
+      "src": "d2_UpdateRouteMapControlStates:24"
     },
     {
       "from": "plain",
@@ -82,7 +81,7 @@
       "event": "frame",
       "guard": "!picked && !on_route",
       "doc": "The building is neither picked nor a stop of the route, so its marker stays plain.",
-      "src": "d2_UpdateRouteMapControlStates.c:38"
+      "src": "d2_UpdateRouteMapControlStates:15"
     }
   ],
   "notes": [

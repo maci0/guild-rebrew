@@ -8,7 +8,6 @@
   "summary": "Privilege action that embezzles a random share of the office income. An AI actor pays 4 action points and gets the money directly. A player actor (type byte 6) gets a confirmation form and, after accepting, waits for the command and sees the amount.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunUnterschlagungDialog.c",
       "function": "d2_RunUnterschlagungDialog",
       "module": "GOLDTL",
       "va": "0x005d6c50",

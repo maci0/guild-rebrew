@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunAmtsbewerbung",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunAmtsbewerbung.c",
       "module": "GOLDTL",
       "va": "0x00497000",
       "basis": "source"
@@ -90,7 +89,7 @@
       ],
       "returns": "0x0a",
       "doc": "The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as an executed application.",
-      "src": "ai_RunAmtsbewerbung.c:14"
+      "src": "ai_RunAmtsbewerbung:6"
     },
     {
       "from": "*",
@@ -105,7 +104,7 @@
       ],
       "returns": "0x0a",
       "doc": "The assign office command is queued for the server.",
-      "src": "ai_RunAmtsbewerbung.c:14"
+      "src": "ai_RunAmtsbewerbung:6"
     },
     {
       "from": "*",
@@ -116,7 +115,7 @@
       ],
       "returns": "0",
       "doc": "Not an application order, or the queued command got status slot 0, which the routine cannot tell apart from failure.",
-      "src": "ai_RunAmtsbewerbung.c:11"
+      "src": "ai_RunAmtsbewerbung:3"
     }
   ],
   "notes": [

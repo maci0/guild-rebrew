@@ -1,590 +1,590 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/AttachAnim.c",
+    "functions": ["AttachAnim"],
     "verdict": "machine",
     "machine": "script-attach-anim-wait"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/AttachAnimLooped.c",
+    "functions": ["AttachAnimLooped"],
     "verdict": "part-of",
     "machine": "script-attach-anim-wait",
     "reason": "Same wait protocol as AttachAnim with other animation options; differences are in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/RunBidirectionalPathSearch.c",
+    "functions": ["RunBidirectionalPathSearch"],
     "verdict": "machine",
     "machine": "grid-path-search"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c",
+    "functions": ["RunForwardPathSearch"],
     "verdict": "part-of",
     "machine": "grid-path-search",
     "reason": "Forward only variant of the same search; described in the notes."
   },
   {
-    "file": "src/Develop/Units/d3/UpdateSceneLighting.c",
+    "functions": ["UpdateSceneLighting"],
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
     "reason": "Holds d3_SceneRenderLock one level up while d3_UpdateFloorLighting runs, the same nesting as d3_UpdateObjectLighting in the machine, so a d3_RenderScene call meanwhile finds the lock taken. Native GOLDTL 0x00450a00 checked: inc 0x6b86d4, call, dec 0x6b86d4. The d3_LightingUpdatePending branch is REBREW_GOLD only and has no Gold address; GOLD uses GOLD.d3_UpdateSceneLighting.c (d3-gold-scene-lighting-update)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c",
+    "functions": ["gm_AdjustProductionShare"],
     "verdict": "machine",
     "machine": "production-share-adjust"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceDiceStage.c",
+    "functions": ["gm_AdvanceDiceStage"],
     "verdict": "part-of",
     "machine": "dice-game-player-stage",
     "reason": "Writes the stage slot that gm_ExecuteDiceStage validated."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c",
+    "functions": ["gm_AdvanceGameClock"],
     "verdict": "machine",
     "machine": "game-clock-advance"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceHistoricalEntry.c",
+    "functions": ["gm_AdvanceHistoricalEntry"],
     "verdict": "machine",
     "machine": "historical-entry-cursor"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceRoundCounters.c",
+    "functions": ["gm_AdvanceRoundCounters"],
     "verdict": "machine",
     "machine": "round-counters-advance"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceRulerHistoricalEntry.c",
+    "functions": ["gm_AdvanceRulerHistoricalEntry"],
     "verdict": "part-of",
     "machine": "historical-entry-cursor",
     "reason": "Same cursor code on the ruler list."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c",
+    "functions": ["gm_AdvanceTitle"],
     "verdict": "machine",
     "machine": "title-rank-advance"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyFaithLaw.c",
+    "functions": ["gm_ApplyFaithLaw"],
     "verdict": "machine",
     "machine": "faith-law-tick"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
+    "functions": ["gm_BeginPlayerTurn"],
     "verdict": "machine",
     "machine": "player-turn-begin",
     "reason": "Primary source of player-turn-begin. Also a source of action-daily-routine-worker-flags."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_BindBuildingSceneObjects.c",
+    "functions": ["gm_BindBuildingSceneObjects"],
     "verdict": "part-of",
     "machine": "gm-gebaeude-lifecycle",
     "reason": "Scene load path that allocates and binds building records."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcArtilleryVolleyCost.c",
+    "functions": ["gm_CalcArtilleryVolleyCost"],
     "verdict": "stateless",
     "reason": "Computes the ammunition need of a volley from table values and its three arguments. No writes outside locals."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcCombatStrength.c",
+    "functions": ["gm_CalcCombatStrength"],
     "verdict": "lookup",
     "reason": "Returns a strength figure computed from fields of one entity record."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c",
+    "functions": ["gm_ChangeBuildingRoom"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
     "reason": "Sets the current room of the visited building and asks the room loop of gebaeude-visit to close and reload. Also a source of d3-camera-edge-preset-view: it resets both view indices to 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c",
+    "functions": ["gm_CheckMissionCondition"],
     "verdict": "machine",
     "machine": "mission-condition-check"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CheckStraftatCategoryClass.c",
+    "functions": ["gm_CheckStraftatCategoryClass"],
     "verdict": "lookup",
     "reason": "Switch that returns 1 only for class 1 with a category nibble below 3; every other case returns 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ComputeCannonShot.c",
+    "functions": ["gm_ComputeCannonShot"],
     "verdict": "machine",
     "machine": "cannon-shot-solution"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_DamageRandomBuilding.c",
+    "functions": ["gm_DamageRandomBuilding"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of turn event 0x31."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_DispatchBekehrenAction.c",
+    "functions": ["gm_DispatchBekehrenAction"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_DispatchCourtTrialAction.c",
+    "functions": ["gm_DispatchCourtTrialAction"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugActionKeys.c",
+    "functions": ["gm_DispatchDebugActionKeys"],
     "verdict": "machine",
     "machine": "debug-action-keys"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c",
+    "functions": ["gm_DispatchDebugMode"],
     "verdict": "machine",
     "machine": "debug-key-mode"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugSubsystemKeys.c",
+    "functions": ["gm_DispatchDebugSubsystemKeys"],
     "verdict": "machine",
     "machine": "debug-subsystem-toggles"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_DispatchVerhoerAction.c",
+    "functions": ["gm_DispatchVerhoerAction"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_EvaluateCardGameBoard.c",
+    "functions": ["gm_EvaluateCardGameBoard"],
     "verdict": "machine",
     "machine": "card-game-ai-hand-rating"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_EvaluateCardHand.c",
+    "functions": ["gm_EvaluateCardHand"],
     "verdict": "lookup",
     "reason": "Classifies the cards of the 6x4 grid gm_CardGameSlots whose field equals the value argument (pairs, rows and columns of five) into a hand class 0 to 8 and returns the group positions. Read only."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ExecuteDiceStage.c",
+    "functions": ["gm_ExecuteDiceStage"],
     "verdict": "machine",
     "machine": "dice-game-player-stage"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FindCardRankGroup.c",
+    "functions": ["ai_EvaluateCardGameFold", "gm_FindCardRankGroup"],
     "verdict": "machine",
     "machine": "card-game-ai-fold",
     "reason": "The file also holds ai_EvaluateCardGameFold, the main source of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c",
+    "functions": ["gm_FindEntityCandidatesInRange"],
     "verdict": "stateless",
     "reason": "Random search over the entity table with a favor range filter. Its counters are locals."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FindFilteredEntity.c",
+    "functions": ["gm_FindFilteredEntity"],
     "verdict": "stateless",
     "reason": "Random search over the entity table with a filter mask. Its counters are locals."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FindSimilarEntities.c",
+    "functions": ["gm_FindSimilarEntities"],
     "verdict": "stateless",
     "reason": "Random search for entities similar to a given one. Its counters are locals."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c",
+    "functions": ["gm_FormatEntityTitleAndName"],
     "verdict": "lookup",
     "reason": "Text formatter: GOLDTL and GOLDDETL twin of gm_FormatEntityTitleAndName with the same nine modes. Native GOLDTL 0x00517c00 checked: no global writes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FormatLawName.c",
+    "functions": ["gm_FormatLawName"],
     "verdict": "lookup",
     "reason": "Text formatter: writes the name of a law into a buffer."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c",
+    "functions": ["gm_HandleAbbitte"],
     "verdict": "machine",
     "machine": "abbitte-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleAbbittePrivilege.c",
+    "functions": ["gm_HandleAbbittePrivilege"],
     "verdict": "machine",
     "machine": "privilege-request",
-    "reason": "Reference handler: the line numbers of the machine cite this file."
+    "reason": "Reference handler: the references of the machine cite this function."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleAbsetzenPrivilege.c",
+    "functions": ["gm_HandleAbsetzenPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c",
+    "functions": ["gm_HandleAllianceCommand"],
     "verdict": "machine",
     "machine": "alliance-command-dispatch"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleBaumeisterPrivilege.c",
+    "functions": ["gm_HandleBaumeisterPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c",
+    "functions": ["gm_HandleBecircen"],
     "verdict": "machine",
     "machine": "becircen-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleBecircenPrivilege.c",
+    "functions": ["gm_HandleBecircenPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c",
+    "functions": ["gm_HandleBekehren"],
     "verdict": "machine",
     "machine": "bekehren-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleBuergermeisterPrivilege.c",
+    "functions": ["gm_HandleBuergermeisterPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleBuildingFireEvent.c",
+    "functions": ["gm_HandleBuildingFireEvent"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c",
+    "functions": ["gm_HandleCannonAimInput"],
     "verdict": "machine",
     "machine": "cannon-aim-input"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleChooseProfessionCommand.c",
+    "functions": ["gm_HandleChooseProfessionCommand"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c",
+    "functions": ["gm_HandleCourtshipCommand"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler of slot 0, read from GoldTL 0x004f7210; described in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleDebitPercentMsg.c",
+    "functions": ["gm_HandleDebitPercentMsg"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c",
+    "functions": ["gm_HandleDrainTargetAP"],
     "verdict": "machine",
     "machine": "drain-target-ap-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetApPrivilege.c",
+    "functions": ["gm_HandleDrainTargetApPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleDrainWorkerHealthMsg.c",
+    "functions": ["gm_HandleDrainWorkerHealthMsg"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "First of the handlers the machine covers."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleDuelChallengeCommand.c",
+    "functions": ["gm_HandleDuelChallengeCommand"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg0c.c",
+    "functions": ["gm_HandleEntityMsg0c"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg17.c",
+    "functions": ["gm_HandleEntityMsg17"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg18.c",
+    "functions": ["gm_HandleEntityMsg18"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg26.c",
+    "functions": ["gm_HandleEntityMsg26"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg38.c",
+    "functions": ["gm_HandleEntityMsg38"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c",
+    "functions": ["gm_HandleFriedenStiften"],
     "verdict": "machine",
     "machine": "frieden-stiften-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiftenPrivilege.c",
+    "functions": ["gm_HandleFriedenStiftenPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c",
+    "functions": ["gm_HandleGegenspionage"],
     "verdict": "machine",
     "machine": "gegenspionage-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionagePrivilege.c",
+    "functions": ["gm_HandleGegenspionagePrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleHausbau.c",
+    "functions": ["gm_HandleHausbau"],
     "verdict": "machine",
     "machine": "hausbau-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleHighRolePrivilege.c",
+    "functions": ["gm_HandleHighRolePrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleImperialRankPrivilege.c",
+    "functions": ["gm_HandleImperialRankPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleIntimidationPrivilege.c",
+    "functions": ["gm_HandleIntimidationPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterPrivilege.c",
+    "functions": ["gm_HandleKerkermeisterPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterSecondaryPrivilege.c",
+    "functions": ["gm_HandleKerkermeisterSecondaryPrivilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleLeisureBuildingStockEvent.c",
+    "functions": ["gm_HandleLeisureBuildingStockEvent"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleLoanCapRank6Privilege.c",
+    "functions": ["gm_HandleLoanCapRank6Privilege"],
     "verdict": "part-of",
     "machine": "privilege-request",
     "reason": "Privilege handler variant of the shared request protocol; its test, tooltip and action are listed in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleLocalTransportTheft.c",
+    "functions": ["gm_HandleLocalTransportTheft"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c",
+    "functions": ["gm_HandleLoesegeld"],
     "verdict": "machine",
     "machine": "loesegeld-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleLostLongDistanceTransport.c",
+    "functions": ["gm_HandleLostLongDistanceTransport"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg00DebitWealth.c",
+    "functions": ["gm_HandleMsg00DebitWealth"],
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "First of the handlers the machine covers."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg01DebitWealth.c",
+    "functions": ["gm_HandleMsg01DebitWealth"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg02PayOfficeHolder.c",
+    "functions": ["gm_HandleMsg02PayOfficeHolder"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg03DebitWealth.c",
+    "functions": ["gm_HandleMsg03DebitWealth"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg04DebitWealth.c",
+    "functions": ["gm_HandleMsg04DebitWealth"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0aGrantBonus.c",
+    "functions": ["gm_HandleMsg0aGrantBonus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0bGrantBonus.c",
+    "functions": ["gm_HandleMsg0bGrantBonus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0dGrantBonus.c",
+    "functions": ["gm_HandleMsg0dGrantBonus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0eGrantBonus.c",
+    "functions": ["gm_HandleMsg0eGrantBonus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg11GrantBonus.c",
+    "functions": ["gm_HandleMsg11GrantBonus"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg14FineEntity.c",
+    "functions": ["gm_HandleMsg14FineEntity"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg15BoostFavor.c",
+    "functions": ["gm_HandleMsg15BoostFavor"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg16BoostFavor.c",
+    "functions": ["gm_HandleMsg16BoostFavor"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg19GrantBonusAndFavor.c",
+    "functions": ["gm_HandleMsg19GrantBonusAndFavor"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1aDropFavor.c",
+    "functions": ["gm_HandleMsg1aDropFavor"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1bDropFavor.c",
+    "functions": ["gm_HandleMsg1bDropFavor"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-00-1b",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1eDamageWorker.c",
+    "functions": ["gm_HandleMsg1eDamageWorker"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1fDrainHealth.c",
+    "functions": ["gm_HandleMsg1fDrainHealth"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg20SpendActionPts.c",
+    "functions": ["gm_HandleMsg20SpendActionPts"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg21ModifyHealth.c",
+    "functions": ["gm_HandleMsg21ModifyHealth"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg24FineWorkshop.c",
+    "functions": ["gm_HandleMsg24FineWorkshop"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg24PostHandlungNews.c",
+    "functions": ["gm_HandleMsg24PostHandlungNews"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg27PostTradeNews.c",
+    "functions": ["gm_HandleMsg27PostTradeNews"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg2aSendAction31.c",
+    "functions": ["gm_HandleMsg2aSendAction31"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg2cPostWorkerNews.c",
+    "functions": ["gm_HandleMsg2cPostWorkerNews"],
     "verdict": "part-of",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Handler of one random turn event; one op state of the machine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ai_FireCannonVolley.c",
+    "functions": ["ai_FireCannonVolley", "v_add", "v_scale"],
     "verdict": "part-of",
     "machine": "cannon-shot-solution",
     "reason": "Not in the candidate list; consumer of the stored solution. Only its entry test was read (native)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_IsDiceStageValid.c",
+    "functions": ["gm_IsDiceStageValid"],
     "verdict": "part-of",
     "machine": "dice-game-player-stage",
     "reason": "Not in the candidate list; edge table test used by gm_ExecuteDiceStage."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AnimateBuildStage.c",
+    "functions": ["d3_AnimateBuildStage"],
     "verdict": "part-of",
     "machine": "hausbau-action",
     "reason": "Not in the candidate list; completion callback of the lot clearing scripts."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c",
+    "functions": ["gm_CheckPrivilege"],
     "verdict": "machine",
     "machine": "privilege-dispatch",
     "reason": "Not in the candidate list; used as the source of the dispatcher."

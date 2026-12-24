@@ -9,21 +9,18 @@
   "sources": [
     {
       "function": "d3_UpdateLightningAndThunder",
-      "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
       "module": "GOLDTL",
       "va": "0x00537080",
       "basis": "source"
     },
     {
       "function": "d3_UpdateDaylightPhase",
-      "file": "src/Develop/Units/d3/d3_UpdateDaylightPhase.c",
       "module": "GOLDTL",
       "va": "0x0052a960",
       "basis": "source"
     },
     {
       "function": "gm_UpdateWeatherAndSky",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
       "module": "GOLDTL",
       "va": "0x0052a3a0",
       "basis": "source"
@@ -125,7 +122,7 @@
         "sb_PlayVoice"
       ],
       "doc": "Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it.",
-      "src": "d3_UpdateLightningAndThunder.c:31"
+      "src": "d3_UpdateLightningAndThunder:12"
     },
     {
       "from": "flash",
@@ -136,7 +133,7 @@
         "elapsed = length"
       ],
       "doc": "The flash length has passed. The next daylight update unfreezes the lighting.",
-      "src": "d3_UpdateDaylightPhase.c:107"
+      "src": "d3_UpdateDaylightPhase:46"
     },
     {
       "from": "flash",
@@ -146,28 +143,28 @@
         "elapsed++"
       ],
       "doc": "The flash still lights up the sky and the town.",
-      "src": "d3_UpdateDaylightPhase.c:107"
+      "src": "d3_UpdateDaylightPhase:46"
     },
     {
       "from": "dark",
       "to": "dark",
       "event": "tick",
       "doc": "No flash is running, so time passing changes nothing.",
-      "src": "d3_UpdateDaylightPhase.c:107"
+      "src": "d3_UpdateDaylightPhase:46"
     },
     {
       "from": "dark",
       "to": "dark",
       "event": "frame",
       "doc": "Calm hour or no luck on the roll: no strike this frame.",
-      "src": "d3_UpdateLightningAndThunder.c:28"
+      "src": "d3_UpdateLightningAndThunder:9"
     },
     {
       "from": "flash",
       "to": "flash",
       "event": "frame",
       "doc": "No new strike; the running flash continues.",
-      "src": "d3_UpdateLightningAndThunder.c:28"
+      "src": "d3_UpdateLightningAndThunder:9"
     },
     {
       "from": "*",
@@ -182,7 +179,7 @@
   ],
   "notes": [
     "The real length is gm_RandomMod(8) + 8; the simulator uses 8.",
-    "The thunder volume is 127 times d3snd_AmbientVolumeScale (line 47).",
+    "The thunder volume is 127 times d3snd_AmbientVolumeScale (d3_UpdateLightningAndThunder:15).",
     "GOLD 0x005306a0 and GOLDDETL 0x0051ea40 are RELOC twins."
   ]
 }

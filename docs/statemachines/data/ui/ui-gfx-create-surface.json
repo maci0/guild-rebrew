@@ -9,7 +9,6 @@
   "stateVar": "flags argument, surf->external (+0x38), surf->ddSurface (+0x20), surf->bpp (+0x14)",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/GFX.c",
       "function": "d2_CreateSurface",
       "module": "GOLD",
       "va": "0x00478cb0",

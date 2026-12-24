@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "txt_OpenText",
-      "file": "src/Develop/Units/vfs/txt_OpenText.c",
       "module": "GOLDTL",
       "va": "0x0042bf20",
       "status": "RELOC",

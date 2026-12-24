@@ -1,770 +1,755 @@
 [
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c",
+    "functions": ["d2_CreateTutorialChapter4"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Builds the chapter 4 lesson list (intro, steps D, B, E and outro nodes of 0x74 bytes) with the voice text ids, gold reward actions and the Ch4 action filter callbacks that the lesson machine walks."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateTutorialChapter5.c",
+    "functions": ["d2_CreateTutorialChapter5"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Builds the GOLDDETL chapter 5 lesson list, wiring the lumber grant, Ch5 gate, office step and town message callbacks into each node the lesson machine steps through."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DestroyAllHudPanels.c",
+    "functions": ["d2_DestroyAllHudPanels"],
     "verdict": "part-of",
     "machine": "ui-d2-selection-info-panel",
     "reason": "Destroys the ground plan elements, HUD surfaces, event bar button and top bar window, then sets d2_SelectionPanelDirty to 1 so the selection panel rebuilds."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_FreeAnimTrackList.c",
+    "functions": ["d2_FreeAnimTrackList"],
     "verdict": "part-of",
     "machine": "ui-d2-resource-cache",
     "reason": "Frees a cached shape bank's surface groups and track list when vfs_EvictOldestCacheEntry or vfs_ShutdownResources drops a resource entry of kind below 0x10."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_FreeTutorialNodes.c",
+    "functions": ["d2_FreeTutorialNodes"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Recursively frees a tutorial lesson list through the +0x70 next link together with each node's two attached buffers."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_GrabBit8.c",
+    "functions": ["d2_GrabBit8"],
     "verdict": "stateless",
     "reason": "Scans an 8-bit pixel rectangle for its used bounds and marker colors and encodes the rows into a run-length shape block that it returns."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_InitHudPanels.c",
+    "functions": ["d2_InitHudPanels"],
     "verdict": "part-of",
     "machine": "ui-d2-game-options",
     "reason": "Creates the HUD clock slot, top bar window, the three tiled HUD surfaces, ground plan surface and event bar button; the options dialog calls it to rebuild the HUD after a panel layout change."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_InitTutorialMainIntro.c",
+    "functions": ["d2_InitTutorialMainIntro"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Allocates the main intro lesson node (TUTORIAL_MAIN_INTRO, kind 0) and loads the intro and outro voice sample bank."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_InitTutorialMainOutro.c",
+    "functions": ["d2_InitTutorialMainOutro"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Allocates the closing lesson node of kind 7 that shows TUTORIAL_MAIN_OUTRO."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LoadCityMapImage.c",
+    "functions": ["d2_LoadCityMapImage"],
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Releases any previous city map surface and loads the active town's bmp\\maps image into d2_CityMapPreviewSurface, choosing the 7.5 or 5.33 map scale from the width; run at session start."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LoadObj.c",
+    "functions": ["d2_LoadObj"],
     "verdict": "part-of",
     "machine": "ui-d2-open-init",
     "reason": "Reads one resource from the resource file into a new buffer, shifting the index by the resolution tier that d2_Open chose when the entry has flag 2."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LoadShapeBank.c",
+    "functions": ["d2_LoadShapeBank"],
     "verdict": "stateless",
     "reason": "Reads a whole shape bank file into a zeroed buffer and returns it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AttachCachedModelParts.c",
+    "functions": ["d3_AttachCachedModelParts"],
     "verdict": "stateless",
     "reason": "Looks up cached model variants by formatted name and attaches the base part, the extra part and, in LOD mode 1, up to two more LOD parts to the object's draw data."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildSceneQuadtree.c",
+    "functions": ["d3_BuildSceneQuadtree"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Collects the active mesh objects of the scene into a root cell, splits it into the quad tree that the frustum walk visits and resets each object's cell stamp at +0xb0 to -1."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildTerrainTileMeshes.c",
+    "functions": ["d3_BuildTerrainTileMeshes", "fill_bytes"],
     "verdict": "stateless",
     "reason": "Builds the per-region material index and vertex lists of a terrain tile, choosing the material mask with the least overdraw; pure geometry output."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalculateAnimNormals.c",
+    "functions": ["d3_CalculateAnimNormals"],
     "verdict": "stateless",
     "reason": "Computes per-frame face and vertex normals, bounds and radius offset for a morph animation."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c",
+    "functions": ["d3_CollectActiveMeshObjects"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Visitor that appends an object with draw data, an enabled mesh and flag bit 1 at +0x217 to the object list of the quad tree cell being built."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateFloor.c",
+    "functions": ["d3_CreateFloor"],
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
     "reason": "Allocates a floor record with its height and texture maps, loads the named floor textures and clears render flag bits 1 to 4 (and 0xe1), which resets the detail mode; native 0x004400b0 confirms the mask."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateParticleSystem.c",
+    "functions": ["d3_CreateParticleSystem"],
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Allocates a particle effect with its texture and particle arrays, marks every particle slot dead, stores the update callback at +0x310 and appends the effect to the active scene's render list."
   },
   {
-    "file": "src/Develop/Units/d3/d3_FinalizeStockObjectMesh.c",
+    "functions": ["d3_FinalizeStockObjectMesh"],
     "verdict": "stateless",
     "reason": "Recomputes bounds and normals of a loaded mesh, builds its render mesh, finds a mirror plane from a flagged material and converts faces into per-texture material and UV arrays."
   },
   {
-    "file": "src/Develop/Units/d3/d3_FreeMeshObject.c",
+    "functions": ["d3_FreeMeshObject"],
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Unlinks a finished particle effect from the scene render list (fixing the scene's head and tail), releases its texture and frees its particle arrays and record."
   },
   {
-    "file": "src/Develop/Units/d3/d3_FreeQuadtreeNode.c",
+    "functions": ["d3_FreeQuadtreeNode"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Recursively returns a quad tree cell, its four children and its object links to their pools."
   },
   {
-    "file": "src/Develop/Units/d3/d3_GenerateVertexExpandedMesh.c",
+    "functions": ["d3_GenerateVertexExpandedMesh"],
     "verdict": "stateless",
     "reason": "Splits shared vertices whose corners use different UVs so each vertex has one texture coordinate; geometry only."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InitAGIPolyBuffer.c",
+    "functions": ["d3_InitAGIPolyBuffer"],
     "verdict": "stateless",
     "reason": "Parses the polygon count token and allocates the 0xe0000 byte polygon buffer once when the count is positive and no buffer exists yet."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InitLightBuffers.c",
+    "functions": ["d3_InitLightBuffers"],
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
     "reason": "Fills the floor light falloff table, allocates the active and sorted light lists and resets d3_SceneRenderLock to 0."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadAGF.c",
+    "functions": ["d3_LoadAGF"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan",
     "reason": "Loads a .BGF model through its fast chunk; on a miss it appends the chunk with d3_AddFLChunk and retries, and only then parses the raw points, polygons and textures."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadFastChunk.c",
+    "functions": ["d3_LoadFastChunk"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan",
     "reason": "Opens the 0xfab50005 fast chunk through vfs_OpenFastChunk and reads the precomputed points, triangles and texture records into a mesh object."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadFloorTexture.c",
+    "functions": ["d3_LoadFloorTexture"],
     "verdict": "stateless",
     "reason": "Puts the _high variant of a texture into the given or first empty floor texture slot, releasing the slot's previous texture."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadTextureSet.c",
+    "functions": ["d3_LoadTextureSet"],
     "verdict": "stateless",
     "reason": "Reads a .TXS texture name grid (magic 0x23f209ae) into a freshly allocated table and returns its width and height."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RebuildSceneQuadtree.c",
+    "functions": ["d3_RebuildSceneQuadtree"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Frees the old d3_SceneCellTree, marks the scene objects and builds a new quad tree (split limit 8, depth 7) that the frustum walk uses."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ResetLightBuffers.c",
+    "functions": ["d3_ResetLightBuffers"],
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
     "reason": "GOLDDETL teardown of the light lists: zeroes the light counters, frees both lists and resets d3_SceneRenderLock to 0."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SaveFloor.c",
+    "functions": ["d3_SaveFloor"],
     "verdict": "stateless",
     "reason": "Writes the floor name, water regions with their flag bits, patch and texture names to a scene stream; a serializer with no state of its own."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_TriggerEmitter.c",
+    "functions": ["d3_TriggerEmitter", "evt_SetEmitterInitFill", "evt_SetEmitterTriggerOnce"],
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags",
     "reason": "GOLD script commands SetEmitterInitFill (bit 5 of +0xcc), SetEmitterTriggerOnce (trigger-once bit of +0xcc) and TriggerEmitter (bit 1 of +0xcd); each first checks the handle with m_is_tracked."
   },
   {
-    "file": "src/Develop/Units/d3/d3_floor_grid.c",
+    "functions": ["copy_43fa10", "d3_InitFloorGrid", "d3_LoadFloorPatch"],
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
     "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0."
   },
   {
-    "file": "src/Develop/Units/d3/d3_int_io_LoadFloor.c",
+    "functions": ["d3_int_io_LoadFloor"],
     "verdict": "stateless",
     "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's body was checked at 0x0044b920 and branches on the same version constants."
   },
   {
-    "file": "src/Develop/Units/d3/d3_quadtree.c",
+    "functions": ["d3_CollectObjectsInBounds", "d3_SplitQuadtreeNode"],
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "d3_CollectObjectsInBounds gathers a cell's objects inside a box and d3_SplitQuadtreeNode computes cell bounds and splits cells into four children down to the depth limit, building the tree the frustum walk visits."
   },
   {
-    "file": "src/Develop/Units/d3/d3s_AllocCache.c",
+    "functions": ["d3s_AllocCache"],
     "verdict": "part-of",
     "machine": "d3-shadow-texture-cache-slot",
     "reason": "Sets the shadow cache capacity and slot size and allocates the 20-byte cache entries that the slot machine manages."
   },
   {
-    "file": "src/Develop/Units/d3/d3s_CreateCache.c",
+    "functions": ["d3s_CreateCache"],
     "verdict": "part-of",
     "machine": "d3-shadow-texture-cache-slot",
     "reason": "GOLD version of the shadow cache allocation: stores capacity and slot size and allocates the entry array."
   },
   {
-    "file": "src/Develop/Units/d3/d3s_FreeCache.c",
+    "functions": ["d3s_FreeCache"],
     "verdict": "part-of",
     "machine": "d3-shadow-texture-cache-slot",
     "reason": "Zeroes the shadow cache capacity and slot size and frees the entry array."
   },
   {
-    "file": "src/Develop/Units/d3/d3sm_CreateMap.c",
+    "functions": ["d3sm_CreateMap"],
     "verdict": "part-of",
     "machine": "d3-interior-supermap",
     "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Rebuild."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_FreeSoundSources.c",
+    "functions": ["d3snd_FreeSoundSources"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Frees tp_SoundSources, the positional sound source array, and clears the pointer at module shutdown so a later d3snd_InitSources can allocate again."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_InitSources.c",
+    "functions": ["d3snd_InitSources"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Allocates and zeroes tp_SoundSources (0x54 bytes per source, count remembered in d3snd_SourceCount); returns -1 when the array already exists or allocation fails."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/d3snd_RemoveActiveVoice.c",
+    "functions": ["d3snd_RemoveActiveVoice"],
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Unlinks one voice from the tracked voice list, clears its flag 0x10 and frees the node."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_Shutdown.c",
+    "functions": ["d3snd_Shutdown"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
     "reason": "Releases all sample banks, frees the sb_Voices pool and releases the wave driver through msx_ReleaseWaveDriver, clearing sb_WaveDriver."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/d3snd_StopTrackedVoices.c",
+    "functions": ["d3snd_StopTrackedVoices"],
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Ends an active fanfare (restoring the master volume over 2000 ms) and empties the tracked voice list, clearing flag 0x10 on each voice."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ecmd_SetPos.c",
+    "functions": ["ecmd_SetPos"],
     "verdict": "stateless",
     "reason": "Script command that copies x, y, z into an object's position and calls d3_SetNodePosition, logging a script error for a null handle."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c",
+    "functions": ["evt_AllocVariable"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Appends a variable record (type 1, 2, 6 or 7) with a zeroed data block to the script's variable table and increments the count at +0x114 while a script is parsed."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c",
+    "functions": ["evt_ParseVarDecl"],
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Parses one declaration while evt_ParseScript loads a script: a plain or initialized variable, a function header (records its body start) or an array, adding new symbols with evt_AllocVariable."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterColor.c",
+    "functions": ["evt_SetEmitterColor"],
     "verdict": "stateless",
     "reason": "GOLD script command that writes the red, green, blue and alpha bytes at +0xc8 to +0xcb of an emitter after a handle check."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterDirection.c",
+    "functions": ["evt_SetEmitterDirection"],
     "verdict": "stateless",
     "reason": "GOLD script command that stores the emitter direction (hundredths) as floats at +0x6c to +0x74."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterFlags.c",
+    "functions": ["evt_SetEmitterFlags"],
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags",
     "reason": "GOLD SetEmitterFlags: stores the scale and the 5-bit kind and four flag bits of the emitter mode word at +0xcc."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterRebirthFill.c",
+    "functions": ["evt_SetEmitterRebirthFill"],
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags",
     "reason": "GOLD script command that sets bit 6 of the emitter mode byte at +0xcc (rebirth fill) after a handle check."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterSize.c",
+    "functions": ["evt_SetEmitterSize"],
     "verdict": "stateless",
     "reason": "Script command that stores three size values as floats at +0x68 to +0x70 of an emitter after a handle check."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimals.c",
+    "functions": ["gm_AllocAmbientAnimals"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Allocates the ambient animal slot table, sets the active count to 0 and empties the first slot."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c",
+    "functions": ["gm_FreeAmbientAnimalSlots"],
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Frees the ambient animal slot table and clears gm_AmbientAnimals."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/hmt_CreateBinaryFile.c",
+    "functions": ["hmt_CreateBinaryFile"],
     "verdict": "part-of",
     "machine": "app-engine-open",
     "reason": "Reads the k_ and p_ sections of historical.ini into person records and writes them through hmt_WriteHistoricalDfn; engine open runs it when ahm_ReloadProtoFlag is set."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/hp_GetProdSellPriceFactor.c",
+    "functions": ["hp_GetProdSellPriceFactor"],
     "verdict": "stateless",
     "reason": "GOLD getter that returns the float at +0x38 of the building's production setting, or 1.0 without one."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c",
+    "functions": ["hp_SetProdSettingScale"],
     "verdict": "part-of",
     "machine": "ui-d2-prod-settings-dialog",
     "reason": "Stores the scale gauge value as the sell price factor of the building's production setting node."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c",
+    "functions": ["hp_FindProdSettingNode", "hp_PickWeightedProdItem", "hp_RemoveProdEntry", "hp_SyncProdSetting"],
     "verdict": "part-of",
     "machine": "runtime-hp-prod-share-normalize",
     "reason": "Finds and removes production plan nodes, re-normalizes a plan through hp_UpdateProdSetting and picks a product weighted by the plan's seven shares."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/hp_prod_settings.c",
+    "functions": ["hp_AddProdSetting", "hp_FindProdSetting"],
     "verdict": "part-of",
     "machine": "runtime-hp-prod-share-normalize",
     "reason": "hp_AddProdSetting creates a building's production plan on first use (random seed, factor 1.0) and normalizes it with hp_UpdateProdSetting; hp_FindProdSetting looks it up."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_CaptureSavePreview.c",
+    "functions": ["ls_CaptureSavePreview"],
     "verdict": "part-of",
     "machine": "ui-d2-pause-options-menu",
     "reason": "Scales the current screen into a 160x120 surface and copies it into ls_SavePreviewPixels, which ls_WriteSaveHeader later writes into the save."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c",
+    "functions": ["m_UnlinkAndFreeNode"],
     "verdict": "part-of",
     "machine": "ui-d2-trade-route-editor",
     "reason": "Unlinks a route point from its prev/next chain at +0x38/+0x3c and frees it when the route editor deletes a point."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c",
+    "functions": ["rt_AllocRoutePoint"],
     "verdict": "part-of",
     "machine": "ui-d2-trade-route-editor",
     "reason": "Appends a zeroed route point with target -1 to a route, refusing when the route already has 8 points."
   },
   {
-    "file": "src/Develop/Units/Msx/sb_Init.c",
+    "functions": ["sb_Init"],
     "verdict": "part-of",
     "machine": "msx-wave-driver",
     "reason": "Opens the wave driver with msx_OpenDigOutput when none is open, sets the sample memory limit (default 0x1fffcc) and allocates the voice pool with one sample handle per voice."
   },
   {
-    "file": "src/Develop/Units/Msx/sbs_AddSample.c",
+    "functions": ["sbs_AddSample"],
     "verdict": "machine",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Appends a root sample with its file size to the bank description and raises sbs_BankCount."
   },
   {
-    "file": "src/Develop/Units/Msx/sbs_AddSampleToSet.c",
+    "functions": ["sbs_AddSampleToSet"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Appends a sample to a named set, adds its file size to the set and bank totals and raises sbs_BankCount."
   },
   {
-    "file": "src/Develop/Units/Msx/sbs_CreateSet.c",
+    "functions": ["sbs_CreateSet"],
     "verdict": "machine",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Appends a new named set to the bank description and raises sbs_BankCount."
   },
   {
-    "file": "src/Develop/Units/Msx/sbs_FreeSampleBank.c",
+    "functions": ["sbs_FreeSampleBank"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named set with its samples, or every set when no name is given, raising sbs_BankCount per removal."
   },
   {
-    "file": "src/Develop/Units/Msx/sbs_LoadSampleBanks.c",
+    "functions": ["sbs_LoadSampleBanks"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Creates sbs_BankManager from a sample list file, reading the root samples and then every set with its variations."
   },
   {
-    "file": "src/Develop/Units/Msx/sbs_RemoveSetSamples.c",
+    "functions": ["sbs_RemoveSetSamples"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named sample or all samples of a set, subtracting their sizes and raising sbs_BankCount."
   },
   {
-    "file": "src/Develop/Units/Msx/sbs_UnloadSoundBanks.c",
+    "functions": ["sbs_UnloadSoundBanks"],
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named root sample or all root samples of the bank description, raising sbs_BankCount per removal."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_Convert8To16.c",
+    "functions": ["shp_Convert8To16"],
     "verdict": "stateless",
     "reason": "Converts an 8-bit palette shape into a 16-bit shape for the current pixel format, halving colors in mode 1."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_EncodeSpriteBlock.c",
+    "functions": ["shp_EncodeSpriteBlock"],
     "verdict": "stateless",
     "reason": "Crops a 16-bit pixel block to its non-key bounds and run-length encodes the rows into a shape."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_SaveShapeFile.c",
+    "functions": ["shp_SaveShapeFile"],
     "verdict": "stateless",
     "reason": "Writes a shape block of the size stored at +0x30 to a file."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_grab.c",
+    "functions": ["shp_Convert24To16", "shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS"],
     "verdict": "stateless",
     "reason": "shp_GrabBit24 and shp_GrabBit24NoRS crop 24-bit pixel blocks against the key color, apply the marker colors and encode the rows into shapes."
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_CalcBmpAverageColor.c",
+    "functions": ["vfs_CalcBmpAverageColor"],
     "verdict": "stateless",
     "reason": "Returns the pixel-weighted average palette color of an 8-bit bitmap."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/sound_control.c",
+    "functions": ["snd_PlayMarketAmbient", "snd_StopMarketAmbient"],
     "verdict": "part-of",
     "machine": "ui-d2-world-hud-loop",
     "reason": "snd_PlayMarketAmbient attaches the market place ambience to the market entity once (snd_MarketAmbientVoice 0 to handle) and snd_StopMarketAmbient stops and clears it; the world HUD loop calls both."
   },
   {
-    "file": "src/Develop/Units/vfs/GetStaticDataPointer.c",
+    "functions": ["GetStaticDataPointer"],
     "verdict": "stateless",
     "reason": "Returns the constant address 0x662ed8."
   },
   {
-    "file": "src/Develop/Units/vfs/SaveBMP24.c",
+    "functions": ["SaveBMP24", "bmp_padding_after_save"],
     "verdict": "stateless",
     "reason": "Writes a 24-bit BMP file from an RGB buffer, flipping rows and swapping red and blue."
   },
   {
-    "file": "src/Develop/Units/vfs/SaveBMP8.c",
+    "functions": ["SaveBMP8"],
     "verdict": "stateless",
     "reason": "Writes an 8-bit BMP file with a given or grey ramp palette."
   },
   {
-    "file": "src/Develop/Units/d3/SetSoundControlValue.c",
+    "functions": ["SetSoundControlValue"],
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Stores the voice retention value (keepVoice, +0x50) of a positional sound source, restarting the source first when the value is nonzero."
   },
   {
-    "file": "src/Develop/Units/vfs/bio_wr_buffer.c",
+    "functions": ["bio_wr_buffer"],
     "verdict": "stateless",
     "reason": "Writes a length and then the buffer bytes to a stream."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CheckVfsHeaderFlag.c",
+    "functions": ["d3_CheckVfsHeaderFlag"],
     "verdict": "stateless",
     "reason": "Reads a model file header and returns 0 when the type byte is 2 and its flag byte has bit 2, else 1."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadSceneHeaderAndObjects.c",
+    "functions": ["d3_LoadSceneHeaderAndObjects"],
     "verdict": "stateless",
     "reason": "Reads scene lighting, fog and lighting presets and then every object record from a scene file of version 0x3a6c00b9 or newer."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SaveScene.c",
+    "functions": ["d3_SaveScene"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the scene file (version 0x3a6c00bb, lighting, visible node trees, floor and the scene event table); gm_SaveSceneSnapshot calls it while saving."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SaveSceneFile.c",
+    "functions": ["d3_SaveSceneFile"],
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
     "reason": "Writes the scene header and all object nodes while holding d3_SceneRenderLock one level higher."
   },
   {
-    "file": "src/Develop/Units/d3/d3_WriteSceneObjectCallback.c",
+    "functions": ["d3_WriteSceneObjectCallback"],
     "verdict": "part-of",
     "machine": "d3-scene-node-tree-writer",
     "reason": "Writes a marker byte and the object's node tree, hiding the +0x1f4 field for the duration of the write."
   },
   {
-    "file": "src/Develop/Units/d3/d3_WriteTxsFile.c",
+    "functions": ["d3_WriteTxsFile"],
     "verdict": "stateless",
     "reason": "Writes a model's texture name grid as a .TXS file (magic 0x23f209ae)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/hmt_WriteHistoricalDfn.c",
+    "functions": ["hmt_WriteHistoricalDfn"],
     "verdict": "part-of",
     "machine": "app-engine-open",
     "reason": "Writes the historical persons table to /gamedata/ai/historical.dfn (magic 0x68466153) for hmt_CreateBinaryFile."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c",
+    "functions": ["ls_SaveAvatarStates"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the 32 preset character slots (id and state byte) for the save, reached through ls_SaveAvatarStatesThunk."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c",
+    "functions": ["ls_SaveCameraBookmarks"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the 11 camera bookmarks (hotkey, scene table id, entity id)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ls_SaveCrimeRecords.c",
+    "functions": ["ls_SaveCrimeRecords"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the crime table version 0x1d, the 29 crime counters, the last crime id, live crime records and live evidence links."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ls_SaveHighOfficeTargets.c",
+    "functions": ["ls_SaveHighOfficeTargets"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the current and next historical office and ruler ids and the selected special office."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c",
+    "functions": ["ls_SaveMissionJobs"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the selected mission index and all 128 mission job records."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c",
+    "functions": ["ls_SaveRoutes"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the count and every route point of the trade carts that have routes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c",
+    "functions": ["ls_SaveWeatherState"],
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the gm_WeatherWave record field by field."
   },
   {
-    "file": "src/Develop/Units/vfs/readonly_strings.c",
-    "verdict": "part-of",
-    "machine": "runtime-vfs-file-entry-override",
-    "reason": "Defines vfs_ArchiveExtensions (.BIN5 down to .BIN), the archive table whose order decides which archive copy of a file wins."
-  },
-  {
-    "file": "src/Develop/Units/vfs/txt_FindEntryIndex.c",
+    "functions": ["txt_FindEntryIndex"],
     "verdict": "lookup",
     "reason": "Maps a text label to its entry index by a linear case-insensitive search of the text records, -1 when absent."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c",
+    "functions": ["txt_GetCitySelectInfo"],
     "verdict": "lookup",
     "reason": "Maps a city key to its _STADTAUSWAHL_<key>_INFO+0 text, or to the key itself when that label is missing."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_ParseRandomText.c",
+    "functions": ["txt_ParseRandomText"],
     "verdict": "part-of",
     "machine": "runtime-txt-source-tokenizer",
     "reason": "Turns a random text tag digit 1 to 9 into variant kind 9 to 17 for the current entry, reporting a syntax error otherwise."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_ParseTextVariants.c",
+    "functions": ["txt_ParseTextVariants"],
     "verdict": "part-of",
     "machine": "runtime-txt-source-tokenizer",
     "reason": "Parses a '(m)', '(w)' or '(s)' text with bracketed variants into eight '|' separated strings, stores the kind and label and advances txt_EntryCount."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_SaveTextFile.c",
+    "functions": ["txt_SaveTextFile"],
     "verdict": "part-of",
     "machine": "runtime-txt-compile",
     "reason": "Writes one compiled text bank (count, id range, offsets, records, variant kinds, string block) to its .res file."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_SkipLeadingSpaces.c",
+    "functions": ["txt_SkipLeadingSpaces"],
     "verdict": "stateless",
     "reason": "Returns a pointer past leading spaces, or 0 for an all-space string."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_TrimTrailingSpaces.c",
+    "functions": ["txt_TrimTrailingSpaces"],
     "verdict": "stateless",
     "reason": "Cuts trailing spaces off a string in place."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_text_index.c",
+    "functions": ["txt_FindLabelIndex", "txt_GenerateTextIndexHeader"],
     "verdict": "part-of",
     "machine": "runtime-txt-compile",
     "reason": "txt_FindLabelIndex maps a label to its first entry; txt_GenerateTextIndexHeader writes f3_textindex.h with #define lines for the ob_ names of a_obj.h and a_geb.h."
   },
   {
-    "file": "src/Develop/Units/vfs/unz_GetCurrentFilePosition.c",
-    "verdict": "stateless",
-    "reason": "Returns the read position of the open zip member, or -102 without one."
-  },
-  {
-    "file": "src/Develop/Units/vfs/unz_ReadCurrentFileMetadata.c",
-    "verdict": "stateless",
-    "reason": "Positions a zip handle on a member offset and reads its file info, returning -102 for bad arguments or an open member."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/vfs_ListFilesByExtension.c",
+    "functions": ["vfs_ListFilesByExtension"],
     "verdict": "stateless",
     "reason": "Lists the files of a directory node whose extension matches, returning names without extension and full paths."
   },
   {
-    "file": "src/Develop/Units/d3/vfs_SkipCString.c",
+    "functions": ["vfs_SkipCString"],
     "verdict": "stateless",
     "reason": "Reads and discards one C string from a stream."
   },
   {
-    "file": "src/Develop/Units/d3/vfs_SkipDword.c",
+    "functions": ["vfs_SkipDword"],
     "verdict": "stateless",
     "reason": "Reads and discards one dword from a stream."
   },
   {
-    "file": "src/Develop/Units/d3/vfs_SkipInt.c",
+    "functions": ["vfs_SkipInt"],
     "verdict": "stateless",
     "reason": "Reads and discards one int from a stream."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RefreshTownView.c",
+    "functions": ["d2_RefreshTownView"],
     "verdict": "machine",
     "machine": "ui-d2-event-bar-toggle",
     "reason": "Holds the expanded flag and last icon count of the action popup event bar and also creates and destroys the city coat of arms button (ui-d2-hud-city-arms-button)."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ReleaseSurfaceGroup.c",
+    "functions": ["d2_ReleaseSurfaceGroup"],
     "verdict": "part-of",
     "machine": "ui-d2-resource-cache",
     "reason": "Lowers the reference count of every surface in a shape bank group and releases surfaces at 0, adjusting d2_TextureMemoryBytes and d2_TextureSurfaceCount when a cached bank is freed."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_Show.c",
+    "functions": ["d2_Show"],
     "verdict": "machine",
     "machine": "ui-d2-resource-cache",
     "reason": "Loads a 2D resource entry on demand after evicting old entries to fit d2_ResourceCacheLimit, converts shape banks and adds the size to d2_ResourceCacheBytes."
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_ShutdownResources.c",
+    "functions": ["vfs_EvictOldestCacheEntry", "vfs_ShutdownResources"],
     "verdict": "machine",
     "machine": "ui-d2-resource-cache",
     "reason": "vfs_EvictOldestCacheEntry frees the oldest unreferenced unpinned resource entry and vfs_ShutdownResources frees every loaded entry and the 2D element pools at shutdown."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ReleaseAGFMesh.c",
+    "functions": ["d3_ReleaseAGFMesh"],
     "verdict": "machine",
     "machine": "d3-cached-model-refcount",
     "reason": "Decrements the cached model's reference count at +0x1e0 and at 0 unlinks it from d3_ModelList and frees its textures, meshes and arrays."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetObjectEvent.c",
+    "functions": ["d3_SetObjectEvent"],
     "verdict": "machine",
     "machine": "d3-scene-event-table",
     "reason": "Sets or clears one of the 7 script event slots of an object's +0x1d4 table, allocating the table on first set and freeing it when the last slot is cleared."
   },
   {
-    "file": "src/Develop/Units/d3/d3_scene_helpers.c",
+    "functions": ["d3_InitAGIPointBuffer", "d3_ReadObjectEvents", "d3_SetEffectPosition"],
     "verdict": "part-of",
     "machine": "d3-scene-event-table",
     "reason": "d3_ReadObjectEvents reads an object's event name/script pairs from a scene file into d3_SetObjectEvent; the file also holds d3_InitAGIPointBuffer and d3_SetEffectPosition, which keep no state."
   },
   {
-    "file": "src/Develop/Units/d3/d3e_ReadSceneEvents.c",
+    "functions": ["d3e_ReadSceneEvents"],
     "verdict": "part-of",
     "machine": "d3-scene-event-table",
     "reason": "Reads the scene event count and name/script pairs and registers each slot on d3_ActiveScene with the handler from d3e_EventHandlerResolver."
   },
   {
-    "file": "src/Develop/Units/d3/d3e_RegisterSceneEvent.c",
+    "functions": ["d3e_RegisterSceneEvent"],
     "verdict": "machine",
     "machine": "d3-scene-event-table",
     "reason": "Sets or clears one of the 7 script event slots of the scene's +0x3c8 table, allocating the table on first set and freeing it when the last slot is cleared."
   },
   {
-    "file": "src/Develop/Units/Msx/sb_LoadEntry.c",
+    "functions": ["sb_LoadEntry"],
     "verdict": "machine",
     "machine": "sb-sample-bank",
     "reason": "Loads a sample's or variation group's sound data on demand, calling sb_EnsureSampleMemory when the budget is short and stamping last_play_tick."
   },
   {
-    "file": "src/Develop/Units/Msx/sb_LoadSampleBank.c",
+    "functions": ["sb_LoadSampleBank"],
     "verdict": "machine",
     "machine": "sb-sample-bank",
     "reason": "Returns an already loaded bank with its reference count raised or reads a new bank with count 1, adds it to MemUsed and optionally preloads all samples."
   },
   {
-    "file": "src/Develop/Units/d3/d3_WriteEventTable.c",
+    "functions": ["d3_WriteEventTable"],
     "verdict": "part-of",
     "machine": "d3-scene-event-table",
     "reason": "Writes the number of set event slots and each slot's event name and script name to a scene file, or 0 when the table pointer is null."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_LoadTextDefinitionList.c",
+    "functions": ["txt_LoadTextDefinitionList"],
     "verdict": "part-of",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "GOLD reader of the text definition file that collects up to 128 #include names and loads each bank with txt_LoadTextPointerTable."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_LoadTextFileDefinition.c",
+    "functions": ["txt_LoadTextFileDefinition"],
     "verdict": "part-of",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Collects up to 0x80 #include bank names from the text definition file and loads each with txt_loadTextFile, returning 0 at the first failure."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_LoadTextPointerTable.c",
+    "functions": ["txt_LoadTextPointerTable"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "GOLD loader that takes the first free text bank slot and reads textbin_german\\<name>.res into it and the shared text tables."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_ReleaseTextBank.c",
+    "functions": ["txt_ReleaseTextBank"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Frees the string buffer of a text bank found by name but keeps its name and id range in the slot."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_ReleaseTextBanks.c",
+    "functions": ["txt_ReleaseTextBanks"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Frees the buffer of every text bank slot that has one and clears those slots; slots already released keep their names."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/txt_ResetHistoryTextBanks.c",
+    "functions": ["txt_ResetHistoryTextBanks"],
     "verdict": "part-of",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Re-enables the history groups and releases every text bank whose name starts with the historie prefix at engine start."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_loadTextFile.c",
+    "functions": ["txt_loadTextFile"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Takes the first free text bank slot, reads textbin_<language>\\<name>.res into it and fills txt_TextRecords, txt_EntryVariantKinds and txt_TextEntries."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_text_entries.c",
-    "verdict": "part-of",
-    "machine": "runtime-txt-text-bank-slot",
-    "reason": "Defines txt_TextEntries, the id to string pointer table that text bank loads fill and releases leave dangling."
-  },
-  {
-    "file": "src/Develop/Units/vfs/vfs_text.c",
+    "functions": ["txt_FindTextBank", "txt_ReloadTextFile"],
     "verdict": "machine",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "txt_FindTextBank looks a bank up by name and txt_ReloadTextFile reads a bank again from the german folder into a new buffer without freeing the old one."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcScaledWealthValue.c",
+    "functions": ["gm_CalcScaledWealthValue"],
     "verdict": "stateless",
     "reason": "Converts a person's wealth to units, clamps it to 10000 to 100000, damps it by its logarithm and converts one tenth of it back; it writes no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/law_table.c",
+    "functions": ["gm_LawEntries"],
     "verdict": "part-of",
     "machine": "map-game-rules-law",
     "reason": "Data only: the 29 law records with start value, limits and check function."
   },
   {
-    "file": "src/Develop/Units/d3/d3_fl_info_chunks.c",
+    "functions": [
+      "d3_FaceChunkTable",
+      "d3_FlInfoChunkTable",
+      "d3_MaterialChunkTable",
+      "d3_MaterialListChunkTable",
+      "d3_MeshChunkTable",
+      "d3_ObjectChunkTable"
+    ],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Data only: the chunk tables that assign a reader to each chunk id of the binary object files."

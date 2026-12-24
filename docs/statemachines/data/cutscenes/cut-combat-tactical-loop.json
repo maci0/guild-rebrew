@@ -8,14 +8,12 @@
   "summary": "Runs the real-time part of a fight on the battle map. Every frame it updates the battle picture, lets computer-led parties give new orders about every 420 timer ticks, and on the hosting machine moves the fighters and looks for a winner. In single player games the space bar stops the fight.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c",
       "function": "cut_RunTacticalCombat",
       "module": "GOLDTL",
       "va": "0x004d9f20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_SkipCombatCutscene.c",
       "function": "cut_SkipCombatCutscene",
       "module": "GOLDTL",
       "va": "0x004da170",
@@ -115,7 +113,7 @@
       "calls": [
         "ch_SetAnimationPaused"
       ],
-      "src": "cut_RunTacticalCombat.c:91",
+      "src": "cut_RunTacticalCombat:25",
       "doc": "The player stops the fight to think. Network games cannot be paused."
     },
     {
@@ -126,7 +124,7 @@
       "calls": [
         "ch_SetAnimationPaused"
       ],
-      "src": "cut_RunTacticalCombat.c:92",
+      "src": "cut_RunTacticalCombat:26",
       "doc": "The fight goes on."
     },
     {
@@ -134,7 +132,7 @@
       "to": "ended",
       "event": "frame",
       "guard": "gave_up || resolved",
-      "src": "cut_RunTacticalCombat.c:107",
+      "src": "cut_RunTacticalCombat:41",
       "doc": "The fight was settled while it was paused.",
       "calls": [
         "d2_ShowStatusBanner",
@@ -148,7 +146,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "cut_RunTacticalCombat.c:102",
+      "src": "cut_RunTacticalCombat:36",
       "doc": "The pause message stays on screen."
     },
     {
@@ -159,7 +157,7 @@
       "calls": [
         "d2_DestroyCombatHud"
       ],
-      "src": "cut_RunTacticalCombat.c:107",
+      "src": "cut_RunTacticalCombat:41",
       "doc": "One side has lost, so the battle screen closes."
     },
     {
@@ -172,7 +170,7 @@
         "gm_LookupEntityRecordById",
         "cut_AssignCombatTeamOrders"
       ],
-      "src": "cut_RunTacticalCombat.c:111",
+      "src": "cut_RunTacticalCombat:45",
       "doc": "The computer-led parties reconsider their tactics."
     },
     {
@@ -182,7 +180,7 @@
       "calls": [
         "d2_UpdateCombatFrame"
       ],
-      "src": "cut_RunTacticalCombat.c:123",
+      "src": "cut_RunTacticalCombat:57",
       "doc": "A normal moment of the fight passes."
     },
     {
@@ -191,7 +189,7 @@
       "actions": [
         "orders_due = 0"
       ],
-      "src": "cut_RunTacticalCombat.c:121",
+      "src": "cut_RunTacticalCombat:55",
       "doc": "The new orders are given and the fight goes on."
     },
     {
@@ -201,7 +199,7 @@
       "calls": [
         "cut_ResolveCombatWinner"
       ],
-      "src": "cut_RunTacticalCombat.c:131",
+      "src": "cut_RunTacticalCombat:65",
       "doc": "The host just found a winner."
     },
     {
@@ -212,19 +210,19 @@
         "cut_ResolveCombatWinner",
         "gm_UpdateTaskProgress"
       ],
-      "src": "cut_RunTacticalCombat.c:127",
+      "src": "cut_RunTacticalCombat:61",
       "doc": "Nobody is beaten yet. The host moves all fighters."
     },
     {
       "from": "judge",
       "to": "fighting",
-      "src": "cut_RunTacticalCombat.c:123",
+      "src": "cut_RunTacticalCombat:57",
       "doc": "Other machines only show what the host reports."
     }
   ],
   "notes": [
     "The movement and attack steps of a single fighter are described in combat-unit-task, the frame update in ui-d2-combat-turn-frame.",
-    "Before the loop the function rolls gm_RandomMod(100) to start ambient track Kampfathmo_1 (roll < 50) or Kampfathmo_2, refreshes the context characters, builds the combat HUD and clears the pause flag (cut_RunTacticalCombat.c:75-86). A set cut_CombatResolved ends the loop at the top of a frame before the pause key and the picture are handled (line 88).",
-    "Type 3 registers cut_SkipCombatCutscene as the human handler and no AI handler (cut_registry.c, cut_InitCutsceneRegistry), so this loop runs only inside a human participant's turn of the second turn round; with cut_DuelTurnCounter 0 the handler calls cut_ResolveSimpleCombat instead (cut_SkipCombatCutscene.c:11)."
+    "Before the loop the function rolls gm_RandomMod(100) to start ambient track Kampfathmo_1 (roll < 50) or Kampfathmo_2, refreshes the context characters, builds the combat HUD and clears the pause flag (cut_RunTacticalCombat:9-20). A set cut_CombatResolved ends the loop at the top of a frame before the pause key and the picture are handled (cut_RunTacticalCombat:22).",
+    "Type 3 registers cut_SkipCombatCutscene as the human handler and no AI handler (cut_registry.c, cut_InitCutsceneRegistry), so this loop runs only inside a human participant's turn of the second turn round; with cut_DuelTurnCounter 0 the handler calls cut_ResolveSimpleCombat instead (cut_SkipCombatCutscene:3)."
   ]
 }

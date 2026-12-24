@@ -9,7 +9,6 @@
   "stateVar": "d2_InfoPanelSlotIconIds[0]",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectionPanel.c",
       "function": "d2_UpdateSelectionPanel",
       "module": "GOLDTL",
       "va": "0x0052ea30",

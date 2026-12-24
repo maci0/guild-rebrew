@@ -8,7 +8,6 @@
   "summary": "ch_SetAnimationPaused deactivates or reactivates the current clip of a character that has an action, and mirrors the state in flag 0x4. ch_Update skips characters with that flag.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_animation_camera.c",
       "function": "ch_SetAnimationPaused",
       "module": "GOLDTL",
       "va": "0x00405540",
@@ -67,21 +66,21 @@
       "calls": [
         "d3_DeactivateObjectAnimation"
       ],
-      "src": "ch_animation_camera.c:27",
+      "src": "ch_SetAnimationPaused:13",
       "doc": "A character that is busy with an animated action is frozen in place."
     },
     {
       "from": "running",
       "to": "running",
       "event": "pause",
-      "src": "ch_animation_camera.c:19",
+      "src": "ch_SetAnimationPaused:5",
       "doc": "The character has no action or no clip, so there is nothing to freeze."
     },
     {
       "from": "paused",
       "to": "paused",
       "event": "pause",
-      "src": "ch_animation_camera.c:31",
+      "src": "ch_SetAnimationPaused:17",
       "doc": "The character is already frozen."
     },
     {
@@ -92,7 +91,7 @@
       "calls": [
         "d3_SetObjectAnimationActive"
       ],
-      "src": "ch_animation_camera.c:34",
+      "src": "ch_SetAnimationPaused:20",
       "doc": "The frozen clip plays on from where it stopped."
     },
     {
@@ -100,13 +99,13 @@
       "to": "paused",
       "event": "resume",
       "doc": "Without an action or a clip the call returns and the flag stays set.",
-      "src": "ch_animation_camera.c:19"
+      "src": "ch_SetAnimationPaused:5"
     },
     {
       "from": "running",
       "to": "running",
       "event": "resume",
-      "src": "ch_animation_camera.c:39",
+      "src": "ch_SetAnimationPaused:25",
       "doc": "The character was not frozen, so the resume changes nothing."
     }
   ],

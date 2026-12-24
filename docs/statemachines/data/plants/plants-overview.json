@@ -8,7 +8,6 @@
   "summary": "Plants in the gardens of buildings, from the seed to the harvest.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c",
       "function": "plt_SetPlantMapSlot",
       "module": "GOLDTL",
       "va": "0x004bcda0",

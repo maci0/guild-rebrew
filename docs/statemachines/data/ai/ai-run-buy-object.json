@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunBuyObject",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBuyObject.c",
       "module": "GOLDTL",
       "va": "0x004973a0",
       "basis": "source"
@@ -106,7 +105,7 @@
       ],
       "returns": "0",
       "doc": "No recipient or not a goods order.",
-      "src": "ai_RunBuyObject.c:58",
+      "src": "ai_RunBuyObject:30",
       "calls": [
         "gm_FindRecordById",
         "gm_SearchTable67",
@@ -123,7 +122,7 @@
       ],
       "returns": "0",
       "doc": "The guild purchase has nobody to pay for it.",
-      "src": "ai_RunBuyObject.c:67",
+      "src": "ai_RunBuyObject:39",
       "calls": [
         "gm_GetSeasonPrice",
         "gm_ResolveEntityById"
@@ -145,7 +144,7 @@
       ],
       "returns": "0x39",
       "doc": "The purchase is part of a guild house upgrade.",
-      "src": "ai_RunBuyObject.c:64"
+      "src": "ai_RunBuyObject:36"
     },
     {
       "from": "*",
@@ -160,7 +159,7 @@
       ],
       "returns": "0x0b",
       "doc": "The character buys the item it needs.",
-      "src": "ai_RunBuyObject.c:74"
+      "src": "ai_RunBuyObject:46"
     }
   ],
   "notes": [

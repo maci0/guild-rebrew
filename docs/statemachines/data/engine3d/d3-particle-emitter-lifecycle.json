@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "d3_CreateParticleEmitter",
-      "file": "src/Develop/Units/d3/d3_CreateParticleEmitter.c",
       "module": "GOLDTL",
       "va": "0x00454460",
       "basis": "source"
     },
     {
       "function": "d3_UpdateDirectedEmitter",
-      "file": "src/Develop/Units/d3/d3_particle_emitters.c",
       "module": "GOLDTL",
       "va": "0x00452c60",
       "basis": "source"
     },
     {
       "function": "d3_UpdateDriftEmitter",
-      "file": "src/Develop/Units/d3/d3_particle_emitters.c",
       "module": "GOLDTL",
       "va": "0x00453470",
       "basis": "source"
@@ -169,7 +166,7 @@
       "from": "absent",
       "to": "select",
       "event": "create",
-      "src": "d3_CreateParticleEmitter.c:45",
+      "src": "d3_CreateParticleEmitter:15",
       "doc": "Game code asks for a new particle effect at a position."
     },
     {
@@ -177,7 +174,7 @@
       "to": "absent",
       "guard": "mode > 2 || !alloc_ok",
       "doc": "The behaviour number is unknown or memory ran out, so no effect appears. Returns 0.",
-      "src": "d3_CreateParticleEmitter.c:76"
+      "src": "d3_CreateParticleEmitter:46"
     },
     {
       "from": "select",
@@ -194,7 +191,7 @@
         "d3_SetEffectDirection"
       ],
       "doc": "A one-time effect is created and primed for a single burst. 0xa4 bytes of settings are copied to system+0x34 first.",
-      "src": "d3_CreateParticleEmitter.c:119"
+      "src": "d3_CreateParticleEmitter:89"
     },
     {
       "from": "select",
@@ -207,7 +204,7 @@
         "d3_SetEffectPosition",
         "d3_SetEffectDirection"
       ],
-      "src": "d3_CreateParticleEmitter.c:77",
+      "src": "d3_CreateParticleEmitter:47",
       "doc": "A lasting effect starts and will run until something else removes it."
     },
     {
@@ -219,7 +216,7 @@
         "trigger = 0",
         "ret = 1"
       ],
-      "src": "d3_particle_emitters.c:315",
+      "src": "d3_UpdateDirectedEmitter:177",
       "doc": "A frame passes: dead particles are replaced and live ones move and fade."
     },
     {
@@ -229,7 +226,7 @@
       "actions": [
         "expired++"
       ],
-      "src": "d3_particle_emitters.c:311",
+      "src": "d3_UpdateDirectedEmitter:173",
       "doc": "A particle of a lasting effect ended. It only raises a counter that nothing checks in this mode."
     },
     {
@@ -242,7 +239,7 @@
         "ret = expired >= limit ? 0 : 1"
       ],
       "doc": "The burst is released: the particles appear. Up to limit dead slots are spawned in this update.",
-      "src": "d3_particle_emitters.c:318"
+      "src": "d3_UpdateDirectedEmitter:180"
     },
     {
       "from": "draining",
@@ -251,7 +248,7 @@
       "actions": [
         "expired++"
       ],
-      "src": "d3_particle_emitters.c:311",
+      "src": "d3_UpdateDirectedEmitter:173",
       "doc": "One particle of the burst has faded away."
     },
     {
@@ -262,7 +259,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_particle_emitters.c:322",
+      "src": "d3_UpdateDirectedEmitter:184",
       "doc": "All particles of the burst are gone. The effect reports that it is finished so its owner can remove it."
     },
     {
@@ -273,7 +270,7 @@
         "ret = 1"
       ],
       "doc": "A frame passes while particles of the burst are still visible. With the gate bit clear, dead slots are respawned here as well.",
-      "src": "d3_particle_emitters.c:322"
+      "src": "d3_UpdateDirectedEmitter:184"
     },
     {
       "from": "draining",
@@ -282,7 +279,7 @@
       "actions": [
         "trigger = 1"
       ],
-      "src": "d3_particle_emitters.c:184",
+      "src": "d3_UpdateDirectedEmitter:46",
       "doc": "The effect is asked for another burst."
     },
     {
@@ -292,16 +289,16 @@
       "actions": [
         "trigger = 1"
       ],
-      "src": "d3_particle_emitters.c:184",
+      "src": "d3_UpdateDirectedEmitter:46",
       "doc": "A trigger on a lasting effect lets a gated emitter spawn on the next frame."
     }
   ],
   "notes": [
     "Both callbacks return 1 without any work when the tick equals the stored last update tick (+0x24).",
     "The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.",
-    "d3_UpdateDriftEmitter (d3_particle_emitters.c:332) has the same flag handling as the directed variant (lines 331, 367, 586 to 596). It differs only in spawn geometry.",
+    "d3_UpdateDriftEmitter (d3_UpdateDriftEmitter:1) has the same flag handling as the directed variant (d3_UpdateDriftEmitter:18,54,274-284). It differs only in spawn geometry.",
     "d3_StepParticleEmitter (mode 2) lives in another file and is not modeled here.",
-    "Other writers of the flag byte +0xd4 after creation: the script commands SetEmitterInitFill (GOLDTL 0x004105a0, mask 0x20), SetEmitterRebirthFill (0x00410600, mask 0x40) and SetEmitterIsTrigger (0x004106b0, mask 0x80), all RELOC. So a script can re-arm the one-update prewarm or switch an emitter to gated spawning while it runs; the model treats gated and prewarm as fixed. Gold keeps these flags 8 bytes earlier (TriggerEmitter sets +0xcd in d3_TriggerEmitter.c).",
+    "Other writers of the flag byte +0xd4 after creation: the script commands SetEmitterInitFill (GOLDTL 0x004105a0, mask 0x20), SetEmitterRebirthFill (0x00410600, mask 0x40) and SetEmitterIsTrigger (0x004106b0, mask 0x80), all RELOC. So a script can re-arm the one-update prewarm or switch an emitter to gated spawning while it runs; the model treats gated and prewarm as fixed. Gold keeps these flags 8 bytes earlier (TriggerEmitter sets +0xcd in d3_TriggerEmitter).",
     "TriggerEmitter (GOLDTL 0x004107b0, RELOC) sets the trigger bit for scripts after checking the handle with m_is_tracked. The update callback is the +0x310 callback of the particle system, so a 0 return makes d3_UpdateAndRenderEffect free the system itself (call at 0x00452ba5, see d3-particle-effect-lifecycle)."
   ]
 }

@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "dd_EnumDriversCallback",
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041bf80",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "dd_SelectDirectDrawDriver",
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041cfb0",
       "basis": "source"
@@ -107,14 +105,14 @@
         "count = 0",
         "cont = 1"
       ],
-      "src": "Dd_vesa.c:2052",
+      "src": "dd_SelectDirectDrawDriver:12",
       "doc": "The driver table is emptied before DirectDraw lists the drivers again. With no driver stored afterwards the selection fails."
     }
   ],
   "notes": [
-    "Read from Europa1400Gold.exe 0x0041bf80. The increment and the return value count != 8 at 0x0041c063 agree with the C text line 139.",
+    "Read from Europa1400Gold.exe 0x0041bf80. The increment and the return value count != 8 at 0x0041c063 agree with the C text dd_EnumDriversCallback:95.",
     "Each record is 0x214 bytes: GUID pointer, 16 GUID bytes, 256 bytes description, 256 bytes name.",
-    "dd_DriverCount is reset to 0 by dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, RELOC, line 66) right before it calls DirectDrawEnumerateExA with this callback; it returns 0 when the enumeration fails or stores no driver.",
+    "dd_DriverCount is reset to 0 by dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, RELOC, dd_SelectDirectDrawDriver:12) right before it calls DirectDrawEnumerateExA with this callback; it returns 0 when the enumeration fails or stores no driver.",
     "dd_ExtractDeviceCaps in the same file (Gold 0x0041c080) copies capability bits into a device record. Read natively: it makes no call and touches no global; it clears the 0x2c bytes from record+0x30c while keeping bit 0x04 of +0x30d (0x0041c091 to 0x0041c0db), then fills them from the capability block. It is a pure mapping and is not modeled."
   ]
 }

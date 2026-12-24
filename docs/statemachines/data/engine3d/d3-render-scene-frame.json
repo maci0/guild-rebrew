@@ -9,35 +9,30 @@
   "sources": [
     {
       "function": "d3_RenderScene",
-      "file": "src/Develop/Units/d3/d3_RenderScene.c",
       "module": "GOLDTL",
       "va": "0x0043ad20",
       "basis": "native"
     },
     {
       "function": "d3_RenderScene",
-      "file": "src/Develop/Units/d3/d3_RenderScene.c",
       "module": "GOLD",
       "va": "0x0043e200",
       "basis": "source"
     },
     {
       "function": "d3_RenderFloor",
-      "file": "src/Develop/Units/d3/d3_RenderFloor.c",
       "module": "GOLD",
       "va": "0x004439e0",
       "basis": "native"
     },
     {
       "function": "d3_UpdateFloorVisibility",
-      "file": "src/Develop/Units/d3/d3_UpdateFloorVisibility.c",
       "module": "GOLDTL",
       "va": "0x00441050",
       "basis": "native"
     },
     {
       "function": "d3_UpdateAnimatedFloorMaterials",
-      "file": "src/Develop/Units/d3/d3_UpdateAnimatedFloorMaterials.c",
       "module": "GOLDTL",
       "va": "0x00440670",
       "basis": "source"

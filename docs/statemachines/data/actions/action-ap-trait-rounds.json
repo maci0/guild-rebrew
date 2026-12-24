@@ -9,14 +9,12 @@
   "stateVar": "action[0xba]",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c",
       "function": "he_RunApTraitAction",
       "module": "GOLDTL",
       "va": "0x00551a20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AllocApTraitAction.c",
       "function": "he_AllocApTraitAction",
       "module": "GOLDTL",
       "va": "0x005519a0",
@@ -85,7 +83,7 @@
       "to": "r1",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction.c:58",
+      "src": "he_RunApTraitAction:32",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     },
     {
@@ -93,7 +91,7 @@
       "to": "r2",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction.c:58",
+      "src": "he_RunApTraitAction:32",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     },
     {
@@ -101,7 +99,7 @@
       "to": "r3",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction.c:58",
+      "src": "he_RunApTraitAction:32",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     },
     {
@@ -109,7 +107,7 @@
       "to": "r4",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction.c:58",
+      "src": "he_RunApTraitAction:32",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     },
     {
@@ -117,7 +115,7 @@
       "to": "r5",
       "event": "round",
       "guard": "payer_found",
-      "src": "he_RunApTraitAction.c:58",
+      "src": "he_RunApTraitAction:32",
       "doc": "One more day has passed: the student's two skills are raised and the round is counted."
     }
   ],

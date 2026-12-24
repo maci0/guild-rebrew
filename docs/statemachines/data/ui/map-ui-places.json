@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenContactEinkaufPanel",
-      "file": "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c",
       "module": "GOLDTL",
       "va": "0x00597ec0",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "d2_RunFortuneTellerHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c",
       "module": "GOLDTL",
       "va": "0x005e68e0",
       "status": "RELOC",
@@ -25,56 +23,48 @@
     },
     {
       "function": "d2_RunGildeInfoHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunGildeInfoHud.c",
       "module": "GOLDTL",
       "va": "0x0059cd20",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_StartZunftLevel2Action.c",
       "function": "d2_StartZunftLevel2Action",
       "module": "GOLDTL",
       "va": "0x005aa390",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_DrawMouseCursor.c",
       "function": "d2_DrawMouseCursor",
       "module": "GOLDTL",
       "va": "0x00473a10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausDiceStep.c",
       "function": "d2_ShowWirtshausDiceStep",
       "module": "GOLDTL",
       "va": "0x005a0cd0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTheaterInteriorHud.c",
       "function": "d2_RunTheaterInteriorHud",
       "module": "GOLDTL",
       "va": "0x005e6950",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWirtshausContactMenu.c",
       "function": "d2_RunWirtshausContactMenu",
       "module": "GOLDTL",
       "va": "0x005a2db0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWirtshausTableMenu.c",
       "function": "d2_RunWirtshausTableMenu",
       "module": "GOLDTL",
       "va": "0x005a3820",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunZigeunerInteriorHud.c",
       "function": "d2_RunZigeunerInteriorHud",
       "module": "GOLDTL",
       "va": "0x005e69f0",
@@ -82,35 +72,30 @@
     },
     {
       "function": "d2_RunContactMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunContactMenu.c",
       "module": "GOLDTL",
       "va": "0x005e6840",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunZollamtMenu.c",
       "function": "d2_RunZollamtMenu",
       "module": "GOLDTL",
       "va": "0x005afd20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunZunftLevel2Menu.c",
       "function": "d2_RunZunftLevel2Menu",
       "module": "GOLDTL",
       "va": "0x005aad40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunZunftMenu.c",
       "function": "d2_RunZunftMenu",
       "module": "GOLDTL",
       "va": "0x005aadd0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunZunftPreismanipMenu.c",
       "function": "d2_RunZunftPreismanipMenu",
       "module": "GOLDTL",
       "va": "0x005aaed0",

@@ -9,13 +9,11 @@
   "sources": [
     {
       "function": "gm_UpdateAmbientAnimals",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c",
       "module": "GOLDTL",
       "va": "0x004bbd70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c",
       "function": "gm_HandleAllianceCommand",
       "module": "GOLDTL",
       "va": "0x00549c50",
@@ -23,34 +21,29 @@
     },
     {
       "function": "gm_TryAutoUpgradeBuildingSlots",
-      "file": "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c",
       "module": "GOLDTL",
       "va": "0x00487970",
       "basis": "source"
     },
     {
       "function": "gm_TryRecordCrime",
-      "file": "src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c",
       "module": "GOLDTL",
       "va": "0x004f4f60",
       "basis": "source"
     },
     {
       "function": "gm_HandleCannonAimInput",
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c",
       "module": "GOLDTL",
       "va": "0x00536740",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c",
       "function": "gm_StepCardGameRound",
       "module": "GOLDDETL",
       "va": "0x00495950",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c",
       "function": "gm_DispatchDebugMode",
       "module": "GOLDTL",
       "va": "0x005365d0",

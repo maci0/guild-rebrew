@@ -8,7 +8,6 @@
   "summary": "Developer view that plots the terrain grid of a map as a grey image with coloured cell types and two white marker points. The game clock and character updates are frozen while it is open.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowSupermap.c",
       "function": "d2_ShowSupermap",
       "module": "GOLDTL",
       "va": "0x005b5290",

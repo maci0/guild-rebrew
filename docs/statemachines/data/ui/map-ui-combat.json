@@ -8,42 +8,36 @@
   "summary": "Fight and cannon screens: the 9 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c",
       "function": "d2_ShowCombatCommandForm",
       "module": "GOLDTL",
       "va": "0x004cffe0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c",
       "function": "d2_ShowCombatEndCutscene",
       "module": "GOLDTL",
       "va": "0x004d6170",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowCombatSlotStatus.c",
       "function": "d2_ShowCombatSlotStatus",
       "module": "GOLDTL",
       "va": "0x004cfe60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateCombatFrame.c",
       "function": "d2_UpdateCombatFrame",
       "module": "GOLDTL",
       "va": "0x004d7d70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateCombatUnitHud.c",
       "function": "d2_UpdateCombatUnitHud",
       "module": "GOLDTL",
       "va": "0x004d0a20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateDealSummaryLog.c",
       "function": "d2_UpdateDealSummaryLog",
       "module": "GOLDTL",
       "va": "0x00588000",
@@ -51,7 +45,6 @@
     },
     {
       "function": "d2_RunKanoneUI",
-      "file": "src/Develop/Units/d2.v1/d2_RunKanoneUI.c",
       "module": "GOLDTL",
       "va": "0x00586c10",
       "status": "RELOC",
@@ -59,7 +52,6 @@
     },
     {
       "function": "d2_CheckKanoneFireInput",
-      "file": "src/Develop/Units/d2.v1/d2_CheckKanoneFireInput.c",
       "module": "GOLDTL",
       "va": "0x00587f90",
       "basis": "source"

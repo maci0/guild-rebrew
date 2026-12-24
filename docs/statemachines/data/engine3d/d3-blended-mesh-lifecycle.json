@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3_GetObjectMesh",
-      "file": "src/Develop/Units/d3/d3_GetObjectMesh.c",
       "module": "GOLDTL",
       "va": "0x00436930",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "d3_AttachAnimationToContext",
-      "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00434970",
       "status": "RELOC",
@@ -26,7 +24,6 @@
     },
     {
       "function": "d3_ResetDeviceObjects",
-      "file": "src/Develop/Units/d3/d3_ResetDeviceObjects.c",
       "module": "GOLDTL",
       "va": "0x0043b360",
       "status": "RELOC",
@@ -34,7 +31,6 @@
     },
     {
       "function": "d3_ReleaseAGFMesh",
-      "file": "src/Develop/Units/d3/d3_ReleaseAGFMesh.c",
       "module": "GOLDTL",
       "va": "0x0044a120",
       "status": "RELOC",
@@ -115,7 +111,7 @@
         "d3_CreateObjectMesh"
       ],
       "doc": "Attaching an animation creates the blend target in advance.",
-      "src": "d3_anim_frames.c:1234"
+      "src": "d3_AttachAnimationToContext:81"
     },
     {
       "from": "none",
@@ -171,7 +167,7 @@
       "to": "created",
       "event": "attach",
       "doc": "The blend target already exists.",
-      "src": "d3_anim_frames.c:1233"
+      "src": "d3_AttachAnimationToContext:80"
     },
     {
       "from": "created",
@@ -181,7 +177,7 @@
         "Release"
       ],
       "doc": "Device loss releases the blended mesh of every model; it is created again on the next animated draw.",
-      "src": "d3_ResetDeviceObjects.c:35"
+      "src": "d3_ResetDeviceObjects:11"
     },
     {
       "from": "created",
@@ -192,7 +188,7 @@
         "m_FreeTracked"
       ],
       "doc": "Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data.",
-      "src": "d3_ReleaseAGFMesh.c:60"
+      "src": "d3_ReleaseAGFMesh:38"
     },
     {
       "from": "none",
@@ -202,7 +198,7 @@
         "m_FreeTracked"
       ],
       "doc": "A model without a blended mesh is freed.",
-      "src": "d3_ReleaseAGFMesh.c:56"
+      "src": "d3_ReleaseAGFMesh:34"
     }
   ],
   "notes": [

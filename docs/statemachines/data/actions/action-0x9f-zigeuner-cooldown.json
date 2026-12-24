@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x9f.c",
       "function": "he_RunAction0x9f",
       "module": "GOLDTL",
       "va": "0x0057c8d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_ScheduleZigeunerActionExpiry.c",
       "function": "he_ScheduleZigeunerActionExpiry",
       "module": "GOLDTL",
       "va": "0x0057c860",
@@ -37,7 +35,7 @@
       "id": "sm1",
       "label": "-1 Marker active",
       "value": "-1",
-      "doc": "Written by he_ScheduleZigeunerActionExpiry.c:14. due_time = creation + 24 hours."
+      "doc": "Written by he_ScheduleZigeunerActionExpiry:3. due_time = creation + 24 hours."
     },
     {
       "id": "freed",
@@ -54,11 +52,11 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x9f.c:12",
+      "src": "he_RunAction0x9f:7",
       "doc": "A day has passed. The house is no longer marked and may use the Zigeuner again."
     }
   ],
   "notes": [
-    "State -2 is freed the same way (he_RunAction0x9f.c:11). Any other state would leave the record in place; no writer of another state was found."
+    "State -2 is freed the same way (he_RunAction0x9f:6). Any other state would leave the record in place; no writer of another state was found."
   ]
 }

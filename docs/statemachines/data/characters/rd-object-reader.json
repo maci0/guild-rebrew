@@ -8,7 +8,6 @@
   "summary": "rd_object reads one object record from a scene stream and recurses into its child and sibling records. The object kind selects which field block follows the header. The stream version gates most optional fields.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/rd_object.c",
       "function": "rd_object",
       "module": "GOLDTL",
       "va": "0x00447110",
@@ -161,7 +160,7 @@
       "actions": [
         "returned_object = 0"
       ],
-      "src": "rd_object.c:481",
+      "src": "rd_object:24",
       "doc": "The file version is not supported, so no object is created."
     },
     {
@@ -179,7 +178,7 @@
         "d3_SpawnObject"
       ],
       "doc": "Versions before 0x3a6c00a6 map the stored type 0..8 to a kind; later versions store the kind.",
-      "src": "rd_object.c:533"
+      "src": "rd_object:76"
     },
     {
       "from": "idle",
@@ -191,7 +190,7 @@
       "calls": [
         "d3_SpawnObject"
       ],
-      "src": "rd_object.c:762",
+      "src": "rd_object:305",
       "doc": "The record is marked absent and an empty node is created in its place."
     },
     {
@@ -199,7 +198,7 @@
       "to": "mesh",
       "event": "next",
       "guard": "kind == 1 || kind == 4",
-      "src": "rd_object.c:542",
+      "src": "rd_object:85",
       "doc": "The object is a mesh, so the mesh data follows."
     },
     {
@@ -207,7 +206,7 @@
       "to": "transform",
       "event": "next",
       "guard": "kind == 2 || kind == 3",
-      "src": "rd_object.c:610",
+      "src": "rd_object:153",
       "doc": "The object is a transform node, so position and rotation follow."
     },
     {
@@ -215,7 +214,7 @@
       "to": "kind0",
       "event": "next",
       "guard": "kind == 0",
-      "src": "rd_object.c:628",
+      "src": "rd_object:171",
       "doc": "The object has kind 0. Its flag byte, one dword, its position and two vectors follow, but no rotation."
     },
     {
@@ -223,7 +222,7 @@
       "to": "light",
       "event": "next",
       "guard": "kind >= 5 && kind <= 8",
-      "src": "rd_object.c:639",
+      "src": "rd_object:182",
       "doc": "The object is a light, so the light settings follow."
     },
     {
@@ -233,7 +232,7 @@
       "calls": [
         "ReportMessage"
       ],
-      "src": "rd_object.c:746",
+      "src": "rd_object:289",
       "doc": "The object kind is unknown. The game reports it and reads no kind data."
     },
     {
@@ -246,7 +245,7 @@
         "d3_AddObjectDrawData"
       ],
       "doc": "Falls through to the transform block. When a LOD model from version 0x3a6c00a4 fails to load, the global d3_MissingLodFlag is set; the \"Missing LOD\" text is formatted but never reported.",
-      "src": "rd_object.c:612"
+      "src": "rd_object:155"
     },
     {
       "from": "transform",
@@ -258,7 +257,7 @@
         "d3_SetNodePosition",
         "d3_SetObjectVisible"
       ],
-      "src": "rd_object.c:749",
+      "src": "rd_object:292",
       "doc": "The transform is applied and the reader goes on to the children."
     },
     {
@@ -272,7 +271,7 @@
         "d3_SetNodePosition",
         "d3_SetObjectVisible"
       ],
-      "src": "rd_object.c:749",
+      "src": "rd_object:292",
       "doc": "The plain node's data is applied and the reader goes on to the children."
     },
     {
@@ -288,13 +287,13 @@
         "d3_SetObjectVisible"
       ],
       "doc": "Missing light slots up to 7 are filled from the last one read.",
-      "src": "rd_object.c:749"
+      "src": "rd_object:292"
     },
     {
       "from": "unknown",
       "to": "children",
       "event": "next",
-      "src": "rd_object.c:749",
+      "src": "rd_object:292",
       "doc": "Nothing was read for the unknown kind. Rotation and position are still applied from the spawned object's fields and the reader goes on to the children.",
       "calls": [
         "d3_SetObjectRotation",
@@ -306,7 +305,7 @@
       "from": "placeholder-node",
       "to": "children",
       "event": "next",
-      "src": "rd_object.c:770",
+      "src": "rd_object:313",
       "doc": "The empty node has no data of its own and the reader goes on to the children."
     },
     {
@@ -319,7 +318,7 @@
         "d3_AttachSceneNode",
         "d3_RegisterSceneObject"
       ],
-      "src": "rd_object.c:772",
+      "src": "rd_object:315",
       "doc": "The object has children, which are read and attached below it. A root object that is not a placeholder is then registered with the scene."
     },
     {
@@ -330,7 +329,7 @@
         "d3_RegisterSceneObject"
       ],
       "doc": "The object has no children. A root object that is not a placeholder is registered with the scene.",
-      "src": "rd_object.c:774"
+      "src": "rd_object:317"
     },
     {
       "from": "siblings",
@@ -344,7 +343,7 @@
         "m_FreeTracked"
       ],
       "doc": "An empty placeholder is freed and the call returns null.",
-      "src": "rd_object.c:782"
+      "src": "rd_object:325"
     },
     {
       "from": "siblings",
@@ -359,7 +358,7 @@
         "d3_AppendObjectSibling",
         "d3_RegisterSceneObject"
       ],
-      "src": "rd_object.c:779",
+      "src": "rd_object:322",
       "doc": "More objects follow on the same level, which are read and chained to this one. A placeholder is registered with the scene."
     },
     {
@@ -369,7 +368,7 @@
       "actions": [
         "returned_object = 1"
       ],
-      "src": "rd_object.c:785",
+      "src": "rd_object:328",
       "doc": "No further object follows on this level. A placeholder that has children is registered with the scene.",
       "calls": [
         "d3_RegisterSceneObject"
@@ -384,14 +383,14 @@
         "d3_LoadTextureSurface"
       ],
       "doc": "Events are read from version 0x3a6c00a7. The pick mask is 0 for typed objects whose scene kind is not 2, 3 or 4 and -1 otherwise. With the resources argument set, the textures of up to three LODs are loaded.",
-      "src": "rd_object.c:817"
+      "src": "rd_object:360"
     }
   ],
   "notes": [
-    "This machine describes rd_object in GOLDTL 0x00447110 and GOLDDETL 0x0043e890; GOLD has its own body (0x0044abb0, 3432 bytes). The GOLD native was disassembled and compared with GOLDTL: both make the same 89 calls in the same order (GOLD uses d3_AttachCachedModelParts, d3_GetScenePresetCount, d3_RegisterSceneObject and d3_LoadTextureSurface where GOLDTL has the TL variants) and test the same constants, so the version gates and kind blocks of this machine hold for GOLD. Differences found: the object flag bits are packed at other positions, the three texture records have a stride of 0x198 instead of 0x4a4 (0x0044b8b4), and after positioning GOLD clears bit 0x20 of +0x210 when the scene kind at +0x220 is 1 (0x0044b682..0x0044b687), a step GOLDTL does not have. Matched branch by branch, every kind block reads the same fields in the same order; the remaining differences are layout and two stored values. GOLD keeps the object fields 4 bytes lower (+0x200, +0x1f8 and flag bytes +0x210..+0x212 for GOLDTL +0x204, +0x1fc and +0x214..+0x216; +0x218 and +0x220 are unchanged), with the bits moved: GOLDTL +0x214 bit 0x20 is GOLD +0x210 bit 0x80, 0x214/0x40 is 0x211/0x01, 0x214/0x80 is 0x211/0x02, 0x215/0x01 is 0x211/0x04, 0x215/0x04 is 0x211/0x10, and 0x216 bits 0x03, 0x04, 0x08, 0x10 are 0x212 bits 0x0c, 0x10, 0x20, 0x40. GOLD stores two values GOLDTL reads and drops (rd_object.c:546 and :643): the second model byte and the first light byte both go to +0x210 bit 0x20 (0x0044ad8b, 0x0044b185), the bit later cleared for scene kind 1. GOLD also stores the first model dword at +0x214 (0x0044aea6; GOLDTL drops it, rd_object.c:568). In the draw records the model pointer and texture entries are at +0x104 and +0x108 (GOLDTL +0x40c and +0x410), the model's texture count at +0x1e0 (GOLDTL +0x1e4), and the GOLD texture load passes an extra argument 0 (0x0044b89f).",
+    "This machine describes rd_object in GOLDTL 0x00447110 and GOLDDETL 0x0043e890; GOLD has its own body (0x0044abb0, 3432 bytes). The GOLD native was disassembled and compared with GOLDTL: both make the same 89 calls in the same order (GOLD uses d3_AttachCachedModelParts, d3_GetScenePresetCount, d3_RegisterSceneObject and d3_LoadTextureSurface where GOLDTL has the TL variants) and test the same constants, so the version gates and kind blocks of this machine hold for GOLD. Differences found: the object flag bits are packed at other positions, the three texture records have a stride of 0x198 instead of 0x4a4 (0x0044b8b4), and after positioning GOLD clears bit 0x20 of +0x210 when the scene kind at +0x220 is 1 (0x0044b682..0x0044b687), a step GOLDTL does not have. Matched branch by branch, every kind block reads the same fields in the same order; the remaining differences are layout and two stored values. GOLD keeps the object fields 4 bytes lower (+0x200, +0x1f8 and flag bytes +0x210..+0x212 for GOLDTL +0x204, +0x1fc and +0x214..+0x216; +0x218 and +0x220 are unchanged), with the bits moved: GOLDTL +0x214 bit 0x20 is GOLD +0x210 bit 0x80, 0x214/0x40 is 0x211/0x01, 0x214/0x80 is 0x211/0x02, 0x215/0x01 is 0x211/0x04, 0x215/0x04 is 0x211/0x10, and 0x216 bits 0x03, 0x04, 0x08, 0x10 are 0x212 bits 0x0c, 0x10, 0x20, 0x40. GOLD stores two values GOLDTL reads and drops (rd_object:89,186): the second model byte and the first light byte both go to +0x210 bit 0x20 (0x0044ad8b, 0x0044b185), the bit later cleared for scene kind 1. GOLD also stores the first model dword at +0x214 (0x0044aea6; GOLDTL drops it, rd_object:111). In the draw records the model pointer and texture entries are at +0x104 and +0x108 (GOLDTL +0x40c and +0x410), the model's texture count at +0x1e0 (GOLDTL +0x1e4), and the GOLD texture load passes an extra argument 0 (0x0044b89f).",
     "A hidden marker makes the object invisible and prefixes its name with '!'.",
     "Kind numbers: d3_OBJECT_HIDDEN 1, d3_OBJECT_CAMERA 3, d3_OBJECT_MODEL 4 (object_kinds.h).",
     "The model block has two formats: from version 0x3a6c00a4 one optional LOD name, before that a list of model names plus a shadow model.",
-    "The marker step at rd_object.c:752 (d3_SetObjectVisible and the '!' name prefix) runs after every typed kind block, so it is listed on each transition into the child subtree except the placeholder one."
+    "The marker step at rd_object:295 (d3_SetObjectVisible and the '!' name prefix) runs after every typed kind block, so it is listed on each transition into the child subtree except the placeholder one."
   ]
 }

@@ -8,7 +8,6 @@
   "summary": "Shows the ruin of a family that has run out of money. In single player games the game ends, in network games the property is dissolved.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c",
       "function": "cut_RunPleiteCutscene",
       "module": "GOLDTL",
       "va": "0x004e3020",
@@ -114,7 +113,7 @@
         "evt_StartGfxScript",
         "cut_WaitForTimeoutOrInput"
       ],
-      "src": "cut_RunPleiteCutscene.c:76",
+      "src": "cut_RunPleiteCutscene:33",
       "doc": "The scene opens."
     },
     {
@@ -124,7 +123,7 @@
       "calls": [
         "d3snd_QueueSoundIfAllowed"
       ],
-      "src": "cut_RunPleiteCutscene.c:83",
+      "src": "cut_RunPleiteCutscene:40",
       "doc": "The speaker begins."
     },
     {
@@ -134,7 +133,7 @@
       "calls": [
         "d3_CreateSceneRain"
       ],
-      "src": "cut_RunPleiteCutscene.c:89",
+      "src": "cut_RunPleiteCutscene:46",
       "doc": "The weather turns bad."
     },
     {
@@ -144,7 +143,7 @@
       "calls": [
         "d3snd_QueueSoundIfAllowed"
       ],
-      "src": "cut_RunPleiteCutscene.c:92",
+      "src": "cut_RunPleiteCutscene:49",
       "doc": "The speaker goes on."
     },
     {
@@ -154,7 +153,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:107",
+      "src": "cut_RunPleiteCutscene:64",
       "doc": "The scene is over."
     },
     {
@@ -164,7 +163,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:82",
+      "src": "cut_RunPleiteCutscene:39",
       "doc": "The player has seen enough."
     },
     {
@@ -174,7 +173,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:87",
+      "src": "cut_RunPleiteCutscene:44",
       "doc": "The player has seen enough."
     },
     {
@@ -184,7 +183,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:90",
+      "src": "cut_RunPleiteCutscene:47",
       "doc": "The player has seen enough."
     },
     {
@@ -194,7 +193,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:95",
+      "src": "cut_RunPleiteCutscene:52",
       "doc": "The player has seen enough."
     },
     {
@@ -217,7 +216,7 @@
         "msx_RestoreMusicIfAllowed",
         "main_ExitToFrameHandler"
       ],
-      "src": "cut_RunPleiteCutscene.c:121",
+      "src": "cut_RunPleiteCutscene:78",
       "doc": "The scene is torn down, the family head's health is set to 0 and the game is left for the main menu."
     },
     {
@@ -239,7 +238,7 @@
         "msx_RestoreMusicIfAllowed",
         "gm_LiquidateEntityAssets"
       ],
-      "src": "cut_RunPleiteCutscene.c:125",
+      "src": "cut_RunPleiteCutscene:82",
       "doc": "The scene is torn down and house and goods of the family are sold off."
     }
   ]

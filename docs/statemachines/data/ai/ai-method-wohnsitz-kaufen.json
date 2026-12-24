@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartWohnsitzKaufen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c",
       "module": "GOLDTL",
       "va": "0x00497990",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunWohnsitzKaufen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c",
       "module": "GOLDTL",
       "va": "0x00497e60",
       "status": "RELOC",
@@ -328,7 +326,7 @@
         "he_StartHandlungSearch",
         "gm_BuyBuilding"
       ],
-      "src": "ai_wohnsitz_kaufen.c:212",
+      "src": "ai_RunWohnsitzKaufen:15",
       "doc": "The sale offer for the ordered building is still there, so the building is bought at the offered price."
     },
     {
@@ -339,7 +337,7 @@
       "actions": [
         "run_ret = 0"
       ],
-      "src": "ai_wohnsitz_kaufen.c:210",
+      "src": "ai_RunWohnsitzKaufen:13",
       "doc": "The order is not a purchase or the offer has gone, so nothing is bought."
     }
   ],

@@ -8,7 +8,6 @@
   "summary": "d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/lc_location.c",
       "function": "d2_RunKerkerplanHotspot",
       "module": "GOLDTL",
       "va": "0x005acf90",
@@ -75,7 +74,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The visit starts. Old status texts are cleared.",
-      "src": "lc_location.c:28"
+      "src": "d2_RunKerkerplanHotspot:5"
     },
     {
       "from": "waiting",
@@ -87,14 +86,14 @@
         "RegisterStatusText"
       ],
       "doc": "Another frame passes with the hotspot on screen.",
-      "src": "lc_location.c:30"
+      "src": "d2_RunKerkerplanHotspot:7"
     },
     {
       "from": "waiting",
       "to": "outside",
       "event": "frame",
       "doc": "The frame loop ended, so the player left the building view.",
-      "src": "lc_location.c:29"
+      "src": "d2_RunKerkerplanHotspot:6"
     },
     {
       "from": "waiting",
@@ -108,7 +107,7 @@
         "d2_RunKerkerplanDialog"
       ],
       "doc": "The player clicked the dungeon plan. Its dialog opens.",
-      "src": "lc_location.c:32"
+      "src": "d2_RunKerkerplanHotspot:9"
     },
     {
       "from": "dialog",
@@ -116,14 +115,14 @@
       "event": "frame",
       "guard": "loop_alive",
       "doc": "The dialog returned and the hotspot is offered again.",
-      "src": "lc_location.c:29"
+      "src": "d2_RunKerkerplanHotspot:6"
     },
     {
       "from": "dialog",
       "to": "outside",
       "event": "frame",
       "doc": "The dialog returned and the next frame loop call ends the loop, so the visit leaves the hotspot without offering it again.",
-      "src": "lc_location.c:29"
+      "src": "d2_RunKerkerplanHotspot:6"
     }
   ],
   "notes": [

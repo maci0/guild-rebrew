@@ -8,14 +8,12 @@
   "summary": "Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. No code path creates a type 0 entry, so it is a leftover developer test scene.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c",
       "function": "cut_RunTobyCutscene",
       "module": "GOLDTL",
       "va": "0x004e1920",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_NoopTobyCutsceneStep.c",
       "function": "cut_NoopTobyCutsceneStep",
       "module": "GOLDTL",
       "va": "0x004e1950",
@@ -80,7 +78,7 @@
         "cut_StartSceneCutscene",
         "cut_RunTurnRound"
       ],
-      "src": "cut_RunTobyCutscene.c:11",
+      "src": "cut_RunTobyCutscene:3",
       "doc": "Scene is ready, the first round starts."
     },
     {
@@ -93,7 +91,7 @@
       "calls": [
         "cut_RunTurnRound"
       ],
-      "src": "cut_RunTobyCutscene.c:12",
+      "src": "cut_RunTobyCutscene:4",
       "doc": "First round finished."
     },
     {
@@ -106,7 +104,7 @@
       "calls": [
         "cut_WaitTicks"
       ],
-      "src": "cut_RunTobyCutscene.c:13",
+      "src": "cut_RunTobyCutscene:5",
       "doc": "Second round finished."
     },
     {
@@ -116,12 +114,12 @@
       "calls": [
         "cut_CleanupCutscene"
       ],
-      "src": "cut_RunTobyCutscene.c:15",
+      "src": "cut_RunTobyCutscene:7",
       "doc": "Pause is over, the scene is released."
     }
   ],
   "notes": [
-    "The registration in cut_registry.c:67 passes cut_NoopTobyCutsceneStep (a single ret) as the human step and no AI step, no event handler and no check callback.",
+    "The registration in cut_InitCutsceneRegistry:9 passes cut_NoopTobyCutsceneStep (a single ret) as the human step and no AI step, no event handler and no check callback.",
     "The scene is not reachable in GOLDTL. Cutscene entries are created only from packets sent through cm_EnqueueStagedPacket (0x004c5980; cm_RequestCreateCutscene 0x004c59b0 has no caller). All 21 call sites were read and every one sets a nonzero type at +8: 1 (main_RunGameLoop), 2 (he_RunAction0x2c), 3 (raids, attacks, patrols, d2_BroadcastCutscene0xa2), 4 (duel, debug hotkey 0x00535f02), 5 (executions, Prozess punishment), 6 (courtship 0x0054d5ed, debug hotkey 0x00536416), 7 (births), 8 (character death), 0xa (Pacht), and 4 to 0xa from d2_RunTheatreCutscenePicker. Type 0 could only come back from a savegame entry. Who Toby is cannot be read from the code: the only trace is the scene file name cutscene_toby.ed3."
   ]
 }

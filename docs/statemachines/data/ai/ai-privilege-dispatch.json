@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_DispatchPrivilege",
-      "file": "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c",
       "module": "GOLDTL",
       "va": "0x004aa550",
       "basis": "source"

@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_event_messagebox.c",
       "function": "he_RunEventMessagebox",
       "module": "GOLDTL",
       "va": "0x0055f5c0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_event_messagebox.c",
       "function": "he_StartEventMessagebox",
       "module": "GOLDTL",
       "va": "0x0055f590",
@@ -214,14 +212,14 @@
         "he_FreeAction"
       ],
       "doc": "The slot kind of the record's house is not 6.",
-      "src": "he_event_messagebox.c:54"
+      "src": "he_StartEventMessagebox:8"
     },
     {
       "from": "created",
       "to": "s0",
       "event": "start",
       "doc": "A message for a human player is ready to be shown. action_state = 0, voice handle +0xec = 0.",
-      "src": "he_event_messagebox.c:49"
+      "src": "he_StartEventMessagebox:3"
     },
     {
       "from": "s0",
@@ -501,8 +499,8 @@
   "notes": [
     "The transitions were read from the GOLDTL disassembly at 0x0055f5c0 (jump table at 0x0055fcb8, index action_state + 2: -2 and -1 share 0x0055fc62, 0 is 0x0055f606, 1 is 0x0055f915). The C body in he_event_messagebox.c shows the same control flow.",
     "The answer check returns at once when the slot pointer +0x74 is 0 (0x0055fa0e). That case is not modelled because state 1 is only entered with a slot.",
-    "Two modal tests exist in the native code and in he_event_messagebox.c:212-245, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.",
+    "Two modal tests exist in the native code and in he_RunEventMessagebox:151-184, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.",
     "In the button 2 path of a cutscene box the native code dereferences the cutscene record without a null test (0x0055fbc8).",
-    "he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_RegisterActionHandlers.c:145."
+    "he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_RegisterActionHandlers:18."
   ]
 }

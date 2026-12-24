@@ -8,14 +8,12 @@
   "summary": "The commands GESETZ and GESETZ_REL change one of two town laws: RECHTSPRECHUNG_HAERTE (severity of justice, law 0) or AEMTEREINKOMMEN (income of offices, law 0xf). GESETZ sets a value; GESETZ_REL was meant to add to or subtract from the current one.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_HandleGesetz.c",
       "function": "hst_HandleGesetz",
       "module": "GOLDTL",
       "va": "0x004b0b30",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_HandleGesetzRel.c",
       "function": "hst_HandleGesetzRel",
       "module": "GOLDTL",
       "va": "0x004b0c90",
@@ -117,7 +115,7 @@
       "guard": "relative",
       "returns": "0",
       "doc": "GESETZ_REL never works in the shipped game. After PLUS or MINUS the handler skips the length of a law name instead of the length of the sign word, does not find the underscore there and gives up.",
-      "src": "hst_HandleGesetzRel.c:58"
+      "src": "hst_HandleGesetzRel:31"
     },
     {
       "from": "parse",
@@ -128,7 +126,7 @@
       ],
       "returns": "0",
       "doc": "The command word is written wrongly or the law does not exist.",
-      "src": "hst_HandleGesetz.c:59"
+      "src": "hst_HandleGesetz:34"
     },
     {
       "from": "parse",
@@ -136,7 +134,7 @@
       "guard": "strict && (n < lo || n > hi)",
       "returns": "0",
       "doc": "The law does not accept values outside its range.",
-      "src": "hst_HandleGesetz.c:62"
+      "src": "hst_HandleGesetz:37"
     },
     {
       "from": "parse",
@@ -149,7 +147,7 @@
       ],
       "returns": "1",
       "doc": "The town gets the new law value, adjusted to the allowed range if needed.",
-      "src": "hst_HandleGesetz.c:67"
+      "src": "hst_HandleGesetz:42"
     }
   ],
   "notes": [

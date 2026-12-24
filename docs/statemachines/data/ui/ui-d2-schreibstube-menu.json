@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSchreibstubeMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunSchreibstubeMenu.c",
       "module": "GOLDTL",
       "va": "0x005acb30",
       "status": "RELOC",
@@ -104,7 +103,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunSchreibstubeMenu.c:34",
+      "src": "d2_RunSchreibstubeMenu:14",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -118,7 +117,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSchreibstubeMenu.c:46",
+      "src": "d2_RunSchreibstubeMenu:26",
       "calls": [
         "d2_ShowPersonalbuch"
       ],
@@ -132,7 +131,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSchreibstubeMenu.c:49",
+      "src": "d2_RunSchreibstubeMenu:29",
       "calls": [
         "d2_ShowLagerOptions"
       ],
@@ -146,7 +145,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSchreibstubeMenu.c:52",
+      "src": "d2_RunSchreibstubeMenu:32",
       "calls": [
         "d2_RunProduktionDialog"
       ],
@@ -160,7 +159,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSchreibstubeMenu.c:55",
+      "src": "d2_RunSchreibstubeMenu:35",
       "calls": [
         "d2_OpenTransportPanel"
       ],
@@ -174,7 +173,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSchreibstubeMenu.c:58",
+      "src": "d2_RunSchreibstubeMenu:38",
       "calls": [
         "d2_OpenMeisterbriefDialog"
       ],
@@ -184,7 +183,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSchreibstubeMenu.c:35",
+      "src": "d2_RunSchreibstubeMenu:15",
       "doc": "The player leaves the scriptorium menu."
     }
   ]

@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "gm_FindRichestEntity",
-      "file": "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c",
       "module": "GOLDTL",
       "va": "0x004fd400",
       "basis": "native"
@@ -64,7 +63,7 @@
     {
       "id": "query",
       "label": "gm_FindRichestEntity(&id, &value)",
-      "doc": "Called at the start of a player turn (gm_BeginPlayerTurn.c:250), by the sermon collection (gm_ApplyPredigtCollection.c:43), by gm_RefreshEntityChainStats and by gm_bard_poem.c."
+      "doc": "Called at the start of a player turn (gm_BeginPlayerTurn:49), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by gm_bard_poem.c."
     }
   ],
   "initial": "empty",

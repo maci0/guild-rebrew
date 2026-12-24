@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunKircheMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunKircheMenu.c",
       "module": "GOLDTL",
       "va": "0x005acc80",
       "status": "RELOC",
@@ -132,7 +131,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunKircheMenu.c:28",
+      "src": "d2_RunKircheMenu:12",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -146,7 +145,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKircheMenu.c:47",
+      "src": "d2_RunKircheMenu:31",
       "calls": [
         "d2_RunChurchSermonDialog"
       ],
@@ -160,11 +159,11 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKircheMenu.c:50",
+      "src": "d2_RunKircheMenu:34",
       "calls": [
         "d2_RunTaufeDialog"
       ],
-      "doc": "The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true the baptism dialog is called from line 52 and again from line 63."
+      "doc": "The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true the baptism dialog is called from d2_RunKircheMenu:34 and again from d2_RunKircheMenu:45."
     },
     {
       "from": "menu",
@@ -174,7 +173,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKircheMenu.c:55",
+      "src": "d2_RunKircheMenu:39",
       "calls": [
         "d2_OpenBeichteDialog"
       ],
@@ -188,7 +187,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunKircheMenu.c:58",
+      "src": "d2_RunKircheMenu:42",
       "calls": [
         "d2_RunKircheSpendenDialog"
       ],
@@ -202,7 +201,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKircheMenu.c:66",
+      "src": "d2_RunKircheMenu:50",
       "calls": [
         "d2_OpenBeichteDialog"
       ],
@@ -212,12 +211,12 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunKircheMenu.c:29",
+      "src": "d2_RunKircheMenu:13",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ],
   "notes": [
-    "The click dispatch at line 55 only tests e+0x27 against gm_LocalPlayerSlot, while registration at line 36 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.",
+    "The click dispatch at d2_RunKircheMenu:37 only tests e+0x27 against gm_LocalPlayerSlot, while registration at d2_RunKircheMenu:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.",
     "Addresses: GOLD 0x005a3960, GOLDDE 0x005a3810, GOLDTL 0x005acc80 and GOLDDETL 0x00591790."
   ]
 }

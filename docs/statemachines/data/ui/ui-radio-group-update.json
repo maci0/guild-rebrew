@@ -9,14 +9,12 @@
   "stateVar": "d2_RadioGroupCursorInit",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c",
       "function": "d2_UpdateRadioGroup",
       "module": "GOLDTL",
       "va": "0x00469630",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SelectRadioGroup.c",
       "function": "d2_SelectRadioGroup",
       "module": "GOLDTL",
       "va": "0x004695a0",

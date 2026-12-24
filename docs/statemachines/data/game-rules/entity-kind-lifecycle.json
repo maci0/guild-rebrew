@@ -10,49 +10,42 @@
   "sources": [
     {
       "function": "gm_UpdateActiveEntities",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c",
       "module": "GOLDTL",
       "va": "0x004ff0f0",
       "basis": "native"
     },
     {
       "function": "gm_TransferEntityBuildings",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005099e0",
       "basis": "native"
     },
     {
       "function": "gm_TransferDynastyEstate",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00509620",
       "basis": "native"
     },
     {
       "function": "gm_ResetDynastySlot",
-      "file": "src/Develop/DieGildeAddOn/game/gm_ResetDynastySlot.c",
       "module": "GOLDTL",
       "va": "0x005413d0",
       "basis": "source"
     },
     {
       "function": "gm_UpdateEntityPregnancy",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c",
       "module": "GOLDTL",
       "va": "0x004ff490",
       "basis": "source"
     },
     {
       "function": "gm_IsNpcEntityState",
-      "file": "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c",
       "module": "GOLDTL",
       "va": "0x0047d220",
       "basis": "source"
     },
     {
       "function": "gm_AllocClientSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLD",
       "va": "0x00507690",
       "basis": "native"
@@ -304,7 +297,7 @@
         "cm_RequestAllocSpieler"
       ],
       "doc": "The pregnancy is due (+0x7c above 1.0) and its counter is reset, but the father record is gone or the host refused the allocation, so no child is created.",
-      "src": "gm_UpdateEntityPregnancy.c:133"
+      "src": "gm_UpdateEntityPregnancy:110"
     },
     {
       "from": "unborn",
@@ -325,7 +318,7 @@
         "cm_EnqueueStagedPacket"
       ],
       "doc": "A couple where one parent is a human player (kind 6 or 7) has a child: the record is allocated as kind 8, then marked 0x12 by a field delta, and a birth event is staged for 8 to 11 o'clock.",
-      "src": "gm_UpdateEntityPregnancy.c:140"
+      "src": "gm_UpdateEntityPregnancy:117"
     },
     {
       "from": "unborn",
@@ -340,7 +333,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "Other couples get a child record of kind 8 without ceremony.",
-      "src": "gm_UpdateEntityPregnancy.c:129"
+      "src": "gm_UpdateEntityPregnancy:106"
     },
     {
       "from": "newborn",
@@ -485,7 +478,7 @@
         "cut_FreeCutscene"
       ],
       "doc": "A local human player (kind 6) died without an heir while another kind 6 record still lives: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed. A dead kind 7 slot is not changed here.",
-      "src": "gm_ResetDynastySlot.c:102"
+      "src": "gm_ResetDynastySlot:59"
     },
     {
       "from": "player",
@@ -496,14 +489,14 @@
         "game_over = 1"
       ],
       "doc": "No living human player is left, so the game ends.",
-      "src": "gm_ResetDynastySlot.c:80"
+      "src": "gm_ResetDynastySlot:37"
     },
     {
       "from": "player",
       "to": "player",
       "event": "dynasty-lost",
       "doc": "The slot is alive or is of kind 7; nothing changes.",
-      "src": "gm_ResetDynastySlot.c:83"
+      "src": "gm_ResetDynastySlot:40"
     }
   ],
   "notes": [

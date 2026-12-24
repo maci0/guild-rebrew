@@ -8,7 +8,6 @@
   "summary": "Movement step of the Sensenmann plague event (kind 120). EvtSensenmann calls it in action_state 0; the return value tells the caller whether the figure is still flying (1), has reached the target building (2) or is not ready (0). Each moving call advances the 3D node toward the target by the game ticks elapsed since the previous call.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c",
       "function": "he_StepSensenmannMove",
       "module": "GOLDTL",
       "va": "0x00558680",

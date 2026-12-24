@@ -8,7 +8,6 @@
   "summary": "Tavern games: the 3 machines of this part of the game and what activates them. The player sits down at a tavern game, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c",
       "function": "gm_StepCardGameRound",
       "module": "GOLDDETL",
       "va": "0x00495950",
@@ -16,14 +15,12 @@
     },
     {
       "function": "gm_InitCardGame",
-      "file": "src/Develop/DieGildeAddOn/game/gm_InitCardGame.c",
       "module": "GOLDTL",
       "va": "0x004a6bb0",
       "basis": "source"
     },
     {
       "function": "gm_UpdateDiceGameState",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateDiceGameState.c",
       "module": "GOLDTL",
       "va": "0x00493000",
       "basis": "source"

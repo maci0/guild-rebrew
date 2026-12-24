@@ -9,7 +9,6 @@
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTheaterInteriorHud.c",
       "function": "d2_RunTheaterInteriorHud",
       "module": "GOLDTL",
       "va": "0x005e6950",
@@ -92,14 +91,14 @@
         "d2_ShowBlutracheDialog"
       ],
       "doc": "The player clicked contact_THEATERSTUECK (stage play) while it is offered, so the game opens d2_ShowBlutracheDialog on top of the room view.",
-      "src": "d2_RunTheaterInteriorHud.c:26"
+      "src": "d2_RunTheaterInteriorHud:15"
     },
     {
       "from": "in-stueck",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTheaterInteriorHud.c:26"
+      "src": "d2_RunTheaterInteriorHud:15"
     },
     {
       "from": "idle",
@@ -113,21 +112,21 @@
         "d2_RunCardGameDialog"
       ],
       "doc": "The player clicked contact_KARTENSPIEL (card game) while it is offered, so the game opens d2_RunCardGameDialog on top of the room view.",
-      "src": "d2_RunTheaterInteriorHud.c:29"
+      "src": "d2_RunTheaterInteriorHud:18"
     },
     {
       "from": "in-karten",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTheaterInteriorHud.c:29"
+      "src": "d2_RunTheaterInteriorHud:18"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunTheaterInteriorHud.c:19"
+      "src": "d2_RunTheaterInteriorHud:8"
     }
   ],
   "notes": [

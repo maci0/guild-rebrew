@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunBeweiseDetailsTrialDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseDetailsTrialDialog.c",
       "module": "GOLDTL",
       "va": "0x005d9f70",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "d2_RunBeweiseDetailsAltTrialDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseDetailsAltTrialDialog.c",
       "module": "GOLDTL",
       "va": "0x005da560",
       "status": "RELOC",
@@ -134,7 +132,7 @@
       "to": "check",
       "event": "enter",
       "doc": "The player clicked a person in the evidence overview.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:174"
+      "src": "d2_RunBeweiseDetailsTrialDialog:19"
     },
     {
       "from": "check",
@@ -144,7 +142,7 @@
         "ret = 0"
       ],
       "doc": "The person has no dynasty slot, so there is nobody to accuse. Nothing is shown.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:174"
+      "src": "d2_RunBeweiseDetailsTrialDialog:19"
     },
     {
       "from": "check",
@@ -154,7 +152,7 @@
         "ret = 0x60"
       ],
       "doc": "The actor holds no evidence against this person. The caller is told there is no case.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:178"
+      "src": "d2_RunBeweiseDetailsTrialDialog:23"
     },
     {
       "from": "check",
@@ -170,7 +168,7 @@
         "gm_GetLawEntry"
       ],
       "doc": "The person is immune from prosecution through an office privilege. The list is shown with a notice in place of the accuse button.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:216"
+      "src": "d2_RunBeweiseDetailsTrialDialog:61"
     },
     {
       "from": "check",
@@ -187,7 +185,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The evidence list is shown. The accuse button is greyed out unless at least one proof is usable in court.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:220"
+      "src": "d2_RunBeweiseDetailsTrialDialog:65"
     },
     {
       "from": "open",
@@ -202,7 +200,7 @@
         "gs_StartCourtTrial"
       ],
       "doc": "The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind this dialog.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:231"
+      "src": "d2_RunBeweiseDetailsTrialDialog:76"
     },
     {
       "from": "open",
@@ -212,7 +210,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to go back to the evidence overview without accusing.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:227"
+      "src": "d2_RunBeweiseDetailsTrialDialog:72"
     },
     {
       "from": "open",
@@ -222,12 +220,12 @@
         "d2_DestroyForm"
       ],
       "doc": "The evidence list is removed from the screen.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:236"
+      "src": "d2_RunBeweiseDetailsTrialDialog:81"
     }
   ],
   "notes": [
-    "d2_RunBeweiseDetailsAltTrialDialog (d2_RunBeweiseDetailsAltTrialDialog.c:69-131) differs: it returns 0 without evidence, always creates the button and disables it when immune or nothing is usable (line 110), calls gs_StartCourtTrial with mode 1 and returns its result, 0x20 otherwise.",
-    "GOLD body: 0x005cdce0, lines 39-116 of the same file, with d2_CenterDialogWindows and d2_DestroyForm.",
+    "d2_RunBeweiseDetailsAltTrialDialog (d2_RunBeweiseDetailsAltTrialDialog:16-78) differs: it returns 0 without evidence, always creates the button and disables it when immune or nothing is usable (d2_RunBeweiseDetailsAltTrialDialog:62), calls gs_StartCourtTrial with mode 1 and returns its result, 0x20 otherwise.",
+    "GOLD body: 0x005cdce0, GOLD.d2_RunBeweiseDetailsTrialDialog, with d2_CenterDialogWindows and d2_DestroyForm.",
     "The accuse guard models the disabled element. The C code itself only compares the element id."
   ]
 }

@@ -9,7 +9,6 @@
   "stateVar": "selected (local), stored in ((HE_ACTION_RECORD*) owner)->f_ac",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_TriggerAhmLabEvent.c",
       "function": "he_TriggerAhmLabEvent",
       "module": "GOLDTL",
       "va": "0x00576750",
@@ -125,7 +124,7 @@
       "event": "trigger",
       "guard": "!is_lab",
       "doc": "Not an alchemist building: return.",
-      "src": "he_TriggerAhmLabEvent.c:40"
+      "src": "he_TriggerAhmLabEvent:16"
     },
     {
       "from": "idle",
@@ -135,7 +134,7 @@
         "gm_QueryEntities",
         "gm_RandomMod"
       ],
-      "src": "he_TriggerAhmLabEvent.c:68",
+      "src": "he_TriggerAhmLabEvent:44",
       "doc": "The building is an alchemist laboratory, so one random laboratory incident is rolled."
     },
     {
@@ -151,7 +150,7 @@
         "ahm_RequestSetMatchingSlotValue",
         "he_NotifyDomizilSkillGain"
       ],
-      "src": "he_TriggerAhmLabEvent.c:128",
+      "src": "he_TriggerAhmLabEvent:104",
       "doc": "The roll landed on the recipe mishap and the alchemist has a recipe slot that can lose quality."
     },
     {
@@ -168,7 +167,7 @@
         "cm_RequestChangeAttribute",
         "he_NotifyAlchemistDiscovery"
       ],
-      "src": "he_TriggerAhmLabEvent.c:77",
+      "src": "he_TriggerAhmLabEvent:53",
       "doc": "The roll (or the fallback after an impossible outcome) gives a discovery: one of the special laboratory objects is unlocked and the owner is told."
     },
     {
@@ -185,7 +184,7 @@
         "cm_RequestChangeAttribute",
         "he_NotifyDomizilAccident"
       ],
-      "src": "he_TriggerAhmLabEvent.c:101",
+      "src": "he_TriggerAhmLabEvent:77",
       "doc": "The laboratory is in good enough condition to be damaged, so the incident is an accident that damages the building."
     },
     {
@@ -199,12 +198,12 @@
         "gm_IncreaseEntityStat",
         "he_NotifyDomizilEvent"
       ],
-      "src": "he_TriggerAhmLabEvent.c:120",
+      "src": "he_TriggerAhmLabEvent:96",
       "doc": "Fallback that is always possible: the alchemist simply gains a stat point and gets a message."
     }
   ],
   "notes": [
-    "The guards fold the retry loop at lines 69 to 75: from roll 1 the order is 1, 2, 3; from 2 it is 2, 3; from 3 it is 3; from 4 it is 4, 1, 2, 3.",
+    "The guards fold the retry loop at he_TriggerAhmLabEvent:45-51: from roll 1 the order is 1, 2, 3; from 2 it is 2, 3; from 3 it is 3; from 4 it is 4, 1, 2, 3.",
     "Outcome 1 picks its object starting at a random index of three; outcome 4 picks its recipe slot starting at a random index of six.",
     "The caller he_RunAhmAction0x98 belongs to another part of this slice; this machine is not linked from it."
   ]

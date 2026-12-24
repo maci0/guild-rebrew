@@ -9,42 +9,36 @@
   "sources": [
     {
       "function": "ai_RunEducationObject",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunEducationObject.c",
       "module": "GOLDTL",
       "va": "0x0049aa80",
       "basis": "source"
     },
     {
       "function": "ai_RunSecurityObject",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunSecurityObject.c",
       "module": "GOLDTL",
       "va": "0x0049ba30",
       "basis": "source"
     },
     {
       "function": "ai_RunUseDynastyObject",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseDynastyObject.c",
       "module": "GOLDTL",
       "va": "0x0049b120",
       "basis": "source"
     },
     {
       "function": "ai_RunUseObjectAnsehen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectAnsehen.c",
       "module": "GOLDTL",
       "va": "0x0049a4b0",
       "basis": "source"
     },
     {
       "function": "ai_RunUseObjectGemeinheit",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectGemeinheit.c",
       "module": "GOLDTL",
       "va": "0x0049b680",
       "basis": "source"
     },
     {
       "function": "ai_RunUseObjectMilitary",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectMilitary.c",
       "module": "GOLDTL",
       "va": "0x00499fe0",
       "basis": "source"
@@ -70,7 +64,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "Request field +0xc after the use. gm_UseSpecialObject sets it to 1, except for object 0x175 where it is 1 only on a gm_RandomFloat01 roll of 0.66 or more and 0 otherwise (gm_UseSpecialObject.c:71); the same field decides whether the result text is shown. No recovered effect handler writes -1, so the -1 branch has no known writer.",
+      "doc": "Request field +0xc after the use. gm_UseSpecialObject sets it to 1, except for object 0x175 where it is 1 only on a gm_RandomFloat01 roll of 0.66 or more and 0 otherwise (gm_UseSpecialObject:28); the same field decides whether the result text is shown. No recovered effect handler writes -1, so the -1 branch has no known writer.",
       "min": -1,
       "max": 1
     },
@@ -160,7 +154,7 @@
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
-      "src": "ai_RunEducationObject.c:28"
+      "src": "ai_RunEducationObject:8"
     },
     {
       "from": "*",
@@ -178,7 +172,7 @@
       ],
       "returns": "0x1e",
       "doc": "The character uses an education object (Bildung) and it works as intended. The method's stored effect is scaled by the object's strength.",
-      "src": "ai_RunEducationObject.c:39"
+      "src": "ai_RunEducationObject:19"
     },
     {
       "from": "*",
@@ -196,7 +190,7 @@
       ],
       "returns": "0x1e",
       "doc": "Field +0xc reads -1: the stored effect is set to minus the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunEducationObject.c:43"
+      "src": "ai_RunEducationObject:23"
     },
     {
       "from": "*",
@@ -214,7 +208,7 @@
       ],
       "returns": "0x1e",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunEducationObject.c:46"
+      "src": "ai_RunEducationObject:26"
     },
     {
       "from": "*",
@@ -231,7 +225,7 @@
       ],
       "returns": "0",
       "doc": "The character keeps its education object, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunEducationObject.c:49"
+      "src": "ai_RunEducationObject:29"
     },
     {
       "from": "*",
@@ -248,7 +242,7 @@
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
-      "src": "ai_RunSecurityObject.c:28"
+      "src": "ai_RunSecurityObject:8"
     },
     {
       "from": "*",
@@ -266,7 +260,7 @@
       ],
       "returns": "0x22",
       "doc": "The character uses a security object (Sicherheit) and it works as intended. The method's stored effect is scaled by the object's strength.",
-      "src": "ai_RunSecurityObject.c:39"
+      "src": "ai_RunSecurityObject:19"
     },
     {
       "from": "*",
@@ -284,7 +278,7 @@
       ],
       "returns": "0x22",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunSecurityObject.c:43"
+      "src": "ai_RunSecurityObject:23"
     },
     {
       "from": "*",
@@ -302,7 +296,7 @@
       ],
       "returns": "0x22",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunSecurityObject.c:46"
+      "src": "ai_RunSecurityObject:26"
     },
     {
       "from": "*",
@@ -319,7 +313,7 @@
       ],
       "returns": "0",
       "doc": "The character gains no safety, because its object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunSecurityObject.c:49"
+      "src": "ai_RunSecurityObject:29"
     },
     {
       "from": "*",
@@ -336,7 +330,7 @@
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
-      "src": "ai_RunUseDynastyObject.c:28"
+      "src": "ai_RunUseDynastyObject:8"
     },
     {
       "from": "*",
@@ -354,7 +348,7 @@
       ],
       "returns": "0x20",
       "doc": "The character uses a dynasty object, applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
-      "src": "ai_RunUseDynastyObject.c:37"
+      "src": "ai_RunUseDynastyObject:17"
     },
     {
       "from": "*",
@@ -372,7 +366,7 @@
       ],
       "returns": "0x20",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunUseDynastyObject.c:41"
+      "src": "ai_RunUseDynastyObject:21"
     },
     {
       "from": "*",
@@ -390,7 +384,7 @@
       ],
       "returns": "0x20",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunUseDynastyObject.c:44"
+      "src": "ai_RunUseDynastyObject:24"
     },
     {
       "from": "*",
@@ -407,7 +401,7 @@
       ],
       "returns": "0",
       "doc": "The dynasty object has no effect on the chosen person, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseDynastyObject.c:47"
+      "src": "ai_RunUseDynastyObject:27"
     },
     {
       "from": "*",
@@ -424,7 +418,7 @@
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
-      "src": "ai_RunUseObjectAnsehen.c:28"
+      "src": "ai_RunUseObjectAnsehen:8"
     },
     {
       "from": "*",
@@ -442,7 +436,7 @@
       ],
       "returns": "0x1c",
       "doc": "The character uses a reputation object (Ansehen), applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
-      "src": "ai_RunUseObjectAnsehen.c:39"
+      "src": "ai_RunUseObjectAnsehen:19"
     },
     {
       "from": "*",
@@ -460,7 +454,7 @@
       ],
       "returns": "0x1c",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunUseObjectAnsehen.c:43"
+      "src": "ai_RunUseObjectAnsehen:23"
     },
     {
       "from": "*",
@@ -478,7 +472,7 @@
       ],
       "returns": "0x1c",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunUseObjectAnsehen.c:46"
+      "src": "ai_RunUseObjectAnsehen:26"
     },
     {
       "from": "*",
@@ -495,7 +489,7 @@
       ],
       "returns": "0",
       "doc": "The character gains no reputation (Ansehen), because its object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseObjectAnsehen.c:49"
+      "src": "ai_RunUseObjectAnsehen:29"
     },
     {
       "from": "*",
@@ -512,7 +506,7 @@
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
-      "src": "ai_RunUseObjectGemeinheit.c:27"
+      "src": "ai_RunUseObjectGemeinheit:8"
     },
     {
       "from": "*",
@@ -530,7 +524,7 @@
       ],
       "returns": "0x21",
       "doc": "The character uses a dirty trick object (Gemeinheit), applied to a victim and it works as intended. The method's stored effect is scaled by the object's strength.",
-      "src": "ai_RunUseObjectGemeinheit.c:36"
+      "src": "ai_RunUseObjectGemeinheit:17"
     },
     {
       "from": "*",
@@ -548,7 +542,7 @@
       ],
       "returns": "0x21",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunUseObjectGemeinheit.c:43"
+      "src": "ai_RunUseObjectGemeinheit:24"
     },
     {
       "from": "*",
@@ -566,7 +560,7 @@
       ],
       "returns": "0x21",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunUseObjectGemeinheit.c:49"
+      "src": "ai_RunUseObjectGemeinheit:30"
     },
     {
       "from": "*",
@@ -583,7 +577,7 @@
       ],
       "returns": "0",
       "doc": "The victim is spared the mean trick (Gemeinheit), because the object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseObjectGemeinheit.c:52"
+      "src": "ai_RunUseObjectGemeinheit:33"
     },
     {
       "from": "*",
@@ -600,7 +594,7 @@
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
-      "src": "ai_RunUseObjectMilitary.c:28"
+      "src": "ai_RunUseObjectMilitary:8"
     },
     {
       "from": "*",
@@ -618,7 +612,7 @@
       ],
       "returns": "0x1b",
       "doc": "The character uses a military object, applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
-      "src": "ai_RunUseObjectMilitary.c:39"
+      "src": "ai_RunUseObjectMilitary:19"
     },
     {
       "from": "*",
@@ -636,7 +630,7 @@
       ],
       "returns": "0x1b",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunUseObjectMilitary.c:43"
+      "src": "ai_RunUseObjectMilitary:23"
     },
     {
       "from": "*",
@@ -654,7 +648,7 @@
       ],
       "returns": "0x1b",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunUseObjectMilitary.c:46"
+      "src": "ai_RunUseObjectMilitary:26"
     },
     {
       "from": "*",
@@ -671,13 +665,13 @@
       ],
       "returns": "0",
       "doc": "The military object does not help the building, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseObjectMilitary.c:49"
+      "src": "ai_RunUseObjectMilitary:29"
     }
   ],
   "notes": [
     "Method ids: 0x1e education, 0x22 security, 0x20 dynasty, 0x1c Ansehen, 0x21 Gemeinheit, 0x1b military.",
     "Targets: education and security pass no target (-1, -1); dynasty and military pass the id from the second order; Ansehen and Gemeinheit pass two ids from the second order.",
-    "ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear fields +0xc and +0x10 before the call (ai_RunUseDynastyObject.c:33, ai_RunUseObjectGemeinheit.c:32); the other four do. It makes no difference: gm_UseSpecialObject writes +0x10 (gm_UseSpecialObject.c:60) and +0xc (gm_UseSpecialObject.c:71) on every path that can return 1.", "Effect handlers gm_LowerTargetStandingWithPeers, gm_ObjInflictTargetAffliction and gm_UseSmokeOrUnkendunkEffect were checked in C only, not in native code, for writes to request field +0xc.",
+    "ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear fields +0xc and +0x10 before the call (ai_RunUseDynastyObject:13, ai_RunUseObjectGemeinheit:13); the other four do. It makes no difference: gm_UseSpecialObject writes +0x10 (gm_UseSpecialObject:17) and +0xc (gm_UseSpecialObject:28) on every path that can return 1.", "Effect handlers gm_LowerTargetStandingWithPeers, gm_ObjInflictTargetAffliction and gm_UseSmokeOrUnkendunkEffect were checked in C only, not in native code, for writes to request field +0xc.",
     "ai_RunUseObjectGemeinheit scales four effect slots, the others one.",
     "ai_RunAlchemistryItems contains a seventh copy of this body; see ai-run-alchemistry-items.",
     "ai_RunUseObjectGemeinheit: GOLD 0x0049bc40, GOLDDE 0x0049bc50, GOLDTL 0x0049b680 and GOLDDETL 0x0048a0c0."

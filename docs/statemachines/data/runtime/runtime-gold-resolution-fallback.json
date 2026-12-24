@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "main_CreateGameWindowAndDevice",
-      "file": "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c",
       "module": "GOLD",
       "va": "0x00531cb0",
       "status": "RELOC",

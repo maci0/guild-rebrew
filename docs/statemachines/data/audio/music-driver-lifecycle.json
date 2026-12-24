@@ -9,21 +9,18 @@
   "stateVar": "msx_ThreadStopFlag, msx_TrackDriver, msx_AmbientDriver",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx.c",
       "function": "msx_InitDrivers",
       "module": "GOLDTL",
       "va": "0x0041fad0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx.c",
       "function": "msx_RunTrackThread",
       "module": "GOLDTL",
       "va": "0x0041fa10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx.c",
       "function": "msx_ShutdownDrivers",
       "module": "GOLDTL",
       "va": "0x0041fb80",
@@ -145,7 +142,7 @@
         "msx_OpenDigOutput"
       ],
       "doc": "A driver that did open is left open.",
-      "src": "msx.c:54"
+      "src": "msx_InitDrivers:9"
     },
     {
       "from": "down",
@@ -159,7 +156,7 @@
         "msx_ReleaseWaveDriver"
       ],
       "doc": "Only the track driver is released. The ambient driver stays open.",
-      "src": "msx.c:58"
+      "src": "msx_InitDrivers:13"
     },
     {
       "from": "down",
@@ -175,7 +172,7 @@
         "QueryPerformanceFrequency",
         "CreateThread"
       ],
-      "src": "msx.c:61",
+      "src": "msx_InitDrivers:16",
       "doc": "Both drivers opened and the high resolution timer works. The music thread is started."
     },
     {
@@ -191,7 +188,7 @@
       "calls": [
         "msx_ShutdownDrivers"
       ],
-      "src": "msx.c:29",
+      "src": "msx_RunTrackThread:7",
       "doc": "The high resolution timer failed inside the thread. The thread shuts the music system down itself."
     },
     {
@@ -207,14 +204,14 @@
         "msx_UpdateTracks",
         "LeaveCriticalSection"
       ],
-      "src": "msx.c:34",
+      "src": "msx_RunTrackThread:12",
       "doc": "More than 50 ms have passed since the last update, so all music tracks are advanced once (fades, queue, end of piece)."
     },
     {
       "from": "running",
       "to": "running",
       "event": "wake",
-      "src": "msx.c:37",
+      "src": "msx_RunTrackThread:15",
       "doc": "Less than 50 ms have passed. The thread only sleeps 23 ms."
     },
     {
@@ -230,7 +227,7 @@
         "msx_CloseAllStreams",
         "msx_ReleaseWaveDriver"
       ],
-      "src": "msx.c:75",
+      "src": "msx_ShutdownDrivers:3",
       "doc": "The game closes the music system: all streams are closed and both drivers released."
     },
     {
@@ -246,7 +243,7 @@
         "msx_CloseAllStreams",
         "msx_ReleaseWaveDriver"
       ],
-      "src": "msx.c:75",
+      "src": "msx_ShutdownDrivers:3",
       "doc": "Shutdown after a failed start releases whatever driver is still open."
     },
     {
@@ -256,7 +253,7 @@
       "calls": [
         "DeleteCriticalSection"
       ],
-      "src": "msx.c:39",
+      "src": "msx_RunTrackThread:17",
       "doc": "The thread notices the stop flag, removes the track lock and ends."
     }
   ],

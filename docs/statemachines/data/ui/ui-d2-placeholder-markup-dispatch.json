@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_AppendPlaceholderMarkup",
-      "file": "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c",
       "module": "GOLDTL",
       "va": "0x0051c840",
       "basis": "native"

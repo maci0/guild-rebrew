@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "DispatchLogOutput",
-      "file": "src/Develop/Units/Error/Error.c",
       "module": "GOLDTL",
       "va": "0x0041caa0",
       "basis": "source"
@@ -139,14 +138,14 @@
         "wrote_debugger = 0",
         "wrote_console = 0"
       ],
-      "src": "Error.c:226",
+      "src": "DispatchLogOutput:9",
       "doc": "A report function hands over one finished text line together with the enabled outputs and the topic of the line."
     },
     {
       "from": "file-sink",
       "to": "debug-sink",
       "guard": "(flags & 1) == 0",
-      "src": "Error.c:228",
+      "src": "DispatchLogOutput:11",
       "doc": "Log files are disabled for this line, so nothing is written to disk."
     },
     {
@@ -164,7 +163,7 @@
         "fclose"
       ],
       "doc": "Path is \"<log dir>\\<name>\", name taken from g_log_format_table + index * 32. The line and a newline are appended.",
-      "src": "Error.c:239"
+      "src": "DispatchLogOutput:22"
     },
     {
       "from": "file-sink",
@@ -180,13 +179,13 @@
         "fclose"
       ],
       "doc": "Fallback to g_log_default_name (_error.log).",
-      "src": "Error.c:246"
+      "src": "DispatchLogOutput:29"
     },
     {
       "from": "file-sink",
       "to": "debug-sink",
       "doc": "Neither file opens. The file sink is skipped.",
-      "src": "Error.c:248"
+      "src": "DispatchLogOutput:31"
     },
     {
       "from": "debug-sink",
@@ -198,13 +197,13 @@
       "calls": [
         "OutputDebugStringA"
       ],
-      "src": "Error.c:259",
+      "src": "DispatchLogOutput:42",
       "doc": "Debugger output is enabled: the line appears in the debugger's output window."
     },
     {
       "from": "debug-sink",
       "to": "console-sink",
-      "src": "Error.c:259",
+      "src": "DispatchLogOutput:42",
       "doc": "Debugger output is disabled for this line."
     },
     {
@@ -217,18 +216,18 @@
       "calls": [
         "WriteConsoleA"
       ],
-      "src": "Error.c:264",
+      "src": "DispatchLogOutput:47",
       "doc": "Console output is enabled: the line is printed in the console that was opened at handler start."
     },
     {
       "from": "console-sink",
       "to": "idle",
-      "src": "Error.c:264",
+      "src": "DispatchLogOutput:47",
       "doc": "Console output is disabled. The line is done."
     }
   ],
   "notes": [
-    "SERVER and SERVERDE: the level table has three entries (1 __server.log, 2 gilde_server.log, 8 __dbg.log) and the default file is __server.log (Error.c:167).",
+    "SERVER and SERVERDE: the level table has three entries (1 __server.log, 2 gilde_server.log, 8 __dbg.log) and the default file is __server.log (SERVER.DispatchLogOutput:1).",
     "Flag bit 2 (message box) is handled by the callers, not here."
   ]
 }

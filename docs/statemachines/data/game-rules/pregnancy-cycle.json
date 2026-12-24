@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "gm_UpdateEntityPregnancy",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c",
       "module": "GOLDTL",
       "va": "0x004ff490",
       "basis": "source"
@@ -123,7 +122,7 @@
       "event": "age-tick",
       "guard": "!eligible || !husband_ok",
       "doc": "Men, the dead, the unmarried, women over 38 and blocked characters are skipped.",
-      "src": "gm_UpdateEntityPregnancy.c:46"
+      "src": "gm_UpdateEntityPregnancy:23"
     },
     {
       "from": "not-pregnant",
@@ -131,7 +130,7 @@
       "event": "age-tick",
       "guard": "heir_grown || children == 4",
       "doc": "Families with a child of kind 5, 6 or 7 or exactly four living children get no step. A dynasty husband with five living children in his own slots also stops it.",
-      "src": "gm_UpdateEntityPregnancy.c:177"
+      "src": "gm_UpdateEntityPregnancy:154"
     },
     {
       "from": "not-pregnant",
@@ -145,7 +144,7 @@
         "cm_RequestChangeFloat"
       ],
       "doc": "The step brings the sum above 1.0: she is expecting. With no children this takes three or four updates; the table makes each further child slower.",
-      "src": "gm_UpdateEntityPregnancy.c:198"
+      "src": "gm_UpdateEntityPregnancy:175"
     },
     {
       "from": "not-pregnant",
@@ -158,7 +157,7 @@
         "cm_RequestChangeFloat"
       ],
       "doc": "The sum stays at or below 1.0; the next update adds another step.",
-      "src": "gm_UpdateEntityPregnancy.c:197"
+      "src": "gm_UpdateEntityPregnancy:174"
     },
     {
       "from": "expecting",
@@ -177,7 +176,7 @@
         "cm_EnqueueStagedPacket"
       ],
       "doc": "A dynasty child is born: the value is set to between -0.5 and 0 (rand01 * -0.5 minus the old value is added), the child record is created at the family home, and a packet of type 7 with the dynasty parent and the child is queued for 8 to 11 o'clock. The update ends here.",
-      "src": "gm_UpdateEntityPregnancy.c:129"
+      "src": "gm_UpdateEntityPregnancy:106"
     },
     {
       "from": "expecting",
@@ -194,7 +193,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "A child of a non dynasty family is born and the same update goes on to add the next fertility step.",
-      "src": "gm_UpdateEntityPregnancy.c:164"
+      "src": "gm_UpdateEntityPregnancy:141"
     },
     {
       "from": "expecting",
@@ -211,7 +210,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "A child of a non dynasty family is born; no step follows because the husband is dead, she is over 38 or the family is full.",
-      "src": "gm_UpdateEntityPregnancy.c:129"
+      "src": "gm_UpdateEntityPregnancy:106"
     },
     {
       "from": "expecting",
@@ -227,7 +226,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "Creating the child failed (command status 2): the value is already lowered, no child exists and the update ends.",
-      "src": "gm_UpdateEntityPregnancy.c:133"
+      "src": "gm_UpdateEntityPregnancy:110"
     },
     {
       "from": "expecting",
@@ -241,21 +240,21 @@
         "cm_RequestChangeFloat"
       ],
       "doc": "The spouse record is gone: the value is lowered and no child is created.",
-      "src": "gm_UpdateEntityPregnancy.c:64"
+      "src": "gm_UpdateEntityPregnancy:41"
     },
     {
       "from": "expecting",
       "to": "expecting",
       "event": "age-tick",
       "doc": "The woman is no longer eligible (for example dead); nothing happens.",
-      "src": "gm_UpdateEntityPregnancy.c:43"
+      "src": "gm_UpdateEntityPregnancy:20"
     }
   ],
   "notes": [
     "The name of the table says \"age weights\" but it is indexed by the number of living children (0 to 4).",
     "When the husband is of kind 6 or 7 the limit is checked a second time on his family slots 3 to 7 with a limit of five.",
-    "Byte +0x1b1 is the block counter changed by cm_SendBlockCharacter (command cmdt_MODIFY_STAMINA, applied by cm_ExModifyStamina command.c:14690): a court sentence sets it to 1, 2, 3 or 0xff (cut_ExecuteProzessPunishment.c:100-118), kidnapping to 5 (he_RunEntfuehren.c:250), ransom or release subtracts it back to 0 (gm_HandleLoesegeld.c:106). Flag 0x40000 of +0x1c8 marks an engaged person: set on both partners by he_RunCourtship.c:197-198, cleared at the wedding (cut_PlayHochzeitCutscene.c:55-56) or when the courtship breaks (he_RunCourtship.c:351, 359).",
-    "The last argument of cm_RequestAllocSpieler is the gender of the child: 2 lets gm_AllocSpieler roll it with gm_RandomMod(2), any other value is written to byte +9 (server gm_AllocSpieler, spiel.c:11123-11127, SERVER 0x10018850 EXACT). The first child of a player family therefore gets the gender of the player parent.",
+    "Byte +0x1b1 is the block counter changed by cm_SendBlockCharacter (command cmdt_MODIFY_STAMINA, applied by cm_ExModifyStamina cm_ExModifyStamina:1): a court sentence sets it to 1, 2, 3 or 0xff (cut_ExecuteProzessPunishment:72-90), kidnapping to 5 (he_RunEntfuehren:181), ransom or release subtracts it back to 0 (gm_HandleLoesegeld:66). Flag 0x40000 of +0x1c8 marks an engaged person: set on both partners by he_RunCourtship:153-154, cleared at the wedding (cut_PlayHochzeitCutscene:27-28) or when the courtship breaks (he_RunCourtship:307,315).",
+    "The last argument of cm_RequestAllocSpieler is the gender of the child: 2 lets gm_AllocSpieler roll it with gm_RandomMod(2), any other value is written to byte +9 (server gm_AllocSpieler, gm_AllocSpieler:244-248, SERVER 0x10018850 EXACT). The first child of a player family therefore gets the gender of the player parent.",
     "Kind of the new record: see entity-kind-lifecycle.",
     "fertility = -25 stands for the random result rand01 * -0.5 (between -0.5 and 0)."
   ]

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenFileSelector",
-      "file": "src/Develop/Units/d2.v1/d2_OpenFileSelector.c",
       "module": "GOLDTL",
       "va": "0x005dfb40",
       "status": "RELOC",
@@ -83,7 +82,7 @@
     {
       "id": "open-name",
       "label": "Open, name field and OK",
-      "doc": "The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (d2_AddStatusTextButton.c:667 and 683, d2_AddStatusTextButton.c:279 and 295) pass mode 1 to pick a city INI file."
+      "doc": "The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (main_Menue:203,219, GOLD.main_Menue:204,220) pass mode 1 to pick a city INI file."
     },
     {
       "id": "closed",
@@ -103,7 +102,7 @@
         "vfs_ListFilesByExtension"
       ],
       "doc": "The caller asked for pick mode. The list of files with the requested extension is shown without a name field.",
-      "src": "d2_OpenFileSelector.c:227"
+      "src": "d2_OpenFileSelector:29"
     },
     {
       "from": "idle",
@@ -115,7 +114,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The caller asked for name entry. The file list is shown together with an edit field and an OK button.",
-      "src": "d2_OpenFileSelector.c:228"
+      "src": "d2_OpenFileSelector:30"
     },
     {
       "from": "open-pick",
@@ -129,7 +128,7 @@
         "sprintf"
       ],
       "doc": "The player clicks a file in pick mode. That file's path is returned to the caller and the dialog closes.",
-      "src": "d2_OpenFileSelector.c:253"
+      "src": "d2_OpenFileSelector:55"
     },
     {
       "from": "open-name",
@@ -142,7 +141,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The player clicks a file in name mode. Its name is copied into the edit field so it can be reused or edited.",
-      "src": "d2_OpenFileSelector.c:259"
+      "src": "d2_OpenFileSelector:61"
     },
     {
       "from": "open-name",
@@ -157,7 +156,7 @@
         "sprintf"
       ],
       "doc": "The player presses OK. The text in the name field becomes the returned path and the dialog closes.",
-      "src": "d2_OpenFileSelector.c:265"
+      "src": "d2_OpenFileSelector:67"
     },
     {
       "from": "open-pick",
@@ -167,7 +166,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenFileSelector.c:247"
+      "src": "d2_OpenFileSelector:49"
     },
     {
       "from": "open-name",
@@ -177,7 +176,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenFileSelector.c:247"
+      "src": "d2_OpenFileSelector:49"
     },
     {
       "from": "open-pick",
@@ -187,7 +186,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenFileSelector.c:246"
+      "src": "d2_OpenFileSelector:48"
     },
     {
       "from": "open-name",
@@ -197,11 +196,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenFileSelector.c:246"
+      "src": "d2_OpenFileSelector:48"
     }
   ],
   "notes": [
     "The loop tests main_RunFrameLoop before the body, so inputs are read one frame after they occur.",
-    "GOLD (0x005d3600, lines 48-124) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm."
+    "GOLD (0x005d3600, GOLD.d2_OpenFileSelector) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm."
   ]
 }

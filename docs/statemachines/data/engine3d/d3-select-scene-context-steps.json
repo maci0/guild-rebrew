@@ -8,7 +8,6 @@
   "summary": "Phases of one d3_SelectSceneContext call that really switches context. The call event enters the first phase, each step event is the next phase inside the same call.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_interface.c",
       "function": "d3_SelectSceneContext",
       "module": "GOLDTL",
       "va": "0x004432d0",
@@ -16,7 +15,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_InitSceneLevel.c",
       "function": "d3_InitSceneLevel",
       "module": "GOLDTL",
       "va": "0x00443030",
@@ -136,7 +134,7 @@
         "ret = 0"
       ],
       "doc": "An index of 64 or more is rejected and the call returns 0 without touching any scene.",
-      "src": "d3_interface.c:123"
+      "src": "d3_SelectSceneContext:3"
     },
     {
       "from": "idle",
@@ -148,14 +146,14 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "The requested scene is already current, so only the scene-changed flag is raised (unless the caller asked for a quiet switch).",
-      "src": "d3_interface.c:398"
+      "src": "d3_SelectSceneContext:278"
     },
     {
       "from": "idle",
       "to": "save-outgoing",
       "event": "call",
       "doc": "A real switch starts: the scene being left is written back to its slot so it can be resumed later.",
-      "src": "d3_interface.c:135"
+      "src": "d3_SelectSceneContext:15"
     },
     {
       "from": "save-outgoing",
@@ -166,21 +164,21 @@
         "d3_InitSceneLevel"
       ],
       "doc": "The target slot was never used, so it first gets a camera and default lighting.",
-      "src": "d3_interface.c:259"
+      "src": "d3_SelectSceneContext:139"
     },
     {
       "from": "save-outgoing",
       "to": "restore",
       "event": "step",
       "doc": "The target slot already holds a scene; its saved state is loaded into the engine globals.",
-      "src": "d3_interface.c:262"
+      "src": "d3_SelectSceneContext:142"
     },
     {
       "from": "init-target",
       "to": "restore",
       "event": "step",
       "doc": "The freshly initialized scene is loaded into the engine globals like any other.",
-      "src": "d3_interface.c:262"
+      "src": "d3_SelectSceneContext:142"
     },
     {
       "from": "restore",
@@ -193,7 +191,7 @@
         "d3_SetActiveCamera"
       ],
       "doc": "The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera.",
-      "src": "d3_interface.c:372"
+      "src": "d3_SelectSceneContext:252"
     },
     {
       "from": "restore",
@@ -204,14 +202,14 @@
         "ret = 1"
       ],
       "doc": "Quiet switches (used for background work on another scene) stop here: no shadow map, fog or changed flag.",
-      "src": "d3_interface.c:377"
+      "src": "d3_SelectSceneContext:257"
     },
     {
       "from": "restore",
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch without a main camera goes straight to the shadow map handling.",
-      "src": "d3_interface.c:377"
+      "src": "d3_SelectSceneContext:257"
     },
     {
       "from": "camera",
@@ -222,21 +220,21 @@
         "ret = 1"
       ],
       "doc": "Quiet switches stop after the camera is restored.",
-      "src": "d3_interface.c:377"
+      "src": "d3_SelectSceneContext:257"
     },
     {
       "from": "camera",
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch continues with the shadow map handling.",
-      "src": "d3_interface.c:377"
+      "src": "d3_SelectSceneContext:257"
     },
     {
       "from": "supermap",
       "to": "fog",
       "event": "step",
       "doc": "d3_RenderedFaceCount is reset to 0.",
-      "src": "d3_interface.c:394"
+      "src": "d3_SelectSceneContext:274"
     },
     {
       "from": "fog",
@@ -250,11 +248,11 @@
         "d3_SetFog"
       ],
       "doc": "d3_SetFog takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4).",
-      "src": "d3_interface.c:395"
+      "src": "d3_SelectSceneContext:275"
     }
   ],
   "notes": [
     "d3_interface.c holds one body for all four clients. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetNodePosition, d3_SetObjectRotation and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_TraverseSceneObjects, d3sm_Destroy) and d3_SetFog (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.",
-    "d3_InitSceneLevel does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectSceneContext ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitSceneLevel.c, first test)."
+    "d3_InitSceneLevel does nothing and returns 0 when the slot still has a render list (+0xa4 nonzero); d3_SelectSceneContext ignores the result and loads the slot with an object list head of 0 and no MegaCam (d3_InitSceneLevel, first test)."
   ]
 }

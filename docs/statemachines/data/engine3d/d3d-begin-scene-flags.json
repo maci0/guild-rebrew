@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3d_BeginScene",
-      "file": "src/Develop/Units/d3/d3_d3d.c",
       "module": "GOLD",
       "va": "0x004385a0",
       "basis": "source"
@@ -82,7 +81,7 @@
     {
       "id": "fog",
       "label": "Fog only",
-      "doc": "Fog without depth testing. The sky dome pass uses it when fog is on: d3_UpdateAndRenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (d3_sky.c:532)."
+      "doc": "Fog without depth testing. The sky dome pass uses it when fog is on: d3_UpdateAndRenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (GOLD.d3_UpdateAndRenderSky:44)."
     },
     {
       "id": "fog-depth",
@@ -108,7 +107,7 @@
         "d3d_LogResultError"
       ],
       "doc": "The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode d3d_UsedCard.info.zmode.",
-      "src": "d3_d3d.c:2929"
+      "src": "d3d_BeginScene:47"
     },
     {
       "from": "*",
@@ -127,7 +126,7 @@
         "d3d_LogResultError"
       ],
       "doc": "Fog is switched on, depth testing and depth writes are switched off.",
-      "src": "d3_d3d.c:2943"
+      "src": "d3d_BeginScene:61"
     },
     {
       "from": "*",
@@ -146,7 +145,7 @@
         "d3d_LogResultError"
       ],
       "doc": "Fog is switched off and the fog colour left as it was. The depth buffer is on.",
-      "src": "d3_d3d.c:2954"
+      "src": "d3d_BeginScene:72"
     },
     {
       "from": "*",
@@ -164,7 +163,7 @@
         "d3d_LogResultError"
       ],
       "doc": "The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing.",
-      "src": "d3_d3d.c:2977"
+      "src": "d3d_BeginScene:95"
     }
   ],
   "notes": [

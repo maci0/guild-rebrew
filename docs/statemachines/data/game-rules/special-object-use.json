@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "gm_UseSpecialObject",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UseSpecialObject.c",
       "module": "GOLDTL",
       "va": "0x005dbf10",
       "basis": "source"
@@ -131,7 +130,7 @@
         "timed = 0",
         "consumed = 0"
       ],
-      "src": "gm_UseSpecialObject.c:54",
+      "src": "gm_UseSpecialObject:11",
       "doc": "Someone tries to use a special object."
     },
     {
@@ -141,7 +140,7 @@
       "actions": [
         "ret = -3"
       ],
-      "src": "gm_UseSpecialObject.c:55",
+      "src": "gm_UseSpecialObject:12",
       "doc": "The call is missing the user, the command or the object record and does nothing."
     },
     {
@@ -154,7 +153,7 @@
       "calls": [
         "gm_LookupSpecialObject"
       ],
-      "src": "gm_UseSpecialObject.c:66",
+      "src": "gm_UseSpecialObject:23",
       "doc": "The object is not a special object with an entry in the offer table."
     },
     {
@@ -164,13 +163,13 @@
       "actions": [
         "ret = -5"
       ],
-      "src": "gm_UseSpecialObject.c:69",
+      "src": "gm_UseSpecialObject:26",
       "doc": "An effect of the same kind is still active on the user, so the object cannot be used again yet."
     },
     {
       "from": "check",
       "to": "effect",
-      "src": "gm_UseSpecialObject.c:71",
+      "src": "gm_UseSpecialObject:28",
       "doc": "The use is allowed. Request field +0xc (show result text) is set to 1, except for object 0x175, where it is 1 only on a roll of 0.66 or more."
     },
     {
@@ -180,7 +179,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "gm_UseSpecialObject.c:72",
+      "src": "gm_UseSpecialObject:29",
       "doc": "The effect handler returned nonzero, or the entry has no handler and counts as used (return value 1); gm_UseSpecialObject returns the handler's value."
     },
     {
@@ -189,7 +188,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "gm_UseSpecialObject.c:73",
+      "src": "gm_UseSpecialObject:30",
       "doc": "The effect handler declined, for example because no target was picked. The object is kept and nothing else changes."
     },
     {
@@ -206,7 +205,7 @@
         "gm_TryRecordCrime",
         "d2_ShowUseObjDialog"
       ],
-      "src": "gm_UseSpecialObject.c:83",
+      "src": "gm_UseSpecialObject:40",
       "doc": "The reusable item stays in the inventory. The attribute command adds the reuse delay, active fields and current clock fields to the object. The entry can also set user flags, record a crime or show result text."
     },
     {
@@ -222,7 +221,7 @@
         "gm_TryRecordCrime",
         "d2_ShowUseObjDialog"
       ],
-      "src": "gm_UseSpecialObject.c:107",
+      "src": "gm_UseSpecialObject:64",
       "doc": "A single-use object is used up: one unit leaves the user's inventory, the entry's flags go onto the user, a crime is recorded if the entry has one, and the player sees the result text."
     }
   ],

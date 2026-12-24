@@ -9,7 +9,6 @@
  "stateVar": "v3c, v40, v4c",
  "sources": [
   {
-   "file": "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c",
    "function": "d2_RunTradeInventoryPanel",
    "module": "GOLDTL",
    "va": "0x005ba910",

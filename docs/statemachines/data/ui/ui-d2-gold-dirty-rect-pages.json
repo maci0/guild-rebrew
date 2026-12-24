@@ -9,7 +9,6 @@
   "stateVar": "int at 0x0063120c (page) and int[2] at 0x006ed9a4 (counts)",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_AddDirtyRect.c",
       "function": "d2_AddDirtyRect",
       "module": "GOLD",
       "va": "0x00468ea0",
@@ -17,7 +16,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_FlushDirtyRects.c",
       "function": "d2_FlushDirtyRects",
       "module": "GOLD",
       "va": "0x00468e20",
@@ -25,7 +23,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "dd_PresentDrawingBuffer",
       "module": "GOLD",
       "va": "0x0041e390",
@@ -119,7 +116,7 @@
       "event": "note",
       "guard": "count_a >= 768 || empty_rect || inside_view",
       "doc": "The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted.",
-      "src": "d2_AddSlotDirtyRect.c:20"
+      "src": "GOLD.d2_AddDirtyRect:11"
     },
     {
       "from": "page-a",
@@ -129,7 +126,7 @@
         "count_a++"
       ],
       "doc": "The rectangle is cut to the screen, its left edge is moved to an even pixel and it is stored for later repair.",
-      "src": "d2_AddSlotDirtyRect.c:72"
+      "src": "GOLD.d2_AddDirtyRect:41"
     },
     {
       "from": "page-b",
@@ -137,7 +134,7 @@
       "event": "note",
       "guard": "count_b >= 768 || empty_rect || inside_view",
       "doc": "The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted.",
-      "src": "d2_AddSlotDirtyRect.c:20"
+      "src": "GOLD.d2_AddDirtyRect:11"
     },
     {
       "from": "page-b",
@@ -147,7 +144,7 @@
         "count_b++"
       ],
       "doc": "The rectangle is stored for the second page.",
-      "src": "d2_AddSlotDirtyRect.c:72"
+      "src": "GOLD.d2_AddDirtyRect:41"
     },
     {
       "from": "page-a",
@@ -161,7 +158,7 @@
         "d2_BlitSurfaceToSurface"
       ],
       "doc": "Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty.",
-      "src": "d2_FlushDirtyRects.c:30"
+      "src": "d2_FlushDirtyRects:10"
     },
     {
       "from": "page-b",
@@ -175,7 +172,7 @@
         "d2_BlitSurfaceToSurface"
       ],
       "doc": "The second page is repaired from the same clean picture and its list starts empty.",
-      "src": "d2_FlushDirtyRects.c:30"
+      "src": "d2_FlushDirtyRects:10"
     },
     {
       "from": "page-a",

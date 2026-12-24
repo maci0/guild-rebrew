@@ -8,7 +8,6 @@
   "summary": "A character can pull an attached model, referenced by the record at +0x124. The record caches the character's last position. ch_UpdateAttachedModelPosition moves the model behind the character at a distance of 70 units whenever the character left the cached position, and eases its height to the ground.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateAttachedModelPosition.c",
       "function": "ch_UpdateAttachedModelPosition",
       "module": "GOLDTL",
       "va": "0x00403e20",
@@ -191,7 +190,7 @@
   ],
   "notes": [
     "The model is turned to face the character.",
-    "On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateAttachedModelPosition.c:146).",
-    "The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateAttachedModelPosition.c:146); the code is modeled as written."
+    "On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateAttachedModelPosition:76).",
+    "The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateAttachedModelPosition:76); the code is modeled as written."
   ]
 }

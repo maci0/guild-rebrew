@@ -9,28 +9,24 @@
   "stateVar": "d2_Forms[slot].used",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_LoadForm.c",
       "function": "d2_LoadForm",
       "module": "GOLDTL",
       "va": "0x00470820",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_LoadFormDirect.c",
       "function": "d2_LoadFormDirect",
       "module": "GOLDTL",
       "va": "0x00471160",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_DestroyForm.c",
       "function": "d2_DestroyForm",
       "module": "GOLDTL",
       "va": "0x00471e30",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_DestroyForm.c",
       "function": "d2_DestroyForm",
       "module": "GOLD",
       "va": "0x004758e0",
@@ -133,7 +129,7 @@
         "CloseVfsStream",
         "d2_PositionControl"
       ],
-      "src": "d2_LoadForm.c:445",
+      "src": "d2_LoadForm:244",
       "doc": "The file (version 2 with 0x101c byte records, or the older 0xed4 byte layout) is read, one window per record is created and counted, the slot is marked used, d2_CurrentFormIndex is set to it and the form is moved back inside the viewport when it sticks out on the right."
     },
     {
@@ -147,7 +143,7 @@
         "windows = file_windows",
         "direct = 0"
       ],
-      "src": "d2_LoadFormDirect.c:8",
+      "src": "d2_LoadFormDirect:3",
       "doc": "The flag is set, the load opens the name as a path and clears the flag again."
     },
     {
@@ -155,7 +151,7 @@
       "to": "free",
       "event": "load",
       "guard": "!file_ok",
-      "src": "d2_LoadForm.c:238",
+      "src": "d2_LoadForm:37",
       "doc": "The file is missing: an error text is formatted into a local buffer and -1 is returned. The direct flag stays as it was."
     },
     {
@@ -163,7 +159,7 @@
       "to": "free",
       "event": "load",
       "guard": "file_ok && !slot_free",
-      "src": "d2_LoadForm.c:258",
+      "src": "d2_LoadForm:57",
       "doc": "All slots up to 0x2f have windows: -1 is returned after the file was already read into the record buffer."
     },
     {
@@ -200,14 +196,14 @@
         "d2_CloseWindow",
         "d2_ReleaseSurface"
       ],
-      "src": "d2_DestroyForm.c:64",
+      "src": "d2_DestroyForm:19",
       "doc": "Windows are closed from last to first, the two page surface pairs are released and the 700 byte record is zeroed."
     },
     {
       "from": "free",
       "to": "free",
       "event": "destroy",
-      "src": "d2_DestroyForm.c:59",
+      "src": "d2_DestroyForm:14",
       "doc": "The slot is not in use and nothing happens."
     }
   ],

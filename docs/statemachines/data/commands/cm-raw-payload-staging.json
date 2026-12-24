@@ -12,15 +12,13 @@
       "function": "cm_StageRawPacketPayload",
       "module": "GOLDTL",
       "va": "0x004c4df0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_FlushPendingDataPackets",
       "module": "GOLDTL",
       "va": "0x004c4090",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -99,7 +97,7 @@
         "len = size + 2",
         "ok = 1"
       ],
-      "src": "command.c:3265",
+      "src": "cm_StageRawPacketPayload:9",
       "doc": "Game code deposits data that is too long for one packet. It will be attached to the next command."
     },
     {
@@ -110,7 +108,7 @@
       "actions": [
         "ok = 0"
       ],
-      "src": "command.c:3263",
+      "src": "cm_StageRawPacketPayload:7",
       "doc": "The data is larger than the buffer of 0x3fe bytes and is refused."
     },
     {
@@ -121,7 +119,7 @@
         "ok = 0"
       ],
       "doc": "A second payload is refused until the first one is flushed.",
-      "src": "command.c:3260"
+      "src": "cm_StageRawPacketPayload:4"
     },
     {
       "from": "staged",
@@ -131,7 +129,7 @@
       "actions": [
         "fragments = 0"
       ],
-      "src": "command.c:2326",
+      "src": "cm_FlushPendingDataPackets:16",
       "doc": "The connection is lost, so the attachment is not sent. It stays staged."
     },
     {
@@ -143,7 +141,7 @@
         "len = 0"
       ],
       "doc": "Each fragment takes the next command tick, carries 0x80 bytes and links to the next one through next_fragment_tick. The function returns the tick of the first fragment.",
-      "src": "command.c:2360"
+      "src": "cm_FlushPendingDataPackets:50"
     },
     {
       "from": "empty",
@@ -152,11 +150,11 @@
       "actions": [
         "fragments = 0"
       ],
-      "src": "command.c:2323",
+      "src": "cm_FlushPendingDataPackets:13",
       "doc": "No extra data is waiting, so the command goes out alone."
     }
   ],
   "notes": [
-    "Each fragment also gets its own status slot set to pending (command.c:2344)."
+    "Each fragment also gets its own status slot set to pending (cm_FlushPendingDataPackets:34)."
   ]
 }

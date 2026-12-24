@@ -9,28 +9,24 @@
   "stateVar": "nt_BroadcastSocket",
   "sources": [
     {
-      "file": "src/Develop/Units/net/nt_InitBroadcastSocket.c",
       "function": "nt_InitBroadcastSocket",
       "module": "GOLDTL",
       "va": "0x00402220",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_SendBroadcast.c",
       "function": "nt_SendBroadcast",
       "module": "GOLDTL",
       "va": "0x00402340",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_CloseBroadcastSocket.c",
       "function": "nt_CloseBroadcastSocket",
       "module": "GOLDTL",
       "va": "0x00402320",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/broadcast.c",
       "function": "SendBroadcastPacket",
       "module": "SERVER",
       "va": "0x10001130",
@@ -57,17 +53,17 @@
     {
       "id": "init",
       "label": "nt_InitBroadcastSocket(0x3039)",
-      "doc": "Called when the client started the local server (main_RunGameLoop.c:271)."
+      "doc": "Called when the client started the local server (main_RunGameLoop:86)."
     },
     {
       "id": "send",
       "label": "nt_SendBroadcast(buf, len)",
-      "doc": "he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard.c:64)."
+      "doc": "he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard:33)."
     },
     {
       "id": "close",
       "label": "nt_CloseBroadcastSocket()",
-      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:146)."
+      "doc": "Called at game shutdown (gm_ShutdownGameRuntime:80)."
     }
   ],
   "initial": "closed",
@@ -97,7 +93,7 @@
         "bind"
       ],
       "doc": "The hosting client prepares to announce game data on the local network.",
-      "src": "nt_InitBroadcastSocket.c:43"
+      "src": "nt_InitBroadcastSocket:12"
     },
     {
       "from": "closed",
@@ -108,14 +104,14 @@
         "FormatMessageA"
       ],
       "doc": "No socket could be created. The system error text is fetched and dropped.",
-      "src": "nt_InitBroadcastSocket.c:44"
+      "src": "nt_InitBroadcastSocket:13"
     },
     {
       "from": "open",
       "to": "open",
       "event": "init",
       "doc": "The socket already exists, so a second call changes nothing.",
-      "src": "nt_InitBroadcastSocket.c:39"
+      "src": "nt_InitBroadcastSocket:8"
     },
     {
       "from": "open",
@@ -125,32 +121,32 @@
         "datagrams++"
       ],
       "doc": "One record goes out to every machine on the local network.",
-      "src": "nt_SendBroadcast.c:28"
+      "src": "nt_SendBroadcast:17"
     },
     {
       "from": "closed",
       "to": "closed",
       "event": "send",
       "doc": "Without a socket the record is silently dropped.",
-      "src": "nt_SendBroadcast.c:17"
+      "src": "nt_SendBroadcast:6"
     },
     {
       "from": "open",
       "to": "closed",
       "event": "close",
       "doc": "The game shuts down and releases the socket.",
-      "src": "nt_CloseBroadcastSocket.c:13"
+      "src": "nt_CloseBroadcastSocket:7"
     },
     {
       "from": "closed",
       "to": "closed",
       "event": "close",
       "doc": "Nothing is open, so nothing is closed.",
-      "src": "nt_CloseBroadcastSocket.c:12"
+      "src": "nt_CloseBroadcastSocket:6"
     }
   ],
   "notes": [
-    "The server does not keep a socket. SendBroadcastPacket (broadcast.c:13) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. broadcast.c also defines CloseBroadcastSocket for the same global, which is the server build's copy of nt_CloseBroadcastSocket.",
+    "The server does not keep a socket. SendBroadcastPacket (SendBroadcastPacket:1) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. broadcast.c also defines CloseBroadcastSocket for the same global, which is the server build's copy of nt_CloseBroadcastSocket.",
     "nt_InitBroadcastSocket does not check setsockopt or bind.",
     "he_BroadcastLeaderboard (0x00559200) sends by UDP first a header record with column titles (one is \"Gewinnpunkte\", victory points), then eight ranking rows. Not every field has been worked out."
   ]

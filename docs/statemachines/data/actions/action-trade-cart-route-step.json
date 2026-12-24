@@ -9,7 +9,6 @@
   "stateVar": "rec->transport_route_index (+0x2d), rec->transport_step_progress (+0x32)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_ProcessTradeCartRoute.c",
       "function": "he_ProcessTradeCartRoute",
       "module": "GOLDTL",
       "va": "0x005705a0",

@@ -8,28 +8,24 @@
   "summary": "An action (Handlung) is an order or event that takes time: a raid, a courtship, a fire, a birth. The map shows the request check, the life of an action record and the two countdown tables next to it. Each kind of action is a child of the action record lifecycle.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c",
       "function": "he_CreateEventFromRequest",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00545fe0"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_HandleMedicusRequest.c",
       "function": "he_HandleMedicusRequest",
       "module": "GOLDTL",
       "va": "0x004f7460",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_TickEventDeals.c",
       "function": "he_TickEventDeals",
       "module": "GOLDTL",
       "va": "0x00546ed0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_TickApEvents.c",
       "function": "he_TickApEvents",
       "module": "GOLDTL",
       "va": "0x00546f80",

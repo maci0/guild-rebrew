@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3_UpdateSceneObjectAnimCallback",
-      "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00432480",
       "status": "RELOC",
@@ -18,35 +17,30 @@
     },
     {
       "function": "d3_AttachAnimationToContext",
-      "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00434970",
       "basis": "source"
     },
     {
       "function": "d3_StepAnimFrame",
-      "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x004321a0",
       "basis": "source"
     },
     {
       "function": "d3_SetAnimFrame",
-      "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00436a00",
       "basis": "source"
     },
     {
       "function": "d3_ReleaseObjectResources",
-      "file": "src/Develop/Units/d3/d3_object.c",
       "module": "GOLDTL",
       "va": "0x00439c90",
       "basis": "source"
     },
     {
       "function": "ch_WalkOnPath58",
-      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
       "module": "GOLDTL",
       "va": "0x0040aa00",
       "status": "RELOC",
@@ -258,26 +252,26 @@
         "d3_UpdateObjectAnimPose"
       ],
       "doc": "A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count. Otherwise the call returns 0 and nothing changes.",
-      "src": "d3_anim_frames.c:1174"
+      "src": "d3_AttachAnimationToContext:21"
     },
     {
       "from": "attach-mode",
       "to": "paused",
       "guard": "!opt_play",
-      "src": "d3_anim_frames.c:1193",
+      "src": "d3_AttachAnimationToContext:40",
       "doc": "The animation is bound but its play flag is off, so the model shows the first frame and waits."
     },
     {
       "from": "attach-mode",
       "to": "reverse",
       "guard": "opt_reverse",
-      "src": "d3_anim_frames.c:1213",
+      "src": "d3_AttachAnimationToContext:60",
       "doc": "The animation was requested backward, so it starts at its last frame."
     },
     {
       "from": "attach-mode",
       "to": "forward",
-      "src": "d3_anim_frames.c:1224",
+      "src": "d3_AttachAnimationToContext:71",
       "doc": "Normal case: the animation starts at frame 0 and plays forward."
     },
     {
@@ -447,7 +441,7 @@
         "d3_InvalidateSubTreeFlags"
       ],
       "doc": "Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame.",
-      "src": "d3_anim_frames.c:1276"
+      "src": "d3_SetAnimFrame:20"
     },
     {
       "from": "held",
@@ -457,7 +451,7 @@
         "d3_StepAnimFrame",
         "d3_InvalidateSubTreeFlags"
       ],
-      "src": "d3_anim_frames.c:1276",
+      "src": "d3_SetAnimFrame:20",
       "doc": "Code pins a finished animation to a chosen frame, for example to show a specific pose."
     },
     {
@@ -467,7 +461,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_object.c:249",
+      "src": "d3_ReleaseObjectResources:46",
       "doc": "The model is torn down, so its waiting animation is given back."
     },
     {
@@ -477,7 +471,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_object.c:249",
+      "src": "d3_ReleaseObjectResources:46",
       "doc": "The model is torn down, so its frozen animation is given back."
     },
     {
@@ -487,7 +481,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_object.c:249",
+      "src": "d3_ReleaseObjectResources:46",
       "doc": "The model is torn down while the animation plays. The slot is emptied."
     },
     {
@@ -497,7 +491,7 @@
       "calls": [
         "d3_ReleaseAnim"
       ],
-      "src": "d3_object.c:249",
+      "src": "d3_ReleaseObjectResources:46",
       "doc": "The model is torn down while the animation plays backward. The slot is emptied."
     },
     {

@@ -8,7 +8,6 @@
   "summary": "In the city the low poly model plays its own walk clip while the high poly model has a walk or cart clip. ch_Updatelowpoly attaches the clip, copies the playback speed each call and removes it when the character stops. A failed attach sets flag 0x80 and disables the feature for this character.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_Updatelowpoly.c",
       "function": "ch_Updatelowpoly",
       "module": "GOLDTL",
       "va": "0x004033e0",
