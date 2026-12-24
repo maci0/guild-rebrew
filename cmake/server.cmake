@@ -131,8 +131,6 @@ if(REBREW_BUILD_SERVER)
   target_compile_definitions(server_dll PRIVATE REBREW_SERVER=1)
 
   if (MSVC)
-    target_compile_options(server_dll PRIVATE /W3)
-
     if (CMAKE_C_COMPILER_VERSION VERSION_GREATER_EQUAL "15")
       target_compile_definitions(server_dll PRIVATE "_CRT_SECURE_NO_WARNINGS")
     endif()
@@ -140,11 +138,6 @@ if(REBREW_BUILD_SERVER)
 
   list(LENGTH SERVER_SOURCES SERVER_SOURCES_COUNT)
   message(STATUS "server.dll: found ${SERVER_SOURCES_COUNT} source files")
-
-  if(REBREW_ALLOW_NAKED)
-    target_compile_definitions(server_dll PRIVATE REBREW_ALLOW_NAKED=1)
-    message(STATUS "server.dll: REBREW_ALLOW_NAKED=1 (naked+__asm fenced for byte-identical build)")
-  endif()
 endif()
 
 # ---------------------------------------------------------------------------

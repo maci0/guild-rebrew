@@ -180,7 +180,6 @@ option(REBREW_BUILD_GOLD "Build Europa1400Gold.exe reconstruction" OFF)
 option(REBREW_BUILD_GOLDTL "Build Europa1400Gold_TL.exe reconstruction" OFF)
 option(REBREW_BUILD_GOLDDE "Build GildeGold.exe comparison link" OFF)
 option(REBREW_BUILD_GOLDDETL "Build GildeGold_TL.exe comparison link" OFF)
-option(REBREW_ALLOW_NAKED "Allow __declspec(naked)+__asm for byte-identical verification build (fenced #ifdef)" ON)
 option(REBREW_DEBUG_INFO "Emit /Z7 + /debug and PDB files. OFF = byte-identity build: original DLL has no debug directory" OFF)
 
 # Fresh-clone preflight: every enabled target reads its reference PE at
@@ -408,15 +407,18 @@ if (MSVC_FOR_DECOMP)
     set_property(TARGET server_de_dll bss_late_de PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
   endif()
 
-  set(CMAKE_C_FLAGS "/W3 /D \"WIN32\" /D \"_WINDOWS\" /D \"_WIN32_WINNT=0x0400\"")
+  # The compile line is the one `rebrew test` measures with: base_cflags and
+  # cflags of rebrew-project.toml, nothing else. One macro more reorders the
+  # code of d2_CreateTutorialChapter3, and /W3 under wibo that of
+  # gm_AmountToUnits.
+  set(CMAKE_C_FLAGS "/D \"_WIN32_WINNT=0x0400\"")
   set(CMAKE_C_FLAGS_DEBUG "/Gm /Zi /Od /D \"_DEBUG\"")
-  set(CMAKE_C_FLAGS_RELEASE "/D \"NDEBUG\"")
+  set(CMAKE_C_FLAGS_RELEASE "")
   # Only Release byte-matches the reference: Debug (/Od, /incremental:yes),
   # RelWithDebInfo (/Zi + /debug PDB) and MinSizeRel (/O1) change codegen or
   # emit debug data the reference lacks. Refuse every other config at
   # configure instead of producing a plausible wrong image. Per-function /O2
-  # resolves from metadata, so Release itself needs no config flags beyond
-  # NDEBUG above.
+  # resolves from metadata, so Release itself needs no config flags.
   # Multi-config generators leave CMAKE_BUILD_TYPE empty and list their
   # configs in CMAKE_CONFIGURATION_TYPES; a literal "$<CONFIG>" comparison
   # never matches at configure time, so test that list instead.
