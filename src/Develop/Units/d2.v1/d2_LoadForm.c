@@ -27,14 +27,18 @@ unsigned int vfs_ReadData(void* buf, unsigned int size, unsigned int count, void
 int vfs_fseek(void* f, int off, int whence);
 void CloseVfsStream(void* f);
 #if defined(REBREW_GOLD)
-int d2_CreateWindow(short, short, short, short, unsigned int);
+int d2_CreateWindow(short, short, short, int, unsigned int);
 #else
 int d2_CreateWindow(int a, int b, int c, int d, int e);
 #endif
 int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
 void d2_SetBackgroundTexture(char* name, int win);
 int d2_FindResourceByName(const char* name);
+#if defined(REBREW_GOLD)
 int d2_AddElementToWindow(short, short, int, int);
+#else
+int d2_AddElementToWindow(int, int, int, int);
+#endif
 int txt_FindEntryIndex(const char*);
 #if defined(REBREW_GOLD)
 int d2_AddWindowValueGauge(
