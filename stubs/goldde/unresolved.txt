@@ -515,7 +515,6 @@ cut_RunTacticalCombat.c.obj : error LNK2001: unresolved external symbol _cut_Tac
 tb_TimerCallback.c.obj : error LNK2001: unresolved external symbol _tb_TimerTicks
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _g_14ac5ec
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _s_68b300
-cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_CmdEntryTable
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_ClockExpired
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_ClockDeadline
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_CurrentTick

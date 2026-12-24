@@ -18,7 +18,6 @@ int ai_TrackedGoodPlanCounts[1] = {0};
 int amt_RoleCountsByLevel[10] = {0};
 int cm_NextActionChainId = 0;
 int cm_NextCrimeId = 0;
-int cut_CmdEntryTable[1] = {0};
 int cut_ServerNextCutsceneId = 0;
 float flt_677684[1] = {0};
 float flt_677688 = 0;
