@@ -9,14 +9,12 @@
   "stateVar": "e->state (+0x70)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDailyCouncilEvent.c",
       "function": "he_RunDailyCouncilEvent",
       "module": "GOLDTL",
       "va": "0x0055aca0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AllocDailyCouncilEvent.c",
       "function": "he_AllocDailyCouncilEvent",
       "module": "GOLDTL",
       "va": "0x0055ac00",
@@ -57,7 +55,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (aemter.c:3122); the slot then counts as resolved, which the model ignores (slot1 = 1 always)."
+      "doc": "gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (amt_SpawnOfficeCandidate:8); the slot then counts as resolved, which the model ignores (slot1 = 1 always)."
     },
     {
       "name": "status1",
@@ -179,7 +177,7 @@
       "to": "s0",
       "event": "create",
       "guard": "replica",
-      "src": "he_AllocDailyCouncilEvent.c:14",
+      "src": "he_AllocDailyCouncilEvent:3",
       "doc": "On a peer that does not drive the event nothing is set up. The record waits for state updates from the driving peer."
     },
     {
@@ -196,20 +194,20 @@
         "cm_SendSetHE"
       ],
       "doc": "The town will look for applicants for its vacant offices every day at 17:00. Due today at 17:00, or tomorrow when the current hour is 17 or later. +0xac = 0, +0xb0 = 0x1b, +0xb4 = +0xb8 = -1.",
-      "src": "he_AllocDailyCouncilEvent.c:27"
+      "src": "he_AllocDailyCouncilEvent:16"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled."
     },
     {
       "from": "*",
       "to": "sm1",
       "event": "set-he-cancel",
-      "src": "command.c:10219",
+      "src": "cm_ExSetHE:18",
       "doc": "Another part of the game ends the event through a state update. No sender was found in the reviewed code."
     },
     {
@@ -219,7 +217,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDailyCouncilEvent.c:50",
+      "src": "he_RunDailyCouncilEvent:7",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
     },
     {
@@ -229,7 +227,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDailyCouncilEvent.c:50",
+      "src": "he_RunDailyCouncilEvent:7",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
     },
     {
@@ -246,7 +244,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Same reschedule as the next transition. Not reachable through the writers in these two functions.",
-      "src": "he_RunDailyCouncilEvent.c:70"
+      "src": "he_RunDailyCouncilEvent:27"
     },
     {
       "from": "s0",
@@ -262,7 +260,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No office wants applicants: due + 24 hours at 17:00, fields reset, cm_SendSetHE(0).",
-      "src": "he_RunDailyCouncilEvent.c:82"
+      "src": "he_RunDailyCouncilEvent:39"
     },
     {
       "from": "s0",
@@ -280,7 +278,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Spawns one candidate and, in 2 of 3 cases, a second one for the office at +0xac. Due = now.",
-      "src": "he_RunDailyCouncilEvent.c:133"
+      "src": "he_RunDailyCouncilEvent:90"
     },
     {
       "from": "s1",
@@ -300,7 +298,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Every candidate who was created applies for the office; then the next office is looked for. Both commands are resolved (n == 2). Due in 5 minutes.",
-      "src": "he_RunDailyCouncilEvent.c:125"
+      "src": "he_RunDailyCouncilEvent:82"
     },
     {
       "from": "s1",
@@ -319,12 +317,12 @@
         "cm_SendSetHE"
       ],
       "doc": "At least one command still pending. Due = now, cm_SendSetHE(1) again.",
-      "src": "he_RunDailyCouncilEvent.c:133"
+      "src": "he_RunDailyCouncilEvent:90"
     }
   ],
   "notes": [
     "he_RunDailyCouncilEvent and he_AllocDailyCouncilEvent are RELOC in GOLDTL; the C bodies are the evidence.",
     "The name DailyCouncilEvent is the reconstruction's. The code only shows office applicant handling through amt_FindOfficeWantingApplicants, amt_SpawnOfficeCandidate and amt_PurchaseOfficeApplication.",
-    "0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (aemter.c:3018, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_FindOfficeSlotByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b."
+    "0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (amt_FindOfficeWantingApplicants:1, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_FindOfficeSlotByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b."
   ]
 }

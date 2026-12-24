@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1869 488" width="1869" height="488" role="img" aria-labelledby="t d" data-machine="amt-zunft-office-action" data-body="0 74 1869 414">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1869 488" width="1869" height="488" role="img" aria-labelledby="t d" data-machine="amt-zunft-office-action" data-key="244dcf2ce9a7" data-body="0 74 1869 414">
 <title id="t">Guild office intrigue (tier 3)</title><desc id="d">Execution of the tier 3 guild privilege. One random roll decides success (above 0.3). The effect depends on which guild master office the actor holds: 0x1e has a city office holder dismissed, 0x20 wins the favour of a whole office group, 0x1f and 0x21 set the holders of a group against each other. The attempt costs 8 action points and marks the privilege used whether it works or not.</desc>
 <style>
 .fa-bg{fill:#0a1130}

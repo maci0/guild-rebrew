@@ -51,7 +51,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| Flag 0x20 clear? |  | choice | Mask 0x20 at +0x1cc marks that the actor has already paid homage: ai_RunEhrerbietung.c:18 sets it through cm_RequestChangeBits. No code that clears it was found by grep. |  |
+| Flag 0x20 clear? |  | choice | Mask 0x20 at +0x1cc marks that the actor has already paid homage: ai_RunEhrerbietung:9 sets it through cm_RequestChangeBits. No code that clears it was found by grep. |  |
 | 2 action points? |  | choice | Paying homage costs at least 2 action points (+0x194). |  |
 | Parent 0 or 0x47? |  | choice | The method serves only itself (0x47) and the top-level loop. |  |
 | Top-level, has stat 0xe, not kind 3? |  | choice | The actor needs skill 0xe and must not be entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |
@@ -63,21 +63,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Flag 0x20 clear? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEhrerbietung.c:19` |
-| 1 | Rejected (returns 0) | start |  | Flag 0x20 clear? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEhrerbietung.c:19` |
-| 2 | Selected (returns 0x45) | start |  | Flag 0x20 clear? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEhrerbietung.c:19` |
-| 3 | Flag 0x20 clear? | automatic | `flag_20` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartEhrerbietung.c:31` |
-| 4 | Flag 0x20 clear? | automatic |  | 2 action points? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung.c:31` |
-| 5 | 2 action points? | automatic | `x194 < 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartEhrerbietung.c:34` |
-| 6 | 2 action points? | automatic |  | Parent 0 or 0x47? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung.c:34` |
-| 7 | Parent 0 or 0x47? | automatic | `a1 != 0x47 && a1 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartEhrerbietung.c:37` |
-| 8 | Parent 0 or 0x47? | automatic |  | Top-level, has stat 0xe, not kind 3? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung.c:37` |
-| 9 | Top-level, has stat 0xe, not kind 3? | automatic | `busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartEhrerbietung.c:40` |
-| 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x276? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung.c:40` |
-| 11 | Building with object 0x276? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `gm_QueryEntities` | `ai_StartEhrerbietung.c:68` |
-| 12 | Building with object 0x276? | automatic |  | Target found? | A suitable building exists and a recipient is looked for. |  |  | `ai_StartEhrerbietung.c:68` |
-| 13 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartEhrerbietung.c:49` |
-| 14 | Target found? | automatic |  | Selected (returns 0x45) | The character will pay homage to the chosen person and stake some of its points. result = {type 7, +4 target id, +0xc 0, +0x10 stake}. | `stake = max(rnd, 2)`<br>`ret = 0x45` | `gm_RandomMod` | `ai_StartEhrerbietung.c:61` |
+| 0 | Not evaluated | start |  | Flag 0x20 clear? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEhrerbietung:1` |
+| 1 | Rejected (returns 0) | start |  | Flag 0x20 clear? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEhrerbietung:1` |
+| 2 | Selected (returns 0x45) | start |  | Flag 0x20 clear? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEhrerbietung:1` |
+| 3 | Flag 0x20 clear? | automatic | `flag_20` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartEhrerbietung:13` |
+| 4 | Flag 0x20 clear? | automatic |  | 2 action points? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung:13` |
+| 5 | 2 action points? | automatic | `x194 < 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartEhrerbietung:16` |
+| 6 | 2 action points? | automatic |  | Parent 0 or 0x47? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung:16` |
+| 7 | Parent 0 or 0x47? | automatic | `a1 != 0x47 && a1 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartEhrerbietung:19` |
+| 8 | Parent 0 or 0x47? | automatic |  | Top-level, has stat 0xe, not kind 3? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung:19` |
+| 9 | Top-level, has stat 0xe, not kind 3? | automatic | `busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartEhrerbietung:22` |
+| 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x276? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEhrerbietung:22` |
+| 11 | Building with object 0x276? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `gm_QueryEntities` | `ai_StartEhrerbietung:50` |
+| 12 | Building with object 0x276? | automatic |  | Target found? | A suitable building exists and a recipient is looked for. |  |  | `ai_StartEhrerbietung:50` |
+| 13 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartEhrerbietung:31` |
+| 14 | Target found? | automatic |  | Selected (returns 0x45) | The character will pay homage to the chosen person and stake some of its points. result = {type 7, +4 target id, +0xc 0, +0x10 stake}. | `stake = max(rnd, 2)`<br>`ret = 0x45` | `gm_RandomMod` | `ai_StartEhrerbietung:43` |
 
 ## Events
 
@@ -109,5 +109,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (line 36 against line 64). It is registered in ai_RegisterSocialMethods.c:228 with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. This is what the matched code does.
+- The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (ai_StartEhrerbietung:19 against ai_StartEhrerbietung:47). It is registered in ai_RegisterSocialMethods:215 with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. This is what the matched code does.
 - The target search runs for the first matching building only; a failed search returns 0 without trying other buildings.

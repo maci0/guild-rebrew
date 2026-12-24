@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 847 492" width="847" height="492" role="img" aria-labelledby="t d" data-machine="cut-combat-order-click" data-body="0 74 847 418">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 847 492" width="847" height="492" role="img" aria-labelledby="t d" data-machine="cut-combat-order-click" data-key="4acbcfb975cb" data-body="0 74 847 418">
 <title id="t">Order by mouse click</title><desc id="d">Gives an order to one selected fighter after a left click on the battle map. What was clicked decides about the order.</desc>
 <style>
 .fa-bg{fill:#0a1130}

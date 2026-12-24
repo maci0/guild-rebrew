@@ -46,12 +46,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run-domizil | `o2_kind == 4` | Upgrade ordered | The dynasty extends its residence. | `ret = 0x40`<br>`msg = 0x1e`<br>returns `0x40` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunDomizil.c:23` |
-| 1 | any state | run-domizil | `built` | New building placed | The dynasty builds its residence. | `ret = 0x40`<br>`msg = 0`<br>returns `0x40` | `amt_ExecGebaeudeBauen` | `ai_RunDomizil.c:45` |
-| 2 | any state | run-domizil |  | Rejected | The residence cannot be built here. | `ret = 0`<br>`msg = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunDomizil.c:45` |
-| 3 | any state | run-sculpture | `o2_kind == 4` | Upgrade ordered | The character has its sculpture enlarged and pays 30 percent of the type value. Action 0x1e (HE_GEB_UPGRADEN) is sent. | `ret = 0x43`<br>`msg = 0x1e`<br>returns `0x43` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunSculpture.c:23` |
-| 4 | any state | run-sculpture | `built` | New building placed | The character puts up a new sculpture on the chosen site. amt_ExecGebaeudeBauen placed it. | `ret = 0x43`<br>`msg = 0`<br>returns `0x43` | `amt_ExecGebaeudeBauen` | `ai_RunSculpture.c:45` |
-| 5 | any state | run-sculpture |  | Rejected | The sculpture cannot be placed here. | `ret = 0`<br>`msg = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunSculpture.c:45` |
+| 0 | any state | run-domizil | `o2_kind == 4` | Upgrade ordered | The dynasty extends its residence. | `ret = 0x40`<br>`msg = 0x1e`<br>returns `0x40` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunDomizil:5` |
+| 1 | any state | run-domizil | `built` | New building placed | The dynasty builds its residence. | `ret = 0x40`<br>`msg = 0`<br>returns `0x40` | `amt_ExecGebaeudeBauen` | `ai_RunDomizil:27` |
+| 2 | any state | run-domizil |  | Rejected | The residence cannot be built here. | `ret = 0`<br>`msg = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunDomizil:27` |
+| 3 | any state | run-sculpture | `o2_kind == 4` | Upgrade ordered | The character has its sculpture enlarged and pays 30 percent of the type value. Action 0x1e (HE_GEB_UPGRADEN) is sent. | `ret = 0x43`<br>`msg = 0x1e`<br>returns `0x43` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunSculpture:5` |
+| 4 | any state | run-sculpture | `built` | New building placed | The character puts up a new sculpture on the chosen site. amt_ExecGebaeudeBauen placed it. | `ret = 0x43`<br>`msg = 0`<br>returns `0x43` | `amt_ExecGebaeudeBauen` | `ai_RunSculpture:27` |
+| 5 | any state | run-sculpture |  | Rejected | The sculpture cannot be placed here. | `ret = 0`<br>`msg = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunSculpture:27` |
 
 ## Events
 

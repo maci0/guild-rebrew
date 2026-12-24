@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunChooseCharacterIntroDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c",
    "module": "GOLDTL",
    "va": "0x0053e8a0",
    "status": "RELOC",
@@ -106,7 +105,7 @@
     "d2_CreateRadioGroup"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:41"
+   "src": "d2_RunChooseCharacterIntroDialog:12"
   },
   {
    "from": "open",
@@ -116,7 +115,7 @@
     "ret = 1"
    ],
    "doc": "The player confirms with the accept button.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:58"
+   "src": "d2_RunChooseCharacterIntroDialog:29"
   },
   {
    "from": "open",
@@ -126,14 +125,14 @@
     "ret = 1"
    ],
    "doc": "The player confirms with Enter.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:58"
+   "src": "d2_RunChooseCharacterIntroDialog:29"
   },
   {
    "from": "open",
    "to": "cancelled",
    "event": "click-cancel",
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:62"
+   "src": "d2_RunChooseCharacterIntroDialog:33"
   },
   {
    "from": "open",
@@ -143,7 +142,7 @@
     "ret = -1"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:53"
+   "src": "d2_RunChooseCharacterIntroDialog:24"
   },
   {
    "from": "open",
@@ -153,14 +152,14 @@
     "ret = -1"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:53"
+   "src": "d2_RunChooseCharacterIntroDialog:24"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "GOLD tests the accept action against 0 (line 34).",
+  "GOLD tests the accept action against 0 (d2_RunChooseCharacterIntroDialog:29).",
   "Loop flags 0xc6.",
-  "d2_UpdateRadioGroup runs every frame, but the selected radio item is not read before d2_ClearRadioGroup (lines 60 to 78).",
+  "d2_UpdateRadioGroup runs every frame, but the selected radio item is not read before d2_ClearRadioGroup (d2_RunChooseCharacterIntroDialog:21-39).",
   "Accept or Enter is tested after Esc and right click in the same frame, so it overrides their -1 with 1.",
   "The caller, choose-history-dialog, maps 1 to the parent profession selection, 0 to the profession dialog and -1 to going back."
  ]

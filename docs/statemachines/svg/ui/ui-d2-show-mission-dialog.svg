@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527 406" width="527" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-show-mission-dialog" data-body="0 74 527 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527 406" width="527" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-show-mission-dialog" data-key="e915d51a55fb" data-body="0 74 527 332">
 <title id="t">Mission dialog</title><desc id="d">Shows text 0x1b97 for the active mission entity and stays open until gm_ActiveMissionEntityId becomes -1. It has no buttons of its own.</desc>
 <style>
 .fa-bg{fill:#0a1130}

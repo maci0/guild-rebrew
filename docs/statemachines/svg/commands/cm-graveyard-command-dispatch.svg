@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1284" width="920" height="1284" role="img" aria-labelledby="t d" data-machine="cm-graveyard-command-dispatch" data-body="0 74 920 1210">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1284" width="920" height="1284" role="img" aria-labelledby="t d" data-machine="cm-graveyard-command-dispatch" data-key="f4bbb4b6c373" data-body="0 74 920 1210">
 <title id="t">Graveyard sub command dispatch (command 0x60)</title><desc id="d">Command 0x60 carries a sub command number at +0x10 that selects one of seven graveyard operations. The client reports status 1 when the callee returns 0. The server stamps a fresh object id and a random seed into the packet before it dispatches.</desc>
 <style>
 .fa-bg{fill:#0a1130}

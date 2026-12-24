@@ -1,3 +1,4 @@
+extern const char str_space[];
 typedef struct {
 	float x;
 	float y;
@@ -15,9 +16,9 @@ void d3_ParseMeshCoords(int unused, char* obj)
 	int i;
 
 	for (i = 0; i < 3; i++) {
-		((PAIR*) (*(char**) (obj + 0x20)))[*(int*) (obj + 0x18) * 7 + i].x = atof(strtok(0, " "));
+		((PAIR*) (*(char**) (obj + 0x20)))[*(int*) (obj + 0x18) * 7 + i].x = atof(strtok(0, str_space));
 	}
 	for (i = 0; i < 3; i++) {
-		((PAIR*) (*(char**) (obj + 0x20)))[*(int*) (obj + 0x18) * 7 + i].y = atof(strtok(0, " "));
+		((PAIR*) (*(char**) (obj + 0x20)))[*(int*) (obj + 0x18) * 7 + i].y = atof(strtok(0, str_space));
 	}
 }

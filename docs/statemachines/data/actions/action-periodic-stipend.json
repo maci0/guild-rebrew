@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunPeriodicStipend.c",
       "function": "he_RunPeriodicStipend",
       "module": "GOLDTL",
       "va": "0x00551250",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartPeriodicStipend.c",
       "function": "he_StartPeriodicStipend",
       "module": "GOLDTL",
       "va": "0x00551210",
@@ -87,7 +85,7 @@
         "he_FreeAction"
       ],
       "doc": "The house pays the last instalment and the fine is settled. f_ac credits are taken once more and the counter f_b0 is used up.",
-      "src": "he_RunPeriodicStipend.c:9"
+      "src": "he_RunPeriodicStipend:12"
     },
     {
       "from": "s0",
@@ -103,7 +101,7 @@
         "gm_AddTime"
       ],
       "doc": "The house pays f_ac credits and the next instalment follows: due time = now + 24 hours.",
-      "src": "he_RunPeriodicStipend.c:30"
+      "src": "he_RunPeriodicStipend:16"
     },
     {
       "from": "cancelled",
@@ -112,14 +110,14 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunPeriodicStipend.c:26",
+      "src": "he_RunPeriodicStipend:12",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunPeriodicStipend.c:33",
+      "src": "he_RunPeriodicStipend:19",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

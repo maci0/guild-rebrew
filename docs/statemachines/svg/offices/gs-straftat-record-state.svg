@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 576" width="956" height="576" role="img" aria-labelledby="t d" data-machine="gs-straftat-record-state" data-body="0 74 956 502">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 576" width="956" height="576" role="img" aria-labelledby="t d" data-machine="gs-straftat-record-state" data-key="a71a8b0da592" data-body="0 74 956 502">
 <title id="t">Crime record state (Straftat)</title><desc id="d">State of one of the 512 crime records. A record is created when a crime is committed, counts down while it is active, can be held by a running court action, and is freed when it expires, is pardoned or was tried. Freeing it also drops every evidence link that points to it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

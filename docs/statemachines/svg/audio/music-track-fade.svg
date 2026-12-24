@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1052" width="1100" height="1052" role="img" aria-labelledby="t d" data-machine="music-track-fade" data-body="0 74 1100 978">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1052" width="1100" height="1052" role="img" aria-labelledby="t d" data-machine="music-track-fade" data-key="6e15cbf62c3c" data-body="0 74 1100 978">
 <title id="t">Music track fade ramp</title><desc id="d">Volume ramp of one music track. fade_mode 1 raises current_volume from 0 to target_volume, fade_mode 2 lowers it to 0 and closes the stream. Each update derives the volume from the stream position, not from wall time.</desc>
 <style>
 .fa-bg{fill:#0a1130}

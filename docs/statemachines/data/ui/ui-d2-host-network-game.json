@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_StartLocalSessionSetup",
-      "file": "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c",
       "module": "GOLD",
       "va": "0x00532960",
       "basis": "source"
@@ -95,7 +94,7 @@
         "d2_ChoosePlayerCount"
       ],
       "doc": "The player chose to host a network game.",
-      "src": "d2_StartLocalSessionSetup.c:48"
+      "src": "d2_StartLocalSessionSetup:3"
     },
     {
       "from": "count",
@@ -107,7 +106,7 @@
         "d2_RunChooseCityDialog"
       ],
       "doc": "The player count was confirmed.",
-      "src": "d2_StartLocalSessionSetup.c:50"
+      "src": "d2_StartLocalSessionSetup:5"
     },
     {
       "from": "count",
@@ -121,7 +120,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The player count dialog was cancelled.",
-      "src": "d2_StartLocalSessionSetup.c:76"
+      "src": "d2_StartLocalSessionSetup:31"
     },
     {
       "from": "city",
@@ -135,7 +134,7 @@
         "d3_SetViewport"
       ],
       "doc": "City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored.",
-      "src": "d2_StartLocalSessionSetup.c:51"
+      "src": "d2_StartLocalSessionSetup:6"
     },
     {
       "from": "city",
@@ -149,11 +148,11 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The city choice was cancelled.",
-      "src": "d2_StartLocalSessionSetup.c:76"
+      "src": "d2_StartLocalSessionSetup:31"
     }
   ],
   "notes": [
-    "d2_StartLocalSessionSetup.c holds one body for all four clients: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90. In GOLD and GOLDDE the call of d2_ClearBackdropResource reaches the empty function d2_NoOp.",
+    "d2_StartLocalSessionSetup holds one body for all four clients: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90. In GOLD and GOLDDE the call of d2_ClearBackdropResource reaches the empty function d2_NoOp.",
     "Reading client mode flag 0x10 as hosting is inferred from this function only."
   ]
 }

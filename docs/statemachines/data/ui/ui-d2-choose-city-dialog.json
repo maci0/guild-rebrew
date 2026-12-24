@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunChooseCityDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c",
       "module": "GOLDTL",
       "va": "0x0053ed60",
       "status": "RELOC",
@@ -185,7 +184,7 @@
       "from": "c-load",
       "to": "load-failed",
       "guard": "!maps_ok",
-      "doc": "A city map file could not be opened or its header could not be read, so the player gets no city choice (C lines 172 to 179).",
+      "doc": "A city map file could not be opened or its header could not be read, so the player gets no city choice (d2_RunChooseCityDialog:43-50).",
       "src": "0x0053ed60"
     },
     {
@@ -335,6 +334,6 @@
     "The load part before 0x0053f1a0 was checked against the C body only by its call order; its src refs use the function address.",
     "After the opponents dialog returns, the code tests the button action and current element again (0x0053f34a), so a click that ended that dialog can count as the first row button. The model returns to browsing.",
     "Loop flags 0x10d6. On exit both forms, the tower object and all city markers are destroyed.",
-    "GOLD uses accept action 0 and absolute addresses for the strings (C lines 61 to 96)."
+    "GOLD uses accept action 0 and absolute addresses for the strings."
   ]
 }

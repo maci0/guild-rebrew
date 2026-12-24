@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1049 488" width="1049" height="488" role="img" aria-labelledby="t d" data-machine="history-demand-command" data-body="0 74 1049 414">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1049 488" width="1049" height="488" role="img" aria-labelledby="t d" data-machine="history-demand-command" data-key="9e2fa93ad81a" data-body="0 74 1049 414">
 <title id="t">Chronicle demand change</title><desc id="d">The command NACHFRAGE-PLUS_WAFFEN_20 raises or lowers the demand for one class of goods in the active town. Every traded object of that class gets a new price, the given percentage above or below its base price.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "stateVar": "bytes_queued (local), cm_ClientPacketQueueHead",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_SendGame",
       "module": "GOLDTL",
       "va": "0x005259f0",
@@ -162,7 +161,7 @@
         "vfs_Tfopen"
       ],
       "doc": "The savegame file does not exist.",
-      "src": "loadsave.c:6291"
+      "src": "ls_SendGame:13"
     },
     {
       "from": "idle",
@@ -178,7 +177,7 @@
         "vfs_TellStream"
       ],
       "doc": "The file size is measured and rounded up so that it divides into whole chunks. An exact multiple of 128 still gets one extra chunk.",
-      "src": "loadsave.c:6296"
+      "src": "ls_SendGame:18"
     },
     {
       "from": "read",
@@ -194,7 +193,7 @@
         "CloseVfsStream"
       ],
       "doc": "There is not enough memory or the file cannot be read. After a failed read the buffer is freed as well.",
-      "src": "loadsave.c:6299"
+      "src": "ls_SendGame:21"
     },
     {
       "from": "read",
@@ -203,7 +202,7 @@
         "cm_RequestSendGameHeader"
       ],
       "doc": "The server is told how many bytes will come (command 8 on the server side).",
-      "src": "loadsave.c:6308"
+      "src": "ls_SendGame:30"
     },
     {
       "from": "chunking",
@@ -221,7 +220,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "A chunk is queued. On the first chunk and every sixteenth after it (1st, 17th, 33rd) the host pauses 15 ms.",
-      "src": "loadsave.c:6315"
+      "src": "ls_SendGame:37"
     },
     {
       "from": "chunking",
@@ -238,7 +237,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "A chunk is queued for the server.",
-      "src": "loadsave.c:6312"
+      "src": "ls_SendGame:34"
     },
     {
       "from": "chunking",
@@ -255,7 +254,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The whole savegame is queued and only has to leave the host's computer.",
-      "src": "loadsave.c:6312"
+      "src": "ls_SendGame:34"
     },
     {
       "from": "chunking",
@@ -266,7 +265,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The client's packet queue is full. The same chunk is tried again after the queue was pumped.",
-      "src": "loadsave.c:6319"
+      "src": "ls_SendGame:41"
     },
     {
       "from": "drain",
@@ -278,7 +277,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "Packets are still waiting to be sent.",
-      "src": "loadsave.c:6322"
+      "src": "ls_SendGame:44"
     },
     {
       "from": "drain",
@@ -292,11 +291,11 @@
         "CloseVfsStream"
       ],
       "doc": "The whole savegame has left the host's computer.",
-      "src": "loadsave.c:6326"
+      "src": "ls_SendGame:48"
     }
   ],
   "notes": [
-    "The sleep follows the count before the increment, so it comes on the 1st, 17th, 33rd chunk and so on. When the final chunk is one of them it also sleeps; the model leaves that sleep out for brevity (loadsave.c:6315).",
+    "The sleep follows the count before the increment, so it comes on the 1st, 17th, 33rd chunk and so on. When the final chunk is one of them it also sleeps; the model leaves that sleep out for brevity (ls_SendGame:37).",
     "The bytes between the file size and the rounded size are whatever m_alloc returned. They are sent as part of the last chunk.",
     "The server stores the chunks in server-save-upload (server slice). GOLD 0x00520a60 and GOLDDETL 0x0050ecc0 build the same body, status RELOC."
   ]

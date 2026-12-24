@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 1360" width="576" height="1360" role="img" aria-labelledby="t d" data-machine="ui-d2-round-summary-dialog" data-body="0 74 576 1286">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 1360" width="576" height="1360" role="img" aria-labelledby="t d" data-machine="ui-d2-round-summary-dialog" data-key="63bfa500d6d6" data-body="0 74 576 1286">
 <title id="t">Round summary scroll</title><desc id="d">End of round balance sheet for the local player. With pending cutscenes ready it fades to black, builds the scroll with income, costs, loans, office income and taxes, and waits for the accept button or the Enter key. It always folds the round counters into the totals afterwards and starts the debt cutscene when gm_CheckAndCollectEntityDebt reports one.</desc>
 <style>
 .fa-bg{fill:#0a1130}

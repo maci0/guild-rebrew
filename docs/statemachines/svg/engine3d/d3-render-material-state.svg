@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 739 710" width="739" height="710" role="img" aria-labelledby="t d" data-machine="d3-render-material-state" data-body="0 74 739 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 739 710" width="739" height="710" role="img" aria-labelledby="t d" data-machine="d3-render-material-state" data-key="0013d307cb1b" data-body="0 74 739 636">
 <title id="t">Render material state cache</title><desc id="d">Caches the Direct3D blend, alpha test, cull and sphere map state so d3_SetRenderMaterialState only issues device calls when a draw node needs a different state. The blend mode is opaque, alpha blended or additive.</desc>
 <style>
 .fa-bg{fill:#0a1130}

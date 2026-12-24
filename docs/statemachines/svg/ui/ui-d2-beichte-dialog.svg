@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1337 715" width="1337" height="715" role="img" aria-labelledby="t d" data-machine="ui-d2-beichte-dialog" data-body="0 74 1337 641">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1337 715" width="1337" height="715" role="img" aria-labelledby="t d" data-machine="ui-d2-beichte-dialog" data-key="ff96ee798fa8" data-body="0 74 1337 641">
 <title id="t">Beichte (confession) dialog</title><desc id="d">Modal confession dialog in the church. With open Straftaten (crimes) the player picks a penance amount and confirms, which costs action points, clears crimes and closes. Without crimes only a text is shown until right click.</desc>
 <style>
 .fa-bg{fill:#0a1130}

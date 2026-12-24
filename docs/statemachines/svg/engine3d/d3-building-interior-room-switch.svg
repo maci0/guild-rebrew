@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 798 394" width="798" height="394" role="img" aria-labelledby="t d" data-machine="d3-building-interior-room-switch" data-body="0 74 798 320">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 798 394" width="798" height="394" role="img" aria-labelledby="t d" data-machine="d3-building-interior-room-switch" data-key="059578c91186" data-body="0 74 798 320">
 <title id="t">Building interior room switch</title><desc id="d">While the player is inside a building, d3_UpdateBuildingInteriorState checks three requests to change the room: a clicked enterable object, a pending entry recorded earlier, and a selected interior item. Each one enters the object's interior, rebuilds the building view and sets up the interior scene.</desc>
 <style>
 .fa-bg{fill:#0a1130}

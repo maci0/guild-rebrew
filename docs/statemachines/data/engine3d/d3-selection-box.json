@@ -9,7 +9,6 @@
   "stateVar": "d3_SelectionBoxActive",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_BeginSelectionBox.c",
       "function": "d3_BeginSelectionBox",
       "module": "GOLDTL",
       "va": "0x00534520",
@@ -17,7 +16,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ClearSelectionBox.c",
       "function": "d3_ClearSelectionBox",
       "module": "GOLDTL",
       "va": "0x005345a0",
@@ -25,7 +23,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ClearSelectionBox.c",
       "function": "d3_ClearSelectionBox",
       "module": "GOLD",
       "va": "0x0052ef00",
@@ -33,7 +30,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ResetSelectionBox.c",
       "function": "d3_UpdateSelectionBoxHighlights",
       "module": "GOLD",
       "va": "0x0052ef10",
@@ -41,7 +37,6 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ResetSelectionBox.c",
       "function": "d3_DrawDragSelectionBox",
       "module": "GOLD",
       "va": "0x0052f2f0",
@@ -99,7 +94,7 @@
         "moves = 0"
       ],
       "doc": "The player pressed the mouse button in the 3D view: both corners are set to the cursor position clamped into the viewport.",
-      "src": "d3_BeginSelectionBox.c:20"
+      "src": "d3_BeginSelectionBox:10"
     },
     {
       "from": "dragging",
@@ -126,12 +121,12 @@
       "to": "idle",
       "event": "clear",
       "doc": "The drag ends (button released or mode left); the outline disappears.",
-      "src": "d3_ClearSelectionBox.c:8"
+      "src": "d3_ClearSelectionBox:3"
     }
   ],
   "notes": [
     "d3_ClearSelectionBox: GOLD 0x0052ef00, GOLDDE 0x0052eed0, GOLDTL 0x005345a0 and GOLDDETL 0x0051ce90.",
-    "The update and draw functions cited are the GOLD ones in d3_ResetSelectionBox.c. d3_UpdateSelectionBoxHighlights was checked in GOLD native code up to the mesh test (0x0052ef10-0x0052f02a: flag test, cursor clamp, character loop, UI flag mask 0x800, scene and mesh checks); the projection arithmetic was read in C only. d3_UpdateControllableBoxHighlights was not checked natively.",
-    "The code that applies the selection when the drag ends is not covered by this machine (cut_UpdateCombatSelectionBox.c and sv_UpdateObjectSelection.c read the flag)."
+    "The update and draw functions cited are the GOLD ones. d3_UpdateSelectionBoxHighlights was checked in GOLD native code up to the mesh test (0x0052ef10-0x0052f02a: flag test, cursor clamp, character loop, UI flag mask 0x800, scene and mesh checks); the projection arithmetic was read in C only. d3_UpdateControllableBoxHighlights was not checked natively.",
+    "The code that applies the selection when the drag ends is not covered by this machine (cut_UpdateCombatSelectionBox and sv_UpdateObjectSelection read the flag)."
   ]
 }

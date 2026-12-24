@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 926 360" width="926" height="360" role="img" aria-labelledby="t d" data-machine="ui-d2-hud-city-arms-button" data-body="0 74 926 286">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 926 360" width="926" height="360" role="img" aria-labelledby="t d" data-machine="ui-d2-hud-city-arms-button" data-key="4a9ca037b425" data-body="0 74 926 286">
 <title id="t">HUD city coat of arms button</title><desc id="d">The town HUD shows the coat of arms of the active town as a button that opens the city statistics dialog. d2_RefreshTownView creates it while no building is open and destroys it inside buildings or when the HUD is rebuilt; d2_DestroyHudOverlay removes it with the rest of the HUD.</desc>
 <style>
 .fa-bg{fill:#0a1130}

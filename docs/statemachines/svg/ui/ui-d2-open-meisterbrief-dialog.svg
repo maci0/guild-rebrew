@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2346 516" width="2346" height="516" role="img" aria-labelledby="t d" data-machine="ui-d2-open-meisterbrief-dialog" data-body="0 74 2346 442">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2346 516" width="2346" height="516" role="img" aria-labelledby="t d" data-machine="ui-d2-open-meisterbrief-dialog" data-key="6c5e59aaa864" data-body="0 74 2346 442">
 <title id="t">Meisterbrief dialog dispatch</title><desc id="d">Entry point for the master craftsman certificate (Meisterbrief) of a workshop owned by the local player. It derives a mode from the building prototype, the building owner record and the player's skill level, overrides it when a type 7 action for this building is already queued, and opens the dialog for that mode.</desc>
 <style>
 .fa-bg{fill:#0a1130}

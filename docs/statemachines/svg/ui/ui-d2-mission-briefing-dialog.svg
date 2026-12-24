@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1520" width="760" height="1520" role="img" aria-labelledby="t d" data-machine="ui-d2-mission-briefing-dialog" data-body="0 74 760 1446">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1520" width="760" height="1520" role="img" aria-labelledby="t d" data-machine="ui-d2-mission-briefing-dialog" data-key="8108016706d7" data-body="0 74 760 1446">
 <title id="t">Mission briefing dialog</title><desc id="d">Shows the special mission briefing as four timed pages in the form special_mission. Each page waits for its voice line to end, or for 0xfa game ticks when sound is not ready. The single button skips the current page.</desc>
 <style>
 .fa-bg{fill:#0a1130}

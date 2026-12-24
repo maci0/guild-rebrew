@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1652 702" width="1652" height="702" role="img" aria-labelledby="t d" data-machine="gm-alloc-objekt-type-init" data-body="0 74 1652 628">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1652 702" width="1652" height="702" role="img" aria-labelledby="t d" data-machine="gm-alloc-objekt-type-init" data-key="1b49a36051bb" data-body="0 74 1652 628">
 <title id="t">gm_AllocObjekt type specific init</title><desc id="d">After the common fields are written and the 0x1f data bytes at +0x1c are zeroed, gm_AllocObjekt switches on the object type id to preset the type data. A final test on the prototype kind zeroes the first data dword for kinds 0x17, 0x20 and 0x25.</desc>
 <style>
 .fa-bg{fill:#0a1130}

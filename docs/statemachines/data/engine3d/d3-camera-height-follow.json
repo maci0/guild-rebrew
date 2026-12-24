@@ -9,7 +9,6 @@
   "stateVar": "d3_CameraHeightStep",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_AdjustCameraHeight.c",
       "function": "d3_AdjustCameraHeight",
       "module": "GOLDTL",
       "va": "0x0052ad70",
@@ -85,7 +84,7 @@
         "d3_SetNodePosition"
       ],
       "doc": "The difference is outside the dead band and no camera flight runs: the camera is moved up or down by the step and the step is stored.",
-      "src": "d3_AdjustCameraHeight.c:45"
+      "src": "d3_AdjustCameraHeight:13"
     },
     {
       "from": "*",
@@ -99,7 +98,7 @@
         "d3_SampleAverageTerrainHeight"
       ],
       "doc": "Outside the dead band while a camera flight runs: the flight keeps control of the position, only the step is recorded.",
-      "src": "d3_AdjustCameraHeight.c:61"
+      "src": "d3_AdjustCameraHeight:29"
     },
     {
       "from": "*",
@@ -113,21 +112,21 @@
         "d3_SampleAverageTerrainHeight"
       ],
       "doc": "Close enough: the step is zeroed and the camera is left alone.",
-      "src": "d3_AdjustCameraHeight.c:67"
+      "src": "d3_AdjustCameraHeight:35"
     },
     {
       "from": "settled",
       "to": "settled",
       "event": "adjust",
       "doc": "Without a camera the function does nothing.",
-      "src": "d3_AdjustCameraHeight.c:40"
+      "src": "d3_AdjustCameraHeight:8"
     },
     {
       "from": "adjusting",
       "to": "adjusting",
       "event": "adjust",
       "doc": "Without a camera the function does nothing and the last step value stays.",
-      "src": "d3_AdjustCameraHeight.c:40"
+      "src": "d3_AdjustCameraHeight:8"
     }
   ]
 }

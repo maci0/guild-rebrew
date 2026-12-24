@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2999 1246" width="2999" height="1246" role="img" aria-labelledby="t d" data-machine="ui-d2-enter-objekt-interior" data-body="0 74 2999 1172">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2999 1246" width="2999" height="1246" role="img" aria-labelledby="t d" data-machine="ui-d2-enter-objekt-interior" data-key="5620dc2df5b6" data-body="0 74 2999 1172">
 <title id="t">Room visit inside a building</title><desc id="d">Takes the player from a building's main room into one of its rooms (Objekt) and back. It loads or reuses the room scene, runs the screen that belongs to the room id and then restores the main room.</desc>
 <style>
 .fa-bg{fill:#0a1130}

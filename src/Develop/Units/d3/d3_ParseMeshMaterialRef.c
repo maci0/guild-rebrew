@@ -7,6 +7,7 @@ typedef struct D3_MATERIAL_REFERENCE_RECORD {
 /* SIZE 0x38 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern const char str_space[];
 
 char* strtok(char* s, const char* delim);
 int atoi(const char* s);
@@ -19,7 +20,7 @@ void d3_ParseMeshMaterialRef(int unused, char* ctx)
 {
 	char* tok;
 
-	tok = strtok(0, " ");
+	tok = strtok(0, str_space);
 	(*(D3_MATERIAL_REFERENCE_RECORD**) (ctx + 0x20))[*(int*) (ctx + 0x18)].a = -1;
 	(*(D3_MATERIAL_REFERENCE_RECORD**) (ctx + 0x20))[*(int*) (ctx + 0x18)].materialReferenceIndex = atoi(tok);
 	*(int*) (ctx + 0x18) += 1;

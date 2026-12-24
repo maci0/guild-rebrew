@@ -12,15 +12,13 @@
       "function": "cm_PollCommandQueue",
       "module": "GOLDTL",
       "va": "0x004c4940",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_EnqueueCommand",
       "module": "GOLDTL",
       "va": "0x004c49f0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -102,7 +100,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:2877",
+      "src": "cm_PollCommandQueue:4",
       "doc": "Single player has no socket to read."
     },
     {
@@ -112,7 +110,7 @@
       "calls": [
         "nt_Recv"
       ],
-      "src": "command.c:2879",
+      "src": "cm_PollCommandQueue:6",
       "doc": "Multiplayer: ask the socket for data."
     },
     {
@@ -122,8 +120,8 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "No further complete packet is available right now. Also the loop exit at command.c:2892.",
-      "src": "command.c:2882"
+      "doc": "No further complete packet is available right now. Also the loop exit at cm_PollCommandQueue:19.",
+      "src": "cm_PollCommandQueue:9"
     },
     {
       "from": "receiving",
@@ -137,7 +135,7 @@
         "cm_EnqueueCommand",
         "nt_CloseClientConnection"
       ],
-      "src": "command.c:2888",
+      "src": "cm_PollCommandQueue:15",
       "doc": "A packet arrived and could not be stored because the command memory is used up."
     },
     {
@@ -151,14 +149,14 @@
         "cm_EnqueueCommand",
         "nt_Recv"
       ],
-      "src": "command.c:2887",
+      "src": "cm_PollCommandQueue:14",
       "doc": "A complete packet is put at the end of the execute queue and the next one is requested."
     },
     {
       "from": "pool-full",
       "to": "idle",
       "event": "return",
-      "src": "command.c:2888",
+      "src": "cm_PollCommandQueue:15",
       "doc": "The caller is told about the failure."
     }
   ]

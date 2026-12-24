@@ -8,14 +8,12 @@
   "summary": "Older looking party AI. It compares the number of living fighters. An outnumbered party may give up as a whole. Otherwise each fighter attacks the nearest enemy or, when badly wounded, usually runs for an exit. No code refers to it, so it is probably unused.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamAI.c",
       "function": "cut_UpdateCombatTeamAI",
       "module": "GOLDTL",
       "va": "0x004d7fa0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamOrders.c",
       "function": "cut_UpdateCombatTeamOrders",
       "module": "GOLDTL",
       "va": "0x004d4430",

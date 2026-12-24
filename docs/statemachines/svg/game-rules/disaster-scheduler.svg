@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1356 710" width="1356" height="710" role="img" aria-labelledby="t d" data-machine="disaster-scheduler" data-body="0 74 1356 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1356 710" width="1356" height="710" role="img" aria-labelledby="t d" data-machine="disaster-scheduler" data-key="d12a7b44d05e" data-body="0 74 1356 636">
 <title id="t">Random disaster scheduler</title><desc id="d">Once per round the host adds a random amount to a disaster meter. When the meter passes its threshold a city wide disaster action is started: Pest (plague, kind 0x59), Brand (fire, kind 0x4e) or a storm (kind 0x50). While that action runs the scheduler waits, then starts over.</desc>
 <style>
 .fa-bg{fill:#0a1130}

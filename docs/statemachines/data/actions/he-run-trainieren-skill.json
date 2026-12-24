@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunTrainierenSkill.c",
       "function": "he_RunTrainierenSkill",
       "module": "GOLDTL",
       "va": "0x00560eb0",
@@ -112,7 +111,7 @@
       "from": "*",
       "to": "cx",
       "event": "cancel",
-      "src": "he_RunTrainierenSkill.c:137",
+      "src": "he_RunTrainierenSkill:89",
       "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
@@ -122,7 +121,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunTrainierenSkill.c:143",
+      "src": "he_RunTrainierenSkill:95",
       "doc": "Training cancelled: the record is released without a message."
     },
     {
@@ -130,7 +129,7 @@
       "to": "s1",
       "event": "step",
       "guard": "!trainee_ok || skill_full",
-      "src": "he_RunTrainierenSkill.c:96",
+      "src": "he_RunTrainierenSkill:48",
       "doc": "The trainee is gone or the talent is already at its maximum of 252: go to the finish step."
     },
     {
@@ -141,7 +140,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunTrainierenSkill.c:69",
+      "src": "he_RunTrainierenSkill:21",
       "doc": "The training building no longer exists: the job ends silently."
     },
     {
@@ -161,7 +160,7 @@
         "gm_AddTime"
       ],
       "doc": "Gain = minutes / 30 * 8 * (1 + tech effect 0xc / 100) / (1 + talent / 252), capped so the talent stays at 252. The tick time at +0x60 is reset.",
-      "src": "he_RunTrainierenSkill.c:93"
+      "src": "he_RunTrainierenSkill:45"
     },
     {
       "from": "s0",
@@ -179,7 +178,7 @@
         "gm_AddTime"
       ],
       "doc": "Last tick: the gain is computed up to the end time and action_state becomes 1.",
-      "src": "he_RunTrainierenSkill.c:78"
+      "src": "he_RunTrainierenSkill:30"
     },
     {
       "from": "s1",
@@ -189,7 +188,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunTrainierenSkill.c:102",
+      "src": "he_RunTrainierenSkill:54",
       "doc": "Building or trainee is gone at the finish step: the job ends without a message."
     },
     {
@@ -202,7 +201,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunTrainierenSkill.c:135",
+      "src": "he_RunTrainierenSkill:87",
       "doc": "The building is run by a manager (owner bit 0x01 at +0x1b4), so no message is shown; the trainee is released."
     },
     {
@@ -221,7 +220,7 @@
         "he_FreeAction"
       ],
       "doc": "Message 0x1bc8 with icon 0x5f2 and sound _NACHRICHTEN_HS_81 to the house. The quick jump target is object 0x60 in a category 4 building, 0x145 in category 0x13, otherwise the result of gm_SetupEntityQuery. Without a target no message is sent.",
-      "src": "he_RunTrainierenSkill.c:135"
+      "src": "he_RunTrainierenSkill:87"
     }
   ],
   "notes": [

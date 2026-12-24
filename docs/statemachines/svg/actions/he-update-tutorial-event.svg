@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699 834" width="699" height="834" role="img" aria-labelledby="t d" data-machine="he-update-tutorial-event" data-body="0 74 699 760">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699 834" width="699" height="834" role="img" aria-labelledby="t d" data-machine="he-update-tutorial-event" data-key="868ef523a9e6" data-body="0 74 699 760">
 <title id="t">Tutorial event action</title><desc id="d">Action kind 135. Opens the tutorial main dialog, runs the tutorial step machine of the UI until it reports the end, then cleans up and leaves the game loop. The handler only works while the world HUD is active.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463 678" width="463" height="678" role="img" aria-labelledby="t d" data-machine="amt-office-applicant-count" data-body="0 74 463 604">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 463 678" width="463" height="678" role="img" aria-labelledby="t d" data-machine="amt-office-applicant-count" data-key="7dda64b686f8" data-body="0 74 463 604">
 <title id="t">Applicant counter of an office seat</title><desc id="d">Counter of applicants on one vacant office seat. It is raised by each accepted application up to 4, lowered when an applicant is released or appointed to the twin seat, and zeroed when the seat is vacated.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "amt_fio_LoadAemter",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ec520",
@@ -18,7 +17,6 @@
     },
     {
       "function": "amt_fio_SaveAemter",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ec410",
@@ -26,7 +24,6 @@
     },
     {
       "function": "srv_InitBuildingTypeTable",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e7810",
@@ -34,7 +31,6 @@
     },
     {
       "function": "amt_fio_LoadAemter",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "SERVER",
       "va": "0x1000baf0",
@@ -153,7 +149,7 @@
         "vfs_fwrite"
       ],
       "doc": "No file or a failed write: the save of the office section stops at that field and returns 0. The table itself is unchanged.",
-      "src": "aemter.c:5274"
+      "src": "amt_fio_SaveAemter:9"
     },
     {
       "from": "unset",
@@ -163,7 +159,7 @@
         "srv_InitBuildingTypeTable"
       ],
       "doc": "Town setup or savegame loading wipes the office table so that every office is empty and unassigned.",
-      "src": "aemter.c:350"
+      "src": "srv_InitBuildingTypeTable:1"
     },
     {
       "from": "reset",
@@ -173,13 +169,13 @@
         "amt_InitOfficeHolders"
       ],
       "doc": "A new game starts: the town gets its first generation of office holders.",
-      "src": "amt_InitOfficeHolders.c:54"
+      "src": "amt_InitOfficeHolders:1"
     },
     {
       "from": "populating",
       "to": "populated",
       "doc": "All 30 city offices have a holder. amt_InitOfficeHolders returns 1.",
-      "src": "amt_InitOfficeHolders.c:396"
+      "src": "amt_InitOfficeHolders:343"
     },
     {
       "from": "*",
@@ -190,7 +186,7 @@
         "ls_ReadVfsDataChecked"
       ],
       "doc": "The loader resets the table first, then reads the count.",
-      "src": "aemter.c:5408"
+      "src": "amt_fio_LoadAemter:9"
     },
     {
       "from": "loading",
@@ -200,7 +196,7 @@
         "ret = 0"
       ],
       "doc": "Count mismatch. The message text always names 42 as the expected count.",
-      "src": "aemter.c:5415"
+      "src": "amt_fio_LoadAemter:16"
     },
     {
       "from": "loading",
@@ -210,7 +206,7 @@
         "ret = 0"
       ],
       "doc": "The savegame ends early or is damaged, so the offices cannot be restored.",
-      "src": "aemter.c:5420"
+      "src": "amt_fio_LoadAemter:21"
     },
     {
       "from": "loading",
@@ -219,7 +215,7 @@
         "ret = 1"
       ],
       "doc": "Per slot the fields are read in the order id (1 byte), holder (4), role (1), applicant count (4), status (1), setter (4).",
-      "src": "aemter.c:5439"
+      "src": "amt_fio_LoadAemter:40"
     },
     {
       "from": "populated",
@@ -232,7 +228,7 @@
         "vfs_fwrite"
       ],
       "doc": "The offices are stored in the savegame: the count 42, then the six fields of every slot.",
-      "src": "aemter.c:5281"
+      "src": "amt_fio_SaveAemter:16"
     },
     {
       "from": "loaded",
@@ -245,7 +241,7 @@
         "vfs_fwrite"
       ],
       "doc": "Saving a loaded game writes all 42 offices with holder, applicants, status and challenger.",
-      "src": "aemter.c:5281"
+      "src": "amt_fio_SaveAemter:16"
     },
     {
       "from": "reset",
@@ -258,7 +254,7 @@
         "vfs_fwrite"
       ],
       "doc": "Saving before any holder was appointed writes 42 empty offices.",
-      "src": "aemter.c:5281"
+      "src": "amt_fio_SaveAemter:16"
     }
   ],
   "notes": [

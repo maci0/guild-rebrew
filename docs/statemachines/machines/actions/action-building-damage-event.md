@@ -50,14 +50,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `roll_drop` | Record freed | A coin flip at creation: half of these events are discarded before anything happens. |  | `gm_RandomMod` `he_FreeAction` | `he_AllocBuildingDamageEvent.c:13` |
-| 1 | Record allocated | create |  | 0 Waiting for due time | Due time = start time (+0x44). |  |  | `he_AllocBuildingDamageEvent.c:11` |
-| 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x58 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 3 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:10220` |
-| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBuildingDamageEvent.c:58` |
-| 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The called-off event does no damage, but its record is never removed. The handler returns without freeing. |  |  | `he_RunBuildingDamageEvent.c:29` |
-| 6 | 0 Waiting for due time | tick | `candidates > 0` | Record freed | Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunBuildingDamageEvent.c:40` |
-| 7 | 0 Waiting for due time | tick |  | Record freed | No category 6 building: nothing happens. |  | `he_FreeAction` | `he_RunBuildingDamageEvent.c:58` |
+| 0 | Record allocated | create | `roll_drop` | Record freed | A coin flip at creation: half of these events are discarded before anything happens. |  | `gm_RandomMod` `he_FreeAction` | `he_AllocBuildingDamageEvent:5` |
+| 1 | Record allocated | create |  | 0 Waiting for due time | Due time = start time (+0x44). |  |  | `he_AllocBuildingDamageEvent:3` |
+| 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x58 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 3 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
+| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBuildingDamageEvent:40` |
+| 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The called-off event does no damage, but its record is never removed. The handler returns without freeing. |  |  | `he_RunBuildingDamageEvent:11` |
+| 6 | 0 Waiting for due time | tick | `candidates > 0` | Record freed | Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6. | `damaged = 1` | `gm_StartFilteredEntitySearch` `gm_GetBuildingTypeCategory` `gm_RandomMod` `gm_AdjustGebaeudeCondition` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunBuildingDamageEvent:22` |
+| 7 | 0 Waiting for due time | tick |  | Record freed | No category 6 building: nothing happens. |  | `he_FreeAction` | `he_RunBuildingDamageEvent:40` |
 
 ## Events
 
@@ -85,4 +85,4 @@ stateDiagram-v2
 
 ## Notes
 
-- A record left in state -1 is never freed by this handler (he_RunBuildingDamageEvent.c:28).
+- A record left in state -1 is never freed by this handler (he_RunBuildingDamageEvent:10).

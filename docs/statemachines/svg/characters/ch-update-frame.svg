@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 778 1800" width="778" height="1800" role="img" aria-labelledby="t d" data-machine="ch-update-frame" data-body="0 74 778 1726">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 778 1800" width="778" height="1800" role="img" aria-labelledby="t d" data-machine="ch-update-frame" data-key="52475ce67e09" data-body="0 74 778 1726">
 <title id="t">Character update pass (ch_Update)</title><desc id="d">One ch_Update call per game frame. It stamps the update time, refreshes the path grid backups when the active scene changed, then walks all 768 character slots and runs the animation, action, attachment, low poly and idle steps for each used slot. The pass ends with the global fade slots.</desc>
 <style>
 .fa-bg{fill:#0a1130}

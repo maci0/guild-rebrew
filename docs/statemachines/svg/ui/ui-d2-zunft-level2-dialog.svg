@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 647 586" width="647" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-level2-dialog" data-body="0 74 647 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 647 586" width="647" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-level2-dialog" data-key="caa01cd3a977" data-body="0 74 647 512">
 <title id="t">Zunft (guild) level 2 Aufruhr dialog</title><desc id="d">Guild action against a target building for a price of 1 percent of the player's wealth, at least the float constant flt_160_0. Returns 0 without a form when the player cannot pay, otherwise 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

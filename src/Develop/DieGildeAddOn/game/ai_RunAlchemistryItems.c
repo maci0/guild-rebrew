@@ -1,4 +1,6 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
@@ -10,8 +12,7 @@ typedef struct Req {
 } Req;
 /* SIZE 0x14 */
 
-extern float g_100af14;
-extern float g_100af34;
+extern AM_METHOD am_Methods[];
 
 char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, ...);
 float* gm_LookupSpecialObject(int id);
@@ -70,11 +71,13 @@ int ai_RunAlchemistryItems(char* e, char* p, char* q)
 		request.pad = 0;
 		if (gm_UseSpecialObject(e, &request) == 1) {
 			if (request.dir == 1) {
-				g_100af34 = g_100af14 * d[3];
+				am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].saved_effects[0].value =
+					am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].effects[0].value * d[3];
 				return 0x1c;
 			}
 			if (request.dir == -1) {
-				g_100af34 = g_100af14 * d[3] * -0.5f;
+				am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].saved_effects[0].value =
+					am_Methods[am_METHOD_USE_ALCHEMISTRY_ITEMS].effects[0].value * d[3] * -0.5f;
 			}
 			return 0x1c;
 		}

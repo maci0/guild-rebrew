@@ -66,24 +66,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | new-update |  | No request yet | The caller starts over with both slots available. | `hint = -1`<br>`sel = 0` |  | `d3snd_UpdateAmbientSources.c:433` |
-| 1 | any state | acquire |  | Hint | A water source asks for a voice. |  |  | `d3snd_UpdateAmbientSources.c:128` |
-| 2 | Hint | automatic | `hint == 1` | Try slot A only | B is in use by the other source. |  |  | `d3snd_UpdateAmbientSources.c:129` |
-| 3 | Hint | automatic | `hint == -1` | Try slot A | First source of the update: A is preferred. |  |  | `d3snd_UpdateAmbientSources.c:151` |
-| 4 | Hint | automatic | `hint == 0` | Try slot B | A is in use by the other source. |  |  | `d3snd_UpdateAmbientSources.c:195` |
-| 5 | Hint | automatic |  | No slot | Any other hint value returns nothing. | `sel = 0` |  | `d3snd_UpdateAmbientSources.c:218` |
-| 6 | Try slot A only | automatic | `!a_busy && prep_ok` | Slot A | A is idle: its old voice is unflagged and a fresh voice for the sample is prepared and reserved. | `sel = 1`<br>`hint = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` `strncpy` | `d3snd_UpdateAmbientSources.c:130` |
-| 7 | Try slot A only | automatic | `!a_busy` | No slot | A was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result. | `sel = 0`<br>`hint = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` | `d3snd_UpdateAmbientSources.c:143` |
-| 8 | Try slot A only | automatic | `a_same` | Slot A | A already plays this water sample, so it is simply reused. | `sel = 1` |  | `d3snd_UpdateAmbientSources.c:147` |
-| 9 | Try slot A only | automatic |  | No slot | A is busy with a different sample. | `sel = 0` |  | `d3snd_UpdateAmbientSources.c:150` |
-| 10 | Try slot A | automatic | `!a_busy && prep_ok` | Slot A | A is idle: a fresh voice for the sample is prepared in A. | `sel = 1`<br>`hint = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` `strncpy` | `d3snd_UpdateAmbientSources.c:152` |
-| 11 | Try slot A | automatic | `!a_busy` | No slot | A was idle but the sample could not be prepared. B is not tried. The old voice was already unflagged and the slot's voice pointer now holds the failed result. | `sel = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` | `d3snd_UpdateAmbientSources.c:165` |
-| 12 | Try slot A | automatic | `a_same` | Slot A | A already plays this water sample and is reused. | `sel = 1`<br>`hint = 0` |  | `d3snd_UpdateAmbientSources.c:169` |
-| 13 | Try slot A | automatic |  | Try slot B | A is busy with another sample, so B is examined. |  |  | `d3snd_UpdateAmbientSources.c:174` |
-| 14 | Try slot B | automatic | `!b_busy && prep_ok` | Slot B | B is idle: a fresh voice for the sample is prepared in B. | `sel = 2`<br>`hint = 1` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` `strncpy` | `d3snd_UpdateAmbientSources.c:196` |
-| 15 | Try slot B | automatic | `!b_busy` | No slot | B was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result. | `sel = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` | `d3snd_UpdateAmbientSources.c:209` |
-| 16 | Try slot B | automatic | `b_same` | Slot B | B already plays this water sample and is reused. | `sel = 2`<br>`hint = 1` |  | `d3snd_UpdateAmbientSources.c:212` |
-| 17 | Try slot B | automatic |  | No slot | B is busy with a different sample. | `sel = 0` |  | `d3snd_UpdateAmbientSources.c:216` |
+| 0 | any state | new-update |  | No request yet | The caller starts over with both slots available. | `hint = -1`<br>`sel = 0` |  | `d3snd_UpdateAmbientSources:201` |
+| 1 | any state | acquire |  | Hint | A water source asks for a voice. |  |  | `d3snd_AcquireAmbientVoice:8` |
+| 2 | Hint | automatic | `hint == 1` | Try slot A only | B is in use by the other source. |  |  | `d3snd_AcquireAmbientVoice:9` |
+| 3 | Hint | automatic | `hint == -1` | Try slot A | First source of the update: A is preferred. |  |  | `d3snd_AcquireAmbientVoice:31` |
+| 4 | Hint | automatic | `hint == 0` | Try slot B | A is in use by the other source. |  |  | `d3snd_AcquireAmbientVoice:75` |
+| 5 | Hint | automatic |  | No slot | Any other hint value returns nothing. | `sel = 0` |  | `d3snd_AcquireAmbientVoice:98` |
+| 6 | Try slot A only | automatic | `!a_busy && prep_ok` | Slot A | A is idle: its old voice is unflagged and a fresh voice for the sample is prepared and reserved. | `sel = 1`<br>`hint = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` `strncpy` | `d3snd_AcquireAmbientVoice:10` |
+| 7 | Try slot A only | automatic | `!a_busy` | No slot | A was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result. | `sel = 0`<br>`hint = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` | `d3snd_AcquireAmbientVoice:23` |
+| 8 | Try slot A only | automatic | `a_same` | Slot A | A already plays this water sample, so it is simply reused. | `sel = 1` |  | `d3snd_AcquireAmbientVoice:27` |
+| 9 | Try slot A only | automatic |  | No slot | A is busy with a different sample. | `sel = 0` |  | `d3snd_AcquireAmbientVoice:30` |
+| 10 | Try slot A | automatic | `!a_busy && prep_ok` | Slot A | A is idle: a fresh voice for the sample is prepared in A. | `sel = 1`<br>`hint = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` `strncpy` | `d3snd_AcquireAmbientVoice:32` |
+| 11 | Try slot A | automatic | `!a_busy` | No slot | A was idle but the sample could not be prepared. B is not tried. The old voice was already unflagged and the slot's voice pointer now holds the failed result. | `sel = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` | `d3snd_AcquireAmbientVoice:45` |
+| 12 | Try slot A | automatic | `a_same` | Slot A | A already plays this water sample and is reused. | `sel = 1`<br>`hint = 0` |  | `d3snd_AcquireAmbientVoice:49` |
+| 13 | Try slot A | automatic |  | Try slot B | A is busy with another sample, so B is examined. |  |  | `d3snd_AcquireAmbientVoice:54` |
+| 14 | Try slot B | automatic | `!b_busy && prep_ok` | Slot B | B is idle: a fresh voice for the sample is prepared in B. | `sel = 2`<br>`hint = 1` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` `strncpy` | `d3snd_AcquireAmbientVoice:76` |
+| 15 | Try slot B | automatic | `!b_busy` | No slot | B was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result. | `sel = 0` | `sb_PrepareVoice` `d3snd_SetVoiceFlag0x10` | `d3snd_AcquireAmbientVoice:89` |
+| 16 | Try slot B | automatic | `b_same` | Slot B | B already plays this water sample and is reused. | `sel = 2`<br>`hint = 1` |  | `d3snd_AcquireAmbientVoice:92` |
+| 17 | Try slot B | automatic |  | No slot | B is busy with a different sample. | `sel = 0` |  | `d3snd_AcquireAmbientVoice:96` |
 
 ## Events
 
@@ -113,4 +113,4 @@ stateDiagram-v2
 ## Notes
 
 - Slot records: GoldTL 0x6b5d20 (A) and 0x6b5d74 (B), Gold 0x631148 and 0x63119c, GOLDDETL 0x65f040 and 0x65f094. The first 0x32 bytes hold the sample name, the voice pointer sits at +0x34.
-- The B branch reached from hint -1 is a separate copy in the C text (lines 79 to 98) with the same behaviour as the hint 0 branch.
+- The B branch reached from hint -1 is a separate copy in the C text (d3snd_AcquireAmbientVoice:54-73) with the same behaviour as the hint 0 branch.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1750 928" width="1750" height="928" role="img" aria-labelledby="t d" data-machine="ui-d2-tech-tree-dialog" data-body="0 74 1750 854">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1750 928" width="1750" height="928" role="img" aria-labelledby="t d" data-machine="ui-d2-tech-tree-dialog" data-key="29ef3d6debe1" data-body="0 74 1750 854">
 <title id="t">Tech tree (building upgrade) dialog</title><desc id="d">Dependency diagram of the upgrades of a building. Clicking a node that is not built yet offers to buy it for money or, when the prototype byte +0x40 is set, for action points. Clicking a built node may enter that object. After a purchase the loop waits for the command status.</desc>
 <style>
 .fa-bg{fill:#0a1130}

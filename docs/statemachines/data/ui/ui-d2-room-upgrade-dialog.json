@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunRoomUpgradeDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c",
       "module": "GOLDTL",
       "va": "0x005c2a40",
       "status": "RELOC",

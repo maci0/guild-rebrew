@@ -1,734 +1,734 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c",
+    "functions": ["he_RunSchutzgeldDialog"],
     "verdict": "machine",
     "machine": "he-run-schutzgeld-dialog",
     "reason": "Primary source of he-run-schutzgeld-dialog. Also a source of action-schutzgeld."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSellGebaeudeObjekt.c",
+    "functions": ["he_RunSellGebaeudeObjekt"],
     "verdict": "machine",
     "machine": "he-run-sell-gebaeude-objekt"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSetGebUpgrade.c",
+    "functions": ["he_RunSetGebUpgrade"],
     "verdict": "machine",
     "machine": "he-run-set-geb-upgrade"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSideChange.c",
+    "functions": ["he_RunSideChange"],
     "verdict": "machine",
     "machine": "he-run-side-change"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c",
+    "functions": ["he_RunSkillDuelEvent"],
     "verdict": "machine",
     "machine": "he-run-skill-duel-event"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSpecialOffices.c",
+    "functions": ["he_RunSpecialOffices"],
     "verdict": "machine",
     "machine": "he-run-special-offices"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSpionage.c",
+    "functions": ["he_RunSpionage"],
     "verdict": "machine",
     "machine": "he-run-spionage"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSpyKillerCheck.c",
+    "functions": ["he_RunSpyKillerCheck"],
     "verdict": "machine",
     "machine": "he-run-spy-killer-check"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunSuchen.c",
+    "functions": ["he_RunSuchen"],
     "verdict": "machine",
     "machine": "he-run-suchen"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunTalentBoost.c",
+    "functions": ["he_RunTalentBoost"],
     "verdict": "machine",
     "machine": "he-run-talent-boost"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunTaschendieb.c",
+    "functions": ["he_RunTaschendieb"],
     "verdict": "machine",
     "machine": "he-run-taschendieb"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunTimedEffectAction.c",
+    "functions": ["he_RunTimedEffectAction"],
     "verdict": "machine",
     "machine": "he-run-timed-effect-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunTitleGrantEvent.c",
+    "functions": ["he_RunTitleGrantEvent"],
     "verdict": "machine",
     "machine": "he-run-title-grant-event"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunTrainierenSkill.c",
+    "functions": ["he_RunTrainierenSkill"],
     "verdict": "machine",
     "machine": "he-run-trainieren-skill"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunTransport.c",
+    "functions": ["he_RunTransport"],
     "verdict": "machine",
     "machine": "he-run-transport"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunUeberfall.c",
+    "functions": ["he_RunUeberfall"],
     "verdict": "machine",
     "machine": "he-run-ueberfall"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c",
+    "functions": ["he_RunUmlandPatrol"],
     "verdict": "machine",
     "machine": "he-run-umland-patrol"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunUnkendunk.c",
+    "functions": ["he_RunUnkendunk"],
     "verdict": "machine",
     "machine": "he-run-unkendunk"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunUpgradeDummy.c",
+    "functions": ["he_RunUpgradeDummy"],
     "verdict": "machine",
     "machine": "he-run-upgrade-dummy"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunUpgraden.c",
+    "functions": ["he_RunUpgraden"],
     "verdict": "machine",
     "machine": "he-run-upgraden"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunWeatherStorm.c",
+    "functions": ["he_RunWeatherStorm"],
     "verdict": "machine",
     "machine": "he-run-weather-storm"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunWorkerBonus.c",
+    "functions": ["he_RunWorkerBonus"],
     "verdict": "machine",
     "machine": "he-run-worker-bonus"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunWorkerQuitAction.c",
+    "functions": ["he_RunWorkerQuitAction", "he_StartWorkerQuitAction"],
     "verdict": "machine",
     "machine": "he-run-worker-quit-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunWorkerStealAction.c",
+    "functions": ["he_RunWorkerStealAction"],
     "verdict": "machine",
     "machine": "he-run-worker-steal-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAbbau.c",
+    "functions": ["he_StartAbbau"],
     "verdict": "part-of",
     "machine": "action-abbau",
     "reason": "Create handler of kind 0x3, called once by he_CreateEventFromRequest. Seeds f_b0 and f_b4 from the object prototype value, +0xc4 from average favor, byte +0xc8 = 0, assigns the action slot to every entity whose +0x17c points at the record, due time = created + gm_AddTime(0,0,1). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x0c.c",
+    "functions": ["he_StartAction0x0c"],
     "verdict": "part-of",
     "machine": "action-0x0c-objekt-bauen",
     "reason": "Create handler of kind 0xc, called once by he_CreateEventFromRequest. Copies the created stamp to +0x52 and +0x60, due + gm_AddTime(0,1,0), clears +0xbc, +0xc0, +0xc4. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGebVerkaufen.c",
+    "functions": ["he_StartGebVerkaufen"],
     "verdict": "part-of",
     "machine": "action-building-offer",
     "reason": "Create handler of kind 0x1b, called once by he_CreateEventFromRequest. he_StartGebVerkaufen: due = now + gm_AddTime(random(3)+4,0,0); for a sellable building sets building flag bit 2 (field 0x5a), f_b8 = 0, notifies other players (text 0x17f4), moves the container credits to an AI owner, pending_command_id = -1; frees the record for a missing building or categories 0xb, 0xc, 0xd. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x1e.c",
+    "functions": ["he_StartAction0x1e"],
     "verdict": "part-of",
     "machine": "he-run-set-geb-upgrade",
     "reason": "Create handler of kind 0x1e, called once by he_CreateEventFromRequest. Frees the record when the f_ac building is missing or already has state flag 0x40; otherwise sets flag 0x40, f_10 = building id and the due time (upgrade duration * 24 or gm_AddTime(0,0x1e,0) in the all-controllable mode). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x27.c",
+    "functions": ["he_StartAction0x27"],
     "verdict": "part-of",
     "machine": "action-0x27-geldbote",
     "reason": "Create handler of kind 0x27, called once by he_CreateEventFromRequest. Frees the record when the f_ac building is missing; otherwise due = now + gm_AddTime(0x18,0,0), f_58 = 0. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x2e.c",
+    "functions": ["he_StartAction0x2e"],
     "verdict": "machine",
     "machine": "action-0x2e",
     "reason": "Create handler of kind 0x2e; its outcome is the first state of he_HandleAction0x2e (RUN:he_HandleAction0x2e)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartRandomEvent.c",
+    "functions": ["he_StartRandomEvent"],
     "verdict": "part-of",
     "machine": "action-0x42-random-event",
     "reason": "Create handler of kind 0x42, called once by he_CreateEventFromRequest. he_StartRandomEvent: due = now with hour word +0x56 = random(10)+10, +0x58 = random(0x3b), +0x5c = 0. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c",
+    "functions": ["he_StartAction0x4b"],
     "verdict": "machine",
     "machine": "action-0x4b",
     "reason": "Create handler of kind 0x4b; its outcome is the first state of he_HandleAction0x4b (RUN:he_HandleAction0x4b)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartPacht.c",
+    "functions": ["he_StartPacht"],
     "verdict": "part-of",
     "machine": "action-pacht",
     "reason": "Create handler of kind 0x67, called once by he_CreateEventFromRequest. he_StartPacht: unless flags & 4, due = now + gm_AddTime(0x18,0,0) with +0x56 = 9 and +0x58 = 0, then cm_SendSetHE(0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x82SkillModifier.c",
+    "functions": ["he_StartAction0x82SkillModifier"],
     "verdict": "part-of",
     "machine": "action-0x82-skill-modifier",
     "reason": "Create handler of kind 0x82, called once by he_CreateEventFromRequest. Unless flags & 4, due = now + gm_AddTime(f_b8,0,0), then cm_SendSetHE(0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x88.c",
+    "functions": ["he_StartAction0x88"],
     "verdict": "machine",
     "machine": "he-start-action0x88",
     "reason": "Create handler of kind 0x88; its outcome is the first state of he_RunHeimsuchung (RUN:he_RunHeimsuchung). Also a source of action-heimsuchung."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x8e.c",
+    "functions": ["he_StartAction0x8e"],
     "verdict": "part-of",
     "machine": "action-death-pact-collection",
     "reason": "Create handler of kind 0x8e, called once by he_CreateEventFromRequest. due = now + gm_AddTime(0x48,0,0), action_state = 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x90.c",
+    "functions": ["he_StartAction0x90"],
     "verdict": "machine",
     "machine": "he-start-action0x90",
     "reason": "Create handler of kind 0x90; its outcome is the first state of he_RunAction0x90 (RUN:he_RunAction0x90). Also a source of action-0x90-building-aura."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x93.c",
+    "functions": ["he_StartAction0x93"],
     "verdict": "part-of",
     "machine": "action-0x93-friedhof-worker-cycle",
     "reason": "Create handler of kind 0x93, called once by he_CreateEventFromRequest. due = now aligned with sim_SetSyncParams(6,0,0), copied to +0x60. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9a.c",
+    "functions": ["he_StartAction0x9a"],
     "verdict": "machine",
     "machine": "he-start-action0x9a",
     "reason": "Create handler of kind 0x9a; its outcome is the first state of he_FreeActionEvent154Thunk (RUN:he_FreeActionEvent154Thunk)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9b.c",
+    "functions": ["he_StartAction0x9b"],
     "verdict": "part-of",
     "machine": "action-0x9b-delayed-notice",
     "reason": "Create handler of kind 0x9b, called once by he_CreateEventFromRequest. Unless flags & 4, due = now + gm_AddTime(0x30,0,0), then cm_SendSetHE(0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9d.c",
+    "functions": ["he_StartAction0x9d"],
     "verdict": "part-of",
     "machine": "action-0x9d-zigeuner-visit",
     "reason": "Create handler of kind 0x9d, called once by he_CreateEventFromRequest. action_state = 0; unless flags & 4: cm_SendSetHE(-1) when the f_b0 entity is missing, else records crime type 0x1c and cm_SendSetHE(0). Stamps +0x44 and +0x52 = now."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAhmAction0x98.c",
+    "functions": ["he_StartAhmAction0x98"],
     "verdict": "part-of",
     "machine": "action-0x98-ahm-daily-lab",
     "reason": "Create handler of kind 0x98, called once by he_CreateEventFromRequest. Unless flags & 4: due = now, hour word +0x56 normalised (above 0x13 moves to the next day at 0xd, below 9 becomes random(8)+9), f_ac = 0, f_b0 = f_b4 = -1, cm_SendSetHE(0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAhmBoostEssence.c",
+    "functions": ["he_StartAhmBoostEssence"],
     "verdict": "part-of",
     "machine": "action-0x97-ahm-boost-essence",
     "reason": "Create handler of kind 0x97, called once by he_CreateEventFromRequest. Frees the record when the alchemist is missing or ahm_ConsumeEssenceCapacity returns <= 0; otherwise stores the amount (f_b4, f_b8), stamps, due + gm_AddTime(0,5,0), action_state = 0 and assigns the action slot."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAhmRefineRecipe.c",
+    "functions": ["he_StartAhmRefineRecipe"],
     "verdict": "part-of",
     "machine": "action-0x96-ahm-refine-recipe",
     "reason": "Create handler of kind 0x96, called once by he_CreateEventFromRequest. Frees the record when the alchemist or recipe is missing or ahm_CalcResearchStep returns <= 0; otherwise stores the step, due + gm_AddTime(0,5,0), action_state = 0 and assigns the action slot."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAhmUnlockRecipe.c",
+    "functions": ["he_StartAhmUnlockRecipe"],
     "verdict": "part-of",
     "machine": "action-0x95-ahm-unlock-recipe",
     "reason": "Create handler of kind 0x95, called once by he_CreateEventFromRequest. Frees the record when the alchemist is missing or no unknown recipe is left; otherwise stores the recipe (f_b0) and duration (f_b4, f_b8), due + gm_AddTime(0,5,0), action_state = 0 and assigns the action slot."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c",
+    "functions": ["he_StartAllocGeliebte"],
     "verdict": "machine",
     "machine": "he-start-alloc-geliebte",
     "reason": "Create handler of kind 0x6f; its outcome is the first state of he_RunAction0x6f (RUN:he_RunAction0x6f). Also a source of action-0x6f-geliebte."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAssassinAction.c",
+    "functions": ["he_StartAssassinAction"],
     "verdict": "machine",
     "machine": "he-start-assassin-action",
     "reason": "Create handler of kind 0x99; its outcome is the first state of he_RunAssassinAction (RUN:he_RunAssassinAction). Also a source of action-assassin."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartBefoerdern.c",
+    "functions": ["he_StartBefoerdern"],
     "verdict": "part-of",
     "machine": "action-befoerdern",
     "reason": "Create handler of kind 0x32, called once by he_CreateEventFromRequest. Frees the record when another kind 0x32 record has the same f_ac or the entity is missing; otherwise f_b0 = -1, due = now + gm_AddTime(0,0,1), and with flags & 2 sets entity bit 0x1000000 of field 0x1cc. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartBuildingExpansion.c",
+    "functions": ["he_StartBuildingExpansion"],
     "verdict": "part-of",
     "machine": "action-building-expansion",
     "reason": "Create handler of kind 0x12, called once by he_CreateEventFromRequest. due = created + gm_AddTime(2,0,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartCaptiveReleaseOffer.c",
+    "functions": ["he_StartCaptiveReleaseOffer"],
     "verdict": "part-of",
     "machine": "action-captive-release-offer",
     "reason": "Create handler of kind 0x39, called once by he_CreateEventFromRequest. due = now + gm_AddTime(1, random(0x1e)-0x14, 0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartCountdownAction.c",
+    "functions": ["he_StartCountdownAction"],
     "verdict": "part-of",
     "machine": "action-countdown",
     "reason": "Create handler of kind 0x80, called once by he_CreateEventFromRequest. Unless flags & 4: due = created stamp, cm_SendSetHE(0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartCourtAction.c",
+    "functions": ["he_StartCourtAction"],
     "verdict": "stateless",
     "reason": "Create handler of kind 0x2d (dispatch he_FinishCourtAction): a one line thunk that calls he_FreeAction. It reads and keeps no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c",
+    "functions": ["he_StartCourtTrial"],
     "verdict": "machine",
     "machine": "he-start-court-trial",
     "reason": "Create handler of kind 0x2c; its outcome is the first state of he_RunAction0x2c (RUN:he_RunAction0x2c). Also a source of action-0x2c-prozess."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartCourtship.c",
+    "functions": ["he_StartCourtship"],
     "verdict": "machine",
     "machine": "he-start-courtship",
     "reason": "Create handler of kind 0x41; its outcome is the first state of he_RunCourtship (RUN:he_RunCourtship). Also a source of action-courtship."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartDeathPact.c",
+    "functions": ["he_StartDeathPact"],
     "verdict": "machine",
     "machine": "he-start-death-pact",
     "reason": "Create handler of kind 0x8a; its outcome is the first state of he_RunDeathPact (RUN:he_RunDeathPact). Also a source of action-death-pact."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartDuellChallenge.c",
+    "functions": ["he_StartDuellChallenge"],
     "verdict": "machine",
     "machine": "action-duell-challenge",
     "reason": "Create handler of kind 0x45; its outcome is the first state of he_RunDuellChallenge (RUN:he_RunDuellChallenge)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartDuellCutscene.c",
+    "functions": ["he_StartDuellCutscene"],
     "verdict": "machine",
     "machine": "action-duell-cutscene",
     "reason": "Create handler of kind 0x47; its outcome is the first state of he_RunDuellCutscene (RUN:he_RunDuellCutscene)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartElectionCampaign.c",
+    "functions": ["he_StartElectionCampaign"],
     "verdict": "part-of",
     "machine": "action-election-campaign",
     "reason": "Create handler of kind 0x2a, called once by he_CreateEventFromRequest. Unless flags & 4: due = now + gm_AddTime(1,0,0), stamp +0xb0 = now + gm_AddTime(0x18,0,0) with hour word random(4)+0x13, f_c0 = 1, cm_SendSetHE(0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c",
+    "functions": ["he_StartEntfuehren"],
     "verdict": "machine",
     "machine": "he-start-entfuehren",
     "reason": "Create handler of kind 0x3c; its outcome is the first state of he_RunEntfuehren (RUN:he_RunEntfuehren). Also a source of action-entfuehren."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartErnten.c",
+    "functions": ["he_StartErnten"],
     "verdict": "part-of",
     "machine": "he-update-ernten",
     "reason": "Create handler of kind 0x28, called once by he_CreateEventFromRequest. action_state = 0, due = now + gm_AddTime(0,0,1). Keeps the record only when the building, a free plant record (f_10 == -1) and a worker not already in task 0x28 exist: assigns the slot, f_c0 = cm_SendChainRecordLookup id, +0xbc = plant type, f_b4 = -1. Otherwise frees the record."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartEvent0x85.c",
+    "functions": ["he_StartEvent0x85"],
     "verdict": "part-of",
     "machine": "action-event-0x85",
     "reason": "Create handler of kind 0x85, called once by he_CreateEventFromRequest. due = now with hour word +0x56 = 7 and +0x58 = 0. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartFest.c",
+    "functions": ["he_StartFest"],
     "verdict": "part-of",
     "machine": "he-update-fest",
     "reason": "Create handler of kind 0x37, called once by he_CreateEventFromRequest. action_state = 0; unless flags & 4: due = now + gm_AddTime(0x18,0,0) at hour 0x14, sends a kind 0x36 invitation (code 9 for players, 1 for AI) to each of the 4 guests when f_c0 == 1, then cm_SendSetHE(0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartFireEvent.c",
+    "functions": ["he_StartFireEvent"],
     "verdict": "part-of",
     "machine": "action-fire-event",
     "reason": "Create handler of kind 0x4e, called once by he_CreateEventFromRequest. Picks the burning building (random when f_ac == -1), fills up to 15 neighbour ids within the f_f0 tolerance at +0xb0, +0xec = origin id, due = now with the hour word forced into 7..0x14 by a random(10)+8 pick. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartFreeAction.c",
+    "functions": ["he_StartFreeAction"],
     "verdict": "stateless",
     "reason": "Create handler of kind 0x30 (dispatch he_RunFreeAction): a one line thunk that calls he_FreeAction. It reads and keeps no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartFriedhofStealAction.c",
+    "functions": ["he_StartFriedhofStealAction"],
     "verdict": "part-of",
     "machine": "action-friedhof-steal",
-    "reason": "Create handler of kind 0x94, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0. Registered for kind 0x94 in he_RegisterFriedhofHandlers.c:58."
+    "reason": "Create handler of kind 0x94, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0. Registered for kind 0x94 in he_RegisterFriedhofHandlers:23."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGebAbreissen.c",
+    "functions": ["he_StartGebAbreissen"],
     "verdict": "part-of",
     "machine": "he-update-geb-abreissen",
     "reason": "Create handler of kind 0x20, called once by he_CreateEventFromRequest. Sets building flag 0x400 (field 0x5a) on the f_ac building, due = now. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGebaeudeBauen.c",
+    "functions": ["he_StartGebaeudeBauen"],
     "verdict": "stateless",
     "reason": "Create handler of kind 0xe (dispatch he_RunGebaeudeBauen) with an empty body."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGebaeudeKaufangebot.c",
+    "functions": ["he_StartGebaeudeKaufangebot"],
     "verdict": "part-of",
     "machine": "action-gebaeude-kaufangebot",
     "reason": "Create handler of kind 0x21, called once by he_CreateEventFromRequest. due = now + gm_AddTime(0, random(0xa)+0xa, 0), sets building flag 0x200 (field 0x5a). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGebaeudeReparieren.c",
+    "functions": ["he_StartGebaeudeReparieren"],
     "verdict": "part-of",
     "machine": "action-gebaeude-reparieren",
     "reason": "Create handler of kind 0x1c, called once by he_CreateEventFromRequest. Frees the record when the building is missing; otherwise f_10 = building id, sets building flag 4, stamps = now, due + gm_AddTime(0,10,0), end stamp +0xb8 = due + 10 * mode factor (0.4 to 1.0) * f_b0 minutes. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGetier.c",
+    "functions": ["he_StartGetier"],
     "verdict": "part-of",
     "machine": "action-getier",
     "reason": "Create handler of kind 0x15, called once by he_CreateEventFromRequest. Assigns the action slot to each listed actor, due = created + gm_AddTime(0,1,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartGrabpflege.c",
+    "functions": ["he_StartGrabpflege"],
     "verdict": "part-of",
     "machine": "action-grabpflege",
     "reason": "Create handler of kind 0x8d, called once by he_CreateEventFromRequest. Frees the record when the first actor or the f_10 building is missing; otherwise assigns the slot, f_ac = 0, f_b8 = 0x1fe, stamps, action_state = 0, due + gm_AddTime(0,5,0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHandelsrouteTrade.c",
+    "functions": ["he_StartHandelsrouteTrade"],
     "verdict": "part-of",
     "machine": "action-handelsroute-trade",
     "reason": "Create handler of kind 0xb, called once by he_CreateEventFromRequest. Frees the record when another kind 0xb record for the same target building has the same f_ac, or when the f_ac record is gone; otherwise stamps, f_e8 = -1, due + gm_AddTime(0,1,0), then either delays by gm_AddTime(1,0x1e,0) (byte +0xf1 set) or sends a kind 0xf request and keeps its id in f_ec. Byte +0xf0 = 4 when the f_b4 entity exists, else 0. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHandlungSearch.c",
+    "functions": ["he_StartHandlungSearch"],
     "verdict": "machine",
     "machine": "he-start-handlung-search"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHauchDesVerfalls.c",
+    "functions": ["he_StartHauchDesVerfalls"],
     "verdict": "machine",
     "machine": "he-start-hauch-des-verfalls",
     "reason": "Create handler of kind 0x89; its outcome is the first state of he_RunHauchDesVerfalls (RUN:he_RunHauchDesVerfalls). Also a source of action-hauch-des-verfalls."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHausbrand.c",
+    "functions": ["he_StartHausbrand"],
     "verdict": "part-of",
     "machine": "action-hausbrand",
     "reason": "Create handler of kind 0x4f, called once by he_CreateEventFromRequest. Frees the record when the f_ac building is missing; otherwise clears 16 ids at +0xb8, stamps = now, byte +0xb4 = 0, scales f_b0 by the capped distance to the nearest kind 3 building, pending_command_id = -1. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHeilen.c",
+    "functions": ["he_StartHeilen"],
     "verdict": "part-of",
     "machine": "action-heilen",
     "reason": "Create handler of kind 0x6c, called once by he_CreateEventFromRequest. Assigns the action slot of the f_ac entity at the f_10 building, f_b0 = 200, stamps = now, end stamp +0xb4 = now + gm_AddTime(0,400,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartHireWorkerJob.c",
+    "functions": ["he_StartHireWorkerJob"],
     "verdict": "part-of",
     "machine": "action-hire-worker-job",
     "reason": "Create handler of kind 0x6, called once by he_CreateEventFromRequest. due = created + gm_AddTime(0,0xf,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartInitBetrieb.c",
+    "functions": ["he_StartInitBetrieb"],
     "verdict": "part-of",
     "machine": "action-init-betrieb",
     "reason": "Create handler of kind 0x6e, called once by he_CreateEventFromRequest. Frees the record when the f_b4 building is missing; otherwise f_ac = command id of the worker assignment (or of a new character for prototype kind 2), due = now. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartKraeuter.c",
+    "functions": ["he_StartKraeuter"],
     "verdict": "part-of",
     "machine": "action-kraeuter",
     "reason": "Create handler of kind 0x14, called once by he_CreateEventFromRequest. Assigns the slot to each listed actor; frees the record when none exists; otherwise action_state = 1, due = now + gm_AddTime(0,5,0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartLagerErweitern.c",
+    "functions": ["he_StartLagerErweitern"],
     "verdict": "part-of",
     "machine": "action-lager-erweitern",
     "reason": "Create handler of kind 0x13, called once by he_CreateEventFromRequest. due = created + gm_AddTime(2,0,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartLoesegeld.c",
+    "functions": ["he_StartLoesegeld"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Create handler of kind 0x3e, called once by he_CreateEventFromRequest. due = now + gm_AddTime(1, random(0x1e)-0x14, 0). action_state stays 0. Create handler paired with gm_HandleLoesegeld, which has no machine of its own in this slice; it is the create step of the record lifecycle."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMarktSupervisor.c",
+    "functions": ["he_StartMarktSupervisor"],
     "verdict": "part-of",
     "machine": "action-markt-supervisor",
     "reason": "Create handler of kind 0x3b, called once by he_CreateEventFromRequest. due = now aligned with sim_SetSyncParams(5,0,0), copied to +0x60, then + gm_AddTime(1,0,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMeisterpruefung.c",
+    "functions": ["he_StartMeisterpruefung"],
     "verdict": "part-of",
     "machine": "action-meisterpruefung",
     "reason": "Create handler of kind 0x92, called once by he_CreateEventFromRequest. action_state = 0; due = now + gm_AddTime(6,0,0), or the next day at hour 0xc when the hour word is >= 0x17."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMeisterpruefungNotice.c",
+    "functions": ["he_StartMeisterpruefungNotice"],
     "verdict": "part-of",
     "machine": "action-meisterpruefung-notice-prompt",
     "reason": "Create handler of kind 0x7e, called once by he_CreateEventFromRequest. due = now + gm_AddTime(2,0,0), action_state = 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMeisterpruefungPrompt.c",
+    "functions": ["he_StartMeisterpruefungPrompt"],
     "verdict": "part-of",
     "machine": "action-meisterpruefung-prompt",
     "reason": "Create handler of kind 0x54, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartMissionCheck.c",
+    "functions": ["he_StartMissionCheck"],
     "verdict": "part-of",
     "machine": "action-mission-check",
     "reason": "Create handler of kind 0x4c, called once by he_CreateEventFromRequest. due = created + gm_AddTime(0,0xa,0), +0x60 = created, action_state = 0, f_ac = -1."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartNecromancerFog.c",
+    "functions": ["he_StartNecromancerFog"],
     "verdict": "part-of",
     "machine": "he-update-necromancer-fog",
     "reason": "Create handler of kind 0x91, called once by he_CreateEventFromRequest. action_state = 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
+    "functions": ["he_StartPamphlet"],
     "verdict": "machine",
     "machine": "he-start-pamphlet",
     "reason": "Create handler of kind 0x35; its outcome is the first state of he_RunAction53 (RUN:he_RunAction53). Also a source of action-0x35-pamphlet."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartPeriodicApDrain.c",
+    "functions": ["he_StartPeriodicApDrain"],
     "verdict": "part-of",
     "machine": "action-periodic-ap-drain",
     "reason": "Create handler of kind 0x5c, called once by he_CreateEventFromRequest. due = now + gm_AddTime(0,5,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartPeriodicStipend.c",
+    "functions": ["he_StartPeriodicStipend"],
     "verdict": "part-of",
     "machine": "action-periodic-stipend",
     "reason": "Create handler of kind 0x5b, called once by he_CreateEventFromRequest. due = now + gm_AddTime(0,5,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartRaubritter.c",
+    "functions": ["he_StartRaubritter"],
     "verdict": "part-of",
     "machine": "he-step-action-timer",
     "reason": "Create handler of kind 0x51, called once by he_CreateEventFromRequest. due = now + gm_AddTime(0x18,0,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartRazzia.c",
+    "functions": ["he_StartRazzia"],
     "verdict": "machine",
     "machine": "he-start-razzia",
     "reason": "Create handler of kind 0x44; its outcome is the first state of he_RunRazzia (RUN:he_RunRazzia). Also a source of action-razzia."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartResourceSuchen.c",
+    "functions": ["he_StartResourceSuchen"],
     "verdict": "part-of",
     "machine": "action-resource-suchen",
     "reason": "Create handler of kind 0x9, called once by he_CreateEventFromRequest. due = created + gm_AddTime(7, random(0x1e)+0x1e, 0), +0x60 = created. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartRohstoffsuchen.c",
+    "functions": ["he_StartRohstoffsuchen"],
     "verdict": "part-of",
     "machine": "action-rohstoffsuchen",
     "reason": "Create handler of kind 0x8c, called once by he_CreateEventFromRequest. Assigns the slot to each of up to 4 actors; frees the record when none exists; otherwise f_b0 = 0, f_b4 = 0x168, stamps, action_state = 0, due + gm_AddTime(0,5,0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartSchutzgeldDialog.c",
+    "functions": ["he_StartSchutzgeldDialog"],
     "verdict": "part-of",
     "machine": "he-run-schutzgeld-dialog",
     "reason": "Create handler of kind 0x63, called once by he_CreateEventFromRequest. due = now + gm_AddTime(0,2,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartSellGebaeudeObjekt.c",
+    "functions": ["he_StartSellGebaeudeObjekt"],
     "verdict": "part-of",
     "machine": "he-run-sell-gebaeude-objekt",
     "reason": "Create handler of kind 0x1f, called once by he_CreateEventFromRequest. Frees the record when the f_ac building is missing; otherwise f_10 = building id, sets building flag 0x80 if clear, due = now + gm_AddTime(5,0,0) (gm_AddTime(0,0,1) in the all-controllable mode). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartSideChange.c",
+    "functions": ["he_StartSideChange"],
     "verdict": "part-of",
     "machine": "he-run-side-change",
     "reason": "Create handler of kind 0x81, called once by he_CreateEventFromRequest. Unless flags & 4: due = created stamp, cm_SendSetHE(0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartSimUnfall.c",
+    "functions": ["he_StartSimUnfall"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Create handler of kind 0x66, called once by he_CreateEventFromRequest. due = now at hour word 10 with +0x58 = +0x5c = 0; f_ac, f_b0, f_b4 = 0. action_state stays 0. Create handler paired with RunSimUnfall, which has no machine of its own in this slice; it is the create step of the record lifecycle."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartSkillDuelEvent.c",
+    "functions": ["he_StartSkillDuelEvent"],
     "verdict": "part-of",
     "machine": "he-run-skill-duel-event",
     "reason": "Create handler of kind 0x2f, called once by he_CreateEventFromRequest. due = now. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartSuchen.c",
+    "functions": ["he_StartSuchen"],
     "verdict": "part-of",
     "machine": "he-run-suchen",
     "reason": "Create handler of kind 0x8, called once by he_CreateEventFromRequest. due = created + gm_AddTime(4, random(0x3c), 0), +0x60 = created. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartTalentLevelAction.c",
+    "functions": ["he_StartTalentLevelAction"],
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Create handler of kind 0x6a, called once by he_CreateEventFromRequest. due = created stamp, f_b4 = random(6). action_state stays 0. Create handler paired with d2_HandleTalentLevelDialog, which has no machine of its own in this slice; it is the create step of the record lifecycle."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartTaschendieb.c",
+    "functions": ["he_StartTaschendieb"],
     "verdict": "part-of",
     "machine": "he-run-taschendieb",
     "reason": "Create handler of kind 0x61, called once by he_CreateEventFromRequest. Counts the actor ids at +0x8c into byte +0xd8 and frees the record when there are none; otherwise clears 6 ids at +0xac, byte +0xd2 = 0, stamps, due = now + gm_AddTime(0,2,0). action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartTradeCartRoutes.c",
+    "functions": ["he_StartTradeCartRoutes"],
     "verdict": "part-of",
     "machine": "action-route-supervisor",
     "reason": "Create handler of kind 0xa6, called once by he_CreateEventFromRequest. due = now at hour word 6 with +0x58 = 0, pending_command_id = -1. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartTutorialEvent.c",
+    "functions": ["he_StartTutorialEvent"],
     "verdict": "part-of",
     "machine": "he-update-tutorial-event",
     "reason": "Create handler of kind 0x87, called once by he_CreateEventFromRequest. Frees the record when d2_BindTutorialAction fails (nonzero); otherwise action_state = 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartUeberfall.c",
+    "functions": ["he_StartUeberfall"],
     "verdict": "part-of",
     "machine": "he-run-ueberfall"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartUpgraden.c",
+    "functions": ["he_StartUpgraden"],
     "verdict": "part-of",
     "machine": "he-run-upgraden"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartWeatherStorm.c",
+    "functions": ["he_StartWeatherStorm"],
     "verdict": "part-of",
     "machine": "he-run-weather-storm"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartWorkerStealAction.c",
+    "functions": ["he_StartWorkerStealAction"],
     "verdict": "part-of",
     "machine": "he-run-worker-steal-action",
     "reason": "Create handler of kind 0x34, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StepActionTimer.c",
+    "functions": ["he_StepActionTimer"],
     "verdict": "machine",
     "machine": "he-step-action-timer"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c",
+    "functions": ["he_StepSensenmannMove"],
     "verdict": "machine",
     "machine": "he-step-sensenmann-move"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StepTransportCarrier.c",
+    "functions": ["he_StepTransportCarrier"],
     "verdict": "machine",
     "machine": "he-step-transport-carrier"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StepTransportCart.c",
+    "functions": ["he_StepTransportCart"],
     "verdict": "machine",
     "machine": "he-step-transport-cart"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StepTransportEntry.c",
+    "functions": ["he_StepTransportEntry"],
     "verdict": "machine",
     "machine": "he-step-transport-entry"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_TickApEvents.c",
+    "functions": ["he_TickApEvents"],
     "verdict": "machine",
     "machine": "he-tick-ap-events"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_TickEventDeals.c",
+    "functions": ["he_TickEventDeals"],
     "verdict": "machine",
     "machine": "he-tick-event-deals"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_TransportStadtStadt.c",
+    "functions": ["he_TransportStadtStadt"],
     "verdict": "machine",
     "machine": "he-transport-stadt-stadt"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_TriggerLeaseOffer.c",
+    "functions": ["he_TriggerLeaseOffer"],
     "verdict": "stateless",
     "reason": "Holds he_TriggerLeaseOffer: a one-shot spawner called from he_RunDailyActionMaintenance. It checks day >= 8, a 1 in 4 roll and that no kind 0x67 action exists, picks one of up to three city buildings and sends a create message for a kind 0x67 action. It keeps no state between calls and has no dispatch."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_TriggerAhmLabEvent.c",
+    "functions": ["he_TriggerAhmLabEvent"],
     "verdict": "machine",
     "machine": "he-trigger-ahm-lab-event"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateErnten.c",
+    "functions": ["he_UpdateErnten"],
     "verdict": "machine",
     "machine": "he-update-ernten"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent09e.c",
+    "functions": ["he_UpdateEvent09e"],
     "verdict": "machine",
     "machine": "he-update-event09e"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a0.c",
+    "functions": ["he_UpdateEvent0a0"],
     "verdict": "machine",
     "machine": "he-update-event0a0"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a1.c",
+    "functions": ["he_UpdateEvent0a1"],
     "verdict": "machine",
     "machine": "he-update-event0a1"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a3.c",
+    "functions": ["he_UpdateEvent0a3"],
     "verdict": "machine",
     "machine": "he-update-event0a3"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a4.c",
+    "functions": ["he_UpdateEvent0a4"],
     "verdict": "machine",
     "machine": "he-update-event0a4"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateFest.c",
+    "functions": ["he_UpdateFest"],
     "verdict": "machine",
     "machine": "he-update-fest"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateGebAbreissen.c",
+    "functions": ["he_UpdateGebAbreissen"],
     "verdict": "machine",
     "machine": "he-update-geb-abreissen"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateNecromancerFog.c",
+    "functions": ["he_UpdateNecromancerFog"],
     "verdict": "machine",
     "machine": "he-update-necromancer-fog"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateRobberyAction.c",
+    "functions": ["he_UpdateRobberyAction"],
     "verdict": "machine",
     "machine": "he-update-robbery-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_UpdateTutorialEvent.c",
+    "functions": ["he_UpdateTutorialEvent"],
     "verdict": "machine",
     "machine": "he-update-tutorial-event"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_event_messagebox.c",
+    "functions": ["he_RunEventMessagebox", "he_StartEventMessagebox"],
     "verdict": "machine",
     "machine": "he-run-event-messagebox"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_fn_Handlung.c",
+    "functions": ["he_fn_Handlung"],
     "verdict": "part-of",
     "machine": "he-start-handlung-search",
     "reason": "Step function of the iterator (not a candidate file); read from GOLDTL 0x005462a0."

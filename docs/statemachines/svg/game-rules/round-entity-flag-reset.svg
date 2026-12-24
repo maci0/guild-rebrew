@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 392" width="668" height="392" role="img" aria-labelledby="t d" data-machine="round-entity-flag-reset" data-body="0 74 668 318">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 392" width="668" height="392" role="img" aria-labelledby="t d" data-machine="round-entity-flag-reset" data-key="f8e5a06a3c40" data-body="0 74 668 318">
 <title id="t">Per round character flag reset</title><desc id="d">At each round change gm_RunRoundUpdate masks two flag words of every character. The cleared bits are once per round latches: a privilege or action sets its bit when used and can be used again after the round change.</desc>
 <style>
 .fa-bg{fill:#0a1130}

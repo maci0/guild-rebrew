@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 558" width="660" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-building-worker-row" data-body="0 74 660 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 558" width="660" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-building-worker-row" data-key="d688b5abcb44" data-body="0 74 660 484">
 <title id="t">Building panel worker row</title><desc id="d">One of 32 rows in the worker list of a building panel. A row binds to an employee of the building, shows portrait, name, health and up to two gear icons, and has a toggle that marks the worker as selected. The assign button sends all selected workers to the building's action.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -52,7 +52,7 @@ extern float d3_SceneFogDistance;
 extern int g_fc2de0;
 extern int g_fc2dc8;
 extern int g_fc2dcc;
-extern int g_633414;
+extern void* d3d_D3D;
 extern unsigned int g_6339dc;
 void d3_FreeObjectLightNodes(void);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
@@ -399,9 +399,9 @@ char d3_SelectSceneContext(int index, char force)
 #ifdef REBREW_GOLD
 		d3_SceneContextSwitched = 0;
 		if (g_633450 != 0) {
-			if (g_633414 != 0 && d3_SceneRenderLock <= 0) {
+			if (d3d_D3D != 0 && d3_SceneRenderLock <= 0) {
 				if ((g_6339dc++ & 0xf) == 0) {
-					d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) g_633414 + 0x2c))((void*) g_633414);
+					d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) d3d_D3D + 0x2c))(d3d_D3D);
 					if (d3d_LastResult != 0) {
 						d3d_LogResultError(
 							"D:\\develop\\Units\\d3\\d3_interface.c",

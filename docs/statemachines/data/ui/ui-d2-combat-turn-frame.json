@@ -8,7 +8,6 @@
   "summary": "Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and pot grenades, and ends the turn screen when the clock runs out or the fight is called off.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateCombatFrame.c",
       "function": "d2_UpdateCombatFrame",
       "module": "GOLDTL",
       "va": "0x004d7d70",
@@ -64,7 +63,7 @@
       "event": "frame",
       "guard": "clock_expired || cancelled",
       "doc": "Time is up or a side gave up, so the turn screen is closed. The overlays of this frame are still drawn first.",
-      "src": "d2_UpdateCombatFrame.c:51",
+      "src": "d2_UpdateCombatFrame:15",
       "calls": [
         "d2_SetElementValue",
         "d3_UpdateCameraAtScreenEdges",
@@ -95,7 +94,7 @@
         "d3_UpdateMineExplosions"
       ],
       "doc": "All combat overlays are refreshed for this frame.",
-      "src": "d2_UpdateCombatFrame.c:41"
+      "src": "d2_UpdateCombatFrame:5"
     },
     {
       "from": "running",
@@ -116,7 +115,7 @@
         "cm_SendUpdateCutsceneEntitySlot"
       ],
       "doc": "The player presses the give up button: his entity slot of the fight is sent to the server with order code 5, surrender. The overlays of this frame are drawn first; a frame that ends the turn sends nothing.",
-      "src": "d2_UpdateCombatFrame.c:58"
+      "src": "d2_UpdateCombatFrame:22"
     }
   ],
   "notes": [

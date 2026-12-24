@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 724" width="537" height="724" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-player-count" data-body="0 74 537 650">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 724" width="537" height="724" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-player-count" data-key="4e77aa88ee3c" data-body="0 74 537 650">
 <title id="t">Player count dialog</title><desc id="d">Modal dialog Menu\CHOOSE_PLAYERCOUNT with a spin control for the number of players in a network game. Accept stores the value in gm_PlayerCount, cancel or a right click leaves it unchanged apart from the minimum of 2.</desc>
 <style>
 .fa-bg{fill:#0a1130}

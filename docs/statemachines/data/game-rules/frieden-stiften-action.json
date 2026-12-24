@@ -8,7 +8,6 @@
   "summary": "Frieden stiften (make peace) costs 3 points and raises the favor between two chosen persons by a random 15 to 54 in each direction.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c",
       "function": "gm_HandleFriedenStiften",
       "module": "GOLDTL",
       "va": "0x005d86a0",
@@ -150,7 +149,7 @@
         "result = 0"
       ],
       "doc": "An office holder starts Frieden stiften (making peace between two persons).",
-      "src": "gm_HandleFriedenStiften.c:40"
+      "src": "gm_HandleFriedenStiften:1"
     },
     {
       "from": "branch",
@@ -160,7 +159,7 @@
         "ret = 0x20"
       ],
       "doc": "The AI person has fewer than the 3 action points needed. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established.",
-      "src": "gm_HandleFriedenStiften.c:57"
+      "src": "gm_HandleFriedenStiften:18"
     },
     {
       "from": "branch",
@@ -170,7 +169,7 @@
         "ret = 0x60"
       ],
       "doc": "The first person to reconcile no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
-      "src": "gm_HandleFriedenStiften.c:61"
+      "src": "gm_HandleFriedenStiften:22"
     },
     {
       "from": "branch",
@@ -180,7 +179,7 @@
         "ret = 0x60"
       ],
       "doc": "The second person to reconcile no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
-      "src": "gm_HandleFriedenStiften.c:65"
+      "src": "gm_HandleFriedenStiften:26"
     },
     {
       "from": "branch",
@@ -196,7 +195,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "The AI person reconciles the two: each gains favor toward the other, and each of them who belongs to a player (kind 6 or 7) gets message 0x1de8. Code 0x10 tells the AI caller the action was carried out.",
-      "src": "gm_HandleFriedenStiften.c:68"
+      "src": "gm_HandleFriedenStiften:29"
     },
     {
       "from": "branch",
@@ -205,7 +204,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is asked for the first person.",
-      "src": "gm_HandleFriedenStiften.c:87"
+      "src": "gm_HandleFriedenStiften:48"
     },
     {
       "from": "pick1",
@@ -215,7 +214,7 @@
         "ret = 0"
       ],
       "doc": "The player left the first picker. Nothing is spent.",
-      "src": "gm_HandleFriedenStiften.c:88"
+      "src": "gm_HandleFriedenStiften:49"
     },
     {
       "from": "pick1",
@@ -225,7 +224,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The first person is chosen. The picker opens again for the second.",
-      "src": "gm_HandleFriedenStiften.c:92"
+      "src": "gm_HandleFriedenStiften:53"
     },
     {
       "from": "pick2",
@@ -235,7 +234,7 @@
         "ret = 0"
       ],
       "doc": "The player left the second picker. Nothing is spent.",
-      "src": "gm_HandleFriedenStiften.c:93"
+      "src": "gm_HandleFriedenStiften:54"
     },
     {
       "from": "pick2",
@@ -245,7 +244,7 @@
         "d2_LoadForm"
       ],
       "doc": "Both persons are chosen. The player sees a confirmation form.",
-      "src": "gm_HandleFriedenStiften.c:96"
+      "src": "gm_HandleFriedenStiften:57"
     },
     {
       "from": "dialog",
@@ -263,21 +262,21 @@
         "he_PostEntityMessage"
       ],
       "doc": "The player confirms: 3 points are spent, the two persons gain favor toward each other, a box reports the result, and each reconciled person who belongs to a player (kind 6 or 7) gets message 0x1de8.",
-      "src": "gm_HandleFriedenStiften.c:106"
+      "src": "gm_HandleFriedenStiften:67"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "cancel",
       "doc": "The player backs out with the cancel button. Nothing is spent.",
-      "src": "gm_HandleFriedenStiften.c:127"
+      "src": "gm_HandleFriedenStiften:88"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "gm_HandleFriedenStiften.c:131"
+      "src": "gm_HandleFriedenStiften:92"
     },
     {
       "from": "closed",
@@ -289,7 +288,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The form is removed and the privilege handler learns whether the action was carried out.",
-      "src": "gm_HandleFriedenStiften.c:135"
+      "src": "gm_HandleFriedenStiften:96"
     }
   ],
   "notes": [

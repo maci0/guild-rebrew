@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1088 548" width="1088" height="548" role="img" aria-labelledby="t d" data-machine="ui-d2-new-cart-dialog" data-body="0 74 1088 474">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1088 548" width="1088" height="548" role="img" aria-labelledby="t d" data-machine="ui-d2-new-cart-dialog" data-key="b2505e6d4da6" data-body="0 74 1088 474">
 <title id="t">New cart purchase dialog</title><desc id="d">Offers three cart types (object types 0x134 to 0x136) as radio options. The confirm button shows name and price of the current choice; confirming checks the money, asks a yes/no question and then pays and requests the cart.</desc>
 <style>
 .fa-bg{fill:#0a1130}

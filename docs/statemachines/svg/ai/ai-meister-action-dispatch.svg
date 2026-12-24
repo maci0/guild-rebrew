@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 740" width="972" height="740" role="img" aria-labelledby="t d" data-machine="ai-meister-action-dispatch" data-body="0 74 972 666">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 740" width="972" height="740" role="img" aria-labelledby="t d" data-machine="ai-meister-action-dispatch" data-key="999dc9230d3e" data-body="0 74 972 666">
 <title id="t">Meister action dispatch (ai_DispatchMeisterAction)</title><desc id="d">A workshop master (Meister) hands out one planned job to its idle workers. The action context names the job kind, the goods and how many workers the job should get. Four kinds build a group message themselves; mining, production and search jobs (3 Abbau, 4 Produktion, 8 Suchen) first look for an already running action of that kind for the same goods and either start a new one or attach free workers to the running one. Every call counts in ctx[7]; assigned workers count in ctx[8].</desc>
 <style>
 .fa-bg{fill:#0a1130}

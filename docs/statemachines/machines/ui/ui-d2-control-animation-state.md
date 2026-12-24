@@ -37,8 +37,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | mode0 | `slotOk` | running = 0 | A caller resets an animated UI control to its first frame and stops it. No caller of this function is present in the recovered C. | `frame = 0` |  | `d2_SetControlAnimationState.c:33` |
-| 1 | any state | mode1 | `slotOk` | running = 1 | A caller puts an animated UI control on its last frame and marks it running. | `frame = lastFrame` |  | `d2_SetControlAnimationState.c:37` |
+| 0 | any state | mode0 | `slotOk` | running = 0 | A caller resets an animated UI control to its first frame and stops it. No caller of this function is present in the recovered C. | `frame = 0` |  | `d2_SetControlAnimationState:12` |
+| 1 | any state | mode1 | `slotOk` | running = 1 | A caller puts an animated UI control on its last frame and marks it running. | `frame = lastFrame` |  | `d2_SetControlAnimationState:16` |
 
 ## Events
 

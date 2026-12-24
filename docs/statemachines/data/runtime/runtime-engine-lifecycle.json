@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "main_InitRuntime",
-      "file": "src/Develop/DieGildeAddOn/game/main_InitRuntime.c",
       "module": "GOLDTL",
       "va": "0x00538710",
       "basis": "source"
     },
     {
       "function": "main_ShutdownClientSubsystems",
-      "file": "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c",
       "module": "GOLDTL",
       "va": "0x00538790",
       "basis": "source"
@@ -120,7 +118,7 @@
       "calls": [
         "InitializeLogAndErrorHandler"
       ],
-      "src": "main_InitRuntime.c:30",
+      "src": "main_InitRuntime:5",
       "doc": "Client start: logging and the crash dump filter come first so that every later start step can report problems."
     },
     {
@@ -129,7 +127,7 @@
       "calls": [
         "m_init"
       ],
-      "src": "main_InitRuntime.c:36",
+      "src": "main_InitRuntime:11",
       "doc": "The game gets a memory manager that notices forgotten memory. It has room for 48000 live blocks."
     },
     {
@@ -138,7 +136,7 @@
       "calls": [
         "tr_AllocTraceBuffer"
       ],
-      "src": "main_InitRuntime.c:37",
+      "src": "main_InitRuntime:12",
       "doc": "Reserves the 128 frame stack on which game code notes what it is doing, for the tracker log."
     },
     {
@@ -148,7 +146,7 @@
         "CreateDirectoryA",
         "vfs_init"
       ],
-      "src": "main_InitRuntime.c:40",
+      "src": "main_InitRuntime:15",
       "doc": "Creates the Screenshots folder and indexes the game data tree and its archives, so that later code can open game files by name."
     },
     {
@@ -160,7 +158,7 @@
       "calls": [
         "tb_StartTimer"
       ],
-      "src": "main_InitRuntime.c:41",
+      "src": "main_InitRuntime:16",
       "doc": "Starts the 14 ms clock that drives game ticks and timed callbacks. The start function reports success from here."
     },
     {
@@ -170,7 +168,7 @@
       "calls": [
         "tb_ShutdownTimer"
       ],
-      "src": "main_ShutdownClientSubsystems.c:17",
+      "src": "main_ShutdownClientSubsystems:3",
       "doc": "Client exit begins by stopping the game clock so nothing ticks during teardown."
     },
     {
@@ -179,7 +177,7 @@
       "calls": [
         "vfs_exit"
       ],
-      "src": "main_ShutdownClientSubsystems.c:18",
+      "src": "main_ShutdownClientSubsystems:4",
       "doc": "The game files are closed, with a warning about any file that was left open."
     },
     {
@@ -188,7 +186,7 @@
       "calls": [
         "tr_FreeStartupBuffer"
       ],
-      "src": "main_ShutdownClientSubsystems.c:19",
+      "src": "main_ShutdownClientSubsystems:5",
       "doc": "Releases the error context stack, which must be empty at this point."
     },
     {
@@ -197,7 +195,7 @@
       "calls": [
         "m_ShutdownAllocator"
       ],
-      "src": "main_ShutdownClientSubsystems.c:20",
+      "src": "main_ShutdownClientSubsystems:6",
       "doc": "Reports memory that the game never freed and releases it together with the allocator tables."
     },
     {
@@ -206,7 +204,7 @@
       "calls": [
         "ShutdownClientLogAndErrorHandler"
       ],
-      "src": "main_ShutdownClientSubsystems.c:21",
+      "src": "main_ShutdownClientSubsystems:7",
       "doc": "The logs get their closing line and the error handler stops."
     },
     {
@@ -215,13 +213,13 @@
       "calls": [
         "ShutdownVideo"
       ],
-      "src": "main_ShutdownClientSubsystems.c:22",
+      "src": "main_ShutdownClientSubsystems:8",
       "doc": "Releases the video subsystem as the last step before the process ends."
     }
   ],
   "notes": [
     "main_InitRuntime ignores the return values of tr_AllocTraceBuffer, vfs_init and tb_StartTimer.",
-    "main_CreateGameWindowAndDevice runs a partial teardown of its own when the Direct3D device cannot be created: m_ShutdownAllocator and ShutdownClientLogAndErrorHandler only (main_CreateGameWindowAndDevice.c:323). See runtime-display-setup.",
-    "The files main_InitRuntime.c and main_ShutdownClientSubsystems.c sit under Units/m_alloc and Units/vfs because of their address, they are client start code."
+    "main_CreateGameWindowAndDevice runs a partial teardown of its own when the Direct3D device cannot be created: m_ShutdownAllocator and ShutdownClientLogAndErrorHandler only (main_CreateGameWindowAndDevice:90). See runtime-display-setup.",
+    "The files main_InitRuntime and main_ShutdownClientSubsystems sit under Units/m_alloc and Units/vfs because of their address, they are client start code."
   ]
 }

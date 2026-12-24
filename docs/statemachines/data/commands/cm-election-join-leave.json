@@ -12,22 +12,19 @@
       "function": "cm_ChkJoinLeaveElection",
       "module": "GOLDTL",
       "va": "0x004c7400",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExJoinLeaveElection",
       "module": "SERVER",
       "va": "0x1000fd50",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ChkJoinLeaveElection",
       "module": "SERVER",
       "va": "0x1000d110",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -107,7 +104,7 @@
         "free_slots--",
         "ret = 0"
       ],
-      "src": "command.c:14403",
+      "src": "cm_ExJoinLeaveElection:42",
       "doc": "The character announces its candidacy and a slot is free."
     },
     {
@@ -118,7 +115,7 @@
         "ret = 1"
       ],
       "doc": "The candidacy is refused. No building, no election object, or all four slots taken.",
-      "src": "command.c:14398"
+      "src": "cm_ExJoinLeaveElection:37"
     },
     {
       "from": "in",
@@ -128,7 +125,7 @@
         "ret = 1"
       ],
       "doc": "The character is already a candidate, so a second slot is refused.",
-      "src": "command.c:14389"
+      "src": "cm_ExJoinLeaveElection:28"
     },
     {
       "from": "in",
@@ -139,7 +136,7 @@
         "free_slots++",
         "ret = 0"
       ],
-      "src": "command.c:14427",
+      "src": "cm_ExJoinLeaveElection:66",
       "doc": "The character withdraws its candidacy."
     },
     {
@@ -149,7 +146,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:14413",
+      "src": "cm_ExJoinLeaveElection:52",
       "doc": "The office building or its election record is missing, so the withdrawal fails."
     },
     {
@@ -160,7 +157,7 @@
         "ret = 1"
       ],
       "doc": "The character tries to withdraw without being a candidate, so the command is refused.",
-      "src": "command.c:14422"
+      "src": "cm_ExJoinLeaveElection:61"
     },
     {
       "from": "in",
@@ -172,7 +169,7 @@
         "ret = 0"
       ],
       "doc": "The candidacy is removed from outside, for example when the character can no longer stand. Every slot that holds the player id is set to -1.",
-      "src": "command.c:14464"
+      "src": "cm_ExJoinLeaveElection:103"
     },
     {
       "from": "in",
@@ -181,7 +178,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:14448",
+      "src": "cm_ExJoinLeaveElection:87",
       "doc": "The removal is refused because the election record is missing or the building's owner blocks it."
     },
     {
@@ -192,7 +189,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:14460",
+      "src": "cm_ExJoinLeaveElection:99",
       "doc": "The removal succeeds trivially, the character was not listed."
     },
     {
@@ -202,7 +199,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:14448",
+      "src": "cm_ExJoinLeaveElection:87",
       "doc": "The removal is refused and the character was not listed anyway."
     },
     {
@@ -212,7 +209,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:14453",
+      "src": "cm_ExJoinLeaveElection:92",
       "doc": "An unknown action code is refused."
     },
     {
@@ -222,14 +219,14 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:14453",
+      "src": "cm_ExJoinLeaveElection:92",
       "doc": "An unknown action code is refused."
     }
   ],
   "notes": [
-    "Check twins: client cm_ChkJoinLeaveElection at command.c:6578, server at command.c:6491. They return the same verdicts without writing.",
+    "Check twins: client cm_ChkJoinLeaveElection at cm_ChkJoinLeaveElection:1, server at SERVER.cm_ChkJoinLeaveElection:1. They return the same verdicts without writing.",
     "The client handler for slot 0x54 is cm_ClientExJoinLeaveElection in command.c (GOLDTL 0x004cd090). The transitions cite the server handler.",
     "The handler presets status 2 and writes status 1 on the accepting paths.",
-    "For 'cler' the check returns 1 when the election object is missing, the handler likewise (command.c:6657, command.c:14456)."
+    "For 'cler' the check returns 1 when the election object is missing, the handler likewise (cm_ChkJoinLeaveElection:80, cm_ExJoinLeaveElection:95)."
   ]
 }

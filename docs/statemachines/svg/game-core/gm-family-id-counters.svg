@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 506" width="1248" height="506" role="img" aria-labelledby="t d" data-machine="gm-family-id-counters" data-body="0 74 1248 432">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 506" width="1248" height="506" role="img" aria-labelledby="t d" data-machine="gm-family-id-counters" data-key="d3ef9fae2947" data-body="0 74 1248 432">
 <title id="t">Family number counters</title><desc id="d">Two counters hand out family numbers. gm_CurrentHumanFamilyCount numbers the dynasties that own one of the 16 dynasty records (0xac bytes each, reached through gm_GetEntityTableEntry). gm_NextNonHumanFamilyId numbers all other families. gm_KillAllSpieler resets both.</desc>
 <style>
 .fa-bg{fill:#0a1130}

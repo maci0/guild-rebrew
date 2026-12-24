@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 502" width="432" height="502" role="img" aria-labelledby="t d" data-machine="ai-plan-good-ingredients-priority-rank" data-body="0 74 432 428">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 502" width="432" height="502" role="img" aria-labelledby="t d" data-machine="ai-plan-good-ingredients-priority-rank" data-key="cd9ae5dfc696" data-body="0 74 432 428">
 <title id="t">Ingredient priority rank</title><desc id="d">Each ingredient request carries a rank in state_30 (+0x30), and each plan row one in plan_index (+0x48). A table build resets it. ai_PlanGoodIngredients then lowers it to the rank of the best ranked product that needs the ingredient, so lower numbers mean a more profitable consumer.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 903 618" width="903" height="618" role="img" aria-labelledby="t d" data-machine="ui-d2-stadt-bauen-dialog" data-body="0 74 903 544">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 903 618" width="903" height="618" role="img" aria-labelledby="t d" data-machine="ui-d2-stadt-bauen-dialog" data-key="264827f46a06" data-body="0 74 903 544">
 <title id="t">Stadt bauen dialog</title><desc id="d">Modal dialog where the player builds a town building for the city (categories 8, 9, 10 and 1). A click on a building button checks the funds, hides the form for the placement step lc_GebaeudeAusrichten and, when a place was chosen, sends a kind 0x0d packet and closes. Buttons 3 and 4 scroll the list.</desc>
 <style>
 .fa-bg{fill:#0a1130}

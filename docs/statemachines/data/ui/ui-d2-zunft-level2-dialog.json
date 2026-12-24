@@ -8,7 +8,6 @@
   "summary": "Guild action against a target building for a price of 1 percent of the player's wealth, at least the float constant flt_160_0. Returns 0 without a form when the player cannot pay, otherwise 1.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunZunftLevel2Dialog.c",
       "function": "d2_RunZunftLevel2Dialog",
       "module": "GOLDTL",
       "va": "0x005aa120",
@@ -101,7 +100,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_RunZunftLevel2Dialog.c:62",
+      "src": "d2_RunZunftLevel2Dialog:17",
       "doc": "The player lacks the money for this guild action."
     },
     {
@@ -114,7 +113,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "d2_RunZunftLevel2Dialog.c:69",
+      "src": "d2_RunZunftLevel2Dialog:24",
       "doc": "The offer is shown with the price and the target building."
     },
     {
@@ -127,7 +126,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunZunftLevel2Dialog.c:88",
+      "src": "d2_RunZunftLevel2Dialog:43",
       "doc": "The player right clicks to decline."
     },
     {
@@ -144,7 +143,7 @@
         "d2_DestroyForm"
       ],
       "doc": "Request kind 2 with the target id and the cost.",
-      "src": "d2_RunZunftLevel2Dialog.c:92"
+      "src": "d2_RunZunftLevel2Dialog:47"
     },
     {
       "from": "open",
@@ -156,7 +155,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunZunftLevel2Dialog.c:107",
+      "src": "d2_RunZunftLevel2Dialog:62",
       "doc": "The player declines. The dialog closes without doing anything."
     }
   ],

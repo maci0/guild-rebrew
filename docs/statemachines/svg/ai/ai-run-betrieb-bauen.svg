@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 661 473" width="661" height="473" role="img" aria-labelledby="t d" data-machine="ai-run-betrieb-bauen" data-body="0 74 661 399">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 661 473" width="661" height="473" role="img" aria-labelledby="t d" data-machine="ai-run-betrieb-bauen" data-key="4a3470e04886" data-body="0 74 661 399">
 <title id="t">Run: Betrieb bauen (acquire a business)</title><desc id="d">Executes method 0x13. Depending on the orders the character buys a business that is for sale, upgrades one it owns, or builds a new one.</desc>
 <style>
 .fa-bg{fill:#0a1130}

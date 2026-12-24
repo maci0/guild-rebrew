@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_InitPlayerBar",
-      "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",
       "module": "GOLD",
       "va": "0x00525260",
       "status": "RELOC",
@@ -84,25 +83,25 @@
         "d2_AddWindowImage"
       ],
       "doc": "The bar is loaded in the size for the screen resolution. The info panel is hidden, all 32 worker slots are emptied and selection marks of grouped entities are cleared.",
-      "src": "d2_InitPlayerBar.c:52"
+      "src": "d2_InitPlayerBar:10"
     },
     {
       "from": "closed",
       "to": "closed",
       "event": "open",
       "doc": "The form could not be loaded. The filter is stored and control fields are written through the invalid id before the test, but the info panel stays and no slot is touched.",
-      "src": "d2_InitPlayerBar.c:69"
+      "src": "d2_InitPlayerBar:27"
     },
     {
       "from": "open",
       "to": "open",
       "event": "open",
       "doc": "The bar is already on screen, so the call does nothing. The filter is not changed.",
-      "src": "d2_InitPlayerBar.c:49"
+      "src": "d2_InitPlayerBar:7"
     }
   ],
   "notes": [
-    "d2_InitPlayerBar.c holds one body for all four clients: GOLD 0x00525260, GOLDDE 0x00525220, GOLDTL 0x0052a0c0 and GOLDDETL 0x005132d0. ui-d2-player-bar-form models it together with d2_RestoreHudAfterDialog.",
+    "d2_InitPlayerBar holds one body for all four clients: GOLD 0x00525260, GOLDDE 0x00525220, GOLDTL 0x0052a0c0 and GOLDDETL 0x005132d0. ui-d2-player-bar-form models it together with d2_RestoreHudAfterDialog.",
     "Closing the bar is done by d2_RestoreHudAfterDialog, which is not part of this file."
   ]
 }

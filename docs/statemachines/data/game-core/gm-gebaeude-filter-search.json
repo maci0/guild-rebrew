@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "gm_StartFilteredEntitySearch",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00503fe0",
       "basis": "source"
     },
     {
       "function": "gm_FindNextFilteredEntity",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00503e80",
       "basis": "source"
@@ -119,7 +117,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables there are no buildings to search.",
-      "src": "spiel.c:4384"
+      "src": "gm_StartFilteredEntitySearch:6"
     },
     {
       "from": "found",
@@ -130,7 +128,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables there are no buildings to search.",
-      "src": "spiel.c:4384"
+      "src": "gm_StartFilteredEntitySearch:6"
     },
     {
       "from": "past-end",
@@ -141,7 +139,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables there are no buildings to search.",
-      "src": "spiel.c:4384"
+      "src": "gm_StartFilteredEntitySearch:6"
     },
     {
       "from": "no-match",
@@ -152,7 +150,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables there are no buildings to search.",
-      "src": "spiel.c:4384"
+      "src": "gm_StartFilteredEntitySearch:6"
     },
     {
       "from": "*",
@@ -163,7 +161,7 @@
         "count = 0"
       ],
       "doc": "A new search replaces whatever search was running. The filters are set from the arguments.",
-      "src": "spiel.c:4394"
+      "src": "gm_StartFilteredEntitySearch:16"
     },
     {
       "from": "armed",
@@ -178,7 +176,7 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "The first building that passes the filters is handed to the caller.",
-      "src": "spiel.c:4284"
+      "src": "gm_FindNextFilteredEntity:15"
     },
     {
       "from": "armed",
@@ -190,7 +188,7 @@
         "ret = 0"
       ],
       "doc": "Buildings exist but none passes the filters.",
-      "src": "spiel.c:4365"
+      "src": "gm_FindNextFilteredEntity:96"
     },
     {
       "from": "armed",
@@ -201,7 +199,7 @@
         "ret = 0"
       ],
       "doc": "There are no buildings at all.",
-      "src": "spiel.c:4299"
+      "src": "gm_FindNextFilteredEntity:30"
     },
     {
       "from": "found",
@@ -212,7 +210,7 @@
         "ret = 0"
       ],
       "doc": "Guard against endless walks. The cursor is not touched.",
-      "src": "spiel.c:4281"
+      "src": "gm_FindNextFilteredEntity:12"
     },
     {
       "from": "found",
@@ -224,7 +222,7 @@
         "ret = 1"
       ],
       "doc": "The next matching building is handed to the caller.",
-      "src": "spiel.c:4294"
+      "src": "gm_FindNextFilteredEntity:25"
     },
     {
       "from": "found",
@@ -236,7 +234,7 @@
         "ret = 0"
       ],
       "doc": "The remaining buildings do not pass the filters, the walk is over.",
-      "src": "spiel.c:4365"
+      "src": "gm_FindNextFilteredEntity:96"
     },
     {
       "from": "found",
@@ -246,7 +244,7 @@
         "ret = 0"
       ],
       "doc": "No buildings are left, the walk is over.",
-      "src": "spiel.c:4299"
+      "src": "gm_FindNextFilteredEntity:30"
     },
     {
       "from": "past-end",
@@ -256,7 +254,7 @@
         "ret = 0"
       ],
       "doc": "The search is over and finds no further building.",
-      "src": "spiel.c:4299"
+      "src": "gm_FindNextFilteredEntity:30"
     },
     {
       "from": "idle",
@@ -267,7 +265,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables the call returns nothing.",
-      "src": "spiel.c:4278"
+      "src": "gm_FindNextFilteredEntity:9"
     }
   ],
   "notes": [

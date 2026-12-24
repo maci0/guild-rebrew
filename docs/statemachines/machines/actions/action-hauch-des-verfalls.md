@@ -76,9 +76,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `duplicate` | Freed | Duplicate curse: text 0x40a2 as message 0x5fa to the house when the victim exists, cm_SendSetHE(-1), free. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls.c:46` |
-| 1 | Created | start | `!duplicate && !agent_found` | Freed | The agent does not exist, so the curse is never started. |  | `he_FreeAction` | `he_StartHauchDesVerfalls.c:51` |
-| 2 | Created | start | `!duplicate && agent_found` | 0 Bind agent | The house orders the curse, pays for it with action points and has committed a crime. First call at now + 1 minute, the house entity loses +0xb8 action points, action_state = 0, crime type 0x1b is recorded against the house. | `success = 0` | `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls.c:61` |
+| 0 | Created | start | `duplicate` | Freed | Duplicate curse: text 0x40a2 as message 0x5fa to the house when the victim exists, cm_SendSetHE(-1), free. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls:26` |
+| 1 | Created | start | `!duplicate && !agent_found` | Freed | The agent does not exist, so the curse is never started. |  | `he_FreeAction` | `he_StartHauchDesVerfalls:31` |
+| 2 | Created | start | `!duplicate && agent_found` | 0 Bind agent | The house orders the curse, pays for it with action points and has committed a crime. First call at now + 1 minute, the house entity loses +0xb8 action points, action_state = 0, crime type 0x1b is recorded against the house. | `success = 0` | `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls:41` |
 | 3 | -1 / -2 Ending | tick |  | Freed | Release the agent if it exists (he_AssignActionSlot(0, 0, agent, 0)), free. |  | `he_AssignActionSlot` `he_FreeAction` | `0x00578dc8` |
 | 4 | 0 Bind agent | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeAction` | `0x00578a40` |
 | 5 | 1 Depart | tick | `!agent_found` | Freed | The agent no longer exists, so the curse is dropped. |  | `he_FreeAction` | `0x00578a40` |
@@ -143,7 +143,7 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunHauchDesVerfalls was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL; all run transitions were read from the GOLDTL disassembly at 0x00578a10 (jump table at 0x00578df0, five cases). The C body in he_RunHauchDesVerfalls.c has the same control flow.
+- he_RunHauchDesVerfalls was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL; all run transitions were read from the GOLDTL disassembly at 0x00578a10 (jump table at 0x00578df0, five cases). The C body in he_RunHauchDesVerfalls has the same control flow.
 - he_NotifyHauchDesVerfalls posts text 0x40ad as message 0x5fa (sound str_NACHRICHTEN_FRIEDHOF_00) to the house; a nonzero last argument appends text 0x40ae with the agent role title.
 - In state 2 a second lookup of the agent failing writes -1 (0x00578ac9); the machine covers this with the per-call agent check.
 - he_StartHauchDesVerfalls returns without doing anything when bit 4 of flags is set.

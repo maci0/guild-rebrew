@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Bit clear | call |  | Bit clear | The call did not find anything to decide about; the master may try again. | `skipped = 0` |  | `ai_BuyStallGoods.c:66` |
-| 1 | Bit clear | pass-complete |  | Bit set | The master bought a component, or decided it could not. | `skipped = 0` |  | `ai_BuyStallGoods.c:216` |
-| 2 | Bit set | call |  | Bit set | The master is done for this round; the call returns at once. | `skipped = 1` |  | `ai_BuyStallGoods.c:66` |
-| 3 | Bit set | pass-complete |  | Bit set | Cannot be reached in the game: the call returns at the bit test first. | `skipped = 1` |  | `ai_BuyStallGoods.c:66` |
-| 4 | Bit set | round-change |  | Bit clear | The new round clears the bit; the master may buy again. | `skipped = 0` |  | `gm_RunRoundUpdate.c:113` |
+| 0 | Bit clear | call |  | Bit clear | The call did not find anything to decide about; the master may try again. | `skipped = 0` |  | `ai_BuyStallGoods:24` |
+| 1 | Bit clear | pass-complete |  | Bit set | The master bought a component, or decided it could not. | `skipped = 0` |  | `ai_BuyStallGoods:174` |
+| 2 | Bit set | call |  | Bit set | The master is done for this round; the call returns at once. | `skipped = 1` |  | `ai_BuyStallGoods:24` |
+| 3 | Bit set | pass-complete |  | Bit set | Cannot be reached in the game: the call returns at the bit test first. | `skipped = 1` |  | `ai_BuyStallGoods:24` |
+| 4 | Bit set | round-change |  | Bit clear | The new round clears the bit; the master may buy again. | `skipped = 0` |  | `gm_RunRoundUpdate:21` |
 
 ## Events
 
@@ -67,5 +67,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The same bit is set by ai_CalcMeisterBank.c:179, ai_MeisterCollectTrans.c:185, 218 and 274, ai_RequestAusbauUpgrade.c:62 and gm_TryAutoUpgradeBuildingSlots.c:138, and tested by ai_CalcMeisterBank.c:49, ai_MeisterCollectTrans.c:157, 189 and 246, ai_RequestAusbauUpgrade.c:27 and gm_TryAutoUpgradeBuildingSlots.c:61. ai_ManageMeisterWorkers.c:140 and ai_TryHireWorker.c:56 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
+- The same bit is set by ai_CalcMeisterBank:144, ai_MeisterCollectTrans:142,175,231, ai_RequestAusbauUpgrade:43 and gm_TryAutoUpgradeBuildingSlots:94, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:114,146,203, ai_RequestAusbauUpgrade:8 and gm_TryAutoUpgradeBuildingSlots:17. ai_ManageMeisterWorkers:93 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.
 - gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round.

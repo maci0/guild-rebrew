@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 748 506" width="748" height="506" role="img" aria-labelledby="t d" data-machine="voice-stop-all-fade" data-body="0 74 748 432">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 748 506" width="748" height="506" role="img" aria-labelledby="t d" data-machine="voice-stop-all-fade" data-key="84c055738960" data-body="0 74 748 432">
 <title id="t">Stop all voices with fade</title><desc id="d">sb_StopAllVoices(duration) with a nonzero duration switches sb_UpdateVoices into a global mode. In that mode the normal per voice handling is skipped. Every playing voice is stopped once the duration has passed, and the mode ends on the first update that finds no playing voice.</desc>
 <style>
 .fa-bg{fill:#0a1130}

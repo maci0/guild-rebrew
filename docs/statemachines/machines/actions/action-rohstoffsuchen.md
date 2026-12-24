@@ -55,8 +55,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `workers_at_start == 0` | Freed | None of the four actor ids resolves: the record is freed. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_StartRohstoffsuchen.c:40` |
-| 1 | Created | start | `workers_at_start > 0` | 0 Searching | Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_QueryEntities(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later. | `time_left = 0x168`<br>`acc = 0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `he_AssignActionSlot` `gm_AddTime` | `he_StartRohstoffsuchen.c:47` |
+| 0 | Created | start | `workers_at_start == 0` | Freed | None of the four actor ids resolves: the record is freed. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_StartRohstoffsuchen:23` |
+| 1 | Created | start | `workers_at_start > 0` | 0 Searching | Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_QueryEntities(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later. | `time_left = 0x168`<br>`acc = 0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `he_AssignActionSlot` `gm_AddTime` | `he_StartRohstoffsuchen:30` |
 | 2 | 0 Searching | tick | `closed` | 0 Searching | Outside opening hours: pushes the time at +0x52 on by 5 minutes and returns. |  | `gm_GetSeason` `gm_AddTime` | `0x0057993b` |
 | 3 | 0 Searching | tick | `!record_valid` | Freed | House or owner is unset: frees the record without payout and without releasing the actor slots. |  | `he_FreeAction` | `0x00579812` |
 | 4 | 0 Searching | tick | `workers == 0` | -1 Finishing | None of the searching workers exists any more, so the search ends without a yield. The function writes -1. |  |  | `0x00579876` |
@@ -109,6 +109,6 @@ stateDiagram-v2
 
 - The run transitions were read from the GOLDTL disassembly; the GOLDDETL function is at 0x0055f600. Its control flow agrees with the C body.
 - The yield is a float in the game. The simulator keeps it as an integer scaled by 6000 (minutes times percent).
-- The return value of gm_eval_SlotVoll (RELOC, GOLDTL 0x0050e000) is used as the delivered amount (he_RunRohstoffsuchen.c:166-175). It is the part of the yield that fits: min(yield, slot capacity - held) when the store already has an entry for the item, 0 when it has none and all its stack slots are used, else min(slot capacity, yield). A partial delivery therefore happens when the entry is nearly full; the rest of the yield is lost. The simulator models only room (full yield) or no room (0).
+- The return value of gm_eval_SlotVoll (RELOC, GOLDTL 0x0050e000) is used as the delivered amount (he_RunRohstoffsuchen:117-126). It is the part of the yield that fits: min(yield, slot capacity - held) when the store already has an entry for the item, 0 when it has none and all its stack slots are used, else min(slot capacity, yield). A partial delivery therefore happens when the entry is nearly full; the rest of the yield is lost. The simulator models only room (full yield) or no room (0).
 - The code that writes -2 into action_state is outside these functions; the cancel event stands for it. A -1 written from outside is handled like the internal -1.
 - The run handler he_RunRohstoffsuchen: GOLD 0x00571300, GOLDDE 0x00571000, GOLDTL 0x005797a0 and GOLDDETL 0x0055f600.

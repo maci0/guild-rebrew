@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 843 706" width="843" height="706" role="img" aria-labelledby="t d" data-machine="ui-d2-save-game-dialog" data-body="0 74 843 632">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 843 706" width="843" height="706" role="img" aria-labelledby="t d" data-machine="ui-d2-save-game-dialog" data-key="7028f6aa6fba" data-body="0 74 843 632">
 <title id="t">Save game dialog</title><desc id="d">Modal save game dialog. A left click on one of the save slots 2 to 15 opens an inline name editor. A confirmed name leads to an overwrite question when the slot file exists, then to ls_SaveGame, which closes the dialog. A right click closes without saving.</desc>
 <style>
 .fa-bg{fill:#0a1130}

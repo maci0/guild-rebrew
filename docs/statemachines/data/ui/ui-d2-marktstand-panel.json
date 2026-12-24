@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenMarktstandPanel",
-      "file": "src/Develop/Units/d2.v1/d2_OpenMarktstandPanel.c",
       "module": "GOLDTL",
       "va": "0x005a3a40",
       "status": "RELOC",
@@ -81,7 +80,7 @@
         "gm_QueryEntities"
       ],
       "doc": "The player clicked a stall. Any selected building or person is deselected first.",
-      "src": "d2_OpenMarktstandPanel.c:18"
+      "src": "d2_OpenMarktstandPanel:3"
     },
     {
       "from": "lookup",
@@ -92,7 +91,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The market has no stall of this type. Nothing opens and the info panel comes back.",
-      "src": "d2_OpenMarktstandPanel.c:34"
+      "src": "d2_OpenMarktstandPanel:19"
     },
     {
       "from": "lookup",
@@ -102,7 +101,7 @@
         "d2_RunTradeInventoryPanel"
       ],
       "doc": "The stall exists. The tutorial is told that a stall was opened (input 0x17) and the trade panel starts.",
-      "src": "d2_OpenMarktstandPanel.c:28"
+      "src": "d2_OpenMarktstandPanel:13"
     },
     {
       "from": "trading",
@@ -113,7 +112,7 @@
         "d2_RunTradeInventoryPanel"
       ],
       "doc": "The trade panel returned but the stall is still selected, for example after a refresh. The panel is opened again.",
-      "src": "d2_OpenMarktstandPanel.c:31"
+      "src": "d2_OpenMarktstandPanel:16"
     },
     {
       "from": "trading",
@@ -124,7 +123,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player closed the panel, which cleared the selection. The tutorial is told (inputs 0x18 and 0x17) and the info panel comes back.",
-      "src": "d2_OpenMarktstandPanel.c:34"
+      "src": "d2_OpenMarktstandPanel:19"
     }
   ]
 }

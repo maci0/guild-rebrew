@@ -8,7 +8,6 @@
   "summary": "The right and the middle button share one pattern in io_UpdateMouseClickState. An update while the button is down that finds the press older than 15 ticks or the cursor more than 3 pixels away sets a drag latch. For the right button a release without the latch passes through as a right click and a release after a drag is swallowed. The states use the right button fields.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c",
       "function": "io_UpdateMouseClickState",
       "module": "GOLDTL",
       "va": "0x00411b80",
@@ -98,7 +97,7 @@
         "released = 0"
       ],
       "doc": "The press point and time are remembered.",
-      "src": "io_UpdateMouseClickState.c:94"
+      "src": "io_UpdateMouseClickState:59"
     },
     {
       "from": "pressed",
@@ -110,14 +109,14 @@
         "t0 = 0"
       ],
       "doc": "Held too long or moved: this is a drag, not a click.",
-      "src": "io_UpdateMouseClickState.c:101"
+      "src": "io_UpdateMouseClickState:66"
     },
     {
       "from": "pressed",
       "to": "pressed",
       "event": "tick",
       "doc": "Still within the click limits.",
-      "src": "io_UpdateMouseClickState.c:98"
+      "src": "io_UpdateMouseClickState:63"
     },
     {
       "from": "pressed",
@@ -128,14 +127,14 @@
         "t0 = 0"
       ],
       "doc": "Without the drag latch the release is reported as a right click. Time and distance are not checked on the release itself (the held flag is already clear), so only an earlier update while the button was down can turn a press into a drag.",
-      "src": "io_UpdateMouseClickState.c:118"
+      "src": "io_UpdateMouseClickState:83"
     },
     {
       "from": "dragging",
       "to": "dragging",
       "event": "tick",
       "doc": "The player still holds the button; the drag goes on.",
-      "src": "io_UpdateMouseClickState.c:98"
+      "src": "io_UpdateMouseClickState:63"
     },
     {
       "from": "dragging",
@@ -147,7 +146,7 @@
         "t0 = 0"
       ],
       "doc": "The drag ends. The release is swallowed, and the left held and left drag fields are cleared with it.",
-      "src": "io_UpdateMouseClickState.c:113"
+      "src": "io_UpdateMouseClickState:78"
     }
   ],
   "notes": [

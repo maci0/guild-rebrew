@@ -52,13 +52,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Object alive | dispose | `is_null` | Object alive | A null pointer is ignored, which lets callers dispose optional objects without checking. |  |  | `d3_DisposeObject.c:134` |
-| 1 | Object alive | dispose |  | Owning universe selected | A foreign universe formats 'd3_DisposeObject(): invalid universe by object %s', computes the slot index from the pointer and selects it quietly. | `switched = foreign_universe` | `d3_SelectSceneContext` | `d3_DisposeObject.c:140` |
-| 2 | Owning universe selected | step |  | Own dispose callback run | The object's owner (for example a building binding) is told the object is going away, and its extension block is freed. |  | `m_FreeTracked` | `d3_DisposeObject.c:145` |
-| 3 | Own dispose callback run | step |  | Effects and animation dropped | Every mesh object in the universe render list whose owner (+0x2e4) is this object is freed. The track animation is freed when has_track is set. |  | `d3_FreeMeshObject` `d3_FreeObjectAnimation` | `d3_DisposeObject.c:155` |
-| 4 | Effects and animation dropped | step |  | Removed from lists and aux slots | List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed. |  | `d3_RemoveObjectFromList` `d3_VisitSceneObjects` `d3_CleanupObjectAuxSlots` `m_FreeTracked` | `d3_DisposeObject.c:164` |
-| 5 | Removed from lists and aux slots | step |  | Children and siblings disposed | Recursive calls for the child (has_child) and for the next sibling (has_free_sibling). |  | `d3_DisposeObject` | `d3_DisposeObject.c:177` |
-| 6 | Children and siblings disposed | step |  | Memory freed | The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe. | `switched = 0` | `d3snd_StopSourceVoiceSafe` `d3_CleanupObjectDrawData` `m_FreeTracked` `d3_SelectSceneContext` | `d3_DisposeObject.c:183` |
+| 0 | Object alive | dispose | `is_null` | Object alive | A null pointer is ignored, which lets callers dispose optional objects without checking. |  |  | `d3_DisposeObject:10` |
+| 1 | Object alive | dispose |  | Owning universe selected | A foreign universe formats 'd3_DisposeObject(): invalid universe by object %s', computes the slot index from the pointer and selects it quietly. | `switched = foreign_universe` | `d3_SelectSceneContext` | `d3_DisposeObject:16` |
+| 2 | Owning universe selected | step |  | Own dispose callback run | The object's owner (for example a building binding) is told the object is going away, and its extension block is freed. |  | `m_FreeTracked` | `d3_DisposeObject:21` |
+| 3 | Own dispose callback run | step |  | Effects and animation dropped | Every mesh object in the universe render list whose owner (+0x2e4) is this object is freed. The track animation is freed when has_track is set. |  | `d3_FreeMeshObject` `d3_FreeObjectAnimation` | `d3_DisposeObject:31` |
+| 4 | Effects and animation dropped | step |  | Removed from lists and aux slots | List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed. |  | `d3_RemoveObjectFromList` `d3_VisitSceneObjects` `d3_CleanupObjectAuxSlots` `m_FreeTracked` | `d3_DisposeObject:40` |
+| 5 | Removed from lists and aux slots | step |  | Children and siblings disposed | Recursive calls for the child (has_child) and for the next sibling (has_free_sibling). |  | `d3_DisposeObject` | `d3_DisposeObject:53` |
+| 6 | Children and siblings disposed | step |  | Memory freed | The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe. | `switched = 0` | `d3snd_StopSourceVoiceSafe` `d3_CleanupObjectDrawData` `m_FreeTracked` `d3_SelectSceneContext` | `d3_DisposeObject:59` |
 
 ## Events
 
@@ -90,5 +90,5 @@ stateDiagram-v2
 ## Notes
 
 - GOLD (0x0043c7a0) differs: slot stride 0x3e0, effects are freed with d3_FreeMeshObject by owner at +0x2e0, the global slot at 0xfb9900 is cleared when it names the object, the +0x960 and +0x964 blocks of the +0x1ec extension are freed, and light nodes are freed (scene kind 6, or kind 5 whose name starts with 'r', plus a visit of mask 0x87) before the kind 8 visit.
-- d3_CleanupObjectDrawData releases every draw part and part 3: every client calls d3_ReleaseObjectResources (d3_object.c:262-266).
+- d3_CleanupObjectDrawData releases every draw part and part 3: every client calls d3_ReleaseObjectResources (d3_CleanupObjectDrawData:5-9).
 - GOLD d3_ReleaseObjectResources resets transparency when alpha (+0x190) is below 0xff or bit 1 of +0x192 is set, frees the two tracked buffers, releases each material reference and the list, calls the model's release callback at +0x1e8 and releases up to three animations at +0x84 with stride 0x7c.

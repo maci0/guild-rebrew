@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 834" width="1030" height="834" role="img" aria-labelledby="t d" data-machine="ls-send-game" data-body="0 74 1030 760">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 834" width="1030" height="834" role="img" aria-labelledby="t d" data-machine="ls-send-game" data-key="150572faf12f" data-body="0 74 1030 760">
 <title id="t">ls_SendGame: host uploads the savegame</title><desc id="d">The host client reads a savegame file into memory, announces its size rounded up to the next multiple of 128 and queues it in 128 byte chunks for the server, pumping the command queue between chunks. It returns when the client packet queue is empty.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 857 710" width="857" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-stadt-statistik-dialog" data-body="0 74 857 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 857 710" width="857" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-stadt-statistik-dialog" data-key="b670b1164063" data-body="0 74 857 636">
 <title id="t">Stadt statistik dialog</title><desc id="d">Modal city statistics panel with five history chart series. The persistent word d2_CityStatsSeriesMask holds one bit per series. Any button action rebuilds the mask from the five check boxes and redraws the charts. A right click closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

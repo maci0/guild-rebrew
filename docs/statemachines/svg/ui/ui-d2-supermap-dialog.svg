@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 336" width="497" height="336" role="img" aria-labelledby="t d" data-machine="ui-d2-supermap-dialog" data-body="0 74 497 262">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 336" width="497" height="336" role="img" aria-labelledby="t d" data-machine="ui-d2-supermap-dialog" data-key="2ec0bcfb6da1" data-body="0 74 497 262">
 <title id="t">Supermap debug view</title><desc id="d">Developer view that plots the terrain grid of a map as a grey image with coloured cell types and two white marker points. The game clock and character updates are frozen while it is open.</desc>
 <style>
 .fa-bg{fill:#0a1130}

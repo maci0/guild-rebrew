@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 307" width="615" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-studium" data-body="0 74 615 233">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 307" width="615" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-studium" data-key="35c9b921c3ce" data-body="0 74 615 233">
 <title id="t">Run: Studium (university study)</title><desc id="d">Executes method 0x3b: a person is sent to study. Message kind 0x5f carries the payer, the stat to raise, the goal stat and the tuition. Bit 0x10000 of f_1c8 is set on the looked up entity.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,14 +9,12 @@
   "stateVar": "surface->refs (+0x48)",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_AppendShapeNode.c",
       "function": "d2_AppendShapeNode",
       "module": "GOLDTL",
       "va": "0x0047ac20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ReleaseSurfaceGroup.c",
       "function": "d2_ReleaseSurfaceGroup",
       "module": "GOLDTL",
       "va": "0x0047ac60",
@@ -79,7 +77,7 @@
       "actions": [
         "refs++"
       ],
-      "src": "d2_AppendShapeNode.c:28",
+      "src": "d2_AppendShapeNode:7",
       "doc": "The first node using the surface joins a bank."
     },
     {
@@ -89,7 +87,7 @@
       "actions": [
         "refs++"
       ],
-      "src": "d2_AppendShapeNode.c:28",
+      "src": "d2_AppendShapeNode:7",
       "doc": "Another node shares the surface."
     },
     {
@@ -100,7 +98,7 @@
       "actions": [
         "refs--"
       ],
-      "src": "d2_ReleaseSurfaceGroup.c:30",
+      "src": "d2_ReleaseSurfaceGroup:6",
       "doc": "One of several nodes goes away; the surface stays."
     },
     {
@@ -115,7 +113,7 @@
       "calls": [
         "d2_ReleaseSurface"
       ],
-      "src": "d2_ReleaseSurfaceGroup.c:31",
+      "src": "d2_ReleaseSurfaceGroup:7",
       "doc": "The last node goes away, so the texture surface is released and taken off the memory and surface totals."
     },
     {
@@ -129,7 +127,7 @@
       "calls": [
         "d2_ReleaseSurface"
       ],
-      "src": "d2_ReleaseSurfaceGroup.c:31",
+      "src": "d2_ReleaseSurfaceGroup:7",
       "doc": "A surface group that never joined a bank is freed: the count drops below 1 at once and the surface is released. The HUD bars (d2_DestroyAllHudPanels) and the city map preview (d2_LoadCityMapImage, d2_ClearPreviewTexture) are freed this way."
     }
   ],

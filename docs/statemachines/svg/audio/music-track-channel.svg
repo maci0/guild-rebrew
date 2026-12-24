@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175 1042" width="1175" height="1042" role="img" aria-labelledby="t d" data-machine="music-track-channel" data-body="0 74 1175 968">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175 1042" width="1175" height="1042" role="img" aria-labelledby="t d" data-machine="music-track-channel" data-key="73e97b6b79df" data-body="0 74 1175 968">
 <title id="t">Music track channel (msx_Tracks slot)</title><desc id="d">One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_UpdateTracks.</desc>
 <style>
 .fa-bg{fill:#0a1130}

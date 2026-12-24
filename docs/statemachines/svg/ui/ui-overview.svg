@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 736" width="1450" height="736" role="img" aria-labelledby="t d" data-machine="ui-overview" data-body="0 74 1450 662">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 736" width="1450" height="736" role="img" aria-labelledby="t d" data-machine="ui-overview" data-key="3c2927c41c76" data-body="0 74 1450 662">
 <title id="t">User interface overview</title><desc id="d">Everything the player sees and clicks: the town and building views, room menus, dialogs, books, the tutorial, the widgets and the drawing code below them.</desc>
 <style>
 .fa-bg{fill:#0a1130}

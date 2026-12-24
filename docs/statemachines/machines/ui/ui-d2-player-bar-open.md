@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No player bar | open | `load_ok` | Player bar shown | The bar is loaded in the size for the screen resolution. The info panel is hidden, all 32 worker slots are emptied and selection marks of grouped entities are cleared. | `info_panel_hidden = info_panel_open` | `d2_LoadForm` `d2_GetWindowListItem` `d2_SetFormVisibility` `d2_AddWindowImage` | `d2_InitPlayerBar.c:52` |
-| 1 | No player bar | open |  | No player bar | The form could not be loaded. The filter is stored and control fields are written through the invalid id before the test, but the info panel stays and no slot is touched. |  |  | `d2_InitPlayerBar.c:69` |
-| 2 | Player bar shown | open |  | Player bar shown | The bar is already on screen, so the call does nothing. The filter is not changed. |  |  | `d2_InitPlayerBar.c:49` |
+| 0 | No player bar | open | `load_ok` | Player bar shown | The bar is loaded in the size for the screen resolution. The info panel is hidden, all 32 worker slots are emptied and selection marks of grouped entities are cleared. | `info_panel_hidden = info_panel_open` | `d2_LoadForm` `d2_GetWindowListItem` `d2_SetFormVisibility` `d2_AddWindowImage` | `d2_InitPlayerBar:10` |
+| 1 | No player bar | open |  | No player bar | The form could not be loaded. The filter is stored and control fields are written through the invalid id before the test, but the info panel stays and no slot is touched. |  |  | `d2_InitPlayerBar:27` |
+| 2 | Player bar shown | open |  | Player bar shown | The bar is already on screen, so the call does nothing. The filter is not changed. |  |  | `d2_InitPlayerBar:7` |
 
 ## Events
 
@@ -64,5 +64,5 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_InitPlayerBar.c holds one body for all four clients: GOLD 0x00525260, GOLDDE 0x00525220, GOLDTL 0x0052a0c0 and GOLDDETL 0x005132d0. ui-d2-player-bar-form models it together with d2_RestoreHudAfterDialog.
+- d2_InitPlayerBar holds one body for all four clients: GOLD 0x00525260, GOLDDE 0x00525220, GOLDTL 0x0052a0c0 and GOLDDETL 0x005132d0. ui-d2-player-bar-form models it together with d2_RestoreHudAfterDialog.
 - Closing the bar is done by d2_RestoreHudAfterDialog, which is not part of this file.

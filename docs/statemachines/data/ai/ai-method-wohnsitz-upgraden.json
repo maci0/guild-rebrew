@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartWohnsitzUpgraden",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartWohnsitzUpgraden.c",
       "module": "GOLDTL",
       "va": "0x00498570",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunWohnsitzUpgraden",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunWohnsitzUpgraden.c",
       "module": "GOLDTL",
       "va": "0x00498660",
       "status": "EXACT",
@@ -146,7 +144,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:24",
+      "src": "ai_StartWohnsitzUpgraden:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -156,7 +154,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:24",
+      "src": "ai_StartWohnsitzUpgraden:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -166,7 +164,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:24",
+      "src": "ai_StartWohnsitzUpgraden:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -174,13 +172,13 @@
       "to": "rejected",
       "guard": "kind3 || !has_home || out1_type != 0",
       "returns": "0",
-      "src": "ai_StartWohnsitzUpgraden.c:31",
+      "src": "ai_StartWohnsitzUpgraden:8",
       "doc": "The actor is of kind 3, has no residence, or the caller preset a request, so the method is refused."
     },
     {
       "from": "c-pre",
       "to": "c-upgrade",
-      "src": "ai_StartWohnsitzUpgraden.c:31",
+      "src": "ai_StartWohnsitzUpgraden:8",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -191,7 +189,7 @@
         "ai_FindMissingBuildingUpgrade"
       ],
       "returns": "0",
-      "src": "ai_StartWohnsitzUpgraden.c:33",
+      "src": "ai_StartWohnsitzUpgraden:10",
       "doc": "The residence lacks nothing the search looks for, so there is nothing to buy."
     },
     {
@@ -200,7 +198,7 @@
       "calls": [
         "ai_FindMissingBuildingUpgrade"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:34",
+      "src": "ai_StartWohnsitzUpgraden:11",
       "doc": "Something is missing. A purchase request for it is built."
     },
     {
@@ -210,7 +208,7 @@
       "actions": [
         "target_type = 1"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:38",
+      "src": "ai_StartWohnsitzUpgraden:15",
       "doc": "The item belongs into a known container (room) of the residence, so the request names that container."
     },
     {
@@ -219,7 +217,7 @@
       "actions": [
         "target_type = 4"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:42",
+      "src": "ai_StartWohnsitzUpgraden:19",
       "doc": "The missing item has no container (-1), so the request names the home building itself (record type 4)."
     },
     {
@@ -233,7 +231,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The missing piece for the residence will be bought by the method that answered the request. The order records are out1 = b and out2 = a.",
-      "src": "ai_StartWohnsitzUpgraden.c:47"
+      "src": "ai_StartWohnsitzUpgraden:24"
     },
     {
       "from": "c-sub",
@@ -242,13 +240,13 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartWohnsitzUpgraden.c:54",
+      "src": "ai_StartWohnsitzUpgraden:31",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     }
   ],
   "notes": [
     "ai_RunWohnsitzUpgraden (GOLDTL 0x00498660, 3 bytes) returns 0, so method 0x12 itself never executes. Only the sub-method id returned by ai_SelectBestMethod is stored and run.",
-    "The condition (y || out1->type == 0) at line 29 is implied by the later out1->type == 0 test.",
-    "ai_StartWohnsitzUpgraden.c also binds GOLD."
+    "The condition (y || out1->type == 0) at ai_StartWohnsitzUpgraden:8 is implied by the later out1->type == 0 test.",
+    "ai_StartWohnsitzUpgraden also binds GOLD."
   ]
 }

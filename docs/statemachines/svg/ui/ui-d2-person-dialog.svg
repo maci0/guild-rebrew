@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 573 710" width="573" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-person-dialog" data-body="0 74 573 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 573 710" width="573" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-person-dialog" data-key="e07724f18d48" data-body="0 74 573 636">
 <title id="t">Person tooltip dialog</title><desc id="d">Modal read only person sheet (form ToolTip\ToolTip_Personen). It is skipped for entity_state 10 or above. All text, the status tile and five skill bars are built once, then the loop only waits for a right click.</desc>
 <style>
 .fa-bg{fill:#0a1130}

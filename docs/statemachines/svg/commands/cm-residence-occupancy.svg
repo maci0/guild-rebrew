@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 542 354" width="542" height="354" role="img" aria-labelledby="t d" data-machine="cm-residence-occupancy" data-body="0 74 542 280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 542 354" width="542" height="354" role="img" aria-labelledby="t d" data-machine="cm-residence-occupancy" data-key="24e2c7c65fe4" data-body="0 74 542 280">
 <title id="t">Residence occupant counter (command 0x39)</title><desc id="d">Command 0x39 moves a character into a building as its Wohnsitz (residence). Buildings whose type class is 1 count their residents in byte +0x65 and refuse a move when the count has reached the type's limit.</desc>
 <style>
 .fa-bg{fill:#0a1130}

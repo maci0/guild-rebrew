@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 719 520" width="719" height="520" role="img" aria-labelledby="t d" data-machine="d3-daylight-phase" data-body="0 74 719 446">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 719 520" width="719" height="520" role="img" aria-labelledby="t d" data-machine="d3-daylight-phase" data-key="53fc8c9fa831" data-body="0 74 719 446">
 <title id="t">Daylight phase and scene lighting</title><desc id="d">d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. Small changes are skipped to save work, and during a lightning flash the normal lighting is frozen so the flash is not overwritten.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -38,11 +38,12 @@ def test_scoped_pool_head_extents() -> None:
     # char[4] pool heads (one pointer) in data rows; allocator call sites
     # pass the array decay / &head. Ambient allocation: 0x2480 = 32 * 0x124.
     assert 0x2480 == 32 * 0x124
-    hp = _read(ROOT / "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c")
-    assert "HP_PROD_LOOKUP_ENTRY hp_SpecialProdEntries[]" in hp
+    hp = _read(ROOT / "src/Develop/DieGildeAddOn/windows/hp.c")
+    # GM_RECIPE_ENTRY is 0x15 bytes (3 entries = 63-byte data rows).
+    assert "const GM_RECIPE_ENTRY hp_SpecialProdEntries[3]" in hp
     assert "gm_RecipeTable[37]" in hp
-    # HP_PROD_LOOKUP_ENTRY is 0x15 bytes (3 entries = 63-byte data rows).
-    assert re.search(r"char rest\[0x14\]", hp)
+    types = _read(ROOT / "src/Develop/client_types.h")
+    assert re.search(r"unsigned char k;\s+unsigned short ids\[10\];\s+\} GM_RECIPE_ENTRY;", types)
     snow = _read(ROOT / "src/Develop/Units/d3_tools/d3_tools.c")
     assert 0x18 + 0x70 - 0x18 == 0x70  # flake stride region used by loop
     assert "3.051851e-5f" in snow

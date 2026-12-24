@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 467 682" width="467" height="682" role="img" aria-labelledby="t d" data-machine="action-neue-vorkommen-suchen" data-body="0 74 467 608">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 467 682" width="467" height="682" role="img" aria-labelledby="t d" data-machine="action-neue-vorkommen-suchen" data-key="2a620f0df2ab" data-body="0 74 467 608">
 <title id="t">Neue Vorkommen suchen (new deposit found) message</title><desc id="d">Action kind 0xa. Shows the popup Misc\EventMessagebox with a placeholder text (&quot;HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!&quot;), passing the integer (+0xac) * 2 + 0x9a8 for %s, and waits for the dismiss button.</desc>
 <style>
 .fa-bg{fill:#0a1130}

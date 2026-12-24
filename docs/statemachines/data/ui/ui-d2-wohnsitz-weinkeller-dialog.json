@@ -8,7 +8,6 @@
   "summary": "Dialog locations\\wohnsitz\\weinkeller (wine cellar of the Wohnsitz, the player's residence). Confirming ends the life of the player character: gm_ApplyEntityHealthDelta takes 2000 health, more than anyone has, and the death action 0x72 follows. It is only offered when gm_CountChildren allows it, otherwise a message explains why not. The texts (_SELBSTMORD_*) present it as jumping out of the window to play on with a child.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowWeinkellerDialog.c",
       "function": "d2_ShowWeinkellerDialog",
       "module": "GOLDTL",
       "va": "0x005a06a0",
@@ -72,7 +71,7 @@
         "io_AppendText"
       ],
       "doc": "The form is loaded and filled.",
-      "src": "d2_ShowWeinkellerDialog.c:32"
+      "src": "d2_ShowWeinkellerDialog:9"
     },
     {
       "from": "open",
@@ -84,7 +83,7 @@
         "gm_ApplyEntityHealthDelta"
       ],
       "doc": "The player character loses 2000 health and dies: the result is not above zero, so the death action 0x72 (HE_KILL_PLAYER) is created. The dialog itself stays open.",
-      "src": "d2_ShowWeinkellerDialog.c:48"
+      "src": "d2_ShowWeinkellerDialog:25"
     },
     {
       "from": "open",
@@ -96,7 +95,7 @@
         "d2_DestroyForm"
       ],
       "doc": "Not allowed: a message box shows text 0x42d3 when the count is nonzero or 0x42d2 when it is zero, then the dialog closes.",
-      "src": "d2_ShowWeinkellerDialog.c:51"
+      "src": "d2_ShowWeinkellerDialog:28"
     },
     {
       "from": "open",
@@ -106,7 +105,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player leaves the wine cellar dialog.",
-      "src": "d2_ShowWeinkellerDialog.c:39"
+      "src": "d2_ShowWeinkellerDialog:16"
     }
   ],
   "notes": [

@@ -8,63 +8,54 @@
   "summary": "Scripted scenes that take over the screen: fights, court, council, duels and the test scene.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunAuction.c",
       "function": "cut_RunAuction",
       "module": "GOLDTL",
       "va": "0x004e33a0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c",
       "function": "cut_RunPleiteCutscene",
       "module": "GOLDTL",
       "va": "0x004e3020",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatCutscene.c",
       "function": "cut_RunCombatCutscene",
       "module": "GOLDTL",
       "va": "0x004d77e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunProzess.c",
       "function": "cut_RunProzess",
       "module": "GOLDTL",
       "va": "0x004dcf50",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCutscenes.c",
       "function": "cut_UpdateCutscenes",
       "module": "GOLDTL",
       "va": "0x004e6650",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c",
       "function": "cut_PlayDeathCutscene",
       "module": "GOLDTL",
       "va": "0x004e2b70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_MainDuell.c",
       "function": "cut_MainDuell",
       "module": "GOLDTL",
       "va": "0x004e0620",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c",
       "function": "cut_PlayHinrichtung",
       "module": "GOLDTL",
       "va": "0x004e1b00",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c",
       "function": "cut_RunTobyCutscene",
       "module": "GOLDTL",
       "va": "0x004e1920",

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunBeatupDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBeatupDialog.c",
       "module": "GOLDTL",
       "va": "0x005bf9e0",
       "status": "RELOC",
@@ -139,7 +138,7 @@
         "gm_CheckPrivilege"
       ],
       "doc": "The player chose to have a person beaten up. The price is worked out from the player's wealth.",
-      "src": "d2_RunBeatupDialog.c:57"
+      "src": "d2_RunBeatupDialog:22"
     },
     {
       "from": "check",
@@ -152,14 +151,14 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player already ordered a beating of this person. Message 0x170a says so and nothing starts.",
-      "src": "d2_RunBeatupDialog.c:64"
+      "src": "d2_RunBeatupDialog:29"
     },
     {
       "from": "check",
       "to": "closed",
       "guard": "!stock_ok",
       "doc": "The player cannot afford the price. The stock check shows its own message.",
-      "src": "d2_RunBeatupDialog.c:71"
+      "src": "d2_RunBeatupDialog:36"
     },
     {
       "from": "check",
@@ -172,7 +171,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "An action 0x4b, HE_FURCHT_EINFLOESSEN (instill fear), runs with the target as its first party and the player as its second. Message 0x170b is shown and nothing starts.",
-      "src": "d2_RunBeatupDialog.c:78"
+      "src": "d2_RunBeatupDialog:43"
     },
     {
       "from": "check",
@@ -185,7 +184,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "An action 0x2e, HE_DROHEN (threaten), runs with the player as its first party and the target as its second. Message 0x170c is shown and nothing starts.",
-      "src": "d2_RunBeatupDialog.c:83"
+      "src": "d2_RunBeatupDialog:48"
     },
     {
       "from": "check",
@@ -198,7 +197,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player already runs a Heimsuchung (haunting, action 0x88) against the target. Message 0x409f is shown and nothing starts.",
-      "src": "d2_RunBeatupDialog.c:88"
+      "src": "d2_RunBeatupDialog:53"
     },
     {
       "from": "check",
@@ -209,7 +208,7 @@
         "d2_DrawLawCandidateStatus"
       ],
       "doc": "All checks pass. The scroll appears with the target's status and the price.",
-      "src": "d2_RunBeatupDialog.c:93"
+      "src": "d2_RunBeatupDialog:58"
     },
     {
       "from": "open",
@@ -219,7 +218,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the scroll without ordering.",
-      "src": "d2_RunBeatupDialog.c:112"
+      "src": "d2_RunBeatupDialog:77"
     },
     {
       "from": "open",
@@ -229,7 +228,7 @@
         "close_requested = 1"
       ],
       "doc": "The player declines. Nothing is ordered and the scroll closes.",
-      "src": "d2_RunBeatupDialog.c:112"
+      "src": "d2_RunBeatupDialog:77"
     },
     {
       "from": "open",
@@ -248,7 +247,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player orders the beating. gm_SelectRandomEntityCandidate picks one building at random from the target's home building, the building the target is in, and up to 16 randomly found buildings of 20 building types; its id goes into the action at +0x58. The action (type 0x1a, player, visited building, target at +0x60, price at +0x84) is sent and message 0x1709 confirms it.",
-      "src": "d2_RunBeatupDialog.c:120"
+      "src": "d2_RunBeatupDialog:85"
     },
     {
       "from": "open",
@@ -258,7 +257,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The scroll is removed. The caller learns from the result whether a beating was ordered.",
-      "src": "d2_RunBeatupDialog.c:111"
+      "src": "d2_RunBeatupDialog:76"
     }
   ]
 }

@@ -10,28 +10,24 @@
   "sources": [
     {
       "function": "d2_CreateWindow",
-      "file": "src/Develop/Units/d2.v1/d2_CreateWindow.c",
       "module": "GOLDTL",
       "va": "0x0046e940",
       "basis": "native"
     },
     {
       "function": "d2_CloseWindow",
-      "file": "src/Develop/Units/d2.v1/d2_CloseWindow.c",
       "module": "GOLDTL",
       "va": "0x0046f280",
       "basis": "source"
     },
     {
       "function": "d2_CloseAllWindows",
-      "file": "src/Develop/Units/d2.v1/d2_CloseAllWindows.c",
       "module": "GOLDTL",
       "va": "0x0046f490",
       "basis": "source"
     },
     {
       "function": "d2_DestroyElement",
-      "file": "src/Develop/Units/d2.v1/d2_DestroyElement.c",
       "module": "GOLD",
       "va": "0x0046e700",
       "basis": "source"
@@ -123,7 +119,7 @@
         "open_counter = open_counter >= 0x60 ? 1 : open_counter + 1"
       ],
       "doc": "Some dialog or HUD part asks for a new window. A running counter of created windows is advanced.",
-      "src": "d2_CreateWindow.c:252"
+      "src": "d2_CreateWindow:10"
     },
     {
       "from": "alloc",
@@ -133,7 +129,7 @@
         "ret = -1"
       ],
       "doc": "All 96 window records are taken. The caller gets -1 and no window appears.",
-      "src": "d2_CreateWindow.c:262"
+      "src": "d2_CreateWindow:20"
     },
     {
       "from": "alloc",
@@ -173,8 +169,8 @@
         "d2_DestroyElement",
         "d2_DestroyWindow"
       ],
-      "doc": "The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement.c:200 calls d2_DestroyWindow; GOLD d2_DestroyElement.c:77 calls d2_DestroyElementWindow).",
-      "src": "d2_CloseWindow.c:33"
+      "doc": "The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement:25 calls d2_DestroyWindow; GOLD GOLD.d2_DestroyElement:26 calls d2_DestroyElementWindow).",
+      "src": "d2_CloseWindow:6"
     },
     {
       "from": "free",
@@ -184,7 +180,7 @@
         "ret = 0"
       ],
       "doc": "Closing a window that is not in use does nothing and reports 0.",
-      "src": "d2_CloseWindow.c:37"
+      "src": "d2_CloseWindow:10"
     },
     {
       "from": "open",
@@ -194,14 +190,14 @@
         "d2_CloseWindow"
       ],
       "doc": "Every used record is closed in index order, for example when a whole screen is torn down.",
-      "src": "d2_CloseAllWindows.c:14"
+      "src": "d2_CloseAllWindows:8"
     },
     {
       "from": "free",
       "to": "free",
       "event": "close-all",
       "doc": "All windows are being closed and this record is not in use, so it is skipped.",
-      "src": "d2_CloseAllWindows.c:13"
+      "src": "d2_CloseAllWindows:7"
     }
   ],
   "notes": [

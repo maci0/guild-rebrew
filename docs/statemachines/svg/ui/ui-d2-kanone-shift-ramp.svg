@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 590" width="640" height="590" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-shift-ramp" data-body="0 74 640 516">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 590" width="640" height="590" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-shift-ramp" data-key="3a9b73f20863" data-body="0 74 640 516">
 <title id="t">Kanone view pull-back key ramp</title><desc id="d">Ramp value at +0x20 of the Kanone (cannon) state. It rises while the O key (scan code 0x18, global d2_KanoneShiftSpeedKey) is down and falls twice as fast when it is up. The ramp pulls the aim camera back, and the fire button of the cannon dialog is only enabled while the value is at most 0.01.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1675 808" width="1675" height="808" role="img" aria-labelledby="t d" data-machine="app-game-speed-hotkeys" data-body="0 74 1675 734">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1675 808" width="1675" height="808" role="img" aria-labelledby="t d" data-machine="app-game-speed-hotkeys" data-key="0f8f55249da4" data-body="0 74 1675 734">
 <title id="t">Game speed level keys (main_HandleHotkeyAction)</title><desc id="d">Numpad plus (0x4e) and minus (0x4a) change the game speed. In a local game the level derived from io_OptGameSpeed (steps of 40, levels 0 to 4) moves by one and the settings are applied. A network host only sends the speed command; a network guest gets a status banner.</desc>
 <style>
 .fa-bg{fill:#0a1130}

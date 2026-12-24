@@ -1,403 +1,403 @@
 [
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kerker-zelle-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKerkermeisterBribeDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kerkermeister-bribe-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKerkermeisterMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kerkermeister-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKerkerplanDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kerkerplan-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKircheAltarMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kirche-altar-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKircheMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kirche-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKircheSpendenDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kirche-spenden-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKontorTradeHud.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kontor-trade-hud"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKreditFreigabeDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kredit-freigabe-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-kredit-geber-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunLawTargetSelectDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-law-target-select-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunLiegeplanDialog.c",
-  "verdict": "stateless",
-  "reason": "Two line wrapper: calls d2_RunGraveyardPickerDialog(0, p, g_14b5730, 0, 0) and d3_EndCameraAndUiMode. It has no loop, branch or state of its own."
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunLoadNetworkGameDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-load-network-game-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunLoesegeldDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-loesegeld-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-meister-liste-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunMeisterpruefungDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-meisterpruefung-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunMessageBox.c",
-  "verdict": "machine",
-  "machine": "ui-d2-message-box",
-  "reason": "Primary source of ui-d2-message-box. Also a source of ui-d2-message-box-active-lock."
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunMessageFilterDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-message-filter-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunMineInteriorHud.c",
-  "verdict": "machine",
-  "machine": "ui-d2-mine-interior-hud"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-mission-briefing-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunMissionDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-mission-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c",
-  "verdict": "machine",
-  "machine": "ui-d2-net-lobby-setup",
-  "reason": "Primary source of ui-d2-net-lobby-setup. Also a source of ui-d2-net-lobby-setup-chat-input and ui-d2-net-lobby-setup-chat-target."
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunOfficeDiscordDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-office-discord-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunOfficeDismissalDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-office-dismissal-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunOfficeFeudDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-office-feud-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunOfficeListDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-office-list-dialog",
-  "reason": "Primary source of ui-d2-office-list-dialog. Also a source of ui-d2-office-list-dialog-row-status."
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunOwnBeweiseSichtenDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-own-beweise-sichten-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c",
-  "verdict": "machine",
-  "machine": "ui-d2-parent-profession-selection"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunPauseOptionsMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-pause-options-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-payment-target-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunPersonDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-person-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-player-editor-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunPlayerRankingDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-player-ranking-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunPlayerStammtischDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-player-stammtisch-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunProdSettingsDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-prod-settings-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunProductionTradeDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-production-trade-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-produktion-dialog",
-  "reason": "Primary source of ui-d2-produktion-dialog. Also a source of ui-d2-produktion-dialog-order."
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunProfessionSelectDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-profession-select-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRaeuberInteriorHud.c",
-  "verdict": "machine",
-  "machine": "ui-d2-raeuber-interior-hud"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRaeuberlagerMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-raeuberlager-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRaeuberlagerTargetDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-raeuberlager-target-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRathausCouncilMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-rathaus-council-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRathausMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-rathaus-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRazziaWacheMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-razzia-wache-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRentAGraveMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-rent-a-grave-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRhetoricActionsHud.c",
-  "verdict": "machine",
-  "machine": "ui-d2-rhetoric-actions-hud"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRightClickDismissLoop.c",
-  "verdict": "machine",
-  "machine": "ui-d2-right-click-dismiss-loop"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-rohstoffsuchen-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRoomSlotDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-room-slot-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-room-upgrade-dialog",
-  "reason": "Primary source of ui-d2-room-upgrade-dialog. Also a source of ui-d2-room-upgrade-dialog-row."
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRoundSummaryDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-round-summary-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-routing-settings-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSabotageActionsHud.c",
-  "verdict": "machine",
-  "machine": "ui-d2-sabotage-actions-hud"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSabotageDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-sabotage-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSaveGameDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-save-game-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSceneChecker.c",
-  "verdict": "machine",
-  "machine": "ui-d2-scene-checker"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSchleichendeLaehmungDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-schleichende-laehmung-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSchmiedeInteriorHud.c",
-  "verdict": "machine",
-  "machine": "ui-d2-schmiede-interior-hud"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSchneiderMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-schneider-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSchreibstubeMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-schreibstube-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSchwarzesBrettDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-schwarzes-brett-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunScrollPerga.c",
-  "verdict": "machine",
-  "machine": "ui-d2-scroll-perga"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSeance.c",
-  "verdict": "machine",
-  "machine": "ui-d2-seance"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSeanceAction.c",
-  "verdict": "machine",
-  "machine": "ui-d2-seance-action"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSeanceDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-seance-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSeanceItemsDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-seance-items-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSeanceMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-seance-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSeanceTreasureDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-seance-treasure-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSellGebaeudeDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-sell-gebaeude-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSocialActionsHud.c",
-  "verdict": "machine",
-  "machine": "ui-d2-social-actions-hud"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-special-mission-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-spionage-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunSpyCabinetDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-spy-cabinet-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunStadtBauenDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-stadt-bauen-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunStadtStatistikDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-stadt-statistik-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunStadtkasseMenu.c",
-  "verdict": "machine",
-  "machine": "ui-d2-stadtkasse-menu"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunStadtwacheDispatchDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-stadtwache-dispatch-dialog"
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-stammbaum-dialog",
-  "reason": "Primary source of ui-d2-stammbaum-dialog. Also a source of ui-d2-stammbaum-dialog-clickable."
- },
- {
-  "file": "src/Develop/Units/d2.v1/d2_RunStammtischDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-stammtisch-dialog"
- }
+  {
+    "functions": ["d2_RunKerkerZelleMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-kerker-zelle-menu"
+  },
+  {
+    "functions": ["d2_RunKerkermeisterBribeDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-kerkermeister-bribe-dialog"
+  },
+  {
+    "functions": ["d2_RunKerkermeisterMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-kerkermeister-menu"
+  },
+  {
+    "functions": ["d2_RunKerkerplanDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-kerkerplan-dialog"
+  },
+  {
+    "functions": ["d2_RunKircheAltarMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-kirche-altar-menu"
+  },
+  {
+    "functions": ["d2_RunKircheMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-kirche-menu"
+  },
+  {
+    "functions": ["d2_RunKircheSpendenDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-kirche-spenden-dialog"
+  },
+  {
+    "functions": ["d2_RunKontorTradeHud"],
+    "verdict": "machine",
+    "machine": "ui-d2-kontor-trade-hud"
+  },
+  {
+    "functions": ["d2_RunKreditFreigabeDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-kredit-freigabe-dialog"
+  },
+  {
+    "functions": ["d2_RunKreditGeberDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-kredit-geber-dialog"
+  },
+  {
+    "functions": ["d2_RunLawTargetSelectDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-law-target-select-dialog"
+  },
+  {
+    "functions": ["d2_RunLiegeplanDialog"],
+    "verdict": "stateless",
+    "reason": "Two line wrapper: calls d2_RunGraveyardPickerDialog(0, p, g_14b5730, 0, 0) and d3_EndCameraAndUiMode. It has no loop, branch or state of its own."
+  },
+  {
+    "functions": ["d2_RunLoadNetworkGameDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-load-network-game-dialog"
+  },
+  {
+    "functions": ["d2_RunLoesegeldDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-loesegeld-dialog"
+  },
+  {
+    "functions": ["d2_RunMeisterListeDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-meister-liste-dialog"
+  },
+  {
+    "functions": ["d2_RunMeisterpruefungDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-meisterpruefung-dialog"
+  },
+  {
+    "functions": ["d2_RunMessageBox"],
+    "verdict": "machine",
+    "machine": "ui-d2-message-box",
+    "reason": "Primary source of ui-d2-message-box. Also a source of ui-d2-message-box-active-lock."
+  },
+  {
+    "functions": ["d2_RunMessageFilterDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-message-filter-dialog"
+  },
+  {
+    "functions": ["d2_RunMineInteriorHud"],
+    "verdict": "machine",
+    "machine": "ui-d2-mine-interior-hud"
+  },
+  {
+    "functions": ["d2_RunMissionBriefingDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-mission-briefing-dialog"
+  },
+  {
+    "functions": ["d2_RunMissionDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-mission-dialog"
+  },
+  {
+    "functions": ["d2_RunNetLobbySetup"],
+    "verdict": "machine",
+    "machine": "ui-d2-net-lobby-setup",
+    "reason": "Primary source of ui-d2-net-lobby-setup. Also a source of ui-d2-net-lobby-setup-chat-input and ui-d2-net-lobby-setup-chat-target."
+  },
+  {
+    "functions": ["d2_RunOfficeDiscordDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-office-discord-dialog"
+  },
+  {
+    "functions": ["d2_RunOfficeDismissalDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-office-dismissal-dialog"
+  },
+  {
+    "functions": ["d2_RunOfficeFeudDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-office-feud-dialog"
+  },
+  {
+    "functions": ["d2_RunOfficeListDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-office-list-dialog",
+    "reason": "Primary source of ui-d2-office-list-dialog. Also a source of ui-d2-office-list-dialog-row-status."
+  },
+  {
+    "functions": ["d2_RunOwnBeweiseSichtenDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-own-beweise-sichten-dialog"
+  },
+  {
+    "functions": ["d2_RunParentProfessionSelection"],
+    "verdict": "machine",
+    "machine": "ui-d2-parent-profession-selection"
+  },
+  {
+    "functions": ["d2_RunPauseOptionsMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-pause-options-menu"
+  },
+  {
+    "functions": ["d2_RunPaymentTargetDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-payment-target-dialog"
+  },
+  {
+    "functions": ["d2_RunPersonDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-person-dialog"
+  },
+  {
+    "functions": ["d2_RunPlayerEditorDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-player-editor-dialog"
+  },
+  {
+    "functions": ["d2_RunPlayerRankingDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-player-ranking-dialog"
+  },
+  {
+    "functions": ["d2_RunPlayerStammtischDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-player-stammtisch-dialog"
+  },
+  {
+    "functions": ["d2_RunProdSettingsDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-prod-settings-dialog"
+  },
+  {
+    "functions": ["d2_RunProductionTradeDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-production-trade-dialog"
+  },
+  {
+    "functions": ["d2_RunProduktionDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-produktion-dialog",
+    "reason": "Primary source of ui-d2-produktion-dialog. Also a source of ui-d2-produktion-dialog-order."
+  },
+  {
+    "functions": ["d2_RunProfessionSelectDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-profession-select-dialog"
+  },
+  {
+    "functions": ["d2_RunRaeuberInteriorHud"],
+    "verdict": "machine",
+    "machine": "ui-d2-raeuber-interior-hud"
+  },
+  {
+    "functions": ["d2_RunRaeuberlagerMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-raeuberlager-menu"
+  },
+  {
+    "functions": ["d2_RunRaeuberlagerTargetDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-raeuberlager-target-dialog"
+  },
+  {
+    "functions": ["d2_RunRathausCouncilMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-rathaus-council-menu"
+  },
+  {
+    "functions": ["d2_RunRathausMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-rathaus-menu"
+  },
+  {
+    "functions": ["d2_RunRazziaWacheMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-razzia-wache-menu"
+  },
+  {
+    "functions": ["d2_RunRentAGraveMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-rent-a-grave-menu"
+  },
+  {
+    "functions": ["d2_RunRhetoricActionsHud"],
+    "verdict": "machine",
+    "machine": "ui-d2-rhetoric-actions-hud"
+  },
+  {
+    "functions": ["d2_RunRightClickDismissLoop"],
+    "verdict": "machine",
+    "machine": "ui-d2-right-click-dismiss-loop"
+  },
+  {
+    "functions": ["d2_RunRohstoffsuchenDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-rohstoffsuchen-dialog"
+  },
+  {
+    "functions": ["d2_RunRoomSlotDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-room-slot-dialog"
+  },
+  {
+    "functions": ["d2_RunRoomUpgradeDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-room-upgrade-dialog",
+    "reason": "Primary source of ui-d2-room-upgrade-dialog. Also a source of ui-d2-room-upgrade-dialog-row."
+  },
+  {
+    "functions": ["d2_RunRoundSummaryDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-round-summary-dialog"
+  },
+  {
+    "functions": ["d2_RunRoutingSettingsDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-routing-settings-dialog"
+  },
+  {
+    "functions": ["d2_RunSabotageActionsHud"],
+    "verdict": "machine",
+    "machine": "ui-d2-sabotage-actions-hud"
+  },
+  {
+    "functions": ["d2_RunSabotageDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-sabotage-dialog"
+  },
+  {
+    "functions": ["d2_RunSaveGameDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-save-game-dialog"
+  },
+  {
+    "functions": ["d2_RunSceneChecker"],
+    "verdict": "machine",
+    "machine": "ui-d2-scene-checker"
+  },
+  {
+    "functions": ["d2_RunSchleichendeLaehmungDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-schleichende-laehmung-dialog"
+  },
+  {
+    "functions": ["d2_RunSchmiedeInteriorHud"],
+    "verdict": "machine",
+    "machine": "ui-d2-schmiede-interior-hud"
+  },
+  {
+    "functions": ["d2_RunSchneiderMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-schneider-menu"
+  },
+  {
+    "functions": ["d2_RunSchreibstubeMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-schreibstube-menu"
+  },
+  {
+    "functions": ["d2_RunSchwarzesBrettDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-schwarzes-brett-dialog"
+  },
+  {
+    "functions": ["d2_RunScrollPerga"],
+    "verdict": "machine",
+    "machine": "ui-d2-scroll-perga"
+  },
+  {
+    "functions": ["d2_RunSeance"],
+    "verdict": "machine",
+    "machine": "ui-d2-seance"
+  },
+  {
+    "functions": ["d2_RunSeanceAction"],
+    "verdict": "machine",
+    "machine": "ui-d2-seance-action"
+  },
+  {
+    "functions": ["d2_RunSeanceDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-seance-dialog"
+  },
+  {
+    "functions": ["d2_RunSeanceItemsDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-seance-items-dialog"
+  },
+  {
+    "functions": ["d2_RunSeanceMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-seance-menu"
+  },
+  {
+    "functions": ["d2_RunSeanceTreasureDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-seance-treasure-dialog"
+  },
+  {
+    "functions": ["d2_RunSellGebaeudeDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-sell-gebaeude-dialog"
+  },
+  {
+    "functions": ["d2_RunSocialActionsHud"],
+    "verdict": "machine",
+    "machine": "ui-d2-social-actions-hud"
+  },
+  {
+    "functions": ["d2_RunSpecialMissionDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-special-mission-dialog"
+  },
+  {
+    "functions": ["d2_CreateButtonRow", "d2_RunSpionageDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-spionage-dialog"
+  },
+  {
+    "functions": ["d2_RunSpyCabinetDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-spy-cabinet-dialog"
+  },
+  {
+    "functions": ["d2_RunStadtBauenDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-stadt-bauen-dialog"
+  },
+  {
+    "functions": ["d2_RunStadtStatistikDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-stadt-statistik-dialog"
+  },
+  {
+    "functions": ["d2_RunStadtkasseMenu"],
+    "verdict": "machine",
+    "machine": "ui-d2-stadtkasse-menu"
+  },
+  {
+    "functions": ["d2_RunStadtwacheDispatchDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-stadtwache-dispatch-dialog"
+  },
+  {
+    "functions": ["d2_RunStammbaumDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-stammbaum-dialog",
+    "reason": "Primary source of ui-d2-stammbaum-dialog. Also a source of ui-d2-stammbaum-dialog-clickable."
+  },
+  {
+    "functions": ["d2_RunStammtischDialog"],
+    "verdict": "machine",
+    "machine": "ui-d2-stammtisch-dialog"
+  }
 ]

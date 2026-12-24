@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `due && pending && has_targets` | Result shown | A pending row with targets: each building is listed with text 0x406d (with owner) or 0x406c (city owned), and wording 0x4071, 0x4072 or 0x4073 by hit kind and strength. The row is marked done with -1. |  | `gm_ResolveEntityById` `io_AppendText` `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog.c:59` |
-| 1 | any state | update | `due && pending` | Result shown | A pending row without any target: text 0x406e is shown and the row is marked done. |  | `io_AppendText` `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog.c:92` |
-| 2 | Result shown | update | `due` | Box hidden | Nothing is pending at the next refresh, so the box is hidden. |  | `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog.c:101` |
-| 3 | Box hidden | update |  | Box hidden | No shot result is waiting, so the box stays hidden. |  |  | `d2_UpdateDealSummaryLog.c:49` |
-| 4 | Result shown | update |  | Result shown | The refresh interval has not passed, the text stays. |  |  | `d2_UpdateDealSummaryLog.c:49` |
+| 0 | any state | update | `due && pending && has_targets` | Result shown | A pending row with targets: each building is listed with text 0x406d (with owner) or 0x406c (city owned), and wording 0x4071, 0x4072 or 0x4073 by hit kind and strength. The row is marked done with -1. |  | `gm_ResolveEntityById` `io_AppendText` `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog:20` |
+| 1 | any state | update | `due && pending` | Result shown | A pending row without any target: text 0x406e is shown and the row is marked done. |  | `io_AppendText` `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog:53` |
+| 2 | Result shown | update | `due` | Box hidden | Nothing is pending at the next refresh, so the box is hidden. |  | `d2_SetFormVisibility` | `d2_UpdateDealSummaryLog:62` |
+| 3 | Box hidden | update |  | Box hidden | No shot result is waiting, so the box stays hidden. |  |  | `d2_UpdateDealSummaryLog:10` |
+| 4 | Result shown | update |  | Result shown | The refresh interval has not passed, the text stays. |  |  | `d2_UpdateDealSummaryLog:10` |
 
 ## Events
 
@@ -71,4 +71,4 @@ stateDiagram-v2
 - The table name d2_KanoneHitTable and the function name disagree on what is listed (hits or deals). Wording follows the table name and the text selection by a float threshold of 25.0, which fits damage. Treat the game meaning as likely, not proven.
 - Wording: entry kind 1 with value above 25.0 uses 0x4073, kind 1 otherwise 0x4072, other kinds 0x4071.
 - d2_DealSummaryDirty is set while a pending row is processed and cleared before every return.
-- Other writers of the row state: d2_OnKanoneSlotUpdate copies a received record into row record->index (d2_OnKanoneSlotUpdate.c:22), which makes the row pending when its state field equals that index; d2_RunKanoneUI sets all three rows to -1 when the screen opens and again after every shot (d2_RunKanoneUI.c:304-306 and 335-337), so results not yet shown are dropped when the player fires again.
+- Other writers of the row state: d2_OnKanoneSlotUpdate copies a received record into row record->index (d2_OnKanoneSlotUpdate:9), which makes the row pending when its state field equals that index; d2_RunKanoneUI sets all three rows to -1 when the screen opens and again after every shot (d2_RunKanoneUI:196-198,227-229), so results not yet shown are dropped when the player fires again.

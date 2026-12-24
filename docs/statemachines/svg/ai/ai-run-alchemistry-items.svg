@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 473" width="708" height="473" role="img" aria-labelledby="t d" data-machine="ai-run-alchemistry-items" data-body="0 74 708 399">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 473" width="708" height="473" role="img" aria-labelledby="t d" data-machine="ai-run-alchemistry-items" data-key="2c636cdae242" data-body="0 74 708 399">
 <title id="t">Run: alchemy items (buy or use)</title><desc id="d">Executes method 0x48. Order kind 2 buys an alchemy item, either directly (mode 1) or from the stock of a building of type 0x1e (mode 2). Order kind 1 uses an item the character already owns on a target.</desc>
 <style>
 .fa-bg{fill:#0a1130}

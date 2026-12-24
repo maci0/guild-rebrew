@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
+extern const char str_space[];
 char* strtok(char* s, const char* delim);
 int atoi(const char* s);
 
@@ -11,7 +12,7 @@ void d3_ParseMeshRecordByte(int unused, int obj)
 	int base;
 
 	(void) unused;
-	v = atoi(strtok(0, " "));
+	v = atoi(strtok(0, str_space));
 	idx = *(int*) (obj + 8);
 	base = *(int*) (obj + 0x10);
 	*(unsigned char*) (base + idx * 224 + 0xc8) = v;

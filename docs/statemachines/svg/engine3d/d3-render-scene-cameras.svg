@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 614" width="1188" height="614" role="img" aria-labelledby="t d" data-machine="d3-render-scene-cameras" data-body="0 74 1188 540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 614" width="1188" height="614" role="img" aria-labelledby="t d" data-machine="d3-render-scene-cameras" data-key="ff7b76712176" data-body="0 74 1188 540">
 <title id="t">Viewport and debug camera dispatch</title><desc id="d">d3_RenderSceneCameras draws either one full viewport or the four editor viewports (top, front, side, main camera), then formats a status line for the selected debug node by its node kind.</desc>
 <style>
 .fa-bg{fill:#0a1130}

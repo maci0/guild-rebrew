@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_StartAnimWeightBlend",
-      "file": "src/Develop/Units/d3/d3_StartAnimWeightBlend.c",
       "module": "GOLDTL",
       "va": "0x00435710",
       "basis": "source"
@@ -74,7 +73,7 @@
       "to": "done",
       "event": "start",
       "guard": "valid && when == 2",
-      "src": "d3_StartAnimWeightBlend.c:27",
+      "src": "d3_StartAnimWeightBlend:23",
       "doc": "The requested end tick is already over: the animation jumps to its end weight."
     },
     {
@@ -82,7 +81,7 @@
       "to": "waiting",
       "event": "start",
       "guard": "valid && when == 0",
-      "src": "d3_StartAnimWeightBlend.c:19",
+      "src": "d3_StartAnimWeightBlend:15",
       "doc": "The ramp starts in the future: the animation holds the start weight until then."
     },
     {
@@ -90,7 +89,7 @@
       "to": "ramping",
       "event": "start",
       "guard": "valid && when == 1",
-      "src": "d3_StartAnimWeightBlend.c:22",
+      "src": "d3_StartAnimWeightBlend:18",
       "doc": "The current tick lies inside the ramp: the weight starts at the matching point between a and b, so the blend is seamless."
     },
     {
@@ -98,7 +97,7 @@
       "to": "none",
       "event": "start",
       "doc": "Invalid arguments: nothing is written.",
-      "src": "d3_StartAnimWeightBlend.c:11"
+      "src": "d3_StartAnimWeightBlend:7"
     }
   ],
   "notes": [

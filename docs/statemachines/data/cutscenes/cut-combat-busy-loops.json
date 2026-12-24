@@ -8,14 +8,12 @@
   "summary": "Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished. The other runs for a fixed time and can be ended with a right click.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunBattleFrameLoop.c",
       "function": "cut_RunBattleFrameLoop",
       "module": "GOLDTL",
       "va": "0x004d4640",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatTickLoop.c",
       "function": "cut_RunCombatTickLoop",
       "module": "GOLDTL",
       "va": "0x004d45c0",
@@ -102,14 +100,14 @@
       "to": "settling",
       "event": "settle",
       "guard": "cancelled == 0",
-      "src": "cut_RunBattleFrameLoop.c:24",
+      "src": "cut_RunBattleFrameLoop:8",
       "doc": "The last effects have to play out."
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "settle",
-      "src": "cut_RunBattleFrameLoop.c:24",
+      "src": "cut_RunBattleFrameLoop:8",
       "doc": "The fight is already lost, so nobody waits."
     },
     {
@@ -119,7 +117,7 @@
       "actions": [
         "left = duration"
       ],
-      "src": "cut_RunCombatTickLoop.c:16",
+      "src": "cut_RunCombatTickLoop:5",
       "doc": "A pause of fixed length begins."
     },
     {
@@ -127,7 +125,7 @@
       "to": "idle",
       "event": "frame",
       "guard": "busy == 0 || cancelled",
-      "src": "cut_RunBattleFrameLoop.c:44",
+      "src": "cut_RunBattleFrameLoop:28",
       "doc": "Everything has come to rest, or a side gave up."
     },
     {
@@ -142,7 +140,7 @@
         "d3_UpdateMineExplosions",
         "cut_UpdateCombatEffects"
       ],
-      "src": "cut_RunBattleFrameLoop.c:37",
+      "src": "cut_RunBattleFrameLoop:21",
       "doc": "Something still moves or burns."
     },
     {
@@ -150,7 +148,7 @@
       "to": "idle",
       "event": "frame",
       "guard": "left <= 1",
-      "src": "cut_RunCombatTickLoop.c:23",
+      "src": "cut_RunCombatTickLoop:12",
       "doc": "The time is over."
     },
     {
@@ -168,19 +166,19 @@
         "d3_UpdateMineExplosions",
         "cut_UpdateCombatEffects"
       ],
-      "src": "cut_RunCombatTickLoop.c:19",
+      "src": "cut_RunCombatTickLoop:8",
       "doc": "Time passes; bombs, pot grenades and battle effects keep updating."
     },
     {
       "from": "timed",
       "to": "idle",
       "event": "right-click",
-      "src": "cut_RunCombatTickLoop.c:23",
+      "src": "cut_RunCombatTickLoop:12",
       "doc": "The player skips the rest of the pause."
     }
   ],
   "notes": [
     "Neither loop has a caller: a byte scan of GoldTL finds no call, jump or pointer to 0x004d45c0 or 0x004d4640 outside the functions themselves (each only refers to itself), so both are probably unused.",
-    "The timed loop does not count frames: it stores cut_CurrentTick at entry and stops once cut_CurrentTick >= start + dur (cut_RunCombatTickLoop.c:16,23). The model counts one tick per frame. Ending sets d2_DialogCloseRequested, so the loop leaves on the next main_RunFrameLoop call."
+    "The timed loop does not count frames: it stores cut_CurrentTick at entry and stops once cut_CurrentTick >= start + dur (cut_RunCombatTickLoop:5,12). The model counts one tick per frame. Ending sets d2_DialogCloseRequested, so the loop leaves on the next main_RunFrameLoop call."
   ]
 }

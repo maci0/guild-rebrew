@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2114 1742" width="2114" height="1742" role="img" aria-labelledby="t d" data-machine="action-hauch-des-verfalls" data-body="0 74 2114 1668">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2114 1742" width="2114" height="1742" role="img" aria-labelledby="t d" data-machine="action-hauch-des-verfalls" data-key="9c0bcc0cd48a" data-body="0 74 2114 1668">
 <title id="t">Hauch des Verfalls (breath of decay) action</title><desc id="d">Runs action kind 0x89, Hauch des Verfalls (a Friedhof character curses a victim). The agent at +0xb4 is bound to the action (0), walks to the building at +0xac (1), on arrival a skill duel against the victim at +0xb0 decides whether the curse lands (2), the agent walks home (3) and on arrival a second roll decides whether the house is identified, then the result is reported (4). The function writes -1 itself; the next call releases the agent and frees the record.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -8,7 +8,6 @@
   "summary": "Each frame the object under the mouse in the 3D view is found and classified by its kind byte (+0x4b): 1 Objekt (item or fitting), 2 Gebaeude (building), 3 character. The result fills the hover pointers used by click handling, the tooltip text and the cursor shape (d2_CursorStateId).",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/sv_UpdateSceneHover.c",
       "function": "sv_UpdateSceneHover",
       "module": "GOLDTL",
       "va": "0x0052fde0",

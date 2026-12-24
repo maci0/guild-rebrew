@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "d2_InitPlayerBar",
-      "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",
       "module": "GOLDTL",
       "va": "0x0052a0c0",
       "basis": "source"
     },
     {
       "function": "d2_RestoreHudAfterDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RestoreHudAfterDialog.c",
       "module": "GOLDTL",
       "va": "0x0052a2d0",
       "basis": "source"
@@ -96,21 +94,21 @@
         "d2_AddWindowImage"
       ],
       "doc": "A pick dialog opens. The filter mode argument is stored, the info panel is hidden and selected entities with a stat category are deselected.",
-      "src": "d2_InitPlayerBar.c:52"
+      "src": "d2_InitPlayerBar:10"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "init",
       "doc": "The form could not be loaded. The C body still writes control fields through the invalid id before this test.",
-      "src": "d2_InitPlayerBar.c:69"
+      "src": "d2_InitPlayerBar:27"
     },
     {
       "from": "shown",
       "to": "shown",
       "event": "init",
       "doc": "The bar already exists, so the call does nothing.",
-      "src": "d2_InitPlayerBar.c:49"
+      "src": "d2_InitPlayerBar:7"
     },
     {
       "from": "shown",
@@ -126,7 +124,7 @@
         "d2_UpdateSelectionPanels"
       ],
       "doc": "The pick dialog ends. The bar is destroyed, the info panel returns and the selection panels are refreshed.",
-      "src": "d2_RestoreHudAfterDialog.c:18"
+      "src": "d2_RestoreHudAfterDialog:3"
     },
     {
       "from": "absent",
@@ -142,7 +140,7 @@
         "d2_UpdateSelectionPanels"
       ],
       "doc": "Restore without a bar still runs the same calls. d2_DestroyForm receives -1.",
-      "src": "d2_RestoreHudAfterDialog.c:18"
+      "src": "d2_RestoreHudAfterDialog:3"
     }
   ],
   "notes": [

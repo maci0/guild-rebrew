@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 572" width="927" height="572" role="img" aria-labelledby="t d" data-machine="action-building-damage-event" data-body="0 74 927 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 572" width="927" height="572" role="img" aria-labelledby="t d" data-machine="action-building-damage-event" data-key="53c663170e86" data-body="0 74 927 498">
 <title id="t">Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)</title><desc id="d">Mercenaries maraud and damage a building of a house. One-shot event, kind 0x58, HE_EVT_SOELDNER_MARODIEREN (marauding mercenaries) in he_ActionNames. The create handler drops the event with probability 1/2. Otherwise, when due, it picks one random building of category 6 owned by the house, lowers its condition by 50 and tells the owner if the owner slot has entity state 6.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 987 654" width="987" height="654" role="img" aria-labelledby="t d" data-machine="he-start-handlung-search" data-body="0 74 987 580">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 987 654" width="987" height="654" role="img" aria-labelledby="t d" data-machine="he-start-handlung-search" data-key="f2667ee7dceb" data-body="0 74 987 580">
 <title id="t">Handlung search: filtered iterator over the action slots</title><desc id="d">Global iterator that action handlers use to find other action records (Handlungen) by kind, serial, house or target. he_StartHandlungSearch sets the filters and the cursor, each he_fn_Handlung call advances the cursor to the next match, and the cursor is cleared when the last used slot has been passed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

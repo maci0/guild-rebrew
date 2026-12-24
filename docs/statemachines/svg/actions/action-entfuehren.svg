@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1312 1166" width="1312" height="1166" role="img" aria-labelledby="t d" data-machine="action-entfuehren" data-body="0 74 1312 1092">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1312 1166" width="1312" height="1166" role="img" aria-labelledby="t d" data-machine="action-entfuehren" data-key="a1be4934da34" data-body="0 74 1312 1092">
 <title id="t">Entfuehren (kidnapping) action, kind 0x3c</title><desc id="d">Runs a kidnapping by up to 8 henchmen (entity ids at +0x8c). State 0 sends them to the staging building (+0xb0), state 1 waits until all of them are there, state 2 rolls the attempt against the victim (+0xac) and either locks the victim into the hideout building (+0xb4) and spawns the hostage action 0x3d, or hurts the henchmen. Any failed lookup writes -1, and the -1 / -2 handler sends the henchmen home and frees the record. Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

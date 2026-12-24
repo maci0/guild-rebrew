@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1035 400" width="1035" height="400" role="img" aria-labelledby="t d" data-machine="runtime-err-crash-frame-filter" data-body="0 74 1035 326">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1035 400" width="1035" height="400" role="img" aria-labelledby="t d" data-machine="runtime-err-crash-frame-filter" data-key="e20ca536995b" data-body="0 74 1035 326">
 <title id="t">Crash dump frame line filter</title><desc id="d">EmitCrashModuleLine decides for each stack walk candidate whether a symbol line is written. It keeps the start address of the function printed last (st[4]) and compares it with the call target decoded in front of the next candidate (st[3]). A candidate that does not call the previous function is printed with a marker or dropped.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 568" width="760" height="568" role="img" aria-labelledby="t d" data-machine="ui-d2-hire-candidate-rows" data-body="0 74 760 494">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 568" width="760" height="568" role="img" aria-labelledby="t d" data-machine="ui-d2-hire-candidate-rows" data-key="1d01cda84f42" data-body="0 74 760 494">
 <title id="t">Graveyard helper picker: info pane refresh</title><desc id="d">Rebuilds the two panes of the graveyard helper picker for the selected grave slot: the scroll list of candidates and the info pane. The info pane shows an 'empty' text for a free slot, or name, year and a percentage for an occupied one, plus an action button in picker mode 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,10 +1,12 @@
 /* clang-format off */
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 /* clang-format on */
-extern float g_10092c0[16];
+extern AM_METHOD am_Methods[];
 
 BUILDING_RECORD* gm_SearchTable67(int id);
 void cm_SendLogAction(char* s);
@@ -42,9 +44,13 @@ int ai_RunSabotieren(char* actor, char* cmd)
 	cm_SendLogAction("sabotage");
 	cm_SendCopyEntityData(msg);
 	cm_SendTraceEnd("sabotage");
-	g_10092c0[8] = g_10092c0[0] * *(float*) (cmd + 0x14);
-	g_10092c0[10] = g_10092c0[2] * *(float*) (cmd + 0x14);
-	g_10092c0[12] = g_10092c0[4] * *(float*) (cmd + 0x14);
-	g_10092c0[14] = g_10092c0[6] * *(float*) (cmd + 0x14);
+	am_Methods[am_METHOD_SABOTIEREN].saved_effects[0].value =
+		am_Methods[am_METHOD_SABOTIEREN].effects[0].value * *(float*) (cmd + 0x14);
+	am_Methods[am_METHOD_SABOTIEREN].saved_effects[1].value =
+		am_Methods[am_METHOD_SABOTIEREN].effects[1].value * *(float*) (cmd + 0x14);
+	am_Methods[am_METHOD_SABOTIEREN].saved_effects[2].value =
+		am_Methods[am_METHOD_SABOTIEREN].effects[2].value * *(float*) (cmd + 0x14);
+	am_Methods[am_METHOD_SABOTIEREN].saved_effects[3].value =
+		am_Methods[am_METHOD_SABOTIEREN].effects[3].value * *(float*) (cmd + 0x14);
 	return 0x17;
 }

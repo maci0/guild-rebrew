@@ -9,7 +9,6 @@
   "stateVar": "gm_PresetCharacterSlots[n].state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c",
       "function": "ls_LoadAvatarStates",
       "module": "GOLDTL",
       "va": "0x004ef0d0",
@@ -90,7 +89,7 @@
         "state = 0xff"
       ],
       "doc": "Every slot is marked so that missing records can be found afterwards.",
-      "src": "ls_LoadAvatarStates.c:30"
+      "src": "ls_LoadAvatarStates:21"
     },
     {
       "from": "unseen",
@@ -100,7 +99,7 @@
         "state = saved_state"
       ],
       "doc": "The save names this preset character and its state is taken over.",
-      "src": "ls_LoadAvatarStates.c:41"
+      "src": "ls_LoadAvatarStates:32"
     },
     {
       "from": "restored",
@@ -110,7 +109,7 @@
         "state = saved_state"
       ],
       "doc": "A second record with the same key overwrites the first.",
-      "src": "ls_LoadAvatarStates.c:41"
+      "src": "ls_LoadAvatarStates:32"
     },
     {
       "from": "unseen",
@@ -120,19 +119,19 @@
         "state = 0"
       ],
       "doc": "The savegame does not mention this preset character, so nobody uses it yet (state 0).",
-      "src": "ls_LoadAvatarStates.c:61"
+      "src": "ls_LoadAvatarStates:52"
     },
     {
       "from": "restored",
       "to": "restored",
       "event": "records-done",
       "doc": "A restored slot is left alone.",
-      "src": "ls_LoadAvatarStates.c:55"
+      "src": "ls_LoadAvatarStates:46"
     }
   ],
   "notes": [
     "State values: 0 means the preset character is still free, 1 means it is in use. gm_PickUnusedPresetCharacter (GOLDTL 0x004eef70, RELOC) starts at a random slot, takes the first one with state 0 and sets it to 1; its only GOLDTL caller is gm_AllocClientSpieler (0x0050a99f) when it creates an entity of type 0x10. gm_CountUnusedPresetCharacters (0x004eefe0, RELOC) counts the slots with state 0. The static table at 0x68e020 starts with every state at 0. 0xff exists only during loading. No other value is written.",
-    "A saved record whose key matches no slot only produces a formatted text (ls_LoadAvatarStates.c:51). A count other than 32 does the same (ls_LoadAvatarStates.c:27). Both texts are built with sprintf and not passed on.",
-    "A read failure in the middle returns 0 and leaves the remaining slots at 0xff (ls_LoadAvatarStates.c:33)."
+    "A saved record whose key matches no slot only produces a formatted text (ls_LoadAvatarStates:42). A count other than 32 does the same (ls_LoadAvatarStates:18). Both texts are built with sprintf and not passed on.",
+    "A read failure in the middle returns 0 and leaves the remaining slots at 0xff (ls_LoadAvatarStates:24)."
   ]
 }

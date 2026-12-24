@@ -44,7 +44,7 @@ const door: Machine = {
   subsystem: "t",
   kind: "fsm",
   summary: "A door that locks after three pushes.",
-  sources: [{ function: "f", file: "x.c", basis: "source" }],
+  sources: [{ function: "f", basis: "source" }],
   variables: [
     { name: "key", role: "input", type: "bool", init: 0, doc: "Whether the actor holds the key." },
     { name: "n", role: "internal", type: "int", init: 0, doc: "How often the door was opened." },

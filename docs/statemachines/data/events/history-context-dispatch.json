@@ -8,112 +8,96 @@
   "summary": "Chronicle texts contain placeholders such as _NEW0_BUERGERMEISTER. hst_ParseContext picks a fitting person, building or amount from the running game and writes its name into the text. A group remembers up to eight picks so that later placeholders and the command line mean the same person.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_ParseContext.c",
       "function": "hst_ParseContext",
       "module": "GOLDTL",
       "va": "0x004b2300",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
       "function": "hst_HandleBuergermeister",
       "module": "GOLDTL",
       "va": "0x004ae2a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
       "function": "hst_HandleBischof",
       "module": "GOLDTL",
       "va": "0x004ae3c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
       "function": "hst_HandleRndGildenmeister",
       "module": "GOLDTL",
       "va": "0x004ae4e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
       "function": "hst_HandleRndAmtstraegerin",
       "module": "GOLDTL",
       "va": "0x004ae740",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
       "function": "hst_HandleRndAmtstraeger",
       "module": "GOLDTL",
       "va": "0x004aea40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
       "function": "hst_HandleRndAmtsperson",
       "module": "GOLDTL",
       "va": "0x004aed40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c",
       "function": "hst_SelectRichestPerson",
       "module": "GOLDTL",
       "va": "0x004af050",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c",
       "function": "hst_HandleBestesWirtshaus",
       "module": "GOLDTL",
       "va": "0x004af1d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
       "function": "hst_HandleGeld",
       "module": "GOLDTL",
       "va": "0x004af2f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c",
       "function": "hst_HandleStadtkasse",
       "module": "GOLDTL",
       "va": "0x004af400",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
       "function": "hst_HandleRndKirchenberuf",
       "module": "GOLDTL",
       "va": "0x004af530",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c",
       "function": "hst_HandleRndReich",
       "module": "GOLDTL",
       "va": "0x004af800",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c",
       "function": "hst_HandleRndNpcEinwohner",
       "module": "GOLDTL",
       "va": "0x004afa10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c",
       "function": "hst_HandleRndHandelsherr",
       "module": "GOLDTL",
       "va": "0x004afb60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
       "function": "hst_HandleRndSpieler",
       "module": "GOLDTL",
       "va": "0x004afd70",
@@ -310,7 +294,7 @@
       "id": "rnd-npc-einwohner",
       "label": "RND_NPC_EINWOHNER",
       "value": "12",
-      "doc": "An inhabitant who is not yet in any group, optionally of a given sex. Despite the RND in the name the handler takes the first such slot in table order that also passes gm_IsSlotActiveBuilding, with no random draw (hst_HandleRndNpcEinwohner.c).",
+      "doc": "An inhabitant who is not yet in any group, optionally of a given sex. Despite the RND in the name the handler takes the first such slot in table order that also passes gm_IsSlotActiveBuilding, with no random draw (hst_HandleRndNpcEinwohner).",
       "kind": "choice"
     },
     {
@@ -383,7 +367,7 @@
         "hst_HandleBuergermeister"
       ],
       "doc": "The placeholder BUERGERMEISTER asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:102"
+      "src": "hst_HandleBuergermeister:1"
     },
     {
       "from": "route",
@@ -393,7 +377,7 @@
         "hst_HandleBischof"
       ],
       "doc": "The placeholder BISCHOF asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:180"
+      "src": "hst_HandleBischof:1"
     },
     {
       "from": "route",
@@ -403,7 +387,7 @@
         "hst_HandleRndGildenmeister"
       ],
       "doc": "The placeholder RND_GILDENMEISTER asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:259"
+      "src": "hst_HandleRndGildenmeister:1"
     },
     {
       "from": "route",
@@ -413,7 +397,7 @@
         "hst_HandleRndAmtstraegerin"
       ],
       "doc": "The placeholder RND_AMTSTRAEGERIN asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:390"
+      "src": "hst_HandleRndAmtstraegerin:1"
     },
     {
       "from": "route",
@@ -423,7 +407,7 @@
         "hst_HandleRndAmtstraeger"
       ],
       "doc": "The placeholder RND_AMTSTRAEGER asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:536"
+      "src": "hst_HandleRndAmtstraeger:1"
     },
     {
       "from": "route",
@@ -433,7 +417,7 @@
         "hst_HandleRndAmtsperson"
       ],
       "doc": "The placeholder RND_AMTSPERSON asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:682"
+      "src": "hst_HandleRndAmtsperson:1"
     },
     {
       "from": "route",
@@ -443,7 +427,7 @@
         "hst_SelectRichestPerson"
       ],
       "doc": "The placeholder REICHSTER_EINWOHNER asks its handler for a pick.",
-      "src": "hst_SelectRichestPerson.c:31"
+      "src": "hst_SelectRichestPerson:1"
     },
     {
       "from": "route",
@@ -453,7 +437,7 @@
         "hst_HandleBestesWirtshaus"
       ],
       "doc": "The placeholder BESTES_WIRTSHAUS asks its handler for a pick.",
-      "src": "hst_HandleBestesWirtshaus.c:19"
+      "src": "hst_HandleBestesWirtshaus:1"
     },
     {
       "from": "route",
@@ -463,7 +447,7 @@
         "hst_HandleGeld"
       ],
       "doc": "The placeholder GELD asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:832"
+      "src": "hst_HandleGeld:1"
     },
     {
       "from": "route",
@@ -473,7 +457,7 @@
         "hst_HandleStadtkasse"
       ],
       "doc": "The placeholder STADTKASSE asks its handler for a pick.",
-      "src": "hst_HandleStadtkasse.c:34"
+      "src": "hst_HandleStadtkasse:1"
     },
     {
       "from": "route",
@@ -483,7 +467,7 @@
         "hst_HandleRndKirchenberuf"
       ],
       "doc": "The placeholder RND_KIRCHENBERUF asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:909"
+      "src": "hst_HandleRndKirchenberuf:1"
     },
     {
       "from": "route",
@@ -493,7 +477,7 @@
         "hst_HandleRndReich"
       ],
       "doc": "The placeholder RND_REICH asks its handler for a pick.",
-      "src": "hst_HandleRndReich.c:31"
+      "src": "hst_HandleRndReich:1"
     },
     {
       "from": "route",
@@ -503,7 +487,7 @@
         "hst_HandleRndNpcEinwohner"
       ],
       "doc": "The placeholder RND_NPC_EINWOHNER asks its handler for a pick.",
-      "src": "hst_HandleRndNpcEinwohner.c:17"
+      "src": "hst_HandleRndNpcEinwohner:1"
     },
     {
       "from": "route",
@@ -513,7 +497,7 @@
         "hst_HandleRndHandelsherr"
       ],
       "doc": "The placeholder RND_HANDELSHERR asks its handler for a pick.",
-      "src": "hst_HandleRndHandelsherr.c:32"
+      "src": "hst_HandleRndHandelsherr:1"
     },
     {
       "from": "route",
@@ -523,7 +507,7 @@
         "hst_HandleRndSpieler"
       ],
       "doc": "The placeholder RND_SPIELER asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:1049"
+      "src": "hst_HandleRndSpieler:1"
     },
     {
       "from": "buergermeister",

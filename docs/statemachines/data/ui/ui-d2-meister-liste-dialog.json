@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunMeisterListeDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c",
       "module": "GOLDTL",
       "va": "0x005c89a0",
       "status": "RELOC",
@@ -83,7 +82,7 @@
         "rows = masters",
         "ret_valid = 0"
       ],
-      "src": "d2_RunMeisterListeDialog.c:57",
+      "src": "d2_RunMeisterListeDialog:11",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -98,7 +97,7 @@
       "from": "built",
       "to": "empty",
       "guard": "rows == 0",
-      "src": "d2_RunMeisterListeDialog.c:114",
+      "src": "d2_RunMeisterListeDialog:68",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -110,12 +109,12 @@
       "actions": [
         "ret_valid = 1"
       ],
-      "src": "d2_RunMeisterListeDialog.c:118",
+      "src": "d2_RunMeisterListeDialog:72",
       "doc": "At least one master is listed and the panel stays open."
     }
   ],
   "notes": [
-    "Despite the Run name this function has no frame loop. d2_MeisterListeRows is also referenced by d2_InitMeisterListeDialog.c and d2_OpenPlayerStats.c, which are not covered by this machine.",
+    "Despite the Run name this function has no frame loop. d2_MeisterListeRows is also referenced by GOLD.d2_RunMeisterListeDialog and d2_OpenPlayerStats, which are not covered by this machine.",
     "Only GOLDTL and GOLDDETL addresses exist for this function."
   ]
 }

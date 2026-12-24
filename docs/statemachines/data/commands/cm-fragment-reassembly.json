@@ -11,15 +11,13 @@
       "function": "cm_IsQueuedCommandComplete",
       "module": "GOLDTL",
       "va": "0x004c41c0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ReassembleQueuedCommand",
       "module": "GOLDTL",
       "va": "0x004c4250",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -119,8 +117,8 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "Type 7 nodes report complete but cm_ExecCommand never runs them (command.c:3056).",
-      "src": "command.c:2375"
+      "doc": "Type 7 nodes report complete but cm_ExecCommand never runs them (cm_ExecCommand:62).",
+      "src": "cm_IsQueuedCommandComplete:8"
     },
     {
       "from": "pending",
@@ -130,8 +128,8 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "First fragment missing, or a later link missing (command.c:2399).",
-      "src": "command.c:2386"
+      "doc": "First fragment missing, or a later link missing (cm_IsQueuedCommandComplete:32).",
+      "src": "cm_IsQueuedCommandComplete:19"
     },
     {
       "from": "pending",
@@ -140,7 +138,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:2403",
+      "src": "cm_IsQueuedCommandComplete:36",
       "doc": "All pieces are already there on the first look."
     },
     {
@@ -150,7 +148,7 @@
       "actions": [
         "present++"
       ],
-      "src": "command.c:2940",
+      "src": "cm_EnqueueCommand:14",
       "doc": "Another piece of the attachment arrives from the network."
     },
     {
@@ -160,7 +158,7 @@
       "actions": [
         "present++"
       ],
-      "src": "command.c:2940",
+      "src": "cm_EnqueueCommand:14",
       "doc": "Another piece arrives while the command is waiting."
     },
     {
@@ -171,7 +169,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:2403",
+      "src": "cm_IsQueuedCommandComplete:36",
       "doc": "The last missing piece has arrived, so the command may run on this pass."
     },
     {
@@ -181,7 +179,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:2386",
+      "src": "cm_IsQueuedCommandComplete:19",
       "doc": "Still not all pieces. The command stays in the queue for the next step."
     },
     {
@@ -189,14 +187,14 @@
       "to": "ready",
       "event": "reassemble",
       "doc": "The command has no attachment, so it can run at once. Returns 0 when next_fragment_tick is 0.",
-      "src": "command.c:2425"
+      "src": "cm_ReassembleQueuedCommand:8"
     },
     {
       "from": "complete-chain",
       "to": "ready",
       "event": "reassemble",
       "doc": "Length from the first 2 bytes of the first fragment, 126 bytes from it, then 128 bytes per fragment until the length is covered.",
-      "src": "command.c:2443"
+      "src": "cm_ReassembleQueuedCommand:26"
     }
   ],
   "notes": [

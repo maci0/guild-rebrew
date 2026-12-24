@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 576" width="465" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-texture-surface-refcount" data-body="0 74 465 502">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 576" width="465" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-texture-surface-refcount" data-key="41cfaf9e02b9" data-body="0 74 465 502">
 <title id="t">Shared texture surface reference count</title><desc id="d">Shape banks for hardware drawing pack their frames into texture surfaces that several shape nodes can share. d2_AppendShapeNode raises the +0x48 count of every surface a node uses when the node joins a bank; d2_ReleaseSurfaceGroup lowers it and releases the surface, its bytes and its slot in the global totals when no node uses it any more.</desc>
 <style>
 .fa-bg{fill:#0a1130}

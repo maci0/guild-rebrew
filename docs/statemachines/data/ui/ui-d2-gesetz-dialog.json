@@ -8,7 +8,6 @@
   "summary": "Privilege action that changes one law value. An AI actor validates the requested value and applies it directly. A player actor gets a form whose control depends on the law category and confirms with button 2; the result code 0x80 reports an accepted change.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowGesetzDialog.c",
       "function": "d2_ShowGesetzDialog",
       "module": "GOLDTL",
       "va": "0x005d6540",

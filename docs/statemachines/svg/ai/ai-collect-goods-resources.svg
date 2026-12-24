@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 558" width="446" height="558" role="img" aria-labelledby="t d" data-machine="ai-collect-goods-resources" data-body="0 74 446 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 558" width="446" height="558" role="img" aria-labelledby="t d" data-machine="ai-collect-goods-resources" data-key="a4995f64e56d" data-body="0 74 446 484">
 <title id="t">Weapon and armor request list</title><desc id="d">ai_CollectGoodsResources adds one ai_ResourceRequests row for every weapon and armor good the Meister of a guard house, thieves' or robbers' building should stock, then counts goods already on the way. The callers empty both planning tables first and run the trade pass afterwards.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_RequestAusbauUpgrade",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RequestAusbauUpgrade.c",
       "module": "GOLDTL",
       "va": "0x00487c00",
       "basis": "source"
@@ -117,7 +116,7 @@
         "sent = 0"
       ],
       "doc": "The new round lifts the block; the master may spend again.",
-      "src": "gm_RunRoundUpdate.c:113"
+      "src": "gm_RunRoundUpdate:21"
     },
     {
       "from": "spent",
@@ -128,7 +127,7 @@
         "sent = 0"
       ],
       "doc": "The master already spent; no further upgrade.",
-      "src": "ai_RequestAusbauUpgrade.c:27"
+      "src": "ai_RequestAusbauUpgrade:8"
     },
     {
       "from": "open",
@@ -143,7 +142,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600).",
-      "src": "ai_RequestAusbauUpgrade.c:24"
+      "src": "ai_RequestAusbauUpgrade:5"
     },
     {
       "from": "open",
@@ -162,7 +161,7 @@
         "cm_SendTraceEnd"
       ],
       "doc": "The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget.",
-      "src": "ai_RequestAusbauUpgrade.c:42"
+      "src": "ai_RequestAusbauUpgrade:23"
     }
   ],
   "notes": [

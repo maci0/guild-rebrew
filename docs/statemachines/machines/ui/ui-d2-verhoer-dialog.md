@@ -61,22 +61,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Player or AI | A character uses the interrogation privilege of its office. |  |  | `d2_OpenVerhoerDialog.c:51` |
-| 1 | Player or AI | automatic | `!is_player` | AI decision | The character is not the human player, so the decision is made without any UI. |  |  | `d2_OpenVerhoerDialog.c:51` |
-| 2 | Player or AI | automatic |  | Player flag check | The character is the human player, so the dialog path is taken. |  |  | `d2_OpenVerhoerDialog.c:68` |
-| 3 | AI decision | automatic | `flag100` | Returned | The computer character already has an interrogation or blackmail running (flag 0x100), so the request is refused. | `ret = 0x20` |  | `d2_OpenVerhoerDialog.c:52` |
-| 4 | AI decision | automatic | `action_points < 4` | Returned | The computer character has fewer than the 4 action points the interrogation costs, so the request is refused. | `ret = 0x20` |  | `d2_OpenVerhoerDialog.c:55` |
-| 5 | AI decision | automatic | `!target_ok` | Returned | The requested target does not exist or is not a valid person. The caller is told there is no target. | `ret = 0x60` | `gm_LookupEntityRecordById` | `d2_OpenVerhoerDialog.c:58` |
-| 6 | AI decision | automatic |  | Returned | All checks pass. The computer character's interrogation order is sent. | `ret = 0x10` | `amt_SendAction0x45` | `d2_OpenVerhoerDialog.c:65` |
-| 7 | Player flag check | automatic | `flag100` | Returned | The player already has an interrogation or blackmail running. A message box says so and the handler reports that it is blocked. | `ret = 0x81` | `d2_ShowModalMessageBox` | `d2_OpenVerhoerDialog.c:70` |
-| 8 | Player flag check | automatic |  | Office list target picker | The player may use the privilege. The office list opens so a target can be picked. |  | `d2_RunOfficeListDialog` | `d2_OpenVerhoerDialog.c:77` |
-| 9 | Office list target picker | automatic | `!picked` | Returned | The player left the office list without picking anyone. Nothing is ordered. | `ret = 2` |  | `d2_OpenVerhoerDialog.c:78` |
-| 10 | Office list target picker | automatic |  | Confirm dialog open | The player picked a target. The confirm scroll appears. | `ret = 2` | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenVerhoerDialog.c:81` |
-| 11 | Confirm dialog open | ok | `blocker_ok` | Confirm dialog open | The player presses OK and has the 4 action points. The interrogation order is sent and the game waits until the server has processed it. | `ret = 0x91`<br>`close_requested = 1` | `amt_SendAction0x45` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_OpenVerhoerDialog.c:91` |
-| 12 | Confirm dialog open | ok |  | Confirm dialog open | The player presses OK with fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is sent and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenVerhoerDialog.c:91` |
-| 13 | Confirm dialog open | cancel |  | Confirm dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog.c:99` |
-| 14 | Confirm dialog open | right-click |  | Confirm dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog.c:103` |
-| 15 | Confirm dialog open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenVerhoerDialog.c:106` |
+| 0 | Not running | enter |  | Player or AI | A character uses the interrogation privilege of its office. |  |  | `d2_OpenVerhoerDialog:13` |
+| 1 | Player or AI | automatic | `!is_player` | AI decision | The character is not the human player, so the decision is made without any UI. |  |  | `d2_OpenVerhoerDialog:13` |
+| 2 | Player or AI | automatic |  | Player flag check | The character is the human player, so the dialog path is taken. |  |  | `d2_OpenVerhoerDialog:30` |
+| 3 | AI decision | automatic | `flag100` | Returned | The computer character already has an interrogation or blackmail running (flag 0x100), so the request is refused. | `ret = 0x20` |  | `d2_OpenVerhoerDialog:14` |
+| 4 | AI decision | automatic | `action_points < 4` | Returned | The computer character has fewer than the 4 action points the interrogation costs, so the request is refused. | `ret = 0x20` |  | `d2_OpenVerhoerDialog:17` |
+| 5 | AI decision | automatic | `!target_ok` | Returned | The requested target does not exist or is not a valid person. The caller is told there is no target. | `ret = 0x60` | `gm_LookupEntityRecordById` | `d2_OpenVerhoerDialog:20` |
+| 6 | AI decision | automatic |  | Returned | All checks pass. The computer character's interrogation order is sent. | `ret = 0x10` | `amt_SendAction0x45` | `d2_OpenVerhoerDialog:27` |
+| 7 | Player flag check | automatic | `flag100` | Returned | The player already has an interrogation or blackmail running. A message box says so and the handler reports that it is blocked. | `ret = 0x81` | `d2_ShowModalMessageBox` | `d2_OpenVerhoerDialog:32` |
+| 8 | Player flag check | automatic |  | Office list target picker | The player may use the privilege. The office list opens so a target can be picked. |  | `d2_RunOfficeListDialog` | `d2_OpenVerhoerDialog:39` |
+| 9 | Office list target picker | automatic | `!picked` | Returned | The player left the office list without picking anyone. Nothing is ordered. | `ret = 2` |  | `d2_OpenVerhoerDialog:40` |
+| 10 | Office list target picker | automatic |  | Confirm dialog open | The player picked a target. The confirm scroll appears. | `ret = 2` | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenVerhoerDialog:43` |
+| 11 | Confirm dialog open | ok | `blocker_ok` | Confirm dialog open | The player presses OK and has the 4 action points. The interrogation order is sent and the game waits until the server has processed it. | `ret = 0x91`<br>`close_requested = 1` | `amt_SendAction0x45` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_OpenVerhoerDialog:53` |
+| 12 | Confirm dialog open | ok |  | Confirm dialog open | The player presses OK with fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is sent and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenVerhoerDialog:53` |
+| 13 | Confirm dialog open | cancel |  | Confirm dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog:61` |
+| 14 | Confirm dialog open | right-click |  | Confirm dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog:65` |
+| 15 | Confirm dialog open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenVerhoerDialog:68` |
 
 ## Events
 

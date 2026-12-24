@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunBuildingUpgradeDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c",
       "module": "GOLDTL",
       "va": "0x005c30e0",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "d2_RunCharacterActionsHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunCharacterActionsHud.c",
       "module": "GOLDTL",
       "va": "0x005a07c0",
       "status": "RELOC",
@@ -25,7 +23,6 @@
     },
     {
       "function": "d2_RunDomizilKabinettMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunDomizilKabinettMenu.c",
       "module": "GOLDTL",
       "va": "0x0058af00",
       "status": "RELOC",
@@ -33,7 +30,6 @@
     },
     {
       "function": "d2_RunDomizilKanoneMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunDomizilKanoneMenu.c",
       "module": "GOLDTL",
       "va": "0x0058ae60",
       "status": "RELOC",
@@ -41,14 +37,12 @@
     },
     {
       "function": "d2_RunGeliebteHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunGeliebteHud.c",
       "module": "GOLDTL",
       "va": "0x005a0250",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWeinschrankMenu.c",
       "function": "d2_RunWeinschrankMenu",
       "module": "GOLDTL",
       "va": "0x005a4030",

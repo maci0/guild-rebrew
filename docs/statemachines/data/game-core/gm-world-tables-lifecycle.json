@@ -10,28 +10,24 @@
   "sources": [
     {
       "function": "gm_Open",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10015950",
       "basis": "source"
     },
     {
       "function": "gm_ResetAllEntities",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005012b0",
       "basis": "source"
     },
     {
       "function": "gm_CleanupObjectEntities",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005012f0",
       "basis": "source"
     },
     {
       "function": "gm_CleanupAllEntities",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00501550",
       "basis": "source"
@@ -126,7 +122,7 @@
       "to": "opening",
       "event": "open",
       "doc": "The game begins loading the world for the chosen map.",
-      "src": "spiel.c:1166"
+      "src": "gm_Open:1"
     },
     {
       "from": "opening",
@@ -137,7 +133,7 @@
         "tables = 4"
       ],
       "doc": "Everything loaded. Before the tables are allocated the market seed block of every town is reset (amounts 1000 and a copy of gm_ProducerInitDataTable). After A_Geb.dat and A_Obj.dat are read, gm_InitObjektHersteller and gm_KillAllSpieler run, the count of producible goods is added to byte +0x21 of each of the 0x58 building prototypes and the RNG is seeded from the timer. The world can now hold buildings, goods and characters.",
-      "src": "spiel.c:1331",
+      "src": "gm_Open:166",
       "calls": [
         "m_alloc",
         "fopen",
@@ -157,7 +153,7 @@
         "tables = fail_step == 1 ? 0 : fail_step == 2 ? 1 : fail_step <= 4 ? 2 : fail_step == 5 ? 3 : 4"
       ],
       "doc": "Loading failed part way. The caller gets a negative code and must still close to release what was allocated.",
-      "src": "spiel.c:1223"
+      "src": "gm_Open:58"
     },
     {
       "from": "open",
@@ -167,7 +163,7 @@
         "gm_FreeGebaeude"
       ],
       "doc": "All buildings are removed while the prototypes stay loaded, as before loading a saved game.",
-      "src": "spiel.c:1462"
+      "src": "gm_ResetAllEntities:5"
     },
     {
       "from": "open",
@@ -179,7 +175,7 @@
         "gm_ClearObjektResources"
       ],
       "doc": "All goods and other objects are removed while the prototypes stay loaded.",
-      "src": "spiel.c:1489"
+      "src": "gm_CleanupObjectEntities:9"
     },
     {
       "from": "open",
@@ -194,7 +190,7 @@
         "m_FreeTracked"
       ],
       "doc": "Cleans every building found by the any-match filter search, then frees each non-null table and zeroes its pointer.",
-      "src": "spiel.c:1613"
+      "src": "gm_CleanupAllEntities:4"
     },
     {
       "from": "partial",
@@ -207,12 +203,12 @@
         "m_FreeTracked"
       ],
       "doc": "Each table is freed only when its pointer is non-null. The building walk is skipped when lpGebaeudePROT is null.",
-      "src": "spiel.c:1620"
+      "src": "gm_CleanupAllEntities:11"
     }
   ],
   "notes": [
     "Only the servers have rows for gm_Open (SERVER 0x10015950 and SERVERDE 0x100142f0).",
-    "Pure lookup switches in spiel.c that hold no state and are not modelled: gm_GetBuildingTypeCategory (spiel.c:5367), gm_EntityClassCheck (4207), gm_GetGuildBuildingKind (4317), gm_GetStatBuildingKind (4358), gm_GetRangeBuildingKind (4400), gm_GetRangeStatId (4492), gm_GetKindStatRange (4559), gm_MapEntityStatRange (4627), gm_MapItemPairRange (4747), gm_GetBuildingLevel (6507), gm_GetTypeGuild (7729). gm_GetGuildHall (7697) maps a guild number to a building filter search by prototype category.",
-    "fail_step 2 (building instance table allocation failed) cannot return -2: gm_Open runs memset(g_entity_ptr, 0, 0xa900) before the null test (spiel.c:1225-1229, SERVER EXACT), so a failed allocation writes through a null pointer. The -2 value in the partial transition is only the code value; this out-of-memory path faults."
+    "Pure lookup switches in spiel.c that hold no state and are not modelled: gm_GetBuildingTypeCategory (gm_GetBuildingTypeCategory:3), gm_EntityClassCheck (4207), gm_GetGuildBuildingKind (4317), gm_GetStatBuildingKind (4358), gm_GetRangeBuildingKind (4400), gm_GetRangeStatId (4492), gm_GetKindStatRange (4559), gm_MapEntityStatRange (4627), gm_MapItemPairRange (4747), gm_GetBuildingLevel (6507), gm_GetTypeGuild (7729). gm_GetGuildHall (7697) maps a guild number to a building filter search by prototype category.",
+    "fail_step 2 (building instance table allocation failed) cannot return -2: gm_Open runs memset(g_entity_ptr, 0, 0xa900) before the null test (gm_Open:60-64, SERVER EXACT), so a failed allocation writes through a null pointer. The -2 value in the partial transition is only the code value; this out-of-memory path faults."
   ]
 }

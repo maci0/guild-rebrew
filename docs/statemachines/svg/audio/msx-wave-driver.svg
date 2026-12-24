@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 807 732" width="807" height="732" role="img" aria-labelledby="t d" data-machine="msx-wave-driver" data-body="0 74 807 658">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 807 732" width="807" height="732" role="img" aria-labelledby="t d" data-machine="msx-wave-driver" data-key="a572c5a0bb21" data-body="0 74 807 658">
 <title id="t">Wave driver slot</title><desc id="d">One of the 16 entries of msx_WaveDrivers (0x006b7ed0..0x006b7f0c in GOLDTL). msx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. msx_ReleaseWaveDriver closes the output and frees all three blocks.</desc>
 <style>
 .fa-bg{fill:#0a1130}

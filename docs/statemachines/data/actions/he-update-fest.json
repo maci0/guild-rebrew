@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_UpdateFest.c",
       "function": "he_UpdateFest",
       "module": "GOLDTL",
       "va": "0x0054b940",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartFest.c",
       "function": "he_StartFest",
       "module": "GOLDTL",
       "va": "0x0054b820",
@@ -103,7 +101,7 @@
       "event": "start",
       "guard": "hold",
       "doc": "The Fest (dinner party) is on hold when it is created, so no date is set and no guest is invited. Only action_state = 0 is written.",
-      "src": "he_StartFest.c:32"
+      "src": "he_StartFest:9"
     },
     {
       "from": "created",
@@ -115,14 +113,14 @@
         "cm_SendSetHE"
       ],
       "doc": "The party is set for the next day at 20:00 and the guests are invited. Due time is now plus 24 hours, +0x56 = 0x14, +0x58 = 0. Invitations go out when send_invites, then cm_SendSetHE(0).",
-      "src": "he_StartFest.c:58"
+      "src": "he_StartFest:35"
     },
     {
       "from": "s0",
       "to": "s0",
       "event": "step",
       "guard": "hold",
-      "src": "he_UpdateFest.c:113",
+      "src": "he_UpdateFest:23",
       "doc": "The record is on hold (flag 4 at +0x78), so the handler leaves it untouched this call."
     },
     {
@@ -134,7 +132,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The host's home has no room object for the party (object 0x17), so it does not take place. Due now, cm_SendSetHE(-1).",
-      "src": "he_UpdateFest.c:120"
+      "src": "he_UpdateFest:30"
     },
     {
       "from": "s0",
@@ -149,7 +147,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Builds the party from the room object 0x17 (or from the record's own guest ids) and resolves it. If the result is 0 and the host is a player (type 6 or 7) a summary message 0x1787 with one line per guest is posted. Then cm_SendSetHE(-1).",
-      "src": "he_UpdateFest.c:207"
+      "src": "he_UpdateFest:117"
     },
     {
       "from": "end",
@@ -158,21 +156,21 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateFest.c:109",
+      "src": "he_UpdateFest:19",
       "doc": "The party is over (or was cancelled) and its record is removed."
     },
     {
       "from": "*",
       "to": "end",
       "event": "cancel",
-      "src": "he_UpdateFest.c:108",
+      "src": "he_UpdateFest:18",
       "doc": "Another part of the game cancels the action (the record owner died, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
     }
   ],
   "notes": [
-    "he_UpdateFest also has a case 1 (line 190) that only sends cm_SendSetHE(-1). No code in the two source files sets action_state to 1, so the state is left out.",
-    "In the branch where the room object is missing (g == 0, line 165) the C reads g->ids[i]; this matches the recompiled bytes and is kept as is.",
+    "he_UpdateFest also has a case 1 (he_UpdateFest:119) that only sends cm_SendSetHE(-1). No code in the two source files sets action_state to 1, so the state is left out.",
+    "In the branch where the room object is missing (g == 0, he_UpdateFest:94) the C reads g->ids[i]; this matches the recompiled bytes and is kept as is.",
     "Addresses: GOLD 0x00543a10, GOLDDE 0x005437c0, GOLDTL 0x0054b940 and GOLDDETL 0x00531de0.",
-    "Registered in he_RegisterEventHandlers.c:166 as kind 55."
+    "Registered in he_RegisterEventHandlers:30 as kind 55."
   ]
 }

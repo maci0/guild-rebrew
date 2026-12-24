@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1067 406" width="1067" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-history-level-dialog" data-body="0 74 1067 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1067 406" width="1067" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-history-level-dialog" data-key="da974d0525d4" data-body="0 74 1067 332">
 <title id="t">Next mission level dialog</title><desc id="d">Shown by d2_FinishHistoryMissionDialog after a mission. Lists the free game, five mission levels and a back item; levels up to the reached one are disabled. Picking a level runs d2_ChooseMission.</desc>
 <style>
 .fa-bg{fill:#0a1130}

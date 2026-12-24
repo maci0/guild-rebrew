@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 723 671" width="723" height="671" role="img" aria-labelledby="t d" data-machine="ui-d2-theatre-cutscene-picker" data-body="0 74 723 597">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 723 671" width="723" height="671" role="img" aria-labelledby="t d" data-machine="ui-d2-theatre-cutscene-picker" data-key="c1e9972f9159" data-body="0 74 723 597">
 <title id="t">Theatre cutscene picker (test menu)</title><desc id="d">List form misc\theatre with ten entries that each trigger one cutscene or city event for testing. Only the duel entry closes the form; every other entry leaves it open for another pick.</desc>
 <style>
 .fa-bg{fill:#0a1130}

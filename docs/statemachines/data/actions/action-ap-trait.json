@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c",
       "function": "he_RunApTraitAction",
       "module": "GOLDTL",
       "va": "0x00551a20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AllocApTraitAction.c",
       "function": "he_AllocApTraitAction",
       "module": "GOLDTL",
       "va": "0x005519a0",
@@ -136,7 +134,7 @@
         "cm_SendSetHE"
       ],
       "doc": "A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1).",
-      "src": "he_AllocApTraitAction.c:20"
+      "src": "he_AllocApTraitAction:9"
     },
     {
       "from": "created",
@@ -145,14 +143,14 @@
       "actions": [
         "rounds = 0"
       ],
-      "src": "he_AllocApTraitAction.c:24",
+      "src": "he_AllocApTraitAction:13",
       "doc": "First record of this kind for the house: the five day run starts with a cleared counter."
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner entity of the action no longer exists, was replaced or is dead. The framework marks the record so the handler removes it on this dispatch."
     },
     {
@@ -162,7 +160,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunApTraitAction.c:35",
+      "src": "he_RunApTraitAction:9",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -172,7 +170,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunApTraitAction.c:35",
+      "src": "he_RunApTraitAction:9",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -181,7 +179,7 @@
       "event": "tick",
       "guard": "replica",
       "doc": "This peer only holds a copy of the course of study (kind 0x5f is HE_UNI, university, in he_ActionNames). The driving peer raises the skills, so the handler returns.",
-      "src": "he_RunApTraitAction.c:39"
+      "src": "he_RunApTraitAction:13"
     },
     {
       "from": "s0",
@@ -189,7 +187,7 @@
       "event": "tick",
       "guard": "!cmd_done",
       "doc": "Pending command not finished: return.",
-      "src": "he_RunApTraitAction.c:43"
+      "src": "he_RunApTraitAction:17"
     },
     {
       "from": "s0",
@@ -200,7 +198,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The person who pays is gone, so the study ends. Due time = now, cm_SendSetHE(-1).",
-      "src": "he_RunApTraitAction.c:52"
+      "src": "he_RunApTraitAction:26"
     },
     {
       "from": "s0",
@@ -215,7 +213,7 @@
         "he_RegisterApEvent"
       ],
       "doc": "The fifth and last day of study: the skills go up once more and the closing message is next. action_state = (++counter >= 5) = 1. Due hour field +0x56 += 0x18.",
-      "src": "he_RunApTraitAction.c:58"
+      "src": "he_RunApTraitAction:32"
     },
     {
       "from": "s0",
@@ -229,14 +227,14 @@
         "he_RegisterApEvent"
       ],
       "doc": "One more day of study. The student gets better in two skills and the person at +0xac pays the fee. Raises both skills, formats text 0x1a9e and registers an event with -(+0xb4) as the money change. Due hour field +0x56 += 0x18 (24 hours).",
-      "src": "he_RunApTraitAction.c:58"
+      "src": "he_RunApTraitAction:32"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "guard": "replica",
-      "src": "he_RunApTraitAction.c:39",
+      "src": "he_RunApTraitAction:13",
       "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
     },
     {
@@ -244,7 +242,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "!cmd_done",
-      "src": "he_RunApTraitAction.c:43",
+      "src": "he_RunApTraitAction:17",
       "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
     },
     {
@@ -255,7 +253,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunApTraitAction.c:67",
+      "src": "he_RunApTraitAction:41",
       "doc": "The person who should receive the closing message is gone, so the action ends without it."
     },
     {
@@ -271,12 +269,12 @@
         "cm_SendSetHE"
       ],
       "doc": "The study is finished and the payer is told. Posts text 0x1a9f, increments f_64 of the payer's table entry, then cm_SendSetHE(-1).",
-      "src": "he_RunApTraitAction.c:77"
+      "src": "he_RunApTraitAction:51"
     }
   ],
   "notes": [
-    "States 0 and 1 are written directly into the record (he_RunApTraitAction.c:58); only the cancel value -1 goes through cm_SendSetHE.",
+    "States 0 and 1 are written directly into the record (he_RunApTraitAction:32); only the cancel value -1 goes through cm_SendSetHE.",
     "The return value of cm_SendSetHE(-1) is not stored in the run handler, so the next dispatch is not gated on that command.",
-    "The study dialogs d2_RunStudiumDialog.c and d2_RunStudiumOfferDialog.c create the record: the student is the owner, +0xac the local player, +0xb4 the fee and +0xb8 and +0xb9 the two chosen skills."
+    "The study dialogs d2_RunStudiumDialog and d2_RunStudiumOfferDialog create the record: the student is the owner, +0xac the local player, +0xb4 the fee and +0xb8 and +0xb9 the two chosen skills."
   ]
 }

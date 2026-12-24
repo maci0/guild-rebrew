@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunBankContactMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunBankContactMenu.c",
       "module": "GOLDTL",
       "va": "0x005a7200",
       "status": "RELOC",
@@ -118,7 +117,7 @@
         "RegisterStatusText"
       ],
       "doc": "The player enters the bank. The status texts are cleared, one frame runs, and then every pass registers the clickable counters again (exchange and loan always, Meisterbrief and wealth overview with UI flag 0x200).",
-      "src": "d2_RunBankContactMenu.c:26"
+      "src": "d2_RunBankContactMenu:11"
     },
     {
       "from": "idle",
@@ -130,7 +129,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The frame loop ended before the first frame, so the bank view is left at once.",
-      "src": "d2_RunBankContactMenu.c:27"
+      "src": "d2_RunBankContactMenu:12"
     },
     {
       "from": "menu",
@@ -144,7 +143,7 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicks the Meisterbrief (master's certificate) hotspot. Its purchase dialog opens.",
-      "src": "d2_RunBankContactMenu.c:39"
+      "src": "d2_RunBankContactMenu:24"
     },
     {
       "from": "menu",
@@ -158,7 +157,7 @@
         "d2_SelectWealthOverviewTarget"
       ],
       "doc": "The player clicks the Vermoegensuebersicht (wealth overview) hotspot. A target selection for the wealth report opens.",
-      "src": "d2_RunBankContactMenu.c:43"
+      "src": "d2_RunBankContactMenu:28"
     },
     {
       "from": "menu",
@@ -172,7 +171,7 @@
         "d2_RunGeldleiheWechselDialog"
       ],
       "doc": "The player clicks money exchange in a bank they own. The owner's dialog for setting exchange terms opens.",
-      "src": "d2_RunBankContactMenu.c:49"
+      "src": "d2_RunBankContactMenu:34"
     },
     {
       "from": "menu",
@@ -185,7 +184,7 @@
         "d2_ShowMoneyExchangeDialog"
       ],
       "doc": "The player clicks money exchange in someone else's bank. The customer exchange dialog opens.",
-      "src": "d2_RunBankContactMenu.c:57"
+      "src": "d2_RunBankContactMenu:42"
     },
     {
       "from": "menu",
@@ -199,7 +198,7 @@
         "d2_RunKreditGeberDialog"
       ],
       "doc": "The player clicks loans in a bank they own. The lender's dialog for granting credit opens.",
-      "src": "d2_RunBankContactMenu.c:52"
+      "src": "d2_RunBankContactMenu:37"
     },
     {
       "from": "menu",
@@ -212,7 +211,7 @@
         "d2_ShowLoanDialog"
       ],
       "doc": "The player clicks loans in someone else's bank. The borrower's loan dialog opens.",
-      "src": "d2_RunBankContactMenu.c:60"
+      "src": "d2_RunBankContactMenu:45"
     },
     {
       "from": "menu",
@@ -220,11 +219,11 @@
       "event": "frame",
       "guard": "!frame_loop_alive",
       "doc": "The frame loop ended, for example because the player left the room. The bank view closes.",
-      "src": "d2_RunBankContactMenu.c:66"
+      "src": "d2_RunBankContactMenu:51"
     }
   ],
   "notes": [
     "The loop has no right click handler of its own. It ends when main_RunFrameLoop returns 0.",
-    "After the Meisterbrief or wealth handler returns, sv_ClickedObjekt is read again and can match the exchange or loan hotspot in the same frame (lines 40-46)."
+    "After the Meisterbrief or wealth handler returns, sv_ClickedObjekt is read again and can match the exchange or loan hotspot in the same frame (d2_RunBankContactMenu:26-32)."
   ]
 }

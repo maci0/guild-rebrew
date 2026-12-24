@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 599 400" width="599" height="400" role="img" aria-labelledby="t d" data-machine="d3-fog-enable" data-body="0 74 599 326">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 599 400" width="599" height="400" role="img" aria-labelledby="t d" data-machine="d3-fog-enable" data-key="ff912fb1b251" data-body="0 74 599 326">
 <title id="t">Scene fog and far plane cutoff</title><desc id="d">d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to the fog end. An empty range turns fog off and puts the far plane back to the saved cutoff. Each call also stores the fog colour.</desc>
 <style>
 .fa-bg{fill:#0a1130}
