@@ -11518,7 +11518,6 @@ d3_RenderFloor.c.obj : error LNK2001: unresolved external symbol _d3_FrameMinDep
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_FrameMinDepth
 d3_BlitFloorTileCells.c.obj : error LNK2001: unresolved external symbol _g_631220
 dd_InitDisplayMode.c.obj : error LNK2001: unresolved external symbol _g_631220
-d3_BlitFloorTileCells.c.obj : error LNK2001: unresolved external symbol _d3_BlitWeightedFloorRowsProc
 d3_BlitFloorTileCells.c.obj : error LNK2001: unresolved external symbol _d3_FloorOutputPitch
 d3_BlitWeightedFloorRows16.c.obj : error LNK2001: unresolved external symbol _d3_FloorOutputPitch
 d3_BlitWeightedFloorRows16NoMMX.c.obj : error LNK2001: unresolved external symbol _d3_FloorOutputPitch
@@ -11802,8 +11801,6 @@ d3_GetTerrainSurfaceType.c.obj : error LNK2001: unresolved external symbol _g_fe
 d3_RebuildFloorTextureLayer.c.obj : error LNK2001: unresolved external symbol _g_fe73f8
 d3_RenderFloor.c.obj : error LNK2001: unresolved external symbol _g_fe73f8
 d3_RenderMirroredObject.c.obj : error LNK2001: unresolved external symbol _g_fe73f8
-d3_InitFloorTileCache.c.obj : error LNK2001: unresolved external symbol _d3_BlitWeightedFloorRowsProc
-d3_ShutdownFloorTileCache.c.obj : error LNK2001: unresolved external symbol _d3_BlitWeightedFloorRowsProc
 d3_InitFloorTileCache.c.obj : error LNK2001: unresolved external symbol _dd_CpuHasMmx
 d3_InitFloorTileCache.c.obj : error LNK2001: unresolved external symbol _d3_FloorBlendWeights32
 d3_InitFloorTileCache.c.obj : error LNK2001: unresolved external symbol _d3_FloorBlendWeights64
