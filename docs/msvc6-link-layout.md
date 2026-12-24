@@ -24,6 +24,10 @@ The IAT begins .rdata; the server has no separate .idata section. A matching imp
 name list does not establish identical slot order, hints or physical placement.
 Inspect the reference with `uv run --frozen rebrew binary pe --target server.dll --json`.
 
+The Rich headers of `server.dll` and `server_de.dll` count 37 C objects each. Our
+links have the same number, placeholder files for data included, so every added or
+removed C object breaks the byte identity even when code and data stay the same.
+
 ## Find the actual contribution
 
 Inspect the selected objects, archive extraction and map before explaining a gap.
