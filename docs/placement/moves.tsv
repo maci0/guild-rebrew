@@ -3179,3 +3179,18 @@ src/Develop/DieGildeAddOn/game/client_state.c	src/Develop/DieGildeAddOn/game/io_
 src/Develop/DieGildeAddOn/game/dialog_5e3b.c	src/Develop/DieGildeAddOn/loadsave/ls_QuickSave.c	moved	inferred	ls_QuickSave	behind the ls_ save preview functions in all four clients; behind loadsave.c, unit open
 src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c	src/Develop/Units/d2.v1/d2_EnterMenuScreen.c	moved	inferred	d2_EnterMenuScreen	between d2_AddMenuOptionButton and d2_RestoreHudAfterPause in all four clients
 src/Develop/DieGildeAddOn/game/dialog_5e3b.c	src/Develop/Units/d2.v1/d2_EnterMenuScreen.c	moved	inferred	d2_EnterMenuScreen	T&L copy of the function in the Gold file; the shared source gives identical code in all four clients
+src/Develop/DieGildeAddOn/game/gm_ComputeWerbungSteps.c	src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c	moved	inferred	gm_CalcWerbungSteps	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/gm_CreditCityTreasury.c	src/Develop/DieGildeAddOn/game/gm_DebitCityTreasury.c	moved	inferred	gm_DebitCityTreasury	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/gm_AdjustSlot170Resource.c	src/Develop/DieGildeAddOn/game/gm_ExecCannonFire.c	moved	inferred	gm_ExecCannonFire	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/gm_GetLiteracyRate.c	src/Develop/DieGildeAddOn/game/gm_GetJusticeRating.c	moved	inferred	gm_GetJusticeRating	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/gm_GetWorkforceOutput.c	src/Develop/DieGildeAddOn/game/gm_GetTypeWageBase.c	moved	inferred	gm_GetTypeWageBase	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/gm_ReplenishAiBuildingFunds.c	src/Develop/DieGildeAddOn/game/gm_ReplenishPersonFunds.c	moved	inferred	gm_ReplenishPersonFunds	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/gm_UpdateAllBuildingLevels.c	src/Develop/DieGildeAddOn/game/gm_UpdateAllTitles.c	moved	inferred	gm_UpdateAllTitles	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/he_RestartAction03b.c	src/Develop/DieGildeAddOn/game/he_RestartMarktSupervisor.c	moved	inferred	he_RestartMarktSupervisor	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/he_RunDelayedEntityDemotion.c	src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungFinish.c	moved	inferred	he_RunMeisterpruefungFinish	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/he_StartAction0x1b.c	src/Develop/DieGildeAddOn/game/he_StartGebVerkaufen.c	moved	inferred	he_StartGebVerkaufen	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/he_StartAction0x67.c	src/Develop/DieGildeAddOn/game/he_StartPacht.c	moved	inferred	he_StartPacht	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/he_StartAction0x42EntityMsg.c	src/Develop/DieGildeAddOn/game/he_StartRandomEvent.c	moved	inferred	he_StartRandomEvent	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/he_AllocTimedFlagAction.c	src/Develop/DieGildeAddOn/game/he_StartReparatur.c	moved	inferred	he_StartReparatur	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/he_InitAction0x02.c	src/Develop/DieGildeAddOn/game/he_StartUpgradeDummy.c	moved	inferred	he_StartUpgradeDummy	the file holds only this function and carries its name
+src/Develop/DieGildeAddOn/game/he_TriggerAction0x67.c	src/Develop/DieGildeAddOn/game/he_TriggerLeaseOffer.c	moved	inferred	he_TriggerLeaseOffer	the file holds only this function and carries its name
