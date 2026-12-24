@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char d3d_UsedCard[824];
+#include "Develop/Units/dd_vesa/dd_device.h"
 extern unsigned char g_633450;
 /* clang-format on */
 
@@ -18,12 +18,6 @@ typedef union ResourceStyle {
 	} bits;
 } ResourceStyle;
 
-float g_5f9430 = -1.0f;
-float g_5f9434 = -1.0f;
-float g_5f9438 = -1.0f;
-float g_5f943c = -1.0f;
-float g_5f9440 = -1.0f;
-float g_5f9444 = -1.0f;
 /* ADDRESS: GOLD 0x00448200 */
 /* ADDRESS: GOLDDE 0x00448200 */
 SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag)
@@ -34,7 +28,7 @@ SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag)
 	style.value = 0;
 	style.bits.alpha = 0x7f;
 	style.bits.flag = flag;
-	if (d3d_Device != 0 && (*(unsigned char*) ((char*) d3d_UsedCard + 0x30c) & 1)) {
+	if (d3d_Device != 0 && d3d_UsedCard.info.alphaShade) {
 		resource = d3_LoadOrReuseTexture(name, style.value, 0, 0);
 		if (resource != 0) {
 			d3_LoadTextureSurface(resource, 0);
@@ -87,12 +81,19 @@ char d3_DrawRotatedTextureQuad(
 	}
 
 	++d3_SceneRenderLock;
-	oldWidth = g_5f9430;
-	oldHeight = g_5f9434;
-	oldX = g_5f9438;
-	oldY = g_5f943c;
+	oldWidth = d3d_ViewportWidth;
+	oldHeight = d3d_ViewportHeight;
+	oldX = d3d_ViewportX;
+	oldY = d3d_ViewportY;
 
-	d3d_SetViewportProjection((float) d3_ScreenWidth, (float) d3_ScreenHeight, 0, 0, g_5f9440, g_5f9444);
+	d3d_SetViewportProjection(
+		(float) d3_ScreenWidth,
+		(float) d3_ScreenHeight,
+		0,
+		0,
+		d3d_ViewportNearClip,
+		d3d_ViewportFarClip
+	);
 	d3d_BeginScene(0, 0, 0);
 
 	vertexBytes = sizeof vertices;
@@ -194,7 +195,7 @@ char d3_DrawRotatedTextureQuad(
 	}
 
 	d3d_EndScene();
-	d3d_SetViewportProjection(oldWidth, oldHeight, oldX, oldY, g_5f9440, g_5f9444);
+	d3d_SetViewportProjection(oldWidth, oldHeight, oldX, oldY, d3d_ViewportNearClip, d3d_ViewportFarClip);
 	--d3_SceneRenderLock;
 	return 1;
 }

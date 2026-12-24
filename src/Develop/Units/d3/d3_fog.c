@@ -48,7 +48,7 @@ void d3_SetFogRange(float a, float b)
 
 #if defined(REBREW_GOLD)
 extern unsigned char g_633450;
-extern unsigned char g_fe798d;
+#include "Develop/Units/dd_vesa/dd_device.h"
 
 /* ADDRESS: GOLD 0x0043a6f0 */
 /* ADDRESS: GOLDDE 0x0043a6f0 */
@@ -56,7 +56,7 @@ void d3_SetFog(float fog_start, float fog_end, int fog_color)
 {
 	char on;
 
-	if (g_633450 == 0 || (g_fe798d & 0x20) == 0) {
+	if (g_633450 == 0 || !d3d_UsedCard.info.vertexFog) {
 		return;
 	}
 	if (fog_start < fog_end) {

@@ -1,3 +1,6 @@
+#ifdef REBREW_GOLD
+#include "Develop/Units/dd_vesa/dd_device.h"
+#endif
 #include <string.h>
 extern int d3_RasterHeightParam;
 
@@ -29,7 +32,6 @@ void d3_ReleaseTexture(int);
 int d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
 #endif
 #include "d3_shadow_textures.h"
-extern char d3d_UsedCard[824];
 extern float d3s_ShadowDecalVectorB[6];
 extern int d3s_BuildingPointCount;
 extern int d3s_BuildingPolyCount;
@@ -167,8 +169,8 @@ void d3_InitShadowSystem(
 	unsigned int maxSize_local = maxSize;
 	unsigned int cells;
 
-	if (maxSize_local >= *(unsigned int*) ((char*) d3d_UsedCard + 0x318)) {
-		maxSize_local = *(unsigned int*) ((char*) d3d_UsedCard + 0x318);
+	if (maxSize_local >= d3d_UsedCard.info.maxTextureWidth) {
+		maxSize_local = d3d_UsedCard.info.maxTextureWidth;
 	}
 	d3_ShadowMaxTextureSize = maxSize_local;
 	d3_ShadowTextureSize = minSize;

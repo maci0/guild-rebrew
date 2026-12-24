@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int d3d_UsedTexFormat[20];
+#include "Develop/Units/d3/d3_texture_formats.h"
 void* m_alloc(int, int);
 void m_FreeTracked(void*);
 
@@ -12,7 +12,6 @@ extern void* g_633f08;
 #define SURFACE_CACHE_USED g_fb907c
 #define SURFACE_CACHE_SLOTS g_633f08
 
-extern unsigned char g_fe7a0d;
 void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char* rgb);
 void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb);
 /* ADDRESS: GOLD 0x0045f600 */
@@ -184,7 +183,7 @@ void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char*
 	if (texture_bytes[0x68] & 4) {
 		d3d_CreateSquareTexture(
 			*(unsigned int*) (texture_bytes + 0x74),
-			(unsigned int*) ((int) &d3d_UsedTexFormat + 0x2c),
+			(unsigned int*) &d3d_UsedTexFormat.alpha_format,
 			(void**) (texture_bytes + 0x60),
 			(void**) (texture_bytes + 0x64),
 			0,
@@ -195,7 +194,7 @@ void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char*
 	else {
 		d3d_CreateSquareTexture(
 			*(unsigned int*) (texture_bytes + 0x74),
-			(unsigned int*) ((int) &d3d_UsedTexFormat + 0x8),
+			(unsigned int*) &d3d_UsedTexFormat.format,
 			(void**) (texture_bytes + 0x60),
 			(void**) (texture_bytes + 0x64),
 			paletteCount,
@@ -232,7 +231,7 @@ void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char
 					if (((unsigned char*) slot)[0x10] == format_bit) {
 						goto found;
 					}
-					if (g_fe7a0d != 0) {
+					if (d3d_UsedTexFormat.same_format != 0) {
 						goto found;
 					}
 				}

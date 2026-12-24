@@ -1,8 +1,6 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
+#include "Develop/Units/d3/d3_texture_formats.h"
 
-extern unsigned int g_fe79fc;
-extern unsigned int g_fe7a00;
-extern unsigned int g_fe7a04;
 extern unsigned int d3_FloorBlueTable;
 extern unsigned char g_63373c;
 extern unsigned char d3_FloorRenderModeFlags;
@@ -19,7 +17,12 @@ extern void d3_BuildFloorTileAtlasCoordinates(float* coords);
 /* ADDRESS: GOLDDE 0x0043fe00 */
 void d3_InitFloorTileRenderer(int count, unsigned int resolution, unsigned char mode, unsigned char option)
 {
-	dd_BuildPixelChannelTables(g_fe79fc, g_fe7a00, g_fe7a04, &d3_FloorBlueTable);
+	dd_BuildPixelChannelTables(
+		d3d_UsedTexFormat.alpha_format.red_mask,
+		d3d_UsedTexFormat.alpha_format.green_mask,
+		d3d_UsedTexFormat.alpha_format.blue_mask,
+		&d3_FloorBlueTable
+	);
 	d3_InitFloorTileCache(count);
 	d3_SetFloorTextureResolution(resolution);
 	g_63373c = mode;
