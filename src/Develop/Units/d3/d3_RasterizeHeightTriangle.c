@@ -26,6 +26,7 @@ void d3_RasterizeHeightTriangle(
 	int r
 )
 {
+	float* points = v;
 	int top = -1;
 	float* p5 = v + 5;
 	float* p4 = v + 4;
@@ -43,7 +44,8 @@ void d3_RasterizeHeightTriangle(
 	float dy1;
 	float dy2;
 
-	det = v[3] * v[4] - v[2] * v[5] + v[2] * v[1] - v[0] * v[3] + v[0] * (*p5) - (*p4) * v[1];
+	det = points[3] * points[4] - points[2] * points[5] + points[2] * points[1] - points[0] * points[3] +
+		  points[0] * (*p5) - (*p4) * points[1];
 	if (det > 0.0) {
 		p4 = v + 4;
 		cp = colors + 2;
@@ -134,7 +136,7 @@ void d3_RasterizeHeightTriangle(
 	d3_RasterGridRadius = r;
 	count = (((flip ? d3_RasterVertexY[i] : d3_RasterVertexY[lower2]) + 0xffff) >> 16) - ymin;
 	d3_RasterizeHeightRows(count, size, flags, 1, ymin);
-	if (d3_RasterVertexY[i] == d3_RasterVertexY[lower2]) {
+	if (d3_RasterVertexY[lower2] == d3_RasterVertexY[i]) {
 		return;
 	}
 	ymin += count;
