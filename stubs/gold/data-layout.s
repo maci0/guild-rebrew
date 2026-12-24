@@ -244,7 +244,6 @@ VAR _cut_TurnDurationTicks, 0x60d344
 VAR _cut_DuelHudFormId, 0x60d348
 VAR _cut_SceneScriptId, 0x60d34c
 VAR _d2_ProgressBarTotalDuration, 0x60d354
-VAR _str_bewegung_zu_boden_sinken, 0x60ded8
 VAR _srv_EntityKindNames, 0x60eac0
 VAR _ahm_DrawStepCandidates, 0x60f190
 VAR _gm_LawEntries, 0x611238
