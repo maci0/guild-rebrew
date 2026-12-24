@@ -8080,6 +8080,7 @@ rd_ConnectBuildingToSupermap.c.obj : error LNK2001: unresolved external symbol _
 rd_ConnectBuildingToSupermap.c.obj : error LNK2001: unresolved external symbol _rd_SupermapSceneSource
 rd_object.c.obj : error LNK2001: unresolved external symbol _d3_MissingLodFlag
 d3_LoadObjectFile.c.obj : error LNK2001: unresolved external symbol _d3_MissingLodFlag
+d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_MissingLodFlag
 sim.c.obj : error LNK2001: unresolved external symbol _gm_EntityAgeLimitField
 sim.c.obj : error LNK2001: unresolved external symbol _gm_EntityAgeField
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_EntityAgeField
@@ -8479,6 +8480,7 @@ d3_ProjectPointsToScreen.c.obj : error LNK2001: unresolved external symbol _d3_R
 d3_ProjectPointsToScreen.c.obj : error LNK2001: unresolved external symbol _d3_ReflectionPlaneNormalX
 d3_InitUniverse.c.obj : error LNK2001: unresolved external symbol _d3_InteriorSupermap
 d3_interface.c.obj : error LNK2001: unresolved external symbol _d3_InteriorSupermap
+d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_InteriorSupermap
 d3_shadow_textures.c.obj : error LNK2001: unresolved external symbol _d3_InteriorSupermap
 Error.c.obj : error LNK2001: unresolved external symbol _g_log_file_handle
 Error.c.obj : error LNK2001: unresolved external symbol _g_log_buffer
@@ -8924,10 +8926,11 @@ d2_ClearRadioGroup.c.obj : error LNK2001: unresolved external symbol _d2_RadioGr
 d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroups
 d2_RunChoosePlayerDialog.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroups
 d2_RunDiebesgildeInfoDialog.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroups
+d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
 d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
 d2_RunCityScrollMapDialog.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
 d2_RunSchwarzesBrettDialog.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
-d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
+d2_RunTradeInventoryPanel.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
 d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowActiveView
 d2_ConfirmTextIdMessageBox.c.obj : error LNK2001: unresolved external symbol _d2_ConfirmTextMsgBoxLock
 d2_ConfirmUseObjekt.c.obj : error LNK2001: unresolved external symbol _d2_InventoryPanelEntity
@@ -9904,9 +9907,7 @@ d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogSta
 d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogStart
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogStart
 d3_interface.c.obj : error LNK2001: unresolved external symbol _g_633b24
-d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _g_633b24
 d3_interface.c.obj : error LNK2001: unresolved external symbol _g_633b20
-d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _g_633b20
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
 d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
 d3_interface.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
@@ -10033,7 +10034,6 @@ d3_FlushRenderQueues.c.obj : error LNK2001: unresolved external symbol _d3_Softw
 d3_FreeOctreeNodes.c.obj : error LNK2001: unresolved external symbol _d3_OctreeAuxBuffer
 d3_GetShadowPlaneHeight.c.obj : error LNK2001: unresolved external symbol _d3_TerrainLayerSurfaceTypes
 d3_GetTerrainSurfaceType.c.obj : error LNK2001: unresolved external symbol _d3_TerrainLayerSurfaceTypes
-d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_TerrainLayerSurfaceTypes
 d3sm_Destroy.c.obj : error LNK2001: unresolved external symbol _d3_TerrainLayerSurfaceTypes
 d3_GetShadowPlaneHeight.c.obj : error LNK2001: unresolved external symbol _d3s_ShadowsDrawn
 d3_RenderSceneObject.c.obj : error LNK2001: unresolved external symbol _d3s_ShadowsDrawn
@@ -10061,7 +10061,6 @@ d3_RenderSortedTrianglesHW.c.obj : error LNK2001: unresolved external symbol _g_
 d3_UpdateAndRenderEffect.c.obj : error LNK2001: unresolved external symbol _g_fc5338
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_1052a40
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_1052ba4
-d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _g_6339e4
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773df4
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_774748
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773e24

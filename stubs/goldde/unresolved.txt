@@ -1106,7 +1106,7 @@ d2_StartScreenFade.c.obj : error LNK2001: unresolved external symbol _d2_Overlay
 d2_ClearOwnerDirtyRects.c.obj : error LNK2001: unresolved external symbol _d2_DirtyRects
 d2_ClearPreviewTexture.c.obj : error LNK2001: unresolved external symbol _d2_CityMapPreviewSurface
 d2_RunPlayerEditorDialog.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroups
-d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
+d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
 d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowActiveView
 d2_CollectPromotionPeers.c.obj : error LNK2001: unresolved external symbol _ls_DynamicEntitySaveEntries
 d2_ConfirmTextIdMessageBox.c.obj : error LNK2001: unresolved external symbol _d2_ConfirmTextMsgBoxLock
@@ -1597,9 +1597,6 @@ d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_1052a40
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_1052ba4
 d3_LoadObjectFile.c.obj : error LNK2001: unresolved external symbol _d3_MissingLodFlag
 d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_ShadowSupermapDepth
-d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _g_633b24
-d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _g_633b20
-d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _g_6339e4
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773df4
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_774748
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773e24
@@ -1777,6 +1774,8 @@ d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_FogColor
 d3_interface.c.obj : error LNK2001: unresolved external symbol _g_6339dc
 d3_interface.c.obj : error LNK2001: unresolved external symbol _g_633414
 d3_interface.c.obj : error LNK2001: unresolved external symbol _d3_DebugSelectedNode
+d3_interface.c.obj : error LNK2001: unresolved external symbol _g_633b24
+d3_interface.c.obj : error LNK2001: unresolved external symbol _g_633b20
 d3_interface.c.obj : error LNK2001: unresolved external symbol _g_fc52f0
 d3_shadow_textures.c.obj : error LNK2001: unresolved external symbol _d3s_ShadowCacheSlotSize
 d3_shadow_textures.c.obj : error LNK2001: unresolved external symbol _d3s_ShadowCacheCapacity

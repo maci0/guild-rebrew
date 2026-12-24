@@ -259,7 +259,6 @@ VAR _g_6338c4, 0x6338c4
 VAR _d3_SceneContextSwitched, 0x6339db
 VAR _g_6339dc, 0x6339dc
 VAR _d3_MissingLodFlag, 0x6339e4
-VAR _g_6339e4, 0x6339e4
 VAR _d3_ResolvedAssetPath, 0x633a00
 VAR _d3_BinaryChunkDepth, 0x633b00
 VAR _d3_SceneRenderLock, 0x633b04
