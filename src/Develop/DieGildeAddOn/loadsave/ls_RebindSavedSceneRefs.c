@@ -13,6 +13,14 @@ struct LS_SAVED_SCENE_REF {
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 #define ls_SavedSceneRefs ((struct LS_SAVED_SCENE_REF*) ((char*) cm_CommandStatusQueue + 1))
 
+/* The scene object field that holds its building moved by 4 bytes in the T&L editions. */
+#ifdef REBREW_GOLD
+extern unsigned char* lpGebaeudeINST;
+#define SCENE_OBJECT_BUILDING 0x200
+#else
+#define SCENE_OBJECT_BUILDING 0x204
+#endif
+
 void d3_SelectSceneContext(int, int);
 int gm_LookupEntityRecordById(int);
 int gm_FindRecordById(int);
@@ -21,6 +29,8 @@ int cut_FindCutsceneById(int);
 
 /* ADDRESS: GOLDTL 0x0051ea70 */
 /* ADDRESS: GOLDDETL 0x00507d40 */
+/* ADDRESS: GOLD 0x00519ad0 */
+/* ADDRESS: GOLDDE 0x00519aa0 */
 void ls_RebindSavedSceneRefs(void)
 {
 	int savedContextIndex;
@@ -33,7 +43,7 @@ void ls_RebindSavedSceneRefs(void)
 	for (buildingIndex = 0; buildingIndex < 0x100; buildingIndex++) {
 		buildingRecord = ((char*) lpGebaeudeINST) + buildingIndex * 0xa9;
 		if (*buildingRecord != 0 && ((BUILDING_RECORD*) buildingRecord)->scene_object.p != 0) {
-			*(char**) (((BUILDING_RECORD*) buildingRecord)->scene_object.p + 0x204) = buildingRecord;
+			*(char**) (((BUILDING_RECORD*) buildingRecord)->scene_object.p + SCENE_OBJECT_BUILDING) = buildingRecord;
 		}
 	}
 	d3_SelectSceneContext(savedContextIndex, 1);

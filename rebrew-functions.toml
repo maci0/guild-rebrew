@@ -154814,13 +154814,14 @@ kind = "FUNCTION"
 ["GOLD.0x004a63f0"]
 size = 375
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-19T09:29:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.ai_FindEntityInFavorRange.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c"
 name = "ai_FindEntityInFavorRange"
 symbol = "_ai_FindEntityInFavorRange"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/GOLD.ai_FindEntityInFavorRange.c"
 
 ["GOLD.0x004a63f0".verification]
 source_hash = "a6a7ce8175b43bf6331289e906dcb5a248b055901ed246369606552fc2cf27a3"
@@ -162539,13 +162540,14 @@ kind = "FUNCTION"
 ["GOLD.0x004acae0"]
 size = 728
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-19T22:35:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.ai_LoadHistoricalDfn.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c"
 name = "ai_LoadHistoricalDfn"
 symbol = "_ai_LoadHistoricalDfn"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/GOLD.ai_LoadHistoricalDfn.c"
 
 ["GOLD.0x004acae0".verification]
 source_hash = "377c160559a4cb76c403699c8a0cce047ccb69b622f8e6d6427021a535d504f2"
@@ -169382,13 +169384,14 @@ kind = "FUNCTION"
 size = 165
 status = "RELOC"
 source = "naked"
-updated_by = "test"
-updated_at = "2026-12-19T22:36:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.gm_AllocMissionJob.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c"
 name = "gm_AllocMissionJob"
 symbol = "_gm_AllocMissionJob"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/GOLD.gm_AllocMissionJob.c"
 
 ["GOLD.0x004b3ca0".verification]
 source_hash = "2cbbc6b6d815bcbad5a7c5eb750966c1158d487f17c2e22c8bdf465919c1af16"
@@ -243141,13 +243144,14 @@ measured_at = "2026-12-12T00:56:31+00:00"
 ["GOLD.0x00502eb0"]
 size = 283
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-19T09:31:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.gm_CollectBuildingObjectSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c"
 name = "gm_CollectBuildingObjectSlots"
 symbol = "_gm_CollectBuildingObjectSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/GOLD.gm_CollectBuildingObjectSlots.c"
 
 ["GOLD.0x00502eb0".verification]
 source_hash = "3c4ad4cca3246476ec930c8c204df62a3663a70c4bce63d0d097b5d5bae52d03"
@@ -256940,12 +256944,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 169
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:17:35+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/gold_client.c"
+updated_at = "2026-12-24T18:13:43+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_RebindSavedSceneRefs.c"
 symbol = "_ls_RebindSavedSceneRefs"
 kind = "FUNCTION"
 name = "ls_RebindSavedSceneRefs"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/gold_client.c"
 
 ["GOLD.0x00519ad0".verification]
 source_hash = "19f544161f4335e96839c5618b9b21ee544e07770d170c6771049e84ddea7a87"
@@ -256973,12 +256978,13 @@ measured_at = "2026-12-22T17:20:30+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:17:35+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/gold_client.c"
+updated_at = "2026-12-24T18:13:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c"
 symbol = "_gm_SaveSceneSnapshot"
 kind = "FUNCTION"
 name = "gm_SaveSceneSnapshot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/gold_client.c"
 
 ["GOLD.0x00519b80".verification]
 source_hash = "19f544161f4335e96839c5618b9b21ee544e07770d170c6771049e84ddea7a87"
@@ -432971,13 +432977,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004a63f0"]
 size = 375
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.ai_FindEntityInFavorRange.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c"
 name = "ai_FindEntityInFavorRange"
 kind = "FUNCTION"
 symbol = "_ai_FindEntityInFavorRange"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/GOLD.ai_FindEntityInFavorRange.c"
 
 ["GOLDDE.0x004a63f0".verification]
 source_hash = "404658b748995e74d1c81f64356e12326ffe3752aedd24538386d58b87aeb1c7"
@@ -435797,13 +435804,14 @@ measured_at = "2026-12-21T09:10:35+00:00"
 ["GOLDDE.0x004acae0"]
 size = 728
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.ai_LoadHistoricalDfn.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c"
 name = "ai_LoadHistoricalDfn"
 kind = "FUNCTION"
 symbol = "_ai_LoadHistoricalDfn"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/GOLD.ai_LoadHistoricalDfn.c"
 
 ["GOLDDE.0x004acae0".verification]
 source_hash = "1e10259c17b4d3dac7bad6a0f9847645b0ab50af64edab525d27a4af825308d6"
@@ -439102,13 +439110,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004b3ca0"]
 size = 165
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.gm_AllocMissionJob.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c"
 name = "gm_AllocMissionJob"
 kind = "FUNCTION"
 symbol = "_gm_AllocMissionJob"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/GOLD.gm_AllocMissionJob.c"
 
 ["GOLDDE.0x004b3ca0".verification]
 source_hash = "43c85a5ee707f25e20d1eb51e55ab5abd0f8cb58b48a886ef4c4817c589b9487"
@@ -476201,13 +476210,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00502eb0"]
 size = 283
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.gm_CollectBuildingObjectSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c"
 name = "gm_CollectBuildingObjectSlots"
 kind = "FUNCTION"
 symbol = "_gm_CollectBuildingObjectSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/GOLD.gm_CollectBuildingObjectSlots.c"
 
 ["GOLDDE.0x00502eb0".verification]
 source_hash = "8f673d178b548859a75b22e45edca1a6366e49e152a1ba24692c721b517ae00a"
@@ -483403,13 +483413,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00519aa0"]
 size = 169
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/gold_client.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:51+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_RebindSavedSceneRefs.c"
 name = "ls_RebindSavedSceneRefs"
 kind = "FUNCTION"
 symbol = "_ls_RebindSavedSceneRefs"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/gold_client.c"
 
 ["GOLDDE.0x00519aa0".verification]
 source_hash = "19f544161f4335e96839c5618b9b21ee544e07770d170c6771049e84ddea7a87"
@@ -483436,13 +483447,14 @@ measured_at = "2026-12-22T17:20:54+00:00"
 ["GOLDDE.0x00519b50"]
 size = 147
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/gold_client.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c"
 name = "gm_SaveSceneSnapshot"
 kind = "FUNCTION"
 symbol = "_gm_SaveSceneSnapshot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/gold_client.c"
 
 ["GOLDDE.0x00519b50".verification]
 source_hash = "19f544161f4335e96839c5618b9b21ee544e07770d170c6771049e84ddea7a87"

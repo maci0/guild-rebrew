@@ -142,6 +142,18 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_InflateObject.c)
   # GOLD.* edition twins folded into shared files; keep each contribution
   # at the former GOLD.* slot (apply later slots first).
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c
+    src/Develop/DieGildeAddOn/loadsave/loadsave.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/loadsave/ls_RebindSavedSceneRefs.c
+    src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c
+    src/Develop/DieGildeAddOn/game/GetCharacterHandle.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c
+    src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c
+    src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c
+    src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateParticleSystem.c
     src/Develop/Units/d3/GetRndSubObjectHandle.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/command/cm_SendRawEntityPacket.c
