@@ -8,7 +8,6 @@
   "summary": "Modal loop in which the player picks a free construction site for a new building. It loads the 3D variants of the building type, marks every unused site of the matching kind with a pennant, opens the city scroll map once, and then lets a ghost of the building follow the mouse, snapping to the nearest free site and turning green there or red elsewhere. A left click on a site asks to confirm the cost; the function returns the chosen site object and the variant file name, or 0. Called from d2_RunStadtBauenDialog and d2_ShowBuildingMenu, whose 'placing' states it details.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/lc_GebaeudeAusrichten.c",
       "function": "lc_GebaeudeAusrichten",
       "module": "GOLDTL",
       "va": "0x005988b0",

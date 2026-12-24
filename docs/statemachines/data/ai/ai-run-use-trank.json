@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunUseTrank",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseTrank.c",
       "module": "GOLDTL",
       "va": "0x0049be10",
       "status": "RELOC",
@@ -45,7 +44,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Request field +0xc after gm_UseSpecialObject. The function does not initialise it, but gm_UseSpecialObject writes it before any return of 1 (gm_UseSpecialObject.c:71): 1, or for object 0x175 0 when its 0.66 roll fails. It doubles as the result-text-shown flag. No recovered effect handler writes -1."
+      "doc": "Request field +0xc after gm_UseSpecialObject. The function does not initialise it, but gm_UseSpecialObject writes it before any return of 1 (gm_UseSpecialObject:28): 1, or for object 0x175 0 when its 0.66 roll fails. It doubles as the result-text-shown flag. No recovered effect handler writes -1."
     },
     {
       "name": "effect_scale_x2",
@@ -107,7 +106,7 @@
       "actions": [
         "run_ret = 0"
       ],
-      "src": "ai_RunUseTrank.c:22",
+      "src": "ai_RunUseTrank:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -118,7 +117,7 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_RunUseTrank.c:29",
+      "src": "ai_RunUseTrank:8",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -129,13 +128,13 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseTrank.c:33",
+      "src": "ai_RunUseTrank:12",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
       "from": "r-item",
       "to": "r-use",
-      "src": "ai_RunUseTrank.c:34",
+      "src": "ai_RunUseTrank:13",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -146,7 +145,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseTrank.c:37",
+      "src": "ai_RunUseTrank:16",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -158,7 +157,7 @@
         "effect_scale_x2 = 2"
       ],
       "returns": "0x24",
-      "src": "ai_RunUseTrank.c:38",
+      "src": "ai_RunUseTrank:17",
       "doc": "The use succeeded with field +0xc at 1 (every object except 0x175 on a failed roll), and the full effect value times the object strength is recorded for the desire update."
     },
     {
@@ -170,7 +169,7 @@
         "effect_scale_x2 = -1"
       ],
       "returns": "0x24",
-      "src": "ai_RunUseTrank.c:45",
+      "src": "ai_RunUseTrank:24",
       "doc": "Field +0xc reads -1 and minus half the effect value is recorded. No known writer produces -1, so this branch is not reached through recovered code."
     },
     {
@@ -181,7 +180,7 @@
         "effect_scale_x2 = 0"
       ],
       "returns": "0x24",
-      "src": "ai_RunUseTrank.c:51",
+      "src": "ai_RunUseTrank:30",
       "doc": "Object 0x175 was used but its 0.66 roll failed (field +0xc is 0). The effect globals stay unchanged and the action still counts as executed."
     },
     {
@@ -191,7 +190,7 @@
       "actions": [
         "run_ret = 0"
       ],
-      "src": "ai_RunUseTrank.c:22",
+      "src": "ai_RunUseTrank:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -201,7 +200,7 @@
       "actions": [
         "run_ret = 0"
       ],
-      "src": "ai_RunUseTrank.c:22",
+      "src": "ai_RunUseTrank:1",
       "doc": "The decision loop executes the stored method for the entity."
     }
   ],

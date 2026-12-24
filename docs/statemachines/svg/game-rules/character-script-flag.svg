@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1473 652" width="1473" height="652" role="img" aria-labelledby="t d" data-machine="character-script-flag" data-body="0 74 1473 578">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1473 652" width="1473" height="652" role="img" aria-labelledby="t d" data-machine="character-script-flag" data-key="c7663566ea57" data-body="0 74 1473 578">
 <title id="t">Character flag +0x1b4 bit 0: master active, assistant idling</title><desc id="d">Bit 0 of the character flag word at +0x1b4 (the bit he_SetEntityScriptFlag writes). On a building master (kind 1 or 2 with +0x164 set) it is the Meisterbrief option 'allowed to meddle in the business': the master runs the building and the player's own building dialogs answer 'X is taking care of that!'. On an assistant (role 0x1b or 0x1c, the Friedhof Gehilfe) it means the assistant is idling: the scene plays 'faulenzen', work counts for little and the player can thrash him back to work.</desc>
 <style>
 .fa-bg{fill:#0a1130}

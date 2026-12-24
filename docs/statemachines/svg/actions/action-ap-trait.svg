@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 922" width="686" height="922" role="img" aria-labelledby="t d" data-machine="action-ap-trait" data-body="0 74 686 848">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 922" width="686" height="922" role="img" aria-labelledby="t d" data-machine="action-ap-trait" data-key="f52ac65311bf" data-body="0 74 686 848">
 <title id="t">Studium (university study), kind 0x5f (HE_UNI)</title><desc id="d">A character studies at the university for five days. Kind 0x5f, HE_UNI (university) in he_ActionNames. Once per 24 hours two skills of the student (the house of the record, skill ids at +0xb8 and +0xb9) go up and the fee at +0xb4 is booked as a money entry for the person at +0xac. After 5 rounds it posts a closing message to that person and cancels itself with cm_SendSetHE(-1).</desc>
 <style>
 .fa-bg{fill:#0a1130}

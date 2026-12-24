@@ -10,28 +10,24 @@
   "sources": [
     {
       "function": "gm_UpdateCityStats",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityStats.c",
       "module": "GOLDTL",
       "va": "0x004fb2c0",
       "basis": "source"
     },
     {
       "function": "gm_StepCityPopulation",
-      "file": "src/Develop/DieGildeAddOn/game/gm_StepCityPopulation.c",
       "module": "GOLDTL",
       "va": "0x004fc180",
       "basis": "source"
     },
     {
       "function": "gm_UpdateEconomyStats",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c",
       "module": "GOLDTL",
       "va": "0x004fb390",
       "basis": "source"
     },
     {
       "function": "gm_UpdateCityEconomyStats",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c",
       "module": "GOLDTL",
       "va": "0x004fb4e0",
       "basis": "native"
@@ -155,21 +151,21 @@
         "population = max(population, target / 4)"
       ],
       "doc": "During the day people arrive or leave in proportion to the minutes that passed.",
-      "src": "gm_StepCityPopulation.c:36"
+      "src": "gm_StepCityPopulation:12"
     },
     {
       "from": "drift",
       "to": "drift",
       "event": "tick",
       "doc": "At night, or without a target, the population stands still. When minutes have passed the clock mark is left unchanged, so the night minutes are applied at the first step after 6:59; with no minutes passed the mark is refreshed.",
-      "src": "gm_StepCityPopulation.c:31"
+      "src": "gm_StepCityPopulation:7"
     },
     {
       "from": "unset",
       "to": "unset",
       "event": "tick",
       "doc": "Without a target there is nothing to move toward.",
-      "src": "gm_StepCityPopulation.c:35"
+      "src": "gm_StepCityPopulation:11"
     }
   ],
   "notes": [

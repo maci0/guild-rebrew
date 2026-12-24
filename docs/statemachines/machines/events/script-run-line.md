@@ -44,7 +44,7 @@ stateDiagram-v2
 | Count arguments |  | initial, choice | The argument line was split on spaces. The number of tokens selects how the script is started. |  |
 | Check script and main |  | choice | The script is parsed and its main function looked up before anything runs. |  |
 | Too many arguments |  | final | More than seven tokens: the switch has no case, so nothing happens and the script stays loaded. |  |
-| Not started |  | final | The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript.c:35) but not on the evt_CallScriptFunction path (0x0042835e returns 0 with no free). |  |
+| Not started |  | final | The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript:10) but not on the evt_CallScriptFunction path (0x0042835e returns 0 with no free). |  |
 | Wrong parameter count |  | final | main expects a different number of arguments than the line gave. The error is logged and the script is asked to exit. |  |
 | Started |  | final | main was entered with its arguments bound and the script is flagged running. |  |
 
@@ -52,8 +52,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Count arguments | automatic | `argc > 7` | Too many arguments | Lines with eight or more tokens are dropped without a message. |  |  | `evt_RunScriptLine.c:82` |
-| 1 | Count arguments | automatic |  | Check script and main | Zero tokens start main without arguments; one to seven pass the converted values on. |  | `evt_RunScript` `evt_CallScriptFunction` | `evt_RunScriptLine.c:57` |
+| 0 | Count arguments | automatic | `argc > 7` | Too many arguments | Lines with eight or more tokens are dropped without a message. |  |  | `evt_RunScriptLine:67` |
+| 1 | Count arguments | automatic |  | Check script and main | Zero tokens start main without arguments; one to seven pass the converted values on. |  | `evt_RunScript` `evt_CallScriptFunction` | `evt_RunScriptLine:42` |
 | 2 | Check script and main | automatic | `!parse_ok \|\| !has_main` | Not started | A broken script or one without main cannot start. | returns `0` | `evt_ParseScript` `evt_FindDefinition` `evt_LogScriptError` | `0x00428375` |
 | 3 | Check script and main | automatic | `argc > 0 && argc != main_argc` | Wrong parameter count | The caller passed the wrong number of arguments. The log gets Wrong parameter count and the script is ended, which runs its exit function if it has one. | returns `0` | `evt_LogScriptError` `evt_RequestScriptExit` | `0x00428395` |
 | 4 | Check script and main | automatic |  | Started | Arguments are copied to the argument buffers by parameter type (1 integer, 2 byte, 6 string), main is entered, the running bit is set and Run script is logged. | `started = 1`<br>returns `1` | `evt_EnterFunction` | `0x00428457` |

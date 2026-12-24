@@ -9,56 +9,48 @@
   "stateVar": "sbs_BankManager, sbs_BankCount",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/sbs_CreateSB.c",
       "function": "sbs_CreateSB",
       "module": "GOLDTL",
       "va": "0x00423d50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sbs_DestroySB.c",
       "function": "sbs_DestroySB",
       "module": "GOLDTL",
       "va": "0x00425810",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sbs_WriteSampleBank.c",
       "function": "sbs_WriteSampleBank",
       "module": "GOLDTL",
       "va": "0x00425310",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sbs_set_rename.c",
       "function": "sbs_RenameCurrentSet",
       "module": "GOLDTL",
       "va": "0x00423de0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sbs_GetSBCount.c",
       "function": "sbs_GetSBCount",
       "module": "GOLDTL",
       "va": "0x00425850",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sbs_AddSample.c",
       "function": "sbs_AddSample",
       "module": "GOLDTL",
       "va": "0x00424420",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sbs_CreateSet.c",
       "function": "sbs_CreateSet",
       "module": "GOLDTL",
       "va": "0x00423e10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sbs_LoadSampleBanks.c",
       "function": "sbs_LoadSampleBanks",
       "module": "GOLDTL",
       "va": "0x00424de0",
@@ -148,7 +140,7 @@
         "sbs_DestroySB",
         "m_alloc"
       ],
-      "src": "sbs_CreateSB.c:60",
+      "src": "sbs_CreateSB:52",
       "doc": "A new root set record is allocated and named. The creation itself counts as an unsaved edit."
     },
     {
@@ -159,7 +151,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_CreateSB.c:64",
+      "src": "sbs_CreateSB:56",
       "doc": "Without memory for the root record (or without a name) no bank exists."
     },
     {
@@ -175,7 +167,7 @@
         "sbs_DestroySB",
         "m_alloc"
       ],
-      "src": "sbs_CreateSB.c:13",
+      "src": "sbs_CreateSB:5",
       "doc": "Creating a bank first destroys the current one, then starts a new one."
     },
     {
@@ -190,7 +182,7 @@
         "sbs_DestroySB",
         "m_alloc"
       ],
-      "src": "sbs_CreateSB.c:64",
+      "src": "sbs_CreateSB:56",
       "doc": "The old bank is destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left."
     },
     {
@@ -206,7 +198,7 @@
         "sbs_DestroySB",
         "m_alloc"
       ],
-      "src": "sbs_CreateSB.c:64",
+      "src": "sbs_CreateSB:56",
       "doc": "The old bank and its unsaved edits are destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left."
     },
     {
@@ -248,7 +240,7 @@
         "sbs_DestroySB",
         "m_alloc"
       ],
-      "src": "sbs_CreateSB.c:13",
+      "src": "sbs_CreateSB:5",
       "doc": "Unsaved edits of the old bank are dropped without a warning and the new bank starts at one edit."
     },
     {
@@ -259,7 +251,7 @@
         "count++",
         "ret = 0"
       ],
-      "src": "sbs_set_rename.c:14",
+      "src": "sbs_RenameCurrentSet:7",
       "doc": "The first edit after a save marks the bank as changed."
     },
     {
@@ -270,7 +262,7 @@
         "count++",
         "ret = 0"
       ],
-      "src": "sbs_set_rename.c:31",
+      "src": "sbs_RenameNamedSet:9",
       "doc": "Each further edit raises the counter."
     },
     {
@@ -280,7 +272,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_set_rename.c:17",
+      "src": "sbs_RenameCurrentSet:10",
       "doc": "Edits without a bank fail."
     },
     {
@@ -297,7 +289,7 @@
         "fprintf",
         "fclose"
       ],
-      "src": "sbs_WriteSampleBank.c:49",
+      "src": "sbs_WriteSampleBank:40",
       "doc": "The root samples and every variation set are written as text, blanks in names replaced by '~', and the edit counter returns to 0."
     },
     {
@@ -308,7 +300,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "sbs_WriteSampleBank.c:49",
+      "src": "sbs_WriteSampleBank:40",
       "doc": "Writing an unchanged bank writes the same file again."
     },
     {
@@ -319,7 +311,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_WriteSampleBank.c:52",
+      "src": "sbs_WriteSampleBank:43",
       "doc": "When the file cannot be opened the counter keeps the unsaved edits."
     },
     {
@@ -329,7 +321,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_WriteSampleBank.c:52",
+      "src": "sbs_WriteSampleBank:43",
       "doc": "Without a bank nothing is written."
     },
     {
@@ -345,7 +337,7 @@
         "sbs_UnloadSoundBanks",
         "m_FreeTracked"
       ],
-      "src": "sbs_DestroySB.c:16",
+      "src": "sbs_DestroySB:9",
       "doc": "All set and sample records and the root record are freed."
     },
     {
@@ -361,7 +353,7 @@
         "sbs_UnloadSoundBanks",
         "m_FreeTracked"
       ],
-      "src": "sbs_DestroySB.c:17",
+      "src": "sbs_DestroySB:10",
       "doc": "Unsaved edits are discarded with the bank."
     },
     {
@@ -371,7 +363,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_DestroySB.c:20",
+      "src": "sbs_DestroySB:13",
       "doc": "Destroying without a bank fails."
     }
   ],

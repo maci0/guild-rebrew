@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Offers shown | The tavern owner looks at the offers. | `ordered = 0` | `d2_LoadForm` `gm_GetStraftatEvidenceOffer` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `he_StartHandlungSearch` | `d2_RunDunkleEckeOwnerDialog.c:103` |
-| 1 | Offers shown | offers-changed |  | Offers shown | The cards and the button line are redrawn. |  | `d2_ClearWindowChildren` `d2_DrawPersonCard` `d2_ShowWrappedText` | `d2_RunDunkleEckeOwnerDialog.c:136` |
-| 2 | Offers shown | click-order | `!searching && cooled_down` | Closed | The owner orders a new search for evidence. | `ordered = 1` | `cm_SendCopyEntityData` | `d2_RunDunkleEckeOwnerDialog.c:216` |
-| 3 | Offers shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDunkleEckeOwnerDialog.c:229` |
+| 0 | Not open | open |  | Offers shown | The tavern owner looks at the offers. | `ordered = 0` | `d2_LoadForm` `gm_GetStraftatEvidenceOffer` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `he_StartHandlungSearch` | `d2_RunDunkleEckeOwnerDialog:30` |
+| 1 | Offers shown | offers-changed |  | Offers shown | The cards and the button line are redrawn. |  | `d2_ClearWindowChildren` `d2_DrawPersonCard` `d2_ShowWrappedText` | `d2_RunDunkleEckeOwnerDialog:63` |
+| 2 | Offers shown | click-order | `!searching && cooled_down` | Closed | The owner orders a new search for evidence. | `ordered = 1` | `cm_SendCopyEntityData` | `d2_RunDunkleEckeOwnerDialog:143` |
+| 3 | Offers shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDunkleEckeOwnerDialog:156` |
 
 ## Events
 
@@ -72,5 +72,5 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The order button exists only when the guard holds (lines 164 to 170); otherwise its id stays -1.
+- The order button exists only when the guard holds (d2_RunDunkleEckeOwnerDialog:94-100); otherwise its id stays -1.
 - The slots are polled every frame, so the list follows changes made elsewhere. GoldTL and GoldDETL only. Loop flags 0x677c7.

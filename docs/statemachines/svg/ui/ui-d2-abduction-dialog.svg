@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1022 728" width="1022" height="728" role="img" aria-labelledby="t d" data-machine="ui-d2-abduction-dialog" data-body="0 74 1022 654">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1022 728" width="1022" height="728" role="img" aria-labelledby="t d" data-machine="ui-d2-abduction-dialog" data-key="eb9025545d35" data-body="0 74 1022 654">
 <title id="t">Abduction cell menu</title><desc id="d">Interior menu of the cell that holds an abducted person (Entfuehrung, abduction). While the loop runs it registers clickable status texts on scene objects and starts one of three sub dialogs when the matching object is clicked: start an abduction, demand ransom (Loesegeld), or try to free the own captive.</desc>
 <style>
 .fa-bg{fill:#0a1130}

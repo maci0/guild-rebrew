@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2490 3970" width="2490" height="3970" role="img" aria-labelledby="t d" data-machine="entity-turn-event-handlers-00-1b" data-body="0 74 2490 3896">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2490 3970" width="2490" height="3970" role="img" aria-labelledby="t d" data-machine="entity-turn-event-handlers-00-1b" data-key="e667401853b8" data-body="0 74 2490 3896">
 <title id="t">Random turn event handlers 0x00 to 0x1b</title><desc id="d">Outcome of each random turn event (Zufallsereignis) handler in this opcode range. Every handler looks up the entity, tests its preconditions and returns 1 (entity missing), 0x400 (declined) or 0 (applied).</desc>
 <style>
 .fa-bg{fill:#0a1130}

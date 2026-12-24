@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 572" width="620" height="572" role="img" aria-labelledby="t d" data-machine="he-transport-stadt-stadt" data-body="0 74 620 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 572" width="620" height="572" role="img" aria-labelledby="t d" data-machine="he-transport-stadt-stadt" data-key="cba607efab7f" data-body="0 74 620 498">
 <title id="t">Transport stepper, Stadt to Stadt (type 3)</title><desc id="d">Travel stepper for transports between towns. +0xc4 holds the id of the Gebaeude the transporter is currently booked in: origin, then the transit Gebaeude (type 0x44), then the destination. Arrival requests state 3 of the transport action.</desc>
 <style>
 .fa-bg{fill:#0a1130}

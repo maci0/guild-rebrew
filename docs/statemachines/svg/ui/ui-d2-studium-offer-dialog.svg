@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 420" width="532" height="420" role="img" aria-labelledby="t d" data-machine="ui-d2-studium-offer-dialog" data-body="0 74 532 346">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 420" width="532" height="420" role="img" aria-labelledby="t d" data-machine="ui-d2-studium-offer-dialog" data-key="8eba79f070f5" data-body="0 74 532 346">
 <title id="t">Studium (university study) offer dialog</title><desc id="d">Shows three study offers from gm_CalcStudiumOffers, one per town entry 1 to 3, and a close entry. Picking an offer sends command 0x5f for the student and sets bit 0x10000 in field 0x1c8.</desc>
 <style>
 .fa-bg{fill:#0a1130}

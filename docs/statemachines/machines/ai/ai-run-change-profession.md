@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `built` | Profession changed | The character starts over in a new trade. | `ret = 0x34`<br>returns `0x34` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` `cm_RequestSetEntityLevel` `gm_ModifyHealth` | `ai_RunChangeProfession.c:12` |
-| 1 | any state | run |  | Rejected | No building could be placed. | `ret = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunChangeProfession.c:18` |
+| 0 | any state | run | `built` | Profession changed | The character starts over in a new trade. | `ret = 0x34`<br>returns `0x34` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` `cm_RequestSetEntityLevel` `gm_ModifyHealth` | `ai_RunChangeProfession:3` |
+| 1 | any state | run |  | Rejected | No building could be placed. | `ret = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunChangeProfession:9` |
 
 ## Events
 

@@ -9,46 +9,39 @@
   "stateVar": "script +0xc84",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c",
       "function": "evt_SetScriptFlowState1",
       "module": "GOLDTL",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c",
       "function": "evt_SetScriptFlowState2",
       "module": "GOLDTL",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c",
       "function": "evt_ClearScriptFlowState",
       "module": "GOLDTL",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c",
       "function": "evt_RunGfxScript",
       "module": "GOLDTL",
       "va": "0x00429670",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_RunScript.c",
       "function": "evt_RunScript",
       "module": "GOLDTL",
       "va": "0x00428230",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c",
       "function": "evt_RequestScriptExit",
       "module": "GOLDTL",
       "va": "0x00428720",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/PlayAnimation.c",
       "function": "PlayAnimation",
       "module": "GOLDTL",
       "basis": "source"
@@ -134,7 +127,7 @@
       "id": "multi",
       "label": "Multi step",
       "value": "2",
-      "doc": "A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript.c:42-45)."
+      "doc": "A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript:30-33)."
     }
   ],
   "transitions": [
@@ -148,7 +141,7 @@
         "loops_in_step = 0"
       ],
       "doc": "A fresh start resets the pace to normal.",
-      "src": "evt_RunScript.c:45"
+      "src": "evt_RunScript:20"
     },
     {
       "from": "*",
@@ -163,7 +156,7 @@
         "evt_SetScriptFlowState1"
       ],
       "doc": "The script wants each action to finish before the next statement, the usual mode for acted scenes.",
-      "src": "evt_SetScriptFlowState1.c:7"
+      "src": "evt_SetScriptFlowState1:3"
     },
     {
       "from": "*",
@@ -178,7 +171,7 @@
         "evt_ClearScriptFlowState"
       ],
       "doc": "The script returns to the default pace.",
-      "src": "evt_ClearScriptFlowState.c:9"
+      "src": "evt_ClearScriptFlowState:3"
     },
     {
       "from": "*",
@@ -193,7 +186,7 @@
         "evt_SetScriptFlowState2"
       ],
       "doc": "The script wants to run a batch of statements at once, for example set-up code.",
-      "src": "evt_SetScriptFlowState2.c:8"
+      "src": "evt_SetScriptFlowState2:3"
     },
     {
       "from": "*",
@@ -206,12 +199,12 @@
         "loops_in_step = 1"
       ],
       "doc": "The exit function always runs in multi step mode so the clean-up finishes quickly.",
-      "src": "evt_RequestScriptExit.c:26"
+      "src": "evt_RequestScriptExit:18"
     }
   ],
   "notes": [
     "Without an exit function an exit request frees the script and the mode no longer matters; that case has no transition here.",
-    "The single step test (+0xc84 == 1) appears in PlayAnimation, AttachAnim, AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ecmd_ZoomOnObject, play_character.c, ch_script.c and character_c/TakeObjectScript.c. Only PlayAnimation and WaitForSample were read.",
+    "The single step test (+0xc84 == 1) appears in PlayAnimation, AttachAnim, AttachAnimLooped, DropObject, DropObjectLeft, GetUp, ObjectFlight, SitDown, SitDownAtOnce, TakeObject, TakeObjectLeft, the WalkToDummy family, WaitForSample, ecmd_ZoomOnObject, PlayCharacterAniSound, PlayCharacterAniScript, PlayCharacterAniScriptInt and TakeObjectScript. Only PlayAnimation and WaitForSample were read.",
     "evt_ExecuteCommand saves the command arguments for the later repeat call only when the mode is 1 and a wait was set, or when the waiting command is ecmd_Sleep.",
     "evt_CallScriptFunction (start with arguments) does not reset the mode."
   ]

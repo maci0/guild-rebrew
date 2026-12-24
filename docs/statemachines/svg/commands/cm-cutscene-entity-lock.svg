@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 786 400" width="786" height="400" role="img" aria-labelledby="t d" data-machine="cm-cutscene-entity-lock" data-body="0 74 786 326">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 786 400" width="786" height="400" role="img" aria-labelledby="t d" data-machine="cm-cutscene-entity-lock" data-key="32dbf6eef399" data-body="0 74 786 326">
 <title id="t">Cutscene participant reservation (command 0x59)</title><desc id="d">Command 0x59 reserves up to 16 characters for one cutscene by writing the cutscene id into each record's field +0x20c. A character of kind 6 or 7 that is already reserved for another cutscene makes the whole command fail.</desc>
 <style>
 .fa-bg{fill:#0a1130}

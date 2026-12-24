@@ -11,8 +11,7 @@
       "function": "cm_DistributeStartingWares",
       "module": "GOLDTL",
       "va": "0x00511900",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/game/cm_DistributeStartingWares.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -90,14 +89,14 @@
         "cm_RequestMoveCredits",
         "cm_EndCommandSync"
       ],
-      "src": "cm_DistributeStartingWares.c:60",
+      "src": "cm_DistributeStartingWares:29",
       "doc": "The new game setup creates the starting characters."
     },
     {
       "from": "batch1",
       "to": "wait1",
       "event": "tick",
-      "src": "cm_DistributeStartingWares.c:89",
+      "src": "cm_DistributeStartingWares:58",
       "doc": "The first batch is out. Wait for it."
     },
     {
@@ -110,7 +109,7 @@
         "cm_PollCommandQueue",
         "cm_ExecCommand"
       ],
-      "src": "cm_DistributeStartingWares.c:90",
+      "src": "cm_DistributeStartingWares:59",
       "doc": "Not all characters have been confirmed yet. Keep pumping the network."
     },
     {
@@ -125,14 +124,14 @@
         "cm_SendSetAttribute",
         "cm_EndCommandSync"
       ],
-      "src": "cm_DistributeStartingWares.c:94",
+      "src": "cm_DistributeStartingWares:63",
       "doc": "All characters exist, so their records can be read and the skill changes sent."
     },
     {
       "from": "batch2",
       "to": "wait2",
       "event": "tick",
-      "src": "cm_DistributeStartingWares.c:111",
+      "src": "cm_DistributeStartingWares:80",
       "doc": "The second batch is out. Wait for it."
     },
     {
@@ -145,14 +144,14 @@
         "cm_PollCommandQueue",
         "cm_ExecCommand"
       ],
-      "src": "cm_DistributeStartingWares.c:112",
+      "src": "cm_DistributeStartingWares:81",
       "doc": "Not all skill changes have been confirmed yet."
     },
     {
       "from": "wait2",
       "to": "done",
       "event": "tick",
-      "src": "cm_DistributeStartingWares.c:116",
+      "src": "cm_DistributeStartingWares:85",
       "doc": "Everything is confirmed. Game start continues."
     }
   ],

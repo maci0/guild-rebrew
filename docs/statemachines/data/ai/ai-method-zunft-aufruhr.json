@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartZunftAufruhr",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftAufruhr.c",
       "module": "GOLDTL",
       "va": "0x0049fad0",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunZunftAufruhr",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunZunftAufruhr.c",
       "module": "GOLDTL",
       "va": "0x0049fc30",
       "status": "RELOC",
@@ -203,7 +201,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:49",
+      "src": "ai_StartZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -214,7 +212,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:49",
+      "src": "ai_StartZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -225,7 +223,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:49",
+      "src": "ai_StartZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -236,7 +234,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:49",
+      "src": "ai_StartZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -247,14 +245,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:49",
+      "src": "ai_StartZunftAufruhr:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_RunZunftAufruhr.c:7",
+      "src": "ai_RunZunftAufruhr:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -262,13 +260,13 @@
       "to": "rejected",
       "guard": "busy != 0 || a1 != 0",
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:58",
+      "src": "ai_StartZunftAufruhr:10",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-rank",
-      "src": "ai_StartZunftAufruhr.c:58",
+      "src": "ai_StartZunftAufruhr:10",
       "doc": "The call is top-level, so the actor checks its guild rank."
     },
     {
@@ -279,7 +277,7 @@
         "amt_CanUpgradeBuildingTier2"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:64",
+      "src": "ai_StartZunftAufruhr:16",
       "doc": "The actor's guild rank is too low."
     },
     {
@@ -288,7 +286,7 @@
       "calls": [
         "amt_CanUpgradeBuildingTier2"
       ],
-      "src": "ai_StartZunftAufruhr.c:64",
+      "src": "ai_StartZunftAufruhr:16",
       "doc": "The rank is sufficient. Next is the price."
     },
     {
@@ -300,7 +298,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:68",
+      "src": "ai_StartZunftAufruhr:20",
       "doc": "The riot would cost more than the actor is willing to spend."
     },
     {
@@ -310,7 +308,7 @@
         "gm_CalcPersonWealth",
         "gm_GetSeasonTreasury"
       ],
-      "src": "ai_StartZunftAufruhr.c:68",
+      "src": "ai_StartZunftAufruhr:20",
       "doc": "The actor can afford it and looks for a target."
     },
     {
@@ -322,7 +320,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:74",
+      "src": "ai_StartZunftAufruhr:26",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
@@ -332,7 +330,7 @@
         "ai_FindEntityInFavorRange",
         "gm_RandomMod"
       ],
-      "src": "ai_StartZunftAufruhr.c:74",
+      "src": "ai_StartZunftAufruhr:26",
       "doc": "A target id was found and is now resolved to its record."
     },
     {
@@ -343,7 +341,7 @@
         "gm_ResolveEntityById"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:78",
+      "src": "ai_StartZunftAufruhr:30",
       "doc": "The target no longer exists."
     },
     {
@@ -352,7 +350,7 @@
       "calls": [
         "gm_ResolveEntityById"
       ],
-      "src": "ai_StartZunftAufruhr.c:78",
+      "src": "ai_StartZunftAufruhr:30",
       "doc": "The target exists. The actor checks that someone belongs to it."
     },
     {
@@ -360,7 +358,7 @@
       "to": "rejected",
       "guard": "members == 0",
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:87",
+      "src": "ai_StartZunftAufruhr:39",
       "doc": "Nobody belongs to the target, so a riot would hit no one."
     },
     {
@@ -371,7 +369,7 @@
         "ret = 0x37"
       ],
       "doc": "The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}.",
-      "src": "ai_StartZunftAufruhr.c:90"
+      "src": "ai_StartZunftAufruhr:42"
     },
     {
       "from": "r-type",
@@ -385,18 +383,18 @@
       ],
       "returns": "0x37",
       "doc": "Message {2, target id, cost}.",
-      "src": "ai_RunZunftAufruhr.c:12"
+      "src": "ai_RunZunftAufruhr:6"
     },
     {
       "from": "r-type",
       "to": "run-failed",
       "returns": "0",
-      "src": "ai_RunZunftAufruhr.c:18",
+      "src": "ai_RunZunftAufruhr:12",
       "doc": "The stored request is not a riot target, so nothing is done."
     }
   ],
   "notes": [
-    "ai_StartZunftAufruhr.c also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.",
+    "ai_StartZunftAufruhr also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.",
     "The guards use integer arithmetic in place of the float products 0.01f and 0.22f."
   ]
 }

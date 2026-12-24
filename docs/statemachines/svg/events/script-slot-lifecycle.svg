@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1164 982" width="1164" height="982" role="img" aria-labelledby="t d" data-machine="script-slot-lifecycle" data-body="0 74 1164 908">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1164 982" width="1164" height="982" role="img" aria-labelledby="t d" data-machine="script-slot-lifecycle" data-key="3c8817b94e9c" data-body="0 74 1164 908">
 <title id="t">Event script slot lifecycle</title><desc id="d">The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes. A slot is free (id -1), loaded, running (flag bit 1 at +0x124), parked on a blocking command (+0xc60 set) or running its exit function (flag bits 1 and 2). ProcessActiveContexts steps every running slot once per call through evt_RunGfxScript.</desc>
 <style>
 .fa-bg{fill:#0a1130}

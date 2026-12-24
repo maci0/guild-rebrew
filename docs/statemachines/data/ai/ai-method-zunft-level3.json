@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartZunftLevel3",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftLevel3.c",
       "module": "GOLDTL",
       "va": "0x004a02d0",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunZunftLevel3",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunZunftLevel3.c",
       "module": "GOLDTL",
       "va": "0x004a0380",
       "status": "RELOC",
@@ -186,7 +184,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3.c:12",
+      "src": "ai_StartZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -197,7 +195,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3.c:12",
+      "src": "ai_StartZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -208,7 +206,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3.c:12",
+      "src": "ai_StartZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -219,7 +217,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3.c:12",
+      "src": "ai_StartZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -230,14 +228,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftLevel3.c:12",
+      "src": "ai_StartZunftLevel3:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_RunZunftLevel3.c:7",
+      "src": "ai_RunZunftLevel3:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -245,13 +243,13 @@
       "to": "rejected",
       "guard": "busy != 0 || a1 != 0",
       "returns": "0",
-      "src": "ai_StartZunftLevel3.c:18",
+      "src": "ai_StartZunftLevel3:7",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-elig",
-      "src": "ai_StartZunftLevel3.c:18",
+      "src": "ai_StartZunftLevel3:7",
       "doc": "The call is top-level, so eligibility is checked."
     },
     {
@@ -262,7 +260,7 @@
         "amt_CheckHighOfficeEligibility"
       ],
       "returns": "0",
-      "src": "ai_StartZunftLevel3.c:24",
+      "src": "ai_StartZunftLevel3:13",
       "doc": "The actor holds no high guild office."
     },
     {
@@ -271,7 +269,7 @@
       "calls": [
         "amt_CheckHighOfficeEligibility"
       ],
-      "src": "ai_StartZunftLevel3.c:27",
+      "src": "ai_StartZunftLevel3:16",
       "doc": "The actor is eligible. Its office decides the action."
     },
     {
@@ -282,7 +280,7 @@
         "ai_PickOfficeRival"
       ],
       "returns": "0",
-      "src": "ai_StartZunftLevel3.c:31",
+      "src": "ai_StartZunftLevel3:20",
       "doc": "Office 0x1e has no rival to act against."
     },
     {
@@ -298,7 +296,7 @@
         "ai_PickOfficeRival"
       ],
       "returns": "0x38",
-      "src": "ai_StartZunftLevel3.c:33",
+      "src": "ai_StartZunftLevel3:22",
       "doc": "Office 0x1e found a rival: the action targets that entity with mode 1."
     },
     {
@@ -308,7 +306,7 @@
       "calls": [
         "ai_SelectZunftPrivilege0x20Target"
       ],
-      "src": "ai_StartZunftLevel3.c:39",
+      "src": "ai_StartZunftLevel3:28",
       "doc": "Office 0x20 uses its own privilege picker."
     },
     {
@@ -318,14 +316,14 @@
       "calls": [
         "ai_SelectZunftPrivilegeGroup"
       ],
-      "src": "ai_StartZunftLevel3.c:42",
+      "src": "ai_StartZunftLevel3:31",
       "doc": "Offices 0x1f and 0x21 share the group privilege picker."
     },
     {
       "from": "c-office",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartZunftLevel3.c:45",
+      "src": "ai_StartZunftLevel3:34",
       "doc": "The office code has no high guild action."
     },
     {
@@ -333,7 +331,7 @@
       "to": "rejected",
       "guard": "picker_ret == 0",
       "returns": "0",
-      "src": "ai_StartZunftLevel3.c:48",
+      "src": "ai_StartZunftLevel3:37",
       "doc": "The picker found nobody to act on."
     },
     {
@@ -345,7 +343,7 @@
         "ret = 0x38"
       ],
       "returns": "0x38",
-      "src": "ai_StartZunftLevel3.c:50",
+      "src": "ai_StartZunftLevel3:39",
       "doc": "The picker found a target: the action is stored with mode 4."
     },
     {
@@ -353,7 +351,7 @@
       "to": "run-failed",
       "guard": "rec_type != 7 && rec_type != 0x16",
       "returns": "0",
-      "src": "ai_RunZunftLevel3.c:12",
+      "src": "ai_RunZunftLevel3:6",
       "doc": "The stored request is not a guild office action, so nothing is done."
     },
     {
@@ -367,7 +365,7 @@
       ],
       "returns": "0x38",
       "doc": "Message {out+0x10, out+4, 0}.",
-      "src": "ai_RunZunftLevel3.c:14"
+      "src": "ai_RunZunftLevel3:8"
     }
   ]
 }

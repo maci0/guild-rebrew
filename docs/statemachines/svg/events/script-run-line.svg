@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1045 345" width="1045" height="345" role="img" aria-labelledby="t d" data-machine="script-run-line" data-body="0 74 1045 271">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1045 345" width="1045" height="345" role="img" aria-labelledby="t d" data-machine="script-run-line" data-key="26128db9d0f0" data-body="0 74 1045 271">
 <title id="t">Script start line</title><desc id="d">evt_RunScriptLine starts a loaded script from a text line of arguments. The line is split on spaces into at most the tokens it finds; tokens whose first character is a digit become integers through atoi, all others (also a leading minus sign) stay text. With no argument the script starts through evt_RunScript, with one to seven through evt_CallScriptFunction, which checks the count against the parameters of main.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,7 +1,5 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-/* clang-format on */
-/* clang-format off */
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,7 +9,39 @@
 /* clang-format on */
 
 extern char main_GfxPath[260];
-extern char str_empty[];
+extern char* txt_TextEntries[];
+int sprintf(char*, const char*, ...);
+int txt_FindEntryIndex(char*);
+
+/* ADDRESS: GOLDDETL 0x00501c10 */
+/* ADDRESS: GOLDDE 0x00513970 */
+int io_ParseCsvIntList(char* s, int* out, int max)
+{
+	char buf[256];
+	int done;
+	int n;
+	char* c;
+
+	n = 0;
+	done = 0;
+	c = strchr(s, ',');
+	while (n < max) {
+		memset(buf, 0, sizeof(buf));
+		strncpy(buf, s, c - s);
+		out[n] = atoi(buf);
+		n++;
+		if (done) {
+			break;
+		}
+		s = c + 1;
+		c = strchr(s, ',');
+		if (c == 0) {
+			c = strchr(s, 0);
+			done = 1;
+		}
+	}
+	return n;
+}
 
 /* ADDRESS: GOLDTL 0x00517250 */
 /* ADDRESS: GOLDDETL 0x00501cc0 */
@@ -54,7 +84,7 @@ int gm_LoadCityIniData(char* name, int idx)
 	io_ParseCsvIntList(buf, (int*) (p + 0x2ec), 2);
 	if (idx == 0) {
 		count = 0;
-		GetPrivateProfileStringA("A - ALLGEMEIN", "NachbarStadt", str_empty, buf, 0x100, datei);
+		GetPrivateProfileStringA("A - ALLGEMEIN", "NachbarStadt", "", buf, 0x100, datei);
 		tok = strtok(buf, ",");
 		while (tok != 0) {
 			if (count >= 8) {
@@ -102,7 +132,7 @@ int gm_LoadCityIniData(char* name, int idx)
 		q = p + 0x145 + i * 0x12;
 		k = 0;
 		sprintf(staedte[0], "Umland%i", i);
-		GetPrivateProfileStringA("E - UMLAND", staedte[0], str_empty, buf, 0x100, datei);
+		GetPrivateProfileStringA("E - UMLAND", staedte[0], "", buf, 0x100, datei);
 		tok = strtok(buf, ",");
 		while (tok != 0) {
 			if (k >= 0xa) {
@@ -140,7 +170,7 @@ int gm_LoadCityIniData(char* name, int idx)
 		char sep[2] = ",";
 
 		k = 0;
-		GetPrivateProfileStringA("KONTOR", "Import", str_empty, buf, 0x100, datei);
+		GetPrivateProfileStringA("KONTOR", "Import", "", buf, 0x100, datei);
 		tok = strtok(buf, sep);
 		while (tok != 0) {
 			if (k >= 0x10) {
@@ -158,7 +188,7 @@ int gm_LoadCityIniData(char* name, int idx)
 		char sep[2] = ",";
 
 		k = 0;
-		GetPrivateProfileStringA("KONTOR", "Export", str_empty, buf, 0x100, datei);
+		GetPrivateProfileStringA("KONTOR", "Export", "", buf, 0x100, datei);
 		tok = strtok(buf, sep);
 		while (tok != 0) {
 			if (k >= 0x10) {
@@ -172,5 +202,23 @@ int gm_LoadCityIniData(char* name, int idx)
 			k++;
 		}
 	}
+	return 1;
+}
+
+/* ADDRESS: GOLDDETL 0x00502580 */
+/* ADDRESS: GOLDDE 0x005142e0 */
+int txt_GetCitySelectInfo(char* key, char* out)
+{
+	char buf[256];
+	int r;
+
+	sprintf(buf, "_STADTAUSWAHL_%s_INFO+0", key);
+	_strupr(buf);
+	r = txt_FindEntryIndex(buf);
+	if (r != -1) {
+		strcpy(out, txt_TextEntries[r]);
+		return 1;
+	}
+	strcpy(out, key);
 	return 1;
 }

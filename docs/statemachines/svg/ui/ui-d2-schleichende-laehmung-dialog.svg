@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1019 850" width="1019" height="850" role="img" aria-labelledby="t d" data-machine="ui-d2-schleichende-laehmung-dialog" data-body="0 74 1019 776">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1019 850" width="1019" height="850" role="img" aria-labelledby="t d" data-machine="ui-d2-schleichende-laehmung-dialog" data-key="6aaa1537d4d1" data-body="0 74 1019 776">
 <title id="t">Schleichende Laehmung dialog</title><desc id="d">Orders the cabinet action Schleichende Laehmung (creeping paralysis poison) against a picked target. A target picker runs first. The kabinett form then shows the price, 2 percent of the combined wealth of player and target. Confirm checks money, action points and the assassin action limit, pays, sends a type 0x99 action message, waits for the command status and closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

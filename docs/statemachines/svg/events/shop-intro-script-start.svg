@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 809 758" width="809" height="758" role="img" aria-labelledby="t d" data-machine="shop-intro-script-start" data-body="0 74 809 684">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 809 758" width="809" height="758" role="img" aria-labelledby="t d" data-machine="shop-intro-script-start" data-key="00dde2f8f7e2" data-body="0 74 809 684">
 <title id="t">Shop greeting script start</title><desc id="d">evt_StartShopIntroScript starts the Einkauf (purchase) script of a shop when a visitor walks in: the scene in which the shopkeeper greets the customer. It finds the building owner among the characters present in the scene, builds the script path locations\&lt;name&gt;\Einkauf_&lt;name&gt;.esc from the building or object prototype name, ends a script the owner may still be running and starts the new one with the owner's scene record and the greeting sound callback.</desc>
 <style>
 .fa-bg{fill:#0a1130}

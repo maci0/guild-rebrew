@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 829 562" width="829" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-mission-dialog-gold" data-body="0 74 829 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 829 562" width="829" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-mission-dialog-gold" data-key="a60d822840b3" data-body="0 74 829 488">
 <title id="t">Mission choice dialog (GOLD)</title><desc id="d">History mission menu of the GOLD edition (form Menu\CHOOSEHISTORY). Under the heading &quot;Your Assignments&quot; (text 0x1ac5) a radio group holds &quot;Free Game&quot; and five assignment levels from &quot;Very Easy Assignments&quot; to &quot;Very Hard Assignments&quot; (texts 0x1ac7 to 0x1acc), plus &quot;Multiplayer Assignments&quot; (0x1acd) when more than one player takes part. Picking an entry stores gm_SelectedMissionIndex and runs d2_ChooseMission. The dialog stays open when that call returns 0xff.</desc>
 <style>
 .fa-bg{fill:#0a1130}

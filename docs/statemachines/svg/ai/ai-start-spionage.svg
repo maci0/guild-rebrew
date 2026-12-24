@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 858 840" width="858" height="840" role="img" aria-labelledby="t d" data-machine="ai-start-spionage" data-body="0 74 858 766">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 858 840" width="858" height="840" role="img" aria-labelledby="t d" data-machine="ai-start-spionage" data-key="9a307997059c" data-body="0 74 858 766">
 <title id="t">AI method 0x25 Spionage (pick)</title><desc id="d">Pick callback of computer player method 0x25: spy on a rival (Spionage). It picks a ranked target, prices the job from both parties' wealth and a random factor, and rejects when the price exceeds 22% of the treasury or a spying action is already active.</desc>
 <style>
 .fa-bg{fill:#0a1130}

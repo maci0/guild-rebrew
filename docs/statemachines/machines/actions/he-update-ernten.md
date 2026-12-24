@@ -60,8 +60,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `start_ok` | 0 Wait for claim, start script | Binds the worker to the action, sends the plant claim (lookup mode 1) and stores the command id in +0xc0. Due time is now plus 1 second. |  | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindRecordById` `gm_LookupEntityRecordById` `gm_QueryEntities` `he_AssignActionSlot` `cm_SendChainRecordLookup` | `he_StartErnten.c:49` |
-| 1 | Created | start |  | Freed | The worker cannot harvest this plant, so the job is dropped. The building, plant or worker is missing, the plant is already claimed (+0x10 != -1) or the worker's task_state is already 0x28. When the building exists but the plant is missing or claimed, a found worker is first released with he_AssignActionSlot(building, 0, worker, 0); a worker already busy with task 0x28 is left bound. | `result = 3` | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindRecordById` `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeAction` | `he_StartErnten.c:67` |
+| 0 | Created | start | `start_ok` | 0 Wait for claim, start script | Binds the worker to the action, sends the plant claim (lookup mode 1) and stores the command id in +0xc0. Due time is now plus 1 second. |  | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindRecordById` `gm_LookupEntityRecordById` `gm_QueryEntities` `he_AssignActionSlot` `cm_SendChainRecordLookup` | `he_StartErnten:23` |
+| 1 | Created | start |  | Freed | The worker cannot harvest this plant, so the job is dropped. The building, plant or worker is missing, the plant is already claimed (+0x10 != -1) or the worker's task_state is already 0x28. When the building exists but the plant is missing or claimed, a found worker is first released with he_AssignActionSlot(building, 0, worker, 0); a worker already busy with task 0x28 is left bound. | `result = 3` | `gm_AddTime` `gm_StartFilteredEntitySearch` `plt_FindRecordById` `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeAction` | `he_StartErnten:41` |
 | 2 | 0 Wait for claim, start script | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeAction` | `0x00566085` |
 | 3 | 1 Set harvest duration | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeAction` | `0x00566085` |
 | 4 | 2 Harvest done, end script | step | `!(building_ok && plant_ok && worker_ok && claim_ok)` | Freed | A lookup failed or the plant is claimed by another action. The worker slot is released if the worker and building still exist. | `result = 3` | `he_AssignActionSlot` `he_FreeAction` | `0x00566085` |
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 ## Notes
 
-- he_UpdateErnten was NEAR_MATCHING at the time in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were checked against the GOLDTL disassembly at 0x00565ab0 (jump table at 0x005660b0, index action_state + 2). The C body in he_UpdateErnten.c shows the same control flow.
+- he_UpdateErnten was NEAR_MATCHING at the time in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were checked against the GOLDTL disassembly at 0x00565ab0 (jump table at 0x005660b0, index action_state + 2). The C body in he_UpdateErnten shows the same control flow.
 - States 0 and 2 share the tail at 0x00565e37 that copies gm_GameTime to +0x52, calls gm_AddTime and increments action_state.
 - script_running is a simplification: the script id is only stored when the script file exists and loads.
-- Registered in he_RegisterActionHandlers.c:211 as kind 0x28.
+- Registered in he_RegisterActionHandlers:84 as kind 0x28.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 336" width="495" height="336" role="img" aria-labelledby="t d" data-machine="ui-shp-mode2-override" data-body="0 74 495 262">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 336" width="495" height="336" role="img" aria-labelledby="t d" data-machine="ui-shp-mode2-override" data-key="813e8e01db76" data-body="0 74 495 262">
 <title id="t">Shape draw with forced mode 2</title><desc id="d">Draws one shape of a bank with its mode byte temporarily forced to 2. The original mode byte is saved before the blit and written back after it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

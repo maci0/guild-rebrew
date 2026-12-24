@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_UpdateFloorChunkLods",
-      "file": "src/Develop/Units/d3/d3_UpdateFloorChunkLods.c",
       "module": "GOLD",
       "va": "0x004437f0",
       "basis": "native"

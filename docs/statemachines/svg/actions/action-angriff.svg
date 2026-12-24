@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 1388" width="975" height="1388" role="img" aria-labelledby="t d" data-machine="action-angriff" data-body="0 74 975 1314">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 1388" width="975" height="1388" role="img" aria-labelledby="t d" data-machine="action-angriff" data-key="58abd1c32b7b" data-body="0 74 975 1314">
 <title id="t">Angriff (attack on a building) action (kind 0x49)</title><desc id="d">Runs an Angriff (armed attack on a building), kind 0x49. Up to 8 attacker entities (+0x8c) walk to the target building (+0xac). When all have arrived a roll of attack strength against the target's defence decides: repelled, plundered at once when one side has no fighters, or a fight cutscene. Afterwards the attackers walk back to their home building (+0xb0) and the record is freed. Kind 0x49 is HE_ANGRIFF (attack) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 586" width="497" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-book-action-gauge" data-body="0 74 497 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 586" width="497" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-book-action-gauge" data-key="34fbe749569c" data-body="0 74 497 512">
 <title id="t">Book page person slot state</title><desc id="d">A person slot on a book page (for example in the worker roster) shows who fills a post. Each refresh sets its state: busy while the building runs the related action, assigned when a person is in the slot, empty otherwise.</desc>
 <style>
 .fa-bg{fill:#0a1130}

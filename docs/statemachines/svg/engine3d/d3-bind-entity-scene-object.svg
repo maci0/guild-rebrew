@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 496" width="841" height="496" role="img" aria-labelledby="t d" data-machine="d3-bind-entity-scene-object" data-body="0 74 841 422">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 496" width="841" height="496" role="img" aria-labelledby="t d" data-machine="d3-bind-entity-scene-object" data-key="662029a6276b" data-body="0 74 841 422">
 <title id="t">Scene object binding to a game entity</title><desc id="d">d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.</desc>
 <style>
 .fa-bg{fill:#0a1130}

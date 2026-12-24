@@ -8,14 +8,12 @@
   "summary": "Follows one entry of the queue of 96 planned cutscenes (Prozess, Duell, Hinrichtung, Auktion and so on) from planning to removal. cut_UpdateCutscenes visits every entry once per frame while the player is in the world view. From 60 minutes before the due time the owning machine checks that everybody is free, may postpone or cancel the event, and at the due time the cutscene is played and its entry released.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCutscenes.c",
       "function": "cut_UpdateCutscenes",
       "module": "GOLDTL",
       "va": "0x004e6650",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cutscene.c",
       "function": "cut_FreeCutscene",
       "module": "GOLDTL",
       "va": "0x004e6b10",
@@ -176,7 +174,7 @@
       "calls": [
         "cut_CutsceneReady"
       ],
-      "src": "cut_UpdateCutscenes.c:63",
+      "src": "cut_UpdateCutscenes:15",
       "doc": "One hour before the event the hosting machine starts the attendance check."
     },
     {
@@ -189,7 +187,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "cut_UpdateCutscenes.c:66",
+      "src": "cut_UpdateCutscenes:18",
       "doc": "The old host cannot lead the event any more. A new host was requested, so the event is tried again five minutes later."
     },
     {
@@ -202,7 +200,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "cut_UpdateCutscenes.c:73",
+      "src": "cut_UpdateCutscenes:25",
       "doc": "Somebody is still busy in another scene. The event moves by half an hour, and by nine more hours if that would be at night."
     },
     {
@@ -212,7 +210,7 @@
       "calls": [
         "cm_RequestRemoveCutscene"
       ],
-      "src": "cut_UpdateCutscenes.c:80",
+      "src": "cut_UpdateCutscenes:32",
       "doc": "The event has lost its point, for example because the defendant died. It is cancelled on all machines."
     },
     {
@@ -221,7 +219,7 @@
       "actions": [
         "invited = 1"
       ],
-      "src": "cut_UpdateCutscenes.c:80",
+      "src": "cut_UpdateCutscenes:32",
       "doc": "Everybody can attend, so the event stays on the calendar."
     },
     {
@@ -229,14 +227,14 @@
       "to": "due-check",
       "event": "due",
       "guard": "(flags & 5) == 0",
-      "src": "cut_UpdateCutscenes.c:92",
+      "src": "cut_UpdateCutscenes:44",
       "doc": "The time has come on a machine that does not host the event, or the host check was never needed."
     },
     {
       "from": "invited-state",
       "to": "due-check",
       "event": "due",
-      "src": "cut_UpdateCutscenes.c:92",
+      "src": "cut_UpdateCutscenes:44",
       "doc": "The planned time of an announced event is reached."
     },
     {
@@ -246,7 +244,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_UpdateCutscenes.c:88",
+      "src": "cut_UpdateCutscenes:40",
       "doc": "Event types without a check are always played when their time comes."
     },
     {
@@ -256,7 +254,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_UpdateCutscenes.c:98",
+      "src": "cut_UpdateCutscenes:50",
       "doc": "The local player is bound to this event and has to watch it."
     },
     {
@@ -266,21 +264,21 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_UpdateCutscenes.c:105",
+      "src": "cut_UpdateCutscenes:57",
       "doc": "Nobody here takes part, but the host must work out the result."
     },
     {
       "from": "due-check",
       "to": "invited-state",
       "guard": "locked_elsewhere && invited",
-      "src": "cut_UpdateCutscenes.c:99",
+      "src": "cut_UpdateCutscenes:51",
       "doc": "The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame."
     },
     {
       "from": "due-check",
       "to": "planned",
       "guard": "locked_elsewhere",
-      "src": "cut_UpdateCutscenes.c:99",
+      "src": "cut_UpdateCutscenes:51",
       "doc": "The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame."
     },
     {
@@ -289,7 +287,7 @@
       "calls": [
         "cut_FreeCutscene"
       ],
-      "src": "cut_UpdateCutscenes.c:111",
+      "src": "cut_UpdateCutscenes:63",
       "doc": "The local player does not take part with flag 128, and this machine is not the owner of a flag 2 event, so the entry is dropped without being shown."
     },
     {
@@ -299,13 +297,13 @@
       "calls": [
         "cut_FreeCutscene"
       ],
-      "src": "cut_UpdateCutscenes.c:117",
+      "src": "cut_UpdateCutscenes:69",
       "doc": "The event is over and its calendar entry is released."
     }
   ],
   "notes": [
     "The model shows one entry. The real function handles all 96 entries in one call.",
-    "An entry with field +4 (done) already set starts 60 minutes early, because line 113 compares with the shifted time. This field can also be set over the network; that path is not modelled.",
-    "Field +0x28 is set only by cm_ExCutsceneReady (command_c/command.c:14577, RELOC in GOLDTL 0x004cd590), the handler of the ready command that cut_CutsceneReady sends and waits for. That handler also writes the event id into each participant's cutscene_id. The model sets the field at the end of the successful check, which is when cut_CutsceneReady returns 1. If the server rejects the command (cm_ChkCutsceneReady finds a participant bound to another event) the handler leaves +0x28 at 0, cut_CutsceneReady returns 0 and the event is postponed by 30 minutes."
+    "An entry with field +4 (done) already set starts 60 minutes early, because cut_UpdateCutscenes:66 compares with the shifted time. This field can also be set over the network; that path is not modelled.",
+    "Field +0x28 is set only by cm_ExCutsceneReady (cm_ExCutsceneReady:18, RELOC in GOLDTL 0x004cd590), the handler of the ready command that cut_CutsceneReady sends and waits for. That handler also writes the event id into each participant's cutscene_id. The model sets the field at the end of the successful check, which is when cut_CutsceneReady returns 1. If the server rejects the command (cm_ChkCutsceneReady finds a participant bound to another event) the handler leaves +0x28 at 0, cut_CutsceneReady returns 0 and the event is postponed by 30 minutes."
   ]
 }

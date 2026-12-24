@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 780" width="890" height="780" role="img" aria-labelledby="t d" data-machine="ai-run-social-methods" data-body="0 74 890 706">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 780" width="890" height="780" role="img" aria-labelledby="t d" data-machine="ai-run-social-methods" data-key="96e363dd0be7" data-body="0 74 890 706">
 <title id="t">Run: social attacks and office powers (thin wrappers)</title><desc id="d">Six run routines that only forward to an executor and translate its yes or no into their method id: Drohen (threaten, 0x28), Pamphlete (0x29), Anschwaerzen (denounce, 0x2a), Beleidigen (insult, 0x2b), Erpressen (blackmail, 0x2c) and Use Amt (office power, 0x27). Pamphlete and Anschwaerzen also set a cooldown bit on the character.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -8,7 +8,6 @@
   "summary": "Handler of action kind 47. The first call attaches the named clip and marks the character as owned by an animation event (flag 0x2). When the clip is finished the character gets the sitting flag (0x10) and the entry is removed.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_RunAnimationEvent.c",
       "function": "ch_RunAnimationEvent",
       "module": "GOLDTL",
       "va": "0x00406410",
@@ -105,7 +104,7 @@
         "d3_SetAnimFrame"
       ],
       "doc": "The clip is stored in +0x70 and in the seat slot +0x74.",
-      "src": "ch_RunAnimationEvent.c:44"
+      "src": "ch_RunAnimationEvent:12"
     },
     {
       "from": "new",
@@ -118,7 +117,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_RunAnimationEvent.c:50",
+      "src": "ch_RunAnimationEvent:18",
       "doc": "The named clip is attached into +0x70 and the seat slot +0x74 and the character is marked as busy with an animation event. The attached clip then gets started = 1, its flag mask 3 cleared and its loop bit set."
     },
     {
@@ -126,7 +125,7 @@
       "to": "playing",
       "event": "tick",
       "doc": "The character keeps the animation it already has, because the action names no clip or the model has an animation block of its own. An existing clip in +0x70 gets started = 1 and its loop bit.",
-      "src": "ch_RunAnimationEvent.c:55"
+      "src": "ch_RunAnimationEvent:23"
     },
     {
       "from": "playing",
@@ -142,7 +141,7 @@
         "d3_SelectSceneContext",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_RunAnimationEvent.c:61",
+      "src": "ch_RunAnimationEvent:29",
       "doc": "The clip ended. The character now counts as sitting and the action is removed."
     },
     {
@@ -152,7 +151,7 @@
       "calls": [
         "ch_FinishAnimation"
       ],
-      "src": "ch_RunAnimationEvent.c:61",
+      "src": "ch_RunAnimationEvent:29",
       "doc": "The character is still sitting down, because the clip has not ended."
     }
   ],

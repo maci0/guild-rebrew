@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 590" width="558" height="590" role="img" aria-labelledby="t d" data-machine="ch-stand-up-animation" data-body="0 74 558 516">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 590" width="558" height="590" role="img" aria-labelledby="t d" data-machine="ch-stand-up-animation" data-key="fb32a65353ea" data-body="0 74 558 516">
 <title id="t">Stand up animation (kind 48)</title><desc id="d">Handler of action kind 48 (0x30). It waits until the character has no clip and no morph, plays the stand up clip named in the entry and clears the sitting flag when the clip ended. ch_CancelActionQueue queues it with sitzend/aufstehen for a sitting character.</desc>
 <style>
 .fa-bg{fill:#0a1130}

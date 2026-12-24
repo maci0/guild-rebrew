@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3snd_UpdateAmbientSources",
-      "file": "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c",
       "module": "GOLDTL",
       "va": "0x00419990",
       "status": "RELOC",

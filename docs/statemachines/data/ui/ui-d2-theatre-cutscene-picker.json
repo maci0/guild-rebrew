@@ -8,7 +8,6 @@
   "summary": "List form misc\\theatre with ten entries that each trigger one cutscene or city event for testing. Only the duel entry closes the form; every other entry leaves it open for another pick.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTheatreCutscenePicker.c",
       "function": "d2_RunTheatreCutscenePicker",
       "module": "GOLDTL",
       "va": "0x005b3b60",
@@ -110,7 +109,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:56",
+      "src": "d2_RunTheatreCutscenePicker:28",
       "doc": "The tester right clicks to close the list."
     },
     {
@@ -124,7 +123,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:105",
+      "src": "d2_RunTheatreCutscenePicker:77",
       "doc": "Plays the wedding cutscene with the player."
     },
     {
@@ -138,7 +137,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:126",
+      "src": "d2_RunTheatreCutscenePicker:98",
       "doc": "Plays the death cutscene of the player character."
     },
     {
@@ -152,7 +151,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:117",
+      "src": "d2_RunTheatreCutscenePicker:89",
       "doc": "Plays the bankruptcy cutscene."
     },
     {
@@ -166,7 +165,7 @@
       "calls": [
         "cm_EnqueueStagedPacket"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:62",
+      "src": "d2_RunTheatreCutscenePicker:34",
       "doc": "Schedules a public execution scene half an hour ahead."
     },
     {
@@ -180,7 +179,7 @@
       "calls": [
         "cm_EnqueueStagedPacket"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:149",
+      "src": "d2_RunTheatreCutscenePicker:121",
       "doc": "Schedules a lease auction for a random free business half an hour ahead."
     },
     {
@@ -194,7 +193,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:136",
+      "src": "d2_RunTheatreCutscenePicker:108",
       "doc": "Plays the birth cutscene."
     },
     {
@@ -208,7 +207,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:177",
+      "src": "d2_RunTheatreCutscenePicker:149",
       "doc": "Orders a plague outbreak in the town."
     },
     {
@@ -222,7 +221,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:194",
+      "src": "d2_RunTheatreCutscenePicker:166",
       "doc": "Orders a fire in the town."
     },
     {
@@ -236,7 +235,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:211",
+      "src": "d2_RunTheatreCutscenePicker:183",
       "doc": "Orders a storm over the town."
     },
     {
@@ -251,7 +250,7 @@
         "cm_EnqueueStagedPacket",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:227",
+      "src": "d2_RunTheatreCutscenePicker:199",
       "doc": "Schedules a duel between the player and another character and closes the list."
     }
   ],

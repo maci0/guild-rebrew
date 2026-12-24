@@ -8,7 +8,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunWorkerBonus.c",
       "function": "he_RunWorkerBonus",
       "module": "GOLDTL",
       "va": "0x00566b80",
@@ -83,7 +82,7 @@
       "from": "s0",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunWorkerBonus.c:40",
+      "src": "he_RunWorkerBonus:15",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -93,7 +92,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerBonus.c:76",
+      "src": "he_RunWorkerBonus:51",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -113,7 +112,7 @@
         "he_FreeAction"
       ],
       "doc": "Every worker of the business likes the paying house more, the more so the more was spent, and a human player gets a confirmation. step = (+0xac / gm_ConvertUnitsToAmount(1000, active town)) * 20. cm_RequestCopyEntityData(house id, worker id, step, 0) for each of the 768 slots whose +0x16c is the Gebaeude.",
-      "src": "he_RunWorkerBonus.c:45"
+      "src": "he_RunWorkerBonus:20"
     },
     {
       "from": "s0",
@@ -122,13 +121,13 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerBonus.c:76",
+      "src": "he_RunWorkerBonus:51",
       "doc": "The business no longer exists, so the feast has no effect."
     }
   ],
   "notes": [
     "State values below -2 and above 0 return without freeing.",
-    "Addresses: GOLD 0x0055e8a0, GOLDDE 0x0055e600, GOLDTL 0x00566b80 and GOLDDETL 0x0054cc10. Registered with he_InitAction0x38 in he_RegisterActionHandlers.c:227."
+    "Addresses: GOLD 0x0055e8a0, GOLDDE 0x0055e600, GOLDTL 0x00566b80 and GOLDDETL 0x0054cc10. Registered with he_InitAction0x38 in he_RegisterActionHandlers:100."
   ],
   "subsystem": "actions"
 }

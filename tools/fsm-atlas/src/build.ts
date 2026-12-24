@@ -4,29 +4,11 @@ import { ATLAS, ROOT, loadLedger, loadMachines } from "./cli";
 import { type CoverageReport, computeCoverage, coverageMarkdown, coverageSvg, isHub, loadReviewed } from "./coverage";
 import { atlasSvg, curiositiesMarkdown, functionsMarkdown, glossaryMarkdown, indexMarkdown, machineMarkdown, questionsMarkdown, sliceMarkdown } from "./docs";
 import { buildKnowledgeGraph } from "./graph";
+import { atlasTexts, checkRefs, loadLock } from "./refs";
 import { scan } from "./scan";
 import { type Curiosity, type Machine, validateCuriosities } from "./schema";
-import { renderSvg } from "./svg";
-
-export type FnInfo = { status: Record<string, string>; va: Record<string, string>; file?: string };
-
-// Function verdicts by name, from the managed metadata (read only).
-export function loadFunctions(): Map<string, FnInfo> {
-  const out = new Map<string, FnInfo>();
-  const path = join(ROOT, "rebrew-functions.toml");
-  if (!existsSync(path)) return out;
-  const doc = Bun.TOML.parse(readFileSync(path, "utf8")) as Record<string, Record<string, unknown>>;
-  for (const [key, row] of Object.entries(doc)) {
-    if (typeof row !== "object" || row === null || row.kind !== "FUNCTION" || typeof row.name !== "string") continue;
-    const [mod, va] = key.split(".");
-    const info = out.get(row.name) ?? { status: {}, va: {} };
-    info.status[mod] = String(row.status ?? "");
-    info.va[mod] = va;
-    if (typeof row.file === "string") info.file = row.file;
-    out.set(row.name, info);
-  }
-  return out;
-}
+import { loadSources } from "./source";
+import { drawingKey, renderSvg } from "./svg";
 
 export type Term = { term: string; meaning: string };
 
@@ -59,25 +41,17 @@ function prune(dir: string, keep: Set<string>, ext: string): void {
   }
 }
 
-// C lines move when the source is edited. A reference past the end of its file is certainly stale.
-function staleRefs(machines: Machine[]): string[] {
-  const length = new Map<string, number>();
-  for (const file of scan(ROOT).all) {
-    const base = file.split("/").pop() as string;
-    length.set(base, Math.max(length.get(base) ?? 0, readFileSync(join(ROOT, file), "utf8").split("\n").length));
-  }
-  return machines.flatMap((m) =>
-    m.transitions.flatMap((t) => {
-      const ref = /^([\w.]+\.c):(\d+)/.exec(t.src ?? "");
-      const lines = ref && length.get(ref[1]);
-      return lines && Number(ref[2]) > lines ? [`${m.id}: ${t.src} is past the end of the file`] : [];
-    }),
-  );
+/** Drawing of a machine. A committed one is used again while the machine looks the same: laying out takes most of the build. */
+async function drawing(m: Machine): Promise<string> {
+  const path = join(ATLAS, "svg", m.subsystem, `${m.id}.svg`);
+  const key = drawingKey(m);
+  const old = existsSync(path) ? readFileSync(path, "utf8") : "";
+  return old.includes(`data-key="${key}"`) ? old : renderSvg(m, key);
 }
 
 export async function main(cmd: string | undefined, args: string[]): Promise<void> {
   if (cmd !== "build" && cmd !== "check") {
-    console.error("usage: cli.ts scan | validate [slice] | refs [revision] | build [--site-only] | check");
+    console.error("usage: cli.ts scan | validate [slice] | refs [--check] | where <reference> | build [--site-only] | check");
     process.exit(2);
   }
   const loaded = loadMachines();
@@ -86,20 +60,22 @@ export async function main(cmd: string | undefined, args: string[]): Promise<voi
   const machines = args.includes("--allow-errors") ? loaded.machines.filter((m) => !loaded.broken.has(m.id)) : loaded.machines;
   const ledger = loadLedger();
   errors.push(...ledger.errors);
-  const report = computeCoverage(scan(ROOT), ledger.rows, machines, loadFunctions());
-  errors.push(...report.errors);
+  const sources = loadSources(ROOT);
+  const report = computeCoverage(scan(sources), ledger.rows, machines, sources);
+  const refs = checkRefs(atlasTexts(), sources, loadLock());
+  errors.push(...report.errors, ...refs.errors);
   const curiosities = loadCuriosities();
   const curiosityErrors = validateCuriosities(curiosities, new Set(loaded.machines.map((m) => m.id)));
   errors.push(...curiosityErrors);
   const curiosityList = curiosityErrors.length ? [] : (curiosities as Curiosity[]);
   for (const e of errors) console.error(e);
   console.log(
-    `${machines.length} machines, ${report.ruled}/${report.candidates} files ruled (${report.pct.toFixed(1)}%), ${errors.length} errors`,
+    `${machines.length} machines, ${report.ruled}/${report.candidates} functions ruled (${report.pct.toFixed(1)}%), ${errors.length} errors`,
   );
+  for (const w of refs.warnings) console.error(`warning: ${w}`);
   if (cmd === "check") {
-    for (const w of staleRefs(machines)) console.error(`warning: ${w}`);
-    for (const f of report.files) if (f.verdict === "unruled") console.error(`unruled: ${f.file}`);
-    const failed = errors.length > 0 || report.files.some((f) => f.verdict === "unruled" && (f.signals || f.slice === "native"));
+    for (const f of report.verdicts) if (f.verdict === "unruled") console.error(`unruled: ${f.name}`);
+    const failed = errors.length > 0 || report.verdicts.some((f) => f.verdict === "unruled" && (f.signals || f.slice === "native"));
     process.exit(failed ? 1 : 0);
   }
   if (errors.length && !args.includes("--allow-errors")) process.exit(1);
@@ -109,7 +85,7 @@ export async function main(cmd: string | undefined, args: string[]): Promise<voi
   const svgs = new Map<string, string>();
   for (const m of machines) {
     try {
-      svgs.set(m.id, await renderSvg(m));
+      svgs.set(m.id, await drawing(m));
     } catch (err) {
       console.error(`${m.id}: layout failed: ${String((err as Error).message).split("\n")[0]}`);
       process.exit(1);
@@ -198,7 +174,8 @@ async function buildSite(machines: Machine[], svgs: Map<string, string>, report:
   writeFileSync(join(dist, "data/curiosities.json"), JSON.stringify(curiosities));
   writeFileSync(join(dist, "data/graph.json"), JSON.stringify(buildKnowledgeGraph(machines, curiosities)));
   for (const m of machines) {
-    writeFileSync(join(dist, "data/m", `${m.id}.json`), JSON.stringify(m));
+    const withFiles = { ...m, sources: m.sources.map((s) => ({ ...s, file: report.paths[s.function] })) };
+    writeFileSync(join(dist, "data/m", `${m.id}.json`), JSON.stringify(withFiles));
     writeFileSync(join(dist, "svg", `${m.id}.svg`), svgs.get(m.id) as string);
   }
   console.log(`site: ${dist}`);

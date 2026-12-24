@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 775 674" width="775" height="674" role="img" aria-labelledby="t d" data-machine="ui-d2-beweise-faelschen-dialog" data-body="0 74 775 600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 775 674" width="775" height="674" role="img" aria-labelledby="t d" data-machine="ui-d2-beweise-faelschen-dialog" data-key="6a9f66d9bd89" data-body="0 74 775 600">
 <title id="t">Beweise faelschen (forge evidence) dialog</title><desc id="d">Domizil cabinet order: pick a target person, choose one of three quality levels on a gauge and confirm. Price is 1, 1.5 or 2 percent of the combined wealth, action points are n, 1.5n or 2n with n = role level / 3 + 2. Confirm sends packet type 0x99.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 618" width="455" height="618" role="img" aria-labelledby="t d" data-machine="ui-d2-city-map-order-launcher" data-body="0 74 455 544">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 618" width="455" height="618" role="img" aria-labelledby="t d" data-machine="ui-d2-city-map-order-launcher" data-key="7f590d4df276" data-body="0 74 455 544">
 <title id="t">City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)</title><desc id="d">Three building orders start the same way: if the owner is not blocked, the HUD switches to the player bar so workers can be selected, a picker runs with the order's own dialog as callback, and afterwards the HUD and selection are restored.</desc>
 <style>
 .fa-bg{fill:#0a1130}

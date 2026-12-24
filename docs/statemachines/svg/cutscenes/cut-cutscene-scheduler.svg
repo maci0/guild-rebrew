@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2264 638" width="2264" height="638" role="img" aria-labelledby="t d" data-machine="cut-cutscene-scheduler" data-body="0 74 2264 564">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2264 638" width="2264" height="638" role="img" aria-labelledby="t d" data-machine="cut-cutscene-scheduler" data-key="3317e45b47f1" data-body="0 74 2264 564">
 <title id="t">Cutscene queue scheduler</title><desc id="d">Follows one entry of the queue of 96 planned cutscenes (Prozess, Duell, Hinrichtung, Auktion and so on) from planning to removal. cut_UpdateCutscenes visits every entry once per frame while the player is in the world view. From 60 minutes before the due time the owning machine checks that everybody is free, may postpone or cancel the event, and at the due time the cutscene is played and its entry released.</desc>
 <style>
 .fa-bg{fill:#0a1130}

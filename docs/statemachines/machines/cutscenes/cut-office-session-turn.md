@@ -59,19 +59,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | In session | ask |  | Entitled to vote? | The vote is called. | `vote = -1` |  | `cut_HandleOfficeSessionStep.c:26` |
-| 1 | Entitled to vote? | automatic | `guest \|\| holds_office == 0 \|\| blocked` | Vote stored | Guests, people whose record is gone, people without office and blocked people have no vote; both answer fields stay -1. |  |  | `cut_HandleOfficeSessionStep.c:30` |
-| 2 | Entitled to vote? | automatic | `request == 1 && parties_exist == 0` | Vote stored | One of the two people concerned is gone. |  |  | `cut_HandleOfficeSessionStep.c:36` |
-| 3 | Entitled to vote? | automatic | `request == 1 && human` | Removal dialog | The player decides about the office holder. |  | `d2_RunCouncilVoteDialog` | `cut_HandleOfficeSessionStep.c:39` |
-| 4 | Entitled to vote? | automatic | `request == 1` | Computer votes on a removal | The computer character decides about the office holder. |  | `ai_CompareOfficeCandidates` | `cut_HandleOfficeSessionEvent.c:48` |
-| 5 | Entitled to vote? | automatic | `request == 2 && may_vote == 0` | Vote stored | The own office does not entitle to vote on this one. |  | `amt_IsNextOfficeStep` | `cut_HandleOfficeSessionStep.c:45` |
-| 6 | Entitled to vote? | automatic | `request == 2 && human` | Election dialog | The player elects. |  | `cut_ShowSessionDialog` | `cut_HandleOfficeSessionStep.c:48` |
-| 7 | Entitled to vote? | automatic | `request == 2` | Computer elects | The computer character elects. |  | `ai_SelectOfficeCandidate` | `cut_HandleOfficeSessionEvent.c:65` |
-| 8 | Entitled to vote? | automatic |  | Vote stored | Nothing to vote on. |  |  | `cut_HandleOfficeSessionStep.c:53` |
-| 9 | Removal dialog | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionStep.c:40` |
-| 10 | Computer votes on a removal | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionEvent.c:54` |
-| 11 | Election dialog | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionStep.c:49` |
-| 12 | Computer elects | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionEvent.c:66` |
+| 0 | In session | ask |  | Entitled to vote? | The vote is called. | `vote = -1` |  | `cut_HandleOfficeSessionStep:11` |
+| 1 | Entitled to vote? | automatic | `guest \|\| holds_office == 0 \|\| blocked` | Vote stored | Guests, people whose record is gone, people without office and blocked people have no vote; both answer fields stay -1. |  |  | `cut_HandleOfficeSessionStep:15` |
+| 2 | Entitled to vote? | automatic | `request == 1 && parties_exist == 0` | Vote stored | One of the two people concerned is gone. |  |  | `cut_HandleOfficeSessionStep:21` |
+| 3 | Entitled to vote? | automatic | `request == 1 && human` | Removal dialog | The player decides about the office holder. |  | `d2_RunCouncilVoteDialog` | `cut_HandleOfficeSessionStep:24` |
+| 4 | Entitled to vote? | automatic | `request == 1` | Computer votes on a removal | The computer character decides about the office holder. |  | `ai_CompareOfficeCandidates` | `cut_HandleOfficeSessionEvent:30` |
+| 5 | Entitled to vote? | automatic | `request == 2 && may_vote == 0` | Vote stored | The own office does not entitle to vote on this one. |  | `amt_IsNextOfficeStep` | `cut_HandleOfficeSessionStep:30` |
+| 6 | Entitled to vote? | automatic | `request == 2 && human` | Election dialog | The player elects. |  | `cut_ShowSessionDialog` | `cut_HandleOfficeSessionStep:33` |
+| 7 | Entitled to vote? | automatic | `request == 2` | Computer elects | The computer character elects. |  | `ai_SelectOfficeCandidate` | `cut_HandleOfficeSessionEvent:47` |
+| 8 | Entitled to vote? | automatic |  | Vote stored | Nothing to vote on. |  |  | `cut_HandleOfficeSessionStep:38` |
+| 9 | Removal dialog | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionStep:25` |
+| 10 | Computer votes on a removal | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionEvent:36` |
+| 11 | Election dialog | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionStep:34` |
+| 12 | Computer elects | voted |  | Vote stored | The vote is stored and will be read out. | `vote = choice` |  | `cut_HandleOfficeSessionEvent:48` |
 
 ## Events
 

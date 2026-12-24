@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSceneChecker",
-      "file": "src/Develop/Units/d2.v1/d2_RunSceneChecker.c",
       "module": "GOLDTL",
       "va": "0x005b4f70",
       "status": "RELOC",
@@ -145,7 +144,7 @@
         "redraws = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunSceneChecker.c:60",
+      "src": "d2_RunSceneChecker:23",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -162,7 +161,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSceneChecker.c:75",
+      "src": "d2_RunSceneChecker:38",
       "calls": [
         "d2_ShowSmapDiagnostics"
       ],
@@ -175,7 +174,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSceneChecker.c:78",
+      "src": "d2_RunSceneChecker:41",
       "calls": [
         "d2_ShowScriptMemory"
       ],
@@ -188,7 +187,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSceneChecker.c:81",
+      "src": "d2_RunSceneChecker:44",
       "calls": [
         "d2_ShowMemoryStats"
       ],
@@ -201,7 +200,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSceneChecker.c:84",
+      "src": "d2_RunSceneChecker:47",
       "calls": [
         "d2_ShowLagerInventoryDebug"
       ],
@@ -214,7 +213,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSceneChecker.c:87",
+      "src": "d2_RunSceneChecker:50",
       "calls": [
         "d2_SetFormVisibility",
         "d2_RunTheatreCutscenePicker"
@@ -228,7 +227,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunSceneChecker.c:92",
+      "src": "d2_RunSceneChecker:55",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowPlayerObjektCounts"
@@ -242,7 +241,7 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunSceneChecker.c:97",
+      "src": "d2_RunSceneChecker:60",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowCharacterActionDebug"
@@ -256,7 +255,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSceneChecker.c:151",
+      "src": "d2_RunSceneChecker:114",
       "doc": "The developer dismisses the tool with the right mouse button."
     },
     {
@@ -264,7 +263,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSceneChecker.c:155",
+      "src": "d2_RunSceneChecker:118",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -278,7 +277,7 @@
         "redraws += has_map && frame_no % 128 == 0",
         "frame_no++"
       ],
-      "src": "d2_RunSceneChecker.c:104",
+      "src": "d2_RunSceneChecker:67",
       "calls": [
         "d2_Plot"
       ],

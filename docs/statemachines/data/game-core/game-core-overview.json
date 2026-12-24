@@ -9,42 +9,36 @@
   "sources": [
     {
       "function": "gm_AddTime",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00500bb0",
       "basis": "source"
     },
     {
       "function": "gm_Open",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10015950",
       "basis": "source"
     },
     {
       "function": "gm_AllocGebaeude",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x100174d0",
       "basis": "source"
     },
     {
       "function": "gm_ObjectsAvailble",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10015f70",
       "basis": "source"
     },
     {
       "function": "gm_AllocObjekt",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10016760",
       "basis": "source"
     },
     {
       "function": "gm_AllocSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10018850",
       "basis": "source"

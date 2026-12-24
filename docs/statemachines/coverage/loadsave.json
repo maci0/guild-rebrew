@@ -1,50 +1,101 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+    "functions": [
+      "InitNewDynastyEntity",
+      "ch_GetQueueEntryByIndex",
+      "ch_GetQueueEntryIndex",
+      "d3_BindBuildingSceneObjects",
+      "d3_ClearSceneObjectActiveFlag",
+      "d3_LoadSceneAndTerrain",
+      "gm_RebuildLoadedReferences",
+      "gm_SaveSceneSnapshot",
+      "he_SaveEvents",
+      "ls_ID2Ptr",
+      "ls_LoadActionsAndEvents",
+      "ls_LoadBuildingEntityState",
+      "ls_LoadCharacter",
+      "ls_LoadClientBuildingEntityState",
+      "ls_LoadCommandQueue",
+      "ls_LoadCutscenes",
+      "ls_LoadDynamicEntities",
+      "ls_LoadEntities",
+      "ls_LoadExistingEntities",
+      "ls_LoadGameMatrices",
+      "ls_LoadHistoryState",
+      "ls_LoadSavegame",
+      "ls_LoadSavegameHeader",
+      "ls_LoadStatsAndCrimeGrid",
+      "ls_LoadTabAndWeatherState",
+      "ls_LoadTownData",
+      "ls_PrepareSavedSceneRefs",
+      "ls_ReadCharacterRecord",
+      "ls_ReadVfsDataChecked",
+      "ls_RebindSavedSceneRefs",
+      "ls_ReloadAvatarStatesWrapper",
+      "ls_SaveAvatarStatesThunk",
+      "ls_SaveCityStatsAndCrimeGrid",
+      "ls_SaveCutscenes",
+      "ls_SaveDynamicEntities",
+      "ls_SaveEntities",
+      "ls_SaveFiguresAndAnimQueue",
+      "ls_SaveGame",
+      "ls_SaveHistoryState",
+      "ls_SaveMarketsAndSeasons",
+      "ls_SaveNodePools",
+      "ls_SaveRelationMatrices",
+      "ls_SaveWeatherAndSlots",
+      "ls_SendGame",
+      "ls_WaitAndLoadNetSave",
+      "ls_WriteBuildingEntityState",
+      "ls_WriteSaveHeader",
+      "ls_fio_SaveObjekteINST",
+      "srv_RecvGame",
+      "vfs_WriteFigure"
+    ],
     "verdict": "machine",
     "machine": "ls-server-recv-game",
     "reason": "Also the source of ls-load-savegame-header (ls_LoadSavegameHeader) and of ls_ID2Ptr. The remaining functions are block readers and writers called as opaque steps of ls-load-savegame, ls-save-game and ls-server-recv-game."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c",
+    "functions": ["ls_LoadAvatarStates"],
     "verdict": "machine",
     "machine": "ls-avatar-slot-restore"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ls_LoadCrimeRecords.c",
+    "functions": ["ls_LoadCrimeRecords"],
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Block reader for the crime records step. Resets unused records."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c",
+    "functions": ["ls_LoadNetworkSaveHeader"],
     "verdict": "machine",
     "machine": "ls-load-network-save-header"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ls_LoadRenderSlots.c",
+    "functions": ["ls_LoadRenderSlots"],
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Flat block reader for the cannon tower slots, reached through ls_LoadTabAndWeatherState in the weather step. Only its call site is used as evidence."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c",
+    "functions": ["ls_StartNetworkGame"],
     "verdict": "machine",
     "machine": "ls-start-network-game",
     "reason": "Also a source of ls-net-sync-flags."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c",
+    "functions": ["ls_LoadNetworkGame"],
     "verdict": "machine",
     "machine": "ls-load-network-game"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveNetworkGame.c",
+    "functions": ["ls_SaveNetworkGame"],
     "verdict": "machine",
     "machine": "ls-save-network-game"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/sv_WaitForNetworkSync.c",
+    "functions": ["sv_WaitForNetworkSync"],
     "verdict": "part-of",
     "machine": "ls-start-network-game",
     "reason": "The sync wait used twice during the start."

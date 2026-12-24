@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 572" width="812" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-intro-menu" data-body="0 74 812 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 572" width="812" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-intro-menu" data-key="c46d64f5ce06" data-body="0 74 812 498">
 <title id="t">New game: difficulty menu</title><desc id="d">Radio list with five difficulty levels. Accept stores the selected level in gm_DifficultyLevel and returns 1; cancel, Esc and right click return 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

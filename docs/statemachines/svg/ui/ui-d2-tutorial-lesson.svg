@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2486 2657" width="2486" height="2657" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-lesson" data-body="0 74 2486 2583">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2486 2657" width="2486" height="2657" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-lesson" data-key="57cdcf68a48e" data-body="0 74 2486 2583">
 <title id="t">Tutorial lesson sequencer</title><desc id="d">Walks the linked list of tutorial lessons. Each lesson shows a page with a voice line, waits for the player to confirm it, then either waits for the player to perform the taught action, plays a chain of cue boxes, or just lingers before the next lesson. d2_StepTutorialStateMachine runs once per frame while the tutorial is active. Input handlers and per lesson callbacks write the same state word from outside.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 541 484" width="541" height="484" role="img" aria-labelledby="t d" data-machine="ui-d2-dialog-controls-mark" data-body="0 74 541 410">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 541 484" width="541" height="484" role="img" aria-labelledby="t d" data-machine="ui-d2-dialog-controls-mark" data-key="c7669be69576" data-body="0 74 541 410">
 <title id="t">Hide and restore the controls of open forms</title><desc id="d">d2_MarkDialogFormControls(1) hides every control that belongs to a used form with +0x1a0 set and is not hidden yet, and remembers those control ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly the remembered controls again. The progress overlay, the town view fade and the pause screen use it to clear open dialogs off the screen and bring them back.</desc>
 <style>
 .fa-bg{fill:#0a1130}

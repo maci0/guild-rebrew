@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefung.c",
       "function": "he_RunMeisterpruefung",
       "module": "GOLDTL",
       "va": "0x0057b1f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartMeisterpruefung.c",
       "function": "he_StartMeisterpruefung",
       "module": "GOLDTL",
       "va": "0x0057b000",
@@ -130,7 +128,7 @@
         "he_FreeAction"
       ],
       "doc": "The player cannot be asked about the grave lease, so the offer is dropped and the lease is neither renewed nor ended here. No popup slot is available.",
-      "src": "he_RunMeisterpruefung.c:73"
+      "src": "he_RunMeisterpruefung:47"
     },
     {
       "from": "s0",
@@ -145,7 +143,7 @@
         "d3snd_QueueSound"
       ],
       "doc": "Popup filled with text 0x411c and f_b8, sound _NACHRICHTEN_FRIEDHOF_07.",
-      "src": "he_RunMeisterpruefung.c:81"
+      "src": "he_RunMeisterpruefung:55"
     },
     {
       "from": "s1",
@@ -160,7 +158,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefung.c:42",
+      "src": "he_RunMeisterpruefung:16",
       "doc": "The player did not answer in time. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot and the graveyard owner is told."
     },
     {
@@ -169,7 +167,7 @@
       "event": "tick",
       "guard": "!slot_alive",
       "doc": "The grave lease popup disappeared without an answer, so the player is asked again. The slot pointer at +0x74 is 0 and the popup is reopened.",
-      "src": "he_RunMeisterpruefung.c:45"
+      "src": "he_RunMeisterpruefung:19"
     },
     {
       "from": "s1",
@@ -177,7 +175,7 @@
       "event": "tick",
       "guard": "!prompt_active || button == -1",
       "doc": "Not the active prompt or no button yet.",
-      "src": "he_RunMeisterpruefung.c:48"
+      "src": "he_RunMeisterpruefung:22"
     },
     {
       "from": "s1",
@@ -192,7 +190,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefung.c:55",
+      "src": "he_RunMeisterpruefung:29",
       "doc": "The player renews the lease: he_ApplyAction0x92Favor extends the time of the grave plot, and the graveyard owner, if he is another human player, is told his share of the payment."
     },
     {
@@ -208,7 +206,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefung.c:64",
+      "src": "he_RunMeisterpruefung:38",
       "doc": "The player does not renew. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot."
     },
     {
@@ -216,7 +214,7 @@
       "to": "s1",
       "event": "tick",
       "doc": "Any other button value is ignored.",
-      "src": "he_RunMeisterpruefung.c:60"
+      "src": "he_RunMeisterpruefung:34"
     },
     {
       "from": "cancelled",
@@ -227,21 +225,21 @@
         "he_FreeAction"
       ],
       "doc": "The grave lease offer was called off, so it disappears from the screen and has no effect. The popup is closed if one exists and the record is freed.",
-      "src": "he_RunMeisterpruefung.c:32"
+      "src": "he_RunMeisterpruefung:6"
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
       "doc": "The grave lease offer is called off before the player sees it. Code outside this function writes -2; the scheduler does so when the acting house is gone.",
-      "src": "he_RunMeisterpruefung.c:32"
+      "src": "he_RunMeisterpruefung:6"
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
       "doc": "The grave lease offer is called off while the player is still deciding. Code outside this function writes -2; the scheduler does so when the acting house is gone.",
-      "src": "he_RunMeisterpruefung.c:32"
+      "src": "he_RunMeisterpruefung:6"
     }
   ],
   "notes": [

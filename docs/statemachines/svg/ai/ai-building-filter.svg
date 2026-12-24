@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 943 1039" width="943" height="1039" role="img" aria-labelledby="t d" data-machine="ai-building-filter" data-body="0 74 943 965">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 943 1039" width="943" height="1039" role="img" aria-labelledby="t d" data-machine="ai-building-filter" data-key="6eaa124c02c1" data-body="0 74 943 965">
 <title id="t">Building filter for AI searches</title><desc id="d">ai_MatchesBuildingFilter decides whether a building suits an AI search. The filter holds a 64 bit set of building categories, an ownership rule (0 to 7) and an optional list of four excluded owners. ai_CollectMatchingBuildings and ai_FindEntityInFavorRange build such a filter and probe the 256 building slots from a random start with a random step.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_MeisterTrade",
-      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
       "module": "GOLDTL",
       "va": "0x00489a70",
       "status": "RELOC",
@@ -17,28 +16,24 @@
     },
     {
       "function": "ai_PlayCardGameTurn",
-      "file": "src/Develop/DieGildeAddOn/game/ai_PlayCardGameTurn.c",
       "module": "GOLDTL",
       "va": "0x004a7900",
       "basis": "source"
     },
     {
       "function": "ai_UpdateEntityTurn",
-      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c",
       "module": "GOLDTL",
       "va": "0x0047d810",
       "basis": "source"
     },
     {
       "function": "ai_RollWirtshausDice",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c",
       "module": "GOLDTL",
       "va": "0x004929e0",
       "basis": "source"
     },
     {
       "function": "ai_UpdateEntityDrives",
-      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c",
       "module": "GOLDTL",
       "va": "0x0047cf60",
       "status": "RELOC",
@@ -46,7 +41,6 @@
     },
     {
       "function": "ai_StepEntityTurns",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c",
       "module": "GOLDTL",
       "va": "0x0047da10",
       "status": "RELOC",
@@ -54,21 +48,18 @@
     },
     {
       "function": "ai_EvalBlackjackAction",
-      "file": "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c",
       "module": "GOLDTL",
       "va": "0x00492e50",
       "basis": "source"
     },
     {
       "function": "ai_EvaluateLaw0x09",
-      "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c",
       "module": "GOLDTL",
       "va": "0x00490c90",
       "basis": "source"
     },
     {
       "function": "ai_EvaluateMeister",
-      "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c",
       "module": "GOLDTL",
       "va": "0x0047de50",
       "status": "RELOC",
@@ -76,7 +67,6 @@
     },
     {
       "function": "ai_CalcMeisterWache",
-      "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c",
       "module": "GOLDTL",
       "va": "0x00480330",
       "basis": "native"

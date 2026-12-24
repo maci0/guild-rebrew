@@ -8,7 +8,6 @@
   "summary": "What the server does in a network game: it opens its port, collects players in the lobby, takes the savegame from the host, hands it to the other players and then runs the shared world until it is stopped.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "ServerMainThread",
       "module": "SERVER",
       "va": "0x100093a0",

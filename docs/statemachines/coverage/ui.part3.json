@@ -1,352 +1,358 @@
 [
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c",
+    "functions": ["d2_RunBorrowerKrediteDialog"],
     "verdict": "machine",
     "machine": "ui-d2-borrower-kredite-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunBrauenMenu.c",
+    "functions": ["d2_RunBrauenMenu"],
     "verdict": "machine",
     "machine": "ui-d2-brauen-menu"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunBuergerrechtDialog.c",
+    "functions": ["d2_RunBuergerrechtDialog"],
     "verdict": "machine",
     "machine": "ui-d2-buergerrecht-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c",
+    "functions": ["d2_RunBuildingUpgradeDialog"],
     "verdict": "machine",
     "machine": "ui-d2-building-upgrade-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGebaeudeOptionenDialog.c",
+    "functions": ["d2_RunGebaeudeOptionenDialog"],
     "verdict": "machine",
     "machine": "ui-d2-gebaeude-optionen-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c",
+    "functions": ["d2_RunGegenspionageDialog"],
     "verdict": "machine",
     "machine": "ui-d2-gegenspionage-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGeldInfoDialog.c",
+    "functions": ["d2_RunGeldInfoDialog"],
     "verdict": "stateless",
     "reason": "Builds the money info panel once (inventory grid, scrollbar, one row per active loan of the local player) and returns the form handle. No loop, no input test and no state compared across calls; the caller owns the frame loop."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGeldleiheWechselDialog.c",
+    "functions": ["d2_RunGeldleiheWechselDialog"],
     "verdict": "machine",
     "machine": "ui-d2-geldleihe-wechsel-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGeliebteDetailDialog.c",
+    "functions": ["d2_RunGeliebteDetailDialog"],
     "verdict": "machine",
     "machine": "ui-d2-geliebte-detail-dialog",
     "reason": "Primary source of ui-d2-geliebte-detail-dialog. Also a source of action-0x6f-geliebte."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGeliebteHud.c",
+    "functions": ["d2_RunGeliebteHud"],
     "verdict": "machine",
     "machine": "ui-d2-geliebte-hud"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGesetzbuchDialog.c",
+    "functions": ["d2_RunGesetzbuchDialog"],
     "verdict": "machine",
     "machine": "ui-d2-gesetzbuch-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGesetzbuchInfoDialog.c",
+    "functions": ["d2_RunGesetzbuchInfoDialog"],
     "verdict": "machine",
     "machine": "ui-d2-gesetzbuch-info-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGildeInfoHud.c",
+    "functions": ["d2_RunGildeInfoHud"],
     "verdict": "machine",
     "machine": "ui-d2-gilde-info-hud"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGildenkasseDialog.c",
+    "functions": ["d2_RunGildenkasseDialog"],
     "verdict": "machine",
     "machine": "ui-d2-gildenkasse-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGraveyardDialog.c",
+    "functions": ["d2_RunGraveyardDialog"],
     "verdict": "machine",
     "machine": "ui-d2-graveyard-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c",
+    "functions": [
+      "d2_InitGraveyardSelectionList",
+      "d2_PopulateBuildingSlotList",
+      "d2_PopulateHireCandidateRows",
+      "d2_RunGraveyardPickerDialog",
+      "d2_SetPick"
+    ],
     "verdict": "machine",
     "machine": "ui-d2-graveyard-picker-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunHandelSuchenDialog.c",
+    "functions": ["d2_RunHandelSuchenDialog"],
     "verdict": "machine",
     "machine": "ui-d2-handel-suchen-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunHighOfficePrivilegeDialog.c",
+    "functions": ["d2_RunHighOfficePrivilegeDialog"],
     "verdict": "machine",
     "machine": "ui-d2-high-office-privilege-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunHolzfaellerInteriorHud.c",
+    "functions": ["d2_RunHolzfaellerInteriorHud"],
     "verdict": "machine",
     "machine": "ui-d2-holzfaeller-interior-hud"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunIdleBuildingInterior0x4d.c",
+    "functions": ["d2_RunIdleBuildingInterior0x4d"],
     "verdict": "stateless",
     "reason": "Clears the status text slots and spins main_RunFrameLoop with flags 0x67fff until it returns 0. No contact is registered, no input is tested and nothing is dispatched."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunIdleBuildingInterior0xbb.c",
+    "functions": ["d2_RunIdleBuildingInterior0xbb"],
     "verdict": "stateless",
     "reason": "Clears the status text slots and spins main_RunFrameLoop with flags 0x67fff until it returns 0. No contact is registered, no input is tested and nothing is dispatched."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunIdleBuildingInterior0xd6.c",
+    "functions": ["d2_RunIdleBuildingInterior0xd6"],
     "verdict": "stateless",
     "reason": "Clears the status text slots and spins main_RunFrameLoop with flags 0x67fff until it returns 0. No contact is registered, no input is tested and nothing is dispatched."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunKanoneUI.c",
+    "functions": ["d2_RunKanoneUI"],
     "verdict": "machine",
     "machine": "ui-d2-kanone-ui"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunCardGameDialog.c",
+    "functions": ["d2_RunCardGameDialog"],
     "verdict": "machine",
     "machine": "ui-d2-card-game-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunCharacterActionsHud.c",
+    "functions": ["d2_RunCharacterActionsHud"],
     "verdict": "machine",
     "machine": "ui-d2-character-actions-hud"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunCharacterDebugDialog.c",
+    "functions": ["d2_RunCharacterDebugDialog"],
     "verdict": "machine",
     "machine": "ui-d2-character-debug-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChatConsole.c",
+    "functions": ["d2_RunChatConsole"],
     "verdict": "machine",
     "machine": "ui-d2-chat-console"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c",
+    "functions": ["d2_RunChooseCharacterIntroDialog"],
     "verdict": "machine",
     "machine": "ui-d2-choose-character-intro-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c",
+    "functions": ["d2_RunChooseCityDialog"],
     "verdict": "machine",
     "machine": "ui-d2-choose-city-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c",
+    "functions": ["d2_RunChooseIntroMenu"],
     "verdict": "machine",
     "machine": "ui-d2-choose-intro-menu"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c",
+    "functions": ["d2_RunChooseOpponentsDialog"],
     "verdict": "machine",
     "machine": "ui-d2-choose-opponents-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c",
+    "functions": ["d2_RunChooseHistoryDialog"],
     "verdict": "machine",
     "machine": "ui-d2-choose-history-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionDialog.c",
+    "functions": ["d2_RunChooseMissionDialog"],
     "verdict": "machine",
     "machine": "ui-d2-choose-mission-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c",
+    "functions": ["d2_RunChoosePlayerDialog"],
     "verdict": "machine",
     "machine": "ui-d2-choose-player-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseHistoryMenu.c",
+    "functions": ["d2_RunChooseHistoryMenu"],
     "verdict": "machine",
     "machine": "ui-d2-choose-history-menu"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c",
+    "functions": ["d2_RunChooseHistoryLevelDialog"],
     "verdict": "machine",
     "machine": "ui-d2-choose-history-level-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionWarning.c",
+    "functions": ["d2_RunChooseMissionWarning"],
     "verdict": "machine",
     "machine": "ui-d2-choose-mission-warning"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c",
+    "functions": ["d2_RunChooseRoutingGoodDialog"],
     "verdict": "machine",
     "machine": "ui-d2-choose-routing-good-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c",
+    "functions": ["d2_RunChooseTalentDialog"],
     "verdict": "machine",
     "machine": "ui-d2-choose-talent-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunCityScrollMapDialog.c",
+    "functions": ["d2_RunCityScrollMapDialog"],
     "verdict": "machine",
     "machine": "ui-d2-city-scroll-map-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunCompareDialog.c",
+    "functions": ["d2_RunCompareDialog"],
     "verdict": "machine",
     "machine": "ui-d2-compare-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChurchSermonDialog.c",
+    "functions": ["d2_RunChurchSermonDialog"],
     "verdict": "machine",
     "machine": "ui-d2-church-sermon-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunContactMenu.c",
+    "functions": ["d2_RunContactMenu"],
     "verdict": "machine",
     "machine": "ui-d2-contact-menu"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunCouncilVoteDialog.c",
+    "functions": ["d2_RunCouncilVoteDialog"],
     "verdict": "machine",
     "machine": "ui-d2-council-vote-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunCourtshipDialog.c",
+    "functions": ["d2_RunCourtshipDialog"],
     "verdict": "machine",
     "machine": "ui-d2-courtship-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunCreatePlayerWizard.c",
+    "functions": ["d2_RunCreatePlayerWizard"],
     "verdict": "machine",
     "machine": "ui-d2-create-player-wizard"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDeathPactDialog.c",
+    "functions": ["d2_RunDeathPactDialog"],
     "verdict": "machine",
     "machine": "ui-d2-death-pact-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDefaultBuildingInterior.c",
+    "functions": ["d2_RunDefaultBuildingInterior"],
     "verdict": "stateless",
     "reason": "Body is only do { r = main_RunFrameLoop(self, 0x67fff); } while (r != 0). No input is tested and nothing is dispatched."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDiebesgildeInfoDialog.c",
+    "functions": ["d2_RunDiebesgildeInfoDialog"],
     "verdict": "machine",
     "machine": "ui-d2-diebesgilde-info-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDiebesgildeTraining.c",
+    "functions": ["d2_RunDiebesgildeTraining"],
     "verdict": "machine",
     "machine": "ui-d2-diebesgilde-training-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDiebesgildeTrainierenDialog.c",
+    "functions": ["d2_RunDiebesgildeTrainierenDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-diebesgilde-training-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDivorceAction.c",
+    "functions": ["d2_RunDivorceAction"],
     "verdict": "machine",
     "machine": "ui-d2-divorce-action"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDomizilKabinettDialog.c",
+    "functions": ["d2_RunDomizilKabinettDialog"],
     "verdict": "machine",
     "machine": "ui-d2-domizil-kabinett-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDomizilKabinettMenu.c",
+    "functions": ["d2_RunDomizilKabinettMenu"],
     "verdict": "machine",
     "machine": "ui-d2-domizil-kabinett-menu"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDomizilKanoneMenu.c",
+    "functions": ["d2_RunDomizilKanoneMenu"],
     "verdict": "machine",
     "machine": "ui-d2-domizil-kanone-menu"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDomizilSkillConfirmDialog.c",
+    "functions": ["d2_RunDomizilSkillConfirmDialog"],
     "verdict": "machine",
     "machine": "ui-d2-domizil-skill-confirm-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDomizilSkillDialog.c",
+    "functions": ["d2_RunDomizilSkillDialog"],
     "verdict": "machine",
     "machine": "ui-d2-domizil-skill-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunDunkleEckeOwnerDialog.c",
+    "functions": ["d2_RunDunkleEckeOwnerDialog"],
     "verdict": "machine",
     "machine": "ui-d2-dunkle-ecke-owner-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunEhrerbietungDialog.c",
+    "functions": ["d2_RunEhrerbietungDialog"],
     "verdict": "machine",
     "machine": "ui-d2-ehrerbietung-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunEntfuehrungDialog.c",
+    "functions": ["d2_RunEntfuehrungDialog"],
     "verdict": "machine",
     "machine": "ui-d2-entfuehrung-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunEquipmentDialog.c",
+    "functions": ["d2_RunEquipmentDialog"],
     "verdict": "machine",
     "machine": "ui-d2-equipment-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunErpressungDialog.c",
+    "functions": ["d2_RunErpressungDialog"],
     "verdict": "machine",
     "machine": "ui-d2-erpressung-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c",
+    "functions": ["d2_RunFireExtinguishDialog"],
     "verdict": "machine",
     "machine": "ui-d2-fire-extinguish-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c",
+    "functions": ["d2_RunFortuneTellerHud"],
     "verdict": "machine",
     "machine": "ui-d2-fortune-teller-hud"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunFriedhofActions.c",
+    "functions": ["d2_RunFriedhofActions"],
     "verdict": "machine",
     "machine": "ui-d2-friedhof-actions"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunFriedhofDialog.c",
+    "functions": ["d2_RunFriedhofDialog"],
     "verdict": "machine",
     "machine": "ui-d2-friedhof-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunFriedhofInteriorHud.c",
+    "functions": ["d2_RunFriedhofInteriorHud"],
     "verdict": "machine",
     "machine": "ui-d2-friedhof-interior-hud"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunFriedhofKapelleMenu.c",
+    "functions": ["d2_RunFriedhofKapelleMenu"],
     "verdict": "machine",
     "machine": "ui-d2-friedhof-kapelle-menu"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunFriedhofSeanceMenu.c",
+    "functions": ["d2_RunFriedhofSeanceMenu"],
     "verdict": "machine",
     "machine": "ui-d2-friedhof-seance-menu"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunFriedhofUpgradeWorkerDialog.c",
+    "functions": ["d2_RunFriedhofUpgradeWorkerDialog"],
     "verdict": "machine",
     "machine": "ui-d2-friedhof-upgrade-worker-dialog"
   }

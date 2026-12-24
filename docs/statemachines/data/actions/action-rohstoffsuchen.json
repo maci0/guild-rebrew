@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) event)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c",
       "function": "he_RunRohstoffsuchen",
       "module": "GOLDTL",
       "va": "0x005797a0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartRohstoffsuchen.c",
       "function": "he_StartRohstoffsuchen",
       "module": "GOLDTL",
       "va": "0x00579690",
@@ -206,7 +204,7 @@
         "he_FreeAction"
       ],
       "doc": "None of the four actor ids resolves: the record is freed.",
-      "src": "he_StartRohstoffsuchen.c:40"
+      "src": "he_StartRohstoffsuchen:23"
     },
     {
       "from": "created",
@@ -224,7 +222,7 @@
         "gm_AddTime"
       ],
       "doc": "Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_QueryEntities(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later.",
-      "src": "he_StartRohstoffsuchen.c:47"
+      "src": "he_StartRohstoffsuchen:30"
     },
     {
       "from": "s0",
@@ -380,7 +378,7 @@
   "notes": [
     "The run transitions were read from the GOLDTL disassembly; the GOLDDETL function is at 0x0055f600. Its control flow agrees with the C body.",
     "The yield is a float in the game. The simulator keeps it as an integer scaled by 6000 (minutes times percent).",
-    "The return value of gm_eval_SlotVoll (RELOC, GOLDTL 0x0050e000) is used as the delivered amount (he_RunRohstoffsuchen.c:166-175). It is the part of the yield that fits: min(yield, slot capacity - held) when the store already has an entry for the item, 0 when it has none and all its stack slots are used, else min(slot capacity, yield). A partial delivery therefore happens when the entry is nearly full; the rest of the yield is lost. The simulator models only room (full yield) or no room (0).",
+    "The return value of gm_eval_SlotVoll (RELOC, GOLDTL 0x0050e000) is used as the delivered amount (he_RunRohstoffsuchen:117-126). It is the part of the yield that fits: min(yield, slot capacity - held) when the store already has an entry for the item, 0 when it has none and all its stack slots are used, else min(slot capacity, yield). A partial delivery therefore happens when the entry is nearly full; the rest of the yield is lost. The simulator models only room (full yield) or no room (0).",
     "The code that writes -2 into action_state is outside these functions; the cancel event stands for it. A -1 written from outside is handled like the internal -1.",
     "The run handler he_RunRohstoffsuchen: GOLD 0x00571300, GOLDDE 0x00571000, GOLDTL 0x005797a0 and GOLDDETL 0x0055f600."
   ]

@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
 	unsigned short* special_object_slot;
@@ -8,8 +10,7 @@ typedef struct Req {
 } Req;
 /* SIZE 0x14 */
 
-extern float g_1009510;
-extern float g_1009530;
+extern AM_METHOD am_Methods[];
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 float* gm_LookupSpecialObject(int id);
@@ -37,11 +38,13 @@ int ai_RunUseObjectMilitary(char* e, int* p, int* q)
 		r.callback_done = 0;
 		if (gm_UseSpecialObject(e, &r) == 1) {
 			if (r.effect_direction == 1) {
-				g_1009530 = g_1009510 * d[3];
+				am_Methods[am_METHOD_USE_OBJECT_MILITARY].saved_effects[0].value =
+					am_Methods[am_METHOD_USE_OBJECT_MILITARY].effects[0].value * d[3];
 				return 0x1b;
 			}
 			if (r.effect_direction == -1) {
-				g_1009530 = g_1009510 * d[3] * -0.5f;
+				am_Methods[am_METHOD_USE_OBJECT_MILITARY].saved_effects[0].value =
+					am_Methods[am_METHOD_USE_OBJECT_MILITARY].effects[0].value * d[3] * -0.5f;
 			}
 			return 0x1b;
 		}

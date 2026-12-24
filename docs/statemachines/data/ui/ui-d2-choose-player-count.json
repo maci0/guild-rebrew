@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_ChoosePlayerCount",
-      "file": "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c",
       "module": "GOLDTL",
       "va": "0x00539380",
       "basis": "source"
@@ -120,7 +119,7 @@
         "io_AppendText"
       ],
       "doc": "The dialog opens. A stored count below 2 is raised to 2 and shown as the start value.",
-      "src": "d2_ChoosePlayerCount.c:46"
+      "src": "d2_ChoosePlayerCount:9"
     },
     {
       "from": "open",
@@ -136,7 +135,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player accepts. The chosen number is stored and the dialog is hidden.",
-      "src": "d2_ChoosePlayerCount.c:68"
+      "src": "d2_ChoosePlayerCount:31"
     },
     {
       "from": "open",
@@ -144,21 +143,21 @@
       "event": "frame",
       "guard": "action == 1 || right_click",
       "doc": "The player cancels with the button or a right click.",
-      "src": "d2_ChoosePlayerCount.c:65"
+      "src": "d2_ChoosePlayerCount:28"
     },
     {
       "from": "open",
       "to": "open",
       "event": "frame",
       "doc": "The player has not decided yet, so the dialog stays open.",
-      "src": "d2_ChoosePlayerCount.c:60"
+      "src": "d2_ChoosePlayerCount:23"
     },
     {
       "from": "closing",
       "to": "closing",
       "event": "frame",
       "doc": "A late frame after the close request repeats the same checks. The model keeps the request.",
-      "src": "d2_ChoosePlayerCount.c:60"
+      "src": "d2_ChoosePlayerCount:23"
     },
     {
       "from": "closing",
@@ -168,7 +167,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog disappears and the caller goes on with the number in gm_PlayerCount.",
-      "src": "d2_ChoosePlayerCount.c:74"
+      "src": "d2_ChoosePlayerCount:37"
     },
     {
       "from": "open",
@@ -178,7 +177,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The loop was ended from outside, for example by a jump to an outer handler.",
-      "src": "d2_ChoosePlayerCount.c:74"
+      "src": "d2_ChoosePlayerCount:37"
     }
   ],
   "notes": [

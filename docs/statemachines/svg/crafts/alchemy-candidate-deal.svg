@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718 682" width="718" height="682" role="img" aria-labelledby="t d" data-machine="alchemy-candidate-deal" data-body="0 74 718 608">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718 682" width="718" height="682" role="img" aria-labelledby="t d" data-machine="alchemy-candidate-deal" data-key="b88455a1aea5" data-body="0 74 718 608">
 <title id="t">Alchemist candidate draw</title><desc id="d">The game offers three alchemist candidates at a time in ahm_DrawSlots. They are dealt from a shuffled list of player prototypes at the start of a player turn. When the list is used up it is reshuffled with a new seed. The seed is saved so a loaded game rebuilds the same order.</desc>
 <style>
 .fa-bg{fill:#0a1130}

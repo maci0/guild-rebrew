@@ -5,18 +5,16 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. The handler counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate. The file is named he_RunMeisterpruefungFinish.c, the function he_RunMeisterpruefungFinish.",
+  "summary": "A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. The handler counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate. The file is named he_RunMeisterpruefungFinish, the function he_RunMeisterpruefungFinish.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungFinish.c",
       "function": "he_RunMeisterpruefungFinish",
       "module": "GOLDTL",
       "va": "0x00564fc0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_ResetActionEndTime.c",
       "function": "he_ResetActionEndTime",
       "module": "GOLDTL",
       "va": "0x00564f90",
@@ -109,13 +107,13 @@
       "to": "s0",
       "event": "create",
       "doc": "The character's promotion is scheduled for the time given in the request. Copies the 14-byte time at +0x44 to the due time at +0x52.",
-      "src": "he_ResetActionEndTime.c:15"
+      "src": "he_ResetActionEndTime:3"
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x24 is not checked for a dead owner."
     },
     {
@@ -125,7 +123,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungFinish.c:38",
+      "src": "he_RunMeisterpruefungFinish:9",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
     },
     {
@@ -137,7 +135,7 @@
         "counter--"
       ],
       "doc": "Not expired yet, or the character no longer exists. In the second case the record is never freed by this handler.",
-      "src": "he_RunMeisterpruefungFinish.c:43"
+      "src": "he_RunMeisterpruefungFinish:14"
     },
     {
       "from": "s0",
@@ -154,7 +152,7 @@
         "cm_RequestSetEntityLevel",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungFinish.c:52",
+      "src": "he_RunMeisterpruefungFinish:23",
       "doc": "The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank."
     },
     {
@@ -169,7 +167,7 @@
         "cm_RequestSetEntityLevel",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungFinish.c:54",
+      "src": "he_RunMeisterpruefungFinish:25",
       "doc": "The delay is over for a computer controlled character: it gets the next higher rank without a notice."
     }
   ],

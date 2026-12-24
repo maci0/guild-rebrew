@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 548" width="995" height="548" role="img" aria-labelledby="t d" data-machine="action-0x98-ahm-daily-lab" data-body="0 74 995 474">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 548" width="995" height="548" role="img" aria-labelledby="t d" data-machine="action-0x98-ahm-daily-lab" data-key="5ab93c9d0b1b" data-body="0 74 995 474">
 <title id="t">Action 0x98 alchemist daily lab roll</title><desc id="d">Runs kind 0x98, registered by he_RegisterAhmHandlers (Ahm: the alchemist profession of the add-on) and re-created by he_EnsureAhmAction0x98. Once per day, at a random minute inside the opening hours, it either triggers a lab event (he_TriggerAhmLabEvent) or drifts the owner's lab value by a random amount that depends on the progress class from he_GetActionProgress. The state stays 0; a flag at +0xac requests a reset roll instead.</desc>
 <style>
 .fa-bg{fill:#0a1130}

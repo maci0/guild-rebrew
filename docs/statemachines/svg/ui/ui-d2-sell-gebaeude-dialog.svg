@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1047 665" width="1047" height="665" role="img" aria-labelledby="t d" data-machine="ui-d2-sell-gebaeude-dialog" data-body="0 74 1047 591">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1047 665" width="1047" height="665" role="img" aria-labelledby="t d" data-machine="ui-d2-sell-gebaeude-dialog" data-key="d2687a436f57" data-body="0 74 1047 591">
 <title id="t">Gebaeude purchase offer dialog</title><desc id="d">Modal dialog on form Panel\Gebaeude_Verkaufen_pergament that lets the local player bid for a Gebaeude (building). It needs gm_CanBuildBuildingType to return 1. The amount control starts at the building value. OK checks the player's funds, sends a type 0x21 message with the bid and sets bit 0x200 on the building. The dialog also closes when the building is flagged or no longer listed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

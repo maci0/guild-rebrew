@@ -9,7 +9,6 @@
   "stateVar": "gm_QueuedAnimalModelCount",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/anm_animal_queue.c",
       "function": "anm_QueueAnimalModel",
       "module": "GOLDTL",
       "va": "0x004bcab0",
@@ -17,7 +16,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/anm_animal_queue.c",
       "function": "anm_SpawnQueuedAnimals",
       "module": "GOLDTL",
       "va": "0x004bcae0",
@@ -25,7 +23,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/anm_animal_queue.c",
       "function": "anm_QueueDefaultAnimalModels",
       "module": "GOLDTL",
       "va": "0x004bcb20",
@@ -91,7 +88,7 @@
         "d3_AcquireModel"
       ],
       "doc": "One model is acquired by name and appended at the current count.",
-      "src": "anm_animal_queue.c:14"
+      "src": "anm_QueueAnimalModel:3"
     },
     {
       "from": "queued",
@@ -102,21 +99,21 @@
         "d3_ReleaseAGFMesh"
       ],
       "doc": "Every non-null entry is passed to d3_ReleaseModelIfUsed, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and the entry is then set to 0.",
-      "src": "anm_animal_queue.c:25"
+      "src": "anm_SpawnQueuedAnimals:7"
     },
     {
       "from": "empty",
       "to": "empty",
       "event": "spawn",
       "doc": "With a count of 0 the loop does nothing.",
-      "src": "anm_animal_queue.c:23"
+      "src": "anm_SpawnQueuedAnimals:5"
     },
     {
       "from": "drained",
       "to": "drained",
       "event": "spawn",
       "doc": "The loop walks the zeroed entries and passes nothing on.",
-      "src": "anm_animal_queue.c:23"
+      "src": "anm_SpawnQueuedAnimals:5"
     },
     {
       "from": "*",
@@ -130,7 +127,7 @@
         "anm_QueueAnimalModel"
       ],
       "doc": "Earlier entries are released first when the count is not 0, then seven models are queued: dog (Hund), cat (Katze), cow (Kuh), horse (Pferd), sheep (Schaf), horse again and pig (Schwein).",
-      "src": "anm_animal_queue.c:37"
+      "src": "anm_QueueDefaultAnimalModels:6"
     }
   ],
   "notes": [

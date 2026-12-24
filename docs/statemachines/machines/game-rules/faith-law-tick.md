@@ -48,13 +48,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call |  | Every fourth year | The authorities turn to the religion of the townspeople. Law 2 is evaluated. |  |  | `gm_ApplyFaithLaw.c:55` |
-| 1 | Done | call |  | Every fourth year | The faith law is evaluated again in a later round. |  |  | `gm_ApplyFaithLaw.c:55` |
-| 2 | Every fourth year | automatic | `year % 4 != 0` | Done | Not a fourth year. Nothing happens. |  |  | `gm_ApplyFaithLaw.c:56` |
-| 3 | Every fourth year | automatic | `law == 2` | Free choice: random conversions | The law grants free choice of faith. | `batch = 0` | `gm_GetLawEntry` | `gm_ApplyFaithLaw.c:60` |
-| 4 | Every fourth year | automatic |  | State religion: report dissenters | The law prescribes a faith: value 0 outlaws faith 1 (crime type 1), value 1 outlaws faith 0 (crime type 0). | `batch = 0` | `gm_GetLawEntry` | `gm_ApplyFaithLaw.c:85` |
-| 5 | Free choice: random conversions | automatic |  | Done | Each adult AI townsman (age 12 or more, kinds 1 to 9 without 6, 7, 8) whose piety is below a random value up to 0.2 switches to the other faith and gains a random 0.25 to 0.75 piety. cm_RequestChangeFloat adds its value to the field (cm_ExChangeFloat), so the new piety is the old one plus that amount. | `batch = 0` | `gm_RandomFloat01` `cm_RequestChangeFloat` `cm_RequestChangeAttribute` `cm_StepCommandQueue` | `gm_ApplyFaithLaw.c:82` |
-| 6 | State religion: report dissenters | automatic |  | Done | Each adult AI townsman of the outlawed faith is recorded as an offender (crime class 2) at their home building and loses 0.1 piety while above 0.1. | `batch = 0` | `gm_TryRecordCrime` `cm_RequestChangeFloat` `cm_StepCommandQueue` | `gm_ApplyFaithLaw.c:117` |
+| 0 | Idle | call |  | Every fourth year | The authorities turn to the religion of the townspeople. Law 2 is evaluated. |  |  | `gm_ApplyFaithLaw:11` |
+| 1 | Done | call |  | Every fourth year | The faith law is evaluated again in a later round. |  |  | `gm_ApplyFaithLaw:11` |
+| 2 | Every fourth year | automatic | `year % 4 != 0` | Done | Not a fourth year. Nothing happens. |  |  | `gm_ApplyFaithLaw:12` |
+| 3 | Every fourth year | automatic | `law == 2` | Free choice: random conversions | The law grants free choice of faith. | `batch = 0` | `gm_GetLawEntry` | `gm_ApplyFaithLaw:16` |
+| 4 | Every fourth year | automatic |  | State religion: report dissenters | The law prescribes a faith: value 0 outlaws faith 1 (crime type 1), value 1 outlaws faith 0 (crime type 0). | `batch = 0` | `gm_GetLawEntry` | `gm_ApplyFaithLaw:41` |
+| 5 | Free choice: random conversions | automatic |  | Done | Each adult AI townsman (age 12 or more, kinds 1 to 9 without 6, 7, 8) whose piety is below a random value up to 0.2 switches to the other faith and gains a random 0.25 to 0.75 piety. cm_RequestChangeFloat adds its value to the field (cm_ExChangeFloat), so the new piety is the old one plus that amount. | `batch = 0` | `gm_RandomFloat01` `cm_RequestChangeFloat` `cm_RequestChangeAttribute` `cm_StepCommandQueue` | `gm_ApplyFaithLaw:38` |
+| 6 | State religion: report dissenters | automatic |  | Done | Each adult AI townsman of the outlawed faith is recorded as an offender (crime class 2) at their home building and loses 0.1 piety while above 0.1. | `batch = 0` | `gm_TryRecordCrime` `cm_RequestChangeFloat` `cm_StepCommandQueue` | `gm_ApplyFaithLaw:73` |
 
 ## Events
 
@@ -80,6 +80,6 @@ stateDiagram-v2
 
 - Human players (kinds 6 and 7) and kind 8 are never touched by either branch.
 - All four clients record the crime through gm_TryRecordCrime.
-- The command queue is flushed whenever more than 64 commands are queued (lines 78 and 114).
+- The command queue is flushed whenever more than 64 commands are queued (gm_ApplyFaithLaw:30,66).
 - The comment above the function in the C file describes an object animation tick and does not match the code.
-- Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges.c:32-38). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (cm_ParseChurchDebugArgument.c:31-50).
+- Faith byte +0xc value 0 is Catholic and 1 Protestant: gm_CreateReligiousJudges (GoldTL 0x005117e0, RELOC) writes 0 into +0xc of gm_RichterKatholisch and 1 into gm_RichterEvangelisch (gm_CreateReligiousJudges:19-25). The church debug command agrees: -KATHOLISCH counts the people of faith 1 as the ones to convert (cm_ParseChurchDebugArgument:4-23).

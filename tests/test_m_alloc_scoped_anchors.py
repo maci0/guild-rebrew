@@ -59,7 +59,7 @@ EXPECTED = {
             ("GOLDDE", "0x00414c60"),
         ]
     },
-    "Units/d3/d3e_RegisterSceneEvent.c": {
+    "Units/d3/d3_event.c": {
         "d3e_RegisterSceneEvent": [
             ("GOLD", "0x0043e820"),
             ("GOLDTL", "0x0043b660"),
@@ -368,7 +368,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     expectations = {
         "Units/d8_vesa/d8_vesa.c": ("#include <string.h>", "memmove("),
         "Units/d3_tools/d3_tools.c": ("#include <stdlib.h>", "rand()"),
-        "Units/d3/d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
+        "Units/d3/d3_event.c": ("#include <string.h>", "strncpy("),
         "Units/d3/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
         "DieGildeAddOn/game/evt_AllocVariable.c": ("#include <string.h>", "memset("),
         "DieGildeAddOn/game/hmt_CreateBinaryFile.c": (

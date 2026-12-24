@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 598" width="530" height="598" role="img" aria-labelledby="t d" data-machine="cm-desire-delta-packet" data-body="0 74 530 524">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 598" width="530" height="598" role="img" aria-labelledby="t d" data-machine="cm-desire-delta-packet" data-key="4443493ab0df" data-body="0 74 530 524">
 <title id="t">Desire packet builder</title><desc id="d">Second builder with its own buffer, used for CHANGE_DESIRE (0x18). Each entry is a one byte desire index and a four byte value, so an append costs 5 bytes under the same 0x77 limit.</desc>
 <style>
 .fa-bg{fill:#0a1130}

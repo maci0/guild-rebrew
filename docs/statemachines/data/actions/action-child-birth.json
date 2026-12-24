@@ -10,13 +10,11 @@
   "sources": [
     {
       "function": "he_RunChildBirth",
-      "file": "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c",
       "module": "GOLDTL",
       "va": "0x005513d0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x5d.c",
       "function": "he_InitAction0x5d",
       "module": "GOLDTL",
       "va": "0x005513c0",
@@ -141,20 +139,20 @@
         "gestation = 0"
       ],
       "doc": "A couple starts trying for a child, with no chance built up yet. action_state = 0, +0xac = 0.",
-      "src": "he_InitAction0x5d.c:7"
+      "src": "he_InitAction0x5d:3"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x5d is not checked for a dead owner."
     },
     {
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:10220",
+      "src": "cm_ExSetHE:19",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -245,12 +243,12 @@
         "cm_RequestAllocSpieler",
         "gm_RandomMod"
       ],
-      "doc": "The child is born and the couple can try again after 1 to 8 days. For an owner with entity state 6 a birth packet (byte 8 = 7, byte 0x26 = 0x20, both parents) is staged. The game time is copied to packet+0x18, but gm_AddTime adds the 30 minutes to the 14 bytes at packet+0x14, whose first int is -1, so the staged time is not now + 30 minutes (0x005514be to 0x005514d4, he_RunChildBirth.c:65-69). +0xac = 0. cm_RequestAllocSpieler(8, parent ids ordered by the owner's byte +9 (gender), 0, id of the owner's building at +0x170 or -1, 0, 0, 2). action_state = 0, day field of the due time += gm_RandomMod(8) + 1.",
+      "doc": "The child is born and the couple can try again after 1 to 8 days. For an owner with entity state 6 a birth packet (byte 8 = 7, byte 0x26 = 0x20, both parents) is staged. The game time is copied to packet+0x18, but gm_AddTime adds the 30 minutes to the 14 bytes at packet+0x14, whose first int is -1, so the staged time is not now + 30 minutes (0x005514be to 0x005514d4, he_RunChildBirth:44-48). +0xac = 0. cm_RequestAllocSpieler(8, parent ids ordered by the owner's byte +9 (gender), 0, id of the owner's building at +0x170 or -1, 0, 0, 2). action_state = 0, day field of the due time += gm_RandomMod(8) + 1.",
       "src": "0x0055152f"
     }
   ],
   "notes": [
-    "The machine was read from GoldTL 0x005513d0 and agrees with he_RunChildBirth.c in every branch and state write.",
+    "The machine was read from GoldTL 0x005513d0 and agrees with he_RunChildBirth in every branch and state write.",
     "Native constants, read from the GOLDTL image, agree with the C source: [0x00662930] double 3.0 (birth when +0xac is not below it, 0x00551452), [0x006629c8] double 1.0 (counter step, 0x0055155f), [0x00662a98] float 5.0 and [0x006629d0] float 0.2 (child factor, 0x005515b7), [0x006628a0] float 1.0 (0x005515e0) and [0x006629f8] double 0.1 (rise of the conception value, 0x0055161e). Conception happens when (1 - f) + gm_RandomFloat01() is below the threshold (fcomp at 0x005515ec).",
     "The due time field at +0x52 is the day, so a pregnancy step in state 1 lasts one day.",
     "GOLDDETL 0x00537780 (639 bytes) was disassembled and has the same instructions as GOLDTL apart from absolute addresses, including the 0x1e minute argument at the staged packet. Addresses: GOLD 0x00549370, GOLDDE 0x00549120, GOLDTL 0x005513d0 and GOLDDETL 0x00537780.",

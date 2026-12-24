@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Waiting for character | tick | `!cmd_done` | 0 Waiting for character | The request for the new master has not completed yet; keep waiting. |  | `cm_GetCommandStatus` | `he_RunInitBetrieb.c:31` |
-| 1 | 0 Waiting for character | tick | `cmd_done && !result_ok` | Freed | No character was created or the building is gone, so the business stays unstaffed and the record is freed. |  | `cm_GetCommandResult` `gm_SearchTable67` `he_FreeAction` | `he_RunInitBetrieb.c:37` |
-| 2 | 0 Waiting for character | tick | `cmd_done && result_ok && price == 0` | Freed | The business gets its new master and the master gets starting money. An existing owner stays owner with the new character as second id, otherwise the new character takes both places. gm_ConvertUnitsToAmount(0xbb8, town) credits go to the new character. | `ownership_sets = 1` | `cm_SendSetGebBesitzer` `cm_RequestMoveCredits` `gm_ConvertUnitsToAmount` `he_FreeAction` | `he_RunInitBetrieb.c:56` |
-| 3 | 0 Waiting for character | tick | `cmd_done && result_ok && price != 0` | Freed | As above, then credit +0xbc to the owner slot entity, set the new character as owner in both ids and send it to its return target (movement tag from str_InitBetrieb). Falls through into the free. | `ownership_sets = 2`<br>`message_shown = owner_is_player`<br>`walks_home = has_return_target` | `cm_SendSetGebBesitzer` `cm_RequestMoveCredits` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_GetEntityReturnTarget` `ch_StartMovement` `he_FreeAction` | `he_RunInitBetrieb.c:73` |
-| 4 | -1 / -2 Cancelled | tick |  | Freed | The action was cancelled from outside; the record is freed without changing ownership. |  | `he_FreeAction` | `he_RunInitBetrieb.c:73` |
-| 5 | 0 Waiting for character | cancel |  | -1 / -2 Cancelled | Staffing the business is called off while the new master is still being created. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunInitBetrieb.c:70` |
+| 0 | 0 Waiting for character | tick | `!cmd_done` | 0 Waiting for character | The request for the new master has not completed yet; keep waiting. |  | `cm_GetCommandStatus` | `he_RunInitBetrieb:12` |
+| 1 | 0 Waiting for character | tick | `cmd_done && !result_ok` | Freed | No character was created or the building is gone, so the business stays unstaffed and the record is freed. |  | `cm_GetCommandResult` `gm_SearchTable67` `he_FreeAction` | `he_RunInitBetrieb:18` |
+| 2 | 0 Waiting for character | tick | `cmd_done && result_ok && price == 0` | Freed | The business gets its new master and the master gets starting money. An existing owner stays owner with the new character as second id, otherwise the new character takes both places. gm_ConvertUnitsToAmount(0xbb8, town) credits go to the new character. | `ownership_sets = 1` | `cm_SendSetGebBesitzer` `cm_RequestMoveCredits` `gm_ConvertUnitsToAmount` `he_FreeAction` | `he_RunInitBetrieb:37` |
+| 3 | 0 Waiting for character | tick | `cmd_done && result_ok && price != 0` | Freed | As above, then credit +0xbc to the owner slot entity, set the new character as owner in both ids and send it to its return target (movement tag from str_InitBetrieb). Falls through into the free. | `ownership_sets = 2`<br>`message_shown = owner_is_player`<br>`walks_home = has_return_target` | `cm_SendSetGebBesitzer` `cm_RequestMoveCredits` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_GetEntityReturnTarget` `ch_StartMovement` `he_FreeAction` | `he_RunInitBetrieb:54` |
+| 4 | -1 / -2 Cancelled | tick |  | Freed | The action was cancelled from outside; the record is freed without changing ownership. |  | `he_FreeAction` | `he_RunInitBetrieb:54` |
+| 5 | 0 Waiting for character | cancel |  | -1 / -2 Cancelled | Staffing the business is called off while the new master is still being created. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `he_RunInitBetrieb:51` |
 
 ## Events
 
@@ -81,5 +81,5 @@ stateDiagram-v2
 ## Notes
 
 - he_StartInitBetrieb frees the record at once when gm_SearchTable67(+0xb4) finds no building.
-- The owner slot pointer at he_RunInitBetrieb.c:58 is computed from owner_slot_index even when it is 0xffff; the null test on line 60 cannot fail. The machine does not model that out-of-range read.
+- The owner slot pointer at he_RunInitBetrieb:39 is computed from owner_slot_index even when it is 0xffff; the null test at he_RunInitBetrieb:40 cannot fail. The machine does not model that out-of-range read.
 - he_RunInitBetrieb: GOLD 0x00565be0, GOLDDE 0x00565940, GOLDTL 0x0056df50 and GOLDDETL 0x00553f50.

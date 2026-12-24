@@ -8,7 +8,6 @@
   "summary": "Options page with four volume sliders (master, music, effects, voice) and a five step music frequency slider. While any of the four volume sliders is dragged, music and effect volume are reapplied at once (each times master value / 100); the voice level takes effect only after OK. OK stores the values in the ini file, everything else discards them.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowSoundOptions.c",
       "function": "d2_ShowSoundOptions",
       "module": "GOLDTL",
       "va": "0x005e3150",
@@ -86,7 +85,7 @@
         "d2_CreateButtonRow"
       ],
       "doc": "The form is loaded, the sliders are filled from msx_AudioVolumeSettings and the OK and Cancel buttons are added.",
-      "src": "d2_ShowSoundOptions.c:66"
+      "src": "d2_ShowSoundOptions:22"
     },
     {
       "from": "open",
@@ -102,7 +101,7 @@
         "sb_PlayVoice"
       ],
       "doc": "The mixer volumes follow the sliders and a test sample is played so the player hears the music level. The flag holds the handle sb_PlayVoice returns, so the sample is retried on later frames only if that handle was 0.",
-      "src": "d2_ShowSoundOptions.c:136"
+      "src": "d2_ShowSoundOptions:92"
     },
     {
       "from": "open",
@@ -113,7 +112,7 @@
         "SetMasterVolume"
       ],
       "doc": "The mixer volumes follow the sliders. The test sample is not started again.",
-      "src": "d2_ShowSoundOptions.c:131"
+      "src": "d2_ShowSoundOptions:87"
     },
     {
       "from": "open",
@@ -124,7 +123,7 @@
         "SetMasterVolume"
       ],
       "doc": "Music and effect volume are recomputed as their slider value times master value / 100 and applied live. Dragging the voice slider also triggers this, but the voice level itself is not applied here.",
-      "src": "d2_ShowSoundOptions.c:131"
+      "src": "d2_ShowSoundOptions:87"
     },
     {
       "from": "open",
@@ -139,7 +138,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The five slider values are stored, the ini file is saved and the audio settings are applied.",
-      "src": "d2_ShowSoundOptions.c:141"
+      "src": "d2_ShowSoundOptions:97"
     },
     {
       "from": "open",
@@ -149,7 +148,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes and the stored settings stay as they were. Volumes changed by dragging are not restored here.",
-      "src": "d2_ShowSoundOptions.c:117"
+      "src": "d2_ShowSoundOptions:73"
     }
   ],
   "notes": [

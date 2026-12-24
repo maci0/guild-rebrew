@@ -51,17 +51,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | cmd-8 |  | Filling | The server reserves memory for the announced size and marks every client's relay offset as not started (0xffffffff). | `total = size`<br>`received = 0`<br>`buffer = 1` | `m_alloc` | `server.c:1359` |
-| 1 | Filling | cmd-9 | `received + 0x80 >= total` | Complete | The last piece of the host's savegame arrived, so the server has the whole world. | `received += 0x80` |  | `server.c:1379` |
-| 2 | Filling | cmd-9 |  | Filling | One more piece of the host's savegame arrived and is appended. | `received += 0x80` |  | `server.c:1376` |
-| 3 | Filling | cmd-8 |  | Filling | A second size announcement restarts the upload with a new buffer. The old buffer is not freed. | `total = size`<br>`received = 0` | `m_alloc` | `server.c:1359` |
-| 4 | Complete | parse |  | Parsed | The server reads the savegame as a gzip stream and loads the world from it. A failed load is not reported to the caller (server.c:468). |  | `vfs_OpenStream` `srv_RecvGame` | `loadsave.c:6084` |
-| 5 | Filling | parse |  | Parsed | A shutdown request ended the receive loop early and the server parses the partial data anyway (server.c:423). |  | `srv_RecvGame` | `loadsave.c:6084` |
-| 6 | Empty | parse |  | Parsed | Nothing was uploaded, for example because no host exists. srv_RecvGame is still called and fails to open the stream. |  | `srv_RecvGame` | `loadsave.c:6084` |
-| 7 | Parsed | relay-pass | `clients_pending > 0` | Relaying | The first pass sends each waiting client the total size. |  |  | `server.c:479` |
-| 8 | Relaying | relay-pass | `clients_pending > 0` | Relaying | Each waiting client gets its next 0x80 bytes. |  |  | `server.c:495` |
-| 9 | Relaying | free |  | Empty | Every client has the savegame, so the raw copy is released. | `total = 0`<br>`received = 0`<br>`buffer = 0` | `m_FreeTracked` | `server.c:562` |
-| 10 | Parsed | free |  | Empty | The relay was skipped because the clients load a saved network game from their own disk. | `total = 0`<br>`received = 0`<br>`buffer = 0` | `m_FreeTracked` | `server.c:562` |
+| 0 | Empty | cmd-8 |  | Filling | The server reserves memory for the announced size and marks every client's relay offset as not started (0xffffffff). | `total = size`<br>`received = 0`<br>`buffer = 1` | `m_alloc` | `srv_LoadBuf:93` |
+| 1 | Filling | cmd-9 | `received + 0x80 >= total` | Complete | The last piece of the host's savegame arrived, so the server has the whole world. | `received += 0x80` |  | `srv_LoadBuf:113` |
+| 2 | Filling | cmd-9 |  | Filling | One more piece of the host's savegame arrived and is appended. | `received += 0x80` |  | `srv_LoadBuf:110` |
+| 3 | Filling | cmd-8 |  | Filling | A second size announcement restarts the upload with a new buffer. The old buffer is not freed. | `total = size`<br>`received = 0` | `m_alloc` | `srv_LoadBuf:93` |
+| 4 | Complete | parse |  | Parsed | The server reads the savegame as a gzip stream and loads the world from it. A failed load is not reported to the caller (ServerMainThread:251). |  | `vfs_OpenStream` `srv_RecvGame` | `srv_RecvGame:7` |
+| 5 | Filling | parse |  | Parsed | A shutdown request ended the receive loop early and the server parses the partial data anyway (ServerMainThread:206). |  | `srv_RecvGame` | `srv_RecvGame:7` |
+| 6 | Empty | parse |  | Parsed | Nothing was uploaded, for example because no host exists. srv_RecvGame is still called and fails to open the stream. |  | `srv_RecvGame` | `srv_RecvGame:7` |
+| 7 | Parsed | relay-pass | `clients_pending > 0` | Relaying | The first pass sends each waiting client the total size. |  |  | `ServerMainThread:262` |
+| 8 | Relaying | relay-pass | `clients_pending > 0` | Relaying | Each waiting client gets its next 0x80 bytes. |  |  | `ServerMainThread:278` |
+| 9 | Relaying | free |  | Empty | Every client has the savegame, so the raw copy is released. | `total = 0`<br>`received = 0`<br>`buffer = 0` | `m_FreeTracked` | `ServerMainThread:345` |
+| 10 | Parsed | free |  | Empty | The relay was skipped because the clients load a saved network game from their own disk. | `total = 0`<br>`received = 0`<br>`buffer = 0` | `m_FreeTracked` | `ServerMainThread:345` |
 
 ## Events
 
@@ -93,7 +93,7 @@ stateDiagram-v2
 
 ## Notes
 
-- received is not reset by the free at server.c:567. Only total_size and buffer are written there. The model clears it for readability. The next command 8 sets it to 0.
-- The failure paths of srv_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (loadsave.c:6096).
+- received is not reset by the free at ServerMainThread:350. Only total_size and buffer are written there. The model clears it for readability. The next command 8 sets it to 0.
+- The failure paths of srv_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (srv_RecvGame:19).
 - src/Develop/download_state.h defines the struct. Its users are server.c and loadsave.c. spiel.c includes the header and does not use the fields.
 - Per packet detail of the upload is in server-save-upload and of the relay in server-save-relay (server slice).

@@ -8,7 +8,6 @@
   "summary": "Everything the player sees and clicks: the town and building views, room menus, dialogs, books, the tutorial, the widgets and the drawing code below them.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
       "function": "d2_UpdateActionPopupFocus",
       "module": "GOLDTL",
       "va": "0x00545aa0",
@@ -16,7 +15,6 @@
     },
     {
       "function": "d2_RunBrauenMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunBrauenMenu.c",
       "module": "GOLDTL",
       "va": "0x005a2f70",
       "status": "RELOC",
@@ -24,7 +22,6 @@
     },
     {
       "function": "d2_OpenContactEinkaufPanel",
-      "file": "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c",
       "module": "GOLDTL",
       "va": "0x00597ec0",
       "status": "RELOC",
@@ -32,7 +29,6 @@
     },
     {
       "function": "d2_RunBuildingUpgradeDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c",
       "module": "GOLDTL",
       "va": "0x005c30e0",
       "status": "RELOC",
@@ -40,7 +36,6 @@
     },
     {
       "function": "d2_RunAlternLassenDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c",
       "module": "GOLDTL",
       "va": "0x0058f6a0",
       "status": "RELOC",
@@ -48,7 +43,6 @@
     },
     {
       "function": "d2_RunAmtsbewerbungDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunAmtsbewerbungDialog.c",
       "module": "GOLDTL",
       "va": "0x005a96a0",
       "status": "RELOC",
@@ -56,14 +50,12 @@
     },
     {
       "function": "d2_RunCreatePlayerWizard",
-      "file": "src/Develop/Units/d2.v1/d2_RunCreatePlayerWizard.c",
       "module": "GOLDTL",
       "va": "0x005144a0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c",
       "function": "d2_ShowCombatCommandForm",
       "module": "GOLDTL",
       "va": "0x004cffe0",
@@ -71,21 +63,18 @@
     },
     {
       "function": "d2_OpenJournalBook",
-      "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
       "module": "GOLD",
       "va": "0x0052f390",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_AddDisplayCounter.c",
       "function": "d2_AddDisplayCounter",
       "module": "GOLDTL",
       "va": "0x00473690",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateAnimations.c",
       "function": "d2_UpdateAnimations",
       "module": "GOLDTL",
       "va": "0x0047a090",
@@ -93,7 +82,6 @@
     },
     {
       "function": "d2_Open",
-      "file": "src/Develop/Units/d2.v1/d2_Open.c",
       "module": "GOLDTL",
       "va": "0x004700a0",
       "status": "RELOC",

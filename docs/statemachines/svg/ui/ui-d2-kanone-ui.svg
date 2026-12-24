@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 1292" width="1072" height="1292" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-ui" data-body="0 74 1072 1218">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 1292" width="1072" height="1292" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-ui" data-key="752d72a71959" data-body="0 74 1072 1218">
 <title id="t">Kanone (cannon) aiming screen</title><desc id="d">Full screen aiming mode of a town cannon. The screen fades out, the view switches to a letterboxed cannon camera with its own controls, the player aims, picks a single, double or triple barrel and fires, and on leaving the normal view is restored behind a second fade.</desc>
 <style>
 .fa-bg{fill:#0a1130}

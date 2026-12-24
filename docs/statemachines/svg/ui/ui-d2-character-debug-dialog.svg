@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 939 448" width="939" height="448" role="img" aria-labelledby="t d" data-machine="ui-d2-character-debug-dialog" data-body="0 74 939 374">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 939 448" width="939" height="448" role="img" aria-labelledby="t d" data-machine="ui-d2-character-debug-dialog" data-key="10e337f69603" data-body="0 74 939 374">
 <title id="t">Character debug dialog</title><desc id="d">Debug message box for one character with four text buttons: kill, show, marry and get child. Each button runs its action; only kill and a right click close the box.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "ai_EvaluateLaw0x09",
-      "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c",
       "module": "GOLDTL",
       "va": "0x00490c90",
       "basis": "source"
     },
     {
       "function": "ai_EvaluateLaw0x0a",
-      "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0a.c",
       "module": "GOLDTL",
       "va": "0x00490e20",
       "basis": "source"
@@ -96,7 +94,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "Random number. The treasury raise of the target draws 0..2 for both laws; the proposal step draws 0..2 for law 9 and 0..1 for law 10 (ai_EvaluateLaw0x0a.c:68, 71, 76).",
+      "doc": "Random number. The treasury raise of the target draws 0..2 for both laws; the proposal step draws 0..2 for law 9 and 0..1 for law 10 (ai_EvaluateLaw0x0a:48,51,56).",
       "min": 0,
       "max": 2
     },
@@ -168,7 +166,7 @@
       ],
       "returns": "0",
       "doc": "In the first three years law 9 is left alone.",
-      "src": "ai_EvaluateLaw0x09.c:31"
+      "src": "ai_EvaluateLaw0x09:13"
     },
     {
       "from": "*",
@@ -188,7 +186,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well above what the town needs.",
-      "src": "ai_EvaluateLaw0x09.c:54"
+      "src": "ai_EvaluateLaw0x09:36"
     },
     {
       "from": "*",
@@ -206,7 +204,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well below what the town needs, for example because the treasury cannot pay the salaries.",
-      "src": "ai_EvaluateLaw0x09.c:59"
+      "src": "ai_EvaluateLaw0x09:41"
     },
     {
       "from": "*",
@@ -217,7 +215,7 @@
       ],
       "returns": "0",
       "doc": "Law 9 is within 3 of the target.",
-      "src": "ai_EvaluateLaw0x09.c:65"
+      "src": "ai_EvaluateLaw0x09:47"
     },
     {
       "from": "*",
@@ -229,7 +227,7 @@
       ],
       "returns": "0",
       "doc": "Law 10 is not touched before year 10 or while none of the four building types exists.",
-      "src": "ai_EvaluateLaw0x0a.c:35"
+      "src": "ai_EvaluateLaw0x0a:15"
     },
     {
       "from": "*",
@@ -249,7 +247,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well above the target.",
-      "src": "ai_EvaluateLaw0x0a.c:70"
+      "src": "ai_EvaluateLaw0x0a:50"
     },
     {
       "from": "*",
@@ -267,7 +265,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well below the target.",
-      "src": "ai_EvaluateLaw0x0a.c:75"
+      "src": "ai_EvaluateLaw0x0a:55"
     },
     {
       "from": "*",
@@ -278,11 +276,11 @@
       ],
       "returns": "0",
       "doc": "Law 10 is within 3 of the target.",
-      "src": "ai_EvaluateLaw0x0a.c:82"
+      "src": "ai_EvaluateLaw0x0a:62"
     }
   ],
   "notes": [
-    "Law 9 is the Sales Tax (Umsatzsteuer) and law 10 the Guild Tax (Gildensteuer), both in percent of field +0x19c of a person. gm_FormatLawName (RELOC, GOLDTL 0x004f5110) names law n with text id n * 5 + 0x13fd, and in the English textbin_english.bin archive (Gesetze/Text_G1_Gesetze_Stadt.res) 0x142a is _STADTGESETZE_UMSATZSTEUER_NAME \"Sales Tax\" (\"must be paid on every sale if the seller is not a member of a guild or fraternity\") and 0x142f is _STADTGESETZE_GILDENSTEUER_NAME \"Guild Tax\" (\"levied against all revenue earned through guild or fraternity trade\"). This matches the code: gm_CalcEntityTaxSlots charges law 10 (gm_ApplySteuerLaw0aToSlots) when amt_CheckZunftTaxLaw accepts the person's class and law 9 (gm_CollectCityTaxOffers) otherwise, and the taxes go into the town treasury (object 0x115). Both are the first entries of the Gesetzbuch tax book (laws 9 to 0x10, d2_RunGesetzbuchDialog.c:65).",
+    "Law 9 is the Sales Tax (Umsatzsteuer) and law 10 the Guild Tax (Gildensteuer), both in percent of field +0x19c of a person. gm_FormatLawName (RELOC, GOLDTL 0x004f5110) names law n with text id n * 5 + 0x13fd, and in the English textbin_english.bin archive (Gesetze/Text_G1_Gesetze_Stadt.res) 0x142a is _STADTGESETZE_UMSATZSTEUER_NAME \"Sales Tax\" (\"must be paid on every sale if the seller is not a member of a guild or fraternity\") and 0x142f is _STADTGESETZE_GILDENSTEUER_NAME \"Guild Tax\" (\"levied against all revenue earned through guild or fraternity trade\"). This matches the code: gm_CalcEntityTaxSlots charges law 10 (gm_ApplySteuerLaw0aToSlots) when amt_CheckZunftTaxLaw accepts the person's class and law 9 (gm_CollectCityTaxOffers) otherwise, and the taxes go into the town treasury (object 0x115). Both are the first entries of the Gesetzbuch tax book (laws 9 to 0x10, d2_RunGesetzbuchDialog:26).",
     "The class shift has opposite sign in the two functions: law 9 lowers the target by 1 for classes other than 1, 2, 3, 5; law 10 lowers it by 1 for exactly those classes.",
     "The random number used in the guard and in the proposal are separate draws in the code; the model uses one input.",
     "Callers: the two functions are the check pointers (+0x20) of rows 9 and 10 of the law table gm_LawEntries (GOLDTL 0x0068ff68, rows of 0x24 bytes; pointers stored at 0x006900cc and 0x006900f0). ai_CheckLawActionPredicate (GOLDTL 0x004a8b70, RELOC) copies the row with gm_GetLawEntry and calls st.check(actor, st.id, &value); a proposal is made when the returned value differs from the current one and lies within the row's minimum and maximum. No direct call exists.",

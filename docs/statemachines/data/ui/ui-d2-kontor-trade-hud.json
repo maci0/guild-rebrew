@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunKontorTradeHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunKontorTradeHud.c",
       "module": "GOLDTL",
       "va": "0x0059e390",
       "status": "RELOC",
@@ -79,7 +78,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunKontorTradeHud.c:20",
+      "src": "d2_RunKontorTradeHud:6",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -92,7 +91,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKontorTradeHud.c:27",
+      "src": "d2_RunKontorTradeHud:13",
       "calls": [
         "d2_OpenShopTradePanel"
       ],
@@ -105,7 +104,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKontorTradeHud.c:30",
+      "src": "d2_RunKontorTradeHud:16",
       "calls": [
         "d2_OpenLagerTradeMode2"
       ],
@@ -115,7 +114,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunKontorTradeHud.c:21",
+      "src": "d2_RunKontorTradeHud:7",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ]

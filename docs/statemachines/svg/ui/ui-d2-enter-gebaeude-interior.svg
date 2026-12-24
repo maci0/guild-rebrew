@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2189 1546" width="2189" height="1546" role="img" aria-labelledby="t d" data-machine="ui-d2-enter-gebaeude-interior" data-body="0 74 2189 1472">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2189 1546" width="2189" height="1546" role="img" aria-labelledby="t d" data-machine="ui-d2-enter-gebaeude-interior" data-key="481cf3beda56" data-body="0 74 2189 1472">
 <title id="t">Building interior visit</title><desc id="d">Takes the player from the town view into a building (Gebaeude) and back. It checks that entry is allowed, loads or reuses the interior scene, runs the interior screen that fits the building type and restores the town scene and camera when that screen returns.</desc>
 <style>
 .fa-bg{fill:#0a1130}

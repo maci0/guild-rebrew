@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a1.c",
       "function": "he_UpdateEvent0a1",
       "module": "GOLDTL",
       "va": "0x0057d0d0",
@@ -110,7 +109,7 @@
         "he_FreeAction"
       ],
       "doc": "None of the four actor ids at +0x8c resolves.",
-      "src": "he_UpdateEvent0a1.c:62"
+      "src": "he_UpdateEvent0a1:40"
     },
     {
       "from": "s1",
@@ -121,7 +120,7 @@
         "he_FreeAction"
       ],
       "doc": "None of the four actor ids at +0x8c resolves.",
-      "src": "he_UpdateEvent0a1.c:62"
+      "src": "he_UpdateEvent0a1:40"
     },
     {
       "from": "s2",
@@ -132,7 +131,7 @@
         "he_FreeAction"
       ],
       "doc": "None of the four actor ids at +0x8c resolves.",
-      "src": "he_UpdateEvent0a1.c:62"
+      "src": "he_UpdateEvent0a1:40"
     },
     {
       "from": "end",
@@ -143,7 +142,7 @@
         "he_FreeAction"
       ],
       "doc": "Releases the action slot of every remaining actor.",
-      "src": "he_UpdateEvent0a1.c:62"
+      "src": "he_UpdateEvent0a1:40"
     },
     {
       "from": "s0",
@@ -151,7 +150,7 @@
       "event": "step",
       "guard": "!target_found",
       "doc": "The troupe has no building to go to, so the tour ends. action_state = -1, due now.",
-      "src": "he_UpdateEvent0a1.c:83"
+      "src": "he_UpdateEvent0a1:61"
     },
     {
       "from": "s0",
@@ -170,7 +169,7 @@
         "gm_AddTime"
       ],
       "doc": "Next performance place. All actors walk there (movement name Bettler). Next call after 10 minutes.",
-      "src": "he_UpdateEvent0a1.c:94"
+      "src": "he_UpdateEvent0a1:72"
     },
     {
       "from": "s0",
@@ -186,7 +185,7 @@
         "gm_AddTime"
       ],
       "doc": "Time budget used up: each actor is bound to the record again, stops what it does and walks back to the building in +0x10. Next call after 10 minutes.",
-      "src": "he_UpdateEvent0a1.c:94"
+      "src": "he_UpdateEvent0a1:72"
     },
     {
       "from": "s1",
@@ -194,7 +193,7 @@
       "event": "step",
       "guard": "!target_found",
       "doc": "The target id in +0xd0 no longer resolves.",
-      "src": "he_UpdateEvent0a1.c:101"
+      "src": "he_UpdateEvent0a1:79"
     },
     {
       "from": "s1",
@@ -208,7 +207,7 @@
         "gm_AddTime"
       ],
       "doc": "Checks again after 5 minutes.",
-      "src": "he_UpdateEvent0a1.c:121"
+      "src": "he_UpdateEvent0a1:99"
     },
     {
       "from": "s1",
@@ -223,7 +222,7 @@
         "he_AwardEvent0a1Yield"
       ],
       "doc": "The troupe is back home and the owner gets the takings of the tour. The actors are released, the collected yield is paid out and action_state = -1.",
-      "src": "he_UpdateEvent0a1.c:132"
+      "src": "he_UpdateEvent0a1:110"
     },
     {
       "from": "s1",
@@ -238,14 +237,14 @@
         "cm_RequestPlayAnimation"
       ],
       "doc": "Each actor with a character instance queues eight random zirkus/* animations. Next call after 2 hours.",
-      "src": "he_UpdateEvent0a1.c:138"
+      "src": "he_UpdateEvent0a1:116"
     },
     {
       "from": "s2",
       "to": "end",
       "event": "step",
       "guard": "!target_found",
-      "src": "he_UpdateEvent0a1.c:101",
+      "src": "he_UpdateEvent0a1:79",
       "doc": "The building the troupe performs at was removed during the show, so the tour ends."
     },
     {
@@ -261,19 +260,19 @@
         "cm_SendCancelCharacterActions",
         "he_AccumulateEvent0a1Yield"
       ],
-      "src": "he_UpdateEvent0a1.c:162",
+      "src": "he_UpdateEvent0a1:140",
       "doc": "The show is over: the members stop their animations, the takings of this stop are added and the tour time is reduced."
     },
     {
       "from": "*",
       "to": "end",
       "event": "cancel",
-      "src": "he_UpdateEvent0a1.c:58",
+      "src": "he_UpdateEvent0a1:36",
       "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
     }
   ],
   "notes": [
     "The function writes action_state directly and sets the due time at +0x52 itself; it does not use cm_SendSetHE.",
-    "Start handler he_InitEvent0a1 (he_RegisterZigeunerHandlers.c:24) belongs to another part."
+    "Start handler he_InitEvent0a1 (he_RegisterZigeunerHandlers:7) belongs to another part."
   ]
 }

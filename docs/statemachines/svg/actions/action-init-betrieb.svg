@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 946 562" width="946" height="562" role="img" aria-labelledby="t d" data-machine="action-init-betrieb" data-body="0 74 946 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 946 562" width="946" height="562" role="img" aria-labelledby="t d" data-machine="action-init-betrieb" data-key="9f8d618de8fe" data-body="0 74 946 488">
 <title id="t">InitBetrieb (staff a business) action</title><desc id="d">Runs action kind 0x6e, InitBetrieb (give a Betrieb, a business building, its first master). he_StartInitBetrieb requests a worker or a new character and stores the command id at +0xac. State 0 waits for that command, then makes the new character the building's owner or manager, moves credits and frees the record. Kind 0x6e is HE_INIT_BETRIEB (set up a business) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

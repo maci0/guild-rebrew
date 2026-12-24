@@ -45,13 +45,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The player enters the church and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunKircheMenu.c:28` |
-| 1 | Menu loop | click-predigt | `ui_flag_200` | Menu loop | The player clicks the pulpit hotspot and the Predigt (sermon) dialog opens. Bit 0x200 is read as: the player controls this building. | `opened = 1` | `d2_RunChurchSermonDialog` | `d2_RunKircheMenu.c:47` |
-| 2 | Menu loop | click-weihwasser | `ui_flag_200 \|\| (foreign && owned)` | Menu loop | The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true the baptism dialog is called from line 52 and again from line 63. | `opened = 2` | `d2_RunTaufeDialog` | `d2_RunKircheMenu.c:50` |
-| 3 | Menu loop | click-beichtstuhl | `foreign && owned && beicht_ok` | Menu loop | A visitor clicks the confessional. It is only offered when the church has a confessional object (type 0xf2). | `opened = 3` | `d2_OpenBeichteDialog` | `d2_RunKircheMenu.c:55` |
-| 4 | Menu loop | click-spende | `foreign && owned` | Menu loop | A visitor clicks the donation box and the Spenden (donation) dialog opens. | `opened = 4` | `d2_RunKircheSpendenDialog` | `d2_RunKircheMenu.c:58` |
-| 5 | Menu loop | key-30 | `cheat` | Menu loop | With the all entities controllable cheat active, key 0x30 opens the confession dialog directly. | `opened = 3` | `d2_OpenBeichteDialog` | `d2_RunKircheMenu.c:66` |
-| 6 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunKircheMenu.c:29` |
+| 0 | Not running | enter |  | Menu loop | The player enters the church and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunKircheMenu:12` |
+| 1 | Menu loop | click-predigt | `ui_flag_200` | Menu loop | The player clicks the pulpit hotspot and the Predigt (sermon) dialog opens. Bit 0x200 is read as: the player controls this building. | `opened = 1` | `d2_RunChurchSermonDialog` | `d2_RunKircheMenu:31` |
+| 2 | Menu loop | click-weihwasser | `ui_flag_200 \|\| (foreign && owned)` | Menu loop | The player clicks the holy water font and the Taufe (baptism) dialog opens. With both conditions true the baptism dialog is called from d2_RunKircheMenu:34 and again from d2_RunKircheMenu:45. | `opened = 2` | `d2_RunTaufeDialog` | `d2_RunKircheMenu:34` |
+| 3 | Menu loop | click-beichtstuhl | `foreign && owned && beicht_ok` | Menu loop | A visitor clicks the confessional. It is only offered when the church has a confessional object (type 0xf2). | `opened = 3` | `d2_OpenBeichteDialog` | `d2_RunKircheMenu:39` |
+| 4 | Menu loop | click-spende | `foreign && owned` | Menu loop | A visitor clicks the donation box and the Spenden (donation) dialog opens. | `opened = 4` | `d2_RunKircheSpendenDialog` | `d2_RunKircheMenu:42` |
+| 5 | Menu loop | key-30 | `cheat` | Menu loop | With the all entities controllable cheat active, key 0x30 opens the confession dialog directly. | `opened = 3` | `d2_OpenBeichteDialog` | `d2_RunKircheMenu:50` |
+| 6 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunKircheMenu:13` |
 
 ## Events
 
@@ -88,5 +88,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The click dispatch at line 55 only tests e+0x27 against gm_LocalPlayerSlot, while registration at line 36 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.
+- The click dispatch at d2_RunKircheMenu:37 only tests e+0x27 against gm_LocalPlayerSlot, while registration at d2_RunKircheMenu:18 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.
 - Addresses: GOLD 0x005a3960, GOLDDE 0x005a3810, GOLDTL 0x005acc80 and GOLDDETL 0x00591790.

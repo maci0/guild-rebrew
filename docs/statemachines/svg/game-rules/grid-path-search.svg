@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 946" width="612" height="946" role="img" aria-labelledby="t d" data-machine="grid-path-search" data-body="0 74 612 872">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 946" width="612" height="946" role="img" aria-labelledby="t d" data-machine="grid-path-search" data-key="6f00459e09a8" data-body="0 74 612 872">
 <title id="t">Grid path search</title><desc id="d">RunBidirectionalPathSearch finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

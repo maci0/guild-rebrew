@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartZunftPreismanipulation",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c",
       "module": "GOLDTL",
       "va": "0x0049f6d0",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunZunftPreismanipulation",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftAufruhr.c",
       "module": "GOLDTL",
       "va": "0x0049fa80",
       "status": "RELOC",
@@ -265,7 +263,7 @@
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_StartZunftAufruhr.c:33",
+      "src": "ai_RunZunftPreismanipulation:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -427,20 +425,20 @@
       ],
       "returns": "0x36",
       "doc": "The order {3, guild slot, direction} is executed by the guild code.",
-      "src": "ai_StartZunftAufruhr.c:38"
+      "src": "ai_RunZunftPreismanipulation:6"
     },
     {
       "from": "r-type",
       "to": "run-failed",
       "returns": "0",
       "doc": "The stored request is not a price order.",
-      "src": "ai_StartZunftAufruhr.c:44"
+      "src": "ai_RunZunftPreismanipulation:12"
     }
   ],
   "notes": [
-    "ai_StartZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:66..234.",
-    "When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, C line 188). The machine treats k as given.",
+    "ai_StartZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation:25-193.",
+    "When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, ai_StartZunftPreismanipulation:207). The machine treats k as given.",
     "Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.",
-    "ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr.c and has status RELOC."
+    "ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr and has status RELOC."
   ]
 }

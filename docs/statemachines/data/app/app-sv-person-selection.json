@@ -8,7 +8,6 @@
   "summary": "Keeps the set of selected characters inside a building (selected flag per entity slot, sv_SelectedPersonCount) and turns clicks into orders for them: walk to a floor point, use a gate, or redirect a Streife (patrol). A left drag pulls a selection box. A right click clears the selection. The count is rebuilt from the slot flags every frame.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/sv_UpdateObjectSelection.c",
       "function": "sv_UpdateObjectSelection",
       "module": "GOLDTL",
       "va": "0x00531620",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c",
       "function": "sv_HandleObjects",
       "module": "GOLDTL",
       "va": "0x005305d0",
@@ -24,7 +22,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c",
       "function": "sv_ClearObjectSelection",
       "module": "GOLDTL",
       "va": "0x005305a0",

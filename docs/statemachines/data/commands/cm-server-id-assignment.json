@@ -11,43 +11,37 @@
       "function": "cm_ExAddStraftat",
       "module": "SERVER",
       "va": "0x1000f080",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExSetHE",
       "module": "SERVER",
       "va": "0x1000ef90",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExAllocCutscene",
       "module": "SERVER",
       "va": "0x1000f0a0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExAddStraftat",
       "module": "GOLDTL",
       "va": "0x004c9a10",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExAllocCutscene",
       "module": "GOLDTL",
       "va": "0x004c9e20",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExAllocThemaPredigt",
       "module": "GOLDTL",
       "va": "0x004ca2e0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -136,8 +130,8 @@
         "packet_id = server_next",
         "server_next++"
       ],
-      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:10180), cutscene id with timeGetTime stamp (command.c:10875), object ids from gm_NextEntityId (for example command.c:6933, 9230, 10976, 13047).",
-      "src": "command.c:10612"
+      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (SERVER.cm_ExSetHE:5), cutscene id with timeGetTime stamp (SERVER.cm_ExAllocCutscene:7), object ids from gm_NextEntityId (for example cm_ExAllocRaum:7, SERVER.cm_ExSetAttribute:17, cm_ExAddCutsceneParticipant:3, SERVER.cm_ExAssignOffice:4).",
+      "src": "SERVER.cm_ExAddStraftat:5"
     },
     {
       "from": "stamped",
@@ -148,8 +142,8 @@
         "used_id = packet_id",
         "local_next = packet_id"
       ],
-      "doc": "The command arrives at a client that is connected to a server. Also command.c:10905 (cutscene), command.c:11329 (sermon topic object), command.c:13538 (building).",
-      "src": "command.c:10669"
+      "doc": "The command arrives at a client that is connected to a server. Also cm_ExAllocCutscene:16 (cutscene), cm_ExAllocThemaPredigt:7 (sermon topic object), cm_ExCreateGeb:33 (building).",
+      "src": "cm_ExAddStraftat:15"
     },
     {
       "from": "requested",
@@ -160,27 +154,27 @@
         "local_next++",
         "used_id = local_next"
       ],
-      "src": "command.c:10672",
+      "src": "cm_ExAddStraftat:18",
       "doc": "There is no server, so the client is its own authority."
     },
     {
       "from": "adopted",
       "to": "requested",
       "event": "again",
-      "src": "command.c:10669",
+      "src": "cm_ExAddStraftat:15",
       "doc": "The next creation request starts the same exchange."
     },
     {
       "from": "local",
       "to": "requested",
       "event": "again",
-      "src": "command.c:10672",
+      "src": "cm_ExAddStraftat:18",
       "doc": "The next creation request is again numbered locally."
     }
   ],
   "notes": [
-    "Handlers that need randomness do the same with a seed: the server stores rand() in the packet and seeds itself, the client seeds from the packet (for example command.c:6989-6991 and command.c:12638-12644).",
-    "The offline path for the crime id increments first and uses the new value (command.c:10672). Other record types let their allocator advance the counter.",
+    "Handlers that need randomness do the same with a seed: the server stores rand() in the packet and seeds itself, the client seeds from the packet (for example SERVER.cm_ExAllocSpieler:9-11 and cm_ClientExEmployWorker:11-17).",
+    "The offline path for the crime id increments first and uses the new value (cm_ExAddStraftat:18). Other record types let their allocator advance the counter.",
     "Offline there is no server step: cm_FlushCommandQueue moves the request straight into the execute queue."
   ]
 }

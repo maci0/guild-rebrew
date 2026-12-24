@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 814 696" width="814" height="696" role="img" aria-labelledby="t d" data-machine="cut-auction-ai-bid" data-body="0 74 814 622">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 814 696" width="814" height="696" role="img" aria-labelledby="t d" data-machine="cut-auction-ai-bid" data-key="fd9b7bc06816" data-body="0 74 814 622">
 <title id="t">Bid of a computer character</title><desc id="d">Decides whether a computer character bids in an auction round and how much. He spends at most 30 to about 47 percent of his wealth (cut_RandFloat() / 6 + 0.3).</desc>
 <style>
 .fa-bg{fill:#0a1130}

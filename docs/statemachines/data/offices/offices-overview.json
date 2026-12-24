@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "gs_RemoveStraftat",
-      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5940",
@@ -17,7 +16,6 @@
     },
     {
       "function": "amt_ProcessOfficeElections",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e9ee0",
@@ -25,7 +23,6 @@
     },
     {
       "function": "gm_CheckZunftPreismanipulation",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eb220",
@@ -33,7 +30,6 @@
     },
     {
       "function": "amt_SpawnHistoricalOfficeHolders",
-      "file": "src/Develop/DieGildeAddOn/game/amt_SpawnHistoricalOfficeHolders.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ad1c0",
@@ -41,7 +37,6 @@
     },
     {
       "function": "amt_ApplyForOffice",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e7d40",
@@ -49,7 +44,6 @@
     },
     {
       "function": "amt_ApplyOfficeAssignment",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8360",
@@ -57,7 +51,6 @@
     },
     {
       "function": "amt_SendOfficeCommand",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8240",
@@ -65,7 +58,6 @@
     },
     {
       "function": "amt_HandleOfficeSupport",
-      "file": "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x005dac90",
@@ -73,7 +65,6 @@
     },
     {
       "function": "amt_SendSameOfficeCommand",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8760",
@@ -81,7 +72,6 @@
     },
     {
       "function": "amt_fio_LoadAemter",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ec520",
@@ -89,7 +79,6 @@
     },
     {
       "function": "amt_FindOfficeWantingApplicants",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e9530",
@@ -97,7 +86,6 @@
     },
     {
       "function": "amt_UpdateAllOffices",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004eafe0",
@@ -105,7 +93,6 @@
     },
     {
       "function": "gs_StartCourtTrial",
-      "file": "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x005d9ca0",
@@ -113,7 +100,6 @@
     },
     {
       "function": "amt_NominateSpecialOfficeCandidates",
-      "file": "src/Develop/DieGildeAddOn/game/amt_NominateSpecialOfficeCandidates.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ad2e0",

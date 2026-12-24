@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSeanceTreasureDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunSeanceTreasureDialog.c",
       "module": "GOLDTL",
       "va": "0x0058e790",
       "status": "RELOC",
@@ -113,7 +112,7 @@
         "outcome = -1",
         "close_requested = 0"
       ],
-      "src": "d2_RunSeanceTreasureDialog.c:59",
+      "src": "d2_RunSeanceTreasureDialog:12",
       "calls": [
         "d3snd_SelectVoiceCode",
         "d2_RunSeance"
@@ -124,7 +123,7 @@
       "from": "ritual",
       "to": "resolve",
       "event": "ritual-done",
-      "src": "d2_RunSeanceTreasureDialog.c:61",
+      "src": "d2_RunSeanceTreasureDialog:14",
       "calls": [
         "gv_CalcSeanceBonus",
         "gm_RandomFloat01"
@@ -138,7 +137,7 @@
       "actions": [
         "outcome = 2"
       ],
-      "src": "d2_RunSeanceTreasureDialog.c:63",
+      "src": "d2_RunSeanceTreasureDialog:16",
       "calls": [
         "d2_LoadForm",
         "d3snd_QueueSound",
@@ -152,7 +151,7 @@
       "actions": [
         "outcome = 0"
       ],
-      "src": "d2_RunSeanceTreasureDialog.c:68",
+      "src": "d2_RunSeanceTreasureDialog:21",
       "calls": [
         "gm_CalcPersonWealth",
         "cm_RequestMoveCredits",
@@ -171,7 +170,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceTreasureDialog.c:104",
+      "src": "d2_RunSeanceTreasureDialog:57",
       "doc": "The player dismisses the result with the right mouse button."
     },
     {
@@ -179,7 +178,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSeanceTreasureDialog.c:108",
+      "src": "d2_RunSeanceTreasureDialog:61",
       "calls": [
         "d2_DestroyForm",
         "evt_RequestScriptExit"
@@ -190,7 +189,7 @@
       "from": "shown",
       "to": "shown",
       "event": "frame",
-      "src": "d2_RunSeanceTreasureDialog.c:107",
+      "src": "d2_RunSeanceTreasureDialog:60",
       "doc": "Nothing was decided in this frame, so the dialog stays open."
     }
   ],

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1161 1056" width="1161" height="1056" role="img" aria-labelledby="t d" data-machine="server-game-loop-tick" data-body="0 74 1161 982">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1161 1056" width="1161" height="1056" role="img" aria-labelledby="t d" data-machine="server-game-loop-tick" data-key="e21dd5f8f185" data-body="0 74 1161 982">
 <title id="t">Server game loop pass (sync and clock)</title><desc id="d">One pass of the server game loop. It forwards held sync commands once every connected slot has one, starts the clock when every slot reported ready, advances the game clock by one minute per tick interval, sends the clock to all clients, ends the round at hour 23 and then moves network data and executes queued commands.</desc>
 <style>
 .fa-bg{fill:#0a1130}

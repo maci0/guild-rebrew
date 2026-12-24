@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 704" width="515" height="704" role="img" aria-labelledby="t d" data-machine="d3-sun-rays-fade" data-body="0 74 515 630">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 704" width="515" height="704" role="img" aria-labelledby="t d" data-machine="d3-sun-rays-fade" data-key="d6ea54ff98bf" data-body="0 74 515 630">
 <title id="t">Sun rays fade in and out</title><desc id="d">The sun ray effect (Sonnenstrahlen) is one transparent model that follows the camera and turns slowly toward the scene light pLicht. SonnenstrahlenAktiv holds the fade direction: 1 while the rays appear, -1 while they vanish, 0 when steady. A fade takes 500 game ticks. After a fade out the model is destroyed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

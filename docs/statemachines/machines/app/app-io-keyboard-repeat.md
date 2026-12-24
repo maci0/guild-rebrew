@@ -46,15 +46,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | key-down | `!suspended` | Initial repeat delay | A key press is reported to the frame and becomes the repeat candidate. The stamp is set 9 ticks ahead, which lengthens the first wait. | `repeat_key = key`<br>`stamp = now + 9`<br>`last_key = key` |  | `io_PollKeyboardInput.c:80` |
-| 1 | No repeat key | key-down |  | No repeat key | Input is suspended, so the press is discarded. | `last_key = 0` |  | `io_PollKeyboardInput.c:68` |
-| 2 | Initial repeat delay | poll | `!held` | No repeat key | The key was released before it repeated. | `repeat_key = 0`<br>`stamp = 0x4e729fff`<br>`last_key = 0` |  | `io_PollKeyboardInput.c:97` |
-| 3 | Repeating | poll | `!held` | No repeat key | The key was released; repeating stops. | `repeat_key = 0`<br>`stamp = 0x4e729fff`<br>`last_key = 0` |  | `io_PollKeyboardInput.c:97` |
-| 4 | Initial repeat delay | poll | `now > stamp + 5` | Repeating | The key was held long enough: it is reported again and the fast repeat begins. | `last_key = repeat_key`<br>`stamp = now` |  | `io_PollKeyboardInput.c:92` |
-| 5 | Repeating | poll | `now > stamp + 5` | Repeating | Another repeat of the held key. | `last_key = repeat_key`<br>`stamp = now` |  | `io_PollKeyboardInput.c:92` |
-| 6 | Initial repeat delay | poll |  | Initial repeat delay | Still waiting; this frame sees no key. | `last_key = 0` |  | `io_PollKeyboardInput.c:55` |
-| 7 | Repeating | poll |  | Repeating | Between two repeats; this frame sees no key. | `last_key = 0` |  | `io_PollKeyboardInput.c:55` |
-| 8 | No repeat key | poll |  | No repeat key | No key is pressed or held, so the game gets no key in this frame. | `last_key = 0` |  | `io_PollKeyboardInput.c:55` |
+| 0 | any state | key-down | `!suspended` | Initial repeat delay | A key press is reported to the frame and becomes the repeat candidate. The stamp is set 9 ticks ahead, which lengthens the first wait. | `repeat_key = key`<br>`stamp = now + 9`<br>`last_key = key` |  | `io_PollKeyboardInput:37` |
+| 1 | No repeat key | key-down |  | No repeat key | Input is suspended, so the press is discarded. | `last_key = 0` |  | `io_PollKeyboardInput:25` |
+| 2 | Initial repeat delay | poll | `!held` | No repeat key | The key was released before it repeated. | `repeat_key = 0`<br>`stamp = 0x4e729fff`<br>`last_key = 0` |  | `io_PollKeyboardInput:54` |
+| 3 | Repeating | poll | `!held` | No repeat key | The key was released; repeating stops. | `repeat_key = 0`<br>`stamp = 0x4e729fff`<br>`last_key = 0` |  | `io_PollKeyboardInput:54` |
+| 4 | Initial repeat delay | poll | `now > stamp + 5` | Repeating | The key was held long enough: it is reported again and the fast repeat begins. | `last_key = repeat_key`<br>`stamp = now` |  | `io_PollKeyboardInput:49` |
+| 5 | Repeating | poll | `now > stamp + 5` | Repeating | Another repeat of the held key. | `last_key = repeat_key`<br>`stamp = now` |  | `io_PollKeyboardInput:49` |
+| 6 | Initial repeat delay | poll |  | Initial repeat delay | Still waiting; this frame sees no key. | `last_key = 0` |  | `io_PollKeyboardInput:12` |
+| 7 | Repeating | poll |  | Repeating | Between two repeats; this frame sees no key. | `last_key = 0` |  | `io_PollKeyboardInput:12` |
+| 8 | No repeat key | poll |  | No repeat key | No key is pressed or held, so the game gets no key in this frame. | `last_key = 0` |  | `io_PollKeyboardInput:12` |
 
 ## Events
 

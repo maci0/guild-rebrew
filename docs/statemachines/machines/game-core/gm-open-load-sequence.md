@@ -75,23 +75,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Seed town markets | step |  | Alloc lpGebaeudePROT | Every town's market starts with the default product list and prices. |  |  | `spiel.c:1191` |
-| 1 | Alloc lpGebaeudePROT | step | `alloc_ok` | Alloc lpGebaeudeINST | Memory for the building prototypes is available. |  | `m_alloc` | `spiel.c:1220` |
-| 2 | Alloc lpGebaeudePROT | step | `!alloc_ok` | Returned error | Logs 'Memory could not be allocated!'. | `ret = -1` |  | `spiel.c:1223` |
-| 3 | Alloc lpGebaeudeINST | step | `alloc_ok` | Read A_Geb.dat | Memory for the 256 building instances is available. |  | `m_alloc` | `spiel.c:1225` |
-| 4 | Alloc lpGebaeudeINST | step | `!alloc_ok` | Returned error | The building instance table could not be allocated. | `ret = -2` |  | `spiel.c:1228` |
-| 5 | Read A_Geb.dat | step | `file_ok` | Alloc lpObjektePROT | fread of 0x58 records of 0x24d bytes from <map_id>A_Geb.dat. |  |  | `spiel.c:1241` |
-| 6 | Read A_Geb.dat | step | `!file_ok` | Returned error | The map's building data file is missing. The log says the Gebaeude data could not be loaded. | `ret = -3` |  | `spiel.c:1239` |
-| 7 | Alloc lpObjektePROT | step | `alloc_ok` | Alloc lpObjekteINST | Memory for the object prototypes is available. |  | `m_alloc` | `spiel.c:1243` |
-| 8 | Alloc lpObjektePROT | step | `!alloc_ok` | Returned error | The object prototype table could not be allocated. | `ret = -4` |  | `spiel.c:1245` |
-| 9 | Alloc lpObjekteINST | step | `alloc_ok` | Read A_Obj.dat | Memory for the object instances is available. |  | `m_alloc` | `spiel.c:1247` |
-| 10 | Alloc lpObjekteINST | step | `!alloc_ok` | Returned error | The object instance table could not be allocated. | `ret = -5` |  | `spiel.c:1249` |
-| 11 | Read A_Obj.dat | step | `file_ok` | Build maker tables | fread of 0x2dc records of 0x41 bytes from <map_id>A_Obj.dat. |  |  | `spiel.c:1263` |
-| 12 | Read A_Obj.dat | step | `!file_ok` | Returned error | The map's object data file is missing. The log says the Objekt data could not be loaded. | `ret = -6` |  | `spiel.c:1261` |
-| 13 | Build maker tables | step |  | Reset character slots | For every good the game now knows the simplest workshop that can make it, which prices use later. |  | `gm_InitObjektHersteller` | `spiel.c:1269` |
-| 14 | Reset character slots | step |  | Patch prototype room counts | No characters are left from a previous game. |  | `gm_KillAllSpieler` | `spiel.c:1271` |
-| 15 | Patch prototype room counts | step |  | Seed RNG | Each building prototype's room count now includes its automatically created rooms. |  |  | `spiel.c:1301` |
-| 16 | Seed RNG | step |  | Returned 0 | All game data is loaded and a world can be created. | `ret = 0` | `srv_SeedRandomWithTime` | `spiel.c:1329` |
+| 0 | Seed town markets | step |  | Alloc lpGebaeudePROT | Every town's market starts with the default product list and prices. |  |  | `gm_Open:26` |
+| 1 | Alloc lpGebaeudePROT | step | `alloc_ok` | Alloc lpGebaeudeINST | Memory for the building prototypes is available. |  | `m_alloc` | `gm_Open:55` |
+| 2 | Alloc lpGebaeudePROT | step | `!alloc_ok` | Returned error | Logs 'Memory could not be allocated!'. | `ret = -1` |  | `gm_Open:58` |
+| 3 | Alloc lpGebaeudeINST | step | `alloc_ok` | Read A_Geb.dat | Memory for the 256 building instances is available. |  | `m_alloc` | `gm_Open:60` |
+| 4 | Alloc lpGebaeudeINST | step | `!alloc_ok` | Returned error | The building instance table could not be allocated. | `ret = -2` |  | `gm_Open:63` |
+| 5 | Read A_Geb.dat | step | `file_ok` | Alloc lpObjektePROT | fread of 0x58 records of 0x24d bytes from <map_id>A_Geb.dat. |  |  | `gm_Open:76` |
+| 6 | Read A_Geb.dat | step | `!file_ok` | Returned error | The map's building data file is missing. The log says the Gebaeude data could not be loaded. | `ret = -3` |  | `gm_Open:74` |
+| 7 | Alloc lpObjektePROT | step | `alloc_ok` | Alloc lpObjekteINST | Memory for the object prototypes is available. |  | `m_alloc` | `gm_Open:78` |
+| 8 | Alloc lpObjektePROT | step | `!alloc_ok` | Returned error | The object prototype table could not be allocated. | `ret = -4` |  | `gm_Open:80` |
+| 9 | Alloc lpObjekteINST | step | `alloc_ok` | Read A_Obj.dat | Memory for the object instances is available. |  | `m_alloc` | `gm_Open:82` |
+| 10 | Alloc lpObjekteINST | step | `!alloc_ok` | Returned error | The object instance table could not be allocated. | `ret = -5` |  | `gm_Open:84` |
+| 11 | Read A_Obj.dat | step | `file_ok` | Build maker tables | fread of 0x2dc records of 0x41 bytes from <map_id>A_Obj.dat. |  |  | `gm_Open:98` |
+| 12 | Read A_Obj.dat | step | `!file_ok` | Returned error | The map's object data file is missing. The log says the Objekt data could not be loaded. | `ret = -6` |  | `gm_Open:96` |
+| 13 | Build maker tables | step |  | Reset character slots | For every good the game now knows the simplest workshop that can make it, which prices use later. |  | `gm_InitObjektHersteller` | `gm_Open:104` |
+| 14 | Reset character slots | step |  | Patch prototype room counts | No characters are left from a previous game. |  | `gm_KillAllSpieler` | `gm_Open:106` |
+| 15 | Patch prototype room counts | step |  | Seed RNG | Each building prototype's room count now includes its automatically created rooms. |  |  | `gm_Open:136` |
+| 16 | Seed RNG | step |  | Returned 0 | All game data is loaded and a world can be created. | `ret = 0` | `srv_SeedRandomWithTime` | `gm_Open:164` |
 
 ## Events
 

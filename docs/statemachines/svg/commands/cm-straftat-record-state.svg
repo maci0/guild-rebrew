@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 636 562" width="636" height="562" role="img" aria-labelledby="t d" data-machine="cm-straftat-record-state" data-body="0 74 636 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 636 562" width="636" height="562" role="img" aria-labelledby="t d" data-machine="cm-straftat-record-state" data-key="4721bf348355" data-body="0 74 636 488">
 <title id="t">Straftat (crime) record state</title><desc id="d">Each of the 512 crime records is free, open, or claimed by a court trial. Commands 0x22, 0x23 and 0x3c move a record between these states on every client. A claimed record stores the id of the trial Handlung (action) in its state field.</desc>
 <style>
 .fa-bg{fill:#0a1130}

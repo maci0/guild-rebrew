@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartEducationObject",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartEducationObject.c",
       "module": "GOLDTL",
       "va": "0x0049a880",
       "status": "RELOC",
@@ -128,7 +127,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEducationObject.c:108",
+      "src": "ai_StartEducationObject:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -138,7 +137,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEducationObject.c:108",
+      "src": "ai_StartEducationObject:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -148,7 +147,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEducationObject.c:108",
+      "src": "ai_StartEducationObject:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -156,13 +155,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartEducationObject.c:119",
+      "src": "ai_StartEducationObject:12",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-slots",
-      "src": "ai_StartEducationObject.c:119",
+      "src": "ai_StartEducationObject:12",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -173,7 +172,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:126",
+      "src": "ai_StartEducationObject:19",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -182,7 +181,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartEducationObject.c:127",
+      "src": "ai_StartEducationObject:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -197,7 +196,7 @@
       ],
       "returns": "0x1e",
       "doc": "The character will use an object it owns for its education (Bildung). out1 = {type 1, object entity id of a random owned slot, 1}, out2 = {type 0, -1, -1, d 0x1e}.",
-      "src": "ai_StartEducationObject.c:129"
+      "src": "ai_StartEducationObject:22"
     },
     {
       "from": "c-own",
@@ -206,14 +205,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartEducationObject.c:146",
+      "src": "ai_StartEducationObject:39",
       "doc": "The actor owns none and has a free slot, so it plans to buy one."
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartEducationObject.c:166",
+      "src": "ai_StartEducationObject:59",
       "doc": "No free slot for a purchase."
     },
     {
@@ -226,7 +225,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartEducationObject.c:157",
+      "src": "ai_StartEducationObject:50",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -236,12 +235,12 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:162",
+      "src": "ai_StartEducationObject:55",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
     }
   ],
   "notes": [
-    "ai_StartEducationObject.c also holds ai_RunUseObjectAps (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.",
+    "ai_StartEducationObject also holds ai_RunUseObjectAps (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.",
     "GOLD has one function at 0x0049ae40 (505 bytes) for this file; GOLDTL and GOLDDETL have both."
   ]
 }

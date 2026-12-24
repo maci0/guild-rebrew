@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 602 1060" width="602" height="1060" role="img" aria-labelledby="t d" data-machine="amt-office-command" data-body="0 74 602 986">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 602 1060" width="602" height="1060" role="img" aria-labelledby="t d" data-machine="amt-office-command" data-key="6cb6ef79256c" data-body="0 74 602 986">
 <title id="t">Office command round trip</title><desc id="d">Every change of an office holder goes through one command. The sender builds a 11 byte request for a slot, the command layer validates it and applies it on all machines, and callers that need the result poll the command status while stepping the command queue.</desc>
 <style>
 .fa-bg{fill:#0a1130}

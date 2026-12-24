@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 913 706" width="913" height="706" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-exam" data-body="0 74 913 632">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 913 706" width="913" height="706" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-exam" data-key="2d28e5537c31" data-body="0 74 913 632">
 <title id="t">Beteiligung (share in a venture): offer, kind 0x55 (HE_EVT_BETEILIGUNG_MSG)</title><desc id="d">The player is asked to put 5 percent of the house's wealth into a venture. Kind 0x55 (85), HE_EVT_BETEILIGUNG_MSG (message about taking a share) in he_ActionNames. The code calls the handler Meisterpruefung (master craftsman exam), but the exam runs in kinds 0x24 to 0x26. Once the start time at +0x44 is reached it shows the popup Berufe\Messagebox_Meisterpruef with text 0x10b4. Accept moves the stake from the house to the city and creates the kind 0x56 action that later pays out twice or half the stake. Decline or the deadline at +0x52 (start + 3 hours) ends the action without payment.</desc>
 <style>
 .fa-bg{fill:#0a1130}

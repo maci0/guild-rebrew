@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 306" width="1248" height="306" role="img" aria-labelledby="t d" data-machine="ui-d2-stammtisch-open" data-body="0 74 1248 232">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 306" width="1248" height="306" role="img" aria-labelledby="t d" data-machine="ui-d2-stammtisch-open" data-key="941aaca4fdf8" data-body="0 74 1248 232">
 <title id="t">Stammtisch (regulars' table) entry</title><desc id="d">Entry point of the Stammtisch (regulars' table) of a tavern. It needs the table object (type 0x12d) and a running action of type 0x2a for the building, then opens the owner dialog in the player's own tavern or the guest dialog elsewhere.</desc>
 <style>
 .fa-bg{fill:#0a1130}

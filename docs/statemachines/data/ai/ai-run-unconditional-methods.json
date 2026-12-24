@@ -9,56 +9,48 @@
   "sources": [
     {
       "function": "ai_RunBildung",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBildung.c",
       "module": "GOLDTL",
       "va": "0x00495f80",
       "basis": "source"
     },
     {
       "function": "ai_RunBildungBeruf",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBildungBeruf.c",
       "module": "GOLDTL",
       "va": "0x00496480",
       "basis": "source"
     },
     {
       "function": "ai_RunRepairBuilding",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunRepairBuilding.c",
       "module": "GOLDTL",
       "va": "0x004978d0",
       "basis": "source"
     },
     {
       "function": "ai_RunTheater",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunTheater.c",
       "module": "GOLDTL",
       "va": "0x004abd80",
       "basis": "source"
     },
     {
       "function": "ai_RunDummyVergnuegen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunDummyVergnuegen.c",
       "module": "GOLDTL",
       "va": "0x00495a70",
       "basis": "source"
     },
     {
       "function": "ai_RunEhrerbietung",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c",
       "module": "GOLDTL",
       "va": "0x004abf80",
       "basis": "source"
     },
     {
       "function": "ai_RunBetriebUpgraden",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBetriebUpgraden.c",
       "module": "GOLDTL",
       "va": "0x00498f40",
       "basis": "source"
     },
     {
       "function": "ai_RunBetriebUpgradenAP",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBetriebUpgradenAP.c",
       "module": "GOLDTL",
       "va": "0x00498e10",
       "basis": "source"
@@ -154,7 +146,7 @@
       ],
       "returns": "4",
       "doc": "The character educates itself: it loses the action points named in the order and an education action (message 0x60) with the chosen subject is sent.",
-      "src": "ai_RunBildung.c:28"
+      "src": "ai_RunBildung:5"
     },
     {
       "from": "*",
@@ -169,7 +161,7 @@
       ],
       "returns": "5",
       "doc": "The character trains its trade skill: action point cost from the order, then message 0x60 addressed to itself.",
-      "src": "ai_RunBildungBeruf.c:13"
+      "src": "ai_RunBildungBeruf:5"
     },
     {
       "from": "*",
@@ -187,7 +179,7 @@
       ],
       "returns": "0x0f",
       "doc": "The owner has a building renovated (log tag renovieren): message 0x1c is sent and the cost in the order is taken from the paying entity. The cost is also added to field +0x44 of the owner's table entry.",
-      "src": "ai_RunRepairBuilding.c:22"
+      "src": "ai_RunRepairBuilding:6"
     },
     {
       "from": "*",
@@ -202,7 +194,7 @@
       ],
       "returns": "0x46",
       "doc": "The character stages or visits a play: it pays action points and action message 0xa0 is sent for the theatre building.",
-      "src": "ai_RunTheater.c:22"
+      "src": "ai_RunTheater:5"
     },
     {
       "from": "*",
@@ -213,7 +205,7 @@
       ],
       "returns": "3",
       "doc": "Placeholder pleasure method: nothing happens in the world, but returning 3 lets the selector relieve the character's pleasure drive.",
-      "src": "ai_RunDummyVergnuegen.c:7"
+      "src": "ai_RunDummyVergnuegen:3"
     },
     {
       "from": "*",
@@ -231,7 +223,7 @@
       ],
       "returns": "0x47",
       "doc": "The character pays respect (Ehrerbietung) to a person: it gets bit 0x20 of flags_1cc, pays action points, and the person's favor rises by five times the points paid.",
-      "src": "ai_RunEhrerbietung.c:18"
+      "src": "ai_RunEhrerbietung:9"
     },
     {
       "from": "*",
@@ -242,7 +234,7 @@
       ],
       "returns": "0",
       "doc": "The person to honour no longer exists.",
-      "src": "ai_RunEhrerbietung.c:15",
+      "src": "ai_RunEhrerbietung:6",
       "calls": [
         "gm_LookupEntityRecordById"
       ]
@@ -256,7 +248,7 @@
       ],
       "returns": "0",
       "doc": "Upgrading a business with credits has no run routine body: it always fails, so the method can be planned but never executed.",
-      "src": "ai_RunBetriebUpgraden.c:4"
+      "src": "ai_RunBetriebUpgraden:3"
     },
     {
       "from": "*",
@@ -267,7 +259,7 @@
       ],
       "returns": "0",
       "doc": "Upgrading a business with action points has no run routine body either.",
-      "src": "ai_RunBetriebUpgradenAP.c:4"
+      "src": "ai_RunBetriebUpgradenAP:3"
     }
   ],
   "notes": [

@@ -74,10 +74,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!replica` | 0 Start of cycle | The town starts to balance its population at once. Due time = now, +0xac = 0, +0xb0 = 0, cm_SendSetHE(0). | `changes = 0` | `cm_SendSetHE` | `he_InitAction0x6d.c:17` |
-| 1 | Record allocated | create | `replica` | 0 Start of cycle | Replicas keep action_state 0 from he_CreateEventFromRequest and wait for cm_ExSetHE. |  |  | `he_InitAction0x6d.c:13` |
-| 2 | any state | cancel |  | -2 Cancelled by framework | The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 3 | any state | set-he-cancel |  | -1 Cancelled | No code in he_RunCityPopulationEvent sends -1. The handler only tests for it. |  |  | `command.c:10219` |
+| 0 | Record allocated | create | `!replica` | 0 Start of cycle | The town starts to balance its population at once. Due time = now, +0xac = 0, +0xb0 = 0, cm_SendSetHE(0). | `changes = 0` | `cm_SendSetHE` | `he_InitAction0x6d:7` |
+| 1 | Record allocated | create | `replica` | 0 Start of cycle | Replicas keep action_state 0 from he_CreateEventFromRequest and wait for cm_ExSetHE. |  |  | `he_InitAction0x6d:3` |
+| 2 | any state | cancel |  | -2 Cancelled by framework | The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 3 | any state | set-he-cancel |  | -1 Cancelled | No code in he_RunCityPopulationEvent sends -1. The handler only tests for it. |  |  | `cm_ExSetHE:18` |
 | 4 | -1 Cancelled | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `0x005569f0` |
 | 5 | -2 Cancelled by framework | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `0x005569f0` |
 | 6 | 0 Start of cycle | tick | `!replica` | 1 Evaluate city statistics | A new cycle starts with nobody added or killed, and the town is judged in a moment. Clears +0xac and +0xb4, multiplies +0xb0 by 0. Due in 5 seconds. | `changes = 0` | `gm_AddTime` `cm_SendSetHE` | `0x005561dc` |
@@ -133,7 +133,7 @@ stateDiagram-v2
 
 ## Notes
 
-- All transitions were checked against the GOLDTL disassembly at 0x00556170 (jump table at 0x00556a00). The C body in he_RunCityPopulationEvent.c shows the same states and cm_SendSetHE modes.
+- All transitions were checked against the GOLDTL disassembly at 0x00556170 (jump table at 0x00556a00). The C body in he_RunCityPopulationEvent shows the same states and cm_SendSetHE modes.
 - States 4 and 5 are jump table entries that return without action. No writer of 4 or 5 was found in this function.
 - This handler does not gate on pending_command_id. It only stores the cm_SendSetHE result there.
 - gm_GetCityStatsSummary copies gm_CityStatsBuffer, which gm_UpdateEconomyStats fills each round from gm_CollectOccupancyStats (checked in GOLDTL 0x004faed0): int 4 (+0x10) is the number of inhabitant slots of kind 0 or 1 (0x004fb15f), int 8 (+0x20) the sum of gm_GetBuildingSlotLimits over all buildings, at least twice the word at 0x696180 (0x004fb126 to 0x004fb162), float 1 (+0x4) is 1 - (inhabitants with a workplace +0x16c) / inhabitants, the unemployment rate (0x004fb1b5), float 3 (+0xc) is 1 - (inhabitants with a Wohnsitz +0x170) / inhabitants, the homelessness rate (0x004fb1a4), and float 9 (+0x24) the satisfaction value. The town statistics dialog shows them with texts 0x1f21 (unemployment), 0x1f22 (inhabitants sleeping in the streets) and 0x1f15 (satisfaction). So f = (int 8 - int 4) / int 8 is the free share of those building slots, and an unhappy town (low float 9) raises the threshold that the hourly roll must beat, so fewer people move in.

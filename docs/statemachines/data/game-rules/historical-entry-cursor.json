@@ -9,42 +9,36 @@
   "stateVar": "gm_NextHistoricalOfficeId / gm_NextHistoricalRulerId",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceHistoricalEntry.c",
       "function": "gm_AdvanceHistoricalEntry",
       "module": "GOLDTL",
       "va": "0x004adfe0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceRulerHistoricalEntry.c",
       "function": "gm_AdvanceRulerHistoricalEntry",
       "module": "GOLDTL",
       "va": "0x004adf80",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_historical_table.c",
       "function": "gm_LoadHistoricalTable",
       "module": "GOLDTL",
       "va": "0x004acbb0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_historical_table.c",
       "function": "gm_ResetHistoricalCursors",
       "module": "GOLDTL",
       "va": "0x004acee0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c",
       "function": "ls_LoadHighOfficeTargets",
       "module": "GOLDTL",
       "va": "0x004adba0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_FreeHistoricalTable.c",
       "function": "gm_FreeHistoricalTable",
       "module": "GOLDTL",
       "va": "0x004acf00",
@@ -78,7 +72,7 @@
     {
       "id": "advance",
       "label": "gm_AdvanceHistoricalEntry()",
-      "doc": "A historical person was just created by amt_InitRulerEntity (lines 131 and 146)."
+      "doc": "A historical person was just created by amt_InitRulerEntity:74,89."
     },
     {
       "id": "reset",
@@ -122,7 +116,7 @@
       "event": "advance",
       "guard": "found && !is_last",
       "doc": "The pending person becomes the current one and the next list entry becomes pending.",
-      "src": "gm_AdvanceHistoricalEntry.c:22"
+      "src": "gm_AdvanceHistoricalEntry:9"
     },
     {
       "from": "pending",
@@ -130,28 +124,28 @@
       "event": "advance",
       "guard": "found && is_last",
       "doc": "The last person of the list becomes the current one. Nothing is pending any more.",
-      "src": "gm_AdvanceHistoricalEntry.c:25"
+      "src": "gm_AdvanceHistoricalEntry:12"
     },
     {
       "from": "pending",
       "to": "pending",
       "event": "advance",
       "doc": "The pending id is not in the list, so nothing changes.",
-      "src": "gm_AdvanceHistoricalEntry.c:18"
+      "src": "gm_AdvanceHistoricalEntry:5"
     },
     {
       "from": "exhausted",
       "to": "exhausted",
       "event": "advance",
       "doc": "With pending id -1 no entry matches and the cursor stays where it is.",
-      "src": "gm_AdvanceHistoricalEntry.c:18"
+      "src": "gm_AdvanceHistoricalEntry:5"
     },
     {
       "from": "*",
       "to": "pending",
       "event": "reset",
       "doc": "The first historical person of each list becomes pending; nobody is current yet after the table load.",
-      "src": "gm_historical_table.c:27"
+      "src": "gm_LoadHistoricalTable:12"
     },
     {
       "from": "*",
@@ -159,33 +153,33 @@
       "event": "load-save",
       "guard": "saved_pending",
       "doc": "The savegame continues the list where it stopped.",
-      "src": "ls_LoadHighOfficeTargets.c:16"
+      "src": "ls_LoadHighOfficeTargets:9"
     },
     {
       "from": "*",
       "to": "exhausted",
       "event": "load-save",
       "doc": "The savegame holds -1 as pending id or could not be read, so no further historical person appears.",
-      "src": "ls_LoadHighOfficeTargets.c:12"
+      "src": "ls_LoadHighOfficeTargets:5"
     },
     {
       "from": "*",
       "to": "exhausted",
       "event": "load-failed",
       "doc": "The historical list file could not be loaded at start-up. gm_LoadHistoricalTable has already set every id to -1 and leaves them there.",
-      "src": "gm_historical_table.c:25"
+      "src": "gm_LoadHistoricalTable:10"
     },
     {
       "from": "*",
       "to": "exhausted",
       "event": "free",
       "doc": "The lists are gone, so the cursor is cleared.",
-      "src": "gm_FreeHistoricalTable.c:30"
+      "src": "gm_FreeHistoricalTable:15"
     }
   ],
   "notes": [
-    "gm_AdvanceRulerHistoricalEntry is the same code on hst_HistoricalRulerEntries, gm_CurrentHistoricalRulerId and gm_NextHistoricalRulerId (lines 17 to 26 of its file).",
+    "gm_AdvanceRulerHistoricalEntry is the same code on hst_HistoricalRulerEntries, gm_CurrentHistoricalRulerId and gm_NextHistoricalRulerId (gm_AdvanceRulerHistoricalEntry:5-14).",
     "In Gold the two functions are named gm_AdvanceHistoricalEntry (0x004adec0) and gm_AdvanceRulerHistoricalEntry (0x004ade60). The globals pair them: Primary uses count 0x00600f40, list 0x00600f48 and ids 0x006f0710/0x006f0714, laid out like the GoldTL office cursor (0x0067fba8, 0x0067fbb0, 0x007728c0/0x007728c4), while Secondary uses 0x00600f44, 0x00600f4c and 0x006f0718/0x006f071c like the GoldTL ruler cursor (0x0067fbac, 0x0067fbb4, 0x007728c8/0x007728cc). Primary is the office cursor, Secondary the ruler cursor.",
-    "The first pending id is written by gm_LoadHistoricalTable (gm_historical_table.c:27-28, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (d2_AddStatusTextButton.c:642, d2_AddStatusTextButton.c:254), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders.c:31-40)."
+    "The first pending id is written by gm_LoadHistoricalTable (gm_LoadHistoricalTable:12-13, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (main_Menue:178, GOLD.main_Menue:179), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders:16-25)."
   ]
 }

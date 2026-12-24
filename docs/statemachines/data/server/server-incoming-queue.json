@@ -9,14 +9,12 @@
   "stateVar": "queue head at slot + 0x2641f0, free list head at slot + 0x2641f8",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_QueueCommandForProcessing",
       "module": "SERVER",
       "va": "0x1000a8f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "cm_ProcessCommandQueue",
       "module": "SERVER",
       "va": "0x1000aac0",
@@ -89,7 +87,7 @@
       "calls": [
         "ahm_GetCommandPayloadSize"
       ],
-      "src": "server.c:1530",
+      "src": "srv_QueueCommandForProcessing:24",
       "doc": "The first received command is stored for execution."
     },
     {
@@ -105,7 +103,7 @@
       "calls": [
         "ahm_GetCommandPayloadSize"
       ],
-      "src": "server.c:1521",
+      "src": "srv_QueueCommandForProcessing:15",
       "doc": "Another received command is appended behind the waiting ones."
     },
     {
@@ -116,7 +114,7 @@
         "ret = -1"
       ],
       "doc": "Log \"Commandbuffer full!\". srv_LoadBuf returns -1.",
-      "src": "server.c:1513"
+      "src": "srv_QueueCommandForProcessing:7"
     },
     {
       "from": "pending",
@@ -127,7 +125,7 @@
         "queued = 0",
         "free_nodes++"
       ],
-      "src": "server.c:1658",
+      "src": "cm_ProcessCommandQueue:55",
       "doc": "The last waiting command is executed and the queue is empty again."
     },
     {
@@ -138,12 +136,12 @@
         "queued--",
         "free_nodes++"
       ],
-      "src": "server.c:1658",
+      "src": "cm_ProcessCommandQueue:55",
       "doc": "One waiting command is executed and its node is reused."
     }
   ],
   "notes": [
-    "srv_LoadBuf writes the slot index into byte 3 of the command before it queues it (server.c:1400, server.c:1407). The handlers and the reply routing use that byte as the sender.",
+    "srv_LoadBuf writes the slot index into byte 3 of the command before it queues it (srv_LoadBuf:134, srv_LoadBuf:141). The handlers and the reply routing use that byte as the sender.",
     "Nodes that belong to an open command group stay queued (see cm-server-process-command-queue)."
   ]
 }

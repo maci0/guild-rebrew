@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 1618" width="1190" height="1618" role="img" aria-labelledby="t d" data-machine="ai-action-candidates" data-body="0 74 1190 1544">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 1618" width="1190" height="1618" role="img" aria-labelledby="t d" data-machine="ai-action-candidates" data-key="b528d3a8c9f1" data-body="0 74 1190 1544">
 <title id="t">Candidate persons for AI actions</title><desc id="d">ai_BuildActionCandidates clears the 32 entry table ai_ActionCandidates and fills it with the people the character has a political reason to deal with. Each entry gets role flags and the relation score gm_CalcEntityFavor. Who is collected depends on whether the character holds an office (Amt, byte +0x166), which office group and level it is, and whether it applies for an office (byte +0x168). Finally the iteration ring used by the target pickers is seeded.</desc>
 <style>
 .fa-bg{fill:#0a1130}

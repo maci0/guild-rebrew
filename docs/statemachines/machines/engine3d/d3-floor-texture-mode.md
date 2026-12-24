@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Textures match mode | set | `c != mode` | Refreshing floors | The option changed: terrain textures are reloaded for the town map in view and for every other loaded scene context. | `mode = c`<br>`refreshes++` | `d3_ReloadFloorTextureSlot` `d3_RefreshFloorTexturesIfPresent` | `d3_SetFloorTextureMode.c:21` |
-| 1 | Textures match mode | set |  | Textures match mode | The option is unchanged: nothing is reloaded. |  |  | `d3_SetFloorTextureMode.c:17` |
-| 2 | Refreshing floors | automatic |  | Textures match mode | All floors have their textures in the new mode. |  |  | `d3_SetFloorTextureMode.c:30` |
+| 0 | Textures match mode | set | `c != mode` | Refreshing floors | The option changed: terrain textures are reloaded for the town map in view and for every other loaded scene context. | `mode = c`<br>`refreshes++` | `d3_ReloadFloorTextureSlot` `d3_RefreshFloorTexturesIfPresent` | `d3_SetFloorTextureMode:11` |
+| 1 | Textures match mode | set |  | Textures match mode | The option is unchanged: nothing is reloaded. |  |  | `d3_SetFloorTextureMode:7` |
+| 2 | Refreshing floors | automatic |  | Textures match mode | All floors have their textures in the new mode. |  |  | `d3_SetFloorTextureMode:20` |
 
 ## Events
 

@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartHauchDesVerfalls.c",
       "function": "he_StartHauchDesVerfalls",
       "module": "GOLDTL",
       "va": "0x00578860",
@@ -58,7 +57,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69)."
     }
   ],
   "initial": "created",
@@ -102,7 +101,7 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
-      "src": "he_StartHauchDesVerfalls.c:27",
+      "src": "he_StartHauchDesVerfalls:7",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -123,7 +122,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_StartHauchDesVerfalls.c:32",
+      "src": "he_StartHauchDesVerfalls:12",
       "doc": "A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately."
     },
     {
@@ -140,7 +139,7 @@
         "he_fn_Handlung",
         "he_FreeAction"
       ],
-      "src": "he_StartHauchDesVerfalls.c:50",
+      "src": "he_StartHauchDesVerfalls:30",
       "doc": "A required participant of the spell no longer exists."
     },
     {
@@ -158,12 +157,12 @@
         "gm_ModifyHealth",
         "gm_TryRecordCrime"
       ],
-      "src": "he_StartHauchDesVerfalls.c:54",
+      "src": "he_StartHauchDesVerfalls:34",
       "doc": "The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute."
     }
   ],
   "notes": [
     "Create handler registered for action kind 0x89; the per-step handler is he_RunHauchDesVerfalls, which owns the states after this decision.",
-    "Registered in he_RegisterFriedhofHandlers.c:39."
+    "Registered in he_RegisterFriedhofHandlers:4."
   ]
 }

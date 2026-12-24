@@ -69,24 +69,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read tag | arg | `tag == 0` | 0 Type id | The caller restricts the search to one object type. | `id_filter = value & 0xffff` |  | `spiel.c:3223` |
-| 1 | Read tag | arg | `tag == 1` | 1 Instance id | The caller looks for one object by instance id. | `inst_filter = value` |  | `spiel.c:3227` |
-| 2 | Read tag | arg | `tag == 2` | 2 No-op | The caller passes the unused tag 2. |  |  | `spiel.c:3231` |
-| 3 | Read tag | arg | `tag == 3` | 3 Owner slot | The caller restricts the search to one character slot's objects. | `slot_filter = value & 0xffff` |  | `spiel.c:3233` |
-| 4 | Read tag | arg | `tag == 4` | 4 Prototype kind | The caller restricts the search to one kind of object. | `kind_filter = value & 0xff` |  | `spiel.c:3237` |
-| 5 | Read tag | arg | `tag == 5` | 5 Allow any | The caller wants everything in the container. | `allow_any = 1` |  | `spiel.c:3241` |
-| 6 | Read tag | arg | `tag == 6` | 6 Include children | The caller wants nested objects too. | `children = 1` |  | `spiel.c:3244` |
-| 7 | Read tag | arg | `tag == 7` | 7 Scan whole array | The caller wants to scan all objects in the game. | `scan_array = 1` |  | `spiel.c:3247` |
-| 8 | Read tag | arg |  | Other tag | The caller passed an unknown search condition (tag above 7), which is ignored. |  |  | `spiel.c:3250` |
-| 9 | 0 Type id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:3226` |
-| 10 | 1 Instance id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:3230` |
-| 11 | 2 No-op | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:3232` |
-| 12 | 3 Owner slot | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:3236` |
-| 13 | 4 Prototype kind | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:3240` |
-| 14 | 5 Allow any | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:3243` |
-| 15 | 6 Include children | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:3246` |
-| 16 | 7 Scan whole array | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:3249` |
-| 17 | Other tag | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:3251` |
+| 0 | Read tag | arg | `tag == 0` | 0 Type id | The caller restricts the search to one object type. | `id_filter = value & 0xffff` |  | `SERVER.gm_QueryEntities:33` |
+| 1 | Read tag | arg | `tag == 1` | 1 Instance id | The caller looks for one object by instance id. | `inst_filter = value` |  | `SERVER.gm_QueryEntities:37` |
+| 2 | Read tag | arg | `tag == 2` | 2 No-op | The caller passes the unused tag 2. |  |  | `SERVER.gm_QueryEntities:41` |
+| 3 | Read tag | arg | `tag == 3` | 3 Owner slot | The caller restricts the search to one character slot's objects. | `slot_filter = value & 0xffff` |  | `SERVER.gm_QueryEntities:43` |
+| 4 | Read tag | arg | `tag == 4` | 4 Prototype kind | The caller restricts the search to one kind of object. | `kind_filter = value & 0xff` |  | `SERVER.gm_QueryEntities:47` |
+| 5 | Read tag | arg | `tag == 5` | 5 Allow any | The caller wants everything in the container. | `allow_any = 1` |  | `SERVER.gm_QueryEntities:51` |
+| 6 | Read tag | arg | `tag == 6` | 6 Include children | The caller wants nested objects too. | `children = 1` |  | `SERVER.gm_QueryEntities:54` |
+| 7 | Read tag | arg | `tag == 7` | 7 Scan whole array | The caller wants to scan all objects in the game. | `scan_array = 1` |  | `SERVER.gm_QueryEntities:57` |
+| 8 | Read tag | arg |  | Other tag | The caller passed an unknown search condition (tag above 7), which is ignored. |  |  | `SERVER.gm_QueryEntities:60` |
+| 9 | 0 Type id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:36` |
+| 10 | 1 Instance id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:40` |
+| 11 | 2 No-op | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:42` |
+| 12 | 3 Owner slot | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:46` |
+| 13 | 4 Prototype kind | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:50` |
+| 14 | 5 Allow any | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:53` |
+| 15 | 6 Include children | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:56` |
+| 16 | 7 Scan whole array | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:59` |
+| 17 | Other tag | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `SERVER.gm_QueryEntities:61` |
 
 ## Events
 
@@ -116,5 +116,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Tags 6 and 7 together make gm_QueryEntities log 'Invalid Combination of Flags' and return 0 (spiel.c:3255). The client branch of gm_QueryEntities in spiel.c parses the same tags and returns 0 without the log.
-- Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (spiel.c:3198).
+- Tags 6 and 7 together make gm_QueryEntities log 'Invalid Combination of Flags' and return 0 (SERVER.gm_QueryEntities:65). The client branch of gm_QueryEntities in spiel.c parses the same tags and returns 0 without the log.
+- Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (SERVER.gm_QueryEntities:8).

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "amt_ResolveOfficeApplications",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x004e99e0",

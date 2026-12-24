@@ -8,7 +8,6 @@
   "summary": "Tutorial helper with two actions. Action 0 triggers office action type 1. Action 1 finds the first entity slot of type 5 and applies it for the first office candidate.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c",
       "function": "d2_RunTutorialOfficeStep",
       "module": "GOLDTL",
       "va": "0x0057fea0",
@@ -83,7 +82,7 @@
       "calls": [
         "amt_TriggerOfficeActionByType"
       ],
-      "src": "d2_RunTutorialOfficeStep.c:21",
+      "src": "d2_RunTutorialOfficeStep:8",
       "doc": "The tutorial script wants the office event to start now."
     },
     {
@@ -98,14 +97,14 @@
         "amt_SelectOfficeCandidates",
         "amt_ApplyForOffice"
       ],
-      "src": "d2_RunTutorialOfficeStep.c:33",
+      "src": "d2_RunTutorialOfficeStep:20",
       "doc": "The tutorial script asks for an application: the first character slot in state 5 (a computer-controlled dynasty member) applies for the first office amt_SelectOfficeCandidates offers it."
     },
     {
       "from": "*",
       "to": "skipped",
       "event": "action1",
-      "src": "d2_RunTutorialOfficeStep.c:28",
+      "src": "d2_RunTutorialOfficeStep:15",
       "doc": "The tutorial asked for an application but no character is in state 5 or nothing is open to it."
     }
   ],

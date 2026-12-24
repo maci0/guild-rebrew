@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 534" width="513" height="534" role="img" aria-labelledby="t d" data-machine="he-run-worker-steal-action" data-body="0 74 513 460">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 534" width="513" height="534" role="img" aria-labelledby="t d" data-machine="he-run-worker-steal-action" data-key="ed35f83ee443" data-body="0 74 513 460">
 <title id="t">Worker steals from the workplace action (kind 0x34)</title><desc id="d">One-shot action. A worker whose relation to the employer is -26 or worse removes one random item from the workplace storage and the house is told what was taken and its price. Kind 0x34 is HE_PERSONAL_STEHLEN (staff steals) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

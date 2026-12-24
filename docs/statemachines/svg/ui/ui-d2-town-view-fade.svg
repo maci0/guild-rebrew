@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 650" width="550" height="650" role="img" aria-labelledby="t d" data-machine="ui-d2-town-view-fade" data-body="0 74 550 576">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 650" width="550" height="650" role="img" aria-labelledby="t d" data-machine="ui-d2-town-view-fade" data-key="7e9189bb0c82" data-body="0 74 550 576">
 <title id="t">Options menu fade transition</title><desc id="d">Screen transition between the 3D world HUD and the in-game options menu (the only callers are d2_RunPauseOptionsMenu and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 921 520" width="921" height="520" role="img" aria-labelledby="t d" data-machine="ui-d2-kirche-menu" data-body="0 74 921 446">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 921 520" width="921" height="520" role="img" aria-labelledby="t d" data-machine="ui-d2-kirche-menu" data-key="a78a8f80e953" data-body="0 74 921 446">
 <title id="t">Kirche menu loop</title><desc id="d">Modal click menu in the Kirche (church). The entries depend on d2_SelectedEntityUiFlags bit 0x200 and on whether the church belongs to another player. Clicks open the sermon, baptism, confession or donation dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

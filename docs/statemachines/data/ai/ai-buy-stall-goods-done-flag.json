@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_BuyStallGoods",
-      "file": "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c",
       "module": "GOLDTL",
       "va": "0x00487470",
       "status": "RELOC",
@@ -66,7 +65,7 @@
       "actions": [
         "skipped = 0"
       ],
-      "src": "ai_BuyStallGoods.c:66",
+      "src": "ai_BuyStallGoods:24",
       "doc": "The call did not find anything to decide about; the master may try again."
     },
     {
@@ -76,7 +75,7 @@
       "actions": [
         "skipped = 0"
       ],
-      "src": "ai_BuyStallGoods.c:216",
+      "src": "ai_BuyStallGoods:174",
       "doc": "The master bought a component, or decided it could not."
     },
     {
@@ -86,7 +85,7 @@
       "actions": [
         "skipped = 1"
       ],
-      "src": "ai_BuyStallGoods.c:66",
+      "src": "ai_BuyStallGoods:24",
       "doc": "The master is done for this round; the call returns at once."
     },
     {
@@ -97,7 +96,7 @@
         "skipped = 1"
       ],
       "doc": "Cannot be reached in the game: the call returns at the bit test first.",
-      "src": "ai_BuyStallGoods.c:66"
+      "src": "ai_BuyStallGoods:24"
     },
     {
       "from": "set",
@@ -106,12 +105,12 @@
       "actions": [
         "skipped = 0"
       ],
-      "src": "gm_RunRoundUpdate.c:113",
+      "src": "gm_RunRoundUpdate:21",
       "doc": "The new round clears the bit; the master may buy again."
     }
   ],
   "notes": [
-    "The same bit is set by ai_CalcMeisterBank.c:179, ai_MeisterCollectTrans.c:185, 218 and 274, ai_RequestAusbauUpgrade.c:62 and gm_TryAutoUpgradeBuildingSlots.c:138, and tested by ai_CalcMeisterBank.c:49, ai_MeisterCollectTrans.c:157, 189 and 246, ai_RequestAusbauUpgrade.c:27 and gm_TryAutoUpgradeBuildingSlots.c:61. ai_ManageMeisterWorkers.c:140 and ai_TryHireWorker.c:56 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.",
+    "The same bit is set by ai_CalcMeisterBank:144, ai_MeisterCollectTrans:142,175,231, ai_RequestAusbauUpgrade:43 and gm_TryAutoUpgradeBuildingSlots:94, and tested by ai_CalcMeisterBank:14, ai_MeisterCollectTrans:114,146,203, ai_RequestAusbauUpgrade:8 and gm_TryAutoUpgradeBuildingSlots:17. ai_ManageMeisterWorkers:93 and ai_TryHireWorker:36 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.",
     "gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round."
   ]
 }
