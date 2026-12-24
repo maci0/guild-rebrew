@@ -1736,7 +1736,7 @@ d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingColors
 ch_SetLowPolyMode.c.obj : error LNK2001: unresolved external symbol _ch_LeaveLowPolyUnchanged
 d3_AttachCachedModelParts.c.obj : error LNK2001: unresolved external symbol _d3_LODMode
 d3_LoadAGF.c.obj : error LNK2001: unresolved external symbol _d3_TextureBank
-d3_ReleaseTexture.c.obj : error LNK2001: unresolved external symbol _d3_TextureBankCount
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureBankCount
 d3_AdjustCameraHeight.c.obj : error LNK2001: unresolved external symbol _d3_CameraHeightStep
 d3_SetCameraHeightFraction.c.obj : error LNK2001: unresolved external symbol _d3_CameraHeightFraction
 d3_SetCameraHeightFraction.c.obj : error LNK2001: unresolved external symbol _d3_CameraMinHeight
@@ -1750,7 +1750,7 @@ d3_UpdateAndRenderEffect.c.obj : error LNK2001: unresolved external symbol _tp_d
 d3_AllocRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _d3_RenderVertexFvf
 d3_AllocShadowTextures.c.obj : error LNK2001: unresolved external symbol _d3_ShadowTextureFormat
 d3_AllocShadowTextures.c.obj : error LNK2001: unresolved external symbol _d3_ShadowRenderToSurfaces
-d3_LoadOrReuseTexture.c.obj : error LNK2001: unresolved external symbol _d3_TextureCount
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureCount
 d3_AnimateObjectToTransform.c.obj : error LNK2001: unresolved external symbol _g_14ce890
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_ObjectBasePathDir
 d3_AppendVfsAssetPath.c.obj : error LNK2001: unresolved external symbol _d3_ResolvedAssetPath
@@ -1801,7 +1801,7 @@ d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_TopView
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_FrontViewCamera
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_SideViewCamera
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectHeadSentinel
-d3_CloneTexture.c.obj : error LNK2001: unresolved external symbol _d3_NextTextureId
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_NextTextureId
 d3_CloseBookPagerDialog.c.obj : error LNK2001: unresolved external symbol _g_10382e0
 d3_CollectConquerNode.c.obj : error LNK2001: unresolved external symbol _d3_CollectedNodes
 d3_FindNearestEnemyWare.c.obj : error LNK2001: unresolved external symbol _d3_CollectedNodeCount
@@ -1832,7 +1832,7 @@ d3_CreatePennantAtFlagDummy.c.obj : error LNK2001: unresolved external symbol _g
 d3_CreateRenderVertexBuffers.c.obj : error LNK2001: unresolved external symbol _d3_SnowVertexBuffer
 d3_CreateRenderVertexBuffers.c.obj : error LNK2001: unresolved external symbol _d3_RainVertexBuffer
 d3_CreateSceneCameras.c.obj : error LNK2001: unresolved external symbol _d3_EditorModeEnabled
-d3_CreateTextureSurface.c.obj : error LNK2001: unresolved external symbol _d3_DefaultMipLevels
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_DefaultMipLevels
 d3_DeinitUniverse.c.obj : error LNK2001: unresolved external symbol _d3_UniverseCleanupNoop
 d3_DestroySkyLayer.c.obj : error LNK2001: unresolved external symbol _d3_CutsceneSkyDome
 d3_DestroySkyLayer.c.obj : error LNK2001: unresolved external symbol _d3_CutsceneSkyLayer
@@ -1877,10 +1877,10 @@ d3_InitRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _g_1
 d3_InitRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _g_1040954
 d3_InitRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _d3d_CapsFVFCaps
 d3_InitSceneState.c.obj : error LNK2001: unresolved external symbol _lb_LobbySessionParam
-d3_InitTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollLastTick
-d3_InitTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollVOffsets
-d3_InitTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollUOffsets
-d3_InitTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureRootDir
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollLastTick
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollVOffsets
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollUOffsets
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureRootDir
 d3_InitUniverse.c.obj : error LNK2001: unresolved external symbol _d3_UniverseFloorInitNoop
 d3_InterpolateSceneFog.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPaletteIndex
 d3_InvalidateDeviceResources.c.obj : error LNK2001: unresolved external symbol _d3_LineVertexBuffer
@@ -1927,7 +1927,7 @@ d3_RasterizeTriangleSpans.c.obj : error LNK2001: unresolved external symbol _g_1
 d3_RasterizeTriangleSpans.c.obj : error LNK2001: unresolved external symbol _g_10529c0
 d3_RasterizeTriangleSpans.c.obj : error LNK2001: unresolved external symbol _g_1043298
 d3_RasterizeTriangleSpans.c.obj : error LNK2001: unresolved external symbol _g_1043290
-d3_ReloadSceneTextureSurfaces.c.obj : error LNK2001: unresolved external symbol _d3_TextureReloadResetState
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureReloadResetState
 d3_RemoveObjectFromCellTree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
 d3_RemoveObjectFromCellTree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeLinkPool
 d3_UpdateFloorVisibility.c.obj : error LNK2001: unresolved external symbol _d3_FrameVertexCount
@@ -1960,7 +1960,7 @@ d3_ResetRenderStates.c.obj : error LNK2001: unresolved external symbol _d3_Alpha
 d3_ResetRenderStates.c.obj : error LNK2001: unresolved external symbol _d3_AdditiveBlendActive
 d3_ResetRenderStates.c.obj : error LNK2001: unresolved external symbol _d3d_CapsMaxAnisotropy
 d3_ResetRenderStates.c.obj : error LNK2001: unresolved external symbol _d3_AnisotropicFilterEnabled
-d3_ResolveTexturePath.c.obj : error LNK2001: unresolved external symbol _d3_ResolvedTexturePathBuf
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_ResolvedTexturePathBuf
 d3_SelectActiveObjectLights.c.obj : error LNK2001: unresolved external symbol _d3_PointLightPowerScale
 d3_SelectActiveObjectLights.c.obj : error LNK2001: unresolved external symbol _d3_DirLightPowerScale
 d3_SelectActiveObjectLights.c.obj : error LNK2001: unresolved external symbol _d3_LightSortList
@@ -2048,11 +2048,11 @@ d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneLastSh
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFrameRate
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFrameCount
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneLastFrameTick
-d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _g_1040504
-d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _g_1040584
-d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _g_10404c4
-d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _g_1040544
-d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollSpeeds
+ts_texture.c.obj : error LNK2001: unresolved external symbol _g_1040504
+ts_texture.c.obj : error LNK2001: unresolved external symbol _g_1040584
+ts_texture.c.obj : error LNK2001: unresolved external symbol _g_10404c4
+ts_texture.c.obj : error LNK2001: unresolved external symbol _g_1040544
+ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollSpeeds
 d3_UpdateWeatherAndSkyBlend.c.obj : error LNK2001: unresolved external symbol _d3_WeatherSkyLayer
 d3_WrapYawDelta.c.obj : error LNK2001: unresolved external symbol _d3_TwoPi
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_FogCutoffZ
