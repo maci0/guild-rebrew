@@ -1536,45 +1536,41 @@ void d3_ScaleSurface(unsigned int*, unsigned int*);
 /* ADDRESS: GOLDDE 0x004371d0 */
 void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 {
-	unsigned int* back_local = back;
 	unsigned int ddsd_back[31];
 	unsigned int ddsd2[31];
-	unsigned int query[4];
-	void* surf;
+	unsigned int caps[4];
+	void* tex2;
 	unsigned char locked;
-	char* x8;
-	char* xc;
-
-	surf = tex;
 	locked = 0;
-	if (surf == 0) {
+	if (tex == 0) {
 		return;
 	}
-	query[0] = 0x401000;
-	if (((int(__stdcall*)(void*, unsigned int*, void**)) TEX_VTBL(surf)[12])(surf, query, &tex) != 0) {
+	caps[0] = 0x401000;
+	if (((int(__stdcall*)(void*, unsigned int*, void**)) TEX_VTBL(tex)[12])(tex, caps, &tex2) != 0) {
 		return;
 	}
-	if (back_local == 0) {
-		back_local = (unsigned int*) 0x7c;
-		x8 = (char*) ddsd_back;
-#ifdef NOASM
+	if (back == 0) {
 		{
-			char* fill_dst_ = (char*) (x8);
-			int fill_len_ = (int) back_local;
+			int back_local;
+			char* x8;
+			back_local = 0x7c;
+			x8 = (char*) ddsd_back;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (x8);
+				int fill_len_ = (int) (back_local);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
-		}
 #else
-		/* Block fill: zero (or, for the value variant, fill with the low byte
-		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
-		 * it sees used. Asm because the original likely used an inline asm
-		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
-		/* clang-format off */
+			/* clang-format off */
 		__asm {
 			mov edi, x8          ; edi = destination
 			mov ebx, back_local        ; ebx = byte count
@@ -1594,8 +1590,9 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 		}
 		/* clang-format on */
 #endif
+		}
 		ddsd_back[0] = 0x7c;
-		d3d_LastResult = ((int(__stdcall*)(void*, int, void*, int, int)) TEX_VTBL(surf)[25])(surf, 0, ddsd_back, 1, 0);
+		d3d_LastResult = ((int(__stdcall*)(void*, int, void*, int, int)) TEX_VTBL(tex)[25])(tex, 0, ddsd_back, 1, 0);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(
 				"D:\\develop\\Units\\d3\\d3_d3d.c",
@@ -1603,28 +1600,30 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 				"tex->lpVtbl->Lock(tex, 0, &ddsd_back, DDLOCK_WAIT, NULL)"
 			);
 		}
-		back_local = ddsd_back;
+		back = ddsd_back;
 		locked = 1;
 	}
-	x8 = (char*) 0x7c;
-	xc = (char*) ddsd2;
-#ifdef NOASM
 	{
-		char* fill_dst_ = (char*) (xc);
-		int fill_len_ = (int) (x8);
+		int x8;
+		char* xc;
+		x8 = 0x7c;
+		xc = (char*) ddsd2;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (xc);
+			int fill_len_ = (int) (x8);
 
-		while (fill_len_-- > 0) {
-			*fill_dst_++ = 0;
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
-	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
-	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
-	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
-	 * Asm because the original likely used an inline asm fill macro, and no
-	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
-	/* clang-format off */
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
 	__asm {
 		mov edi, xc          ; edi = destination
 		mov ebx, x8          ; ebx = byte count
@@ -1644,8 +1643,9 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 	}
 	/* clang-format on */
 #endif
+	}
 	ddsd2[0] = 0x7c;
-	d3d_LastResult = ((int(__stdcall*)(void*, int, void*, int, int)) TEX_VTBL(tex)[25])(tex, 0, ddsd2, 1, 0);
+	d3d_LastResult = ((int(__stdcall*)(void*, int, void*, int, int)) TEX_VTBL(tex2)[25])(tex2, 0, ddsd2, 1, 0);
 	if (d3d_LastResult != 0) {
 		d3d_LogResultError(
 			"D:\\develop\\Units\\d3\\d3_d3d.c",
@@ -1653,14 +1653,14 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 			"tex2->lpVtbl->Lock(tex2, 0, &ddsd2, DDLOCK_WAIT, NULL)"
 		);
 	}
-	d3_ScaleSurface(ddsd2, back_local);
-	d3_BuildTextureMipMaps(tex, ddsd2);
-	d3d_LastResult = ((int(__stdcall*)(void*, int)) TEX_VTBL(tex)[32])(tex, 0);
+	d3_ScaleSurface(ddsd2, back);
+	d3_BuildTextureMipMaps(tex2, ddsd2);
+	d3d_LastResult = ((int(__stdcall*)(void*, int)) TEX_VTBL(tex2)[32])(tex2, 0);
 	if (d3d_LastResult != 0) {
 		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x31b, "tex2->lpVtbl->Unlock(tex2, NULL)");
 	}
 	if (locked) {
-		d3d_LastResult = ((int(__stdcall*)(void*, int)) TEX_VTBL(surf)[32])(surf, 0);
+		d3d_LastResult = ((int(__stdcall*)(void*, int)) TEX_VTBL(tex)[32])(tex, 0);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x31e, "tex->lpVtbl->Unlock(tex, NULL)");
 		}
@@ -2762,7 +2762,7 @@ void d3d_CreateSquareTexture(
 		*texture = 0;
 	}
 	if (d3d_HasMultitexture == 0) {
-		requestedLevels &= 0xffffff00;
+		*(unsigned char*) &requestedLevels = 0;
 	}
 	if ((format[1] & 4) != 0) {
 		ReportMessage("Bad dynamic pixel format...");
@@ -2813,11 +2813,11 @@ void d3d_CreateSquareTexture(
 		desc[2] = desc[3] = d3d_UsedCard.info.maxTextureWidth;
 	}
 	else if (size < d3d_UsedCard.info.minTextureWidth) {
-		desc[2] = desc[3] = d3d_UsedCard.info.minTextureWidth;
+		desc[3] = d3d_UsedCard.info.minTextureWidth;
+		desc[2] = d3d_UsedCard.info.minTextureWidth;
 	}
 	else {
-		desc[2] = size;
-		desc[3] = size;
+		desc[2] = desc[3] = size;
 	}
 	desc[1] = 0x1007;
 	memcpy(desc + 18, format, 32);

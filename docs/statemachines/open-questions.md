@@ -3651,7 +3651,7 @@ instruction, and edition differences.
 
 ### [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md)
 
-- dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (dd_Dd_vesa.c:1335, reached by fall-through from the surface unlock), so 'unlocked' is the stored value 0 in every valid mode.
+- dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (dd_Dd_vesa.c:1412, reached by fall-through from the surface unlock), so 'unlocked' is the stored value 0 in every valid mode.
 - A second lock call while locked is not guarded by these functions.
 - All four functions are RELOC in GOLD; no GoldTL or GOLDDETL address is recorded for them.
 
@@ -3758,7 +3758,7 @@ instruction, and edition differences.
 
 ### [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md)
 
-- The full check (d3_LerpRangeInt.c:80) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.
+- The full check (d3_LerpRangeInt.c:79) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.
 - The search counts matches over every pair of texture color and entry color, so duplicate colors in the entry raise the match count.
 - d3_AddPaletteColor stores the packed color and 63 shade levels (lerp from black) for each new color and decrements the free count at entry+0x304.
 - d3_AllocateTexturePalette and d3_AddPaletteColor were read from native code (0x0045ff60, 0x0045fe00); both follow the C bodies.
@@ -4090,7 +4090,7 @@ instruction, and edition differences.
 - GOLD only. The comment in d3_MarkGebaeudeGateFlagsCb.c says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.
 - Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.
 - Other C writers of the same byte: ch_SetBodyAttachment, he_CreateAnimatedEntityMarker, sonnenstrahlen.c and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
-- d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:205) grows the scene bounds only from objects with layer 0 or the blocked bit.
+- d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:212) grows the scene bounds only from objects with layer 0 or the blocked bit.
 - d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well.
 
 ### [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md)
@@ -5891,20 +5891,20 @@ instruction, and edition differences.
 - The function is STUB in the reconstruction, so the native GOLD code is the evidence: hardware branch rejections at 0x0041c486, 0x0041c494, 0x0041c4a2, software branch from 0x0041c592 with rejections at 0x0041c59d, 0x0041c5ab, 0x0041c5bd, the count increment at 0x0041c6c9 and the compare with 8 at 0x0041c6d7.
 - The field meanings (colour model, render bit depth, triangle capability flag 0x40) follow the layout of the Direct3D device description structure and the C draft of the function. They were not confirmed through debug strings.
 - The hardware branch copy steps (0x0041c4b4 to 0x0041c592) were read natively: the 16 GUID bytes go to entry+0, the description string to +0x10, the name string to +0x110 and 0xfc bytes of the hardware description to +0x210, then bit 0x04 of +0x30d is cleared (0x0041c58a). The software branch does the same with the software description and sets that bit (0x0041c6a5). Both branches meet at 0x0041c6a8, which stores the flag byte and calls dd_ExtractDeviceCaps before the shared count increment.
-- The callers set dd_DeviceCount to 0 before each enumeration (dd_Dd_vesa.c:848, dd_Dd_vesa.c:926, d3_d3d.c:371). The model covers one enumeration.
+- The callers set dd_DeviceCount to 0 before each enumeration (dd_Dd_vesa.c:925, dd_Dd_vesa.c:1003, d3_d3d.c:371). The model covers one enumeration.
 
 ### [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md)
 
-- The callback reads width at +0xc, height at +8, pixel format flags at +0x4c and bit count at +0x54 of the surface description (dd_Dd_vesa.c:1125 to dd_Dd_vesa.c:1133).
+- The callback reads width at +0xc, height at +8, pixel format flags at +0x4c and bit count at +0x54 of the surface description (dd_Dd_vesa.c:1202 to dd_Dd_vesa.c:1210).
 - These functions exist only in the GOLD target. GOLDTL and GOLDDETL use Direct3D 8 (d3_EnumerateDisplayAdapters) and have no such flags.
-- dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, dd_Dd_vesa.c:1035) is summarized in the driver state and belongs to another slice.
+- dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, dd_Dd_vesa.c:1112) is summarized in the driver state and belongs to another slice.
 - dd_Dd_vesa.c also holds dd_BuildGlyphIndexTable (GOLD 0x00418ce0, SIZE_MISMATCH), a fixed character to glyph index table without state.
 
 ### [GOLD primary surface lock with restore](machines/runtime/runtime-dd-surface-lock-retry.md)
 
 - The loop has no retry limit. It ends when Lock succeeds, when Restore fails or when Lock fails for another reason.
-- Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_Dd_vesa.c:1196, dd_Dd_vesa.c:1200).
-- The function exists only in the GOLD target. It is called by the software viewport clear and the surface lock (dd_Dd_vesa.c:1459, dd_Dd_vesa.c:1274).
+- Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_Dd_vesa.c:1273, dd_Dd_vesa.c:1277).
+- The function exists only in the GOLD target. It is called by the software viewport clear and the surface lock (dd_Dd_vesa.c:1536, dd_Dd_vesa.c:1351).
 
 ### [GOLD resolution fallback](machines/runtime/runtime-gold-resolution-fallback.md)
 

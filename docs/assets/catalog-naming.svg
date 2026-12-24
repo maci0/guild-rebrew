@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="974" viewBox="0 0 715 974" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">Function and data naming</title>
-<desc id="description">Europa1400Gold.exe (English 2.06, DirectDraw) · 4,434 / 4,576 C matches. Functions: 4,576 named, 0 generated, 0 unnamed. Europa1400Gold.exe (English 2.06, DirectDraw) · 4,434 / 4,576 C matches. Data: 3,123 named, 706 generated, 1 unnamed. Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,083 / 5,167 C matches. Functions: 5,167 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,083 / 5,167 C matches. Data: 3,796 named, 615 generated, 1 unnamed. GildeGold.exe (German 2.06, DirectDraw) · 4,468 / 4,576 C matches. Functions: 4,576 named, 0 generated, 0 unnamed. GildeGold.exe (German 2.06, DirectDraw) · 4,468 / 4,576 C matches. Data: 3,109 named, 700 generated, 0 unnamed. GildeGold_TL.exe (German 2.06, T&amp;L) · 4,433 / 4,507 C matches. Functions: 4,507 named, 0 generated, 0 unnamed. GildeGold_TL.exe (German 2.06, T&amp;L) · 4,433 / 4,507 C matches. Data: 3,492 named, 598 generated, 1 unnamed. server.dll (English 2.06 server) · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll (English 2.06 server) · 251 / 251 C matches. Data: 653 named, 0 generated, 0 unnamed. server_de.dll (German 2.06 server) · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll (German 2.06 server) · 249 / 249 C matches. Data: 812 named, 1 generated, 0 unnamed.</desc>
+<desc id="description">Europa1400Gold.exe (English 2.06, DirectDraw) · 4,437 / 4,576 C matches. Functions: 4,576 named, 0 generated, 0 unnamed. Europa1400Gold.exe (English 2.06, DirectDraw) · 4,437 / 4,576 C matches. Data: 3,123 named, 706 generated, 1 unnamed. Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,084 / 5,167 C matches. Functions: 5,167 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,084 / 5,167 C matches. Data: 3,796 named, 615 generated, 1 unnamed. GildeGold.exe (German 2.06, DirectDraw) · 4,471 / 4,576 C matches. Functions: 4,576 named, 0 generated, 0 unnamed. GildeGold.exe (German 2.06, DirectDraw) · 4,471 / 4,576 C matches. Data: 3,109 named, 700 generated, 0 unnamed. GildeGold_TL.exe (German 2.06, T&amp;L) · 4,433 / 4,507 C matches. Functions: 4,507 named, 0 generated, 0 unnamed. GildeGold_TL.exe (German 2.06, T&amp;L) · 4,433 / 4,507 C matches. Data: 3,492 named, 598 generated, 1 unnamed. server.dll (English 2.06 server) · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll (English 2.06 server) · 251 / 251 C matches. Data: 653 named, 0 generated, 0 unnamed. server_de.dll (German 2.06 server) · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll (German 2.06 server) · 249 / 249 C matches. Data: 812 named, 1 generated, 0 unnamed.</desc>
 <rect width="715" height="974" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#251814">Function and data naming</text>
@@ -10,7 +10,7 @@
 <text x="522" y="57" font-size="13" fill="#a67600" text-anchor="end">Generated</text>
 <text x="675" y="57" font-size="13" fill="#445b99" text-anchor="end">Unnamed</text>
 <rect x="24" y="80" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
-<text x="40" y="107" font-size="15" fill="#251814">Europa1400Gold.exe (English 2.06, DirectDraw) · 4,434 / 4,576 C matches</text>
+<text x="40" y="107" font-size="15" fill="#251814">Europa1400Gold.exe (English 2.06, DirectDraw) · 4,437 / 4,576 C matches</text>
 <text x="40" y="129" font-size="14" fill="#544940" text-anchor="start">Functions</text>
 <text x="363" y="129" font-size="15" fill="#0f7a42" text-anchor="end">4,576</text>
 <text x="522" y="129" font-size="15" fill="#a67600" text-anchor="end">0</text>
@@ -26,7 +26,7 @@
 <rect x="557.78" y="186" width="117.05" height="10" fill="#a67600"/>
 <rect x="674.83" y="186" width="0.17" height="10" fill="#445b99"/>
 <rect x="24" y="226" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
-<text x="40" y="253" font-size="15" fill="#251814">Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,083 / 5,167 C matches</text>
+<text x="40" y="253" font-size="15" fill="#251814">Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,084 / 5,167 C matches</text>
 <text x="40" y="275" font-size="14" fill="#544940" text-anchor="start">Functions</text>
 <text x="363" y="275" font-size="15" fill="#0f7a42" text-anchor="end">5,167</text>
 <text x="522" y="275" font-size="15" fill="#a67600" text-anchor="end">0</text>
@@ -42,7 +42,7 @@
 <rect x="586.34" y="332" width="88.51" height="10" fill="#a67600"/>
 <rect x="674.86" y="332" width="0.14" height="10" fill="#445b99"/>
 <rect x="24" y="372" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
-<text x="40" y="399" font-size="15" fill="#251814">GildeGold.exe (German 2.06, DirectDraw) · 4,468 / 4,576 C matches</text>
+<text x="40" y="399" font-size="15" fill="#251814">GildeGold.exe (German 2.06, DirectDraw) · 4,471 / 4,576 C matches</text>
 <text x="40" y="421" font-size="14" fill="#544940" text-anchor="start">Functions</text>
 <text x="363" y="421" font-size="15" fill="#0f7a42" text-anchor="end">4,576</text>
 <text x="522" y="421" font-size="15" fill="#a67600" text-anchor="end">0</text>

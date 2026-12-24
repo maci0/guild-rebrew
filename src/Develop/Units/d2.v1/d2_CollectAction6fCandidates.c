@@ -30,17 +30,23 @@ int d2_CollectAction6fCandidates(unsigned short* who, unsigned int max, Action6f
 	int i;
 
 	count = 0;
-	for (t = he_StartHandlungSearch(1, 0, 0x6f); t != 0 && count < 4; t = he_fn_Handlung()) {
+	t = he_StartHandlungSearch(1, 0, 0x6f);
+	while (t != 0 && count < 4) {
 		if (t->f_ac.s32 == *(int*) (who + 2)) {
 			q = gm_LookupEntityRecordById(t->f_b0);
 			if (q != 0) {
-				ps[count++] = q;
+				ps[count] = q;
+				count++;
+				t = he_fn_Handlung();
+				continue;
 			}
 		}
+		t = he_fn_Handlung();
 	}
+
 	if (max != 0) {
 		memset(out, 0, max * 0x38);
-		for (i = 0; i < (count < max ? count : max); i++, out++) {
+		for (i = 0; i < (max < (unsigned int) count ? max : count); i++, out++) {
 			out->house = ps[i];
 			d2_BuildPersonStatusDesc(out);
 			out->value = gm_MatchesTargetFilter(*who, *out->house, kind, 0);

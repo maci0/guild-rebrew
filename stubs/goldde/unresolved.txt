@@ -2535,3 +2535,8 @@ vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _g_fa5d2
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _g_f8f3a0
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_Crc32Table
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_ConfigLineBuffer
+d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_AlternateBlend
+d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_BlendDisablesZWrite
+d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_Viewport
+d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_ZBuffer
+d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_balpha

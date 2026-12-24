@@ -15,13 +15,14 @@ extern float d3_FloorLightFalloffTable[1024];
 
 /* ADDRESS: GOLD 0x004522a0 */
 /* ADDRESS: GOLDDE 0x004522b0 */
-char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
+char d3_AccumulateObjectLights(char* o, void* qArg)
 {
+	D3_LIGHT_ACCUM_QUERY* q = (D3_LIGHT_ACCUM_QUERY*) qArg;
 	int* mesh;
 	unsigned int i;
 	unsigned int k;
-	unsigned int sunStart;
 	int j;
+	unsigned int n;
 	char* light;
 	float* vert;
 	float* normSrc;
@@ -97,12 +98,12 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			}
 		}
 	}
-	for (sunStart = 0; sunStart < q->count; sunStart++) {
-		if (*(int*) (q->list[sunStart] + 0x218) == 7) {
+	for (i = 0; i < q->count; i++) {
+		if (*(int*) (q->list[i] + 0x218) == 7) {
 			break;
 		}
 	}
-	if (sunStart < q->count) {
+	if (i < q->count) {
 		if (((D3_OBJECT*) o)->scene_kind == 1) {
 			d3_BuildViewMatrix(
 				o,
@@ -112,7 +113,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			);
 			invScale = 20.0f / *(float*) (mesh[4] + 0x1d4);
 			center[1] = *(float*) (mesh[4] + 0x6c);
-			for (k = sunStart; k < q->count; k++) {
+			for (k = i; k < q->count; k++) {
 				light = q->list[k];
 				if (*(int*) (light + 0x218) != 7) {
 					continue;
@@ -121,9 +122,9 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 				normal[0] = *(float*) (*(char**) (light + 0x1e8) + 0x188);
 				normal[1] = *(float*) (*(char**) (light + 0x1e8) + 0x18c);
 				normal[2] = *(float*) (*(char**) (light + 0x1e8) + 0x190);
-				vert = (float*) mesh[0] + 12;
+				vert = (float*) mesh[0];
 				for (j = 0; j < mesh[2]; j++, vert += 20) {
-					normSrc = *(float**) (vert + 6);
+					normSrc = *(float**) (vert + 18);
 					vec[0] = normSrc[0];
 					vec[1] = normSrc[1];
 					vec[2] = normSrc[2];
@@ -139,9 +140,9 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
 						delta[2] = att * *(float*) (light + 0x64);
-						vert[0] += delta[0];
-						vert[1] += delta[1];
-						vert[2] += delta[2];
+						vert[12] += delta[0];
+						vert[13] += delta[1];
+						vert[14] += delta[2];
 					}
 				}
 			}
@@ -153,7 +154,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 				accum[0] = 0.0f;
 				accum[1] = 0.0f;
 				accum[2] = 0.0f;
-				for (k = sunStart; k < q->count; k++) {
+				for (k = i; k < q->count; k++) {
 					light = q->list[k];
 					if (*(int*) (light + 0x218) == 7) {
 						intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.001f;
@@ -172,10 +173,10 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 						}
 					}
 				}
-				for (i = 0; i < 3; i++) {
-					*(float*) (*(char**) (face + i) + 0x30) += accum[0];
-					*(float*) (*(char**) (face + i) + 0x34) += accum[1];
-					*(float*) (*(char**) (face + i) + 0x38) += accum[2];
+				for (n = 0; n < 3; n++) {
+					*(float*) (*(char**) (face + n) + 0x30) += accum[0];
+					*(float*) (*(char**) (face + n) + 0x34) += accum[1];
+					*(float*) (*(char**) (face + n) + 0x38) += accum[2];
 				}
 			}
 		}
