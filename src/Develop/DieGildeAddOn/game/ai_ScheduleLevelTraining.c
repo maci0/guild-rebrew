@@ -30,7 +30,7 @@ extern char gm_SlotTableKindView[1];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(unsigned int);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
-int gm_MapEntityStatRange(unsigned char);
+int gm_MapEntityStatRange(int);
 int gm_CalcPersonWealth(unsigned short);
 unsigned char gm_GetRangeStatId(int, int);
 void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
