@@ -4,6 +4,8 @@ int msx_FindSampleHandleIndex(int sample_handle);
 
 /* ADDRESS: GOLDTL 0x0042a850 */
 /* ADDRESS: GOLDDETL 0x00425050 */
+/* ADDRESS: GOLD 0x0042bd60 */
+/* ADDRESS: GOLDDE 0x0042bd60 */
 int msx_ResumeSample(int sample_handle)
 {
 	int resume_result = 0;

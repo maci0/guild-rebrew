@@ -10,6 +10,8 @@ int sprintf(char*, const char*, ...);
 void d3_TraverseSceneObjects(int, int, int, void (*)(void));
 
 /* ADDRESS: GOLDDETL 0x004fb840 */
+/* ADDRESS: GOLD 0x0050d6d0 */
+/* ADDRESS: GOLDDE 0x0050d6d0 */
 char d3_LoadCityScene(const char* name)
 {
 	char path[256];

@@ -9,6 +9,8 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00514d30 */
 /* ADDRESS: GOLDDETL 0x004ff7a0 */
+/* ADDRESS: GOLD 0x005115e0 */
+/* ADDRESS: GOLDDE 0x005115b0 */
 char d3_CollectFackelObjects(char* name, FACKEL_LIST* list)
 {
 	if (strstr(name, "ub_FACKEL_") != 0) {
