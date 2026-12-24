@@ -99,6 +99,26 @@ void ch_EnsureCharacterMeshes(char* character)
 	(void) character;
 }
 
+int ch_LeaveLowPolyUnchanged(char* e)
+{
+	(void) e;
+	return 0;
+}
+
+int d2_NoopTargetPickerCallback(void)
+{
+	return 0;
+}
+
+void d3_InflateObjectTree(int a)
+{
+	(void) a;
+}
+
+void gm_RunRoundPostActionsNoop(void)
+{
+}
+
 void d2_WindowScrollChangedNoop(int index)
 {
 	(void) index;
@@ -150,10 +170,6 @@ int __cdecl am_StartBuyObjektAP(void)
 	return 0;
 }
 
-void __cdecl ch_LeaveLowPolyUnchanged(char* e)
-{
-}
-
 void __cdecl cut_NoopTobyCutsceneStep(void)
 {
 }
@@ -165,20 +181,6 @@ int __cdecl d2_AppendShapeToBank(void* shape, void* bank)
 
 void __cdecl d2_LoadingScreenTimerCallback(void)
 {
-}
-
-void __cdecl d2_NoopTargetPickerCallback(void)
-{
-}
-
-int __cdecl d2_ReleaseQuadVertexBufferThunk(void)
-{
-	return 0;
-}
-
-int __cdecl d3_InflateObjectTree(int a)
-{
-	return 0;
 }
 
 void __cdecl d3_ShutdownFinalNoop(void)
@@ -209,11 +211,6 @@ int __cdecl evt_PrintStub(void)
 
 void __cdecl gm_PlayerActionCleanupNoop(unsigned short* a)
 {
-}
-
-int __cdecl gm_RunRoundPostActionsNoop(void)
-{
-	return 0;
 }
 
 void __cdecl gm_SessionInitNoop(void)

@@ -12,6 +12,11 @@
 #endif
 /* clang-format on */
 
+#if defined(REBREW_GOLDDETL)
+/* The linker folded the two equal functions of the German T&L client into this one. */
+#define d2_ReleaseQuadVertexBufferThunk d2_DestroyQuadVertexBuffer
+#endif
+
 #if defined(REBREW_GOLD)
 extern unsigned char main_WindowActivated;
 extern int main_WindowMinimized;

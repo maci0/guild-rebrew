@@ -1041,7 +1041,6 @@ main_RunGameLoop.c.obj : error LNK2001: unresolved external symbol _main_Network
 main_RunGameLoop.c.obj : error LNK2001: unresolved external symbol _nt_LocalSessionInfo
 main_RunGameLoop.c.obj : error LNK2001: unresolved external symbol _nt_ServerDllHandle
 main_SampleFrameCounter.c.obj : error LNK2001: unresolved external symbol _main_FrameRate
-main_WindowProc.c.obj : error LNK2001: unresolved external symbol _d2_ReleaseQuadVertexBufferThunk
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroupItems
 d2_RunTradeInventoryPanel.c.obj : error LNK2001: unresolved external symbol _d2_StockUiSlots
 d2_RunEquipmentDialog.c.obj : error LNK2001: unresolved external symbol _d2_TradeCartUiSlots
