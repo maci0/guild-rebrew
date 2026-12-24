@@ -1945,9 +1945,6 @@ VAR _txt_TextBankBuffers, 0x14420e8
 VAR _txt_LabelDepths, 0x1445a80
 VAR _g_14a5310, 0x144a270
 VAR _txt_SellBuildingConfirmMsg, 0x1450198
-VAR _g_14abbb0, 0x1450b10
-VAR _txt_FireWorkerConfirmMsg, 0x1450b58
-VAR _txt_NoEntityName, 0x1450b88
 VAR _txt_LabelEntryIndices, 0x145c2a0
 VAR _evt_GfxScriptStack, 0x146e2a0
 VAR _evt_NormalizeDebugOffsets, 0x146e320

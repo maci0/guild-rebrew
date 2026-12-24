@@ -1771,9 +1771,6 @@ d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _tp_d3_Sce
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _d2_NetLobbySelectedPlayerId
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _lb_LobbyPlayerList
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _d2_NetLobbyPlayerProfile
-d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _g_14abbb0
-d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _txt_FireWorkerConfirmMsg
-d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _txt_NoEntityName
 d2_RunProdSettingsDialog.c.obj : error LNK2001: unresolved external symbol _d2_ProdSettingsFocusMode
 d2_RunRoundSummaryDialog.c.obj : error LNK2001: unresolved external symbol _d2_RoundSummaryPendingFlag
 d2_RunRoutingSettingsDialog.c.obj : error LNK2001: unresolved external symbol _d2_ActiveRouteListHead
@@ -2365,7 +2362,6 @@ d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_CapsMaxTextureHeig
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_CapsMinTextureWidth
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_CapsMaxTextureWidth
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _g_633432
-d3_d3d.c.obj : error LNK2001: unresolved external symbol _g_5f9448
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _g_63342e
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _g_fe79a0
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_FogCutoffZ

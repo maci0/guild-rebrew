@@ -166,7 +166,6 @@ VAR _main_IniLanguage, 0x5f8ad0
 VAR _vfs_GzipMagic1f, 0x5f9004
 VAR _vfs_GzipMagic8b, 0x5f9008
 VAR _d3_AnimCacheBudget, 0x5f927c
-VAR _g_5f9448, 0x5f9448
 VAR _g_5fb5b0, 0x5fb5b0
 VAR _d3_DefaultRenderStateFlags, 0x5fb5b4
 VAR _d3e_EventHandlerResolver, 0x5fb920
@@ -2225,9 +2224,6 @@ VAR _txt_LabelDepths, 0x14359c0
 VAR _g_14a5310, 0x143a1b0
 VAR _txt_TextEntries, 0x143a1c0
 VAR _g_14400d8, 0x14400d8
-VAR _g_14abbb0, 0x1440a50
-VAR _txt_FireWorkerConfirmMsg, 0x1440a98
-VAR _txt_NoEntityName, 0x1440ac8
 VAR _txt_LabelEntryIndices, 0x144c1e0
 VAR _evt_GfxScriptStack, 0x145e1e0
 VAR _evt_Keywords, 0x1460260
