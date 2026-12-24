@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -7,9 +8,9 @@
 #include "Develop/Units/d2.v1/d2_route_state.h"
 extern int d2_CityScrollMapDragEnabled;
 extern char* d2_SelectedRoutePointObj;
+#include <stdio.h>
 #include <string.h>
 extern int* d2_RouteMapBackup;
-extern int d2_RadioGroupItems[1];
 
 void rt_FreeRoutePoints(void*);
 void d2_AddRoutePointMarker(void*, void*, void*, void*);
@@ -41,43 +42,11 @@ void d2_DestroyMapDialog(int*);
 #else
 #define ADDR_102CBC8 ((int) d2_RadioGroupItems)
 #endif
-/* ADDRESS: GOLD 0x004bdaa0 */
-/* ADDRESS: GOLDTL 0x004be340 */
-/* ADDRESS: GOLDDETL 0x004abec0 */
-/* ADDRESS: GOLDDE 0x004bdaa0 */
-int rt_CountRoutePoints(char* head)
-{
-	ROUTING_NODE* point = (ROUTING_NODE*) head;
-	int count;
-
-	count = 0;
-	while (point != 0) {
-		point = point->next;
-		count++;
-	}
-	return count;
-}
-
-/* ADDRESS: GOLD 0x004be930 */
-/* ADDRESS: GOLDTL 0x004bf1a0 */
-/* ADDRESS: GOLDDETL 0x004acd20 */
-/* ADDRESS: GOLDDE 0x004be930 */
-void d2_ResetElementTriple(char* obj)
-{
-	*(int*) obj = -1;
-	*(int*) (obj + 4) = -1;
-	*(int*) (obj + 8) = -1;
-}
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_radio_slot.h"
-#include "Develop/Units/d2.v1/d2_route_state.h"
 #include "Develop/Units/vfs/txt_text_entries.h" /* NOLINT(readability-duplicate-include): MSVC needs the text table declaration. */
 #ifdef REBREW_GOLD
 #define BUILDING_PROTOTYPE_ENTITY_CHAR
 #endif
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 
 /* Inferred text-resource roles; indices agree in all three clients. */
 enum {
@@ -99,8 +68,9 @@ void d2_CreateButtonRow(int, int, int*, int, ...);
 char* gm_QueryEntities(int, int, int, ...);
 int gm_GetStorageSlotCapacity(int, int);
 void d2_SetElementValue(int, ...);
-int d2_CreateRouteWareSlot(unsigned short*, int, int, int, int, int, int, int*);
-void d2_DestroyElementTriple(int*);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
+int d2_AddWindowField(int, int, int, int, int);
+void d2_SetElementFont(int, int);
 int m_UnlinkAndFreeNode(char*);
 void d2_BuildRadioGroupFromSlots(void);
 int d2_RunChooseRoutingGoodDialog(char*, int);
@@ -124,6 +94,116 @@ unsigned int d2_ChooseRoutingGood(char*, int, unsigned int);
 #define POINT_FIELD(index, field, offset) (((D2_CONTROL_TL*) d2_Controls)[index].field)
 #define POINT_WIDTH(index) (((D2_CONTROL_TL*) d2_Controls)[index].width)
 #endif
+#ifdef REBREW_GOLD
+/* Copy of the city map preview, restored when the editor closes. */
+#define ROUTE_MAP_BACKUP (d2_RouteMapBackup)
+extern int* d2_CityMapPreviewSurface;
+int* d2_CloneSurface(int* surface);
+void d2_ReleaseSurface(int* surface);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int* src, int dst_x, int dst_y, int* dst);
+void d2_UpdateActiveSlotImages(void);
+void d2_DestroyControlPanel(void* dialog);
+#endif
+
+/*
+ * Trade route functions in native address order. d2_CreateRouteWareSlot and d2_DestroyElementTriple
+ * stand above d2_EditRoutePointDialog because MSVC 6 then knows that they do not keep the address
+ * of its element arrays.
+ *
+ * The position of one register reload in d2_EditRoutePointDialog (GOLDTL 0x004bf800) depends on the
+ * number of names declared above it, modulo 64.
+ */
+
+/* ADDRESS: GOLD 0x004bdaa0 */
+/* ADDRESS: GOLDTL 0x004be340 */
+/* ADDRESS: GOLDDETL 0x004abec0 */
+/* ADDRESS: GOLDDE 0x004bdaa0 */
+int rt_CountRoutePoints(char* head)
+{
+	ROUTING_NODE* point = (ROUTING_NODE*) head;
+	int count;
+
+	count = 0;
+	while (point != 0) {
+		point = point->next;
+		count++;
+	}
+	return count;
+}
+
+/* ADDRESS: GOLDTL 0x004bf000 */
+/* ADDRESS: GOLDDETL 0x004acb80 */
+/* ADDRESS: GOLDDE 0x004be790 */
+int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, int y, int layer, int* out)
+{
+	int tbl[3][3] = {{0x51, 0, 0}, {0x30, 0x71, 0}, {0x11, 0x52, 0x93}};
+	int k;
+	int r;
+	int id;
+	int px;
+	int py;
+
+	k = gm_GetStorageSlotCapacity(a2, a3);
+	px = tbl[*a1 - 0x134][col] + x + 0x6e;
+	py = y + 0x22;
+	r = d2_AddWindowValueGauge(px - 8, py - 5, 0x2f, 0, k, 0x6a, 0x2d, layer);
+	id = d2_AddWindowField(px, py, a3 + 0xdf, 0x8a, layer);
+	d2_SetElementFont(id, 0x54);
+	out[0] = -1;
+	out[1] = id;
+	out[2] = r;
+#if defined(REBREW_GOLD)
+	((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0 = 0x22;
+	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1cc = 4;
+	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1d0 = 0xf;
+	sprintf(
+		((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc),
+		"%s",
+		((char**) &txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]
+	);
+#else
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)) = 0x22;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1dc)) = 4;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1e0)) = 0xf;
+	sprintf(
+		((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc),
+		"%s",
+		((char**) &txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]
+	);
+#endif
+	return id;
+}
+
+/* ADDRESS: GOLDTL 0x004bf150 */
+/* ADDRESS: GOLDDETL 0x004accd0 */
+/* ADDRESS: GOLDDE 0x004be8e0 */
+void d2_DestroyElementTriple(int* p)
+{
+	if (p[0] != -1) {
+		d2_DestroyElement(p[0]);
+	}
+	if (p[1] != -1) {
+		d2_DestroyElement(p[1]);
+	}
+	if (p[2] != -1) {
+		d2_DestroyElement(p[2]);
+	}
+	p[0] = -1;
+	p[1] = -1;
+	p[2] = -1;
+}
+
+/* ADDRESS: GOLD 0x004be930 */
+/* ADDRESS: GOLDTL 0x004bf1a0 */
+/* ADDRESS: GOLDDETL 0x004acd20 */
+/* ADDRESS: GOLDDE 0x004be930 */
+void d2_ResetElementTriple(char* obj)
+{
+	*(int*) obj = -1;
+	*(int*) (obj + 4) = -1;
+	*(int*) (obj + 8) = -1;
+}
+
 /* ADDRESS: GOLDTL 0x004bf1b0 */
 /* ADDRESS: GOLDDETL 0x004acd30 */
 /* ADDRESS: GOLDDE 0x004be940 */
@@ -136,7 +216,6 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	int nodeA[3][3];
 	int nodeB[3][3];
 	int ids[8];
-	int currentId;
 	int* selected_ware_id;
 	int* node;
 	char* rec;
@@ -229,8 +308,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 				d2_SetElementEnabled(selB, 1);
 			}
 			for (i = 0; i < 3; i++) {
-				n = nodeA[i][1];
-				if (n == -1 && route_point->upper_ware_slots.slots[i].ware_id != 0) {
+				if (nodeA[i][1] == -1 && route_point->upper_ware_slots.slots[i].ware_id != 0) {
 					d2_CreateRouteWareSlot(
 						(unsigned short*) rec,
 						(int) item,
@@ -241,19 +319,21 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 						first,
 						&nodeA[i][0]
 					);
-					k = route_point->upper_ware_slots.slots[i].quantity < 1
+					d2_SetElementValue(
+						nodeA[i][1],
+						1,
+						value,
+						route_point->upper_ware_slots.slots[i].quantity < 1
 							? 1
-							: route_point->upper_ware_slots.slots[i].quantity;
-					n = nodeA[i][1];
-					d2_SetElementValue(n, 1, value, k);
+							: route_point->upper_ware_slots.slots[i].quantity
+					);
 				}
 				if (nodeA[i][2] != -1) {
-					d2_SetElementValue(nodeA[i][2], 0, value, d2_GetControlValue(n));
+					d2_SetElementValue(nodeA[i][2], 0, value, d2_GetControlValue(nodeA[i][1]));
 				}
 			}
 			for (i = 0; i < 3; i++) {
-				n = nodeB[i][1];
-				if (n == -1 && route_point->lower_ware_slots.slots[i].ware_id != 0) {
+				if (nodeB[i][1] == -1 && route_point->lower_ware_slots.slots[i].ware_id != 0) {
 					d2_CreateRouteWareSlot(
 						(unsigned short*) rec,
 						(int) item,
@@ -264,28 +344,30 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 						first,
 						&nodeB[i][0]
 					);
-					k = route_point->lower_ware_slots.slots[i].quantity < 1
+					d2_SetElementValue(
+						nodeB[i][1],
+						1,
+						value,
+						route_point->lower_ware_slots.slots[i].quantity < 1
 							? 1
-							: route_point->lower_ware_slots.slots[i].quantity;
-					n = nodeB[i][1];
-					d2_SetElementValue(n, 1, value, k);
+							: route_point->lower_ware_slots.slots[i].quantity
+					);
 				}
 				if (nodeB[i][2] != -1) {
-					d2_SetElementValue(nodeB[i][2], 0, value, d2_GetControlValue(n));
+					d2_SetElementValue(nodeB[i][2], 0, value, d2_GetControlValue(nodeB[i][1]));
 				}
 			}
 			if (d2_DialogButtonAction != -1) {
 				kind = 0;
-				currentId = d2_CurrentElementId;
 				for (i = 0; i < 3; i++) {
-					if (icons[i] != -1 && icons[i] == currentId) {
+					if (icons[i] != -1 && icons[i] == d2_CurrentElementId) {
 						selected_ware_id = &route_point->upper_ware_slots.slots[i].ware_id;
 						node = &nodeA[i][0];
 						kind = 1;
 					}
 				}
 				for (i = 0; i < 3; i++) {
-					if (labels[i] != -1 && labels[i] == currentId) {
+					if (labels[i] != -1 && labels[i] == d2_CurrentElementId) {
 						selected_ware_id = &route_point->lower_ware_slots.slots[i].ware_id;
 						node = &nodeB[i][0];
 						kind = 2;
@@ -357,17 +439,6 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	POINT_VISIBILITY(ui_context[0], 1);
 }
 unsigned char _dpad_772908[1032];
-
-#ifdef REBREW_GOLD
-/* Copy of the city map preview, restored when the editor closes. */
-#define ROUTE_MAP_BACKUP (d2_RouteMapBackup)
-extern int* d2_CityMapPreviewSurface;
-int* d2_CloneSurface(int* surface);
-void d2_ReleaseSurface(int* surface);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int* src, int dst_x, int dst_y, int* dst);
-void d2_UpdateActiveSlotImages(void);
-void d2_DestroyControlPanel(void* dialog);
-#endif
 
 /* ADDRESS: GOLDTL 0x004bfe00 */
 /* ADDRESS: GOLD 0x004bf5b0 */
