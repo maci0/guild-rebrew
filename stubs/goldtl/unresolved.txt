@@ -8986,11 +8986,6 @@ server.c.obj : error LNK2001: unresolved external symbol _s_WSAENOTCONN
 server.c.obj : error LNK2001: unresolved external symbol _s_WSAEFAULT
 server.c.obj : error LNK2001: unresolved external symbol _s_WSAENETDOWN
 server.c.obj : error LNK2001: unresolved external symbol _s_WSANOTINITIALISED
-aemter.c.obj : error LNK2001: unresolved external symbol _g_office_slots
-aemter.c.obj : error LNK2001: unresolved external symbol _amt_OfficeSlots
-amt_CalcTotalOfficeSalaries.c.obj : error LNK2001: unresolved external symbol _amt_OfficeSlots
-amt_TriggerOfficeActionByType.c.obj : error LNK2001: unresolved external symbol _amt_OfficeSlots
-aemter.c.obj : error LNK2001: unresolved external symbol _amt_RoleCountsByLevel
 d3_ReleaseSlot170.c.obj : error LNK2001: unresolved external symbol _gm_CannonTowers
 gm_FindSlot170Entry.c.obj : error LNK2001: unresolved external symbol _gm_CannonTowers
 gm_PruneInvalidEntitySlots.c.obj : error LNK2001: unresolved external symbol _gm_CannonTowers

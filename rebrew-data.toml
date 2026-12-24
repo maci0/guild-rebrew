@@ -422,12 +422,12 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005eb7b8"]
 section = ".rdata"
 name = "flt_0_4"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
 storage_kind = "literal"
 type = "float"
 size = 4
-status = "DRIFT"
+link_symbol = "__real@3ecccccd"
 
 ["GOLD.0x005eb7b8".verification]
 status = "DRIFT"
@@ -461,10 +461,11 @@ name = "flt_0_01"
 kind = "GLOBAL"
 type = "float"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
 size = 4
-status = "DISPLACED"
+storage_kind = "literal"
+link_symbol = "__real@3c23d70a"
 
 ["GOLD.0x005eb7f0".verification]
 status = "DISPLACED"
@@ -736,10 +737,11 @@ name = "dbl_5_0"
 kind = "GLOBAL"
 type = "double"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
 size = 8
-status = "DISPLACED"
+storage_kind = "literal"
+link_symbol = "__real@4014000000000000"
 
 ["GOLD.0x005edbe0".verification]
 status = "DISPLACED"
@@ -1914,7 +1916,7 @@ built_va = "0x5e67d0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0060ec70"]
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_OfficeAffinityMatrix"
 kind = "GLOBAL"
 type = "float[7][7]"
@@ -1923,9 +1925,8 @@ section = ".data"
 storage_kind = "object"
 link_symbol = "_amt_OfficeAffinityMatrix"
 note = "Inferred legacy declaration label and shared link spelling. Complete initializer span equals the existing server aemter.c table and native query operands agree. Declaration-only client view: no additional allocation, client owner/backing and linked verdict remain unverified. Rank reads use the low byte at template+8. Reviewed name ledger GOLDTL.0x0068d9a0: issue 7 (it-was-working-yesterday), tag S: 7x7 f32 office bonus matrix by tiers; data/body: rebrew-data.toml alias link_symbol _amt_OfficeAffinityMatrix matching aemter.c:312 and server.c:2419 amt_GetOfficeAffinity."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
 
 ["GOLD.0x0060ec70".verification]
 status = "DISPLACED"
@@ -1958,14 +1959,17 @@ built_va = "0x5bd1d0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0060f188"]
-file = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "str_fmt_s_dollar_A"
 kind = "GLOBAL"
 type = "char[5]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T05:54:11+00:00"
+updated_at = "2026-12-24T23:36:51+00:00"
 size = 5
+moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
+storage_kind = "literal"
+link_symbol = "??_C@_04IKNJ@?$CFs$A?$AA@"
 
 ["GOLD.0x0060f188".verification]
 status = "DISPLACED"
@@ -3973,14 +3977,13 @@ file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_OfficeSlots"
 kind = "GLOBAL"
 type = "Rec18_68da68[42]"
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 link_symbol = "_g_office_slots"
 note = "Existing declaration-only client slot-table view. Native query operands independently bind the shared _g_office_slots spelling; complete backing allocation and client storage owner are not established by the 42-row declaration. No replacement storage or linked verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
 size = 1008
-status = "DISPLACED"
 
 ["GOLD.0x00925120".verification]
 status = "DISPLACED"
@@ -5379,8 +5382,10 @@ kind = "GLOBAL"
 type = "float"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
 size = 4
+storage_kind = "literal"
+link_symbol = "__real@3c23d70a"
 
 ["GOLDTL.0x00662910".verification]
 status = "DISPLACED"
@@ -5610,8 +5615,10 @@ kind = "GLOBAL"
 type = "double"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
 size = 8
+storage_kind = "literal"
+link_symbol = "__real@4014000000000000"
 
 ["GOLDTL.0x00664e78".verification]
 status = "DISPLACED"
@@ -6498,7 +6505,7 @@ built_va = "0x6a74c0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068d9a0"]
-file = "src/Develop/DieGildeAddOnServer/server.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_OfficeAffinityMatrix"
 kind = "GLOBAL"
 type = "float[7][7]"
@@ -6507,8 +6514,8 @@ section = ".data"
 storage_kind = "object"
 link_symbol = "_amt_OfficeAffinityMatrix"
 note = "Inferred legacy declaration label and shared link spelling. Complete initializer span equals the existing server aemter.c table and native query operands agree. Declaration-only client view: no additional allocation, client owner/backing and linked verdict remain unverified. Rank reads use the low byte at template+8."
-updated_by = "rename"
-updated_at = "2026-12-15T17:01:39+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:56+00:00"
 
 ["GOLDTL.0x0068d9a0".verification]
 status = "DISPLACED"
@@ -6519,14 +6526,17 @@ built_va = "0xc9a400"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068deb8"]
-file = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "str_fmt_s_dollar_A"
 kind = "GLOBAL"
 type = "char[5]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T05:55:31+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
 size = 5
+moved_from = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
+storage_kind = "literal"
+link_symbol = "??_C@_04IKNJ@?$CFs$A?$AA@"
 
 ["GOLDTL.0x0068deb8".verification]
 status = "DISPLACED"
@@ -6924,7 +6934,7 @@ kind = "STRING"
 type = "char[1]"
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:35:41+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
 storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL) passed as dummy name; native push operand proved; extent 1, no separate allocation claimed."
@@ -8348,12 +8358,12 @@ file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_OfficeSlots"
 kind = "GLOBAL"
 type = "Rec18_68da68[42]"
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 link_symbol = "_g_office_slots"
 note = "Existing declaration-only client slot-table view. Native query operands independently bind the shared _g_office_slots spelling; complete backing allocation and client storage owner are not established by the 42-row declaration. No replacement storage or linked verdict."
 updated_by = "data"
-updated_at = "2026-12-19T03:09:10+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
 size = 1008
 
 ["GOLDTL.0x009a9220".verification]
@@ -11357,16 +11367,16 @@ placement_method = "section-relative-span"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10025340"]
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_OfficeFavorAdjustmentsByStat"
 kind = "GLOBAL"
 type = "const struct OfficeFavorRow[15]"
 size = 600
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
 note = "Fifteen rows keyed by the actor's mapped stat. Native client office favor functions index the nine values by target office group."
-status = "EXACT"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVER.0x10025340".verification]
 status = "EXACT"
@@ -11377,16 +11387,16 @@ placement_method = "link-symbol"
 writer = "verify"
 
 ["SERVER.0x10025598"]
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_OfficeFavorStatRowCount"
 kind = "GLOBAL"
 type = "const int"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
 note = "Native office favor lookup bound for the stat-keyed table."
-status = "EXACT"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVER.0x10025598".verification]
 status = "EXACT"
@@ -11418,16 +11428,16 @@ placement_method = "section-relative-span"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x100255a0"]
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_OfficeFavorAdjustmentsByTitle"
 kind = "GLOBAL"
 type = "const struct OfficeFavorRow[5]"
 size = 200
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
 note = "Five rows keyed by title code. Native client office favor functions index the nine values by target office group."
-status = "EXACT"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVER.0x100255a0".verification]
 status = "EXACT"
@@ -11438,16 +11448,16 @@ placement_method = "link-symbol"
 writer = "verify"
 
 ["SERVER.0x10025668"]
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_OfficeFavorTitleRowCount"
 kind = "GLOBAL"
 type = "const int"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
 note = "Native office favor lookup bound for the title-keyed table."
-status = "EXACT"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVER.0x10025668".verification]
 status = "EXACT"
@@ -11458,16 +11468,16 @@ placement_method = "link-symbol"
 writer = "verify"
 
 ["SERVER.0x1002566c"]
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_OfficePayLawMultipliers"
 kind = "GLOBAL"
 type = "const float[5]"
 size = 20
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
 note = "Five pay multipliers indexed by law 15 in native client office and privilege pay calculations."
-status = "EXACT"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVER.0x1002566c".verification]
 status = "EXACT"
@@ -21762,15 +21772,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x101de5a0"]
 file = "src/bss_layout/bss_late.c"
-name = "g_office_slots"
+name = "amt_OfficeSlots"
 kind = "GLOBAL"
 type = "char[1008]"
 size = 1008
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:06+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x101de5a0".verification]
 writer = "verify"
@@ -23353,7 +23362,7 @@ file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "STRING"
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
 updated_by = "data"
-updated_at = "2026-12-24T23:35:37+00:00"
+updated_at = "2026-12-24T23:36:51+00:00"
 storage_kind = "literal"
 size = 1
 link_symbol = "??_C@_00A@?$AA@"
@@ -24618,7 +24627,7 @@ name = "d3dx_DispatchTableBeforeAsmParse"
 ["GOLDTL.0x006628a0"]
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T23:38:18+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
 type = "float"
 name = "flt_1_0"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
@@ -31672,10 +31681,10 @@ name = "dbl_1_0_alt"
 size = 8
 type = "double"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
 storage_kind = "literal"
-status = "DISPLACED"
+link_symbol = "__real@3ff0000000000000"
 
 ["GOLD.0x005eb8a8".verification]
 status = "DISPLACED"
@@ -32998,7 +33007,7 @@ type = "float"
 section = ".rdata"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-24T23:38:36+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
 storage_kind = "literal"
 link_symbol = "__real@3f800000"
 
@@ -33050,7 +33059,7 @@ storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
 updated_by = "data"
-updated_at = "2026-12-24T23:35:43+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
 link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDETL.0x00615c70"]
@@ -33166,8 +33175,9 @@ size = 8
 type = "double"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T15:59:30+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
 storage_kind = "literal"
+link_symbol = "__real@3ff0000000000000"
 
 ["GOLDDETL.0x00615830"]
 kind = "GLOBAL"
@@ -33176,7 +33186,9 @@ type = "float"
 section = ".rdata"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3c23d70a"
 
 ["GOLDDETL.0x0065ef40"]
 kind = "GLOBAL"
@@ -34882,7 +34894,8 @@ type = "float"
 section = ".rdata"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-08T15:59:30+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+link_symbol = "__real@3e99999a"
 
 ["GOLDDETL.0x0071b93c"]
 kind = "GLOBAL"
@@ -35127,7 +35140,9 @@ type = "double"
 section = ".rdata"
 size = 8
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4014000000000000"
 
 ["GOLDDETL.0x0062baec"]
 kind = "GLOBAL"
@@ -35796,10 +35811,12 @@ updated_at = "2026-12-19T05:56:46+00:00"
 kind = "GLOBAL"
 name = "amt_OfficeSlots"
 type = "Rec18_68da68[42]"
-section = ".data"
+section = ".bss"
 size = 1008
 updated_by = "data"
-updated_at = "2026-12-08T01:15:58+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 
 ["GOLDDETL.0x00637edc"]
 kind = "STRING"
@@ -35815,7 +35832,9 @@ type = "char[5]"
 section = ".data"
 size = 5
 updated_by = "data"
-updated_at = "2026-12-19T05:56:49+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04IKNJ@?$CFs$A?$AA@"
 
 ["GOLDDETL.0x0071c2b0"]
 kind = "GLOBAL"
@@ -36924,7 +36943,9 @@ name = "flt_10_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "literal"
+link_symbol = "__real@41200000"
 
 ["GOLDTL.0x006797b4"]
 type = "char[12]"
@@ -38688,7 +38709,9 @@ name = "str_amt_calc_zuenfte_could_not_find_a_free_place"
 size = 51
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:22+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DD@EKKC@amt_calc_zuenfte?$CI?$CJ?3?5could?5not?5fi@"
 
 ["GOLDTL.0x006a1f38"]
 type = "char[4]"
@@ -39805,7 +39828,9 @@ name = "str_Amtsbewerbung"
 size = 14
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@IFPP@Amtsbewerbung?$AA@"
 
 ["GOLDTL.0x006750e8"]
 type = "char[3]"
@@ -40889,8 +40914,9 @@ name = "str_sgebaeude_s_ogr"
 size = 19
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T15:57:48+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
 storage_kind = "literal"
+link_symbol = "??_C@_0BD@JCNA@?$CFsgebaeude?1?$CK?$CFs?4ogr?$AA@"
 
 ["GOLDTL.0x006a2288"]
 type = "char[10]"
@@ -42856,8 +42882,9 @@ name = "str_gb_prefix"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T15:57:48+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
 storage_kind = "literal"
+link_symbol = "??_C@_03CGFB@gb_?$AA@"
 
 ["GOLDTL.0x0067d530"]
 type = "char[3]"
@@ -46407,9 +46434,10 @@ type = "float"
 name = "flt_10_0"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
+storage_kind = "literal"
+link_symbol = "__real@41200000"
 
 ["GOLD.0x005ebb68".verification]
 status = "DISPLACED"
@@ -48428,9 +48456,10 @@ type = "char[51]"
 name = "str_amt_calc_zuenfte_could_not_find_a_free_place"
 size = 51
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DD@EKKC@amt_calc_zuenfte?$CI?$CJ?3?5could?5not?5fi@"
 
 ["GOLD.0x0060f0fc".verification]
 status = "DRIFT"
@@ -49618,9 +49647,10 @@ type = "char[14]"
 name = "str_Amtsbewerbung"
 size = 14
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@IFPP@Amtsbewerbung?$AA@"
 
 ["GOLD.0x0060028c".verification]
 status = "DISPLACED"
@@ -50792,10 +50822,10 @@ type = "char[19]"
 name = "str_sgebaeude_s_ogr"
 size = 19
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
 storage_kind = "literal"
-status = "DISPLACED"
+link_symbol = "??_C@_0BD@JCNA@?$CFsgebaeude?1?$CK?$CFs?4ogr?$AA@"
 
 ["GOLD.0x00600444".verification]
 status = "DISPLACED"
@@ -53376,10 +53406,10 @@ type = "char[4]"
 name = "str_gb_prefix"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
 storage_kind = "literal"
-status = "DISPLACED"
+link_symbol = "??_C@_03CGFB@gb_?$AA@"
 
 ["GOLD.0x005f8b10".verification]
 status = "DISPLACED"
@@ -57705,7 +57735,9 @@ name = "flt_10_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "__real@41200000"
 
 ["GOLDDETL.0x006244bc"]
 type = "char[12]"
@@ -59295,7 +59327,9 @@ name = "str_amt_calc_zuenfte_could_not_find_a_free_place"
 size = 51
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:43+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DD@EKKC@amt_calc_zuenfte?$CI?$CJ?3?5could?5not?5fi@"
 
 ["GOLDDETL.0x0064c484"]
 type = "char[4]"
@@ -60276,7 +60310,9 @@ name = "str_Amtsbewerbung"
 size = 14
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@IFPP@Amtsbewerbung?$AA@"
 
 ["GOLDDETL.0x00620094"]
 type = "char[3]"
@@ -61329,8 +61365,9 @@ name = "str_sgebaeude_s_ogr"
 size = 19
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T15:58:45+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
 storage_kind = "literal"
+link_symbol = "??_C@_0BD@JCNA@?$CFsgebaeude?1?$CK?$CFs?4ogr?$AA@"
 
 ["GOLDDETL.0x0064c7d4"]
 type = "char[10]"
@@ -63066,8 +63103,9 @@ name = "str_gb_prefix"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T15:58:45+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
 storage_kind = "literal"
+link_symbol = "??_C@_03CGFB@gb_?$AA@"
 
 ["GOLDDETL.0x00627d38"]
 type = "char[3]"
@@ -66633,9 +66671,10 @@ type = "const double"
 name = "dbl_0_2"
 size = 8
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3fc999999999999a"
 
 ["GOLD.0x005eb7d0".verification]
 status = "DRIFT"
@@ -66715,9 +66754,10 @@ type = "const float"
 name = "flt_15_0_alt"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
+storage_kind = "literal"
+link_symbol = "__real@41700000"
 
 ["GOLD.0x005eb818".verification]
 status = "DISPLACED"
@@ -66860,9 +66900,10 @@ type = "const float"
 name = "flt_0_75"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3f400000"
 
 ["GOLD.0x005eb94c".verification]
 status = "DISPLACED"
@@ -67468,9 +67509,10 @@ type = "const float"
 name = "flt_1_2_2"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3f99999a"
 
 ["GOLD.0x005ecf10".verification]
 status = "DRIFT"
@@ -67851,11 +67893,12 @@ type = "const float[5]"
 name = "amt_OfficePayLawMultipliers"
 size = 20
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
 storage_kind = "object"
 note = "Five native multipliers indexed by law 15 in office and privilege pay. Bytes match both servers. The English link uses a comparison scaffold."
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLD.0x005edfbc".verification]
 status = "DISPLACED"
@@ -71803,9 +71846,10 @@ type = "char[52]"
 name = "str_amt_fio_LoadAemter_count_read_is_i_expected"
 size = 52
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:51+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DE@PDBL@amt_fio_LoadAemter?$CI?$CJ?3?5count?5read@"
 
 ["GOLD.0x0060f154".verification]
 status = "DRIFT"
@@ -87827,8 +87871,9 @@ name = "flt_0_4"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T10:44:51+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
 storage_kind = "literal"
+link_symbol = "__real@3ecccccd"
 
 ["GOLDTL.0x006628dc"]
 type = "const float"
@@ -87844,7 +87889,9 @@ name = "dbl_0_2"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3fc999999999999a"
 
 ["GOLDTL.0x00662918"]
 type = "const float"
@@ -87885,7 +87932,9 @@ name = "flt_15_0_alt"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "literal"
+link_symbol = "__real@41700000"
 
 ["GOLDTL.0x00662948"]
 type = "const float"
@@ -87957,7 +88006,9 @@ name = "flt_0_75"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3f400000"
 
 ["GOLDTL.0x00662a70"]
 type = "float"
@@ -88335,7 +88386,9 @@ name = "flt_1_2_2"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3f99999a"
 
 ["GOLDTL.0x0066430c"]
 type = "float"
@@ -88599,11 +88652,12 @@ type = "const float[5]"
 name = "amt_OfficePayLawMultipliers"
 size = 20
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
 storage_kind = "object"
 note = "Five native multipliers indexed by law 15 in office and privilege pay. Bytes match both servers. The English link uses a comparison scaffold."
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDTL.0x00665280"]
 type = "const float"
@@ -91217,7 +91271,9 @@ name = "str_amt_fio_LoadAemter_count_read_is_i_expected"
 size = 52
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:51+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DE@PDBL@amt_fio_LoadAemter?$CI?$CJ?3?5count?5read@"
 
 ["GOLDTL.0x0068dec0"]
 type = "int[8]"
@@ -98890,9 +98946,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int[10]"
 name = "amt_RoleCountsByLevel"
 size = 40
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 
 ["GOLDTL.0x009afde0"]
 type = "void *"
@@ -100871,8 +100929,9 @@ name = "flt_0_4"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T10:45:03+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
 storage_kind = "literal"
+link_symbol = "__real@3ecccccd"
 
 ["GOLDDETL.0x006157fc"]
 type = "const float"
@@ -100888,7 +100947,9 @@ name = "dbl_0_2"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3fc999999999999a"
 
 ["GOLDDETL.0x00615838"]
 type = "const float"
@@ -100929,7 +100990,9 @@ name = "flt_15_0_alt"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "__real@41700000"
 
 ["GOLDDETL.0x00615868"]
 type = "const float"
@@ -101001,7 +101064,9 @@ name = "flt_0_75"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3f400000"
 
 ["GOLDDETL.0x00615990"]
 type = "float"
@@ -101359,7 +101424,9 @@ name = "flt_1_2_2"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3f99999a"
 
 ["GOLDDETL.0x006171fc"]
 type = "float"
@@ -101623,11 +101690,12 @@ type = "const float[5]"
 name = "amt_OfficePayLawMultipliers"
 size = 20
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
 storage_kind = "object"
 note = "Five native multipliers indexed by law 15 in office and privilege pay. Bytes match both servers. The English link uses a comparison scaffold."
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDETL.0x00618168"]
 type = "const float"
@@ -104191,7 +104259,9 @@ name = "str_amt_fio_LoadAemter_count_read_is_i_expected"
 size = 52
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:13+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DE@PDBL@amt_fio_LoadAemter?$CI?$CJ?3?5count?5read@"
 
 ["GOLDDETL.0x00638440"]
 type = "int[8]"
@@ -117846,12 +117916,12 @@ type = "const struct OfficeFavorRow[15]"
 name = "amt_OfficeFavorAdjustmentsByStat"
 size = 600
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficeFavorAdjustmentsByStat, 600 B). Fifteen rows keyed by the actor's mapped stat. Native client office favor functions index the nine values by target office group."
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
-status = "EXACT"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVERDE.0x10024368".verification]
 status = "EXACT"
@@ -117867,12 +117937,12 @@ type = "const int"
 name = "amt_OfficeFavorStatRowCount"
 size = 4
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficeFavorStatRowCount, 4 B). Native office favor lookup bound for the stat-keyed table."
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
-status = "EXACT"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVERDE.0x100245c0".verification]
 status = "EXACT"
@@ -117908,12 +117978,12 @@ type = "const struct OfficeFavorRow[5]"
 name = "amt_OfficeFavorAdjustmentsByTitle"
 size = 200
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficeFavorAdjustmentsByTitle, 200 B). Five rows keyed by title code. Native client office favor functions index the nine values by target office group."
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
-status = "EXACT"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVERDE.0x100245c8".verification]
 status = "EXACT"
@@ -117929,12 +117999,12 @@ type = "const int"
 name = "amt_OfficeFavorTitleRowCount"
 size = 4
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficeFavorTitleRowCount, 4 B). Native office favor lookup bound for the title-keyed table."
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
-status = "EXACT"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVERDE.0x10024690".verification]
 status = "EXACT"
@@ -117950,12 +118020,12 @@ type = "const float[5]"
 name = "amt_OfficePayLawMultipliers"
 size = 20
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficePayLawMultipliers, 20 B). Five pay multipliers indexed by law 15 in native client office and privilege pay calculations."
-updated_by = "verify"
-updated_at = "2026-12-15T08:40:15+00:00"
-status = "EXACT"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["SERVERDE.0x10024694".verification]
 status = "EXACT"
@@ -139195,9 +139265,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "15 rows at 40-byte stride. The actor's mapped stat selects a row, and the target office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLD.0x005edc90".verification]
 status = "DRIFT"
@@ -139213,9 +139284,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "15 rows at 40-byte stride. The actor's mapped stat selects a row, and the target office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDETL.0x00617e20"]
 name = "amt_OfficeFavorAdjustmentsByStat"
@@ -139225,9 +139297,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "15 rows at 40-byte stride. The actor's mapped stat selects a row, and the target office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLD.0x005edee8"]
 name = "amt_OfficeFavorStatRowCount"
@@ -139237,9 +139310,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "Value 15. The native favor scan compares its cursor to this address as the exclusive end of the stat table. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLD.0x005edee8".verification]
 status = "DRIFT"
@@ -139255,9 +139329,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "Value 15. The native favor scan compares its cursor to this address as the exclusive end of the stat table. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDETL.0x00618078"]
 name = "amt_OfficeFavorStatRowCount"
@@ -139267,9 +139342,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "Value 15. The native favor scan compares its cursor to this address as the exclusive end of the stat table. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLD.0x005edef0"]
 name = "amt_OfficeFavorAdjustmentsByTitle"
@@ -139279,9 +139355,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "Five rows keyed by target title codes 35 through 39. The actor's office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLD.0x005edef0".verification]
 status = "DRIFT"
@@ -139297,9 +139374,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "Five rows keyed by target title codes 35 through 39. The actor's office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDETL.0x00618080"]
 name = "amt_OfficeFavorAdjustmentsByTitle"
@@ -139309,9 +139387,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "Five rows keyed by target title codes 35 through 39. The actor's office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLD.0x005edfb8"]
 name = "amt_OfficeFavorTitleRowCount"
@@ -139321,9 +139400,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "Value 5. The native favor scan uses this address as the exclusive end of the title table. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLD.0x005edfb8".verification]
 status = "DRIFT"
@@ -139339,9 +139419,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "Value 5. The native favor scan uses this address as the exclusive end of the title table. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDETL.0x00618148"]
 name = "amt_OfficeFavorTitleRowCount"
@@ -139351,9 +139432,10 @@ kind = "DATA"
 section = ".rdata"
 storage_kind = "object"
 note = "Value 5. The native favor scan uses this address as the exclusive end of the title table. Bytes match both server editions. The native client provider has not been established in source."
-updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLD.0x005edfe0"]
 name = "gm_CannonShotParameters"
@@ -142948,7 +143030,8 @@ size = 4
 section = ".rdata"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+link_symbol = "__real@3ecccccd"
 
 ["GOLDDE.0x005eb7bc"]
 name = "flt_rad_to_deg"
@@ -142964,7 +143047,9 @@ type = "const double"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3fc999999999999a"
 
 ["GOLDDE.0x005eb7d8"]
 name = "d3_NegPi"
@@ -142999,7 +143084,9 @@ size = 4
 section = ".rdata"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3c23d70a"
 
 ["GOLDDE.0x005eb7f4"]
 name = "flt_50_0"
@@ -143065,7 +143152,9 @@ type = "const float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "__real@41700000"
 
 ["GOLDDE.0x005eb81c"]
 name = "flt_30_0"
@@ -143182,7 +143271,8 @@ section = ".rdata"
 kind = "GLOBAL"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+link_symbol = "__real@3ff0000000000000"
 
 ["GOLDDE.0x005eb8b0"]
 name = "flt_0_2"
@@ -143301,7 +143391,9 @@ type = "const float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3f400000"
 
 ["GOLDDE.0x005eb950"]
 name = "flt_0_0025"
@@ -143672,7 +143764,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "__real@41200000"
 
 ["GOLDDE.0x005ebb74"]
 name = "d3_UnitAxisVectors"
@@ -143992,7 +144086,9 @@ type = "const float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3f99999a"
 
 ["GOLDDE.0x005ecf14"]
 name = "flt_1_3"
@@ -144178,7 +144274,9 @@ size = 8
 section = ".rdata"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4014000000000000"
 
 ["GOLDDE.0x005edbe8"]
 name = "flt_127_0"
@@ -144259,9 +144357,10 @@ size = 600
 section = ".rdata"
 kind = "DATA"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDE.0x005edee8"]
 name = "amt_OfficeFavorStatRowCount"
@@ -144270,9 +144369,10 @@ size = 4
 section = ".rdata"
 kind = "DATA"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDE.0x005edef0"]
 name = "amt_OfficeFavorAdjustmentsByTitle"
@@ -144281,9 +144381,10 @@ size = 200
 section = ".rdata"
 kind = "DATA"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDE.0x005edfb8"]
 name = "amt_OfficeFavorTitleRowCount"
@@ -144292,9 +144393,10 @@ size = 4
 section = ".rdata"
 kind = "DATA"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDE.0x005edfbc"]
 name = "amt_OfficePayLawMultipliers"
@@ -144302,9 +144404,10 @@ type = "const float[5]"
 size = 20
 section = ".rdata"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:36:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+moved_from = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 
 ["GOLDDE.0x005edfd8"]
 name = "flt_neg_14400_0"
@@ -146792,7 +146895,8 @@ size = 4
 section = ".data"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+link_symbol = "??_C@_03CGFB@gb_?$AA@"
 
 ["GOLDDE.0x005f8b38"]
 name = "str_txt_ParseRandomText_Syntax_error"
@@ -148184,7 +148288,9 @@ type = "char[14]"
 size = 14
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@IFPP@Amtsbewerbung?$AA@"
 
 ["GOLDDE.0x00600464"]
 name = "str_sgebaeude_s_ogr"
@@ -148193,7 +148299,8 @@ size = 19
 section = ".data"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+link_symbol = "??_C@_0BD@JCNA@?$CFsgebaeude?1?$CK?$CFs?4ogr?$AA@"
 
 ["GOLDDE.0x00600478"]
 name = "str_sgebaeude_s_c_ogr"
@@ -149709,7 +149816,8 @@ kind = "GLOBAL"
 storage_kind = "object"
 link_symbol = "_amt_OfficeAffinityMatrix"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 
 ["GOLDDE.0x0060ed58"]
 name = "amt_OfficeRoleTemplates"
@@ -149720,7 +149828,8 @@ kind = "DATA"
 storage_kind = "object"
 link_symbol = "_amt_OfficeRoleTemplates"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 
 ["GOLDDE.0x0060f11c"]
 name = "str_amt_calc_zuenfte_could_not_find_a_free_place"
@@ -149728,7 +149837,9 @@ type = "char[51]"
 size = 51
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DD@EKKC@amt_calc_zuenfte?$CI?$CJ?3?5could?5not?5fi@"
 
 ["GOLDDE.0x0060f174"]
 name = "str_amt_fio_LoadAemter_count_read_is_i_expected"
@@ -149736,7 +149847,9 @@ type = "char[52]"
 size = 52
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DE@PDBL@amt_fio_LoadAemter?$CI?$CJ?3?5count?5read@"
 
 ["GOLDDE.0x0060f1a8"]
 name = "str_fmt_s_dollar_A"
@@ -149745,7 +149858,9 @@ size = 5
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04IKNJ@?$CFs$A?$AA@"
 
 ["GOLDDE.0x0060f1b0"]
 name = "ahm_DrawStepCandidates"
@@ -154873,7 +154988,7 @@ section = ".bss"
 kind = "STRING"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-24T23:35:39+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
 link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDE.0x006310b0"]
@@ -160692,12 +160807,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "amt_OfficeSlots"
 type = "Rec18_68da68[42]"
 size = 1008
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 link_symbol = "_g_office_slots"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 
 ["GOLDDE.0x00925128"]
 name = "amt_OfficeSlotKindField"
@@ -163916,7 +164032,8 @@ size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 updated_by = "data"
-updated_at = "2026-12-23T02:01:05+00:00"
+updated_at = "2026-12-24T23:36:51+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0060f118"]
 type = "int"
@@ -163925,7 +164042,8 @@ size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 updated_by = "data"
-updated_at = "2026-12-23T02:01:11+00:00"
+updated_at = "2026-12-24T23:36:53+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0068de28"]
 type = "int"
@@ -163934,7 +164052,8 @@ size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 updated_by = "data"
-updated_at = "2026-12-23T02:01:14+00:00"
+updated_at = "2026-12-24T23:36:56+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x006383a8"]
 type = "int"
@@ -163943,7 +164062,8 @@ size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 updated_by = "data"
-updated_at = "2026-12-23T02:01:16+00:00"
+updated_at = "2026-12-24T23:36:59+00:00"
+storage_kind = "object"
 
 ["GOLD.0x006f1bb0"]
 file = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
@@ -191948,3 +192068,12 @@ section = ".bss"
 file = "src/Develop/Units/script/script.c"
 updated_by = "data"
 updated_at = "2026-12-24T23:36:50+00:00"
+["GOLDDETL.0x00637f20"]
+storage_kind = "object"
+name = "amt_OfficeAffinityMatrix"
+size = 196
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:02+00:00"
+type = "float[7][7]"

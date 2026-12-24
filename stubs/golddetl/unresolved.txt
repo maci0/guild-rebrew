@@ -128,10 +128,7 @@ WinMain.c.obj : error LNK2001: unresolved external symbol _main_IniDirPath
 WinMain.c.obj : error LNK2001: unresolved external symbol _main_IsWindowsNT
 d2_RunChoosePlayerDialog.c.obj : error LNK2001: unresolved external symbol _io_GameIniPath
 WinMain.c.obj : error LNK2001: unresolved external symbol _main_AppInstance
-aemter.c.obj : error LNK2001: unresolved external symbol _g_office_slots
-aemter.c.obj : error LNK2001: unresolved external symbol _amt_OfficeSlots
 d3_UpdateWeatherAndSkyBlend.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeHour
-aemter.c.obj : error LNK2001: unresolved external symbol _amt_RoleCountsByLevel
 main_RunGameLoop.c.obj : error LNK2001: unresolved external symbol _gm_SlotTableKindView
 d2_ShowLagerOptions.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeTailWord
 d2_ShowLagerOptions.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeSliceDword

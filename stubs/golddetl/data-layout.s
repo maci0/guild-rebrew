@@ -1029,8 +1029,6 @@ VAR _g_9a9210, 0x9512d0
 VAR _g_9a9214, 0x9512d4
 VAR _g_9a9218, 0x9512d8
 VAR _g_9a921c, 0x9512dc
-VAR _amt_OfficeSlots, 0x9512e0
-VAR _g_office_slots, 0x9512e0
 VAR _g_9516d0, 0x9516d0
 VAR _cut_Cutscenes, 0x9516e0
 VAR _cut_DuelFighterA, 0x957e60

@@ -1085,9 +1085,6 @@ VAR _g_9a9210, 0x9a9210
 VAR _g_9a9214, 0x9a9214
 VAR _g_9a9218, 0x9a9218
 VAR _g_9a921c, 0x9a921c
-VAR _amt_OfficeSlots, 0x9a9220
-VAR _g_office_slots, 0x9a9220
-VAR _amt_RoleCountsByLevel, 0x9a9620
 VAR _g_9a9648, 0x9a9648
 VAR _cut_Cutscenes, 0x9a9660
 VAR _cut_DuelFighterA, 0x9afde0

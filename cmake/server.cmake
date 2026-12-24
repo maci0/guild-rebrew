@@ -85,8 +85,8 @@ if(REBREW_BUILD_SERVER)
   # the original. The --first-va table supplies the
   # vendored files' first-function VAs (pristine vendor C remains unchanged); the
   # --exclude list drops files absent from the original server.dll.
-  # spiel_data.c includes both constant files.
-  list(FILTER SERVER_SOURCES EXCLUDE REGEX "/(game_float_constants|type_adjustments)\\.c$")
+  # spiel_data.c includes the constant file.
+  list(FILTER SERVER_SOURCES EXCLUDE REGEX "/game_float_constants\\.c$")
   list(APPEND SERVER_SOURCES ${REBREW_ZLIB_SOURCES})
   list(REMOVE_DUPLICATES SERVER_SOURCES)
   rebrew_order_sources(SERVER_SOURCES server.dll SERVER
@@ -192,9 +192,9 @@ if(REBREW_BUILD_SERVERDE)
 
   # bss_late_de supplies this unit after the stock libraries.
   list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/bss_late\\.c$")
-  # vfs.c includes readonly_strings.c, and spiel_data.c both constant files.
+  # vfs.c includes readonly_strings.c, and spiel_data.c the constant file.
   # The first zlib version literal comes from the discarded compression API.
-  list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/(compress|readonly_strings|game_float_constants|type_adjustments)\\.c$")
+  list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/(compress|readonly_strings|game_float_constants)\\.c$")
   list(FIND SERVERDE_SOURCES "${PROJECT_SOURCE_DIR}/references/zlib/crc32.c" _crc32_index)
   list(INSERT SERVERDE_SOURCES ${_crc32_index} "${PROJECT_SOURCE_DIR}/references/zlib/compress.c")
   rebrew_add_server(server_de_dll bss_late_de SERVERDE_SOURCES ${SERVERDE_EXTERNAL_LIBS})

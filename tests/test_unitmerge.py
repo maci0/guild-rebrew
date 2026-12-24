@@ -104,6 +104,34 @@ def test_merge_keeps_native_order_and_lists_conflicts(tmp_path: Path) -> None:
     assert ("PROTOTYPE", "demo_Last") in kinds
 
 
+def test_servers_keep_the_functions_of_a_file_the_unit_replaces(tmp_path: Path) -> None:
+    rows = [
+        ("GOLDTL", 0x401000, "demo_First", "demo.c"),
+        ("SERVER", 0x10001000, "demo_First", "demo.c"),
+        ("GOLDTL", 0x401100, "demo_Helper", "demo.c"),  # the server compiles it without a row
+        ("SERVER", 0x10001100, "demo_Serve", "demo.c"),
+        ("GOLDTL", 0x401200, "demo_Last", "c.c"),
+    ]
+    _project(tmp_path, rows)
+    (tmp_path / "src/Develop/Units/demo/demo.c").write_text(
+        "int demo_First(void)\n{\n\treturn 1;\n}\n"
+        "#if defined(REBREW_SERVER)\n"
+        "int demo_Serve(void)\n{\n\treturn 2;\n}\n"
+        "#endif\n"
+        "int demo_Helper(void)\n{\n\treturn 3;\n}\n"
+    )
+    done = _run(tmp_path, "merge", UNIT, "--unused", "--out", "out.c")
+    assert done.returncode == 0, done.stderr
+    text = (tmp_path / "out.c").read_text()
+    assert "#if defined(REBREW_SERVER)\nint demo_Serve(void)" in text
+    order = [text.index(f"int demo_{name}(void)\n{{") for name in ("First", "Serve", "Helper")]
+    assert order == sorted(order)
+    assert "#endif" in text[order[1] : order[2]]
+    # no server compiled c.c
+    assert "#if !defined(REBREW_SERVER)" in text[order[2] : text.index("int demo_Last(int a)\n{")]
+    assert "GUEST\tdemo_Serve" in done.stderr
+
+
 def test_macro_and_pragma_reach_only_their_function(tmp_path: Path) -> None:
     _project(tmp_path, ROWS)
     assert _run(tmp_path, "merge", UNIT, "--out", "out.c").returncode == 0

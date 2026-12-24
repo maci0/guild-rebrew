@@ -1103,8 +1103,6 @@ VAR _g_9a9210, 0x925110
 VAR _g_9a9214, 0x925114
 VAR _g_9a9218, 0x925118
 VAR _g_9a921c, 0x92511c
-VAR _amt_OfficeSlots, 0x925120
-VAR _g_office_slots, 0x925120
 VAR _cut_SavedContextIndex, 0x925510
 VAR _cut_Cutscenes, 0x925520
 VAR _cut_DuelFighterA, 0x92bca0
