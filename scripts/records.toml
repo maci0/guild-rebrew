@@ -503,7 +503,7 @@ seed_params = [
 skip_files = [
     "src/Develop/DieGildeAddOn/game/spiel.c",
     "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
-    "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c",
+    "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c",
 ]
 
 [[records.building_record.out_params]]
@@ -597,7 +597,7 @@ seed_params = [
 skip_files = [
     "src/Develop/DieGildeAddOn/game/spiel.c",
     "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
-    "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c",
+    "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c",
 ]
 
 [[records.object_instance.out_params]]
@@ -2455,11 +2455,11 @@ stride = 0xf4
 access_views = true
 producer_functions = ["gm_PickUnusedPresetCharacter"]
 seed_locals = []
-tables = ["g_68e020"]
+tables = ["gm_PresetCharacterSlots"]
 
 [[records.preset_character.name_sources]]
-header = "src/Develop/DieGildeAddOn/game/g_68e020.h"
-struct = "CHARACTER_STAT_RECORD"
+header = "src/Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
+struct = "GM_PRESET_CHARACTER_SLOT"
 
 [records.hp_prod_node]
 struct_name = "HP_PROD_NODE"

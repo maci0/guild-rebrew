@@ -5905,14 +5905,6 @@ unsigned short gm_AllocSpieler(
 	 * The reference's own disassembly keeps both, so the scaled-index form is
 	 * the reconstruction, not a trick.
 	 *
-	 * Measured with both stores: object 3698 against the target's 3689 and
-	 * scripts/seqdiff.py aligning 616 of 1056 instructions, against 3694 /
-	 * 614 with this store dropped.  The object is further from the target's
-	 * size than the version without it (which is 5 B over rather than 9),
-	 * because the remaining ~11 B of the target's code is still missing; the
-	 * positional score falls 924 -> 583 for the offset-shift reason, so
-	 * `rebrew test`'s score cannot judge this function.
-	 *
 	 * The -1 fills are addressed off the scaled index, not off slot: the
 	 * reference keeps idx * 0x21c live in edx and reuses it as the base for
 	 * both. */

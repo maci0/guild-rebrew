@@ -14,14 +14,14 @@ preserve_order_files = [
     "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c",
     "src/Develop/DieGildeAddOn/game/spiel.c",
     "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
-    "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c",
+    "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c",
     "src/Develop/Units/d2.v1/d2_RunBeweiseDetailsAltTrialDialog.c",
     "src/Develop/Units/d2.v1/d2_RunProfessionSelectDialog.c",
     "src/Develop/Units/d2.v1/d2_ShowBuildingMenu.c",
     "src/Develop/Units/d2.v1/d2_ShowBuildingStatsDetail.c",
     "src/Develop/Units/d2.v1/d2_ShowProductionDialog.c",
     "src/Develop/Units/d2.v1/d2_ShowSpielerInfoDialog.c",
-    "src/Develop/Units/d3/d3_CreateObjectAnimation.c",
+    "src/Develop/Units/d3/d3_anim_frames.c",
 ]
 skip_header_symbols = [
     # Symbols whose promotion to a module header shifts MSVC6 -O2 output in existing unedited includers
