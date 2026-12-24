@@ -256401,34 +256401,35 @@ kind = "FUNCTION"
 size = 30
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c"
+updated_at = "2026-12-24T02:17:17+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c"
 name = "ch_GetQueueEntryByIndex"
 symbol = "_ch_GetQueueEntryByIndex"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c"
 
 ["GOLD.0x0051ad90".verification]
-source_hash = "3f7aa04e03d850b65149c6c5bad1fbea9cfa7106c1cfa09db37213e3b7339c9f"
+source_hash = "887daaaa18c4e33e754628a2b89f765c3b710b84aa47e1eae65f63b8e4f95c6f"
 reference_hash = "8ecfbf58dc561237f7d407e7a4119e1a3ebff20051c9fdd667efabe1465d5ddd"
 reference_size = "30"
-headers_hash = "170ec0141aedf5c3756988babbcf8f51430cdf9c09584b935dac73d833ccd8b8"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "e110c9031aa7fc67d7ff504394a1fafba85fceb1a31a43037be11102413feed2"
+compiler_hash = "51169f6b59d275cbace352da4301476f0f046403499933928a7a0a6fb8a1daab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x51ad90"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "3bba272c4e62df974b0c6b6840c351b47671d332e557b388879dfa6b61b185ca"
+input_hash = "54cd0a1968049a197130ac9640efe2f8d054414cbc0739a825cc98dbf9d5699f"
 aligned_pairs = 11
 target_instructions = 11
 candidate_instructions = 11
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:56:31+00:00"
+writer = "test"
+measured_at = "2026-12-24T02:18:14+00:00"
 
 [["GOLD.0x0051ad90".status_history]]
 old_status = "EXACT"
@@ -258161,36 +258162,36 @@ measured_at = "2026-12-12T00:56:31+00:00"
 
 ["GOLD.0x0051e930"]
 size = 1915
-status = "SIZE_MISMATCH"
-updated_by = "verify"
-updated_at = "2026-12-03T00:10:05+00:00"
+status = "RELOC"
+updated_by = "test"
+updated_at = "2026-12-24T02:18:40+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c"
 name = "ls_LoadCharacter"
 symbol = "_ls_LoadCharacter"
 kind = "FUNCTION"
-similarity = 96.129032
+similarity = 100.0
 
 ["GOLD.0x0051e930".verification]
-source_hash = "21bcf084c6ddffbfc1d216644c79d3f7f3c83121e0c7ccd18854662847a91ffe"
+source_hash = "887daaaa18c4e33e754628a2b89f765c3b710b84aa47e1eae65f63b8e4f95c6f"
 reference_hash = "e6789a619c25e85c0db6bebbce6ad0a946fe6353b913ebfbee098edf304e503b"
 reference_size = "1915"
-headers_hash = "5500402f65313c49642aada2bda5f97f1853e7c8547e3f007500d7177eaa50e0"
-compiler_hash = "f4a49f8e6f4918ecd80f33e87065e7a40011f37cb117b66ba05c4d51cf918fbc"
+headers_hash = "e110c9031aa7fc67d7ff504394a1fafba85fceb1a31a43037be11102413feed2"
+compiler_hash = "51169f6b59d275cbace352da4301476f0f046403499933928a7a0a6fb8a1daab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x51e930"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e66681a99c742842bfe1a196f0f2193c1c1aa97b8d0da6693cd6bf3ca63b13fb"
-aligned_pairs = 596
+input_hash = "529a98c311b6ac3fce0fb4dfe889e979fe6c8d1bb6222423eab223ab33c03ff7"
+aligned_pairs = 621
 target_instructions = 621
-candidate_instructions = 619
-hunks = 23
-similarity = 96.129032
-status = "SIZE_MISMATCH"
+candidate_instructions = 621
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-23T07:02:29+00:00"
+measured_at = "2026-12-24T02:18:40+00:00"
 
 [["GOLD.0x0051e930".binding_history]]
 action = "retire"
@@ -258258,6 +258259,11 @@ name = "ls_LoadCharacter"
 symbol = "_ls_LoadCharacter"
 kind = "FUNCTION"
 
+[["GOLD.0x0051e930".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-24T02:18:40.213663+00:00"
+updated_by = "test"
 ["GOLD.0x0051f0b0"]
 size = 1478
 status = "RELOC"
@@ -481342,13 +481348,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0051ad60"]
 size = 30
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T02:17:54+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c"
 name = "ch_GetQueueEntryByIndex"
 kind = "FUNCTION"
 symbol = "_ch_GetQueueEntryByIndex"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c"
 
 ["GOLDDE.0x0051ad60".verification]
 source_hash = "4610239ce5dddee2993c156e12bc4c8d8dc1ddbe5b967ff0c7e5fc9116690b44"
@@ -642516,13 +642523,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x00509000"]
 size = 30
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T02:17:40+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c"
 name = "ch_GetQueueEntryByIndex"
 kind = "FUNCTION"
 symbol = "_ch_GetQueueEntryByIndex"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c"
 
 ["GOLDDETL.0x00509000".verification]
 source_hash = "3f7aa04e03d850b65149c6c5bad1fbea9cfa7106c1cfa09db37213e3b7339c9f"
@@ -886977,34 +886985,35 @@ updated_by = "test"
 size = 30
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c"
+updated_at = "2026-12-24T02:17:28+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c"
 symbol = "_ch_GetQueueEntryByIndex"
 kind = "FUNCTION"
 name = "ch_GetQueueEntryByIndex"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c"
 
 ["GOLDTL.0x0051fd30".verification]
-source_hash = "3f7aa04e03d850b65149c6c5bad1fbea9cfa7106c1cfa09db37213e3b7339c9f"
+source_hash = "887daaaa18c4e33e754628a2b89f765c3b710b84aa47e1eae65f63b8e4f95c6f"
 reference_hash = "6bf6477b1b0f5546661d6aed0c5bac0f5a2d2172ed8778694b27e8996d7ac96f"
 reference_size = "30"
-headers_hash = "170ec0141aedf5c3756988babbcf8f51430cdf9c09584b935dac73d833ccd8b8"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "e110c9031aa7fc67d7ff504394a1fafba85fceb1a31a43037be11102413feed2"
+compiler_hash = "1729034b7c00ebdf35bdba09478651a8126780821e41cdbf5f87e6e6ad9b6d61"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x51fd30"
 context_hash = ""
 defines = "(none)"
-input_hash = "de5cc1ee9cd7020f14b66f0f3c10f0ccea958391a5f7636db2876fe99722440d"
+input_hash = "d10679a2773a817d4347186a408970455666d0eb7bd16a35a961bb4e4d9795ad"
 aligned_pairs = 11
 target_instructions = 11
 candidate_instructions = 11
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:27+00:00"
+writer = "test"
+measured_at = "2026-12-24T02:18:28+00:00"
 
 [["GOLDTL.0x0051fd30".status_history]]
 old_status = "EXACT"
@@ -888227,39 +888236,37 @@ measured_at = "2026-12-12T00:55:27+00:00"
 
 ["GOLDTL.0x005238c0"]
 size = 1915
-status = "SIZE_MISMATCH"
-blocker = "1917 vs 1915 after the else-if re-read fix. Remaining: (1) action-queue relink loop: native keeps the type byte in bl, indexes ch_ActionDefinitions with mov eax,ebx; and eax,0xff, keeps i in [esp+0x14] and reloads mov al,[edi+9] for the 0x33/0x2d tests after the rec[9] = 0 store; ours spills type to [esp+0x20] and compares bl. Reading *(unsigned char*)(rec+9) at the two tests (keeping type for the index and sprintf) gives 1908 with i in ebp and type fully on the stack; reading the byte everywhere gives 1900. (2) frame: total and alloc slots swapped (native total esp+0x34, alloc esp+0x20); declaration order is inert. Merging list and the last loop's i into one int iterator is inert. rebrew-sr v0.83 (size, reg-wall, nudges, source-fixes, 760 compiles) found nothing."
-blocker_delta = 2
+status = "RELOC"
 note = "Goal63 native mapping. Attested diagnostic identifier; role confirmed against native/Kuna. Loads character tables and converts persisted action/stock identifiers back to pointers. Evidence: 0x523fbf -> 0x6a23e0: ls_LoadCharacter(): invalid next or prev-action pointer for action-type:%i; 0x523f0a -> 0x6a2430: ls_LoadCharacter(): invalid stockptr for action-type:%i (character perhaps created by script!). Gold diagnostic candidates 0x0051e930; shared-body/provider proof remains open. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "blocker"
-updated_at = "2026-12-21T11:12:22+00:00"
+updated_by = "test"
+updated_at = "2026-12-24T02:18:53+00:00"
 name = "ls_LoadCharacter"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c"
 symbol = "_ls_LoadCharacter"
 kind = "FUNCTION"
-similarity = 96.129032
+similarity = 100.0
 
 ["GOLDTL.0x005238c0".verification]
-source_hash = "21bcf084c6ddffbfc1d216644c79d3f7f3c83121e0c7ccd18854662847a91ffe"
+source_hash = "887daaaa18c4e33e754628a2b89f765c3b710b84aa47e1eae65f63b8e4f95c6f"
 reference_hash = "a0af1a49fb5b441cc987bb88acb3de99a1b9c71d73735e02533d8b0b0ec562c2"
 reference_size = "1915"
-headers_hash = "5500402f65313c49642aada2bda5f97f1853e7c8547e3f007500d7177eaa50e0"
-compiler_hash = "6923cd0455b182952cdaeedb2c5a6aacc6503181a4170a17df299525a2096702"
+headers_hash = "e110c9031aa7fc67d7ff504394a1fafba85fceb1a31a43037be11102413feed2"
+compiler_hash = "1729034b7c00ebdf35bdba09478651a8126780821e41cdbf5f87e6e6ad9b6d61"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5238c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "6b9a0482dad0aceb56b80e2106dcb68bae8c957da4892116cb8a137a3e5f7dfc"
-aligned_pairs = 596
+input_hash = "fe91c9b1f7620a8bac16598b60a2dc7b2b613f9cef1c97c4ee349fd9d99aa405"
+aligned_pairs = 621
 target_instructions = 621
-candidate_instructions = 619
-hunks = 23
-similarity = 96.129032
-status = "SIZE_MISMATCH"
+candidate_instructions = 621
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-23T07:02:08+00:00"
+measured_at = "2026-12-24T02:18:53+00:00"
 
 [["GOLDTL.0x005238c0".status_history]]
 old_status = "STUB"
@@ -888267,6 +888274,11 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T18:37:26.485272+00:00"
 updated_by = "test"
 
+[["GOLDTL.0x005238c0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-24T02:18:53.298005+00:00"
+updated_by = "test"
 ["GOLDTL.0x00524040"]
 size = 1478
 status = "RELOC"

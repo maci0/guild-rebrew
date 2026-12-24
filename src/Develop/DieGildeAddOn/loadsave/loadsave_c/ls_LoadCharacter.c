@@ -28,7 +28,6 @@ extern char s_699784[];
 extern char* ls_ReadCharacterRecord(void*);
 extern char* gm_LookupEntityRecordById(int);
 extern unsigned short* gm_QueryEntities(int, int, ...);
-extern int ch_GetQueueEntryByIndex(int);
 extern int gm_SelectEntityHeadSet(int);
 extern int vfs_ResolvePath(char*, void*, void*, char*);
 extern int ch_CreateMesh(void*, char*, void*);
@@ -45,6 +44,22 @@ extern int d3_SelectSceneContext(int, int);
 extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
 extern int init_EnsureObjektSceneContext(char*);
 extern int init_AllocateGebaeudeSceneSlot(char*);
+
+typedef char slot_size_must_be_404[(sizeof(CH_QUEUE_SLOT) == 0x194) ? 1 : -1];
+
+/* Steht in derselben Datei wie ls_LoadCharacter: VC6 sieht so, dass der Aufruf
+ * keinen Speicher veraendert, und haelt das Artbyte ueber beide Aufrufe. */
+/* ADDRESS: GOLD 0x0051ad90 */
+/* ADDRESS: GOLDTL 0x0051fd30 */
+/* ADDRESS: GOLDDETL 0x00509000 */
+/* ADDRESS: GOLDDE 0x0051ad60 */
+CH_QUEUE_SLOT* ch_GetQueueEntryByIndex(int index)
+{
+	if (index == -1) {
+		return 0;
+	}
+	return &((CH_QUEUE_SLOT*) ch_ActionQueuePool)[index];
+}
 
 /* Laedt die gespeicherten Figurendatensaetze, wandelt gespeicherte
  * Aktions-/Lagerkennungen zurueck in Zeiger und baut die Meshes neu auf. */
@@ -79,7 +94,6 @@ int ls_LoadCharacter(void* stream)
 	int n;
 	int v;
 	int tex;
-	unsigned char type;
 	unsigned char t;
 
 	found = 0;
@@ -265,18 +279,16 @@ int ls_LoadCharacter(void* stream)
 	}
 	i = 0;
 	do {
-		rec = (ch_ActionQueuePool + i);
-		u = (unsigned int*) rec;
-		type = *(unsigned char*) (rec + 9);
-		if (type != 0) {
+		u = (unsigned int*) (ch_ActionQueuePool + i * 0x194);
+		if (*((unsigned char*) u + 9) != 0) {
 			v = ((unsigned int*) ch_CharacterSlots)[u[5]];
 			u[5] = v;
 			if (v != 0) {
-				v = ch_GetQueueEntryByIndex(u[9]);
+				v = (int) ch_GetQueueEntryByIndex(u[9]);
 				u[9] = v;
-				u[10] = ch_GetQueueEntryByIndex(u[10]);
+				u[10] = (int) ch_GetQueueEntryByIndex(u[10]);
+				*u = ((unsigned int*) ch_ActionDefinitions)[*((unsigned char*) u + 9) * 19];
 				u[3] = 0;
-				*u = ((unsigned int*) ch_ActionDefinitions)[type * 19];
 				if (v == 0) {
 					if (u[5] != 0) {
 						if (*(int*) ((char*) u[5] + 0x128) != 0) {
@@ -285,11 +297,11 @@ int ls_LoadCharacter(void* stream)
 						*(unsigned int*) ((char*) u[5] + 0x128) = (unsigned int) u;
 					}
 					else {
-						sprintf(text, s_6a2430, type);
-						rec[9] = 0;
+						sprintf(text, s_6a2430, *((unsigned char*) u + 9));
+						*((char*) u + 9) = 0;
 					}
 				}
-				if (type == 0x33) {
+				if (*((unsigned char*) u + 9) == 0x33) {
 					e = (char*) gm_StartFilteredEntitySearch(1, 1, u[0xd]);
 					if (e != 0) {
 						alloc = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int*) (e + 0x5d), 2, 6, 1, u[0xe]);
@@ -299,42 +311,41 @@ int ls_LoadCharacter(void* stream)
 						else {
 							v = init_AllocateGebaeudeSceneSlot(e);
 						}
-						u[0xc] = v;
-						u[0x5c] = v;
 					}
 					else {
-						u[0xc] = 0;
-						u[0x5c] = 0;
+						v = 0;
 					}
+					u[0xc] = v;
+					u[0x5c] = v;
 				}
-				else if (type == 0x2d) {
+				else if (*((unsigned char*) u + 9) == 0x2d) {
 					u[0x55] = 0xffffffff;
 					u[0x3d] = 0;
 				}
 			}
 			else {
-				memset(rec, 0, 0x194);
-				i += 0x194;
+				memset(u, 0, 0x194);
+				i++;
 				continue;
 			}
 		}
 		if (u[9] == 0xffffffff || u[10] == 0xffffffff) {
-			sprintf(path, s_6a23e0, *(unsigned char*) (rec + 9));
+			sprintf(path, s_6a23e0, *((unsigned char*) u + 9));
 			u[9] = 0;
 			u[10] = 0;
 			n = 0;
 			do {
-				if (*(unsigned int*) (ch_ActionQueuePool + n + 0x28) == (unsigned int) u) {
-					*(unsigned int*) (ch_ActionQueuePool + n + 0x28) = 0;
+				if (*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x28) == (unsigned int) u) {
+					*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x28) = 0;
 				}
-				if (*(unsigned int*) (ch_ActionQueuePool + n + 0x24) == (unsigned int) u) {
-					*(unsigned int*) (ch_ActionQueuePool + n + 0x24) = 0;
+				if (*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x24) == (unsigned int) u) {
+					*(unsigned int*) (ch_ActionQueuePool + n * 0x194 + 0x24) = 0;
 				}
-				n += 0x194;
-			} while (n < 0xc5440);
-			memset(rec, 0, 0x194);
+				n++;
+			} while (n < 2000);
+			memset(u, 0, 0x194);
 		}
-		i += 0x194;
-	} while (i < 0xc5440);
+		i++;
+	} while (i < 2000);
 	return 1;
 }
