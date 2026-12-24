@@ -7,6 +7,9 @@ void d3_ComposeObserverMatrix(char*, char*, int, float*);
 #if defined(REBREW_GOLD)
 #include <math.h>
 
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
 typedef struct {
 	float x, y, z;    /* 0x00 */
 	char pad0c[4];    /* 0x0c */
@@ -54,6 +57,11 @@ typedef struct {
 } EFFECT_PARTICLE;
 
 typedef struct {
+	float x, y, z;
+	float w; /* written by the transform, never read */
+} EFFECT_POSITION;
+
+typedef struct {
 	int key;
 	EFFECT_FACE* face;
 } EFFECT_SORT_ENTRY;
@@ -81,7 +89,7 @@ extern int g_fb95a0;
 extern int g_fb95c0;
 extern float g_fc5338;
 /* Squared distance of the vertex being fogged. */
-extern volatile float g_fc294c;
+extern float g_fc294c;
 extern unsigned char g_633450;
 /* Vertices, faces and sort entries of the frame, and the face limit. */
 extern int g_fc2dc4;
@@ -104,13 +112,14 @@ void d3_UpdateAndRenderEffect(void* arg)
 	EFFECT_VERTEX* v2;
 	EFFECT_VERTEX* v3;
 	EFFECT_FACE* face;
+	EFFECT_FACE* face2;
 	char* texture;
 	unsigned char color[4];
 	unsigned char fog_level;
 	unsigned char visible;
 	double fog;
 	float matrix[16];
-	D3_SCENE_VECTOR3 pos;
+	EFFECT_POSITION pos;
 	float inv_z;
 	float half;
 	float center_x;
@@ -129,33 +138,26 @@ void d3_UpdateAndRenderEffect(void* arg)
 	d3_BuildViewMatrix(obj->matrix, (obj->flags & 0x80) ? 0 : (char*) d3_ActiveCamera, 0, matrix);
 	for (i = 0; i < obj->count; i++) {
 		p = &obj->particles[i];
-		face = &obj->faces[i * 2];
 		visible = 0;
+		face = &obj->faces[i * 2];
 		if ((p->flags & 1) && p->color[3] > 0) {
 			half = p->size * 0.5f;
 			v = &obj->verts[i * 4];
-			pos.x = matrix[0] * p->x + matrix[4] * p->y + matrix[8] * p->z + matrix[12];
-			pos.y = matrix[1] * p->x + matrix[5] * p->y + matrix[9] * p->z + matrix[13];
-			pos.z = matrix[2] * p->x + matrix[6] * p->y + matrix[10] * p->z + matrix[14];
+			pos.x = matrix[4] * p->y + matrix[8] * p->z + matrix[0] * p->x + matrix[12];
+			pos.y = matrix[5] * p->y + matrix[9] * p->z + matrix[1] * p->x + matrix[13];
+			pos.z = matrix[6] * p->y + matrix[10] * p->z + matrix[2] * p->x + matrix[14];
 			inv_z = 1.0f / pos.z;
+			pos.w = matrix[7] * p->y + matrix[11] * p->z + matrix[3] * p->x + matrix[15];
 			g_fc294c = pos.x * pos.x + pos.y * pos.y + pos.z * pos.z;
 			if (g_fc294c > d3_FogStartSquared) {
-				fog = (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange;
-				if (255.0 < fog) {
-					fog = 255.0;
-				}
-				fog = 255.0 - fog;
+				fog = 255.0 - MIN(255.0, (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange);
 			}
 			else {
 				fog = 255.0;
 			}
 			fog_level = (int) fog;
-			if (!(d3_FrameMinDepth < pos.z)) {
-				d3_FrameMinDepth = pos.z;
-			}
-			if (!(g_fc5338 > pos.z)) {
-				g_fc5338 = pos.z;
-			}
+			d3_FrameMinDepth = MIN(d3_FrameMinDepth, pos.z);
+			g_fc5338 = MAX(g_fc5338, pos.z);
 			visible = 1;
 			center_x = pos.x * (d3_ProjectionDist * inv_z) + d3_ViewportCenterX;
 			center_y = pos.y * (d3_ProjectionScaleY * inv_z) + d3_ViewportCenterY;
@@ -169,28 +171,23 @@ void d3_UpdateAndRenderEffect(void* arg)
 				visible = 0;
 			}
 		}
-		face[1].visible = visible;
-		face[0].visible = visible;
+		face2 = face + 1;
+		face->visible = face2->visible = visible;
 		if (visible) {
 			v1 = v + 1;
 			v2 = v + 2;
 			v3 = v + 3;
-			if (p->variant > 0) {
-				texture = (char*) d3_FindTextureVariant(obj->texture_index, p->variant);
-			}
-			else {
-				texture = obj->texture;
-			}
-			face[0].verts[0] = v;
-			face[0].verts[1] = v1;
-			face[0].verts[2] = v2;
-			face[0].uvs = &g_fb95a0;
-			face[0].texture = texture;
-			face[1].verts[0] = v;
-			face[1].verts[1] = v3;
-			face[1].verts[2] = v1;
-			face[1].uvs = &g_fb95c0;
-			face[1].texture = texture;
+			texture = p->variant > 0 ? (char*) d3_FindTextureVariant(obj->texture_index, p->variant) : obj->texture;
+			face->verts[0] = v;
+			face->verts[1] = v1;
+			face->verts[2] = v2;
+			face->uvs = &g_fb95a0;
+			face->texture = texture;
+			face2->verts[0] = v;
+			face2->verts[1] = v3;
+			face2->verts[2] = v1;
+			face2->uvs = &g_fb95c0;
+			face2->texture = texture;
 			if (texture != 0 && (texture[0x6e] & 1)) {
 				color[2] = (p->color[2] * p->color[3]) >> 8;
 				color[1] = (p->color[1] * p->color[3]) >> 8;
@@ -208,10 +205,10 @@ void d3_UpdateAndRenderEffect(void* arg)
 			v->sx = center_x - half_width;
 			v->sy = center_y - half_height;
 			v->inv_z = inv_z;
-			v->z = pos.z;
 			v->x = pos.x - half;
 			v->y = pos.y + half;
-			v->left = v2->left = (float) d3_ViewportRect[0] > v->sx;
+			v->z = pos.z;
+			v->left = v2->left = v->sx < (float) d3_ViewportRect[0];
 			v->right = v2->right = (float) d3_ViewportRect[2] <= v->sx;
 			v->top = v3->top = (float) d3_ViewportRect[1] > v->sy;
 			v->bottom = v3->bottom = (float) d3_ViewportRect[3] <= v->sy;
@@ -219,9 +216,9 @@ void d3_UpdateAndRenderEffect(void* arg)
 			v1->sx = center_x + half_width;
 			v1->sy = center_y + half_height;
 			v1->inv_z = inv_z;
-			v1->z = pos.z;
 			v1->x = pos.x + half;
 			v1->y = pos.y - half;
+			v1->z = pos.z;
 			v1->left = v3->left = v1->sx < (float) d3_ViewportRect[0];
 			v1->right = v3->right = (float) d3_ViewportRect[2] <= v1->sx;
 			v1->top = v2->top = (float) d3_ViewportRect[1] > v1->sy;
@@ -230,22 +227,19 @@ void d3_UpdateAndRenderEffect(void* arg)
 			v2->sx = center_x - half_width;
 			v2->sy = center_y + half_height;
 			v2->inv_z = inv_z;
-			v2->z = pos.z;
 			v2->x = pos.x - half;
 			v2->y = pos.y - half;
+			v2->z = pos.z;
 
 			v3->sx = center_x + half_width;
 			v3->sy = center_y - half_height;
 			v3->inv_z = inv_z;
-			v3->z = pos.z;
 			v3->x = pos.x + half;
 			v3->y = pos.y + half;
+			v3->z = pos.z;
 		}
 	}
-	count = g_fe73f8 - g_fc2dcc;
-	if (obj->count * 2 < count) {
-		count = obj->count * 2;
-	}
+	count = MIN(obj->count * 2, g_fe73f8 - g_fc2dcc);
 	if (g_633450) {
 		face = obj->faces;
 		for (i = 0; i < count; i++, face++) {
@@ -277,7 +271,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 		if (face->visible) {
 			g_fc2dc8->face = face;
 			face->material = &d3_DefaultEffectMaterial;
-			g_fc2dc8->key = (int) (d3_InvViewportZFar * 16777216.0f * face->verts[0]->z * 3.0);
+			g_fc2dc8->key = (int) ((d3_InvViewportZFar * 16777216.0f) * face->verts[0]->z * 3.0);
 			g_fc2dc8++;
 			g_fc2dcc++;
 		}
