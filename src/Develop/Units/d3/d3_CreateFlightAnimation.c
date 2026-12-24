@@ -134,20 +134,18 @@ int d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoi
 		waypoint = waypoints[i];
 		if (waypoint != 0) {
 			d3_TransformPoint(waypoint, (float*) (waypoint + 0x4c), frame->position);
-			/* A null waypoint leaves the output frame where it is. */
-			filled = used;
-			frame[-1].duration = stepTicks;
-			/* The condition is a guess. Two equal arms leave no compare behind, but
-			 * the native registers need a test that reads the step and the counter
-			 * between the copy and the increment. */
+			/* A null waypoint leaves the output frame where it is. The test for a
+			 * step and for room in frames is inferred: equal arms leave no compare
+			 * behind, but the native registers need the step read first, then the
+			 * counter. Its constants are not known. */
 			/* NOLINTNEXTLINE(bugprone-branch-clone): both arms count the frame. */
-			if (stepTicks > used) {
-				filled++;
+			if (stepTicks > 0 && used < 64) {
+				used = filled = used + 1;
 			}
 			else {
-				filled++;
+				used = filled = used + 1;
 			}
-			used = filled;
+			frame[-1].duration = stepTicks;
 			frame->rotation[0] -= *(float*) (obj + 0x84);
 			frame->rotation[1] -= *(float*) (obj + 0x88);
 			frame->rotation[2] -= *(float*) (obj + 0x8c);
