@@ -726,7 +726,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c",
     "verdict": "part-of",
     "machine": "ui-d2-parent-profession-selection",
-    "reason": "Modal 3D picker (C is SIZE_MISMATCH): N/J or the arrow buttons cycle through 16 male or female models for the profession, rebuilding the preview character and head icon; Enter or OK returns 1, right click 0."
+    "reason": "Modal 3D picker: N/J or the arrow buttons cycle through 16 male or female models for the profession, rebuilding the preview character and head icon; Enter or OK returns 1, right click 0."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ChooseHistory.c",

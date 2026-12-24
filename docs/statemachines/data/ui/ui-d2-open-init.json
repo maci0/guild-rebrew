@@ -284,7 +284,7 @@
     }
   ],
   "notes": [
-    "Line numbers are for the GOLDTL body (lines 287-486). The GOLD body (lines 134-274, SIZE_MISMATCH, not compared with native) differs: it reads no excluded shape list, creates four surfaces (screen sized 0xb, 256x256, screen sized 4 and 6) instead of the screen and white surfaces, and falls back to the previous resource id + 8 when the last standard name is missing.",
+    "Line numbers are for the GOLDTL body (lines 287-486). The GOLD body (lines 134-274, not compared with native) differs: it reads no excluded shape list, creates four surfaces (screen sized 0xb, 256x256, screen sized 4 and 6) instead of the screen and white surfaces, and falls back to the previous resource id + 8 when the last standard name is missing.",
     "d2_ResourceFile is closed but never cleared. After a successful start it holds the closed handle of the excluded shape list, or 0 when that file is missing, so the re-entry refusal at line 323 only works when the list exists. After the more than 0x800 entries failure it keeps the closed index handle, so every later start is refused.",
     "A missing black texture only reports a message (line 473) and does not fail the start."
   ]

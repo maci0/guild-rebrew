@@ -291,7 +291,7 @@
     }
   ],
   "notes": [
-    "Read from the GoldTL bytes at 0x52fde0 (SIZE_MISMATCH in all three client editions). The native control flow agrees with the C source.",
+    "Read from the GoldTL bytes at 0x52fde0. The native control flow agrees with the C source.",
     "The pick tries object class mask 0x20 first and 0x40 second (d3_FindSceneObjectAtScreenPoint).",
     "Inside a building a contact_gate_ object is matched by name against the building's fittings (gm_QueryEntities with class 6 inside, 2 when visiting); fitting type 0xfd is the fallback exit.",
     "With picking switched off the function returns after the pick, so d2_HoveredSceneObject is updated but the typed hover pointers keep their old values. The simulator keeps the state in that case.",

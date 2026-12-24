@@ -159,9 +159,9 @@
     }
   ],
   "notes": [
-    "Read from Europa1400Gold.exe 0x00446180; the C body is a STUB. The detail step comes from tile +0x5e, or when that is 0 from bits 0x1c of the floor render flags (shifted right by 2), else 1.",
+    "Read from Europa1400Gold.exe 0x00446180. The detail step comes from tile +0x5e, or when that is 0 from bits 0x1c of the floor render flags (shifted right by 2), else 1.",
     "What clears the built flag again (for example a floor texture reload) is outside this function.",
-    "The pass first calls d3_UpdateFloorChunkLods (0x004461c2, STUB in C) and then walks 8 x 8 floor chunks; in each it asks d3_AcquireFloorTileTexture (0x00446297) for the texture of every tile at the detail step and skips a result that is null or whose name does not start with '*' (0x004462a9). The surface is created by d3_EnsureTextureSurface(texture) when texture +0x60 is null (0x004462cb), locked with flags 0x20, and the picture is copied by one call to d3_BlitFloorTileCells(locked bits, description +0x10) (0x004462ea, RELOC); the copy loop lives in that function. The return value is the number of textures drawn in this pass.",
+    "The pass first calls d3_UpdateFloorChunkLods (0x004461c2) and then walks 8 x 8 floor chunks; in each it asks d3_AcquireFloorTileTexture (0x00446297) for the texture of every tile at the detail step and skips a result that is null or whose name does not start with '*' (0x004462a9). The surface is created by d3_EnsureTextureSurface(texture) when texture +0x60 is null (0x004462cb), locked with flags 0x20, and the picture is copied by one call to d3_BlitFloorTileCells(locked bits, description +0x10) (0x004462ea, RELOC); the copy loop lives in that function. The return value is the number of textures drawn in this pass.",
     "The built flag sits in the texture description (+0x4c, then +0x40) and the cache bit in the texture resource; a texture whose description is already built skips the drawing and only goes through the cache check (0x004462ba to 0x0044631f)."
   ]
 }

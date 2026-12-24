@@ -1081,7 +1081,7 @@
   {
     "file": "src/Develop/Units/d3/d3_ConvertSurfaceFormat.c",
     "verdict": "stateless",
-    "reason": "GOLD (status STUB; native 0x004205c0 has the same two converter calls and copy loop): copies rows between equal size surfaces or converts indexed or 24 bit pixels to 16 bit."
+    "reason": "GOLD (native 0x004205c0 has the same two converter calls and copy loop): copies rows between equal size surfaces or converts indexed or 24 bit pixels to 16 bit."
   },
   {
     "file": "src/Develop/Units/d3/d3_CopyActiveCameraFields.c",

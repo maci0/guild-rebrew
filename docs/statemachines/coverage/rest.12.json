@@ -259,12 +259,12 @@
     "file": "src/Develop/Units/d3/d3_floor_grid.c",
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
-    "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0 since the C body is SIZE_MISMATCH."
+    "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0."
   },
   {
     "file": "src/Develop/Units/d3/d3_int_io_LoadFloor.c",
     "verdict": "stateless",
-    "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's STUB body was checked at 0x0044b920 and branches on the same version constants."
+    "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's body was checked at 0x0044b920 and branches on the same version constants."
   },
   {
     "file": "src/Develop/Units/d3/d3_quadtree.c",

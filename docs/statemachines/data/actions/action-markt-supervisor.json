@@ -199,7 +199,7 @@
     }
   ],
   "notes": [
-    "he_RunMarktSupervisor is SIZE_MISMATCH in all three editions (3459 bytes each). Gates, state tests and state writes were read from GOLDTL 0x00568060.",
+    "he_RunMarktSupervisor has 3459 bytes in all three editions. Gates, state tests and state writes were read from GOLDTL 0x00568060.",
     "he_StartMarktSupervisor does not write action_state; he_CreateEventFromRequest.c:58 (RELOC, GOLDTL 0x00545fe0) sets it to 0 before calling the create handler, so the record starts at 0. The create handler sets the due time through sim_SetSyncParams(t, 5, 0, 0) plus one hour and copies it to +0x60. The only creator is he_RestartMarktSupervisor (GOLDTL 0x00549130), which frees an existing kind 0x3b record and requests a new one with flags 1 and the local player's entity as owner.",
     "The negative state comes from he_CancelInvalidBuildingAction (RELOC, GOLDTL 0x00546be0), which runs before every dispatch: it writes -2 when the owner slot no longer holds the owning entity (the local player who created the record) or that entity has type 0xf. Kind 0x3b is not in its list for a dead owner. he_RunMarktSupervisor then binds the record to the city entity. No writer of -1 for kind 0x3b was found: he_RestartMarktSupervisor is the only code that searches for kind 0x3b."
   ]

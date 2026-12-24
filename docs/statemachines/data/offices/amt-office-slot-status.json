@@ -476,6 +476,6 @@
     "amt_ClearEntityOffices exists as a server and Gold body (aemter.c:1357) and a GoldTL body (aemter.c:1402) that walks the same table through fixed addresses. Both write the same values.",
     "The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.",
     "Slots 30 to 41 (council, title and ruler slots) are never touched by the daily synchronisation. Their status only changes through commands.",
-    "amt_SyncAllOfficeSlots was NEAR_MATCHING when this was read and amt_ValidateOfficeApplication is SIZE_MISMATCH in C. Their transitions were read from the GoldTL code at 0x004ea350 and 0x004e7ff0."
+    "The transitions of amt_SyncAllOfficeSlots and amt_ValidateOfficeApplication were read from the GoldTL code at 0x004ea350 and 0x004e7ff0."
   ]
 }

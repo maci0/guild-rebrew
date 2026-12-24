@@ -135,6 +135,6 @@
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "There is no cancel path: every exit stores the values (lines 98 to 100).",
-  "GOLD has status SIZE_MISMATCH and uses accept action 0; this machine follows the GoldTL and GoldDETL body (RELOC)."
+  "GOLD uses accept action 0; this machine follows the GoldTL and GoldDETL body."
  ]
 }

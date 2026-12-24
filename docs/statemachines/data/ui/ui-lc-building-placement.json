@@ -506,7 +506,7 @@
     }
   ],
   "notes": [
-    "lc_GebaeudeAusrichten is SIZE_MISMATCH in GOLDTL and GOLDDETL, so the flow was read from GOLDTL 0x005988b0 to 0x0059934d. GOLDDETL 0x0057e060 was disassembled too: its 789 instructions equal the GOLDTL ones after masking addresses (only trailing padding differs), and the same strings are pushed.",
+    "The flow of lc_GebaeudeAusrichten was read from GOLDTL 0x005988b0 to 0x0059934d. GOLDDETL 0x0057e060 was disassembled too: its 789 instructions equal the GOLDTL ones after masking addresses (only trailing padding differs), and the same strings are pushed.",
     "The variant returned in name_aus is drawn once before the loop (frame slot 0x28, 0x00598b47), while the ghost model is drawn separately (0x00598d7d), so the model shown during placement can differ from the one returned.",
     "The ghost load block runs only once: the reload flag (frame slot 0x58) is cleared at 0x00598ee1 and never set again, so its destroy-and-reload branch for an existing ghost is unreachable.",
     "Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before main_RunFrameLoop (handler 0x005988b0, flags 0x657c7) returns 0.",

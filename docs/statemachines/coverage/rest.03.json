@@ -139,7 +139,7 @@
     "file": "src/Develop/DieGildeAddOn/game/evt_InitScriptEngine.c",
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
-    "reason": "GOLD engine start (STUB in C, native 0x0042b050 read): allocates the command, console and script buffers, marks all 128 slots free with id -1 and copies the keyword table."
+    "reason": "GOLD engine start (native 0x0042b050 read): allocates the command, console and script buffers, marks all 128 slots free with id -1 and copies the keyword table."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c",
@@ -336,7 +336,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_ApplyCannonImpact.c",
     "verdict": "part-of",
     "machine": "d3-projectile-flight",
-    "reason": "Impact of a cannonball (SIZE_MISMATCH, native 0x004f01c0 checked for the same calls): ranks up to three buildings hit directly or by splash, spawns smoke, debris and explosion effects with a sound, and with damage on sends a fire message 0x4f for direct hits and a condition loss for splash hits."
+    "reason": "Impact of a cannonball (native 0x004f01c0 checked for the same calls): ranks up to three buildings hit directly or by splash, spawns smoke, debris and explosion effects with a sound, and with damage on sends a fire message 0x4f for direct hits and a condition loss for splash hits."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c",
@@ -378,7 +378,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c",
     "verdict": "part-of",
     "machine": "wunder-action",
-    "reason": "Applies one of six miracle effects (NEAR_MATCHING; the listing has the same calls and constants): a wealth gift of 2 to 4 percent, a coin flip per person below -20 health that raises health by half its size, lightning that takes 10 to 25 off byte +0x5c of a building (text 0x1dfc), loss of an office seat, a talent set to 0 to 20, or money to the poorest dynasty, then messages all players."
+    "reason": "Applies one of six miracle effects (the listing has the same calls and constants): a wealth gift of 2 to 4 percent, a coin flip per person below -20 health that raises health by half its size, lightning that takes 10 to 25 off byte +0x5c of a building (text 0x1dfc), loss of an office seat, a talent set to 0 to 20, or money to the poorest dynasty, then messages all players."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ApplyOfficePercentCredit.c",
@@ -541,7 +541,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcElapsedWorkMinutes.c",
     "verdict": "stateless",
-    "reason": "Counts the minutes between two game times that fall inside the season's building opening hours (NEAR_MATCHING in GOLD); graveyards and mode flag 0x80 count all minutes."
+    "reason": "Counts the minutes between two game times that fall inside the season's building opening hours; graveyards and mode flag 0x80 count all minutes."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c",
@@ -650,7 +650,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcWorkMinutesBetween.c",
     "verdict": "stateless",
-    "reason": "Counts the minutes between two game times that fall into the fixed 06:00 to 23:00 working day (NEAR_MATCHING)."
+    "reason": "Counts the minutes between two game times that fall into the fixed 06:00 to 23:00 working day."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CanDeleteEntity.c",
@@ -853,7 +853,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CollectEntityCrimesByGroup.c",
     "verdict": "stateless",
-    "reason": "Groups the open crime records of a person by crime group and returns up to 32 groups sorted by count with their counts of flagged records (SIZE_MISMATCH; a read-only collector)."
+    "reason": "Groups the open crime records of a person by crime group and returns up to 32 groups sorted by count with their counts of flagged records (a read-only collector)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CollectGebaeudeUpgrades.c",
@@ -865,18 +865,18 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_CollectItemSuppliers.c",
     "verdict": "part-of",
     "machine": "ai-plan-good-ingredients",
-    "reason": "Rebuilds the global supplier list for an item (SIZE_MISMATCH): every building or the market that stocks it, with holder, sellable amount above a quarter of capacity and a price score, sorted by score for the AI supply planner."
+    "reason": "Rebuilds the global supplier list for an item: every building or the market that stocks it, with holder, sellable amount above a quarter of capacity and a price score, sorted by score for the AI supply planner."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CollectOccupancyStats.c",
     "verdict": "part-of",
     "machine": "city-population",
-    "reason": "City statistics pass of gm_UpdateEconomyStats (SIZE_MISMATCH): rebuilds the crime grid, counts housed and employed citizens per grid cell, sums building capacities and levels, and fills justice, housing, employment, crime and overall ratings."
+    "reason": "City statistics pass of gm_UpdateEconomyStats: rebuilds the crime grid, counts housed and employed citizens per grid cell, sums building capacities and levels, and fills justice, housing, employment, crime and overall ratings."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CollectPaymentOrLiquidate.c",
     "verdict": "stateless",
-    "reason": "Pays a demanded sum from the owner's cash and, when that is short, sells his goods and then his produced wares at half the season price until the sum is covered, booking any remainder as debt (NEAR_MATCHING in GOLD); it keeps no state of its own."
+    "reason": "Pays a demanded sum from the owner's cash and, when that is short, sells his goods and then his produced wares at half the season price until the sum is covered, booking any remainder as debt; it keeps no state of its own."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CollectStockEntries.c",
@@ -896,7 +896,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ComputeCannonShotStats.c",
     "verdict": "stateless",
-    "reason": "Fills the cannon dialog's cost table from the power level 0 to 4: action point cost and the prices of one to three shots of the two ammunition kinds (SIZE_MISMATCH in GOLD, NEAR_MATCHING elsewhere)."
+    "reason": "Fills the cannon dialog's cost table from the power level 0 to 4: action point cost and the prices of one to three shots of the two ammunition kinds."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ComputeLawNormalizedRatios.c",
@@ -907,7 +907,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_ComputeWerbungSteps.c",
     "verdict": "part-of",
     "machine": "action-courtship",
-    "reason": "GOLD (STUB in C, native 0x005c6770 read): computes the number of courtship steps, 2 to 15, from the two persons' wealth, favor, ages and privilege 16; he_StepCourtshipAction stores it in the action at +0xb9."
+    "reason": "GOLD (native 0x005c6770 read): computes the number of courtship steps, 2 to 15, from the two persons' wealth, favor, ages and privilege 16; he_StepCourtshipAction stores it in the action at +0xb9."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ConsumeRandomEntitySlotBit.c",
@@ -1813,7 +1813,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c",
     "verdict": "machine",
     "machine": "richest-person-cache",
-    "reason": "Returns the richest living person from a cache that is rescanned only when the game year advances or the cached person is gone; native 0x004fd400 also writes the cached wealth on success, which the C body omits."
+    "reason": "Returns the richest living person from a cache that is rescanned only when the game year advances or the cached person is gone."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_GenerateLoanOffers.c",

@@ -250,6 +250,6 @@
   "notes": [
     "The dialog returns at once without a form when the stop's target table or owner record is not found (d2_RunTradeRouteEditor.c:239).",
     "The number of slot icons (1, 2 or 3) follows the owner record type minus 0x134.",
-    "Native check of GOLDTL 0x4bf1b0 (NEAR_MATCHING): the call sequence matches the C, including d2_DestroyElementTriple only on the upper slot path (0x4bf737) and no destroy after d2_RunChooseRoutingGoodDialog (0x4bf74c)."
+    "Native check of GOLDTL 0x4bf1b0: the call sequence matches the C, including d2_DestroyElementTriple only on the upper slot path (0x4bf737) and no destroy after d2_RunChooseRoutingGoodDialog (0x4bf74c)."
   ]
 }

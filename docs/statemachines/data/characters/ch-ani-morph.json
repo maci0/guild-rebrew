@@ -411,7 +411,7 @@
     }
   ],
   "notes": [
-    "ch_CheckAniMorph is RELOC for GOLD (1082 bytes) and GOLDDETL (1085 bytes) and SIZE_MISMATCH for GOLDTL (1085 bytes). The GOLDDETL body is the evidence.",
+    "ch_CheckAniMorph has 1082 bytes in GOLD and 1085 in GOLDTL and GOLDDETL. The GOLDDETL body is the evidence.",
     "The morph clip is named morph_<character pointer>. ch_FinishAni does nothing when a clip of that name already exists (ch_character_motions.c:37).",
     "The pending stream layer depends on byte +0x84: 1 selects layer 0x18, anything else 0x08; values of 1 or more are also used as attach mode (ch_CheckAniMorph.c:137).",
     "ch_StartLoopingAnimation attaches a clip into the seat slot (+0x74) and clears +0x70 (ch_StartLoopingAnimation.c:11). The seat slot is not part of this machine.",

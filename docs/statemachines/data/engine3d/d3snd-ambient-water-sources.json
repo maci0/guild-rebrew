@@ -171,7 +171,7 @@
     }
   ],
   "notes": [
-    "Read from GoldTL 0x00419990 (2307 bytes, C status SIZE_MISMATCH). The gates, the scene test, the slot state writes, the splash timer constants and the final dispatch were checked against the C text and agree.",
+    "Read from GoldTL 0x00419990 (2307 bytes). The gates, the scene test, the slot state writes, the splash timer constants and the final dispatch were checked against the C text and agree.",
     "When the camera is off the terrain grid the function returns without changing the voices (0x00419a4f). In the simulator that is an update with gate set and on_floor clear: nothing fires.",
     "Camera standing in water of id 1 to 3: that water becomes source 1 at pan 63 (centre) with zero distance, and all probe slots start in state 3.",
     "Two sources with the same id whose pans differ by less than 31 are merged into one (0x0041a115).",

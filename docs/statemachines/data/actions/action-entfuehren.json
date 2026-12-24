@@ -385,7 +385,7 @@
     }
   ],
   "notes": [
-    "GOLDTL 0x00568ed0 and GOLD 0x00560bf0 are RELOC. GOLDDETL 0x0054ef10 is NEAR_MATCHING with the same size (2088 bytes); its disassembly has the same instructions and jump table targets as GOLDTL, ignoring absolute addresses (the two calls to the float-to-integer helper go to that edition's copy, 0x00605618 instead of 0x0064d228). The machine holds for all three editions.",
+    "GOLDTL 0x00568ed0 and GOLD 0x00560bf0 are RELOC. GOLDDETL 0x0054ef10 has the same size (2088 bytes); its disassembly has the same instructions and jump table targets as GOLDTL, ignoring absolute addresses (the two calls to the float-to-integer helper go to that edition's copy, 0x00605618 instead of 0x0064d228). The machine holds for all three editions.",
     "The header comment in he_RunEntfuehren.c that speaks of a trade window does not describe this code.",
     "The queued kind 0x3d action is action-entfuehrung-hostage.",
     "-2 is never written by this function or its start handler; the cancel event covers external writers of -1 and -2."

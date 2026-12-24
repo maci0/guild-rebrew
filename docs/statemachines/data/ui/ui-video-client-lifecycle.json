@@ -282,8 +282,8 @@
     }
   ],
   "notes": [
-    "OpenMovieWindow (SIZE_MISMATCH) was checked in native code for the window creation with flag 0x100 (0x0041e7a6), the IsWindow test, the AllocVideoListNode call, the failure path through ReleaseVideoInterfaces and FreeVideoListNode, the id increment of main_NextVideoId (0x014cc5bc) and the 0x9021 notify window. The geometry branches were not compared line by line.",
-    "OpenVideo (SIZE_MISMATCH) adds a DirectDraw surface and the overlay mixer before the same graph steps. Native code confirms the IsWindow test, AllocVideoListNode (0x0041ec98), the failure path (0x0041f226), the main_NextVideoId increment (0x0041f241) and the 0x9021 notify; the DirectDraw and geometry steps were not compared line by line.",
+    "OpenMovieWindow was checked in native code for the window creation with flag 0x100 (0x0041e7a6), the IsWindow test, the AllocVideoListNode call, the failure path through ReleaseVideoInterfaces and FreeVideoListNode, the id increment of main_NextVideoId (0x014cc5bc) and the 0x9021 notify window. The geometry branches were not compared line by line.",
+    "OpenVideo adds a DirectDraw surface and the overlay mixer before the same graph steps. Native code confirms the IsWindow test, AllocVideoListNode (0x0041ec98), the failure path (0x0041f226), the main_NextVideoId increment (0x0041f241) and the 0x9021 notify; the DirectDraw and geometry steps were not compared line by line.",
     "The game's callers are main_PlayIntroMovies and main_PlayOutroMovie with flags 0x8a and no parent window, so their movies are modal. VideoWindowProc is modelled in ui-video-window-proc.",
     "IsVideoWindowed, SetVideoFullscreen, SetVideoVisible, SetVideoVolume, SetVideoUserData and FitVideoToWindow act on an opened node without changing its lifecycle state."
   ]

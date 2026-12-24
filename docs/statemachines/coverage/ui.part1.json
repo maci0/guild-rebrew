@@ -67,7 +67,7 @@
     "file": "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c",
     "verdict": "part-of",
     "machine": "ui-main-menu",
-    "reason": "Holds the GOLD main_Menue (0x005338c0, SIZE_MISMATCH) and its button helper. Edition variant of the main menu machine, whose sources list only the add-on editions. The GOLD call order was compared with the C body in the Europa1400Gold.exe listing and matches; button slots differ (single player b[4], tutorial b[10], load b[7], network b[3], graphics b[9], sound b[1], game options b[8], credits b[11], quit b[6])."
+    "reason": "Holds the GOLD main_Menue (0x005338c0) and its button helper. Edition variant of the main menu machine, whose sources list only the add-on editions. The GOLD call order was compared with the C body in the Europa1400Gold.exe listing and matches; button slots differ (single player b[4], tutorial b[10], load b[7], network b[3], graphics b[9], sound b[1], game options b[8], credits b[11], quit b[6])."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_AddWindowScrollButtons.c",
@@ -224,7 +224,7 @@
     "file": "src/Develop/Units/d2.v1/d2_CreateGuiElement.c",
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
-    "reason": "GOLD twin of d2_CreateElementCore (0x0046cb10, STUB). Same kind switch in the C body; not checked against the GOLD binary, as that machine's notes say."
+    "reason": "GOLD twin of d2_CreateElementCore (0x0046cb10). Same kind switch in the C body; not checked against the GOLD binary, as that machine's notes say."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CreateWindow.c",

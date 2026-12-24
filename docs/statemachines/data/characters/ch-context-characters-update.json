@@ -5,7 +5,7 @@
   "parent": "characters-overview",
   "subsystem": "characters",
   "kind": "sequence",
-  "summary": "cut_UpdateCombatEffects (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters. Every 350 game ticks it steps a per character counter, then for each character it updates the visibility of a special gear effect and turns the character toward its current target, and it ends with the floating damage popups. Read from the native body because the C body is a STUB.",
+  "summary": "cut_UpdateCombatEffects (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters. Every 350 game ticks it steps a per character counter, then for each character it updates the visibility of a special gear effect and turns the character toward its current target, and it ends with the floating damage popups. Read from the native body.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",

@@ -389,7 +389,7 @@
     }
   ],
   "notes": [
-    "gm_AllocObjekt is EXACT on SERVER and NEAR_MATCHING on GOLDTL. The GOLDTL bytes at 0x00502fe0 were read: early exits, list append, field stores and both jump tables agree with the C body. The client only cart spawn block is covered in gm-alloc-karren-spawn.",
+    "The GOLDTL bytes of gm_AllocObjekt at 0x00502fe0 were read: early exits, list append, field stores and both jump tables agree with the C body. The client only cart spawn block is covered in gm-alloc-karren-spawn.",
     "gm_ClearObjektResources frees the route points at +0x29 of kind 0x1d objects on the clients (rt_FreeRoutePoints). On the servers the body is empty.",
     "gm_SubObjekt exists only in the servers in functions.tsv. Clients use gm_SubObjectNoKill.",
     "gm_RemoveObjectByType matches on the type word, gm_RemoveLinkedNodeById on the object id at +2. Both set the type to 0 and decrement gm_ActiveObjectCount."

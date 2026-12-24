@@ -146,6 +146,6 @@
     }
   ],
   "notes": [
-    "ch_CheckAniMorph is RELOC for GOLD and GOLDDETL and SIZE_MISMATCH for GOLDTL with the same 1085 byte size as GOLDDETL. The GOLDDETL body is used as evidence."
+    "ch_CheckAniMorph has the same 1085 bytes in GOLDTL and GOLDDETL. The GOLDDETL body is used as evidence."
   ]
 }

@@ -267,6 +267,6 @@
   }
  ],
  "notes": [
-  "The confirm action code is 0 in GOLD and 2 in GOLDTL and GOLDDETL. GOLDDETL (0x0059c180) has status NEAR_MATCHING; GOLDTL and GOLD match, so the C body was used."
+  "The confirm action code is 0 in GOLD and 2 in GOLDTL and GOLDDETL. GOLDDETL is at 0x0059c180. The C body was used."
  ]
 }

@@ -487,7 +487,7 @@
     }
   ],
   "notes": [
-    "msx_UpdateTracks has status SIZE_MISMATCH. Its transitions were read from GOLDTL 0x00420210 and agree branch for branch with the C body.",
+    "The transitions of msx_UpdateTracks were read from GOLDTL 0x00420210 and agree branch for branch with the C body.",
     "An active slot whose handle is 0 is deactivated by the update (0x00420239), and its queued successor is started if that successor has a handle.",
     "Ambient tracks (is_ambient) are started on msx_AmbientDriver, always loop (loop count 0), close an existing handle before each start and are skipped by the fade and end-of-stream logic at 0x0042028c.",
     "stop-fade and stop-now do nothing while the track is only queued, because msx_StopTrack tests track->active.",

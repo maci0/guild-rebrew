@@ -166,7 +166,7 @@
     }
   ],
   "notes": [
-    "SIZE_MISMATCH in all three editions (GOLD 0x00555db0, GOLDTL 0x0055df80, GOLDDETL 0x00544190). The branch structure was read from GOLDTL native code and agrees with the C body.",
+    "GOLD 0x00555db0, GOLDTL 0x0055df80, GOLDDETL 0x00544190. The branch structure was read from GOLDTL native code and agrees with the C body.",
     "While in transit, a running character action whose byte +9 is '-' copies its target position (+0x134..+0x13c) into +0xd8..+0xe0 before the busy test (0x0055e214).",
     "Any other value of +0xc4 makes the function return without effect (0x0055e1ba)."
   ],

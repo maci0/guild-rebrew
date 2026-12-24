@@ -212,10 +212,10 @@
     }
   ],
   "notes": [
-    "Native check of GOLDTL 0x470820 (SIZE_MISMATCH): the scan reads [0x1038580] (slot 1 +0x184) and steps by 0x2bc while the next slot's dword is not 0, giving up at 0x1040604 or when the index reaches 0x30; afterwards +0x190, +0x19c and +0x1a0 of the slot are set to 1 (0x471071), d2_CurrentFormIndex 0x772534 gets the slot (0x471092) and 0x772560 is cleared (0x471098).",
+    "Native check of GOLDTL 0x470820: the scan reads [0x1038580] (slot 1 +0x184) and steps by 0x2bc while the next slot's dword is not 0, giving up at 0x1040604 or when the index reaches 0x30; afterwards +0x190, +0x19c and +0x1a0 of the slot are set to 1 (0x471071), d2_CurrentFormIndex 0x772534 gets the slot (0x471092) and 0x772560 is cleared (0x471098).",
     "Slot 0 is never handed out by the load.",
     "The scan tests the window count at +0x184, not the used flag at +0x190. A form file with no window records would leave its slot looking free to the next load while it is marked used.",
     "The range checks in d2_DestroyForm (index > 0x30 and then index < 1) and d2_DestroyForm (index > 0x30 && index < 1) can never reject an index, so a negative or too large index reaches the record access.",
-    "GOLD d2_LoadForm (0x4741e0) is a STUB and was not used for this description."
+    "GOLD d2_LoadForm (0x4741e0) was not used for this description."
   ]
 }

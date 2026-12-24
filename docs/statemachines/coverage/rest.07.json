@@ -994,7 +994,7 @@
   {
     "file": "src/Develop/Units/d2.v1/d2_RenderFormRecord.c",
     "verdict": "stateless",
-    "reason": "GOLD window background draw (STUB C; native 0x4713b0 checked): clears, blits or texture-draws the window face, tiles its background shape, draws the border and image and restores the clip rect without writing any lasting state."
+    "reason": "GOLD window background draw (native 0x4713b0 checked): clears, blits or texture-draws the window face, tiles its background shape, draws the border and image and restores the clip rect without writing any lasting state."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_RenderPlayerDiceIcons.c",

@@ -120,7 +120,7 @@
     }
   ],
   "notes": [
-    "cut_UpdateActiveBombs is RELOC in GOLDTL and NEAR_MATCHING in GOLD and GOLDDETL; the GOLDTL C text was used.",
+    "The GOLDTL C text of cut_UpdateActiveBombs was used.",
     "d3_SpawnBombObject returns 0 when all 32 slots are used. The slot table is zeroed in main_InitFrameProfile.c:15 (seen by grep only).",
     "The damage timer argument is 1 when the fighter belongs to the defender's side and 2 otherwise."
   ]

@@ -117,7 +117,7 @@
   ],
   "notes": [
     "main_RunFrameLoop calls it with d3_SceneCellTree, the active camera and d3_CurrentTick.",
-    "The stamp is read by d3_UpdateSceneObjectLodAndBounds (GOLDTL 0x00438450, SIZE_MISMATCH, read natively): when +0xb0 of the model data equals d3_CurrentTick (compare at 0x004384dd) it ORs 0x40 into the object's frustum result byte +0x163d and returns it without running the object's own frustum test. d3_UpdateFloorVisibility likewise treats bit 0x40 of the same test as not visible, so the stamp marks objects of a cell that is entirely outside the view.",
+    "The stamp is read by d3_UpdateSceneObjectLodAndBounds (GOLDTL 0x00438450, read natively): when +0xb0 of the model data equals d3_CurrentTick (compare at 0x004384dd) it ORs 0x40 into the object's frustum result byte +0x163d and returns it without running the object's own frustum test. d3_UpdateFloorVisibility likewise treats bit 0x40 of the same test as not visible, so the stamp marks objects of a cell that is entirely outside the view.",
     "GOLD 0x00458640 and GOLDDETL 0x0044a830 are RELOC twins."
   ]
 }

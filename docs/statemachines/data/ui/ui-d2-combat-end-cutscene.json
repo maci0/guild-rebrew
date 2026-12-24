@@ -503,7 +503,7 @@
     }
   ],
   "notes": [
-    "Reversed from the native GOLDTL code (status SIZE_MISMATCH); src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.",
+    "Reversed from the native GOLDTL code; src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.",
     "The global names cut_CombatAttackerEntity and cut_CombatDefenderEntity are not reliable role names: the \"defender\" is the party that receives a conquered building. The machine calls them party A and party D.",
     "All pages use the frame loop flags 0x7d6c6 and wait for a right click or dialog button action 2.",
     "For building types 0x1e, 0x1f and 0x20 the choice box has three lines and the answer is raised by one, so the first line means plunder, the third (spare) gives 4 and settles nothing, and a cancel gives 1 and takes the building over.",
