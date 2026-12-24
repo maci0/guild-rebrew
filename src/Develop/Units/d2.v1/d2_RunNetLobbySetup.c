@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -65,13 +66,6 @@ extern char d2_MenuPlayerSetup[];
 extern char g_102d150[];
 extern char g_102d168[];
 extern char g_102d29c[];
-extern struct netslot nt_PublishedSessionSlot; /* slot_state at +0x6c */
-extern int lb_NetSessionFlags;
-extern int lb_NetSessionDifficulty;
-extern int lb_NetSessionMapOrSpeed;
-extern int lb_NetSessionStartYear;
-extern char lb_SavedPlayerFirstName[16];
-extern char lb_SavedPlayerLastName[16];
 
 #if defined(REBREW_GOLD)
 /* The Gold linker folded equal functions. */
@@ -191,13 +185,13 @@ int d2_RunNetLobbySetup(void)
 	d2_NetLobbyPlayerProfile[0x38] = 0x78;
 	d2_NetLobbyPlayerProfile[0x39] = 0x46;
 	d2_NetLobbyPlayerProfile[0x3a] = 0x5a;
-	if (*(int*) ((char*) &nt_PublishedSessionSlot + 0x6c) == 0x7f) {
-		d2_NetLobbyPlayerProfile[0xb] = lb_NetSessionFlags;
-		d2_NetLobbyPlayerProfile[0x10] = lb_NetSessionDifficulty;
-		d2_NetLobbyPlayerProfile[0x11] = lb_NetSessionMapOrSpeed;
-		*(int*) (d2_NetLobbyPlayerProfile + 0xc) = lb_NetSessionStartYear - 0x59a;
-		strcpy((char*) d2_NetLobbyPlayerProfile + 0x12, lb_SavedPlayerFirstName);
-		strcpy((char*) d2_NetLobbyPlayerProfile + 0x22, lb_SavedPlayerLastName);
+	if (d2_BrowserSelectedHost.slot_state == 0x7f) {
+		d2_NetLobbyPlayerProfile[0xb] = lb_SavedPlayerConfig.flags;
+		d2_NetLobbyPlayerProfile[0x10] = lb_SavedPlayerConfig.difficulty;
+		d2_NetLobbyPlayerProfile[0x11] = lb_SavedPlayerConfig.map_or_speed;
+		*(int*) (d2_NetLobbyPlayerProfile + 0xc) = lb_SavedPlayerConfig.start_year - 0x59a;
+		strcpy((char*) d2_NetLobbyPlayerProfile + 0x12, lb_SavedPlayerConfig.first_name);
+		strcpy((char*) d2_NetLobbyPlayerProfile + 0x22, lb_SavedPlayerConfig.last_name);
 	}
 
 	d = lb_SendPlayerJoined(d2_NetLobbyPlayerProfile);

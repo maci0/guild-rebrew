@@ -1,25 +1,9 @@
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include <stdio.h>
 #include <string.h>
 extern char* txt_TextEntries[];
-
-struct NT_SESSION_INFO {
-	short a;
-	short b;
-	short record_size;
-	char player_name[0x20];
-	unsigned char player_count;
-	char pad;
-	short server_port;
-	char rest[0x40];
-};
-struct NT_PUBLISHED_SESSION_SLOT {
-	struct NT_SESSION_INFO info;
-	int slot_state;
-};
-
-extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -55,17 +39,17 @@ void d2_DrawCityCoatOfArms(void)
 
 	d2_SetForm(d2_NetLobbyForm, 2);
 	io_AppendText(str_dollar_C);
-	if (nt_PublishedSessionSlot.slot_state == 0x3f) { /* NOLINT(bugprone-branch-clone): keep native branch layout. */
-		strcpy(s1, nt_PublishedSessionSlot.info.player_name);
-		strcpy(s2, nt_PublishedSessionSlot.info.player_name);
+	if (d2_BrowserSelectedHost.slot_state == 0x3f) { /* NOLINT(bugprone-branch-clone): keep native branch layout. */
+		strcpy(s1, d2_BrowserSelectedHost.info.player_name);
+		strcpy(s2, d2_BrowserSelectedHost.info.player_name);
 		strupr(s1);
-		flag = nt_PublishedSessionSlot.info.player_count;
+		flag = d2_BrowserSelectedHost.info.player_count;
 	}
 	else {
-		strcpy(s1, nt_PublishedSessionSlot.info.player_name);
-		strcpy(s2, nt_PublishedSessionSlot.info.player_name);
+		strcpy(s1, d2_BrowserSelectedHost.info.player_name);
+		strcpy(s2, d2_BrowserSelectedHost.info.player_name);
 		strupr(s1);
-		flag = nt_PublishedSessionSlot.info.player_count;
+		flag = d2_BrowserSelectedHost.info.player_count;
 	}
 	sprintf(s3, "_STADTWAPPEN_%s", s1);
 	slot = d2_FindResourceByName(s3);

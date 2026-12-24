@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
@@ -7,37 +8,12 @@
 #include <stdio.h>
 #include <string.h>
 
-/* SIZE 0x6a */
-struct NT_SESSION_INFO {
-	short a;
-	short b;
-	short record_size;
-	char player_name[0x20];
-	char player_count;
-	char pad;
-	short server_port;
-	char rest[0x40];
-};
-
-/* SIZE 0x70 */
-struct NT_PUBLISHED_SESSION_SLOT {
-	struct NT_SESSION_INFO info;
-	int slot_state;
-};
-
 extern struct NT_SESSION_INFO nt_LocalSessionInfo;
-extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 
 extern char nt_IniHostName[];
-extern char lb_SavedPlayerFirstName[];
-extern char lb_SavedPlayerLastName[];
 extern int gm_ClientModeFlags;
 extern unsigned char gm_PlayerCount;
 extern short nt_ServerPort;
-extern int lb_NetSessionFlags;
-extern int lb_NetSessionDifficulty;
-extern int lb_NetSessionMapOrSpeed;
-extern int lb_NetSessionStartYear;
 
 /* ADDRESS: GOLD 0x00532ae0 */
 /* ADDRESS: GOLDTL 0x00539600 */
@@ -77,26 +53,26 @@ int ls_LoadNetworkSaveHeader(void)
 				stringIndex++;
 			} while (copiedCharacter != 0);
 			memcpy(nt_LocalSessionInfo.rest + 0x20, saveHeader + 0x78, 0x20);
-			nt_PublishedSessionSlot.info = nt_LocalSessionInfo;
-			memset(lb_SavedPlayerFirstName, 0, 0x30);
-			nt_PublishedSessionSlot.slot_state = 0x7f;
-			lb_NetSessionFlags = *(int*) (saveHeader + 0x60) & 0xff;
-			lb_NetSessionDifficulty = *(int*) (saveHeader + 0x6c) & 0xff;
+			d2_BrowserSelectedHost.info = nt_LocalSessionInfo;
+			memset(&lb_SavedPlayerConfig, 0, sizeof(lb_SavedPlayerConfig));
+			d2_BrowserSelectedHost.slot_state = 0x7f;
+			lb_SavedPlayerConfig.flags = *(int*) (saveHeader + 0x60) & 0xff;
+			lb_SavedPlayerConfig.difficulty = *(int*) (saveHeader + 0x6c) & 0xff;
 			stringIndex = 0;
 			do {
 				copiedCharacter = saveHeader[0x40 + stringIndex];
-				lb_SavedPlayerFirstName[stringIndex] = copiedCharacter;
+				lb_SavedPlayerConfig.first_name[stringIndex] = copiedCharacter;
 				stringIndex++;
 			} while (copiedCharacter != 0);
 			if (*(int*) saveHeader >= 0x10054) {
 				stringIndex = 0;
 				do {
 					copiedCharacter = saveHeader[0x50 + stringIndex];
-					lb_SavedPlayerLastName[stringIndex] = copiedCharacter;
+					lb_SavedPlayerConfig.last_name[stringIndex] = copiedCharacter;
 					stringIndex++;
 				} while (copiedCharacter != 0);
-				lb_NetSessionMapOrSpeed = *(int*) (saveHeader + 0x63) & 0xff;
-				lb_NetSessionStartYear = *(int*) (saveHeader + 0x64);
+				lb_SavedPlayerConfig.map_or_speed = *(int*) (saveHeader + 0x63) & 0xff;
+				lb_SavedPlayerConfig.start_year = *(int*) (saveHeader + 0x64);
 			}
 			CloseVfsStream(saveStream);
 			return 1;

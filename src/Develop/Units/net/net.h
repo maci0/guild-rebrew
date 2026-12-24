@@ -66,11 +66,11 @@ extern unsigned char* nt_SendCmd;
 
 #ifndef REBREW_SERVER
 struct NT_SOCKADDR_IN;
-struct netslot;
+struct LB_SELECTED_SESSION;
 extern struct NT_SOCKADDR_IN nt_BroadcastBindAddr;
 extern int nt_LastRecvSequence;
 extern char nt_LocalIpString[];
-extern struct netslot nt_PublishedSessionSlot;
+extern struct LB_SELECTED_SESSION d2_BrowserSelectedHost;
 extern int nt_ServerDllHandle;
 extern char nt_ServerDllPath[];
 #endif

@@ -11,22 +11,8 @@ extern char d2_PlayerFamilyName[]; /* family name buffer (0x20) */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
 /* clang-format on */
-struct NT_SESSION_INFO {
-	short a;
-	short b;
-	short record_size;
-	char player_name[0x20];
-	unsigned char player_count;
-	char pad;
-	short server_port;
-	char rest[0x40];
-};
-struct NT_PUBLISHED_SESSION_SLOT {
-	struct NT_SESSION_INFO info;
-	int slot_state;
-};
-extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 extern int* lb_LobbyPlayerList;       /* entity list head */
 extern int* d2_LobbyLocalPlayerEntry; /* rejected entity */
 extern char* tp_d2_HoveredControl;    /* element of the current player */
@@ -149,7 +135,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	d2_PlayerFaith = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
 	D2_CENTER_DIALOG_WINDOWS(h);
-	txt_GetCitySelectInfo(nt_PublishedSessionSlot.info.player_name, text);
+	txt_GetCitySelectInfo(d2_BrowserSelectedHost.info.player_name, text);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1acf), text);
 	first = d2_GetWindowListItem(h, 1, io_AppendText((char*) (0x1ad0), 0x1ad2));

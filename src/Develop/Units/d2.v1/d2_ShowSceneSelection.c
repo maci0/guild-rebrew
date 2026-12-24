@@ -34,8 +34,8 @@ extern int d2_NetLobbyReadyButtonId;
 extern int g_62aa80;
 extern int d2_NetLobbyLeaveBtnId;
 extern int d2_NetLobbyForm, d2_CurrentWindowId, g_6f5e00, g_6f5ea0;
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
-extern int g_9364dc;
 extern char* d2_Controls;
 extern int* g_6f267c;
 extern int g_6f5e2c;
@@ -73,7 +73,7 @@ void d2_ShowPlayerSelectionForm(void)
 	);
 	d2_SetForm(d2_NetLobbyForm, 8);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, &d2_NetLobbyLeaveBtnId, 1, (int) txt_TextEntries[17036]);
-	if (g_9364dc == 0x7f) {
+	if (d2_BrowserSelectedHost.slot_state == 0x7f) {
 		*(int*) ((char*) ((int*) d2_Controls) + g_62aa80 * 748 + 0x3c) = 1;
 	}
 }

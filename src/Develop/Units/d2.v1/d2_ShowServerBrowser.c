@@ -17,17 +17,13 @@ extern int vfs_RootDir;                    /* 0x006b7fdc */
 extern int d2_CurrentWindowId;             /* 0x00772514 */
 extern int d2_SuppressOverlay;             /* 0x007725c8 */
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/lobbycommands.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h" /* 0x00774654 */
 #include "Develop/client_types.h"
-extern char d2_BrowserSelectedHost[128];
 extern char d2_RadioGroups[];
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_RadioGroupItems[1];
 extern unsigned char gm_ClientModeFlags; /* 0x007747b0 */
-extern int lb_NetSessionFlags;           /* 0x009badc0 */
-extern int lb_NetSessionDifficulty;      /* 0x009badc4 */
-extern int lb_NetSessionMapOrSpeed;      /* 0x009badc8 */
-extern int lb_NetSessionStartYear;       /* 0x009badcc */
 
 extern char io_GameIniPath[], ls_NetworkSavePath[], d2_SelectedPlayerName[];
 
@@ -73,17 +69,12 @@ int d2_SelectRadioGroup(int, int);
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(char*, char*, char*, char*);
 
 int d2_ShowServerBrowser(int load_saved_game);
-extern char lb_SavedPlayerFirstName[16];
-extern char lb_SavedPlayerLastName[16];
 #define BROWSER_CALLBACK ((int) d2_ShowServerBrowser)
-struct NT_SESSION_INFO;
 extern struct NT_SESSION_INFO nt_LocalSessionInfo;
-/* The copied host record starts 16 bytes before nt_PublishedSessionSlot. VC6 does not fold a
- * negative symbol offset, so the start stays a literal until a symbol owns it. */
-#define BROWSER_SESSION_BUFFER ((int) d2_BrowserSelectedHost)
+#define BROWSER_SESSION_BUFFER ((int) &d2_BrowserSelectedHost)
 #define BROWSER_SAVE_BUFFER ((int) &nt_LocalSessionInfo + 0x2a)
-#define ADDR_9BADA0 ((int) lb_SavedPlayerFirstName)
-#define ADDR_9BADB0 ((int) lb_SavedPlayerLastName)
+#define ADDR_9BADA0 ((int) lb_SavedPlayerConfig.first_name)
+#define ADDR_9BADB0 ((int) lb_SavedPlayerConfig.last_name)
 #if defined(REBREW_GOLD)
 void d2_InitWindowBounds(int);
 void d2_SetElementEnabled(int, int);
@@ -280,13 +271,13 @@ int d2_ShowServerBrowser(int load_saved_game)
 							CloseVfsStream(stream);
 						}
 						memset((void*) ADDR_9BADA0, 0, 0x30);
-						lb_NetSessionFlags = header2.flags;
-						lb_NetSessionDifficulty = header2.difficulty;
+						lb_SavedPlayerConfig.flags = header2.flags;
+						lb_SavedPlayerConfig.difficulty = header2.difficulty;
 						strcpy((char*) ADDR_9BADA0, header2.first_name);
 						if (header2.version >= 0x10054) {
 							strcpy((char*) ADDR_9BADB0, header2.last_name);
-							lb_NetSessionMapOrSpeed = header2.map_or_speed;
-							lb_NetSessionStartYear = header2.start_year;
+							lb_SavedPlayerConfig.map_or_speed = header2.map_or_speed;
+							lb_SavedPlayerConfig.start_year = header2.start_year;
 						}
 					}
 				}
