@@ -12,11 +12,11 @@ int ls_LoadGameMatrices(void* stream)
 	int columnIndex;
 	int rowIndex;
 
-	if (ls_SaveVersion < 0x1003a) {
+	if (ls_FileVersion < 0x1003a) {
 		matrixExtent = 0x100;
 	}
 	else {
-		matrixExtent = ls_SaveVersion < 0x10042 ? 0x200 : 0x300;
+		matrixExtent = ls_FileVersion < 0x10042 ? 0x200 : 0x300;
 	}
 	for (rowIndex = 0; rowIndex < matrixExtent; rowIndex++) {
 		for (columnIndex = 0; columnIndex < matrixExtent; columnIndex++) {
@@ -25,7 +25,7 @@ int ls_LoadGameMatrices(void* stream)
 			}
 		}
 	}
-	if (ls_SaveVersion >= 0x10036) {
+	if (ls_FileVersion >= 0x10036) {
 		for (rowIndex = 0; rowIndex < matrixExtent; rowIndex++) {
 			for (columnIndex = 0; columnIndex < matrixExtent; columnIndex++) {
 				if (ls_ReadVfsDataChecked(&gm_RelationDeltaMatrix[rowIndex][columnIndex], 1, 1, stream) == 0) {

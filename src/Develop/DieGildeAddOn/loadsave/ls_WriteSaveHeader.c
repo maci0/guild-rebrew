@@ -1,7 +1,7 @@
 #include <string.h>
 
 extern char g_6a23b8[];
-extern int ls_SaveVersion;
+extern int ls_FileVersion;
 extern unsigned char gm_PlayerCount;
 extern unsigned char g_773d75;
 extern unsigned short g_774970;
@@ -64,7 +64,7 @@ int ls_WriteSaveHeader(void* f, int a1)
 	i = 0;
 	buf = m_alloc(0xe100, "ls:tmp");
 	version = 0x1005a;
-	ls_SaveVersion = 0x1005a;
+	ls_FileVersion = 0x1005a;
 	if (vfs_fwrite(&version, 4, 1, f) <= 0) {
 		goto fail;
 	}

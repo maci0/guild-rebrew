@@ -19,7 +19,7 @@ int ls_LoadTownData(void* stream)
 	int season_cursor_or_text_index;
 
 	season_entry_count = 0x3e;
-	if (ls_SaveVersion >= 0x10048) {
+	if (ls_FileVersion >= 0x10048) {
 		if (!ls_ReadVfsDataChecked(&season_entry_count, 4, 1, stream)) {
 			return 0;
 		}
@@ -228,7 +228,7 @@ int ls_LoadTownData(void* stream)
 		if (!ls_ReadVfsDataChecked(town_record + 0x1dc, 0xd0, 1, stream)) {
 			return 0;
 		}
-		if (ls_SaveVersion >= 0x10037) {
+		if (ls_FileVersion >= 0x10037) {
 			if (!ls_ReadVfsDataChecked(town_record + 0x2ec, 8, 1, stream)) {
 				return 0;
 			}

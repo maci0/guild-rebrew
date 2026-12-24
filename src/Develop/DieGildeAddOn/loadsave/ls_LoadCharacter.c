@@ -14,11 +14,9 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 
 #include <string.h>
 extern int vfs_RootDir;
-extern char s_675504[];
 extern char s_6a24a8[];
 extern char s_6a2498[];
 extern char s_6a2490[];
-extern char s_68b0d8[];
 extern char s_6a2430[];
 extern char s_6a23e0[];
 extern char s_699760[];
@@ -140,7 +138,7 @@ int ls_LoadCharacter(void* stream)
 				v = 0;
 			}
 			d3_SelectSceneContext(v, 1);
-			sprintf(name, s_675504, rec + 0x170, rec + 0x130);
+			sprintf(name, "%s_%s", rec + 0x170, rec + 0x130);
 			if (strstr(name, s_6a24a8) != 0) {
 				sprintf(name, s_6a2498, rec + 0x130);
 			}
@@ -155,7 +153,7 @@ int ls_LoadCharacter(void* stream)
 					strcpy(rec + 0x130, p + 1);
 					*p = 0;
 				}
-				sprintf(name, s_675504, rec + 0x170, rec + 0x130);
+				sprintf(name, "%s_%s", rec + 0x170, rec + 0x130);
 			}
 			ch_CreateMesh(rec, name, rec + 0x38);
 			if (found != 0) {
@@ -178,7 +176,7 @@ int ls_LoadCharacter(void* stream)
 				u = *(unsigned int**) (rec + 0x12c);
 				if (u != 0 && (unsigned int) u >= (int) gm_EntitySlotTable && (unsigned int) u < (int) g_entity_base) {
 					d3_SetObjectRotation(*(char**) (rec + 0x34), rec + 0x48);
-					sprintf(*(char**) (rec + 0x34), s_68b0d8, u[1]);
+					sprintf(*(char**) (rec + 0x34), "sp_%i", u[1]);
 					*(unsigned int*) (*(char**) (rec + 0x34) + LS_SCENE_ENTITY_OFFSET) = (unsigned int) u;
 					*(unsigned int*) (*(char**) (rec + 0x34) + 0x48) = (unsigned int) *(unsigned short*) u | 0x3000000;
 					*(unsigned int*) ((char*) u + 0x184) = (unsigned int) rec;
@@ -189,7 +187,7 @@ int ls_LoadCharacter(void* stream)
 				}
 				else if (*(unsigned int**) (rec + 0x12c) != 0) {
 					d3_BindEntitySceneObject(*(char**) (rec + 0x34), (unsigned char*) u, 1);
-					sprintf(*(char**) (rec + 0x34), s_68b0d8, *(unsigned int*) ((char*) u + 2));
+					sprintf(*(char**) (rec + 0x34), "sp_%i", *(unsigned int*) ((char*) u + 2));
 					*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
 					if (*(unsigned short*) u == 0x134) {
 						found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699784);
@@ -230,10 +228,10 @@ int ls_LoadCharacter(void* stream)
 	{
 		*(unsigned int*) ch_ActionQueuePool = 0;
 		n = 0;
-		if (ls_SaveVersion < 0x10044) {
+		if (ls_FileVersion < 0x10044) {
 			count = 0x300;
 		}
-		else if (ls_SaveVersion < 0x10058) {
+		else if (ls_FileVersion < 0x10058) {
 			count = 0x500;
 		}
 		else {

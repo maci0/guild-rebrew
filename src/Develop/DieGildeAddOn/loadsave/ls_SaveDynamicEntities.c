@@ -57,7 +57,7 @@ int ls_SaveDynamicEntities(void* stream)
 		if (vfs_fwrite(&ls_DynamicEntitySaveEntries[i].f50, 4, 1, stream) <= 0) {
 			return 0;
 		}
-		if (ls_SaveVersion >= 0x10014) {
+		if (ls_FileVersion >= 0x10014) {
 			if (vfs_fwrite(&ls_DynamicEntitySaveEntries[i].f54, 4, 1, stream) <= 0) {
 				return 0;
 			}

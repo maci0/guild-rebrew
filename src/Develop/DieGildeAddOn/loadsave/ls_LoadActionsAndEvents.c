@@ -35,7 +35,7 @@ typedef struct {
 extern int g_6f261c;
 extern int g_6f2620;
 extern int g_7585e4;
-extern int ls_SaveVersion;
+extern int ls_FileVersion;
 extern HE_ACTION g_6fab40[];
 extern HE_ACTION* g_74db40[];
 extern Deal g_74e1e0[];
@@ -101,7 +101,7 @@ int ls_LoadActionsAndEvents(void* S)
 		if (!ls_ReadVfsDataChecked(&action->flags, 1, 1, S)) {
 			return 0;
 		}
-		if (ls_SaveVersion >= 0x1002f) {
+		if (ls_FileVersion >= 0x1002f) {
 			for (j = 0; j < 8; j++) {
 				if (!ls_ReadVfsDataChecked(&action->unk_8c[j], 4, 1, S)) {
 					return 0;

@@ -70,10 +70,10 @@ Figure* ls_ReadCharacterRecord(void* stream)
 	if (ls_ReadVfsDataChecked(&slot_index_or_linked_entity_id, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10013 && ls_ReadVfsDataChecked(figure->body_attachment_name, 0x40, 1, stream) == 0) {
+	if (ls_FileVersion >= 0x10013 && ls_ReadVfsDataChecked(figure->body_attachment_name, 0x40, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x1005a && ls_ReadVfsDataChecked(figure->looping_animation_name, 0x40, 1, stream) == 0) {
+	if (ls_FileVersion >= 0x1005a && ls_ReadVfsDataChecked(figure->looping_animation_name, 0x40, 1, stream) == 0) {
 		return 0;
 	}
 	figure->linked_entity_id = slot_index_or_linked_entity_id;

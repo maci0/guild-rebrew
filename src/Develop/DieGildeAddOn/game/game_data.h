@@ -298,7 +298,7 @@ extern int hst_DueEventReadOffset;
 extern int cut_CombatActive;
 extern int cut_EventLoopFlags;
 extern int gm_NextEntityId;
-extern int ls_SaveVersion;
+extern int ls_FileVersion;
 extern int d3_CameraAnimDuration;
 extern int d2_HudFamilyTreeButtonId;
 extern int d2_HudRankingButtonId;

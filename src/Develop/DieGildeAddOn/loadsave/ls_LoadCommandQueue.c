@@ -67,7 +67,7 @@ int ls_LoadCommandQueue(void* queueStream)
 	else {
 		cm_CommandQueueFreeHead = (char*) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[stored_index_or_count];
 	}
-	stored_index_or_count = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
+	stored_index_or_count = (ls_FileVersion >= 0x1003c) ? 0x8000 : 0x2000;
 	for (record_cursor = (char*) cm_CommandStatusQueue + 2; (int) record_cursor < (int) cm_CommandStatusQueue + 0x50002;
 		 record_cursor += 0xa) {
 		*(int*) (record_cursor + 4) = 0;
@@ -108,7 +108,7 @@ int ls_LoadCommandQueue(void* queueStream)
 	if (!ls_ReadVfsDataChecked(&cm_CommandTick, 4, 1, queueStream)) {
 		return 0;
 	}
-	stored_index_or_count = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
+	stored_index_or_count = (ls_FileVersion >= 0x1003c) ? 0x8000 : 0x2000;
 	if (entry_index < stored_index_or_count) {
 		for (record_cursor = (char*) cm_CommandStatusQueue; entry_index < stored_index_or_count;
 			 entry_index++, record_cursor += 0xa) {

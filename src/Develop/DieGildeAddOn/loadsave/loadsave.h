@@ -54,7 +54,6 @@ void ls_PrepareSavedSceneRefs(void);
 void ls_RebindSavedSceneRefs(void);
 extern unsigned short ls_SavePreviewPixels[];
 int ls_SaveRenderSlots(int stream_handle);
-extern int ls_SaveVersion;
 int ls_SendGame(char* path);
 #endif
 
