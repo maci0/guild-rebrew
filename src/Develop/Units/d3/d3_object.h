@@ -667,7 +667,7 @@ void dd_PresentDrawingBuffer(void);
 void dd_UnlockDrawingBuffer(void);
 int ecmd_KillObject(void* objectRef);
 extern char d3_EditorModeEnabled;
-extern char str_space[];
+extern const char str_space[];
 extern int d3_TextureReloadResetState;
 extern char init_SceneContextIndices[];
 extern short io_ActiveCursorY;
