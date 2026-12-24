@@ -256877,12 +256877,13 @@ updated_by = "test"
 size = 170
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
+updated_at = "2026-12-24T23:28:47+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_io_ParseCsvIntList"
 kind = "FUNCTION"
 name = "io_ParseCsvIntList"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
 
 ["GOLD.0x005139a0".verification]
 source_hash = "62af677689963491920622863ba3bd980dacaabd6d72466e266ff931b3459180"
@@ -256909,13 +256910,14 @@ measured_at = "2026-12-24T20:27:37+00:00"
 ["GOLD.0x00513a50"]
 size = 2238
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:22:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:47+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "gm_LoadCityIniData"
 symbol = "_gm_LoadCityIniData"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
 
 ["GOLD.0x00513a50".verification]
 source_hash = "6bd31c030b6dd45435912605ff753f025654368ec3621dc0de1a1956747461c5"
@@ -257009,13 +257011,13 @@ kind = "FUNCTION"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
+updated_at = "2026-12-24T23:28:47+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_txt_GetCitySelectInfo"
 kind = "FUNCTION"
 name = "txt_GetCitySelectInfo"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetCitySelectInfo.c"
+moved_from = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
 
 ["GOLD.0x00514310".verification]
 source_hash = "7872994178179bbd5907dc3d98f70cd44b3d22c865cb00cda3b2f16833894e04"
@@ -484999,13 +485001,14 @@ measured_at = "2026-12-24T22:16:25+00:00"
 ["GOLDDE.0x00513970"]
 size = 170
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:51+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "io_ParseCsvIntList"
 kind = "FUNCTION"
 symbol = "_io_ParseCsvIntList"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
 
 ["GOLDDE.0x00513970".verification]
 source_hash = "62af677689963491920622863ba3bd980dacaabd6d72466e266ff931b3459180"
@@ -485032,13 +485035,14 @@ measured_at = "2026-12-24T20:29:35+00:00"
 ["GOLDDE.0x00513a20"]
 size = 2238
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:51+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "gm_LoadCityIniData"
 kind = "FUNCTION"
 symbol = "_gm_LoadCityIniData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
 
 ["GOLDDE.0x00513a20".verification]
 source_hash = "6bd31c030b6dd45435912605ff753f025654368ec3621dc0de1a1956747461c5"
@@ -485066,13 +485070,13 @@ measured_at = "2026-12-24T22:16:25+00:00"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
+updated_at = "2026-12-24T23:28:51+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "txt_GetCitySelectInfo"
 kind = "FUNCTION"
 symbol = "_txt_GetCitySelectInfo"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetCitySelectInfo.c"
+moved_from = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
 
 ["GOLDDE.0x005142e0".verification]
 source_hash = "7872994178179bbd5907dc3d98f70cd44b3d22c865cb00cda3b2f16833894e04"
@@ -647783,13 +647787,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00501c10"]
 size = 170
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:55+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "io_ParseCsvIntList"
 kind = "FUNCTION"
 symbol = "_io_ParseCsvIntList"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
 
 ["GOLDDETL.0x00501c10".verification]
 source_hash = "62af677689963491920622863ba3bd980dacaabd6d72466e266ff931b3459180"
@@ -647816,13 +647821,14 @@ measured_at = "2026-12-24T20:29:55+00:00"
 ["GOLDDETL.0x00501cc0"]
 size = 2238
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:55+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "gm_LoadCityIniData"
 kind = "FUNCTION"
 symbol = "_gm_LoadCityIniData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
 
 ["GOLDDETL.0x00501cc0".verification]
 source_hash = "6bd31c030b6dd45435912605ff753f025654368ec3621dc0de1a1956747461c5"
@@ -647850,13 +647856,13 @@ measured_at = "2026-12-24T22:16:42+00:00"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
+updated_at = "2026-12-24T23:28:55+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "txt_GetCitySelectInfo"
 kind = "FUNCTION"
 symbol = "_txt_GetCitySelectInfo"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetCitySelectInfo.c"
+moved_from = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
 
 ["GOLDDETL.0x00502580".verification]
 source_hash = "7872994178179bbd5907dc3d98f70cd44b3d22c865cb00cda3b2f16833894e04"
@@ -893637,12 +893643,13 @@ measured_at = "2026-12-24T22:15:09+00:00"
 size = 170
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
+updated_at = "2026-12-24T23:28:39+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_io_ParseCsvIntList"
 kind = "FUNCTION"
 name = "io_ParseCsvIntList"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
 
 ["GOLDTL.0x005171a0".verification]
 source_hash = "62af677689963491920622863ba3bd980dacaabd6d72466e266ff931b3459180"
@@ -893670,12 +893677,13 @@ measured_at = "2026-12-24T20:27:55+00:00"
 size = 2238
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
+updated_at = "2026-12-24T23:28:39+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_gm_LoadCityIniData"
 name = "gm_LoadCityIniData"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
 
 ["GOLDTL.0x00517250".verification]
 source_hash = "6bd31c030b6dd45435912605ff753f025654368ec3621dc0de1a1956747461c5"
@@ -893715,13 +893723,13 @@ updated_by = "test"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
+updated_at = "2026-12-24T23:28:39+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_txt_GetCitySelectInfo"
 kind = "FUNCTION"
 name = "txt_GetCitySelectInfo"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetCitySelectInfo.c"
+moved_from = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
 
 ["GOLDTL.0x00517b10".verification]
 source_hash = "7872994178179bbd5907dc3d98f70cd44b3d22c865cb00cda3b2f16833894e04"
