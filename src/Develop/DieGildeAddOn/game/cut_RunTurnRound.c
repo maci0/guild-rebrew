@@ -87,6 +87,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 	int ent;
 	int found;
 	int turn;
+	int* ids;
 	rec35c* rec;
 
 	saved = cut_GetRandSeed();
@@ -137,27 +138,38 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 		kind = cut_CmdEntryTable[cutscene[8]].f8;
 		if (kind == 1) {
 			if (*(int*) (cutscene + 0xc) == *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
-				for (i = 0; i < (int) cutscene[0x30]; i++) {
-					ent = gm_LookupEntityRecordById(((int*) (cutscene + 0x34))[i]);
-					if (ent != 0 && *(unsigned char*) (ent + 2) != 6 && *(unsigned char*) (ent + 2) != 7 &&
-						((rec35c*) cut_ParticipantSlots)[i].f8 == 0) {
-						rec35c c1;
+				i = 0;
+				if (cutscene[0x30] > 0) {
+					ids = (int*) (cutscene + 0x34);
+					rec = (rec35c*) cut_ParticipantSlots;
+					do {
+						int* next;
 
-						cut_ActivePlayerEntity = ent;
-						c1 = ((rec35c*) cut_ParticipantSlots)[i];
-						if (cut_CmdEntryTable[cutscene[8]].f4 != 0) {
-							cut_CmdEntryTable[cutscene[8]].f4(&c1, id);
+						next = ids + 1;
+						ent = gm_LookupEntityRecordById(*ids);
+						if (ent != 0 && *(unsigned char*) (ent + 2) != 6 && *(unsigned char*) (ent + 2) != 7 &&
+							rec->f8 == 0) {
+							rec35c c1;
+
+							c1 = *rec;
+							cut_ActivePlayerEntity = ent;
+							if (cut_CmdEntryTable[cutscene[8]].f4 != 0) {
+								cut_CmdEntryTable[cutscene[8]].f4(&c1, id);
+							}
+							c1.f8 = 1;
+							c1.f4 = 0;
+							cm_StageRawPacketPayload(0x35c, &c1);
+							h = cm_RequestSendCutInfo(*(int*) (ent + 4), *(int*) cutscene);
+							while (cm_GetCommandStatus(h) == 0) {
+								cm_StepCommandQueue();
+							}
+							d2_AppendPendingPlayerNames(cutscene);
+							main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
 						}
-						c1.f8 = 1;
-						c1.f4 = 0;
-						cm_StageRawPacketPayload(0x35c, &c1);
-						h = cm_RequestSendCutInfo(*(int*) (ent + 4), *(int*) cutscene);
-						while (cm_GetCommandStatus(h) == 0) {
-							cm_StepCommandQueue();
-						}
-						d2_AppendPendingPlayerNames(cutscene);
-						main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
-					}
+						i++;
+						ids = next;
+						rec++;
+					} while (i < (int) cutscene[0x30]);
 				}
 			}
 			cut_ActivePlayerEntity = (int) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c);
