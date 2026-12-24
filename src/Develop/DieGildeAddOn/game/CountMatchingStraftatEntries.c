@@ -1,5 +1,5 @@
-#include "../../../Units/Error/error.h"
-#include "../command_internal.h"
+#include "../../Units/Error/error.h"
+#include "../command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

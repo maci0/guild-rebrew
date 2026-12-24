@@ -17,9 +17,9 @@ void d3_UpdateObjectLighting(char*);
 /* clang-format off */
 #include <stdio.h>
 #include <string.h>
-#include "../ch_motion.h"
+#include "ch_motion.h"
 
-#include "../../../Units/d3/d3_object.h"
+#include "../../Units/d3/d3_object.h"
 /* clang-format on */
 
 int d3_GetContextIndex(void*);
@@ -37,12 +37,11 @@ char* d3sm_GetObjectSuperMap(char*);
 #include "Develop/Units/d3/client_scene_transform.h"
 /* clang-format on */
 void d3_SetObjectRotation(char*, float*);
-char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 /* clang-format off */
-#include "../../../Units/d3/d3_animation.h"
+#include "../../Units/d3/d3_animation.h"
 
-#include "../../../Units/d3/d3_camera.h"
+#include "../../Units/d3/d3_camera.h"
 /* clang-format on */
 
 char d3_SetObjectVisible(char*, char);
@@ -55,7 +54,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 
 /* clang-format off */
 #include <stdarg.h>
-#include "../ch_queue.h"
+#include "ch_queue.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 /* clang-format on */
@@ -129,7 +128,7 @@ void ch_UpdateAttachedModelPosition(char* obj, unsigned char force)
 	*(int*) &rotation[2] = *(int*) (attachment + 0x8c);
 	rotation[1] += angle;
 	d3_SetObjectRotation(attachment, rotation);
-	if (d3sm_3D2SuperMap(map, (float*) (attachment + 0x4c), &col, &row, &height)) {
+	if (d3sm_3D2SuperMap((float*) map, (float*) (attachment + 0x4c), &col, &row, &height)) {
 		cell = *(int*) (((D3SM_MAP_RECORD*) map)->f_24.p + (((D3SM_MAP_RECORD*) map)->f_20 * row + col) * 0x1c);
 		if ((cell == 0 || cell == 13) && *(char**) (*(char**) (obj + 0x88) + 0xac) == 0) {
 			goto cache_position;

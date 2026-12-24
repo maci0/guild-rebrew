@@ -17,6 +17,7 @@ struct good {
 #pragma pack()
 
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_FindNextFilteredEntity(void);
 
 unsigned short gm_RandomMod(int);
 char* gm_QueryEntities();

@@ -213,7 +213,7 @@ extra frame byte at `90` is outside the 128-byte save slice and has no
 established meaning. The server opens the uploaded save through the gzip
 read path and can relay the buffered game state to other clients using the same frame pair.
 
-Sources: [host upload](../src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_SendGame.c),
+Sources: [host upload](../src/Develop/DieGildeAddOn/loadsave/ls_SendGame.c),
 [client allocation](../src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c),
 [client chunk handling](../src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c),
 [server transfer](../src/Develop/DieGildeAddOnServer/server.c),
