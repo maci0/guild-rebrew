@@ -42566,3 +42566,4 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
 - 2026-12-24. Status graphs refreshed by the pre-push hook after the fourth batch. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
 - 2026-12-24. Ten rows of `aemter.c` in `server.dll` are EXACT again. Decision owner: user (merge new PRs cleanly). Reason: PR #65 changed the client part of the file. Evidence and verification: rebuilt `server.dll` equals the reference; `verify --text` 316 of 316 EXACT.
 - 2026-12-24. Atlas references follow PR #65. Decision owner: user (keep the atlas current). Verification: `bun run check` reports 0 errors.
+- 2026-12-24. Status graphs refreshed by the pre-push hook after PR #65. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
