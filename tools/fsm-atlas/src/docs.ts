@@ -137,7 +137,7 @@ export function indexMarkdown(machines: Machine[], report: CoverageReport): stri
   L.push("```", "", "## Slices", "", "| Slice | Machines | States | Transitions | Overview |", "| --- | ---: | ---: | ---: | --- |");
   for (const s of report.slices) {
     const ov = machines.find((m) => m.id === `${s.slice}-overview`);
-    L.push(`| [${s.slice}](machines/${s.slice}/README.md) | ${s.machines} | ${s.states} | ${s.transitions} | ${ov ? `[${ov.title}](machines/${s.slice}/${ov.id}.md)` : ""} |`);
+    L.push(`| ${s.machines ? `[${s.slice}](machines/${s.slice}/README.md)` : s.slice} | ${s.machines} | ${s.states} | ${s.transitions} | ${ov ? `[${ov.title}](machines/${s.slice}/${ov.id}.md)` : ""} |`);
   }
   L.push(
     "",
