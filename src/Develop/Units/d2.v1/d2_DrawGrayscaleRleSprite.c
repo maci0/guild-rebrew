@@ -4,21 +4,9 @@
 #if !defined(REBREW_GOLD)
 static const double dbl_0_59 = 0.59;
 #endif
-typedef struct Seg {
-	unsigned int offset;
-	unsigned int count;
-} Seg;
-
-typedef struct Row {
-	unsigned int seg_count;
-	Seg segs[1];
-} Row;
-
 typedef struct Block {
 	char pad_000[0x0a];
 	unsigned short row_count;
-	char pad_00c[0x32 - 0x0c];
-	Row rows[1];
 } Block;
 
 typedef struct Surf16 {
@@ -30,56 +18,53 @@ typedef struct Surf16 {
 
 #if defined(REBREW_GOLD)
 void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
-unsigned int d2_PackColorForPixelFormat(unsigned int, unsigned int, unsigned int);
+unsigned int d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
 #else
 void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
-short d2_PackColorForPixelFormat(int, int, int);
+short d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
 #endif
 
 /* ADDRESS: GOLD 0x0047b8f0 */
 /* ADDRESS: GOLDTL 0x00478d50 */
 /* ADDRESS: GOLDDE 0x0047b900 */
+/* The rows start at 0x32: a segment count, then per segment the byte offset
+   to skip, the pixel count and the pixels. */
 void d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 {
 	unsigned short* base;
-	Row* r;
-	int i;
-	unsigned char cb;
-	int v;
-	unsigned char cr;
-	unsigned char cg;
 	unsigned short* p;
 	unsigned short* px;
-	Seg* seg;
+	unsigned char* seg;
+	unsigned int* line;
+	unsigned char cb, cg, cr;
+	float v;
+	int i;
 	unsigned int j;
 	unsigned int k;
 
-	r = (Row*) ((char*) b + 0x32);
-	seg = (Seg*) ((char*) r + 4);
+	seg = (unsigned char*) b + 0x36;
+	line = (unsigned int*) ((unsigned char*) b + 0x32);
 	base = s->bits + (y * s->pitch + x);
-	p = base;
 	for (i = 0; i < b->row_count; i++) {
-		for (j = 0; j < r->seg_count; j++) {
-			px = (unsigned short*) (seg + 1);
-			p += seg->offset >> 1;
-			for (k = 0; k < seg->count; k++) {
+		p = base;
+		for (j = 0; j < *line; j++) {
+			px = (unsigned short*) (seg + 8);
+			p += *(unsigned int*) seg >> 1;
+			for (k = 0; k < *(unsigned int*) (seg + 4); k++) {
+				gfx_UnpackPixelRgb(*px, &cb, &cg, &cr);
 #if defined(REBREW_GOLD)
-				gfx_UnpackPixelRgb(*px, &cb, &cg, &cr);
-				v = (((float) cr + (float) cb) * 0.2f + (float) cg * 0.59f);
-				*p = d2_PackColorForPixelFormat(v, v, v);
+				v = ((float) cr + (float) cb) * 0.2f + (float) cg * 0.59f;
 #else
-				gfx_UnpackPixelRgb(*px, &cb, &cg, &cr);
-				v = (((double) cr + (double) cb) * 0.2 + (double) cg * dbl_0_59);
-				*p = d2_PackColorForPixelFormat(v, v, v);
+				v = ((double) cr + (double) cb) * 0.2 + (double) cg * dbl_0_59;
 #endif
+				*p = d2_PackColorForPixelFormat(v, v, v);
 				px++;
 				p++;
 			}
-			seg = (Seg*) ((char*) (seg + 1) + seg->count * 2);
+			seg += *(unsigned int*) (seg + 4) * 2 + 8;
 		}
 		base += s->pitch;
-		p = base;
-		r = (Row*) seg;
-		seg = (Seg*) ((char*) r + 4);
+		line = (unsigned int*) seg;
+		seg += 4;
 	}
 }
