@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunNightWatchmanAnnouncements.c",
       "function": "he_RunNightWatchmanAnnouncements",
       "module": "GOLDTL",
       "va": "0x0056e980",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunNightWatchmanAnnouncements.c",
       "function": "he_StartNightWatchmanAnnouncements",
       "module": "GOLDTL",
       "va": "0x0056e8e0",
@@ -131,7 +129,7 @@
         "he_FreeAction"
       ],
       "doc": "The day changed: the record is freed in any state.",
-      "src": "he_RunNightWatchmanAnnouncements.c:45"
+      "src": "he_RunNightWatchmanAnnouncements:7"
     },
     {
       "from": "s0",
@@ -147,7 +145,7 @@
         "gm_RandomMod"
       ],
       "doc": "Signal sound, and with voice_roll the spoken morning lines chosen by the opening hour (7, 8 with a season 2 variant, 9) plus a 2 in 10 extra line. Due time = now with hour = closing hour, minute 0.",
-      "src": "he_RunNightWatchmanAnnouncements.c:103"
+      "src": "he_RunNightWatchmanAnnouncements:65"
     },
     {
       "from": "s0",
@@ -157,7 +155,7 @@
         "gm_AddTime"
       ],
       "doc": "Not the opening hour: due time = now, then gm_AddTime(gm_GameTime, 0, 0, 1).",
-      "src": "he_RunNightWatchmanAnnouncements.c:56"
+      "src": "he_RunNightWatchmanAnnouncements:18"
     },
     {
       "from": "s1",
@@ -173,7 +171,7 @@
         "gm_RandomMod"
       ],
       "doc": "Evening lines chosen by the closing hour (19, 20 with a season 2 variant, 21). Due time = today 0x16:0x1e.",
-      "src": "he_RunNightWatchmanAnnouncements.c:158"
+      "src": "he_RunNightWatchmanAnnouncements:120"
     },
     {
       "from": "s1",
@@ -182,7 +180,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunNightWatchmanAnnouncements.c:111",
+      "src": "he_RunNightWatchmanAnnouncements:73",
       "doc": "It is not closing time yet. The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
@@ -199,7 +197,7 @@
         "he_FreeAction"
       ],
       "doc": "Signal sound and, with voice_roll, NACHTWAECHTER_NACHTS_ENDE.",
-      "src": "he_RunNightWatchmanAnnouncements.c:171"
+      "src": "he_RunNightWatchmanAnnouncements:133"
     },
     {
       "from": "s2",
@@ -208,7 +206,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunNightWatchmanAnnouncements.c:163",
+      "src": "he_RunNightWatchmanAnnouncements:125",
       "doc": "The time is outside the night window (hour 22 or later, minutes 30 to 49). The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
@@ -218,28 +216,28 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunNightWatchmanAnnouncements.c:175",
+      "src": "he_RunNightWatchmanAnnouncements:137",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements.c:173",
+      "src": "he_RunNightWatchmanAnnouncements:135",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements.c:173",
+      "src": "he_RunNightWatchmanAnnouncements:135",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements.c:173",
+      "src": "he_RunNightWatchmanAnnouncements:135",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

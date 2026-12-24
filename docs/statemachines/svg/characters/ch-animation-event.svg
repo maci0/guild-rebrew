@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 604" width="537" height="604" role="img" aria-labelledby="t d" data-machine="ch-animation-event" data-body="0 74 537 530">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 604" width="537" height="604" role="img" aria-labelledby="t d" data-machine="ch-animation-event" data-key="76a932c16c73" data-body="0 74 537 530">
 <title id="t">Sit down animation event (kind 47)</title><desc id="d">Handler of action kind 47. The first call attaches the named clip and marks the character as owned by an animation event (flag 0x2). When the clip is finished the character gets the sitting flag (0x10) and the entry is removed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

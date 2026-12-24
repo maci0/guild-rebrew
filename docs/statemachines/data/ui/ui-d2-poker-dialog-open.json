@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_OpenPokerDialog",
-      "file": "src/Develop/Units/d2.v1/d2_OpenPokerDialog.c",
       "module": "GOLDTL",
       "va": "0x005e6ba0",
       "status": "RELOC",
@@ -74,7 +73,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The form Locations\\zigeuner\\poker is loaded, centered and its id stored. A second global (0x6ad580) is reset to -1, the slot records of sub windows 2, 3 and 6 are reset, a row of five buttons is created in window 6 and the third button (0x6ad574) starts disabled.",
-      "src": "d2_OpenPokerDialog.c:32"
+      "src": "d2_OpenPokerDialog:8"
     },
     {
       "from": "closed",
@@ -87,7 +86,7 @@
         "d2_LoadForm"
       ],
       "doc": "The form cannot be loaded. The id stays -1 and the card game gets 0.",
-      "src": "d2_OpenPokerDialog.c:33"
+      "src": "d2_OpenPokerDialog:9"
     },
     {
       "from": "open",
@@ -97,11 +96,10 @@
         "ret = 0"
       ],
       "doc": "The dialog is already on screen, so the call is refused with 0.",
-      "src": "d2_OpenPokerDialog.c:29"
+      "src": "d2_OpenPokerDialog:5"
     }
   ],
   "notes": [
-    "The C file is a byte transcription of the native code (naked function with _emit). Line numbers point at the transcribed instructions.",
     "d2_DestroyCardGameForm (GOLDTL 0x005e6dd0) destroys the form and writes -1 back (0x005e6dde); it is the only other writer of 0x6ad568 (rebrew binary xrefs). The GOLD and GOLDDETL bodies were not compared."
   ]
 }

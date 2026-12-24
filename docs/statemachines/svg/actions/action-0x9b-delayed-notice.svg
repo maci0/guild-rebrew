@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 530" width="484" height="530" role="img" aria-labelledby="t d" data-machine="action-0x9b-delayed-notice" data-body="0 74 484 456">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 530" width="484" height="530" role="img" aria-labelledby="t d" data-machine="action-0x9b-delayed-notice" data-key="764c4d5f9b5a" data-body="0 74 484 456">
 <title id="t">Action 0x9b: skills halved for 48 hours</title><desc id="d">A character stabbed with a paralysing poison by a hired assassin (texts _MN_SCHLEICHENDE_LAEHMUNG, creeping paralysis) has weaker skills for two days. Kind 0x9b, registered by he_RegisterAssassinHandlers, no name in he_ActionNames. he_TryTriggerAction0x9b creates it for the victim (+0xac) after two skill checks, with the owner of the assassin's building at +0xb0. While the record exists gm_GetEntitySkill multiplies the victim's skills by 0.5, or by 0.75 with special object 0x2c4 (Antidote), and he_HasNoActiveAction0x9b blocks a second one. After 48 hours the dispatch posts text 0x4035 to the victim and text 0x4036 to the entity at +0xb0, then frees the record.</desc>
 <style>
 .fa-bg{fill:#0a1130}

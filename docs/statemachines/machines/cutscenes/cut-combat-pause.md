@@ -36,8 +36,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fight runs | space | `network == 0` | Fight stands still | The player stops the fight. |  | `ch_SetAnimationPaused` `d2_ShowStatusBanner` | `cut_RunTacticalCombat.c:92` |
-| 1 | Fight stands still | space | `network == 0` | Fight runs | The player lets the fight go on. |  | `ch_SetAnimationPaused` `d2_ShowStatusBanner` | `cut_RunTacticalCombat.c:92` |
+| 0 | Fight runs | space | `network == 0` | Fight stands still | The player stops the fight. |  | `ch_SetAnimationPaused` `d2_ShowStatusBanner` | `cut_RunTacticalCombat:26` |
+| 1 | Fight stands still | space | `network == 0` | Fight runs | The player lets the fight go on. |  | `ch_SetAnimationPaused` `d2_ShowStatusBanner` | `cut_RunTacticalCombat:26` |
 
 ## Events
 

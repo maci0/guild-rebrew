@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 378" width="837" height="378" role="img" aria-labelledby="t d" data-machine="ui-d2-sabotage-actions-hud" data-body="0 74 837 304">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 378" width="837" height="378" role="img" aria-labelledby="t d" data-machine="ui-d2-sabotage-actions-hud" data-key="802b35ddc37f" data-body="0 74 837 304">
 <title id="t">Sabotage actions menu loop</title><desc id="d">Modal click menu for the covert actions of a character. Each frame it registers four status texts and routes a click to the city map picker for sabotage, the person picker for a beating, the Talente (talents) dialog or the bribe payment picker.</desc>
 <style>
 .fa-bg{fill:#0a1130}

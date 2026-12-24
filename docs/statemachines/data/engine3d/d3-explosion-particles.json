@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_UpdateExplosionParticles",
-      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00417bf0",
       "basis": "source"
@@ -74,7 +73,7 @@
       ],
       "returns": "1",
       "doc": "The blast is still running: every fragment is placed at its direction times the eased progress (plus the track's vertical lift on y), grows from 1 to 1.4 times the base size and fades its intensity byte from 255 toward 0. The offsets are relative to the effect node, no start point is added.",
-      "src": "d3_tools.c:1872"
+      "src": "d3_UpdateExplosionParticles:9"
     },
     {
       "from": "expanding",
@@ -85,11 +84,11 @@
       ],
       "returns": "0",
       "doc": "The current tick has reached start time plus duration, which ends the explosion.",
-      "src": "d3_tools.c:1882"
+      "src": "d3_UpdateExplosionParticles:19"
     }
   ],
   "notes": [
-    "GOLD 0x00415f30 and GOLDDETL 0x004159f0 are RELOC twins; the GOLD struct has a different field order (see the #if at line 26).",
-    "Positions are only written while progress lies in 0..1 (line 48); progress is eased as 1 - (cos((p + 1) * pi/2) + 1), which equals sin(p * pi/2) (line 49). The elapsed time is unsigned, so a tick before the start time gives a huge progress: nothing is written, but the callback still returns 1."
+    "GOLD 0x00415f30 and GOLDDETL 0x004159f0 are RELOC twins; the GOLD struct has a different field order.",
+    "Positions are only written while progress lies in 0..1 (d3_UpdateExplosionParticles:9); progress is eased as 1 - (cos((p + 1) * pi/2) + 1), which equals sin(p * pi/2) (d3_UpdateExplosionParticles:10). The elapsed time is unsigned, so a tick before the start time gives a huge progress: nothing is written, but the callback still returns 1."
   ]
 }

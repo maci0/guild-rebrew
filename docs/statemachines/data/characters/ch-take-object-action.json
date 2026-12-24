@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "ch_TakingObject",
-      "file": "src/Develop/DieGildeAddOn/game/character_object.c",
       "module": "GOLDTL",
       "va": "0x004068e0",
       "basis": "source"
     },
     {
       "function": "ch_DroppingObject",
-      "file": "src/Develop/DieGildeAddOn/game/character_object.c",
       "module": "GOLDTL",
       "va": "0x00406b50",
       "basis": "source"
@@ -119,7 +117,7 @@
         "ch_SetBodyAttachment",
         "ch_RemoveQueueEntry"
       ],
-      "src": "character_object.c:23",
+      "src": "ch_TakingObject:12",
       "doc": "Without a motion the object (name +0x130) is attached to slot +0x38 at once and the entry removed."
     },
     {
@@ -130,7 +128,7 @@
       "calls": [
         "ch_LoadCharacterMotion"
       ],
-      "src": "character_object.c:20",
+      "src": "ch_TakingObject:9",
       "doc": "The take motion is loaded into +0x170; the same run already goes on to the trigger frame test."
     },
     {
@@ -141,7 +139,7 @@
       "calls": [
         "ch_RemoveQueueEntry"
       ],
-      "src": "character_object.c:64",
+      "src": "ch_DroppingObject:9",
       "doc": "The character holds nothing, so the drop action is removed without effect."
     },
     {
@@ -157,7 +155,7 @@
         "ch_SetBodyAttachment",
         "ch_RemoveQueueEntry"
       ],
-      "src": "character_object.c:71",
+      "src": "ch_DroppingObject:16",
       "doc": "No next animation is pending after the optional motion load (no motion, or the load queued nothing), so the slot is emptied at once and the entry removed."
     },
     {
@@ -168,7 +166,7 @@
       "calls": [
         "ch_LoadCharacterMotion"
       ],
-      "src": "character_object.c:68",
+      "src": "ch_DroppingObject:13",
       "doc": "The drop motion is loaded into +0x174 and queued, or another next animation is already pending; the action waits for it to start."
     },
     {
@@ -182,7 +180,7 @@
       "calls": [
         "ch_SetBodyAttachment"
       ],
-      "src": "character_object.c:33",
+      "src": "ch_TakingObject:22",
       "doc": "The take motion reached the trigger frame, so the object is attached to the hand slot."
     },
     {
@@ -196,7 +194,7 @@
       "calls": [
         "ch_SetBodyAttachment"
       ],
-      "src": "character_object.c:78",
+      "src": "ch_DroppingObject:23",
       "doc": "The drop motion reached the trigger frame, so the hand slot is emptied."
     },
     {
@@ -212,7 +210,7 @@
         "ch_CheckAniMorph",
         "ch_RemoveQueueEntry"
       ],
-      "src": "character_object.c:40",
+      "src": "ch_TakingObject:29",
       "doc": "The motion ended before the trigger frame, so the object is attached late and the entry removed. The function formats a warning text that is never shown."
     },
     {
@@ -228,7 +226,7 @@
         "ch_CheckAniMorph",
         "ch_RemoveQueueEntry"
       ],
-      "src": "character_object.c:83",
+      "src": "ch_DroppingObject:28",
       "doc": "The motion ended before the trigger frame, so the slot is emptied late and the entry removed. The function formats a warning text that is never shown."
     },
     {
@@ -240,7 +238,7 @@
         "ch_CheckAniMorph",
         "ch_RemoveQueueEntry"
       ],
-      "src": "character_object.c:46",
+      "src": "ch_TakingObject:35",
       "doc": "The motion has ended after the slot change, so the entry is removed."
     },
     {
@@ -252,7 +250,7 @@
         "ch_CheckAniMorph",
         "ch_RemoveQueueEntry"
       ],
-      "src": "character_object.c:91",
+      "src": "ch_DroppingObject:36",
       "doc": "The motion has ended after the slot change, so the entry is removed."
     },
     {
@@ -260,7 +258,7 @@
       "to": "playing",
       "event": "take",
       "guard": "next_pending",
-      "src": "character_object.c:29",
+      "src": "ch_TakingObject:18",
       "doc": "The motion is still queued as next animation, so the action waits."
     },
     {
@@ -268,7 +266,7 @@
       "to": "playing",
       "event": "drop",
       "guard": "next_pending",
-      "src": "character_object.c:76",
+      "src": "ch_DroppingObject:21",
       "doc": "The motion is still queued as next animation, so the action waits."
     }
   ],

@@ -56,16 +56,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | HUD | tick | `!trigger` | HUD | Neither the key nor one of the two buttons was used. |  |  | `d2_HandleEntityChooser.c:32` |
-| 1 | HUD | tick |  | City map open | The player asked for the city map. |  | `d2_RunCityScrollMapDialog` | `d2_HandleEntityChooser.c:44` |
-| 2 | City map open | closed | `!picked` | No action | The map was closed without a pick, or selection is locked. |  |  | `d2_HandleEntityChooser.c:45` |
-| 3 | City map open | closed |  | What to do with the pick | The player picked a building on the city map. The game now decides whether to move the camera there or to enter it. |  |  | `d2_HandleEntityChooser.c:48` |
-| 4 | What to do with the pick | automatic | `inside && is_kontor` | Building entry requested | From inside a building the player goes to a Kontor's main room 0xfd. |  | `d2_EnterBuildingObjekt` | `d2_HandleEntityChooser.c:50` |
-| 5 | What to do with the pick | automatic | `inside` | Building entry requested | From inside a building the player goes to the picked building without a room id (-1). |  | `d2_EnterBuildingObjekt` | `d2_HandleEntityChooser.c:53` |
-| 6 | What to do with the pick | automatic | `is_kontor && may_use` | Building entry requested | A Kontor the player may use is entered directly at its main room. |  | `d2_EnterBuildingObjekt` | `d2_HandleEntityChooser.c:58` |
-| 7 | What to do with the pick | automatic | `is_kontor` | No action | A Kontor the player may not use is ignored. |  |  | `d2_HandleEntityChooser.c:60` |
-| 8 | What to do with the pick | automatic | `!visiting` | Camera moved to the building | In the town view other buildings are only shown, not entered. |  | `d3_FocusCameraOnEntity` | `d2_HandleEntityChooser.c:63` |
-| 9 | What to do with the pick | automatic |  | Building entry requested | While visiting a building the player switches to the picked one at its stored room id. |  | `d2_EnterBuildingObjekt` | `d2_HandleEntityChooser.c:66` |
+| 0 | HUD | tick | `!trigger` | HUD | Neither the key nor one of the two buttons was used. |  |  | `d2_HandleEntityChooser:6` |
+| 1 | HUD | tick |  | City map open | The player asked for the city map. |  | `d2_RunCityScrollMapDialog` | `d2_HandleEntityChooser:18` |
+| 2 | City map open | closed | `!picked` | No action | The map was closed without a pick, or selection is locked. |  |  | `d2_HandleEntityChooser:19` |
+| 3 | City map open | closed |  | What to do with the pick | The player picked a building on the city map. The game now decides whether to move the camera there or to enter it. |  |  | `d2_HandleEntityChooser:22` |
+| 4 | What to do with the pick | automatic | `inside && is_kontor` | Building entry requested | From inside a building the player goes to a Kontor's main room 0xfd. |  | `d2_EnterBuildingObjekt` | `d2_HandleEntityChooser:24` |
+| 5 | What to do with the pick | automatic | `inside` | Building entry requested | From inside a building the player goes to the picked building without a room id (-1). |  | `d2_EnterBuildingObjekt` | `d2_HandleEntityChooser:27` |
+| 6 | What to do with the pick | automatic | `is_kontor && may_use` | Building entry requested | A Kontor the player may use is entered directly at its main room. |  | `d2_EnterBuildingObjekt` | `d2_HandleEntityChooser:32` |
+| 7 | What to do with the pick | automatic | `is_kontor` | No action | A Kontor the player may not use is ignored. |  |  | `d2_HandleEntityChooser:34` |
+| 8 | What to do with the pick | automatic | `!visiting` | Camera moved to the building | In the town view other buildings are only shown, not entered. |  | `d3_FocusCameraOnEntity` | `d2_HandleEntityChooser:37` |
+| 9 | What to do with the pick | automatic |  | Building entry requested | While visiting a building the player switches to the picked one at its stored room id. |  | `d2_EnterBuildingObjekt` | `d2_HandleEntityChooser:40` |
 
 ## Events
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1355 980" width="1355" height="980" role="img" aria-labelledby="t d" data-machine="character-entity-create" data-body="0 74 1355 906">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1355 980" width="1355" height="980" role="img" aria-labelledby="t d" data-machine="character-entity-create" data-key="0116e5dac21d" data-body="0 74 1355 906">
 <title id="t">Character entity creation</title><desc id="d">gm_AllocClientSpieler (Gold) claims one of the 768 entity slots and fills a new character. Preset characters and rulers take short paths. Everyone else is built from the parents when both exist, otherwise as a founder with a new family id.</desc>
 <style>
 .fa-bg{fill:#0a1130}

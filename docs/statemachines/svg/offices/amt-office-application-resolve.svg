@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 586 770" width="586" height="770" role="img" aria-labelledby="t d" data-machine="amt-office-application-resolve" data-body="0 74 586 696">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 586 770" width="586" height="770" role="img" aria-labelledby="t d" data-machine="amt-office-application-resolve" data-key="61438cd9cf66" data-body="0 74 586 696">
 <title id="t">AI resolution of one office group</title><desc id="d">Resolves all open decisions of one office group without a council session. Pass 1 votes on every dismissal motion, pass 2 fills every vacant seat that has applicants. Each decision sends an office command and waits for it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

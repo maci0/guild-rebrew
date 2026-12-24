@@ -9,7 +9,6 @@
   "stateVar": "d2_WindowDragActive",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateWindowDrag.c",
       "function": "d2_UpdateWindowDrag",
       "module": "GOLDTL",
       "va": "0x005b0f00",
@@ -180,7 +179,7 @@
         "offY = startOffY + cursorY - startCursorY"
       ],
       "doc": "The player grabs the map. The cursor is limited so that the map cannot be pulled past its edges. The press call does not return early: it falls through to the offset update, so the map already follows the polled cursor in this frame.",
-      "src": "d2_UpdateWindowDrag.c:112"
+      "src": "d2_UpdateWindowDrag:8"
     },
     {
       "from": "idle",
@@ -189,7 +188,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d2_UpdateWindowDrag.c:141",
+      "src": "d2_UpdateWindowDrag:37",
       "doc": "The player is not dragging, so the view stays where it is."
     },
     {
@@ -211,7 +210,7 @@
         "io_SetMouseCursorPos"
       ],
       "doc": "The player lets go. The map stays where it is and the cursor returns to a stored position.",
-      "src": "d2_UpdateWindowDrag.c:129"
+      "src": "d2_UpdateWindowDrag:25"
     },
     {
       "from": "dragging",
@@ -223,7 +222,7 @@
         "offY = startOffY + cursorY - startCursorY"
       ],
       "doc": "The map moves with the mouse.",
-      "src": "d2_UpdateWindowDrag.c:143"
+      "src": "d2_UpdateWindowDrag:39"
     }
   ],
   "notes": [

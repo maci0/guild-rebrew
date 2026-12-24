@@ -9,21 +9,18 @@
   "stateVar": "d2_HoverTooltipEntries[i].o",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetHoverTooltip.c",
       "function": "d2_SetHoverTooltip",
       "module": "GOLDTL",
       "va": "0x00531c40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c",
       "function": "d2_RenderHoverTooltips",
       "module": "GOLDTL",
       "va": "0x00532650",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ClearHoverTooltipSlot.c",
       "function": "d2_ClearHoverTooltipSlot",
       "module": "GOLDTL",
       "va": "0x00531c00",
@@ -104,7 +101,7 @@
       "event": "say",
       "guard": "!in_scene",
       "doc": "The person is not in the shown scene, so the line is dropped.",
-      "src": "d2_SetHoverTooltip.c:32"
+      "src": "d2_SetHoverTooltip:10"
     },
     {
       "from": "free",
@@ -112,7 +109,7 @@
       "event": "say",
       "guard": "!same_person",
       "doc": "The person's line appears above their head.",
-      "src": "d2_SetHoverTooltip.c:59"
+      "src": "d2_SetHoverTooltip:37"
     },
     {
       "from": "speaking",
@@ -120,7 +117,7 @@
       "event": "say",
       "guard": "same_person",
       "doc": "The person is still speaking. Further clicks do not change the line.",
-      "src": "d2_SetHoverTooltip.c:36"
+      "src": "d2_SetHoverTooltip:14"
     },
     {
       "from": "speaking",
@@ -128,7 +125,7 @@
       "event": "say",
       "guard": "all_used && in_scene",
       "doc": "Every label is in use, so an older line makes room for the new one.",
-      "src": "d2_SetHoverTooltip.c:51"
+      "src": "d2_SetHoverTooltip:29"
     },
     {
       "from": "speaking",
@@ -165,12 +162,12 @@
         "d2_ClearHoverTooltipSlot"
       ],
       "doc": "The character left the scene and takes the line along.",
-      "src": "d2_SetHoverTooltip.c:63"
+      "src": "d2_SetHoverTooltip:41"
     }
   ],
   "notes": [
     "When all labels are in use the last one whose time stamp lies before the current tick is reused, not the oldest.",
     "All of d2_RenderHoverTooltips (GOLDTL 0x00532650) was read and agrees with the C.",
-    "If every label was set in the current tick, the new line is dropped (line 55)."
+    "If every label was set in the current tick, the new line is dropped (d2_SetHoverTooltip:33)."
   ]
 }

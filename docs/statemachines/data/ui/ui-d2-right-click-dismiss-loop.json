@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunRightClickDismissLoop",
-      "file": "src/Develop/Units/d2.v1/d2_RunRightClickDismissLoop.c",
       "module": "GOLDTL",
       "va": "0x005c8090",
       "status": "RELOC",
@@ -66,7 +65,7 @@
       "from": "idle",
       "to": "waiting",
       "event": "enter",
-      "src": "d2_RunRightClickDismissLoop.c:10",
+      "src": "d2_RunRightClickDismissLoop:3",
       "doc": "The wait for the player's dismissal begins. The flag is not cleared here, so a close request still pending from earlier code ends the loop after the first frame."
     },
     {
@@ -76,7 +75,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRightClickDismissLoop.c:11",
+      "src": "d2_RunRightClickDismissLoop:4",
       "doc": "The player dismisses the form with the right mouse button. Nothing is sent."
     },
     {
@@ -84,14 +83,14 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunRightClickDismissLoop.c:14",
+      "src": "d2_RunRightClickDismissLoop:7",
       "doc": "The dismissal took effect and the loop returns to the caller."
     },
     {
       "from": "waiting",
       "to": "waiting",
       "event": "frame",
-      "src": "d2_RunRightClickDismissLoop.c:14",
+      "src": "d2_RunRightClickDismissLoop:7",
       "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
     }
   ],

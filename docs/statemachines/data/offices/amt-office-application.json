@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "amt_ApplyForOffice",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e7d40",
@@ -17,7 +16,6 @@
     },
     {
       "function": "amt_ValidateOfficeApplication",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x004e7ff0",
@@ -25,7 +23,6 @@
     },
     {
       "function": "amt_ApplyForOffice",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLD",
       "va": "0x004e6180",
@@ -33,7 +30,6 @@
     },
     {
       "function": "amt_ValidateAndAssignOffice",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "SERVER",
       "va": "0x1000b290",
@@ -41,7 +37,6 @@
     },
     {
       "function": "amt_ValidateOfficeCandidate",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e7f20",
@@ -49,7 +44,6 @@
     },
     {
       "function": "cm_ExAssignOffice",
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004cc410",
@@ -194,7 +188,7 @@
       "to": "pick",
       "event": "apply",
       "doc": "The character asks to apply for an office.",
-      "src": "aemter.c:683"
+      "src": "amt_ApplyForOffice:9"
     },
     {
       "from": "pick",
@@ -205,7 +199,7 @@
       ],
       "returns": "-1",
       "doc": "The character already has a pending application and cannot apply for a second office.",
-      "src": "aemter.c:684"
+      "src": "amt_ApplyForOffice:10"
     },
     {
       "from": "pick",
@@ -216,7 +210,7 @@
       ],
       "returns": "-1",
       "doc": "No city office with that role exists, so nothing is sent.",
-      "src": "aemter.c:692"
+      "src": "amt_ApplyForOffice:18"
     },
     {
       "from": "pick",
@@ -231,7 +225,7 @@
         "cm_SendAssignOffice"
       ],
       "doc": "Two seat role: an open first seat becomes the primary seat and an open second seat the alternate. If only the second seat is open it becomes the primary.",
-      "src": "aemter.c:724"
+      "src": "amt_ApplyForOffice:50"
     },
     {
       "from": "pick",
@@ -242,7 +236,7 @@
       ],
       "returns": "-1",
       "doc": "Neither seat of this office is open, so the character cannot apply.",
-      "src": "aemter.c:730"
+      "src": "amt_ApplyForOffice:56"
     },
     {
       "from": "pick",
@@ -257,7 +251,7 @@
         "cm_SendAssignOffice"
       ],
       "doc": "The office has one seat and it is vacant and open, so the application is sent.",
-      "src": "aemter.c:741"
+      "src": "amt_ApplyForOffice:67"
     },
     {
       "from": "pick",
@@ -267,7 +261,7 @@
       ],
       "returns": "-1",
       "doc": "The seat is held, closed or already has 4 applicants, so the application is not sent.",
-      "src": "aemter.c:730"
+      "src": "amt_ApplyForOffice:56"
     },
     {
       "from": "sent",
@@ -277,7 +271,7 @@
         "amt_ValidateOfficeApplication"
       ],
       "doc": "The application command reaches execution.",
-      "src": "command.c:13070"
+      "src": "cm_ExAssignOffice:7"
     },
     {
       "from": "check",
@@ -343,7 +337,7 @@
         "applied = 0"
       ],
       "doc": "The applicant got the office, so the application is settled. amt_ApplyOfficeAssignment clears +0x168 when it equals the new role.",
-      "src": "aemter.c:1450"
+      "src": "amt_ApplyOfficeAssignment:81"
     },
     {
       "from": "registered",
@@ -353,14 +347,14 @@
         "applied = 0"
       ],
       "doc": "The application is dropped without an appointment. Done by amt_ClearEntityOffices, amt_ReleaseEntityOffices or the attribute change sent by amt_SyncAllOfficeSlots.",
-      "src": "aemter.c:1885"
+      "src": "amt_ReleaseEntityOffices:21"
     }
   ],
   "notes": [
     "The checks and writes of amt_ValidateOfficeApplication were read from GoldTL 0x004e7ff0 and agree with the C body.",
     "amt_ApplyForOffice: GOLD 0x004e6180, GOLDDE 0x004e6180, GOLDTL 0x004e7d40 and GOLDDETL 0x004d4350.",
-    "The server uses amt_ValidateAndAssignOffice (aemter.c:806) with the same tests and writes. amt_ValidateOfficeCandidate (aemter.c:753) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.",
-    "In amt_ApplyForOffice, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at lines 82 to 90 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.",
+    "The server uses amt_ValidateAndAssignOffice (amt_ValidateAndAssignOffice:1) with the same tests and writes. amt_ValidateOfficeCandidate (amt_ValidateOfficeCandidate:1) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.",
+    "In amt_ApplyForOffice, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at amt_ApplyForOffice:55-63 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.",
     "Callers: d2_RunAmtsbewerbungDialog, ai_RunAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.",
     "A character whose application is pending cannot apply again until +0x168 is cleared."
   ]

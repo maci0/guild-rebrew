@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Queue empty | queue |  | Commands queued | The first received command is stored for execution. | `free_nodes--`<br>`queued = 1`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `server.c:1530` |
-| 1 | Commands queued | queue | `free_nodes > 0` | Commands queued | Another received command is appended behind the waiting ones. | `free_nodes--`<br>`queued++`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `server.c:1521` |
-| 2 | Commands queued | queue |  | Commands queued | Log "Commandbuffer full!". srv_LoadBuf returns -1. | `ret = -1` |  | `server.c:1513` |
-| 3 | Commands queued | process | `queued == 1` | Queue empty | The last waiting command is executed and the queue is empty again. | `queued = 0`<br>`free_nodes++` |  | `server.c:1658` |
-| 4 | Commands queued | process |  | Commands queued | One waiting command is executed and its node is reused. | `queued--`<br>`free_nodes++` |  | `server.c:1658` |
+| 0 | Queue empty | queue |  | Commands queued | The first received command is stored for execution. | `free_nodes--`<br>`queued = 1`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `srv_QueueCommandForProcessing:24` |
+| 1 | Commands queued | queue | `free_nodes > 0` | Commands queued | Another received command is appended behind the waiting ones. | `free_nodes--`<br>`queued++`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `srv_QueueCommandForProcessing:15` |
+| 2 | Commands queued | queue |  | Commands queued | Log "Commandbuffer full!". srv_LoadBuf returns -1. | `ret = -1` |  | `srv_QueueCommandForProcessing:7` |
+| 3 | Commands queued | process | `queued == 1` | Queue empty | The last waiting command is executed and the queue is empty again. | `queued = 0`<br>`free_nodes++` |  | `cm_ProcessCommandQueue:55` |
+| 4 | Commands queued | process |  | Commands queued | One waiting command is executed and its node is reused. | `queued--`<br>`free_nodes++` |  | `cm_ProcessCommandQueue:55` |
 
 ## Events
 
@@ -69,5 +69,5 @@ stateDiagram-v2
 
 ## Notes
 
-- srv_LoadBuf writes the slot index into byte 3 of the command before it queues it (server.c:1400, server.c:1407). The handlers and the reply routing use that byte as the sender.
+- srv_LoadBuf writes the slot index into byte 3 of the command before it queues it (srv_LoadBuf:134, srv_LoadBuf:141). The handlers and the reply routing use that byte as the sender.
 - Nodes that belong to an open command group stay queued (see cm-server-process-command-queue).

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 987 670" width="987" height="670" role="img" aria-labelledby="t d" data-machine="ui-d2-verhoer-mode2" data-body="0 74 987 596">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 987 670" width="987" height="670" role="img" aria-labelledby="t d" data-machine="ui-d2-verhoer-mode2" data-key="29bb95ab9724" data-body="0 74 987 596">
 <title id="t">Interrogation privilege, mode 2</title><desc id="d">The second version of the Verhoer (interrogation) privilege. It sends action 0x45, HE_ERPRESSUNG (blackmail), with a nonzero mode at +0xb4: for 24 hours instead of 96 the target counts as blackmailed and the holder can use the target's privileges. The mode is 2 here. A human player picks a target from an office list and confirms in the dialog privillegien\verhoer. A computer character decides at once and returns a status code.</desc>
 <style>
 .fa-bg{fill:#0a1130}

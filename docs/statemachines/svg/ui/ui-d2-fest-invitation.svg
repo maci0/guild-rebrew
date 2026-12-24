@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 845 1130" width="845" height="1130" role="img" aria-labelledby="t d" data-machine="ui-d2-fest-invitation" data-body="0 74 845 1056">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 845 1130" width="845" height="1130" role="img" aria-labelledby="t d" data-machine="ui-d2-fest-invitation" data-key="86dece72c441" data-body="0 74 845 1056">
 <title id="t">Fest (feast at the residence) invitation</title><desc id="d">Plans a feast at the player's residence in three steps: pick the menu, pick a musician if the residence has object 0x18 (Music Room), then choose up to four guests and send the invitations. If a feast (action 0x37) is already planned for the residence, only its summary is shown.</desc>
 <style>
 .fa-bg{fill:#0a1130}

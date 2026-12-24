@@ -12,29 +12,25 @@
       "function": "cm_ExSysMessage",
       "module": "SERVER",
       "va": "0x1000efb0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_RequestIncreaseGameSpeed",
       "module": "GOLDTL",
       "va": "0x004c4890",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_SendDecreaseGameSpeed",
       "module": "GOLDTL",
       "va": "0x004c48c0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_SetGameSpeedSetting",
       "module": "GOLDTL",
       "va": "0x004c4860",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -108,7 +104,7 @@
         "d2_ShowStatusBanner",
         "gm_ApplyGameSettings"
       ],
-      "src": "command.c:2827",
+      "src": "cm_RequestIncreaseGameSpeed:5",
       "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
     },
     {
@@ -116,7 +112,7 @@
       "to": "s0",
       "event": "set",
       "guard": "min(target, 4) == 0",
-      "src": "command.c:10309",
+      "src": "SERVER.cm_ExSysMessage:14",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
@@ -128,7 +124,7 @@
         "d2_ShowStatusBanner",
         "gm_ApplyGameSettings"
       ],
-      "src": "command.c:2827",
+      "src": "cm_RequestIncreaseGameSpeed:5",
       "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
     },
     {
@@ -140,7 +136,7 @@
         "d2_ShowStatusBanner",
         "gm_ApplyGameSettings"
       ],
-      "src": "command.c:2841",
+      "src": "cm_SendDecreaseGameSpeed:5",
       "doc": "The player presses 'slower'. Every machine slows down together."
     },
     {
@@ -148,7 +144,7 @@
       "to": "s1",
       "event": "set",
       "guard": "min(target, 4) == 1",
-      "src": "command.c:10309",
+      "src": "SERVER.cm_ExSysMessage:14",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
@@ -160,7 +156,7 @@
         "d2_ShowStatusBanner",
         "gm_ApplyGameSettings"
       ],
-      "src": "command.c:2827",
+      "src": "cm_RequestIncreaseGameSpeed:5",
       "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
     },
     {
@@ -172,7 +168,7 @@
         "d2_ShowStatusBanner",
         "gm_ApplyGameSettings"
       ],
-      "src": "command.c:2841",
+      "src": "cm_SendDecreaseGameSpeed:5",
       "doc": "The player presses 'slower'. Every machine slows down together."
     },
     {
@@ -180,7 +176,7 @@
       "to": "s2",
       "event": "set",
       "guard": "min(target, 4) == 2",
-      "src": "command.c:10309",
+      "src": "SERVER.cm_ExSysMessage:14",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
@@ -192,7 +188,7 @@
         "d2_ShowStatusBanner",
         "gm_ApplyGameSettings"
       ],
-      "src": "command.c:2827",
+      "src": "cm_RequestIncreaseGameSpeed:5",
       "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
     },
     {
@@ -204,7 +200,7 @@
         "d2_ShowStatusBanner",
         "gm_ApplyGameSettings"
       ],
-      "src": "command.c:2841",
+      "src": "cm_SendDecreaseGameSpeed:5",
       "doc": "The player presses 'slower'. Every machine slows down together."
     },
     {
@@ -212,7 +208,7 @@
       "to": "s3",
       "event": "set",
       "guard": "min(target, 4) == 3",
-      "src": "command.c:10309",
+      "src": "SERVER.cm_ExSysMessage:14",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
@@ -224,7 +220,7 @@
         "d2_ShowStatusBanner",
         "gm_ApplyGameSettings"
       ],
-      "src": "command.c:2841",
+      "src": "cm_SendDecreaseGameSpeed:5",
       "doc": "The player presses 'slower'. Every machine slows down together."
     },
     {
@@ -232,14 +228,14 @@
       "to": "s4",
       "event": "set",
       "guard": "min(target, 4) == 4",
-      "src": "command.c:10309",
+      "src": "SERVER.cm_ExSysMessage:14",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     }
   ],
   "notes": [
-    "Initial values: cm_GameSpeedIndex = 2 and cm_SimulationTickIntervalMs = 770 (command.c:1813-1815).",
-    "The interval comes from cm_GameSpeedTickMs[index] = {1155, 937, 770, 577, 385} ms, read from the binaries (GOLDTL 0x664ea8, used at 0x004c98a7; SERVER 0x10025718) and equal to game_float_constants.c:31.",
-    "cm_SetGameSpeedSetting clamps to 4 and sends nothing when the index is unchanged (command.c:2810-2816). The index only changes when message 0x12 executes (command.c:10308-10314 on the server, GOLDTL 0x004c989a on the client).",
+    "Initial values: cm_GameSpeedIndex = 2 and cm_SimulationTickIntervalMs = 770.",
+    "The interval comes from cm_GameSpeedTickMs[index] = {1155, 937, 770, 577, 385} ms, read from the binaries (GOLDTL 0x664ea8, used at 0x004c98a7; SERVER 0x10025718) and equal to cm_GameSpeedTickMs:1.",
+    "cm_SetGameSpeedSetting clamps to 4 and sends nothing when the index is unchanged (cm_SetGameSpeedSetting:5-11). The index only changes when message 0x12 executes (SERVER.cm_ExSysMessage:13-19 on the server, GOLDTL 0x004c989a on the client).",
     "The transitions show the request and its effect as one step."
   ]
 }

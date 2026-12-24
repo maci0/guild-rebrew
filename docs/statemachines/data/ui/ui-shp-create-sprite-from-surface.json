@@ -9,14 +9,12 @@
   "stateVar": "surface->bpp (+0x14), alpha argument",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/shp_CreateSpriteFromSurface.c",
       "function": "shp_CreateSpriteFromSurface",
       "module": "GOLDTL",
       "va": "0x004788b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/shp_CreateShapeFromSurface.c",
       "function": "shp_CreateShapeFromSurface",
       "module": "GOLD",
       "va": "0x0047b210",
@@ -140,7 +138,7 @@
         "shapeMode = -1",
         "ret = 0"
       ],
-      "src": "shp_CreateSpriteFromSurface.c:30",
+      "src": "shp_CreateSpriteFromSurface:6",
       "doc": "A part of a picture is to be cut out as a sprite. The result starts as null."
     },
     {
@@ -154,7 +152,7 @@
       "calls": [
         "shp_GrabBit24"
       ],
-      "src": "shp_CreateSpriteFromSurface.c:33",
+      "src": "shp_CreateSpriteFromSurface:9",
       "doc": "Alpha, 24 bit: shp_GrabBit24, kind 2."
     },
     {
@@ -168,7 +166,7 @@
       "calls": [
         "shp_EncodeSpriteBlock"
       ],
-      "src": "shp_CreateSpriteFromSurface.c:38",
+      "src": "shp_CreateSpriteFromSurface:14",
       "doc": "Alpha, 16 bit: shp_EncodeSpriteBlock, kind 1."
     },
     {
@@ -182,7 +180,7 @@
       "calls": [
         "d2_GrabBit8"
       ],
-      "src": "shp_CreateSpriteFromSurface.c:50",
+      "src": "shp_CreateSpriteFromSurface:26",
       "doc": "Alpha, 8 bit: d2_GrabBit8, kind 0."
     },
     {
@@ -196,7 +194,7 @@
       "calls": [
         "shp_GrabBit24NoRS"
       ],
-      "src": "shp_CreateSpriteFromSurface.c:61",
+      "src": "shp_CreateSpriteFromSurface:37",
       "doc": "No alpha, 24 bit: shp_GrabBit24NoRS, kind 2."
     },
     {
@@ -210,7 +208,7 @@
       "calls": [
         "shp_GrabBit16"
       ],
-      "src": "shp_CreateSpriteFromSurface.c:66",
+      "src": "shp_CreateSpriteFromSurface:42",
       "doc": "No alpha, 16 bit: shp_GrabBit16, kind 1."
     },
     {
@@ -221,7 +219,7 @@
         "ret = 0"
       ],
       "doc": "Unsupported depth (15 and 32 always, 8 without alpha): returns null.",
-      "src": "shp_CreateSpriteFromSurface.c:71"
+      "src": "shp_CreateSpriteFromSurface:47"
     },
     {
       "from": "stamp",
@@ -232,7 +230,7 @@
         "ret = 1"
       ],
       "doc": "Shape +0x0c = kind, shape +0x0d = mode.",
-      "src": "shp_CreateSpriteFromSurface.c:75"
+      "src": "shp_CreateSpriteFromSurface:51"
     },
     {
       "from": "stamp",
@@ -242,7 +240,7 @@
         "ret = 0"
       ],
       "doc": "The grabber failed: null is returned and nothing is stamped.",
-      "src": "shp_CreateSpriteFromSurface.c:79"
+      "src": "shp_CreateSpriteFromSurface:55"
     }
   ],
   "notes": [

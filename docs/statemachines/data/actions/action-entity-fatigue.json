@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunEntityFatigue.c",
       "function": "he_RunEntityFatigue",
       "module": "GOLDTL",
       "va": "0x0056fcb0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x7c.c",
       "function": "he_InitAction0x7c",
       "module": "GOLDTL",
       "va": "0x0056fc70",
@@ -94,7 +92,7 @@
         "gm_CalcActionCompletionTime",
         "gm_AddTime"
       ],
-      "src": "he_RunEntityFatigue.c:54"
+      "src": "he_RunEntityFatigue:34"
     },
     {
       "from": "polling",
@@ -110,7 +108,7 @@
         "cm_SendCopyEntityData",
         "gm_AddTime"
       ],
-      "src": "he_RunEntityFatigue.c:49"
+      "src": "he_RunEntityFatigue:29"
     },
     {
       "from": "latched",
@@ -120,14 +118,14 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunEntityFatigue.c:36"
+      "src": "he_RunEntityFatigue:16"
     },
     {
       "from": "latched",
       "to": "polling",
       "event": "bit-cleared",
       "doc": "The character has passed and reached the next rank, so it is watched again for the one after it. he_RunMeisterpruefungPassed (kind 0x26) clears bit 31.",
-      "src": "he_RunEntityFatigue.c:35"
+      "src": "he_RunEntityFatigue:15"
     },
     {
       "from": "cancelled",
@@ -136,28 +134,28 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEntityFatigue.c:58",
+      "src": "he_RunEntityFatigue:38",
       "doc": "The cancelled action is released on its next call; nothing else happens."
     },
     {
       "from": "polling",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEntityFatigue.c:28",
+      "src": "he_RunEntityFatigue:8",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     },
     {
       "from": "latched",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEntityFatigue.c:28",
+      "src": "he_RunEntityFatigue:8",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     }
   ],
   "notes": [
     "Addresses: GOLD 0x00567900, GOLDDE 0x00567660, GOLDTL 0x0056fcb0 and GOLDDETL 0x00555c70.",
-    "The function is registered for kind 0x7c (he_RegisterActionHandlers.c:294). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterpruefungNotice (he_RegisterActionHandlers.c:202). The comment about dozing in the C file does not match the code.",
+    "The function is registered for kind 0x7c (he_RegisterActionHandlers:167). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterpruefungNotice (he_RegisterActionHandlers:75). The comment about dozing in the C file does not match the code.",
     "Bit 31 of slot +0x1c8 is cleared in he_RunMeisterpruefungPassed. The event bit-cleared stands for it.",
-    "action_state values above 0 and below -2 make the handler return without doing anything. he_InitAction0x7c sets +0x52 to now + 20 minutes (he_InitAction0x7c.c:11)."
+    "action_state values above 0 and below -2 make the handler return without doing anything. he_InitAction0x7c sets +0x52 to now + 20 minutes (he_InitAction0x7c:4)."
   ]
 }

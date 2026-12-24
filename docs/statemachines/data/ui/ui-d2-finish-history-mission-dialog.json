@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_FinishHistoryMissionDialog",
-      "file": "src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c",
       "module": "GOLDTL",
       "va": "0x004b62e0",
       "basis": "native"

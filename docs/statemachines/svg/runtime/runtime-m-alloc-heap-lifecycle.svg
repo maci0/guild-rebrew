@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 392" width="762" height="392" role="img" aria-labelledby="t d" data-machine="runtime-m-alloc-heap-lifecycle" data-body="0 74 762 318">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 392" width="762" height="392" role="img" aria-labelledby="t d" data-machine="runtime-m-alloc-heap-lifecycle" data-key="89355f0ee3e6" data-body="0 74 762 318">
 <title id="t">Tracked allocator lifecycle</title><desc id="d">m_init allocates the table of block slots and resets the statistics and the root group. m_ShutdownAllocator reports blocks that are still allocated, frees them, frees the group list and the slot table. While the slot table pointer is 0 every m_alloc call returns 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

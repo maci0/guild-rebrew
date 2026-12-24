@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSpyCabinetDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunSpyCabinetDialog.c",
       "module": "GOLDTL",
       "va": "0x0058a250",
       "status": "RELOC",

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1327 462" width="1327" height="462" role="img" aria-labelledby="t d" data-machine="gm-spieler-residence-link" data-body="0 74 1327 388">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1327 462" width="1327" height="462" role="img" aria-labelledby="t d" data-machine="gm-spieler-residence-link" data-key="fd98e6df6a77" data-body="0 74 1327 388">
 <title id="t">Character home building link</title><desc id="d">Slot field +0x170 points at the building a character lives in. For citizens it is a house (prototype category 1) whose byte +0x65 counts residents. For a dynasty it is its best residence (category 2), kept by gm_AssignBuildingOwner.</desc>
 <style>
 .fa-bg{fill:#0a1130}

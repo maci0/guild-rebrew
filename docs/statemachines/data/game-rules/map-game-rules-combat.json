@@ -9,20 +9,17 @@
   "sources": [
     {
       "function": "gm_HandleCannonAimInput",
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c",
       "module": "GOLDTL",
       "va": "0x00536740",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_ComputeCannonShot.c",
       "function": "gm_ComputeCannonShot",
       "module": "GOLDTL",
       "va": "0x004a6210",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/RunBidirectionalPathSearch.c",
       "function": "RunBidirectionalPathSearch",
       "module": "GOLDTL",
       "va": "0x004214c0",
@@ -30,7 +27,6 @@
     },
     {
       "function": "gm_UpdateTaskProgress",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
       "module": "GOLDTL",
       "va": "0x004d8d00",
       "basis": "native"

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 562" width="714" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-office-dismissal-dialog" data-body="0 74 714 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 562" width="714" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-office-dismissal-dialog" data-key="d352d9f4418a" data-body="0 74 714 488">
 <title id="t">Office dismissal dialog</title><desc id="d">Modal confirmation for dismissing an office holder. Accept sends office action 1 with the target id (target+4), closes with code 3 and makes the function return 1. Cancel or a right click closes with code 1 and returns 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

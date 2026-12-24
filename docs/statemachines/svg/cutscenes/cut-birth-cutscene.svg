@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 830" width="530" height="830" role="img" aria-labelledby="t d" data-machine="cut-birth-cutscene" data-body="0 74 530 756">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 830" width="530" height="830" role="img" aria-labelledby="t d" data-machine="cut-birth-cutscene" data-key="af45a418f945" data-body="0 74 530 756">
 <title id="t">Birth event and cutscene (Geburt)</title><desc id="d">gm_NotifyGeburt checks a birth event: without a living spouse the child is killed again, otherwise players of kind 6 or 7 get message 0x11c1. cut_PlayBirthCutscene sets the child's kind byte to 8, plays the Geburt scene with a parent and child dependent birth sound and two to five cries, then shows a naming form until the player confirms a non-empty name, and writes the name into the child record. cut_CheckDeathCutscene reports whether the entity of a death event has no health left.</desc>
 <style>
 .fa-bg{fill:#0a1130}

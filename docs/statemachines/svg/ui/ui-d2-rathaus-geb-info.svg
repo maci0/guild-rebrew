@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 977 396" width="977" height="396" role="img" aria-labelledby="t d" data-machine="ui-d2-rathaus-geb-info" data-body="0 74 977 322">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 977 396" width="977" height="396" role="img" aria-labelledby="t d" data-machine="ui-d2-rathaus-geb-info" data-key="de8e15a19a14" data-body="0 74 977 322">
 <title id="t">Rathaus (town hall) building sale list</title><desc id="d">Modal list of buildings that are flagged for sale (state flag mask 2) and have a type 0x1b action. The list is rebuilt whenever a listed building's state flags change. A click on a foreign building the player can afford enters it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

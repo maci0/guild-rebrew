@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_ManageMeisterWorkers",
-      "file": "src/Develop/DieGildeAddOn/game/ai_ManageMeisterWorkers.c",
       "module": "GOLDTL",
       "va": "0x00487000",
       "basis": "source"
@@ -151,7 +150,7 @@
         "hired = 0"
       ],
       "doc": "Not a staffing hour: the latch is released for the next one.",
-      "src": "ai_ManageMeisterWorkers.c:62"
+      "src": "ai_ManageMeisterWorkers:15"
     },
     {
       "from": "checked",
@@ -163,7 +162,7 @@
         "hired = 0"
       ],
       "doc": "Already handled in this hour.",
-      "src": "ai_ManageMeisterWorkers.c:67"
+      "src": "ai_ManageMeisterWorkers:20"
     },
     {
       "from": "armed",
@@ -176,7 +175,7 @@
         "hired = 0"
       ],
       "doc": "A human owner who has not let the master manage the staff is left alone.",
-      "src": "ai_ManageMeisterWorkers.c:71"
+      "src": "ai_ManageMeisterWorkers:24"
     },
     {
       "from": "armed",
@@ -192,7 +191,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "Experienced workers are promoted. The house is full, so nobody is hired.",
-      "src": "ai_ManageMeisterWorkers.c:133"
+      "src": "ai_ManageMeisterWorkers:86"
     },
     {
       "from": "armed",
@@ -209,7 +208,7 @@
         "gm_RandomMod"
       ],
       "doc": "The workshop already has staff and the master holds back: the budget is frozen this round, the wage is not affordable, or the random test says skip. The fewer workers there are, the more often the master skips hiring on the random test.",
-      "src": "ai_ManageMeisterWorkers.c:139"
+      "src": "ai_ManageMeisterWorkers:92"
     },
     {
       "from": "armed",
@@ -222,7 +221,7 @@
         "hired = 0"
       ],
       "doc": "A hiring action is already open; no second one is posted.",
-      "src": "ai_ManageMeisterWorkers.c:150"
+      "src": "ai_ManageMeisterWorkers:103"
     },
     {
       "from": "armed",
@@ -238,7 +237,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The master posts a job offer for one worker of the workshop's role and books the wage against its budget.",
-      "src": "ai_ManageMeisterWorkers.c:153"
+      "src": "ai_ManageMeisterWorkers:106"
     }
   ],
   "notes": [

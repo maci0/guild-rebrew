@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1069 622" width="1069" height="622" role="img" aria-labelledby="t d" data-machine="ui-d2-raubzug-dialog" data-body="0 74 1069 548">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1069 622" width="1069" height="622" role="img" aria-labelledby="t d" data-machine="ui-d2-raubzug-dialog" data-key="7634125fe268" data-body="0 74 1069 548">
 <title id="t">Raubzug (raid) order dialog</title><desc id="d">Modal two button dialog that sends the selected characters on a raid against a building, packet type 0x75. It refuses when an action 0x62, HE_SCHUTZGELD (protection money), on the target has its answer field at 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

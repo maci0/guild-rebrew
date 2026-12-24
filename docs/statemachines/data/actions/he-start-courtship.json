@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartCourtship.c",
       "function": "he_StartCourtship",
       "module": "GOLDTL",
       "va": "0x0054c800",
@@ -23,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9830-9833 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9821) the bit stays as requested. Only records with this bit run the decision part of the handler."
+      "doc": "flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. Only records with this bit run the decision part of the handler."
     },
     {
       "name": "valid_pair",
@@ -51,7 +50,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69)."
     }
   ],
   "initial": "created",
@@ -89,7 +88,7 @@
       "to": "seeded-0",
       "event": "create",
       "guard": "!host",
-      "src": "he_StartCourtship.c:27",
+      "src": "he_StartCourtship:8",
       "doc": "This side does not own the decision for the action, so it only keeps the seeded defaults."
     },
     {
@@ -105,7 +104,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtship.c:32",
+      "src": "he_StartCourtship:13",
       "doc": "A partner is missing or both have the same gender, so no courtship is possible."
     },
     {
@@ -126,8 +125,8 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at lines 36 to 49.",
-      "src": "he_StartCourtship.c:54"
+      "doc": "The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at he_StartCourtship:19-32.",
+      "src": "he_StartCourtship:35"
     },
     {
       "from": "created",
@@ -148,13 +147,13 @@
         "he_RollTripletEventScores",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtship.c:61",
+      "src": "he_StartCourtship:42",
       "doc": "The pair is valid: old spouse links are cleared and the courtship begins."
     }
   ],
   "notes": [
     "Create handler registered for action kind 0x41; the per-step handler is he_RunCourtship, which owns the states after this decision.",
-    "Lines 36 to 49 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.",
+    "he_StartCourtship:19-32 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.",
     "The duplicate scan includes the new record itself; it matches only when its f_b0 equals the suitor's own id."
   ]
 }

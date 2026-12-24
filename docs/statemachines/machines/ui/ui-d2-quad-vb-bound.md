@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 unbound | bind |  | 1 bound | The first 2D quad of a batch binds the buffer and the vertex format. |  | `IDirect3DDevice8::SetStreamSource` `IDirect3DDevice8::SetVertexShader` | `d2_BindQuadVertexBuffer.c:21` |
-| 1 | 1 bound | bind |  | 1 bound | Already bound, nothing is sent to the device. |  |  | `d2_BindQuadVertexBuffer.c:14` |
-| 2 | 1 bound | reset |  | 0 unbound | Stream 0 and texture stage 0 are cleared so the 3D renderer starts from a clean device. | `bound = 0` | `IDirect3DDevice8::SetStreamSource` `IDirect3DDevice8::SetTexture` | `d2_ResetQuadDeviceState.c:21` |
-| 3 | 0 unbound | reset |  | 0 unbound | Nothing is bound, nothing to clear. |  |  | `d2_ResetQuadDeviceState.c:13` |
+| 0 | 0 unbound | bind |  | 1 bound | The first 2D quad of a batch binds the buffer and the vertex format. |  | `IDirect3DDevice8::SetStreamSource` `IDirect3DDevice8::SetVertexShader` | `d2_BindQuadVertexBuffer:10` |
+| 1 | 1 bound | bind |  | 1 bound | Already bound, nothing is sent to the device. |  |  | `d2_BindQuadVertexBuffer:3` |
+| 2 | 1 bound | reset |  | 0 unbound | Stream 0 and texture stage 0 are cleared so the 3D renderer starts from a clean device. | `bound = 0` | `IDirect3DDevice8::SetStreamSource` `IDirect3DDevice8::SetTexture` | `d2_ResetQuadDeviceState:11` |
+| 3 | 0 unbound | reset |  | 0 unbound | Nothing is bound, nothing to clear. |  |  | `d2_ResetQuadDeviceState:3` |
 
 ## Events
 

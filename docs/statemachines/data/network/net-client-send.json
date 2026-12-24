@@ -9,14 +9,12 @@
   "stateVar": "nt_SendBuffer, nt_SendOffset",
   "sources": [
     {
-      "file": "src/Develop/Units/net/net.c",
       "function": "nt_FlushSend",
       "module": "GOLDTL",
       "va": "0x00421290",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "cm_FlushCommandQueue",
       "module": "GOLDTL",
       "va": "0x004c3ff0",
@@ -79,7 +77,7 @@
     {
       "id": "arm",
       "label": "Command provided",
-      "doc": "cm_FlushCommandQueue points nt_SendBuffer at the head of its client packet queue (command.c:2294)."
+      "doc": "cm_FlushCommandQueue points nt_SendBuffer at the head of its client packet queue (cm_FlushCommandQueue:26)."
     },
     {
       "id": "call",
@@ -103,7 +101,7 @@
     {
       "id": "closed",
       "label": "Connection gone",
-      "doc": "The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (net.c:919).",
+      "doc": "The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (nt_FlushSend:6).",
       "kind": "final"
     }
   ],
@@ -116,7 +114,7 @@
         "ret = 0"
       ],
       "doc": "Nothing is queued for the server.",
-      "src": "net.c:922"
+      "src": "nt_FlushSend:9"
     },
     {
       "from": "idle",
@@ -126,7 +124,7 @@
         "tx = 0"
       ],
       "doc": "The next request of the player's client is handed to the network unit.",
-      "src": "command.c:2294"
+      "src": "cm_FlushCommandQueue:26"
     },
     {
       "from": "sending",
@@ -137,7 +135,7 @@
         "ret = 0"
       ],
       "doc": "The socket is full right now. The same bytes are tried again later.",
-      "src": "net.c:929"
+      "src": "nt_FlushSend:16"
     },
     {
       "from": "sending",
@@ -152,7 +150,7 @@
         "nt_CloseClientConnection"
       ],
       "doc": "A network error is logged and the connection is shut.",
-      "src": "net.c:932"
+      "src": "nt_FlushSend:19"
     },
     {
       "from": "sending",
@@ -168,7 +166,7 @@
         "nt_RecordPacketStats"
       ],
       "doc": "The whole command went out and is counted in the statistics.",
-      "src": "net.c:938"
+      "src": "nt_FlushSend:25"
     },
     {
       "from": "sending",
@@ -179,12 +177,12 @@
         "ret = 0"
       ],
       "doc": "Only part of the command went out.",
-      "src": "net.c:936"
+      "src": "nt_FlushSend:23"
     }
   ],
   "notes": [
-    "cm_FlushCommandQueue (command.c:2269) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.",
-    "nt_SentBytes grows by every send result (net.c:937).",
-    "The server build's nt_Send (net.c:557) has the same flow and is discarded at link time."
+    "cm_FlushCommandQueue (cm_FlushCommandQueue:1) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.",
+    "nt_SentBytes grows by every send result (nt_FlushSend:24).",
+    "The server build's nt_Send (nt_Send:1) has the same flow and is discarded at link time."
   ]
 }

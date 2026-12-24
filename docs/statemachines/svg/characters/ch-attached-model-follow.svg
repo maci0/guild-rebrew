@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 520" width="854" height="520" role="img" aria-labelledby="t d" data-machine="ch-attached-model-follow" data-body="0 74 854 446">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 520" width="854" height="520" role="img" aria-labelledby="t d" data-machine="ch-attached-model-follow" data-key="050676d4d282" data-body="0 74 854 446">
 <title id="t">Attached model follow (cart)</title><desc id="d">A character can pull an attached model, referenced by the record at +0x124. The record caches the character's last position. ch_UpdateAttachedModelPosition moves the model behind the character at a distance of 70 units whenever the character left the cached position, and eases its height to the ground.</desc>
 <style>
 .fa-bg{fill:#0a1130}

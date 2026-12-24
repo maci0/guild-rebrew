@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenMeisterbriefDialog",
-      "file": "src/Develop/Units/d2.v1/d2_OpenMeisterbriefDialog.c",
       "module": "GOLDTL",
       "va": "0x005cf560",
       "basis": "source"
@@ -157,7 +156,7 @@
       "event": "open",
       "guard": "!own_building",
       "doc": "Workshops of other players have no Meisterbrief screen for the local player.",
-      "src": "d2_OpenMeisterbriefDialog.c:42"
+      "src": "d2_OpenMeisterbriefDialog:11"
     },
     {
       "from": "idle",
@@ -170,7 +169,7 @@
         "gm_FindBuildingOwner"
       ],
       "doc": "The player opened the Meisterbrief option of an own workshop.",
-      "src": "d2_OpenMeisterbriefDialog.c:45"
+      "src": "d2_OpenMeisterbriefDialog:14"
     },
     {
       "from": "classify",
@@ -180,7 +179,7 @@
         "mode = 0x40"
       ],
       "doc": "Banks (class 5) and storehouses (class 9) always get the plain information screen.",
-      "src": "d2_OpenMeisterbriefDialog.c:48"
+      "src": "d2_OpenMeisterbriefDialog:17"
     },
     {
       "from": "classify",
@@ -190,7 +189,7 @@
         "mode = 0x30"
       ],
       "doc": "The workshop already has an owner record, so the production settings open instead of a request.",
-      "src": "d2_OpenMeisterbriefDialog.c:51"
+      "src": "d2_OpenMeisterbriefDialog:20"
     },
     {
       "from": "classify",
@@ -204,7 +203,7 @@
         "gm_CheckStatLevel"
       ],
       "doc": "The player's skill level is one of the levels the workshop accepts. The request can be confirmed with a single button.",
-      "src": "d2_OpenMeisterbriefDialog.c:61"
+      "src": "d2_OpenMeisterbriefDialog:30"
     },
     {
       "from": "classify",
@@ -217,7 +216,7 @@
         "gm_CheckStatLevel"
       ],
       "doc": "The player's skill level is not listed for this workshop. The request dialog offers confirm and decline.",
-      "src": "d2_OpenMeisterbriefDialog.c:55"
+      "src": "d2_OpenMeisterbriefDialog:24"
     },
     {
       "from": "queued-check",
@@ -231,7 +230,7 @@
         "he_fn_Handlung"
       ],
       "doc": "A request for this building is already queued, so the player only sees the pending notice.",
-      "src": "d2_OpenMeisterbriefDialog.c:68"
+      "src": "d2_OpenMeisterbriefDialog:37"
     },
     {
       "from": "queued-check",
@@ -241,7 +240,7 @@
         "he_fn_Handlung"
       ],
       "doc": "No request is queued. The mode from the previous step stands.",
-      "src": "d2_OpenMeisterbriefDialog.c:67"
+      "src": "d2_OpenMeisterbriefDialog:36"
     },
     {
       "from": "route",
@@ -251,7 +250,7 @@
         "d2_ConfirmMeisterbrief"
       ],
       "doc": "Opens the one button request dialog.",
-      "src": "d2_OpenMeisterbriefDialog.c:74"
+      "src": "d2_OpenMeisterbriefDialog:43"
     },
     {
       "from": "route",
@@ -261,7 +260,7 @@
         "d2_ConfirmMeisterbrief"
       ],
       "doc": "Opens the two button request dialog.",
-      "src": "d2_OpenMeisterbriefDialog.c:75"
+      "src": "d2_OpenMeisterbriefDialog:44"
     },
     {
       "from": "route",
@@ -271,7 +270,7 @@
         "d2_RunProdSettingsDialog"
       ],
       "doc": "Opens the production settings of the workshop.",
-      "src": "d2_OpenMeisterbriefDialog.c:78"
+      "src": "d2_OpenMeisterbriefDialog:47"
     },
     {
       "from": "route",
@@ -281,7 +280,7 @@
         "d2_ShowMeisterbriefDialog"
       ],
       "doc": "Opens the Meisterbrief information screen.",
-      "src": "d2_OpenMeisterbriefDialog.c:81"
+      "src": "d2_OpenMeisterbriefDialog:50"
     },
     {
       "from": "route",
@@ -290,7 +289,7 @@
         "d2_ShowMeisterbriefPendingDialog"
       ],
       "doc": "Opens the notice that the request is still pending.",
-      "src": "d2_OpenMeisterbriefDialog.c:84"
+      "src": "d2_OpenMeisterbriefDialog:53"
     },
     {
       "from": "m10",
@@ -300,7 +299,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The request dialog returned. The interior camera and UI mode end.",
-      "src": "d2_OpenMeisterbriefDialog.c:88"
+      "src": "d2_OpenMeisterbriefDialog:57"
     },
     {
       "from": "m20",
@@ -310,7 +309,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The request dialog returned. The interior camera and UI mode end.",
-      "src": "d2_OpenMeisterbriefDialog.c:88"
+      "src": "d2_OpenMeisterbriefDialog:57"
     },
     {
       "from": "m30",
@@ -320,7 +319,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The production settings returned. The interior camera and UI mode end.",
-      "src": "d2_OpenMeisterbriefDialog.c:88"
+      "src": "d2_OpenMeisterbriefDialog:57"
     },
     {
       "from": "m40",
@@ -330,7 +329,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The information screen returned. The interior camera and UI mode end.",
-      "src": "d2_OpenMeisterbriefDialog.c:88"
+      "src": "d2_OpenMeisterbriefDialog:57"
     },
     {
       "from": "m50",
@@ -340,7 +339,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The pending notice returned. The interior camera and UI mode end.",
-      "src": "d2_OpenMeisterbriefDialog.c:88"
+      "src": "d2_OpenMeisterbriefDialog:57"
     }
   ],
   "notes": [

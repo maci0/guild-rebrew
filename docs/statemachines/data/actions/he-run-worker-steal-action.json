@@ -8,7 +8,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunWorkerStealAction.c",
       "function": "he_RunWorkerStealAction",
       "module": "GOLDTL",
       "va": "0x00566950",
@@ -92,7 +91,7 @@
       "from": "s0",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunWorkerStealAction.c:38",
+      "src": "he_RunWorkerStealAction:15",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -102,7 +101,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerStealAction.c:40",
+      "src": "he_RunWorkerStealAction:17",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -127,7 +126,7 @@
         "he_FreeAction"
       ],
       "doc": "The employee steals one random item from the storage and the employer is told what is missing and what it was worth. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09).",
-      "src": "he_RunWorkerStealAction.c:65"
+      "src": "he_RunWorkerStealAction:42"
     },
     {
       "from": "s0",
@@ -141,13 +140,13 @@
         "gm_NextEntityQueryMatch",
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerStealAction.c:91",
+      "src": "he_RunWorkerStealAction:68",
       "doc": "No theft: the employee is gone or content enough, or the storage is missing or empty."
     }
   ],
   "notes": [
     "RELOC in GOLD 0x0055e670, GOLDTL 0x00566950 and GOLDDETL 0x0054c9e0.",
-    "The item list buffer holds 32 pointers and the fill loop has no bound (he_RunWorkerStealAction.c:61)."
+    "The item list buffer holds 32 pointers and the fill loop has no bound (he_RunWorkerStealAction:38)."
   ],
   "subsystem": "actions"
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 751 682" width="751" height="682" role="img" aria-labelledby="t d" data-machine="ui-d2-save-slot-list" data-body="0 74 751 608">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 751 682" width="751" height="682" role="img" aria-labelledby="t d" data-machine="ui-d2-save-slot-list" data-key="5d143d13acf1" data-body="0 74 751 608">
 <title id="t">Savegame slot list fill</title><desc id="d">Fills the 16 rows of the load and save screens. First every .SAV file is read and placed in its slot with title, preview picture, date and dynasty data. Then every slot still free gets a placeholder row with an 'empty' label.</desc>
 <style>
 .fa-bg{fill:#0a1130}

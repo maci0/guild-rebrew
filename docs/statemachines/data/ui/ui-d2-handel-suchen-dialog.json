@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunHandelSuchenDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunHandelSuchenDialog.c",
       "module": "GOLDTL",
       "va": "0x0059ecc0",
       "status": "RELOC",

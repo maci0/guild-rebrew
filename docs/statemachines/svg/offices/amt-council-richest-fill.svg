@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 985 674" width="985" height="674" role="img" aria-labelledby="t d" data-machine="amt-council-richest-fill" data-body="0 74 985 600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 985 674" width="985" height="674" role="img" aria-labelledby="t d" data-machine="amt-council-richest-fill" data-key="8113359a8ca6" data-body="0 74 985 600">
 <title id="t">Council offices 0x1c and 0x1d by wealth</title><desc id="d">Gives one of the two council offices 0x1c and 0x1d to the richest owner among two building classes. Only one of the two offices is held at a time. A richer candidate replaces the holder, and the office switches when the candidate belongs to the other class.</desc>
 <style>
 .fa-bg{fill:#0a1130}

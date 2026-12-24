@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 574 562" width="574" height="562" role="img" aria-labelledby="t d" data-machine="d3-gold-floor-tile-texture-build" data-body="0 74 574 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 574 562" width="574" height="562" role="img" aria-labelledby="t d" data-machine="d3-gold-floor-tile-texture-build" data-key="4aea23029822" data-body="0 74 574 488">
 <title id="t">Floor tile texture build (GOLD)</title><desc id="d">GOLD d3_BuildFloorTileTextures prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).</desc>
 <style>
 .fa-bg{fill:#0a1130}

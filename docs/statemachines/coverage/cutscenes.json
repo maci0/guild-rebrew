@@ -1,317 +1,317 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/IsRandomSecondChoice.c",
+    "functions": ["IsRandomSecondChoice"],
     "verdict": "part-of",
     "machine": "cut-prozess-ai-choice"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ai_ChooseProzessSentence.c",
+    "functions": ["ai_ChooseProzessSentence"],
     "verdict": "part-of",
     "machine": "cut-prozess-ai-choice"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ai_ShouldAcquitTrial.c",
+    "functions": ["ai_ShouldAcquitTrial"],
     "verdict": "part-of",
     "machine": "cut-prozess-ai-choice"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ai_ShouldConfessTrialTorture.c",
+    "functions": ["ai_ShouldConfessTrialTorture"],
     "verdict": "part-of",
     "machine": "cut-prozess-ai-choice"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ai_ShouldSpareTrialTorture.c",
+    "functions": ["ai_ShouldSpareTrialTorture"],
     "verdict": "part-of",
     "machine": "cut-prozess-ai-choice"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_AreAllPlayersDone.c",
+    "functions": ["cut_AreAllPlayersDone"],
     "verdict": "part-of",
     "machine": "cut-combat-turn-round"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c",
+    "functions": ["cut_AssignCombatTeamOrders"],
     "verdict": "part-of",
     "machine": "cut-combat-team-mode-assignment"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c",
+    "functions": ["cut_AssignCombatUnitOrder"],
     "verdict": "machine",
     "machine": "cut-combat-unit-order"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_AssignGuardOrder.c",
+    "functions": ["cut_AssignGuardOrder"],
     "verdict": "part-of",
     "machine": "cut-combat-unit-order"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_CheckMaster.c",
+    "functions": ["cut_CheckMaster"],
     "verdict": "part-of",
     "machine": "cut-cutscene-ready"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_CutsceneReady.c",
+    "functions": ["cut_CutsceneReady"],
     "verdict": "part-of",
     "machine": "cut-cutscene-ready"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_DispatchTacticalOrder.c",
+    "functions": ["cut_DispatchTacticalOrder"],
     "verdict": "machine",
     "machine": "cut-combat-order-click"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_EvaluateTortureStep.c",
+    "functions": ["cut_EvaluateTortureStep"],
     "verdict": "part-of",
     "machine": "cut-prozess-torture"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c",
+    "functions": ["cut_ExecuteCutscene"],
     "verdict": "part-of",
     "machine": "cut-execute-cutscene"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteProzessPunishment.c",
+    "functions": ["cut_ExecuteProzessPunishment"],
     "verdict": "machine",
     "machine": "cut-prozess-punishment"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_ExitPendingEvtScripts.c",
+    "functions": ["cut_ExitPendingEvtScripts"],
     "verdict": "machine",
     "machine": "cut-evt-script-exit"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_FindPrevActiveSlot.c",
+    "functions": ["cut_FindPrevActiveSlot"],
     "verdict": "part-of",
     "machine": "cut-combat-turn-round"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c",
+    "functions": ["cut_FinishBombThrow"],
     "verdict": "machine",
     "machine": "cut-combat-thrown-weapon"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c",
+    "functions": ["cut_FinishPotThrow"],
     "verdict": "machine",
     "machine": "cut-combat-thrown-weapon"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_FormatProzessPunishment.c",
+    "functions": ["cut_FormatProzessPunishment"],
     "verdict": "lookup",
     "reason": "Maps the kind of sentence to a text id: mode 1 is text 0x1538 with a fine of 3 percent of the wealth, mode 3 is text 0x153e with the same fine, other modes are text 0x1535 + 3 * mode. No state is kept."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c",
+    "functions": ["cut_HandleAuctionEvent"],
     "verdict": "machine",
     "machine": "cut-auction-ai-bid"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_HandleDuellOfficeLoss.c",
+    "functions": ["cut_HandleDuellOfficeLoss"],
     "verdict": "machine",
     "machine": "cut-duel-office-loss"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionEvent.c",
+    "functions": ["cut_HandleOfficeSessionEvent"],
     "verdict": "machine",
     "machine": "cut-office-session-turn"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionStep.c",
+    "functions": ["cut_HandleOfficeSessionStep"],
     "verdict": "machine",
     "machine": "cut-office-session-turn"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_HandleProzessEvent.c",
+    "functions": ["cut_HandleProzessEvent"],
     "verdict": "machine",
     "machine": "cut-prozess-ai-choice"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_MainDuell.c",
+    "functions": ["cut_MainDuell"],
     "verdict": "part-of",
     "machine": "cut-duel"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_NoopTobyCutsceneStep.c",
+    "functions": ["cut_NoopTobyCutsceneStep"],
     "verdict": "part-of",
     "machine": "cut-toby-cutscene"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_NotifyProzess.c",
+    "functions": ["cut_NotifyProzess"],
     "verdict": "machine",
     "machine": "cut-prozess-notify"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c",
+    "functions": ["cut_PlayDeathCutscene"],
     "verdict": "machine",
     "machine": "cut-death-cutscene"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_PlayDuelIntroMove.c",
+    "functions": ["cut_PlayDuelIntroMove"],
     "verdict": "machine",
     "machine": "cut-duel-move"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c",
+    "functions": ["cut_PlayHinrichtung"],
     "verdict": "machine",
     "machine": "cut-hinrichtung"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_PromptProzessChoice.c",
+    "functions": ["cut_PromptProzessChoice"],
     "verdict": "machine",
     "machine": "cut-prozess-prompt"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_ResetEventSlots.c",
+    "functions": ["cut_ResetEventSlots"],
     "verdict": "part-of",
     "machine": "cut-combat-turn-round"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c",
+    "functions": ["cut_ResolveCombatWinner"],
     "verdict": "part-of",
     "machine": "cut-combat-winner"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_ResolveDuelShot.c",
+    "functions": ["cut_ResolveDuelShot"],
     "verdict": "part-of",
     "machine": "cut-duel-move"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunAuction.c",
+    "functions": ["cut_RunAuction"],
     "verdict": "machine",
     "machine": "cut-auction"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunBattleFrameLoop.c",
+    "functions": ["cut_RunBattleFrameLoop"],
     "verdict": "machine",
     "machine": "cut-combat-busy-loops"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatCutscene.c",
+    "functions": ["cut_RunCombatCutscene"],
     "verdict": "machine",
     "machine": "cut-combat-cutscene"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c",
+    "functions": ["cut_RunCombatFlightOutro"],
     "verdict": "part-of",
     "machine": "cut-combat-cutscene"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatStartDialog.c",
+    "functions": ["cut_RunCombatStartDialog"],
     "verdict": "machine",
     "machine": "cut-combat-start-dialog"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatTickLoop.c",
+    "functions": ["cut_RunCombatTickLoop"],
     "verdict": "machine",
     "machine": "cut-combat-busy-loops"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c",
+    "functions": ["cut_RunGfxCutscene"],
     "verdict": "machine",
     "machine": "cut-gfx-combat-intro"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunPendingCutscenes.c",
+    "functions": ["cut_RunPendingCutscenes"],
     "verdict": "machine",
     "machine": "cut-pending-cutscenes"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c",
+    "functions": ["cut_RunPleiteCutscene"],
     "verdict": "machine",
     "machine": "cut-pleite-cutscene"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunProzess.c",
+    "functions": ["cut_RunProzess"],
     "verdict": "machine",
     "machine": "cut-prozess-trial"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c",
+    "functions": ["cut_RunTacticalCombat"],
     "verdict": "machine",
     "machine": "cut-combat-tactical-loop"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c",
+    "functions": ["cut_RunTobyCutscene"],
     "verdict": "machine",
     "machine": "cut-toby-cutscene"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c",
+    "functions": ["cut_RunTurnRound"],
     "verdict": "machine",
     "machine": "cut-combat-turn-round"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c",
+    "functions": ["cut_ScoreCombatUnitMode"],
     "verdict": "part-of",
     "machine": "cut-combat-team-mode-assignment"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c",
+    "functions": ["cut_SelectDuellResponse"],
     "verdict": "part-of",
     "machine": "cut-duel"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c",
+    "functions": ["cut_SetupBattleArena"],
     "verdict": "machine",
     "machine": "cut-battle-arena-setup"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_SkipCombatCutscene.c",
+    "functions": ["cut_SkipCombatCutscene"],
     "verdict": "part-of",
     "machine": "cut-combat-tactical-loop"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c",
+    "functions": ["cut_StartCombatAttack"],
     "verdict": "machine",
     "machine": "cut-combat-attack"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_UpdateClock.c",
+    "functions": ["cut_UpdateClock"],
     "verdict": "machine",
     "machine": "cut-turn-clock"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c",
+    "functions": ["cut_UpdateCombatEffects"],
     "verdict": "machine",
     "machine": "cut-combat-cloak-visibility"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c",
+    "functions": ["cut_UpdateCombatHoverTarget"],
     "verdict": "machine",
     "machine": "cut-combat-hover-cursor"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatSelectionBox.c",
+    "functions": ["cut_UpdateCombatSelectionBox"],
     "verdict": "machine",
     "machine": "cut-combat-selection-box"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamAI.c",
+    "functions": ["cut_UpdateCombatTeamAI"],
     "verdict": "machine",
     "machine": "cut-combat-team-ai"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamOrders.c",
+    "functions": ["cut_UpdateCombatTeamOrders"],
     "verdict": "part-of",
     "machine": "cut-combat-team-ai"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCutscenes.c",
+    "functions": ["cut_UpdateCutscenes"],
     "verdict": "machine",
     "machine": "cut-cutscene-scheduler"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cutscene.c",
+    "functions": ["cut_AddParticipant", "cut_FreeAllCutscenes", "cut_FreeCutscene", "cut_RemoveParticipant"],
     "verdict": "part-of",
     "machine": "cut-cutscene-scheduler"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcProzessBasePenalty.c",
+    "functions": ["gm_CalcProzessBasePenalty"],
     "verdict": "part-of",
     "machine": "cut-prozess-trial",
     "reason": "Maps the charges of a Prozess (trial) action to a base penalty level 0 to 7, one lower when the defendant carries object 0x22e; the sentence step of cut-prozess-trial uses it."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcTrialTortureRounds.c",
+    "functions": ["gm_CalcTrialTortureRounds"],
     "verdict": "part-of",
     "machine": "cut-prozess-torture"
   }

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunAmtCandidatesDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunAmtCandidatesDialog.c",
       "module": "GOLDTL",
       "va": "0x005cd810",
       "status": "RELOC",
@@ -141,21 +140,21 @@
         "d2_CenterDialogWindows"
       ],
       "doc": "The player picked an office building in the chamber overview. The card grid frame is loaded and centered.",
-      "src": "d2_RunAmtCandidatesDialog.c:74"
+      "src": "d2_RunAmtCandidatesDialog:21"
     },
     {
       "from": "rebuild",
       "to": "closed",
       "guard": "!((office > 0 && office < 7) || office == 8 || office == 7)",
       "doc": "The office group number is not one the game knows (1 to 8). Nothing is shown.",
-      "src": "d2_RunAmtCandidatesDialog.c:115"
+      "src": "d2_RunAmtCandidatesDialog:62"
     },
     {
       "from": "rebuild",
       "to": "closed",
       "guard": "candidate_count == 0",
       "doc": "Nobody holds or applies for an office in this group. Nothing is shown.",
-      "src": "d2_RunAmtCandidatesDialog.c:118"
+      "src": "d2_RunAmtCandidatesDialog:65"
     },
     {
       "from": "rebuild",
@@ -173,7 +172,7 @@
         "d2_DrawPersonCardGrid"
       ],
       "doc": "The cards are filled with the current holders and candidates and their status lines.",
-      "src": "d2_RunAmtCandidatesDialog.c:220"
+      "src": "d2_RunAmtCandidatesDialog:167"
     },
     {
       "from": "shown",
@@ -185,7 +184,7 @@
         "refresh = 1"
       ],
       "doc": "The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others.",
-      "src": "d2_RunAmtCandidatesDialog.c:236"
+      "src": "d2_RunAmtCandidatesDialog:183"
     },
     {
       "from": "shown",
@@ -197,7 +196,7 @@
         "refresh = 1"
       ],
       "doc": "The player lets go of the right button. The grid switches back to the player's own point of view.",
-      "src": "d2_RunAmtCandidatesDialog.c:250"
+      "src": "d2_RunAmtCandidatesDialog:197"
     },
     {
       "from": "shown",
@@ -208,7 +207,7 @@
         "d2_ShowAmtInfo"
       ],
       "doc": "The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens.",
-      "src": "d2_RunAmtCandidatesDialog.c:264"
+      "src": "d2_RunAmtCandidatesDialog:211"
     },
     {
       "from": "info",
@@ -221,7 +220,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The office info dialog closed. The grid is shown again and refreshed.",
-      "src": "d2_RunAmtCandidatesDialog.c:275"
+      "src": "d2_RunAmtCandidatesDialog:222"
     },
     {
       "from": "shown",
@@ -231,7 +230,7 @@
         "refresh = 1"
       ],
       "doc": "The player clicked something else in the grid. The grid is refreshed.",
-      "src": "d2_RunAmtCandidatesDialog.c:275"
+      "src": "d2_RunAmtCandidatesDialog:222"
     },
     {
       "from": "shown",
@@ -241,7 +240,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAmtCandidatesDialog.c:222"
+      "src": "d2_RunAmtCandidatesDialog:169"
     },
     {
       "from": "shown",
@@ -251,12 +250,12 @@
         "d2_DestroyForm"
       ],
       "doc": "The card grid is removed and the chamber overview comes back.",
-      "src": "d2_RunAmtCandidatesDialog.c:279"
+      "src": "d2_RunAmtCandidatesDialog:226"
     }
   ],
   "notes": [
-    "Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (lines 129-185).",
-    "A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (lines 241-246).",
+    "Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (d2_RunAmtCandidatesDialog:74-130).",
+    "A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (d2_RunAmtCandidatesDialog:186-191).",
     "GOLD (0x005c1650) centers with d2_CenterDialogWindows and frees the form with d2_DestroyForm.",
     "The two early returns in the rebuild step leave the loaded form alive."
   ]

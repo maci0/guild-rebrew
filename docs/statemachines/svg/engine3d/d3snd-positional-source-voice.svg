@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1381 406" width="1381" height="406" role="img" aria-labelledby="t d" data-machine="d3snd-positional-source-voice" data-body="0 74 1381 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1381 406" width="1381" height="406" role="img" aria-labelledby="t d" data-machine="d3snd-positional-source-voice" data-key="b2c6241276f8" data-body="0 74 1381 332">
 <title id="t">Positional sound source voice</title><desc id="d">Each positional sound source (a sound attached to a 3D object, such as a workshop or an animal) owns at most one mixer voice. On every update a source in the active scene gets its volume from the distance to the camera and its pan from the direction. A voice is created when the source becomes audible (volume above 5), stopped when it becomes inaudible or its object is in another scene, and given back unless the source asks to keep it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_MeisterTrade",
-      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
       "module": "GOLDTL",
       "va": "0x00489a70",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "ai_MeisterTradeAllgemein",
-      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c",
       "module": "GOLDTL",
       "va": "0x0048b220",
       "status": "RELOC",
@@ -26,7 +24,6 @@
     },
     {
       "function": "ai_MeisterTradeFernEinkauf",
-      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c",
       "module": "GOLDTL",
       "va": "0x0048c5b0",
       "status": "RELOC",
@@ -34,7 +31,6 @@
     },
     {
       "function": "ai_RebalanceCityStock",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c",
       "module": "GOLDTL",
       "va": "0x0048cdb0",
       "status": "RELOC",
@@ -42,7 +38,6 @@
     },
     {
       "function": "he_CountActiveTradeActions",
-      "file": "src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c",
       "module": "GOLDTL",
       "va": "0x0047d1e0",
       "status": "RELOC",
@@ -50,7 +45,6 @@
     },
     {
       "function": "ai_GetMaxActiveTradeActions",
-      "file": "src/Develop/DieGildeAddOn/game/ai_GetMaxActiveTradeActions.c",
       "module": "GOLDTL",
       "va": "0x0047d1b0",
       "status": "RELOC",
@@ -58,7 +52,6 @@
     },
     {
       "function": "cm_ExAdvanceGameTick",
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "module": "GOLDTL",
       "va": "0x004c9440",
       "status": "RELOC",
@@ -159,7 +152,7 @@
         "skip = 0"
       ],
       "doc": "Reset before the loop that calls ai_EvaluateMeister for every used entity slot. Both run only while ai_TickEnabled is nonzero; otherwise the count keeps its value.",
-      "src": "command.c:10261"
+      "src": "cm_ExAdvanceGameTick:25"
     },
     {
       "from": "zero",
@@ -207,7 +200,7 @@
     "Gate and increment sites in GOLDTL: ai_MeisterTrade 0x48b190 and 0x48b1b1, ai_MeisterTradeAllgemein 0x48c51a and 0x48c53b, ai_MeisterTradeFernEinkauf 0x48cd49 and 0x48cd74, ai_RebalanceCityStock 0x48d59e and 0x48d5c9. The skip byte is written at 0x48a17b, 0x48b75f, 0x48c707 and 0x48ceff, before the cart is unloaded.",
     "A byte scan of the GOLDTL image for the address 0x100b0a4 finds only these four reads. No instruction writes ai_MeisterTradeAbortFlag through an absolute address, and the address lies in the zero filled part of .data, so the flag starts at 0. A write through a computed pointer cannot be ruled out and was not searched for.",
     "The other absolute references to ai_DispatchedTradeCount are the read in he_CountActiveTradeActions (0x47d212) and the reset in cm_ExAdvanceGameTick (0x4c94dd).",
-    "The skip formula comes from he_CountActiveTradeActions.c:23 and ai_GetMaxActiveTradeActions.c, both byte matched. The simulator uses integer arithmetic for the float product population * 0.006.",
-    "Receiver of byte +0x9d: message fields land in the action record 0x54 bytes further on (message +0x58 and +0x5c are read as record f_ac and f_b0, see he_RunUpgradeDummy), so the byte is record +0xf1 of the HE_AI_WATCH_TRANSPORT action (kind 0x0b, handlers he_StartHandelsrouteTrade and he_RunHandelsrouteTrade, he_RegisterCoreActionHandlers.c:81). While it is set, he_CountActiveTradeActions does not count the action (he_CountActiveTradeActions.c:19), he_StartHandelsrouteTrade (RELOC, line 56) does not send the kind 0x0f transport message and calls gm_AddTime(record +0x52, 1, 0x1e, 0) instead, and he_RunHandelsrouteTrade skips its gm_CanTradeWithObject test (GOLDTL 0x0057311c) and postpones the same way (0x005738d1..0x005738e4). The only direct writes of +0xf1 in GoldTL are 2 at 0x0055ee68 and 1 at 0x0055ee7a, both in the transport handler he_RunTransport; no write clears it. Writes through a copied record are not ruled out, so whether a parked trade is ever carried out is open."
+    "The skip formula comes from he_CountActiveTradeActions:12 and ai_GetMaxActiveTradeActions, both byte matched. The simulator uses integer arithmetic for the float product population * 0.006.",
+    "Receiver of byte +0x9d: message fields land in the action record 0x54 bytes further on (message +0x58 and +0x5c are read as record f_ac and f_b0, see he_RunUpgradeDummy), so the byte is record +0xf1 of the HE_AI_WATCH_TRANSPORT action (kind 0x0b, handlers he_StartHandelsrouteTrade and he_RunHandelsrouteTrade, he_RegisterCoreActionHandlers:25). While it is set, he_CountActiveTradeActions does not count the action (he_CountActiveTradeActions:8), he_StartHandelsrouteTrade (RELOC, he_StartHandelsrouteTrade:36) does not send the kind 0x0f transport message and calls gm_AddTime(record +0x52, 1, 0x1e, 0) instead, and he_RunHandelsrouteTrade skips its gm_CanTradeWithObject test (GOLDTL 0x0057311c) and postpones the same way (0x005738d1..0x005738e4). The only direct writes of +0xf1 in GoldTL are 2 at 0x0055ee68 and 1 at 0x0055ee7a, both in the transport handler he_RunTransport; no write clears it. Writes through a copied record are not ruled out, so whether a parked trade is ever carried out is open."
   ]
 }

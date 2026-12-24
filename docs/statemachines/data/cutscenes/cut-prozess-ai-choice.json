@@ -9,42 +9,36 @@
   "stateVar": "ev[0]",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_HandleProzessEvent.c",
       "function": "cut_HandleProzessEvent",
       "module": "GOLDTL",
       "va": "0x004dfba0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ai_ShouldConfessTrialTorture.c",
       "function": "ai_ShouldConfessTrialTorture",
       "module": "GOLDTL",
       "va": "0x00493640",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ai_ShouldSpareTrialTorture.c",
       "function": "ai_ShouldSpareTrialTorture",
       "module": "GOLDTL",
       "va": "0x00493800",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ai_ShouldAcquitTrial.c",
       "function": "ai_ShouldAcquitTrial",
       "module": "GOLDTL",
       "va": "0x00493a30",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ai_ChooseProzessSentence.c",
       "function": "ai_ChooseProzessSentence",
       "module": "GOLDTL",
       "va": "0x00493ce0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/IsRandomSecondChoice.c",
       "function": "IsRandomSecondChoice",
       "module": "GOLDTL",
       "va": "0x004937d0",
@@ -134,14 +128,14 @@
       "actions": [
         "answer = -1"
       ],
-      "src": "cut_HandleProzessEvent.c:23",
+      "src": "cut_HandleProzessEvent:5",
       "doc": "The court waits for an answer."
     },
     {
       "from": "route",
       "to": "answered",
       "guard": "concerned == 0",
-      "src": "cut_HandleProzessEvent.c:68",
+      "src": "cut_HandleProzessEvent:50",
       "doc": "Somebody else has to decide."
     },
     {
@@ -154,7 +148,7 @@
       "calls": [
         "ai_ShouldConfessTrialTorture"
       ],
-      "src": "cut_HandleProzessEvent.c:29",
+      "src": "cut_HandleProzessEvent:11",
       "doc": "The defendant denies light charges, confesses very heavy ones, and otherwise weighs his strength and the mood of the court."
     },
     {
@@ -167,7 +161,7 @@
       "calls": [
         "IsRandomSecondChoice"
       ],
-      "src": "cut_HandleProzessEvent.c:34",
+      "src": "cut_HandleProzessEvent:16",
       "doc": "The accuser decides by chance whether to pay for torture."
     },
     {
@@ -180,7 +174,7 @@
       "calls": [
         "ai_SelectRandomTorture"
       ],
-      "src": "cut_HandleProzessEvent.c:39",
+      "src": "cut_HandleProzessEvent:21",
       "doc": "The accuser picks any instrument."
     },
     {
@@ -194,7 +188,7 @@
         "ai_ShouldSpareTrialTorture",
         "cm_RequestCopyEntityData"
       ],
-      "src": "cut_HandleProzessEvent.c:44",
+      "src": "cut_HandleProzessEvent:26",
       "doc": "The torturer goes easy if he likes the defendant clearly better than the accuser. Their relation then improves by 35 points."
     },
     {
@@ -207,7 +201,7 @@
       "calls": [
         "ai_ShouldAcquitTrial"
       ],
-      "src": "cut_HandleProzessEvent.c:59",
+      "src": "cut_HandleProzessEvent:41",
       "doc": "A judge votes guilty (0) when trial field +0x48 or +0x8 is 1; that these fields mean a confession was not traced. Otherwise the judge's own favour toward defendant and accuser, their skill 4 duel scores against him and the square of the severity (times 0.0025, added to the accuser) decide, with a 0.1 shift for a defendant carrying object 0x22e."
     },
     {
@@ -220,7 +214,7 @@
       "calls": [
         "ai_ChooseProzessSentence"
       ],
-      "src": "cut_HandleProzessEvent.c:65",
+      "src": "cut_HandleProzessEvent:47",
       "doc": "The judge gives a milder sentence to people he likes and avoids sentences that would have no effect."
     },
     {
@@ -233,13 +227,13 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "cut_HandleProzessEvent.c:52",
+      "src": "cut_HandleProzessEvent:34",
       "doc": "The unused question is answered by chance."
     },
     {
       "from": "route",
       "to": "answered",
-      "src": "cut_HandleProzessEvent.c:24",
+      "src": "cut_HandleProzessEvent:6",
       "doc": "No such phase exists."
     }
   ]

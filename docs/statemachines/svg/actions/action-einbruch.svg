@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1841 1489" width="1841" height="1489" role="img" aria-labelledby="t d" data-machine="action-einbruch" data-body="0 74 1841 1415">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1841 1489" width="1841" height="1489" role="img" aria-labelledby="t d" data-machine="action-einbruch" data-key="6d70b0e9300f" data-body="0 74 1841 1415">
 <title id="t">Einbruch (burglary) action, kind 0x3f (HE_EINBRUCH)</title><desc id="d">Action kind 0x3f, Einbruch (burglary). Up to eight thieves (actor ids at +0x8c) walk from their home building (+0xb0) to the target building (+0xac). Once all have arrived the action checks for a patrol (Streife) within 5000 units. A patrol leads to the caught branch (states 3 and 4: crime evidence, a payment, injured thieves). Without a patrol the break-in takes 15 minutes and state 5 rolls for success, moves money and goods and reports to both owners. States -1 and -2 send the thieves home and free the record.</desc>
 <style>
 .fa-bg{fill:#0a1130}

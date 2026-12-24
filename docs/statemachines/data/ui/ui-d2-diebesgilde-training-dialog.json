@@ -10,7 +10,6 @@
  "sources": [
   {
    "function": "d2_RunDiebesgildeTraining",
-   "file": "src/Develop/Units/d2.v1/d2_RunDiebesgildeTraining.c",
    "module": "GOLDTL",
    "va": "0x005ae4f0",
    "status": "RELOC",
@@ -18,7 +17,6 @@
   },
   {
    "function": "d2_RunDiebesgildeTrainierenDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunDiebesgildeTrainierenDialog.c",
    "module": "GOLDTL",
    "va": "0x005c7170",
    "status": "RELOC",
@@ -101,7 +99,7 @@
     "d2_CheckOwnerBlocked"
    ],
    "doc": "The player opens the training in the guild.",
-   "src": "d2_RunDiebesgildeTraining.c:32"
+   "src": "d2_RunDiebesgildeTraining:6"
   },
   {
    "from": "c-owner",
@@ -112,7 +110,7 @@
     "d2_ShowModalMessageBox"
    ],
    "doc": "The owner found by gm_FindBuildingOwner has mask 1 set in byte +0x1b4, so the player is told the master takes care of it.",
-   "src": "d2_RunDiebesgildeTraining.c:32"
+   "src": "d2_RunDiebesgildeTraining:6"
   },
   {
    "from": "c-owner",
@@ -123,7 +121,7 @@
     "d2_SetOverlayAnimation"
    ],
    "doc": "The form locations\\diebesgilde\\diebesgilde_trainieren appears with fresh rows.",
-   "src": "d2_RunDiebesgildeTraining.c:33"
+   "src": "d2_RunDiebesgildeTraining:7"
   },
   {
    "from": "clean",
@@ -133,7 +131,7 @@
     "d2_UpdateTrainingRows"
    ],
    "doc": "The player ticks a training row.",
-   "src": "d2_RunDiebesgildeTraining.c:37"
+   "src": "d2_RunDiebesgildeTraining:11"
   },
   {
    "from": "marked",
@@ -143,7 +141,7 @@
     "d2_UpdateTrainingRows"
    ],
    "doc": "The player ticks another row.",
-   "src": "d2_RunDiebesgildeTraining.c:37"
+   "src": "d2_RunDiebesgildeTraining:11"
   },
   {
    "from": "marked",
@@ -155,7 +153,7 @@
     "ResetDisplayCounters"
    ],
    "doc": "The first right click only withdraws the pending selection.",
-   "src": "d2_RunDiebesgildeTraining.c:43"
+   "src": "d2_RunDiebesgildeTraining:17"
   },
   {
    "from": "marked",
@@ -166,7 +164,7 @@
     "ResetDisplayCounters"
    ],
    "doc": "The reset button withdraws the pending selection.",
-   "src": "d2_RunDiebesgildeTraining.c:52"
+   "src": "d2_RunDiebesgildeTraining:26"
   },
   {
    "from": "clean",
@@ -176,7 +174,7 @@
     "ResetDisplayCounters"
    ],
    "doc": "Nothing is selected, so the reset has no visible effect.",
-   "src": "d2_RunDiebesgildeTraining.c:52"
+   "src": "d2_RunDiebesgildeTraining:26"
   },
   {
    "from": "clean",
@@ -187,13 +185,13 @@
     "d3_EndCameraAndUiMode"
    ],
    "doc": "With nothing selected the right click leaves the dialog.",
-   "src": "d2_RunDiebesgildeTraining.c:39"
+   "src": "d2_RunDiebesgildeTraining:13"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog.c:32 to 61).",
+  "d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog:6-35).",
   "The rows and counters are maintained by d2_UpdateTrainingRows, which is not covered by this machine. Loop flags 0x677c7.",
-  "The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows.c:347 to 357), so the machine's return to clean lasts only while no item field is set."
+  "The clear loops reset only row_element values, not the item fields. d2_UpdateTrainingRows runs again at the top of the next pass and re-adds a counter for every item field that still holds a value (d2_UpdateTrainingRows:131-141), so the machine's return to clean lasts only while no item field is set."
  ]
 }

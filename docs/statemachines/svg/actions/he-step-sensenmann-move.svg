@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 647 470" width="647" height="470" role="img" aria-labelledby="t d" data-machine="he-step-sensenmann-move" data-body="0 74 647 396">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 647 470" width="647" height="470" role="img" aria-labelledby="t d" data-machine="he-step-sensenmann-move" data-key="dce7bc3267e3" data-body="0 74 647 396">
 <title id="t">Sensenmann (grim reaper) flight step</title><desc id="d">Movement step of the Sensenmann plague event (kind 120). EvtSensenmann calls it in action_state 0; the return value tells the caller whether the figure is still flying (1), has reached the target building (2) or is not ready (0). Each moving call advances the 3D node toward the target by the game ticks elapsed since the previous call.</desc>
 <style>
 .fa-bg{fill:#0a1130}

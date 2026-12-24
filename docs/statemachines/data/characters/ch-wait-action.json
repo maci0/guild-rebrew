@@ -8,7 +8,6 @@
   "summary": "Handler of action kind 59 (0x3b). The first call stores gm_GameTicks in the entry, later calls remove the entry once the duration parameter has passed or the entry was cancelled.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateWait.c",
       "function": "ch_UpdateWait",
       "module": "GOLDTL",
       "va": "0x0040bd80",
@@ -67,14 +66,14 @@
       "calls": [
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_UpdateWait.c:15",
+      "src": "ch_UpdateWait:7",
       "doc": "The wait was cancelled before it started."
     },
     {
       "from": "new",
       "to": "waiting",
       "event": "tick",
-      "src": "ch_UpdateWait.c:12",
+      "src": "ch_UpdateWait:4",
       "doc": "The wait starts and remembers the current game time."
     },
     {
@@ -85,14 +84,14 @@
       "calls": [
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_UpdateWait.c:14",
+      "src": "ch_UpdateWait:6",
       "doc": "The wait time has passed or the wait was cancelled, so the next action can run."
     },
     {
       "from": "waiting",
       "to": "waiting",
       "event": "tick",
-      "src": "ch_UpdateWait.c:14",
+      "src": "ch_UpdateWait:6",
       "doc": "The wait time has not passed yet."
     }
   ],

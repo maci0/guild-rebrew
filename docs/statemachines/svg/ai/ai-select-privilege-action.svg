@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2136 1402" width="2136" height="1402" role="img" aria-labelledby="t d" data-machine="ai-select-privilege-action" data-body="0 74 2136 1328">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2136 1402" width="2136" height="1402" role="img" aria-labelledby="t d" data-machine="ai-select-privilege-action" data-key="2a371e7fbe7a" data-body="0 74 2136 1328">
 <title id="t">Privilege action selection</title><desc id="d">Chooses one of 19 privilege actions for the computer player and routes it to a predicate that validates the action and fills the request. Same structure as ai_SelectPrivTarget with a larger id table.</desc>
 <style>
 .fa-bg{fill:#0a1130}

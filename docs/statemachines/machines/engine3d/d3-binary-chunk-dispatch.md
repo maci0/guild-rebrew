@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Reading tokens of this block | token-read | `token == 0x27` | Block finished | Token 0x27 ends the block normally. | `depth -= 1` |  | `d3_DispatchBinaryChunks.c:53` |
-| 1 | Reading tokens of this block | token-read | `token == 0x2f \|\| token == 0x2b` | Block finished | Tokens 0x2f and 0x2b stop the block without any handler. Their meaning in the file format was not established. | `depth -= 1` |  | `d3_DispatchBinaryChunks.c:18` |
-| 2 | Reading tokens of this block | token-read | `token == 0x28` | Block finished | Token 0x28 closes the block and first runs the table's handler for 0x28 if there is one. The material table uses it to step to the next material slot (d3_AdvanceMatSlot) and the mesh table to fold pending section counts into the totals (d3_FinalizeBinMeshSection). | `depth -= 1` |  | `d3_DispatchBinaryChunks.c:28` |
-| 3 | Reading tokens of this block | token-read | `known && leaf` | Reading tokens of this block | A data token: its handler reads the payload from the stream. |  |  | `d3_DispatchBinaryChunks.c:37` |
-| 4 | Reading tokens of this block | token-read | `known` | Reading tokens of this block | A block token: the depth counter goes up and a nested call reads the block, with the entry's own sub table when it has one and with the current table otherwise. The nested call lowers the counter again when it returns. |  | `d3_DispatchBinaryChunks` | `d3_DispatchBinaryChunks.c:45` |
-| 5 | Reading tokens of this block | token-read |  | Reading tokens of this block | A token the table does not know is skipped without consuming a payload. |  |  | `d3_DispatchBinaryChunks.c:34` |
+| 0 | Reading tokens of this block | token-read | `token == 0x27` | Block finished | Token 0x27 ends the block normally. | `depth -= 1` |  | `d3_DispatchBinaryChunks:45` |
+| 1 | Reading tokens of this block | token-read | `token == 0x2f \|\| token == 0x2b` | Block finished | Tokens 0x2f and 0x2b stop the block without any handler. Their meaning in the file format was not established. | `depth -= 1` |  | `d3_DispatchBinaryChunks:10` |
+| 2 | Reading tokens of this block | token-read | `token == 0x28` | Block finished | Token 0x28 closes the block and first runs the table's handler for 0x28 if there is one. The material table uses it to step to the next material slot (d3_AdvanceMatSlot) and the mesh table to fold pending section counts into the totals (d3_FinalizeBinMeshSection). | `depth -= 1` |  | `d3_DispatchBinaryChunks:20` |
+| 3 | Reading tokens of this block | token-read | `known && leaf` | Reading tokens of this block | A data token: its handler reads the payload from the stream. |  |  | `d3_DispatchBinaryChunks:29` |
+| 4 | Reading tokens of this block | token-read | `known` | Reading tokens of this block | A block token: the depth counter goes up and a nested call reads the block, with the entry's own sub table when it has one and with the current table otherwise. The nested call lowers the counter again when it returns. |  | `d3_DispatchBinaryChunks` | `d3_DispatchBinaryChunks:37` |
+| 5 | Reading tokens of this block | token-read |  | Reading tokens of this block | A token the table does not know is skipped without consuming a payload. |  |  | `d3_DispatchBinaryChunks:26` |
 
 ## Events
 

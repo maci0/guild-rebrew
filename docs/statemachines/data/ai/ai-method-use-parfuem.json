@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartUseParfuem",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseParfuem.c",
       "module": "GOLDTL",
       "va": "0x0049bba0",
       "status": "EXACT",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunUseParfuem",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseParfuem.c",
       "module": "GOLDTL",
       "va": "0x0049bbc0",
       "status": "RELOC",
@@ -159,7 +157,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem.c:5",
+      "src": "ai_StartUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -170,7 +168,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem.c:5",
+      "src": "ai_StartUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -181,7 +179,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem.c:5",
+      "src": "ai_StartUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -192,7 +190,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem.c:5",
+      "src": "ai_StartUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -203,14 +201,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseParfuem.c:5",
+      "src": "ai_StartUseParfuem:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-item",
       "event": "run",
-      "src": "ai_RunUseParfuem.c:21",
+      "src": "ai_RunUseParfuem:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -221,14 +219,14 @@
         "ret = 35"
       ],
       "returns": "35",
-      "src": "ai_StartUseParfuem.c:8",
+      "src": "ai_StartUseParfuem:4",
       "doc": "Another method asked for exactly this kind of use, so the perfume method offers itself."
     },
     {
       "from": "c-req",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartUseParfuem.c:10",
+      "src": "ai_StartUseParfuem:6",
       "doc": "Any other call, including the top-level decision loop, is refused."
     },
     {
@@ -239,7 +237,7 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_RunUseParfuem.c:28",
+      "src": "ai_RunUseParfuem:8",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -251,7 +249,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseParfuem.c:32",
+      "src": "ai_RunUseParfuem:12",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -261,7 +259,7 @@
         "gm_QueryEntities",
         "gm_LookupSpecialObject"
       ],
-      "src": "ai_RunUseParfuem.c:33",
+      "src": "ai_RunUseParfuem:13",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -272,7 +270,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseParfuem.c:36",
+      "src": "ai_RunUseParfuem:16",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -287,7 +285,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem.c:37",
+      "src": "ai_RunUseParfuem:17",
       "doc": "The use succeeded with the result-text flag set, which holds for every object the code 3 requests name (0x170, 0x171, 0x16f, 0x15c), so the four effect values are recorded for the desire update."
     },
     {
@@ -302,7 +300,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem.c:44",
+      "src": "ai_RunUseParfuem:24",
       "doc": "Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record negated half values."
     },
     {
@@ -316,7 +314,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem.c:50",
+      "src": "ai_RunUseParfuem:30",
       "doc": "The use succeeded with the result-text flag clear, which only object 0x175 can produce; the globals stay unchanged. The action still counts as executed."
     }
   ],

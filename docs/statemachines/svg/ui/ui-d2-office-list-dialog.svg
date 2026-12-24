@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1737 794" width="1737" height="794" role="img" aria-labelledby="t d" data-machine="ui-d2-office-list-dialog" data-body="0 74 1737 720">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1737 794" width="1737" height="794" role="img" aria-labelledby="t d" data-machine="ui-d2-office-list-dialog" data-key="91c2c75f75a2" data-body="0 74 1737 720">
 <title id="t">Office list dialog</title><desc id="d">Modal person picker for an office kind (Amt). Each rebuild collects up to 8 rows for the office kind, computes four status texts per person and draws the grid. The loop has a list mode and a detail mode (sel) that is active while the input flag at 0x14ce8e8 is held on a row. A left click on a row returns the person, or runs the caller's callback when one was passed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RunGeldleiheWechselDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunGeldleiheWechselDialog.c",
       "module": "GOLDTL",
       "va": "0x005a6880",
       "status": "RELOC",
@@ -147,7 +146,7 @@
         "d2_PopulateGeldleiheRows"
       ],
       "doc": "The desk opens with up to four town rows. Text 0x190a appears when the lender holds no money.",
-      "src": "d2_RunGeldleiheWechselDialog.c:136"
+      "src": "d2_RunGeldleiheWechselDialog:36"
     },
     {
       "from": "c-running",
@@ -157,13 +156,13 @@
         "he_StartHandlungSearch"
       ],
       "doc": "A transfer from this lender is already on its way.",
-      "src": "d2_RunGeldleiheWechselDialog.c:184"
+      "src": "d2_RunGeldleiheWechselDialog:84"
     },
     {
       "from": "c-running",
       "to": "no-item",
       "doc": "No transfer runs, so a new one can be set up.",
-      "src": "d2_RunGeldleiheWechselDialog.c:206"
+      "src": "d2_RunGeldleiheWechselDialog:106"
     },
     {
       "from": "no-item",
@@ -174,7 +173,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The player ticks the money to send.",
-      "src": "d2_RunGeldleiheWechselDialog.c:207"
+      "src": "d2_RunGeldleiheWechselDialog:107"
     },
     {
       "from": "item",
@@ -184,7 +183,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The player unticks the money.",
-      "src": "d2_RunGeldleiheWechselDialog.c:232"
+      "src": "d2_RunGeldleiheWechselDialog:132"
     },
     {
       "from": "item",
@@ -196,7 +195,7 @@
         "d2_ConfirmExchangeGoods"
       ],
       "doc": "The player ticks the target town.",
-      "src": "d2_RunGeldleiheWechselDialog.c:212"
+      "src": "d2_RunGeldleiheWechselDialog:112"
     },
     {
       "from": "in-confirm",
@@ -207,14 +206,14 @@
         "started++"
       ],
       "doc": "The transfer was confirmed; all ticks are cleared.",
-      "src": "d2_RunGeldleiheWechselDialog.c:218"
+      "src": "d2_RunGeldleiheWechselDialog:118"
     },
     {
       "from": "in-confirm",
       "to": "item",
       "event": "sub-closed",
       "doc": "The player backed out; the ticks stay.",
-      "src": "d2_RunGeldleiheWechselDialog.c:212"
+      "src": "d2_RunGeldleiheWechselDialog:112"
     },
     {
       "from": "no-item",
@@ -224,7 +223,7 @@
         "d2_RunWechselGebuehrenDialog"
       ],
       "doc": "The owner opens the fee settings.",
-      "src": "d2_RunGeldleiheWechselDialog.c:284"
+      "src": "d2_RunGeldleiheWechselDialog:184"
     },
     {
       "from": "item",
@@ -234,7 +233,7 @@
         "d2_RunWechselGebuehrenDialog"
       ],
       "doc": "The owner opens the fee settings.",
-      "src": "d2_RunGeldleiheWechselDialog.c:284"
+      "src": "d2_RunGeldleiheWechselDialog:184"
     },
     {
       "from": "busy",
@@ -244,7 +243,7 @@
         "d2_RunWechselGebuehrenDialog"
       ],
       "doc": "The owner opens the fee settings.",
-      "src": "d2_RunGeldleiheWechselDialog.c:284"
+      "src": "d2_RunGeldleiheWechselDialog:184"
     },
     {
       "from": "no-item",
@@ -254,7 +253,7 @@
         "d2_ShowMoneyExchangeDialog"
       ],
       "doc": "The player opens the money exchange from the desk before picking any money to send.",
-      "src": "d2_RunGeldleiheWechselDialog.c:287"
+      "src": "d2_RunGeldleiheWechselDialog:187"
     },
     {
       "from": "item",
@@ -264,7 +263,7 @@
         "d2_ShowMoneyExchangeDialog"
       ],
       "doc": "The player opens the money exchange while money to send is picked.",
-      "src": "d2_RunGeldleiheWechselDialog.c:287"
+      "src": "d2_RunGeldleiheWechselDialog:187"
     },
     {
       "from": "busy",
@@ -274,47 +273,47 @@
         "d2_ShowMoneyExchangeDialog"
       ],
       "doc": "The player opens the money exchange while a transfer is still under way.",
-      "src": "d2_RunGeldleiheWechselDialog.c:287"
+      "src": "d2_RunGeldleiheWechselDialog:187"
     },
     {
       "from": "in-fees",
       "to": "c-running",
       "event": "sub-closed",
       "doc": "Back at the desk; the running transfer is looked up again.",
-      "src": "d2_RunGeldleiheWechselDialog.c:183"
+      "src": "d2_RunGeldleiheWechselDialog:83"
     },
     {
       "from": "in-exchange",
       "to": "c-running",
       "event": "sub-closed",
       "doc": "Back at the desk; the running transfer is looked up again.",
-      "src": "d2_RunGeldleiheWechselDialog.c:183"
+      "src": "d2_RunGeldleiheWechselDialog:83"
     },
     {
       "from": "no-item",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGeldleiheWechselDialog.c:202"
+      "src": "d2_RunGeldleiheWechselDialog:102"
     },
     {
       "from": "item",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGeldleiheWechselDialog.c:202"
+      "src": "d2_RunGeldleiheWechselDialog:102"
     },
     {
       "from": "busy",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGeldleiheWechselDialog.c:202"
+      "src": "d2_RunGeldleiheWechselDialog:102"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "Scroll arrows (button actions 3 and 4) move the town and store lists by 0x4c pixels; they appear only with more than four rows (lines 252 to 294).",
+    "Scroll arrows (button actions 3 and 4) move the town and store lists by 0x4c pixels; they appear only with more than four rows (d2_RunGeldleiheWechselDialog:138-180).",
     "GOLD 0x0059d730 was read: the dialog ends at 0x0059dd44 (tail jump to d3_EndCameraAndUiMode); the 2339 byte inventory extent also covers the next function at 0x0059dd50 (the geldleihe_info dialog). Up to 0x0059dd44 the call order matches GOLDTL 0x005a6880. The differences are the control record layout (32 byte stride, word fields) and the accept test: GOLD tests button action 0 (0x0059dcd3, global 0xf8a668), GOLDTL compares with 2 (0x005a6e18, global 0x100f1dc), as the WECHSEL_ACCEPT macro says.",
     "Loop flags 0x677c7."
   ]

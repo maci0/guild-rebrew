@@ -47,15 +47,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The tailor menu starts with an empty hot spot list. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunSchneiderMenu.c:37` |
-| 1 | Menu loop | click-lager | `ui_flag_400` | Menu loop | Opens the storage options of the workshop. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunSchneiderMenu.c:52` |
-| 2 | Menu loop | click-produktion | `ui_flag_200` | Menu loop | Opens the production dialog to plan what the tailor makes. | `opened = 2` | `d2_RunProduktionDialog` | `d2_RunSchneiderMenu.c:55` |
-| 3 | Menu loop | click-transport | `ui_flag_400` | Menu loop | Opens the transport panel to send goods by cart. | `opened = 3` | `d2_OpenTransportPanel` | `d2_RunSchneiderMenu.c:58` |
-| 4 | Menu loop | click-personalbuch | `ui_flag_400` | Menu loop | Opens the Personalbuch to manage the workers. | `opened = 4` | `d2_ShowPersonalbuch` | `d2_RunSchneiderMenu.c:61` |
-| 5 | Menu loop | click-meisterbrief | `ui_flag_400` | Menu loop | Opens the Meisterbrief dialog. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunSchneiderMenu.c:64` |
-| 6 | Menu loop | click-rohstoffe | `ui_flag_200` | Menu loop | Opens the trade search for raw materials. | `opened = 6` | `d2_ShowHandelSearch` | `d2_RunSchneiderMenu.c:67` |
-| 7 | Menu loop | click-plausch | `ui_flag_200` | Menu loop | Lets the player pick someone to chat with. | `opened = 7` | `d2_SelectPlauschTarget` | `d2_RunSchneiderMenu.c:70` |
-| 8 | Menu loop | loop-end |  | Closed | The player leaves the tailor menu. |  | `d2_ClearStatusTextSlots` | `d2_RunSchneiderMenu.c:75` |
+| 0 | Not running | enter |  | Menu loop | The tailor menu starts with an empty hot spot list. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunSchneiderMenu:18` |
+| 1 | Menu loop | click-lager | `ui_flag_400` | Menu loop | Opens the storage options of the workshop. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunSchneiderMenu:33` |
+| 2 | Menu loop | click-produktion | `ui_flag_200` | Menu loop | Opens the production dialog to plan what the tailor makes. | `opened = 2` | `d2_RunProduktionDialog` | `d2_RunSchneiderMenu:36` |
+| 3 | Menu loop | click-transport | `ui_flag_400` | Menu loop | Opens the transport panel to send goods by cart. | `opened = 3` | `d2_OpenTransportPanel` | `d2_RunSchneiderMenu:39` |
+| 4 | Menu loop | click-personalbuch | `ui_flag_400` | Menu loop | Opens the Personalbuch to manage the workers. | `opened = 4` | `d2_ShowPersonalbuch` | `d2_RunSchneiderMenu:42` |
+| 5 | Menu loop | click-meisterbrief | `ui_flag_400` | Menu loop | Opens the Meisterbrief dialog. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunSchneiderMenu:45` |
+| 6 | Menu loop | click-rohstoffe | `ui_flag_200` | Menu loop | Opens the trade search for raw materials. | `opened = 6` | `d2_ShowHandelSearch` | `d2_RunSchneiderMenu:48` |
+| 7 | Menu loop | click-plausch | `ui_flag_200` | Menu loop | Lets the player pick someone to chat with. | `opened = 7` | `d2_SelectPlauschTarget` | `d2_RunSchneiderMenu:51` |
+| 8 | Menu loop | loop-end |  | Closed | The player leaves the tailor menu. |  | `d2_ClearStatusTextSlots` | `d2_RunSchneiderMenu:56` |
 
 ## Events
 

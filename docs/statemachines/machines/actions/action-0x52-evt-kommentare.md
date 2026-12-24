@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Active | tick |  | Freed | The 24 hours are over and the marker disappears. Code that looked for it (the hover tooltip) no longer finds it. |  | `he_FreeAction` | `he_RunAction0x52.c:12` |
-| 1 | 0 Active | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x52 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x52.c:12` |
+| 0 | 0 Active | tick |  | Freed | The 24 hours are over and the marker disappears. Code that looked for it (the hover tooltip) no longer finds it. |  | `he_FreeAction` | `he_RunAction0x52:7` |
+| 1 | 0 Active | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x52 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 2 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x52:7` |
 
 ## Events
 

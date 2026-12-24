@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2071 800" width="2071" height="800" role="img" aria-labelledby="t d" data-machine="gm-alloc-gebaeude-type-init" data-body="0 74 2071 726">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2071 800" width="2071" height="800" role="img" aria-labelledby="t d" data-machine="gm-alloc-gebaeude-type-init" data-key="d64dd4b2310d" data-body="0 74 2071 726">
 <title id="t">gm_AllocGebaeude per type init</title><desc id="d">Switch on the building prototype index inside gm_AllocGebaeude. It presets the type specific fields at +0x65..+0x71 and for some types allocates extra data. Prototype index 0x26 is patched after the switch.</desc>
 <style>
 .fa-bg{fill:#0a1130}

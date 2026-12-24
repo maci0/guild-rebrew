@@ -8,14 +8,12 @@
   "summary": "ch_PlayFootstepSound plays one surface sample when the walk animation enters frame 4, 12, 18 or 24. Byte +0x100 of the walk entry latches the frame so that a frame sounds once, and ch_FootstepVoicesThisFrame limits the game to three footstep voices per ch_Update pass.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_PlayFootstepSound.c",
       "function": "ch_PlayFootstepSound",
       "module": "GOLDTL",
       "va": "0x004098e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_Update.c",
       "function": "ch_Update",
       "module": "GOLDTL",
       "va": "0x00405e20",
@@ -127,7 +125,7 @@
         "voices = 0",
         "sample = 0"
       ],
-      "src": "ch_Update.c:46",
+      "src": "ch_Update:14",
       "doc": "A new character update pass starts, so the limit of three footstep voices per pass is reset. The latch byte +0x100 is not touched."
     },
     {
@@ -138,7 +136,7 @@
       "actions": [
         "sample = 0"
       ],
-      "src": "ch_PlayFootstepSound.c:31",
+      "src": "ch_PlayFootstepSound:9",
       "doc": "The sound is suppressed, or the animation is still on the frame that already sounded."
     },
     {
@@ -149,7 +147,7 @@
       "actions": [
         "sample = 0"
       ],
-      "src": "ch_PlayFootstepSound.c:44",
+      "src": "ch_PlayFootstepSound:22",
       "doc": "The sound is suppressed, or the animation is still on the frame that already sounded."
     },
     {
@@ -161,7 +159,7 @@
         "sample = 0"
       ],
       "doc": "The latch keeps the old frame.",
-      "src": "ch_PlayFootstepSound.c:47"
+      "src": "ch_PlayFootstepSound:25"
     },
     {
       "from": "waiting",
@@ -171,7 +169,7 @@
       "actions": [
         "sample = 0"
       ],
-      "src": "ch_PlayFootstepSound.c:47",
+      "src": "ch_PlayFootstepSound:25",
       "doc": "The walk animation is between footfalls, so no sound plays."
     },
     {
@@ -188,7 +186,7 @@
         "sb_PrepareVoice",
         "d3snd_PlayObjectSound"
       ],
-      "src": "ch_PlayFootstepSound.c:73",
+      "src": "ch_PlayFootstepSound:51",
       "doc": "A foot touches down where no floor surface is known, so the default step sample plays."
     },
     {
@@ -205,7 +203,7 @@
         "sb_PrepareVoice",
         "d3snd_PlayObjectSound"
       ],
-      "src": "ch_PlayFootstepSound.c:50",
+      "src": "ch_PlayFootstepSound:28",
       "doc": "A foot touches down and the sample is chosen by the floor surface under the character."
     },
     {
@@ -217,11 +215,11 @@
         "last = frame"
       ],
       "doc": "Inaudible or the voice limit is reached. The frame is latched without a sound.",
-      "src": "ch_PlayFootstepSound.c:80"
+      "src": "ch_PlayFootstepSound:58"
     }
   ],
   "notes": [
-    "The voice counter only grows when sb_PrepareVoice returned a voice (ch_PlayFootstepSound.c:75).",
+    "The voice counter only grows when sb_PrepareVoice returned a voice (ch_PlayFootstepSound:53).",
     "The sound plays at volume 0x28 with range 500.0.",
     "ch_WalkOnPath58 contains an inlined copy of this logic (0x0040ae09 onward)."
   ]

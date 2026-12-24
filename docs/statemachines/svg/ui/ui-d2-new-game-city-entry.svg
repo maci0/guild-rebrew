@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 565 852" width="565" height="852" role="img" aria-labelledby="t d" data-machine="ui-d2-new-game-city-entry" data-body="0 74 565 778">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 565 852" width="565" height="852" role="img" aria-labelledby="t d" data-machine="ui-d2-new-game-city-entry" data-key="e08627277667" data-body="0 74 565 778">
 <title id="t">New game: city choice entry points</title><desc id="d">The two main menu entries that lead into the city choice. The local session entry first asks for the number of players and then publishes a session on 127.0.0.1. The single player entry sets one player and goes straight to the city choice. Backing out repaints the menu backdrop.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Active | round | `countdown - 1 <= 0` | Cleared | The event stored in this slot has run for its last round. Its data is wiped so the slot is free again. | `countdown--` |  | `he_TickApEvents.c:15` |
-| 1 | Active | round |  | Active | A round passes and the event in this slot has one round less to live. | `countdown--` |  | `he_TickApEvents.c:14` |
-| 2 | Cleared | round | `countdown > -128` | Cleared | Empty slots keep counting down and are cleared again each round. | `countdown--` |  | `he_TickApEvents.c:15` |
+| 0 | Active | round | `countdown - 1 <= 0` | Cleared | The event stored in this slot has run for its last round. Its data is wiped so the slot is free again. | `countdown--` |  | `he_TickApEvents:9` |
+| 1 | Active | round |  | Active | A round passes and the event in this slot has one round less to live. | `countdown--` |  | `he_TickApEvents:8` |
+| 2 | Cleared | round | `countdown > -128` | Cleared | Empty slots keep counting down and are cleared again each round. | `countdown--` |  | `he_TickApEvents:9` |
 
 ## Events
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 557 710" width="557" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-kerkerplan-dialog" data-body="0 74 557 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 557 710" width="557" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-kerkerplan-dialog" data-key="86120162addb" data-body="0 74 557 636">
 <title id="t">Kerkerplan dialog</title><desc id="d">Modal read only list of the Kerkerplan (dungeon roster). It needs a query hit of type 0xba in the building, lists every person of the entity table who is held (+0x1b1 above 0) and is not kept as hostage in a thieves guild building, and closes on a right click.</desc>
 <style>
 .fa-bg{fill:#0a1130}

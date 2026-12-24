@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2633 916" width="2633" height="916" role="img" aria-labelledby="t d" data-machine="ui-d2-selection-info-panel" data-body="0 74 2633 842">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2633 916" width="2633" height="916" role="img" aria-labelledby="t d" data-machine="ui-d2-selection-info-panel" data-key="8ff8b1c0da94" data-body="0 74 2633 842">
 <title id="t">Selection info panel</title><desc id="d">Which info panel form the in-world HUD shows for the current selection. Every frame eight selection values are compared with their snapshots. On a difference, or when the dirty flag is set, the panel is destroyed and the first matching opener builds the new one.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunBuildingOfferAction.c",
       "function": "he_RunBuildingOfferAction",
       "module": "GOLDTL",
       "va": "0x005635b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartGebVerkaufen.c",
       "function": "he_StartGebVerkaufen",
       "module": "GOLDTL",
       "va": "0x005633e0",
@@ -153,7 +151,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartGebVerkaufen.c:87",
+      "src": "he_StartGebVerkaufen:52",
       "doc": "The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened."
     },
     {
@@ -173,20 +171,20 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner.",
-      "src": "he_StartGebVerkaufen.c:83"
+      "src": "he_StartGebVerkaufen:48"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x1b is not checked for a dead owner."
     },
     {
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:10220",
+      "src": "cm_ExSetHE:19",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -194,7 +192,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "host && !cmd_done",
-      "src": "he_RunBuildingOfferAction.c:72",
+      "src": "he_RunBuildingOfferAction:12",
       "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
     },
     {
@@ -202,7 +200,7 @@
       "to": "sm1",
       "event": "tick",
       "guard": "host && !cmd_done",
-      "src": "he_RunBuildingOfferAction.c:72",
+      "src": "he_RunBuildingOfferAction:12",
       "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
     },
     {
@@ -210,7 +208,7 @@
       "to": "sm2",
       "event": "tick",
       "guard": "host && !cmd_done",
-      "src": "he_RunBuildingOfferAction.c:72",
+      "src": "he_RunBuildingOfferAction:12",
       "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
     },
     {
@@ -226,7 +224,7 @@
         "he_FreeAction"
       ],
       "doc": "The building is no longer for sale. Clears bit 2 at building+0x5a when the building still exists, then frees the record.",
-      "src": "he_RunBuildingOfferAction.c:130"
+      "src": "he_RunBuildingOfferAction:70"
     },
     {
       "from": "sm2",
@@ -240,7 +238,7 @@
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],
-      "src": "he_RunBuildingOfferAction.c:130",
+      "src": "he_RunBuildingOfferAction:70",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -251,7 +249,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBuildingOfferAction.c:81",
+      "src": "he_RunBuildingOfferAction:21",
       "doc": "The building no longer exists, so the offer is withdrawn."
     },
     {
@@ -262,7 +260,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBuildingOfferAction.c:86",
+      "src": "he_RunBuildingOfferAction:26",
       "doc": "The building is of a kind that cannot be sold, so the offer is withdrawn."
     },
     {
@@ -284,7 +282,7 @@
         "gm_AddTime"
       ],
       "doc": "Builds a 0xf8 byte request: kind 0x6e, owner = entity id of the record's house slot, flags 1, params building id and price. +0x84 = cm_SendSetHE(-1). Clears bit 2 at building+0x5a. The retry counter and due time are still updated.",
-      "src": "he_RunBuildingOfferAction.c:112"
+      "src": "he_RunBuildingOfferAction:52"
     },
     {
       "from": "s0",
@@ -298,12 +296,12 @@
         "gm_AddTime"
       ],
       "doc": "Due time = now + gm_RandomMod(3) + 4 hours.",
-      "src": "he_RunBuildingOfferAction.c:118"
+      "src": "he_RunBuildingOfferAction:58"
     }
   ],
   "notes": [
     "The first two dispatches (tries 0 and 1) never roll.",
     "The request of kind 0x6e is handled by he_StartInitBetrieb and he_RunInitBetrieb (another part of this slice). What that action does with the building is not covered here.",
-    "The create handler lives in he_StartGebVerkaufen.c under the name he_StartGebVerkaufen."
+    "The create handler lives in he_StartGebVerkaufen under the name he_StartGebVerkaufen."
   ]
 }

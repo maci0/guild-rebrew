@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. The status text slots are not cleared first. |  |  | `d2_RunGeliebteHud.c:16` |
-| 1 | Menu loop | click-geliebte |  | d2_ShowGeliebteDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowGeliebteDialog` | `d2_RunGeliebteHud.c:23` |
-| 2 | d2_ShowGeliebteDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGeliebteHud.c:16` |
-| 3 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunGeliebteHud.c:16` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. The status text slots are not cleared first. |  |  | `d2_RunGeliebteHud:6` |
+| 1 | Menu loop | click-geliebte |  | d2_ShowGeliebteDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowGeliebteDialog` | `d2_RunGeliebteHud:13` |
+| 2 | d2_ShowGeliebteDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGeliebteHud:6` |
+| 3 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunGeliebteHud:6` |
 
 ## Events
 

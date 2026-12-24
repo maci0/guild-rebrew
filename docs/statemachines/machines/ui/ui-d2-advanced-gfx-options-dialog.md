@@ -45,14 +45,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog open | The player opens the advanced graphics page from the options menu. The sliders show the stored values. |  | `d2_LoadForm` `d2_UpdateViewportCenter` `d2_CreateButtonRow` `d2_GetWindowListItem` | `d2_RunAdvancedGfxOptionsDialog.c:38` |
-| 1 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. The changes are discarded. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:82` |
-| 2 | Dialog open | escape |  | Dialog open | The player presses Escape. The changes are discarded and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:82` |
-| 3 | Dialog open | ok |  | Dialog open | The player presses OK. The slider values will be kept when the dialog closes. | `accepted = 1`<br>`close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:86` |
-| 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. The slider changes are discarded and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:90` |
-| 5 | Dialog open | drag |  | Dialog open | While the left button is held, every frame recomputes the ramp from all twelve sliders, so the screen colors follow a dragged slider at once. | `preview = 1` | `d2_GetControlValue` `d3_SetGammaParams` | `d2_RunAdvancedGfxOptionsDialog.c:94` |
-| 6 | Dialog open | automatic | `close_requested && accepted` | Closed | The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display. | `saved = 1` | `io_SaveIniSettings` `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog.c:104` |
-| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog closes without OK. The stored graphics options are applied again, which undoes the preview. |  | `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog.c:115` |
+| 0 | Not running | enter |  | Dialog open | The player opens the advanced graphics page from the options menu. The sliders show the stored values. |  | `d2_LoadForm` `d2_UpdateViewportCenter` `d2_CreateButtonRow` `d2_GetWindowListItem` | `d2_RunAdvancedGfxOptionsDialog:6` |
+| 1 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. The changes are discarded. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog:50` |
+| 2 | Dialog open | escape |  | Dialog open | The player presses Escape. The changes are discarded and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog:50` |
+| 3 | Dialog open | ok |  | Dialog open | The player presses OK. The slider values will be kept when the dialog closes. | `accepted = 1`<br>`close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog:54` |
+| 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. The slider changes are discarded and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog:58` |
+| 5 | Dialog open | drag |  | Dialog open | While the left button is held, every frame recomputes the ramp from all twelve sliders, so the screen colors follow a dragged slider at once. | `preview = 1` | `d2_GetControlValue` `d3_SetGammaParams` | `d2_RunAdvancedGfxOptionsDialog:62` |
+| 6 | Dialog open | automatic | `close_requested && accepted` | Closed | The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display. | `saved = 1` | `io_SaveIniSettings` `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog:72` |
+| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog closes without OK. The stored graphics options are applied again, which undoes the preview. |  | `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog:83` |
 
 ## Events
 
@@ -82,4 +82,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (lines 108-112). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (lines 80-92).
+- Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (d2_RunAdvancedGfxOptionsDialog:64-67). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (d2_RunAdvancedGfxOptionsDialog:36-48).

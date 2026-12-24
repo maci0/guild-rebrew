@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 1536" width="954" height="1536" role="img" aria-labelledby="t d" data-machine="app-round-loop" data-body="0 74 954 1462">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 1536" width="954" height="1536" role="img" aria-labelledby="t d" data-machine="app-round-loop" data-key="bdf46960702b" data-body="0 74 954 1462">
 <title id="t">Round loop of a session</title><desc id="d">The loop at the heart of main_RunGameLoop. Each pass begins a round, finds the local player dynasty, synchronises the command queue, autosaves, runs the world HUD until the round end is requested, shows the round summary, and then runs the round end (clock to midnight, office elections, gm_RunRoundUpdate). It leaves when main_ExitGameLoopFlag is set, the frame loop refuses the handler, or 0x320 rounds have been counted.</desc>
 <style>
 .fa-bg{fill:#0a1130}

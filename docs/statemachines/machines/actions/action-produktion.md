@@ -79,10 +79,10 @@ stateDiagram-v2
 | 13 | 2 No workers | tick | `!has_workers && building_found` | Freed | Rebinds every entity whose assigned action (+0x17c) is this record to the building with no action, updates the building smoke and frees the record. |  | `he_AssignActionSlot` `cm_RequestUpdateBuildingSmoke` `he_FreeAction` | `0x005726ad` |
 | 14 | -1 Abort | tick |  | Freed | Updates the building smoke if the building exists, unbinds every entity assigned to this record, frees it. |  | `gm_ResolveEntityById` `cm_RequestUpdateBuildingSmoke` `he_AssignActionSlot` `he_FreeAction` | `0x0057272e` |
 | 15 | -2 Cancelled | tick |  | Freed | Same cleanup as -1 (shared jump table target 0x5726d2). |  | `cm_RequestUpdateBuildingSmoke` `he_AssignActionSlot` `he_FreeAction` | `0x0057272e` |
-| 16 | 0 Start | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 17 | 1 Producing | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 18 | 2 No workers | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 19 | -1 Abort | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 16 | 0 Start | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 17 | 1 Producing | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 18 | 2 No workers | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 19 | -1 Abort | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
 
 ## Events
 
@@ -116,8 +116,8 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunProduktion was NEAR_MATCHING at the time in all three client editions (3816 bytes), so states, state writes and guards were confirmed in the GOLDTL native code: dispatch at 0x5718d3 (action_state + 2, jump table at 0x572744 with 5 entries for -2..2). The C body in he_RunProduktion.c agrees with the control flow that was checked.
-- The floating point output formula was read instruction by instruction (0x571d9f-0x571e44, 0x572024-0x57206c, 0x5722e6-0x57234e) and agrees with he_RunProduktion.c:235-244, 304-309 and 393-402: factor = tech effect 1 * 0.01 + 1.0, + house +0x81 * (1/1008) for a player house, * 0.5 with special object 0x178 while building flag 0x20 is set, + 0.1f with building flag +0x5b bit 0x10, then (factor + +0xcc + (work intensity - 2) * 0.1) * +0xd4; progress -= minutes * (+0x14 * 1.3f + +0x18) * factor, and each crossing of 0 adds the recipe value at +0x22 (read as unsigned).
-- he_AllocProduktion is the creation handler for kind 4 (he_RegisterCoreActionHandlers.c:62).
+- he_RunProduktion was NEAR_MATCHING at the time in all three client editions (3816 bytes), so states, state writes and guards were confirmed in the GOLDTL native code: dispatch at 0x5718d3 (action_state + 2, jump table at 0x572744 with 5 entries for -2..2). The C body in he_RunProduktion agrees with the control flow that was checked.
+- The floating point output formula was read instruction by instruction (0x571d9f-0x571e44, 0x572024-0x57206c, 0x5722e6-0x57234e) and agrees with he_RunProduktion:173-182,242-247,331-340: factor = tech effect 1 * 0.01 + 1.0, + house +0x81 * (1/1008) for a player house, * 0.5 with special object 0x178 while building flag 0x20 is set, + 0.1f with building flag +0x5b bit 0x10, then (factor + +0xcc + (work intensity - 2) * 0.1) * +0xd4; progress -= minutes * (+0x14 * 1.3f + +0x18) * factor, and each crossing of 0 adds the recipe value at +0x22 (read as unsigned).
+- he_AllocProduktion is the creation handler for kind 4 (he_RegisterCoreActionHandlers:6).
 - Kind 4 is not on he_CancelInvalidBuildingAction's health list, so only an owner mismatch or house type 0xf cancels it.
-- The header comment in he_RunProduktion.c says the original event type and its allocation remain unresolved.
+- The header comment in he_RunProduktion says the original event type and its allocation remain unresolved.

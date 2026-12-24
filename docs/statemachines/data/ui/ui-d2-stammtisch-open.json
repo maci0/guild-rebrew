@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenStammtischDialog",
-      "file": "src/Develop/Units/d2.v1/d2_OpenStammtischDialog.c",
       "module": "GOLDTL",
       "va": "0x005a2500",
       "status": "RELOC",
@@ -86,7 +85,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "The game looks up the Stammtisch (regulars' table) object of this room.",
-      "src": "d2_OpenStammtischDialog.c:20"
+      "src": "d2_OpenStammtischDialog:5"
     },
     {
       "from": "route",
@@ -96,7 +95,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The room has no usable Stammtisch (regulars' table) right now. Only the camera mode is ended.",
-      "src": "d2_OpenStammtischDialog.c:30"
+      "src": "d2_OpenStammtischDialog:15"
     },
     {
       "from": "route",
@@ -106,7 +105,7 @@
         "d2_RunStammtischDialog"
       ],
       "doc": "The player owns the tavern and gets the owner's dialog.",
-      "src": "d2_OpenStammtischDialog.c:24"
+      "src": "d2_OpenStammtischDialog:9"
     },
     {
       "from": "route",
@@ -115,7 +114,7 @@
         "d2_RunPlayerStammtischDialog"
       ],
       "doc": "The player is a guest in a foreign tavern and gets the guest dialog.",
-      "src": "d2_OpenStammtischDialog.c:27"
+      "src": "d2_OpenStammtischDialog:12"
     },
     {
       "from": "owner",
@@ -125,7 +124,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The owner dialog closed. The camera returns to the room.",
-      "src": "d2_OpenStammtischDialog.c:30"
+      "src": "d2_OpenStammtischDialog:15"
     },
     {
       "from": "guest",
@@ -135,7 +134,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The guest dialog closed. The camera returns to the room.",
-      "src": "d2_OpenStammtischDialog.c:30"
+      "src": "d2_OpenStammtischDialog:15"
     }
   ]
 }

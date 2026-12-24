@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 994 1198" width="994" height="1198" role="img" aria-labelledby="t d" data-machine="cut-combat-turn-round" data-body="0 74 994 1124">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 994 1198" width="994" height="1198" role="img" aria-labelledby="t d" data-machine="cut-combat-turn-round" data-key="d02214063744" data-body="0 74 994 1124">
 <title id="t">Turn round of a cutscene</title><desc id="d">Asks every participant of a cutscene for a decision, once each. It serves trials, duels, auctions, office sessions and combat. Human players get the dialog of the event type, computer characters get its AI function. In network games the answers are exchanged and everybody waits until all are in.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunAlternLassenDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c",
       "module": "GOLDTL",
       "va": "0x0058f6a0",
       "status": "RELOC",

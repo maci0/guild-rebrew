@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Waiting for dismissal | The wait for the player's dismissal begins. The flag is not cleared here, so a close request still pending from earlier code ends the loop after the first frame. |  |  | `d2_RunRightClickDismissLoop.c:10` |
-| 1 | Waiting for dismissal | right-click |  | Waiting for dismissal | The player dismisses the form with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `d2_RunRightClickDismissLoop.c:11` |
-| 2 | Waiting for dismissal | frame | `close_requested` | Closed | The dismissal took effect and the loop returns to the caller. |  |  | `d2_RunRightClickDismissLoop.c:14` |
-| 3 | Waiting for dismissal | frame |  | Waiting for dismissal | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRightClickDismissLoop.c:14` |
+| 0 | Not running | enter |  | Waiting for dismissal | The wait for the player's dismissal begins. The flag is not cleared here, so a close request still pending from earlier code ends the loop after the first frame. |  |  | `d2_RunRightClickDismissLoop:3` |
+| 1 | Waiting for dismissal | right-click |  | Waiting for dismissal | The player dismisses the form with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `d2_RunRightClickDismissLoop:4` |
+| 2 | Waiting for dismissal | frame | `close_requested` | Closed | The dismissal took effect and the loop returns to the caller. |  |  | `d2_RunRightClickDismissLoop:7` |
+| 3 | Waiting for dismissal | frame |  | Waiting for dismissal | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRightClickDismissLoop:7` |
 
 ## Events
 

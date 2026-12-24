@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1199 1052" width="1199" height="1052" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-history-dialog" data-body="0 74 1199 978">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1199 1052" width="1199" height="1052" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-history-dialog" data-key="38b5311530b9" data-body="0 74 1199 978">
 <title id="t">New game: history wizard</title><desc id="d">Speed selection dialog that also drives the rest of the single player setup: mission choice, player data, character creation mode, then parents or profession. Each nested dialog can send the wizard back.</desc>
 <style>
 .fa-bg{fill:#0a1130}

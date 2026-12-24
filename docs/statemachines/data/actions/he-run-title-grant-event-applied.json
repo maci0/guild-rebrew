@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) obj)->f_b4.s32",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunTitleGrantEvent.c",
       "function": "he_RunTitleGrantEvent",
       "module": "GOLDTL",
       "va": "0x00554f00",

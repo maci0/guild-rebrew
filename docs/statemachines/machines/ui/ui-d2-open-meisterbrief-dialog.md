@@ -73,24 +73,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open | `!own_building` | Ignored | Workshops of other players have no Meisterbrief screen for the local player. |  |  | `d2_OpenMeisterbriefDialog.c:42` |
-| 1 | Not running | open |  | Derive mode | The player opened the Meisterbrief option of an own workshop. | `mode = 0` | `gm_FindBuildingOwner` | `d2_OpenMeisterbriefDialog.c:45` |
-| 2 | Derive mode | automatic | `proto_class == 5 \|\| proto_class == 9` | Queued action override | Banks (class 5) and storehouses (class 9) always get the plain information screen. | `mode = 0x40` |  | `d2_OpenMeisterbriefDialog.c:48` |
-| 3 | Derive mode | automatic | `has_owner_record` | Queued action override | The workshop already has an owner record, so the production settings open instead of a request. | `mode = 0x30` |  | `d2_OpenMeisterbriefDialog.c:51` |
-| 4 | Derive mode | automatic | `level_listed` | Queued action override | The player's skill level is one of the levels the workshop accepts. The request can be confirmed with a single button. | `mode = 0x10` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog.c:61` |
-| 5 | Derive mode | automatic |  | Queued action override | The player's skill level is not listed for this workshop. The request dialog offers confirm and decline. | `mode = 0x20` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog.c:55` |
-| 6 | Queued action override | automatic | `action_queued` | Route by mode | A request for this building is already queued, so the player only sees the pending notice. | `mode = 0x50` | `he_StartHandlungSearch` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog.c:68` |
-| 7 | Queued action override | automatic |  | Route by mode | No request is queued. The mode from the previous step stands. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog.c:67` |
-| 8 | Route by mode | automatic | `mode == 0x10` | 0x10 Confirm, level reached | Opens the one button request dialog. |  | `d2_ConfirmMeisterbrief` | `d2_OpenMeisterbriefDialog.c:74` |
-| 9 | Route by mode | automatic | `mode == 0x20` | 0x20 Confirm, level not listed | Opens the two button request dialog. |  | `d2_ConfirmMeisterbrief` | `d2_OpenMeisterbriefDialog.c:75` |
-| 10 | Route by mode | automatic | `mode == 0x30` | 0x30 Production settings | Opens the production settings of the workshop. |  | `d2_RunProdSettingsDialog` | `d2_OpenMeisterbriefDialog.c:78` |
-| 11 | Route by mode | automatic | `mode == 0x40` | 0x40 Meisterbrief info | Opens the Meisterbrief information screen. |  | `d2_ShowMeisterbriefDialog` | `d2_OpenMeisterbriefDialog.c:81` |
-| 12 | Route by mode | automatic |  | 0x50 Request pending | Opens the notice that the request is still pending. |  | `d2_ShowMeisterbriefPendingDialog` | `d2_OpenMeisterbriefDialog.c:84` |
-| 13 | 0x10 Confirm, level reached | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog.c:88` |
-| 14 | 0x20 Confirm, level not listed | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog.c:88` |
-| 15 | 0x30 Production settings | dialog-returns |  | Returned | The production settings returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog.c:88` |
-| 16 | 0x40 Meisterbrief info | dialog-returns |  | Returned | The information screen returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog.c:88` |
-| 17 | 0x50 Request pending | dialog-returns |  | Returned | The pending notice returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog.c:88` |
+| 0 | Not running | open | `!own_building` | Ignored | Workshops of other players have no Meisterbrief screen for the local player. |  |  | `d2_OpenMeisterbriefDialog:11` |
+| 1 | Not running | open |  | Derive mode | The player opened the Meisterbrief option of an own workshop. | `mode = 0` | `gm_FindBuildingOwner` | `d2_OpenMeisterbriefDialog:14` |
+| 2 | Derive mode | automatic | `proto_class == 5 \|\| proto_class == 9` | Queued action override | Banks (class 5) and storehouses (class 9) always get the plain information screen. | `mode = 0x40` |  | `d2_OpenMeisterbriefDialog:17` |
+| 3 | Derive mode | automatic | `has_owner_record` | Queued action override | The workshop already has an owner record, so the production settings open instead of a request. | `mode = 0x30` |  | `d2_OpenMeisterbriefDialog:20` |
+| 4 | Derive mode | automatic | `level_listed` | Queued action override | The player's skill level is one of the levels the workshop accepts. The request can be confirmed with a single button. | `mode = 0x10` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog:30` |
+| 5 | Derive mode | automatic |  | Queued action override | The player's skill level is not listed for this workshop. The request dialog offers confirm and decline. | `mode = 0x20` | `gm_MapEntityStatRange` `gm_CheckStatLevel` | `d2_OpenMeisterbriefDialog:24` |
+| 6 | Queued action override | automatic | `action_queued` | Route by mode | A request for this building is already queued, so the player only sees the pending notice. | `mode = 0x50` | `he_StartHandlungSearch` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog:37` |
+| 7 | Queued action override | automatic |  | Route by mode | No request is queued. The mode from the previous step stands. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `d2_OpenMeisterbriefDialog:36` |
+| 8 | Route by mode | automatic | `mode == 0x10` | 0x10 Confirm, level reached | Opens the one button request dialog. |  | `d2_ConfirmMeisterbrief` | `d2_OpenMeisterbriefDialog:43` |
+| 9 | Route by mode | automatic | `mode == 0x20` | 0x20 Confirm, level not listed | Opens the two button request dialog. |  | `d2_ConfirmMeisterbrief` | `d2_OpenMeisterbriefDialog:44` |
+| 10 | Route by mode | automatic | `mode == 0x30` | 0x30 Production settings | Opens the production settings of the workshop. |  | `d2_RunProdSettingsDialog` | `d2_OpenMeisterbriefDialog:47` |
+| 11 | Route by mode | automatic | `mode == 0x40` | 0x40 Meisterbrief info | Opens the Meisterbrief information screen. |  | `d2_ShowMeisterbriefDialog` | `d2_OpenMeisterbriefDialog:50` |
+| 12 | Route by mode | automatic |  | 0x50 Request pending | Opens the notice that the request is still pending. |  | `d2_ShowMeisterbriefPendingDialog` | `d2_OpenMeisterbriefDialog:53` |
+| 13 | 0x10 Confirm, level reached | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
+| 14 | 0x20 Confirm, level not listed | dialog-returns |  | Returned | The request dialog returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
+| 15 | 0x30 Production settings | dialog-returns |  | Returned | The production settings returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
+| 16 | 0x40 Meisterbrief info | dialog-returns |  | Returned | The information screen returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
+| 17 | 0x50 Request pending | dialog-returns |  | Returned | The pending notice returned. The interior camera and UI mode end. |  | `d3_EndCameraAndUiMode` | `d2_OpenMeisterbriefDialog:57` |
 
 ## Events
 

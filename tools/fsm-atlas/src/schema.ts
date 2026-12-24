@@ -31,6 +31,7 @@ export type Transition = {
   src?: string;
 };
 export type Source = {
+  // Filled in by the build from the function's row; the data files leave it out.
   file?: string;
   function: string;
   module?: string;
@@ -56,8 +57,10 @@ export type Machine = {
   notes?: string[];
   findings?: string[];
 };
+// One ruling on the functions of a program part, by name, so that it stays right when they
+// move to another file.
 export type LedgerRow = {
-  file: string;
+  functions: string[];
   verdict: "machine" | "part-of" | "lookup" | "stateless";
   machine?: string;
   reason?: string;
@@ -84,7 +87,7 @@ export function validateMachine(m: Machine): string[] {
   for (const s of m.sources ?? []) {
     req(s.function, "source.function missing");
     req(s.basis === "source" || s.basis === "native", `source.basis must be source or native (${s.function})`);
-    req(s.basis !== "source" || s.file, `source.file required for basis=source (${s.function})`);
+    req(s.file === undefined, `source.file is taken from the function's row; \`bun run refs\` removes it (${s.function})`);
     req(s.basis !== "native" || (s.module && s.va), `native source needs module and va (${s.function})`);
   }
   req(Array.isArray(m.variables), "variables must be an array");

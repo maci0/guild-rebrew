@@ -9,7 +9,6 @@
  "stateVar": "mode (local): 2 or 10",
  "sources": [
   {
-   "file": "src/Develop/Units/d2.v1/d2_ShowPrivilegien.c",
    "function": "d2_ShowPrivilegien",
    "module": "GOLDTL",
    "va": "0x005d4a20",
@@ -149,7 +148,7 @@
     "d2_ShowPrivilegMessage"
    ],
    "doc": "The player is barred from using privileges, so only the notice appears.",
-   "src": "d2_ShowPrivilegien.c:123"
+   "src": "d2_ShowPrivilegien:25"
   },
   {
    "from": "entry",
@@ -160,7 +159,7 @@
     "d2_TutorialAllowsFlag"
    ],
    "doc": "The tutorial does not allow the privileges book yet.",
-   "src": "d2_ShowPrivilegien.c:127"
+   "src": "d2_ShowPrivilegien:29"
   },
   {
    "from": "entry",
@@ -174,7 +173,7 @@
     "d2_LoadForm"
    ],
    "doc": "The book opens on the player's own privileges.",
-   "src": "d2_ShowPrivilegien.c:135"
+   "src": "d2_ShowPrivilegien:37"
   },
   {
    "from": "own",
@@ -185,7 +184,7 @@
     "mode = 10"
    ],
    "doc": "The player switches to the privileges of the office holder they control.",
-   "src": "d2_ShowPrivilegien.c:248"
+   "src": "d2_ShowPrivilegien:150"
   },
   {
    "from": "other",
@@ -195,7 +194,7 @@
     "mode = 2"
    ],
    "doc": "The player switches back to their own privileges.",
-   "src": "d2_ShowPrivilegien.c:248"
+   "src": "d2_ShowPrivilegien:150"
   },
   {
    "from": "other",
@@ -210,7 +209,7 @@
     "gm_CheckPrivilege"
    ],
    "doc": "The influence over the other office holder has ended, so the list falls back to the player's own privileges.",
-   "src": "d2_ShowPrivilegien.c:162"
+   "src": "d2_ShowPrivilegien:64"
   },
   {
    "from": "own",
@@ -221,7 +220,7 @@
     "gm_CheckPrivilege"
    ],
    "doc": "The list is checked again and redrawn if any privilege became available or unavailable.",
-   "src": "d2_ShowPrivilegien.c:172"
+   "src": "d2_ShowPrivilegien:74"
   },
   {
    "from": "other",
@@ -232,7 +231,7 @@
     "gm_CheckPrivilege"
    ],
    "doc": "The list is checked again and redrawn if any privilege changed.",
-   "src": "d2_ShowPrivilegien.c:172"
+   "src": "d2_ShowPrivilegien:74"
   },
   {
    "from": "own",
@@ -246,7 +245,7 @@
     "gm_CheckPrivilege"
    ],
    "doc": "The player uses one of their own privileges (request kind 3).",
-   "src": "d2_ShowPrivilegien.c:254"
+   "src": "d2_ShowPrivilegien:156"
   },
   {
    "from": "other",
@@ -260,7 +259,7 @@
     "gm_CheckPrivilege"
    ],
    "doc": "The player uses a privilege through the other office holder (request kind 4).",
-   "src": "d2_ShowPrivilegien.c:254"
+   "src": "d2_ShowPrivilegien:156"
   },
   {
    "from": "running",
@@ -271,7 +270,7 @@
     "d2_SetFormVisibility"
    ],
    "doc": "The privilege dialog closed; if it was carried out the list is redrawn so the used privilege is no longer offered.",
-   "src": "d2_ShowPrivilegien.c:263"
+   "src": "d2_ShowPrivilegien:165"
   },
   {
    "from": "running",
@@ -282,7 +281,7 @@
     "d2_SetFormVisibility"
    ],
    "doc": "The privilege dialog closed and the other holder's list is shown again.",
-   "src": "d2_ShowPrivilegien.c:263"
+   "src": "d2_ShowPrivilegien:165"
   },
   {
    "from": "own",
@@ -293,7 +292,7 @@
     "d2_DispatchTutorialInput"
    ],
    "doc": "The player right clicks to close the book.",
-   "src": "d2_ShowPrivilegien.c:269"
+   "src": "d2_ShowPrivilegien:171"
   },
   {
    "from": "other",
@@ -304,7 +303,7 @@
     "d2_DispatchTutorialInput"
    ],
    "doc": "The player right clicks to close the book.",
-   "src": "d2_ShowPrivilegien.c:269"
+   "src": "d2_ShowPrivilegien:171"
   }
  ],
  "notes": [

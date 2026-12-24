@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Slot free | start | `!slot_available` | Slot free | The request is dropped silently. |  |  | `ch_StartFade.c:34` |
-| 1 | Slot free | start |  | Slot fading | Start time is ch_UpdateTime - 1 and alpha starts at 0xff. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_StartFade.c:37` |
-| 2 | Slot fading | update | `progress >= 100` | Slot free | The fade reached its end, the model is fully shown or hidden and the slot is released. | `fading_flag = 0`<br>`visible = fade_in` | `d3_ChangeObjectTransparency` `ch_SetVisible` | `ch_UpdateFades.c:79` |
-| 3 | Slot fading | update |  | Slot fading | One fade step: the model's transparency moves toward the target. |  | `d3_ChangeObjectTransparency` | `ch_UpdateFades.c:69` |
+| 0 | Slot free | start | `!slot_available` | Slot free | The request is dropped silently. |  |  | `ch_StartFade:12` |
+| 1 | Slot free | start |  | Slot fading | Start time is ch_UpdateTime - 1 and alpha starts at 0xff. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_StartFade:15` |
+| 2 | Slot fading | update | `progress >= 100` | Slot free | The fade reached its end, the model is fully shown or hidden and the slot is released. | `fading_flag = 0`<br>`visible = fade_in` | `d3_ChangeObjectTransparency` `ch_SetVisible` | `ch_UpdateFades:36` |
+| 3 | Slot fading | update |  | Slot fading | One fade step: the model's transparency moves toward the target. |  | `d3_ChangeObjectTransparency` | `ch_UpdateFades:26` |
 
 ## Events
 
@@ -70,5 +70,5 @@ stateDiagram-v2
 ## Notes
 
 - ch_StartFade exists as a separate function only in GOLDTL (0x00402950).
-- The intermediate alpha of an attached model is written with the main model's material pointer (ch_UpdateFades.c:74); the final reset uses the attached model's own pointer (ch_UpdateFades.c:86).
+- The intermediate alpha of an attached model is written with the main model's material pointer (ch_UpdateFades:31); the final reset uses the attached model's own pointer (ch_UpdateFades:43).
 - Unlike the fade action, the slots do not touch the low poly model.

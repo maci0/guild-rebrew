@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_CalcAngriff",
-      "file": "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c",
       "module": "GOLDTL",
       "va": "0x00480c60",
       "basis": "native"

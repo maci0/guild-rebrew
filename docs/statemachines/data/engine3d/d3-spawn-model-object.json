@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_CreateSceneModelObject",
-      "file": "src/Develop/Units/d3/d3_CreateSceneModelObject.c",
       "module": "GOLD",
       "va": "0x00446e10",
       "basis": "source"
@@ -99,7 +98,7 @@
       "calls": [
         "d3_SpawnObject"
       ],
-      "src": "d3_CreateSceneModelObject.c:70",
+      "src": "d3_CreateSceneModelObject:11",
       "doc": "Out of memory for the node: the caller gets a null pointer."
     },
     {
@@ -110,7 +109,7 @@
         "d3_SpawnObject",
         "d3_AttachSceneNode"
       ],
-      "src": "d3_CreateSceneModelObject.c:73",
+      "src": "d3_CreateSceneModelObject:14",
       "doc": "The scene node exists and hangs under its parent when one was given."
     },
     {
@@ -121,7 +120,7 @@
       "calls": [
         "d3_AttachCachedModelParts"
       ],
-      "src": "d3_CreateSceneModelObject.c:78",
+      "src": "d3_CreateSceneModelObject:19",
       "doc": "The model file is already in memory from an earlier object, so only the mesh is attached."
     },
     {
@@ -132,7 +131,7 @@
         "d3_LoadModel",
         "d3_AttachCachedModelParts"
       ],
-      "src": "d3_CreateSceneModelObject.c:76",
+      "src": "d3_CreateSceneModelObject:17",
       "doc": "First object of this model: the model file is loaded from disk before the mesh is attached."
     },
     {
@@ -146,7 +145,7 @@
       "calls": [
         "d3_DisposeObject"
       ],
-      "src": "d3_CreateSceneModelObject.c:101",
+      "src": "d3_CreateSceneModelObject:42",
       "doc": "The model has no usable mesh (missing or broken file): the node is thrown away and the caller gets null."
     },
     {
@@ -162,7 +161,7 @@
         "d3_SetObjectRotation",
         "d3_RegisterSceneObject"
       ],
-      "src": "d3_CreateSceneModelObject.c:97",
+      "src": "d3_CreateSceneModelObject:38",
       "doc": "The object receives its textures for all detail levels and appears at the requested place."
     },
     {
@@ -175,7 +174,7 @@
         "d3_AttachSceneNode"
       ],
       "doc": "A further call creates another object.",
-      "src": "d3_CreateSceneModelObject.c:73"
+      "src": "d3_CreateSceneModelObject:14"
     }
   ],
   "notes": [

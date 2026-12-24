@@ -11,15 +11,13 @@
       "function": "cm_ProcessCommandQueue",
       "module": "SERVER",
       "va": "0x1000aac0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOnServer/server.c"
+      "basis": "source"
     },
     {
       "function": "cm_CheckCommandGroup",
       "module": "SERVER",
       "va": "0x1000ca00",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -170,47 +168,47 @@
       "to": "scan",
       "event": "call",
       "guard": "packets > 0",
-      "src": "server.c:1631",
+      "src": "cm_ProcessCommandQueue:28",
       "doc": "The server's main loop turns to this player's incoming commands."
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "call",
-      "src": "server.c:1631",
+      "src": "cm_ProcessCommandQueue:28",
       "doc": "This player has sent nothing."
     },
     {
       "from": "scan",
       "to": "group",
       "guard": "in_group || type == 5",
-      "src": "server.c:1638",
+      "src": "cm_ProcessCommandQueue:35",
       "doc": "A group start arrives or a group is still open."
     },
     {
       "from": "scan",
       "to": "unlinked",
-      "src": "server.c:1658",
+      "src": "cm_ProcessCommandQueue:55",
       "doc": "An ordinary command, or a member of a group that has been judged."
     },
     {
       "from": "unlinked",
       "to": "out-of-range",
       "guard": "type >= 0x6a",
-      "src": "server.c:1726",
+      "src": "cm_ProcessCommandQueue:123",
       "doc": "The id is not a known command."
     },
     {
       "from": "unlinked",
       "to": "dispatch",
-      "doc": "The command is handed to its server handler. Before the call, a sync from a slot whose flag 0x40 is still set logs 'Multisync!!!' (server.c:1675).",
-      "src": "server.c:1679"
+      "doc": "The command is handed to its server handler. Before the call, a sync from a slot whose flag 0x40 is still set logs 'Multisync!!!' (cm_ProcessCommandQueue:72).",
+      "src": "cm_ProcessCommandQueue:76"
     },
     {
       "from": "dispatch",
       "to": "result",
       "event": "next",
-      "src": "server.c:1679",
+      "src": "cm_ProcessCommandQueue:76",
       "doc": "The server has tried the player's command and knows whether it is allowed."
     },
     {
@@ -221,7 +219,7 @@
         "sent_sender = 0",
         "sent_others = 0"
       ],
-      "src": "server.c:1682",
+      "src": "cm_ProcessCommandQueue:79",
       "doc": "A sync report succeeded. It only concerns the server's bookkeeping."
     },
     {
@@ -236,7 +234,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "server.c:1693",
+      "src": "cm_ProcessCommandQueue:90",
       "doc": "The handler accepted the command."
     },
     {
@@ -250,7 +248,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "server.c:1716",
+      "src": "cm_ProcessCommandQueue:113",
       "doc": "The handler refused the command, for example because the player lacks the money."
     },
     {
@@ -261,7 +259,7 @@
       "actions": [
         "packets--"
       ],
-      "src": "server.c:1732",
+      "src": "cm_ProcessCommandQueue:129",
       "doc": "More packets from this player are waiting. The server looks at the next one."
     },
     {
@@ -271,7 +269,7 @@
       "actions": [
         "packets = 0"
       ],
-      "src": "server.c:1735",
+      "src": "cm_ProcessCommandQueue:132",
       "doc": "This player's queue is empty. The server is done with it for this round."
     },
     {
@@ -282,7 +280,7 @@
       "actions": [
         "packets--"
       ],
-      "src": "server.c:1732",
+      "src": "cm_ProcessCommandQueue:129",
       "doc": "More packets from this player are waiting. The server looks at the next one."
     },
     {
@@ -292,7 +290,7 @@
       "actions": [
         "packets = 0"
       ],
-      "src": "server.c:1735",
+      "src": "cm_ProcessCommandQueue:132",
       "doc": "This player's queue is empty. The server is done with it for this round."
     },
     {
@@ -303,7 +301,7 @@
       "actions": [
         "packets--"
       ],
-      "src": "server.c:1732",
+      "src": "cm_ProcessCommandQueue:129",
       "doc": "More packets from this player are waiting. The server looks at the next one."
     },
     {
@@ -313,7 +311,7 @@
       "actions": [
         "packets = 0"
       ],
-      "src": "server.c:1735",
+      "src": "cm_ProcessCommandQueue:132",
       "doc": "This player's queue is empty. The server is done with it for this round."
     },
     {
@@ -324,7 +322,7 @@
       "actions": [
         "packets--"
       ],
-      "src": "server.c:1732",
+      "src": "cm_ProcessCommandQueue:129",
       "doc": "More packets from this player are waiting. The server looks at the next one."
     },
     {
@@ -334,7 +332,7 @@
       "actions": [
         "packets = 0"
       ],
-      "src": "server.c:1735",
+      "src": "cm_ProcessCommandQueue:132",
       "doc": "This player's queue is empty. The server is done with it for this round."
     },
     {
@@ -345,7 +343,7 @@
       "actions": [
         "packets--"
       ],
-      "src": "server.c:1732",
+      "src": "cm_ProcessCommandQueue:129",
       "doc": "More packets from this player are waiting. The server looks at the next one."
     },
     {
@@ -355,17 +353,17 @@
       "actions": [
         "packets = 0"
       ],
-      "src": "server.c:1735",
+      "src": "cm_ProcessCommandQueue:132",
       "doc": "This player's queue is empty. The server is done with it for this round."
     }
   ],
   "notes": [
-    "A failed srv_PutConnSCommand makes the function return -1 at once (server.c:1694, 1703, 1720).",
-    "SERVERDE indexes the per slot queue tables by slot number instead of walking a pointer (server.c:1621-1629). The logic is the same.",
+    "A failed srv_PutConnSCommand makes the function return -1 at once (cm_ProcessCommandQueue:91,100,117).",
+    "SERVERDE indexes the per slot queue tables by slot number instead of walking a pointer (cm_ProcessCommandQueue:18-26). The logic is the same.",
     "The server passes a null result pointer, so handlers never write a status record there. The client that issued the command runs the same command again when it comes back and fills its own status slot.",
     "Unlike the client walker, the server does not test fragment chains here.",
     "The dispatch table cm_CommandDispatchTable has 106 entries (types 0 to 0x69). The handlers belong to the command slice.",
     "held is a local that starts at 0 for every slot and every call, so a group whose end marker has not arrived is examined again on the next call.",
-    "A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (server.c:1702). The model does not show these -1 returns."
+    "A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (cm_ProcessCommandQueue:99). The model does not show these -1 returns."
   ]
 }

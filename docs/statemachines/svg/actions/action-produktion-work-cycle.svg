@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2177 438" width="2177" height="438" role="img" aria-labelledby="t d" data-machine="action-produktion-work-cycle" data-body="0 74 2177 364">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2177 438" width="2177" height="438" role="img" aria-labelledby="t d" data-machine="action-produktion-work-cycle" data-key="1fc78142bc46" data-body="0 74 2177 364">
 <title id="t">Produktion work cycle and stall flag</title><desc id="d">Details state 1 of the Produktion action. The stall flag at +0xc8 says whether production is blocked by the store (no room for the product or missing ingredients); +0xc4 holds the id of the last ProdObjekt or SellObjekt command. While working, each due call advances the progress per game minute and may send a command. While stalled, the action retries every 5 minutes and tells a human owner once. Kind 0x04 is HE_PRODUKTION (production) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 797 622" width="797" height="622" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-ware-lane-header" data-body="0 74 797 548">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 797 622" width="797" height="622" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-ware-lane-header" data-key="3c1f3e877c97" data-body="0 74 797 548">
 <title id="t">Ware lane header of the stock grid</title><desc id="d">The stock grid of the Produktion, trade and equipment panels is split into lanes: four input lanes (d2_WareInputLanes) and two output lanes (d2_WareOutputLanes). Each lane record of 0x14 bytes keeps its position (+0, +4), the slot count last shown (+8), the slot count wanted (+0xc) and the id of its header element (+0x10). d2_SyncWareProduktionSlotGrid sets the wanted count from the building's lane layout; every grid pass creates a missing header with image 0x743, re-images it to 0x741 + count when the count changed, and shows it only while the lane has at least two slots.</desc>
 <style>
 .fa-bg{fill:#0a1130}

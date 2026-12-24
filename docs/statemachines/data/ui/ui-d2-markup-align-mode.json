@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RenderMarkupText",
-      "file": "src/Develop/Units/d2.v1/d2_RenderMarkupText.c",
       "module": "GOLDTL",
       "va": "0x0046c5a0",
       "status": "RELOC",

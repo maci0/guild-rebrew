@@ -8,14 +8,12 @@
   "summary": "Missions, scripts and debug keys: the 4 machines of this part of the game and what activates them. A mission, a script command or a debug key is checked, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c",
       "function": "gm_DispatchDebugMode",
       "module": "GOLDTL",
       "va": "0x005365d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c",
       "function": "gm_CheckMissionCondition",
       "module": "GOLDTL",
       "va": "0x004b5070",
@@ -23,13 +21,11 @@
     },
     {
       "function": "gm_IncrementMissionActionCount",
-      "file": "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c",
       "module": "GOLDTL",
       "va": "0x004b4650",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/AttachAnim.c",
       "function": "AttachAnim",
       "module": "GOLDTL",
       "va": "0x0040ed40",

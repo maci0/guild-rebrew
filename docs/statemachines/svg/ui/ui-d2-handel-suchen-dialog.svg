@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1309 320" width="1309" height="320" role="img" aria-labelledby="t d" data-machine="ui-d2-handel-suchen-dialog" data-body="0 74 1309 246">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1309 320" width="1309" height="320" role="img" aria-labelledby="t d" data-machine="ui-d2-handel-suchen-dialog" data-key="3808b67a9c68" data-body="0 74 1309 246">
 <title id="t">Handel suchen (search for trade) dialog</title><desc id="d">Dialog HANDEL\HANDEL_SUCHEN of a trading building with three buttons, one per good (object ids 0x1c1, 0x1c2, 0x1c3). Each button shows how many search actions (Handlung type 0x15) already run for that good. A click sends the marked people of the entity table, at most six, on a new search.</desc>
 <style>
 .fa-bg{fill:#0a1130}

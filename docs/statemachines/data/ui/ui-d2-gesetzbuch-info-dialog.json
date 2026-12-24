@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunGesetzbuchInfoDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunGesetzbuchInfoDialog.c",
    "module": "GOLDTL",
    "va": "0x005ce710",
    "status": "RELOC",
@@ -59,7 +58,7 @@
     "io_AppendText"
    ],
    "doc": "A law line was clicked in the law book.",
-   "src": "d2_RunGesetzbuchInfoDialog.c:19"
+   "src": "d2_RunGesetzbuchInfoDialog:5"
   },
   {
    "from": "shown",
@@ -69,7 +68,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGesetzbuchInfoDialog.c:26"
+   "src": "d2_RunGesetzbuchInfoDialog:12"
   }
  ],
  "notes": [

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1074 738" width="1074" height="738" role="img" aria-labelledby="t d" data-machine="d3-path-anim-playback" data-body="0 74 1074 664">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1074 738" width="1074" height="738" role="img" aria-labelledby="t d" data-machine="d3-path-anim-playback" data-key="192cbbb0bbfd" data-body="0 74 1074 664">
 <title id="t">Object path animation playback</title><desc id="d">Playback of the keyframe path attached to a scene object at object+0x1d0 (records of 0x58 bytes: duration, position, rotation, tangents). Each scene update places the object between the current and next record (Hermite spline when bit 0x04 of state+0x2d is set, else linear), advances the clock, and at a path end stops, turns around or wraps. A finished path is freed or kept frozen.</desc>
 <style>
 .fa-bg{fill:#0a1130}

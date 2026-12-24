@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d2_RunBrauenMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunBrauenMenu.c",
       "module": "GOLDTL",
       "va": "0x005a2f70",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingWorkerSlots.c",
       "function": "d2_UpdateBuildingWorkerSlots",
       "module": "GOLDTL",
       "va": "0x00529890",
@@ -24,14 +22,12 @@
     },
     {
       "function": "d2_HandleErnten",
-      "file": "src/Develop/Units/d2.v1/d2_HandleErnten.c",
       "module": "GOLDTL",
       "va": "0x005c5990",
       "basis": "source"
     },
     {
       "function": "d2_RunFriedhofActions",
-      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofActions.c",
       "module": "GOLDTL",
       "va": "0x0058f0a0",
       "status": "RELOC",
@@ -39,7 +35,6 @@
     },
     {
       "function": "d2_RunFriedhofInteriorHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofInteriorHud.c",
       "module": "GOLDTL",
       "va": "0x00590330",
       "status": "RELOC",
@@ -47,7 +42,6 @@
     },
     {
       "function": "d2_RunFriedhofSeanceMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofSeanceMenu.c",
       "module": "GOLDTL",
       "va": "0x0058ff00",
       "status": "RELOC",
@@ -55,7 +49,6 @@
     },
     {
       "function": "d2_RunFriedhofKapelleMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofKapelleMenu.c",
       "module": "GOLDTL",
       "va": "0x0058fdc0",
       "status": "RELOC",
@@ -63,7 +56,6 @@
     },
     {
       "function": "d2_RunGraveyardDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunGraveyardDialog.c",
       "module": "GOLDTL",
       "va": "0x0058fa40",
       "status": "RELOC",
@@ -71,119 +63,102 @@
     },
     {
       "function": "d2_RunHolzfaellerInteriorHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunHolzfaellerInteriorHud.c",
       "module": "GOLDTL",
       "va": "0x0059c9a0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
       "function": "d2_UpdateWorkerOverlaySlots",
       "module": "GOLDTL",
       "va": "0x005b6130",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c",
       "function": "d2_UpdateProduktionPanels",
       "module": "GOLDTL",
       "va": "0x00594de0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotTile.c",
       "function": "d2_UpdateProduktionSlotTile",
       "module": "GOLDTL",
       "va": "0x00596d70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotGrid.c",
       "function": "d2_UpdateProduktionSlotGrid",
       "module": "GOLDTL",
       "va": "0x00597bb0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunSteinbruchInteriorHud.c",
       "function": "d2_RunSteinbruchInteriorHud",
       "module": "GOLDTL",
       "va": "0x0059cb40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunSteinmetzMenu.c",
       "function": "d2_RunSteinmetzMenu",
       "module": "GOLDTL",
       "va": "0x0059f570",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTischlereiInteriorHud.c",
       "function": "d2_RunTischlereiInteriorHud",
       "module": "GOLDTL",
       "va": "0x0059e5f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c",
       "function": "d2_UpdateTrainingRows",
       "module": "GOLDTL",
       "va": "0x005c6a10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTutorialSchmiedeHud.c",
       "function": "d2_RunTutorialSchmiedeHud",
       "module": "GOLDTL",
       "va": "0x0059e430",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunUpgradeTechTreeHud.c",
       "function": "d2_RunUpgradeTechTreeHud",
       "module": "GOLDTL",
       "va": "0x0059b050",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWacheInteriorHud.c",
       "function": "d2_RunWacheInteriorHud",
       "module": "GOLDTL",
       "va": "0x0059b140",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWachhofRegenMenu.c",
       "function": "d2_RunWachhofRegenMenu",
       "module": "GOLDTL",
       "va": "0x005b0010",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWachstubeMenu.c",
       "function": "d2_RunWachstubeMenu",
       "module": "GOLDTL",
       "va": "0x005ae3e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWachstubeRegenMenu.c",
       "function": "d2_RunWachstubeRegenMenu",
       "module": "GOLDTL",
       "va": "0x005ae600",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c",
       "function": "d2_DrawProduktionSlotGrid",
       "module": "GOLDTL",
       "va": "0x00597940",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWorkshopBookHud.c",
       "function": "d2_RunWorkshopBookHud",
       "module": "GOLDTL",
       "va": "0x0059b0b0",

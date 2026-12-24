@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Active | tick | `host` | -1 Finished or cancelled | The four days are over. The peer that created the marker tells everyone to drop it. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x5a.c:24` |
-| 1 | 0 Active | tick |  | 0 Active | Other peers wait for the creating peer's cm_SendSetHE(-1). |  |  | `he_RunAction0x5a.c:21` |
-| 2 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x5a is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 3 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x5a.c:29` |
-| 4 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x5a.c:29` |
+| 0 | 0 Active | tick | `host` | -1 Finished or cancelled | The four days are over. The peer that created the marker tells everyone to drop it. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x5a:12` |
+| 1 | 0 Active | tick |  | 0 Active | Other peers wait for the creating peer's cm_SendSetHE(-1). |  |  | `he_RunAction0x5a:9` |
+| 2 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x5a is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 3 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x5a:17` |
+| 4 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x5a:17` |
 
 ## Events
 
@@ -73,4 +73,4 @@ stateDiagram-v2
 
 ## Notes
 
-- States below -2 and above 0 are ignored by the handler (lines 17-19).
+- States below -2 and above 0 are ignored by the handler (he_RunAction0x5a:6-8).

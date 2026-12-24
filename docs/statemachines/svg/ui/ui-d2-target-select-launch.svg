@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1145 445" width="1145" height="445" role="img" aria-labelledby="t d" data-machine="ui-d2-target-select-launch" data-body="0 74 1145 371">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1145 445" width="1145" height="445" role="img" aria-labelledby="t d" data-machine="ui-d2-target-select-launch" data-key="1ed1dc2e2d36" data-body="0 74 1145 371">
 <title id="t">Building action target pickers</title><desc id="d">Entry points of building actions that first need a target. Each one refuses when the building's owner is blocked, then opens a picker with its own filter and hands the pick to its own follow up dialog. Afterwards the HUD is restored.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "stateVar": "local texture pointer [ebp-0x18] and vertex count [ebp-0x10]",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c",
       "function": "d3_RenderSortedTrianglesHW",
       "module": "GOLD",
       "va": "0x0043a7d0",
@@ -17,7 +16,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/Units/d3/d3_FlushRenderQueues.c",
       "function": "d3_FlushRenderQueues",
       "module": "GOLD",
       "va": "0x0043b600",

@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not filled | init |  | Pool ready | The first duel fills the table with a shuffle of 0..9 and resets the cursor. | `count = 10`<br>`pos = 0` | `gm_GenerateShuffledIndices` | `cut_InitShufflePool.c:13` |
-| 1 | Pool ready | init |  | Pool ready | A new duel reshuffles the table and starts handing out values from the first entry. | `count = 10`<br>`pos = 0` | `gm_GenerateShuffledIndices` | `cut_InitShufflePool.c:13` |
-| 2 | Pool ready | draw |  | Pool ready | The next shuffled value is taken and reduced to the requested range; after count draws the order repeats. | `slot = pos % count`<br>`pos++` |  | `gm_NextCyclicShuffledIndex.c:12` |
+| 0 | Not filled | init |  | Pool ready | The first duel fills the table with a shuffle of 0..9 and resets the cursor. | `count = 10`<br>`pos = 0` | `gm_GenerateShuffledIndices` | `cut_InitShufflePool:2` |
+| 1 | Pool ready | init |  | Pool ready | A new duel reshuffles the table and starts handing out values from the first entry. | `count = 10`<br>`pos = 0` | `gm_GenerateShuffledIndices` | `cut_InitShufflePool:2` |
+| 2 | Pool ready | draw |  | Pool ready | The next shuffled value is taken and reduced to the requested range; after count draws the order repeats. | `slot = pos % count`<br>`pos++` |  | `gm_NextCyclicShuffledIndex:4` |
 
 ## Events
 

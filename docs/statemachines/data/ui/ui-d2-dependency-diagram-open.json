@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenDependencyDiagram",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050f780",
       "status": "RELOC",
@@ -84,7 +83,7 @@
         "d2_BuildDependencyDiagram"
       ],
       "doc": "The diagram form opens in the screen center. The game tick is remembered and the title names the building or the good.",
-      "src": "spiel.c:16318"
+      "src": "d2_OpenDependencyDiagram:7"
     },
     {
       "from": "build",
@@ -97,7 +96,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The node layout cannot be built, for example because nothing depends on the item. The form is removed at once.",
-      "src": "spiel.c:16333"
+      "src": "d2_OpenDependencyDiagram:22"
     },
     {
       "from": "build",
@@ -107,7 +106,7 @@
         "d2_DrawDependencyLine"
       ],
       "doc": "The node states are refreshed and a line is drawn from each node to the nodes that list it as first or second parent.",
-      "src": "spiel.c:16362"
+      "src": "d2_OpenDependencyDiagram:51"
     }
   ],
   "notes": [

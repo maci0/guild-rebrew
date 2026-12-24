@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 530" width="420" height="530" role="img" aria-labelledby="t d" data-machine="ui-d2-gesetzbuch-info-dialog" data-body="0 74 420 456">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 530" width="420" height="530" role="img" aria-labelledby="t d" data-machine="ui-d2-gesetzbuch-info-dialog" data-key="3c7b56299892" data-body="0 74 420 456">
 <title id="t">Gesetzbuch law info box</title><desc id="d">Info box for one law: heading and current value (text id + 1) and explanation (text id + 2). It only waits for a right click.</desc>
 <style>
 .fa-bg{fill:#0a1130}

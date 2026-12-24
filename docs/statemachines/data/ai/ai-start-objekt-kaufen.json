@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartObjektKaufen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartObjektKaufen.c",
       "module": "GOLDTL",
       "va": "0x0049c1c0",
       "status": "RELOC",
@@ -125,7 +124,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartObjektKaufen.c:13",
+      "src": "ai_StartObjektKaufen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -135,7 +134,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartObjektKaufen.c:13",
+      "src": "ai_StartObjektKaufen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -145,7 +144,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartObjektKaufen.c:13",
+      "src": "ai_StartObjektKaufen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -153,13 +152,13 @@
       "to": "rejected",
       "guard": "k != 2 || req_type != 2",
       "returns": "0",
-      "src": "ai_StartObjektKaufen.c:19",
+      "src": "ai_StartObjektKaufen:7",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-req",
       "to": "c-holder",
-      "src": "ai_StartObjektKaufen.c:19",
+      "src": "ai_StartObjektKaufen:7",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -170,13 +169,13 @@
         "gm_FindCityItemHolder"
       ],
       "returns": "0",
-      "src": "ai_StartObjektKaufen.c:21",
+      "src": "ai_StartObjektKaufen:9",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-holder",
       "to": "c-stock",
-      "src": "ai_StartObjektKaufen.c:21",
+      "src": "ai_StartObjektKaufen:9",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -188,13 +187,13 @@
         "gm_GetMsgField"
       ],
       "returns": "0",
-      "src": "ai_StartObjektKaufen.c:23",
+      "src": "ai_StartObjektKaufen:11",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-stock",
       "to": "c-price",
-      "src": "ai_StartObjektKaufen.c:23",
+      "src": "ai_StartObjektKaufen:11",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -206,7 +205,7 @@
         "gm_GetSeasonPrice"
       ],
       "returns": "0",
-      "src": "ai_StartObjektKaufen.c:28",
+      "src": "ai_StartObjektKaufen:16",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -216,7 +215,7 @@
         "ret = 0xc"
       ],
       "doc": "The character will buy the object from the trader in town who stocks it. out = {type 1, holder entity id, 1}.",
-      "src": "ai_StartObjektKaufen.c:29"
+      "src": "ai_StartObjektKaufen:17"
     }
   ]
 }

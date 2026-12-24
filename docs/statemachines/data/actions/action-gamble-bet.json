@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunGambleBet.c",
       "function": "he_RunGambleBet",
       "module": "GOLDTL",
       "va": "0x00550be0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x56.c",
       "function": "he_InitAction0x56",
       "module": "GOLDTL",
       "va": "0x00550ba0",
@@ -95,7 +93,7 @@
       "actions": [
         "delay--"
       ],
-      "src": "he_RunGambleBet.c:25",
+      "src": "he_RunGambleBet:12",
       "doc": "The venture has no result yet: the call counter drops by one and the player sees nothing."
     },
     {
@@ -106,7 +104,7 @@
       "actions": [
         "payout_x2 = 4"
       ],
-      "doc": "The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeAction (line 63).",
+      "doc": "The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeAction (he_RunGambleBet:52).",
       "calls": [
         "gm_RandomMod",
         "io_FormatTextBuffer",
@@ -114,7 +112,7 @@
         "cm_RequestMoveCredits",
         "he_FreeAction"
       ],
-      "src": "he_RunGambleBet.c:31"
+      "src": "he_RunGambleBet:18"
     },
     {
       "from": "s0",
@@ -124,7 +122,7 @@
       "actions": [
         "payout_x2 = 1"
       ],
-      "doc": "The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeAction (line 63).",
+      "doc": "The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeAction (he_RunGambleBet:52).",
       "calls": [
         "gm_RandomMod",
         "io_FormatTextBuffer",
@@ -132,7 +130,7 @@
         "cm_RequestMoveCredits",
         "he_FreeAction"
       ],
-      "src": "he_RunGambleBet.c:48"
+      "src": "he_RunGambleBet:35"
     },
     {
       "from": "cancelled",
@@ -141,7 +139,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunGambleBet.c:65",
+      "src": "he_RunGambleBet:52",
       "doc": "The cancelled share is released without a payout or a message."
     },
     {
@@ -149,12 +147,12 @@
       "to": "cancelled",
       "event": "cancel",
       "doc": "The share is called off and nothing is paid out. Other code writes -2.",
-      "src": "he_RunGambleBet.c:18"
+      "src": "he_RunGambleBet:5"
     }
   ],
   "notes": [
     "Addresses: GOLD 0x00548c00, GOLDDE 0x005489b0, GOLDTL 0x00550be0 and GOLDDETL 0x00537010.",
     "A state of -1 is not handled: the handler returns and the record stays allocated.",
-    "he_InitAction0x56 sets +0x52 to now + 24 hours (he_InitAction0x56.c:11). The handler does not rearm +0x52 while counting down, so the remaining calls follow on the next passes."
+    "he_InitAction0x56 sets +0x52 to now + 24 hours (he_InitAction0x56:4). The handler does not rearm +0x52 while counting down, so the remaining calls follow on the next passes."
   ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 547 494" width="547" height="494" role="img" aria-labelledby="t d" data-machine="ai-master-production-task-count" data-body="0 74 547 420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 547 494" width="547" height="494" role="img" aria-labelledby="t d" data-machine="ai-master-production-task-count" data-key="1a5409ccaee7" data-body="0 74 547 420">
 <title id="t">Task and worker count for dispatch</title><desc id="d">Before dispatching, both passes count free workers and marked plan rows, clamp the task count to the worker count and store both in the action context ([5] and [6]). If either is 0 the dispatch loop is skipped and only the trade pass runs.</desc>
 <style>
 .fa-bg{fill:#0a1130}

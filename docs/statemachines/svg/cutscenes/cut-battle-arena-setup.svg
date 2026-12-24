@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1925 1720" width="1925" height="1720" role="img" aria-labelledby="t d" data-machine="cut-battle-arena-setup" data-body="0 74 1925 1646">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1925 1720" width="1925" height="1720" role="img" aria-labelledby="t d" data-machine="cut-battle-arena-setup" data-key="25f7c0e591a6" data-body="0 74 1925 1646">
 <title id="t">Battle arena setup</title><desc id="d">Builds the battlefield for a shown fight: picks the scenario scene from the fight type and the target building, clears all per-battle tables, loads weapon sounds and the voice sets of both sides, spawns the fighters, puts the raided carts and their goods on the map and blocks the map border.</desc>
 <style>
 .fa-bg{fill:#0a1130}

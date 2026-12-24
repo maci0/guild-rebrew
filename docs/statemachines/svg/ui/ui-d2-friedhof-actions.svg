@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1158 1289" width="1158" height="1289" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-actions" data-body="0 74 1158 1215">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1158 1289" width="1158" height="1289" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-actions" data-key="8578912d0820" data-body="0 74 1158 1215">
 <title id="t">Friedhof action menu</title><desc id="d">Menu loop of the Friedhof (graveyard). The owner gets eight contacts for the dark arts and the business side; visitors with mask 0x80 can rent a grave. In debug control mode seven keys open the dialogs directly.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 491 738" width="491" height="738" role="img" aria-labelledby="t d" data-machine="app-rainier-protection-check" data-body="0 74 491 664">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 491 738" width="491" height="738" role="img" aria-labelledby="t d" data-machine="app-rainier-protection-check" data-key="6871e9cba5dc" data-body="0 74 491 664">
 <title id="t">math64.dll copy protection probe</title><desc id="d">main_RunRainierProtectionCheck loads math64.dll, calls its export _Rainier@0 and checks the returned number with a small fixed calculation. main_VerifyMath64Protection ends the process with exit(-1) when the check fails.</desc>
 <style>
 .fa-bg{fill:#0a1130}

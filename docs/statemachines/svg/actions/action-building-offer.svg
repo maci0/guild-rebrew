@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1334 752" width="1334" height="752" role="img" aria-labelledby="t d" data-machine="action-building-offer" data-body="0 74 1334 678">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1334 752" width="1334" height="752" role="img" aria-labelledby="t d" data-machine="action-building-offer" data-key="c3acc7e50bf0" data-body="0 74 1334 678">
 <title id="t">Gebaeude verkaufen (building for sale) offer action (kind 0x1b)</title><desc id="d">Runs action kind 0x1b, a building offered for sale (he_StartGebVerkaufen). The building (+0xac) is marked with bit 2 at +0x5a and the other players are told. Every 4 to 6 hours the handler retries; from the third try on a random roll scaled by asking price over building value decides whether a kind 0x6e event request is sent for the record's owner entity, after which the offer cancels itself and clears the mark. Kind 0x1b is HE_GEB_VERKAUFEN (sell a building) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

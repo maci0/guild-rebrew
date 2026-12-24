@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "amt_FillOffice0x22FromRichest",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ea9a0",
@@ -103,14 +102,14 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "The owners of category 7 buildings are collected as candidates.",
-      "src": "aemter.c:4094"
+      "src": "amt_FillOffice0x22FromRichest:22"
     },
     {
       "from": "gate",
       "to": "done",
       "guard": "total < 3 || candidates == 0",
       "doc": "Fewer than three such buildings or no fitting owner: the seat is left as it is.",
-      "src": "aemter.c:4110"
+      "src": "amt_FillOffice0x22FromRichest:38"
     },
     {
       "from": "gate",
@@ -119,7 +118,7 @@
         "gm_CalcPersonWealth"
       ],
       "doc": "Enough candidates exist. Their wealth is compared.",
-      "src": "aemter.c:4128"
+      "src": "amt_FillOffice0x22FromRichest:56"
     },
     {
       "from": "pick",
@@ -134,7 +133,7 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "A richer candidate replaces the holder. Players are told who lost and who got the seat.",
-      "src": "aemter.c:4137"
+      "src": "amt_FillOffice0x22FromRichest:65"
     },
     {
       "from": "pick",
@@ -148,13 +147,13 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "The seat was empty and the richest candidate takes it. Players are told.",
-      "src": "aemter.c:4142"
+      "src": "amt_FillOffice0x22FromRichest:70"
     },
     {
       "from": "pick",
       "to": "done",
       "doc": "The current holder is still the richest, so nothing changes.",
-      "src": "aemter.c:4135"
+      "src": "amt_FillOffice0x22FromRichest:63"
     }
   ],
   "notes": [

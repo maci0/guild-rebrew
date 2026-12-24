@@ -46,12 +46,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 First transfer pending | step | `!source_ok` | Freed | The source character no longer exists, so the effect ends early. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_UpdateEvent09e.c:39` |
-| 1 | 0 First transfer pending | step |  | 1 Second transfer pending | The victim loses all its current action points and the caster, if still there, gains half of them (at least 2); nothing moves when the victim has none. The due time is pushed 24 hours further. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `gm_AddTime` | `he_UpdateEvent09e.c:53` |
-| 2 | 1 Second transfer pending | step | `!source_ok` | Freed | The victim no longer exists, so the curse ends without the second transfer. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_UpdateEvent09e.c:39` |
-| 3 | 1 Second transfer pending | step |  | Freed | The victim loses its action points to the caster a second time and the curse ends. action_state becomes 2 before the record is freed. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `he_FreeAction` | `he_UpdateEvent09e.c:57` |
-| 4 | -1 / -2 End requested | step |  | Freed | The cancelled effect is removed without a further transfer. |  | `he_FreeAction` | `he_UpdateEvent09e.c:33` |
-| 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent09e.c:32` |
+| 0 | 0 First transfer pending | step | `!source_ok` | Freed | The source character no longer exists, so the effect ends early. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_UpdateEvent09e:17` |
+| 1 | 0 First transfer pending | step |  | 1 Second transfer pending | The victim loses all its current action points and the caster, if still there, gains half of them (at least 2); nothing moves when the victim has none. The due time is pushed 24 hours further. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `gm_AddTime` | `he_UpdateEvent09e:31` |
+| 2 | 1 Second transfer pending | step | `!source_ok` | Freed | The victim no longer exists, so the curse ends without the second transfer. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `he_UpdateEvent09e:17` |
+| 3 | 1 Second transfer pending | step |  | Freed | The victim loses its action points to the caster a second time and the curse ends. action_state becomes 2 before the record is freed. |  | `gm_LookupEntityRecordById` `gm_ModifyHealth` `he_FreeAction` | `he_UpdateEvent09e:35` |
+| 4 | -1 / -2 End requested | step |  | Freed | The cancelled effect is removed without a further transfer. |  | `he_FreeAction` | `he_UpdateEvent09e:11` |
+| 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent09e:10` |
 
 ## Events
 
@@ -75,5 +75,5 @@ stateDiagram-v2
 ## Notes
 
 - The transfer is skipped when the source field +0x194 is 0. The receiver (+0xac) is optional.
-- Start handler he_InitEvent09e (he_RegisterZigeunerHandlers.c:21) belongs to another part; it sets the first due time with gm_AddTime(0x18, 0, 0) (24 hours).
+- Start handler he_InitEvent09e (he_RegisterZigeunerHandlers:4) belongs to another part; it sets the first due time with gm_AddTime(0x18, 0, 0) (24 hours).
 - In-game this is the curse "Misfortune" (AddOn/Text_Zigeuner.res 0x41c8 and 0x41ce), effect 4 of he_DispatchZigeunerEvent. he_SendZigeunerMsg9e (RELOC, GOLDTL 0x0057c420) creates the record with +0xac = the caster (-1 when the curse falls back on the caster) and +0xb0 = the victim, and posts 0x41e2 "You are dogged by ill fortune! God have mercy on you...". The menu text 0x41d4 says the victim "will not receive any AP at the start of a round for two years": each of the two calls takes all of the victim's +0x194 (the action points of the round) and gives half of it, at least 2, to the caster.

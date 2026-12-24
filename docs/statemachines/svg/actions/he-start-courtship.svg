@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 406" width="812" height="406" role="img" aria-labelledby="t d" data-machine="he-start-courtship" data-body="0 74 812 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 406" width="812" height="406" role="img" aria-labelledby="t d" data-machine="he-start-courtship" data-key="1a7b4532b6c0" data-body="0 74 812 332">
 <title id="t">Courtship: create decision (kind 0x41)</title><desc id="d">Create handler of the courtship (Werbung) action. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames. Create step of the parent machine action-courtship.</desc>
 <style>
 .fa-bg{fill:#0a1130}

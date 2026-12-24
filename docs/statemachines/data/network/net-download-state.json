@@ -9,21 +9,18 @@
   "stateVar": "srv_DownloadState (total_size, received, slots[8], buffer)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_LoadBuf",
       "module": "SERVER",
       "va": "0x1000a570",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "ServerMainThread",
       "module": "SERVER",
       "va": "0x100093a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "srv_RecvGame",
       "module": "SERVER",
       "va": "0x10014260",
@@ -139,7 +136,7 @@
         "m_alloc"
       ],
       "doc": "The server reserves memory for the announced size and marks every client's relay offset as not started (0xffffffff).",
-      "src": "server.c:1359"
+      "src": "srv_LoadBuf:93"
     },
     {
       "from": "filling",
@@ -150,7 +147,7 @@
         "received += 0x80"
       ],
       "doc": "The last piece of the host's savegame arrived, so the server has the whole world.",
-      "src": "server.c:1379"
+      "src": "srv_LoadBuf:113"
     },
     {
       "from": "filling",
@@ -160,7 +157,7 @@
         "received += 0x80"
       ],
       "doc": "One more piece of the host's savegame arrived and is appended.",
-      "src": "server.c:1376"
+      "src": "srv_LoadBuf:110"
     },
     {
       "from": "filling",
@@ -174,7 +171,7 @@
         "m_alloc"
       ],
       "doc": "A second size announcement restarts the upload with a new buffer. The old buffer is not freed.",
-      "src": "server.c:1359"
+      "src": "srv_LoadBuf:93"
     },
     {
       "from": "complete",
@@ -184,8 +181,8 @@
         "vfs_OpenStream",
         "srv_RecvGame"
       ],
-      "doc": "The server reads the savegame as a gzip stream and loads the world from it. A failed load is not reported to the caller (server.c:468).",
-      "src": "loadsave.c:6084"
+      "doc": "The server reads the savegame as a gzip stream and loads the world from it. A failed load is not reported to the caller (ServerMainThread:251).",
+      "src": "srv_RecvGame:7"
     },
     {
       "from": "filling",
@@ -194,8 +191,8 @@
       "calls": [
         "srv_RecvGame"
       ],
-      "doc": "A shutdown request ended the receive loop early and the server parses the partial data anyway (server.c:423).",
-      "src": "loadsave.c:6084"
+      "doc": "A shutdown request ended the receive loop early and the server parses the partial data anyway (ServerMainThread:206).",
+      "src": "srv_RecvGame:7"
     },
     {
       "from": "empty",
@@ -205,7 +202,7 @@
         "srv_RecvGame"
       ],
       "doc": "Nothing was uploaded, for example because no host exists. srv_RecvGame is still called and fails to open the stream.",
-      "src": "loadsave.c:6084"
+      "src": "srv_RecvGame:7"
     },
     {
       "from": "parsed",
@@ -213,7 +210,7 @@
       "event": "relay-pass",
       "guard": "clients_pending > 0",
       "doc": "The first pass sends each waiting client the total size.",
-      "src": "server.c:479"
+      "src": "ServerMainThread:262"
     },
     {
       "from": "relaying",
@@ -221,7 +218,7 @@
       "event": "relay-pass",
       "guard": "clients_pending > 0",
       "doc": "Each waiting client gets its next 0x80 bytes.",
-      "src": "server.c:495"
+      "src": "ServerMainThread:278"
     },
     {
       "from": "relaying",
@@ -236,7 +233,7 @@
         "m_FreeTracked"
       ],
       "doc": "Every client has the savegame, so the raw copy is released.",
-      "src": "server.c:562"
+      "src": "ServerMainThread:345"
     },
     {
       "from": "parsed",
@@ -251,12 +248,12 @@
         "m_FreeTracked"
       ],
       "doc": "The relay was skipped because the clients load a saved network game from their own disk.",
-      "src": "server.c:562"
+      "src": "ServerMainThread:345"
     }
   ],
   "notes": [
-    "received is not reset by the free at server.c:567. Only total_size and buffer are written there. The model clears it for readability. The next command 8 sets it to 0.",
-    "The failure paths of srv_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (loadsave.c:6096).",
+    "received is not reset by the free at ServerMainThread:350. Only total_size and buffer are written there. The model clears it for readability. The next command 8 sets it to 0.",
+    "The failure paths of srv_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (srv_RecvGame:19).",
     "src/Develop/download_state.h defines the struct. Its users are server.c and loadsave.c. spiel.c includes the header and does not use the fields.",
     "Per packet detail of the upload is in server-save-upload and of the relay in server-save-relay (server slice)."
   ]

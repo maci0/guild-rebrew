@@ -8,7 +8,6 @@
   "summary": "plt_ExecutePlantSlotCommand applies one plant command record to the plant map of the target building. The mode byte (cmd+0x1c) and the owner field (cmd+0x1d) select between claim, release and plain set, and the result record gets status 1 (done) or 2 (failed).",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "plt_ExecutePlantSlotCommand",
       "module": "GOLDTL",
       "va": "0x004ca0c0",
@@ -146,7 +145,7 @@
         "status = 0",
         "ret = 0"
       ],
-      "src": "command.c:11096",
+      "src": "plt_ExecutePlantSlotCommand:19",
       "doc": "A plant command for an existing garden building arrives from the command queue."
     },
     {
@@ -158,7 +157,7 @@
         "ret = 0"
       ],
       "doc": "The building whose garden the command names does not exist, so the command fails.",
-      "src": "command.c:11173"
+      "src": "plt_ExecutePlantSlotCommand:96"
     },
     {
       "from": "route",
@@ -167,7 +166,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:11116",
+      "src": "plt_ExecutePlantSlotCommand:39",
       "doc": "A worker tries to claim a plant that another worker already holds. The command is rejected so the caller can retry later."
     },
     {
@@ -182,12 +181,12 @@
         "init_SetPflanzenMap"
       ],
       "doc": "A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards.",
-      "src": "command.c:11141"
+      "src": "plt_ExecutePlantSlotCommand:64"
     },
     {
       "from": "route",
       "to": "create",
-      "src": "command.c:11146",
+      "src": "plt_ExecutePlantSlotCommand:69",
       "doc": "Neither a blocked claim nor a release: the command plants, removes or claims the plant at the cell."
     },
     {
@@ -201,7 +200,7 @@
         "plt_SetPlantMapSlot"
       ],
       "doc": "The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner.",
-      "src": "command.c:11163"
+      "src": "plt_ExecutePlantSlotCommand:86"
     },
     {
       "from": "create",
@@ -210,7 +209,7 @@
         "status = 2"
       ],
       "doc": "Cell not available for a known plant type, or the table is full.",
-      "src": "command.c:11173"
+      "src": "plt_ExecutePlantSlotCommand:96"
     }
   ],
   "notes": [

@@ -8,7 +8,6 @@
   "summary": "io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it. It knows the same directives plus four that act on the window: W, X, l or t, and m.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_AppendText.c",
       "function": "io_AppendText",
       "module": "GOLDTL",
       "va": "0x00519190",

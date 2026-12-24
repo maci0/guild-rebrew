@@ -46,14 +46,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for a click | click |  | Looking at the target | The player points at something. |  |  | `cut_DispatchTacticalOrder.c:53` |
-| 1 | Looking at the target | automatic | `target == 1 && (enemy \|\| shift) && possible` | Order given | The fighter attacks the clicked person. | `order = 2` | `cut_AssignTargetOrder` | `cut_DispatchTacticalOrder.c:59` |
-| 2 | Looking at the target | automatic | `target == 2` | Order given | The fighter runs to the exit. | `order = 3` | `gm_IssueEscapeOrder` | `cut_DispatchTacticalOrder.c:67` |
-| 3 | Looking at the target | automatic | `target == 3` | Order given | The fighter takes the conquest point. | `order = 4` | `cut_AssignConquerTarget` | `cut_DispatchTacticalOrder.c:72` |
-| 4 | Looking at the target | automatic | `target == 4` | Order given | The fighter carries off the goods. | `order = 6` | `he_QueueTradeWareCommand` | `cut_DispatchTacticalOrder.c:77` |
-| 5 | Looking at the target | automatic | `target == 0 && possible` | Order given | The fighter walks to the clicked spot. | `order = 1` | `cm_SendUpdateCutsceneEntitySlot` | `cut_DispatchTacticalOrder.c:96` |
-| 6 | Looking at the target | automatic | `target == 0` | Waiting for a click | The spot cannot be reached and a message says so. |  | `d2_ShowStatusBanner` | `cut_DispatchTacticalOrder.c:103` |
-| 7 | Looking at the target | automatic |  | Waiting for a click | A friend or an unimportant object was clicked. Nothing happens. |  |  | `cut_DispatchTacticalOrder.c:107` |
+| 0 | Waiting for a click | click |  | Looking at the target | The player points at something. |  |  | `cut_DispatchTacticalOrder:11` |
+| 1 | Looking at the target | automatic | `target == 1 && (enemy \|\| shift) && possible` | Order given | The fighter attacks the clicked person. | `order = 2` | `cut_AssignTargetOrder` | `cut_DispatchTacticalOrder:17` |
+| 2 | Looking at the target | automatic | `target == 2` | Order given | The fighter runs to the exit. | `order = 3` | `gm_IssueEscapeOrder` | `cut_DispatchTacticalOrder:25` |
+| 3 | Looking at the target | automatic | `target == 3` | Order given | The fighter takes the conquest point. | `order = 4` | `cut_AssignConquerTarget` | `cut_DispatchTacticalOrder:30` |
+| 4 | Looking at the target | automatic | `target == 4` | Order given | The fighter carries off the goods. | `order = 6` | `he_QueueTradeWareCommand` | `cut_DispatchTacticalOrder:35` |
+| 5 | Looking at the target | automatic | `target == 0 && possible` | Order given | The fighter walks to the clicked spot. | `order = 1` | `cm_SendUpdateCutsceneEntitySlot` | `cut_DispatchTacticalOrder:54` |
+| 6 | Looking at the target | automatic | `target == 0` | Waiting for a click | The spot cannot be reached and a message says so. |  | `d2_ShowStatusBanner` | `cut_DispatchTacticalOrder:61` |
+| 7 | Looking at the target | automatic |  | Waiting for a click | A friend or an unimportant object was clicked. Nothing happens. |  |  | `cut_DispatchTacticalOrder:65` |
 
 ## Events
 

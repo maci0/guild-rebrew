@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 484" width="420" height="484" role="img" aria-labelledby="t d" data-machine="d3-floor-geometry-dirty" data-body="0 74 420 410">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 484" width="420" height="484" role="img" aria-labelledby="t d" data-machine="d3-floor-geometry-dirty" data-key="2dffcf9fc0bb" data-body="0 74 420 410">
 <title id="t">Floor geometry dirty bit</title><desc id="d">Bit 0 of the floor's renderFlags says that the floor's chunk geometry must be rebuilt before it is drawn. Building or resizing the floor, changing its texture layers, preparing water, marking uniform blocks or invalidating the scene render cache sets it; d3_InvalidateFloorChunks also sets every chunk's previous LOD step to 0xff so the next LOD choice is taken at once. In GOLD, d3_RenderFloor rebuilds the chunk LODs while the bit is set and clears it at the end of the pass.</desc>
 <style>
 .fa-bg{fill:#0a1130}

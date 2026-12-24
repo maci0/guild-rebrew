@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 643 596" width="643" height="596" role="img" aria-labelledby="t d" data-machine="cm-cart-transfer" data-body="0 74 643 522">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 643 596" width="643" height="596" role="img" aria-labelledby="t d" data-machine="cm-cart-transfer" data-key="3bb707b9aa64" data-body="0 74 643 522">
 <title id="t">Cart dispatch</title><desc id="d">Sends a loaded cart from one building to another. Running actions for the cart are ended, a tutorial hook may veto the dispatch, then a transport action is requested and the escort fee is charged.</desc>
 <style>
 .fa-bg{fill:#0a1130}

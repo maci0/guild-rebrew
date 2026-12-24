@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunAlchemistryItems",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunAlchemistryItems.c",
       "module": "GOLDTL",
       "va": "0x0048ef30",
       "basis": "source"
@@ -138,7 +137,7 @@
       ],
       "returns": "0x48",
       "doc": "The character buys the item without a seller; the flag marks that it has done so.",
-      "src": "ai_RunAlchemistryItems.c:34"
+      "src": "ai_RunAlchemistryItems:9"
     },
     {
       "from": "*",
@@ -155,7 +154,7 @@
       ],
       "returns": "0x48",
       "doc": "The character buys the item from an alchemist who has it in stock.",
-      "src": "ai_RunAlchemistryItems.c:54"
+      "src": "ai_RunAlchemistryItems:29"
     },
     {
       "from": "*",
@@ -167,7 +166,7 @@
       ],
       "returns": "0",
       "doc": "Unknown buy mode, or the seller is gone or sold out.",
-      "src": "ai_RunAlchemistryItems.c:40"
+      "src": "ai_RunAlchemistryItems:15"
     },
     {
       "from": "*",
@@ -184,7 +183,7 @@
       ],
       "returns": "0x1c",
       "doc": "The character uses the item. Note that the routine reports method 0x1c (use object for Ansehen), not 0x48.",
-      "src": "ai_RunAlchemistryItems.c:71"
+      "src": "ai_RunAlchemistryItems:46"
     },
     {
       "from": "*",
@@ -195,12 +194,12 @@
       ],
       "returns": "0",
       "doc": "Wrong order kind, item not owned, or the use failed.",
-      "src": "ai_RunAlchemistryItems.c:82"
+      "src": "ai_RunAlchemistryItems:57"
     }
   ],
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
-    "On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems.c:77).",
-    "Bit 0x40000000 of flags_1cc is set here after a direct purchase (mode 1). gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset). Its reader is the pick callback ai_StartAlchemistryItems (RELOC, GOLDTL 0x0048eba0, ai_StartAlchemistryItems.c:105), which offers no further direct purchase while the bit is set, so the character buys at most one alchemy item directly per round."
+    "On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:52).",
+    "Bit 0x40000000 of flags_1cc is set here after a direct purchase (mode 1). gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset). Its reader is the pick callback ai_StartAlchemistryItems (RELOC, GOLDTL 0x0048eba0, ai_StartAlchemistryItems:43), which offers no further direct purchase while the bit is set, so the character buys at most one alchemy item directly per round."
   ]
 }

@@ -9,7 +9,6 @@
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWirtshausTableMenu.c",
       "function": "d2_RunWirtshausTableMenu",
       "module": "GOLDTL",
       "va": "0x005a3820",
@@ -111,14 +110,14 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
-      "src": "d2_RunWirtshausTableMenu.c:107"
+      "src": "d2_RunWirtshausTableMenu:81"
     },
     {
       "from": "in-transport",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausTableMenu.c:107"
+      "src": "d2_RunWirtshausTableMenu:81"
     },
     {
       "from": "idle",
@@ -132,14 +131,14 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
-      "src": "d2_RunWirtshausTableMenu.c:111"
+      "src": "d2_RunWirtshausTableMenu:85"
     },
     {
       "from": "in-lager",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausTableMenu.c:111"
+      "src": "d2_RunWirtshausTableMenu:85"
     },
     {
       "from": "idle",
@@ -153,14 +152,14 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
-      "src": "d2_RunWirtshausTableMenu.c:114"
+      "src": "d2_RunWirtshausTableMenu:88"
     },
     {
       "from": "in-meister",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausTableMenu.c:114"
+      "src": "d2_RunWirtshausTableMenu:88"
     },
     {
       "from": "idle",
@@ -174,26 +173,26 @@
         "d3_SelectTavernCardTableCity"
       ],
       "doc": "The player clicked ob_KARTENTISCH (card table) while it is offered, so the game opens d3_SelectTavernCardTableCity on top of the room view.",
-      "src": "d2_RunWirtshausTableMenu.c:118"
+      "src": "d2_RunWirtshausTableMenu:92"
     },
     {
       "from": "in-tisch",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausTableMenu.c:118"
+      "src": "d2_RunWirtshausTableMenu:92"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWirtshausTableMenu.c:122"
+      "src": "d2_RunWirtshausTableMenu:96"
     }
   ],
   "notes": [
     "The locals that hold hotspot handles start at 0 and keep the last registered handle. A click only matches a handle that was registered in this or an earlier frame, so the guards here use the flag test of the registering frame.",
-    "Setup (lines 51 to 82): both ob_KARTENTISCH_germ and ob_KARTENTISCH are hidden, then language 0 shows ob_KARTENTISCH_germ (falling back to ob_KARTENTISCH) and other languages show ob_KARTENTISCH.",
+    "Setup (d2_RunWirtshausTableMenu:26-57): both ob_KARTENTISCH_germ and ob_KARTENTISCH are hidden, then language 0 shows ob_KARTENTISCH_germ (falling back to ob_KARTENTISCH) and other languages show ob_KARTENTISCH.",
     "GOLDDETL registers the fourth hotspot with the literal ob_KARTENTISCH; GOLDTL passes the name copied for the current language. GOLDTL native size is 530 bytes, GOLDDETL 426."
   ]
 }
