@@ -4,7 +4,6 @@
  * +0x04/+0x08/+0x0c/+0x36/+0x58/+0x5c/+0x60. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern unsigned char g_entity_base[];
 typedef struct AI_LEVEL_TRAINING_MSG {
 	int f0;                     /* 0x00 */
 	unsigned char message_type; /* 0x04 */
@@ -26,7 +25,10 @@ typedef struct AI_LEVEL_TRAINING_MSG {
 } AI_LEVEL_TRAINING_MSG; /* SIZE 0xf8 */
 
 static const float flt_0_015 = 0.015f;
-extern char gm_SlotTableKindView[1];
+extern char gm_EntitySlotTable[];
+
+#define ENTITY_SLOT_COUNT 0x300
+#define ENTITY_SLOTS ((ENTITY_SLOT*) gm_EntitySlotTable)
 
 ENTITY_SLOT* gm_LookupEntityRecordById(unsigned int);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
@@ -39,25 +41,24 @@ void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
 /* ADDRESS: GOLDTL 0x00493f80 */
 void ai_ScheduleLevelTraining(void)
 {
-	int flags[0x300];
+	int flags[ENTITY_SLOT_COUNT];
 	AI_LEVEL_TRAINING_MSG msg;
-	unsigned char* candidates[5];
-	int candidateCount;
-	ENTITY_SLOT* related_entity;
+	ENTITY_SLOT* candidates[5];
+	int slot;
 	int i;
-	int raw_wealth;
-	int training_blocked_or_wealth_score;
-	unsigned char* entity_cursor;
-	unsigned char* candidate;
-	unsigned char* selected_entity;
-	unsigned char* best_candidate;
-	int* flag_cursor;
-	int* candidate_id_cursor;
-	int record_range_stat_id;
-	int related_entity_wealth_score;
-	int related_entity_range_stat_id;
-	int selected_wealth_score;
+	int candidate_count;
+	int training_blocked;
+	ENTITY_SLOT* parent;
+	ENTITY_SLOT* related_entity;
+	ENTITY_SLOT* candidate;
+	ENTITY_SLOT* best_candidate;
+	ENTITY_SLOT* selected_entity;
+	int parent_range_stat_id;
+	int parent_wealth_score;
+	int related_range_stat_id;
+	int related_wealth_score;
 	int selected_range_stat_id;
+	int selected_wealth_score;
 	int flag_bytes;
 	char* flag_buffer;
 
@@ -99,109 +100,104 @@ void ai_ScheduleLevelTraining(void)
 	}
 	/* clang-format on */
 #endif
-	entity_cursor = (unsigned char*) gm_SlotTableKindView;
-	flag_cursor = flags;
-	do {
-		if (!*flag_cursor) {
-			if (*(unsigned short*) (entity_cursor - 2) != 0xffff && entity_cursor[6] && entity_cursor[0] < 10 &&
-				entity_cursor[0] != 6 && entity_cursor[0] != 7) {
-				related_entity = gm_LookupEntityRecordById(*(unsigned int*) (entity_cursor + 0x5a));
-				candidateCount = 0;
-				training_blocked_or_wealth_score =
-					(related_entity->entity_state.u8 == 6 || related_entity->entity_state.u8 == 7);
-				candidate_id_cursor = (int*) (entity_cursor + 0x66);
-				for (i = 5; i != 0; i--, candidate_id_cursor++) {
-					candidate = (unsigned char*) gm_LookupEntityRecordById(*candidate_id_cursor);
-
-					if (!candidate) {
-						continue;
-					}
-					if (training_blocked_or_wealth_score) {
-						flags[*(unsigned short*) candidate] = 1;
-					}
-					else if (
-						candidate[8] > 0 &&
-						(float) (*(unsigned short*) (candidate + 0xa) + 3) >= *(float*) (candidate + 0x20) &&
-						!candidate[0x164] && !he_StartHandlungSearch(2, 2, *(unsigned short*) candidate, 0, 0x5e)
-					) {
-						candidates[candidateCount] = candidate;
-						candidateCount++;
-					}
-					else {
-						training_blocked_or_wealth_score = 1;
-						flags[*(unsigned short*) candidate] = 1;
-					}
-				}
-				if (!training_blocked_or_wealth_score && candidateCount) {
-					entity_cursor -= 2;
-					record_range_stat_id = gm_MapEntityStatRange(entity_cursor[0x164]);
-					raw_wealth = gm_CalcPersonWealth(*(unsigned short*) entity_cursor);
-					training_blocked_or_wealth_score = ((float) raw_wealth * flt_0_015);
-					related_entity_range_stat_id = gm_MapEntityStatRange(related_entity->occupation_code.u8);
-					raw_wealth = gm_CalcPersonWealth(related_entity->entity_index.u16);
-					related_entity_wealth_score = ((float) raw_wealth * flt_0_015);
-					if (record_range_stat_id &&
-						!related_entity_range_stat_id) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
-						selected_wealth_score = training_blocked_or_wealth_score;
-						selected_range_stat_id = record_range_stat_id;
-						selected_entity = entity_cursor;
-					}
-					else if (
-						!record_range_stat_id && related_entity_range_stat_id
-					) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
-						selected_entity = (unsigned char*) related_entity;
-						selected_wealth_score = related_entity_wealth_score;
-						selected_range_stat_id = related_entity_range_stat_id;
-					}
-					else if (entity_cursor[2] == 5) {
-						selected_entity = entity_cursor;
-						selected_wealth_score = training_blocked_or_wealth_score;
-						selected_range_stat_id = record_range_stat_id;
-					}
-					else if (related_entity->entity_state.u8 != 5 && !entity_cursor[9]) {
-						selected_entity = entity_cursor;
-						selected_wealth_score = training_blocked_or_wealth_score;
-						selected_range_stat_id = record_range_stat_id;
-					}
-					else {
-						selected_entity = (unsigned char*) related_entity;
-						selected_wealth_score = related_entity_wealth_score;
-						selected_range_stat_id = related_entity_range_stat_id;
-					}
-					if (selected_wealth_score <= 0x320) {
-						selected_wealth_score = 0x320;
-					}
-					best_candidate = candidates[0];
-					flags[*(unsigned short*) best_candidate] = 1;
-					i = 1;
-					if (candidateCount > 1) {
-						do {
-							candidate = candidates[i];
-							flags[*(unsigned short*) candidate] = 1;
-							if (*(unsigned short*) (candidate + 0xa) > *(unsigned short*) (best_candidate + 0xa)) {
-								best_candidate = candidate;
-							}
-							i++;
-						} while (i < candidateCount);
-					}
-					msg.selected_entity_id = *(int*) (selected_entity + 4);
-					msg.f36 = 0x11;
-					msg.message_type = 0x5e;
-					msg.candidate_entity_id = *(int*) (best_candidate + 4);
-					msg.fc = -1;
-					msg.range_stat_id = gm_GetRangeStatId(selected_range_stat_id, 1);
-					msg.wealth_score = selected_wealth_score;
-					cm_SendCopyEntityData(&msg);
-					entity_cursor += 2;
-				}
-				flags[related_entity->entity_index.u16] = 1;
-				flags[*(unsigned short*) (entity_cursor - 2)] = 1;
-			}
-			else {
-				*flag_cursor = 1;
-			}
+	for (slot = 0; slot < ENTITY_SLOT_COUNT; slot++) {
+		if (flags[slot]) {
+			continue;
 		}
-		entity_cursor += 0x21c;
-		flag_cursor++;
-	} while ((int) entity_cursor < ((int) g_entity_base + 0x2));
+		if (ENTITY_SLOTS[slot].entity_index.u16 != 0xffff && ENTITY_SLOTS[slot].health.u8 &&
+			ENTITY_SLOTS[slot].entity_state.u8 < 10 && ENTITY_SLOTS[slot].entity_state.u8 != 6 &&
+			ENTITY_SLOTS[slot].entity_state.u8 != 7) {
+			parent = &ENTITY_SLOTS[slot];
+			related_entity = gm_LookupEntityRecordById(ENTITY_SLOTS[slot].spouse_entity_id);
+			training_blocked = 0;
+			if (related_entity->entity_state.u8 == 6 || related_entity->entity_state.u8 == 7) {
+				training_blocked = 1;
+			}
+			candidate_count = 0;
+			for (i = 0; i < 5; i++) {
+				candidate = gm_LookupEntityRecordById(((int*) ENTITY_SLOTS[slot].pad_68)[i]);
+				if (!candidate) {
+					continue;
+				}
+				if (training_blocked) {
+					flags[candidate->entity_index.u16] = 1;
+				}
+				else if (
+					candidate->health.u8 > 0 && (float) (candidate->profession_type + 3) >= candidate->rotation.f32 &&
+					!candidate->occupation_code.u8 &&
+					!he_StartHandlungSearch(2, 2, candidate->entity_index.u16, 0, 0x5e)
+				) {
+					candidates[candidate_count] = candidate;
+					candidate_count++;
+				}
+				else {
+					training_blocked = 1;
+					flags[candidate->entity_index.u16] = 1;
+				}
+			}
+			if (!training_blocked && candidate_count) {
+				parent_range_stat_id = gm_MapEntityStatRange(parent->occupation_code.u8);
+				parent_wealth_score = gm_CalcPersonWealth(parent->entity_index.u16) * flt_0_015;
+				related_range_stat_id = gm_MapEntityStatRange(related_entity->occupation_code.u8);
+				related_wealth_score = gm_CalcPersonWealth(related_entity->entity_index.u16) * flt_0_015;
+				/* NOLINTBEGIN(bugprone-branch-clone): the native code keeps one branch per condition. */
+				if (parent_range_stat_id && !related_range_stat_id) {
+					selected_range_stat_id = parent_range_stat_id;
+					selected_wealth_score = parent_wealth_score;
+					selected_entity = parent;
+				}
+				else if (!parent_range_stat_id && related_range_stat_id) {
+					selected_range_stat_id = related_range_stat_id;
+					selected_wealth_score = related_wealth_score;
+					selected_entity = related_entity;
+				}
+				else if (parent->entity_state.u8 == 5) {
+					selected_range_stat_id = parent_range_stat_id;
+					selected_wealth_score = parent_wealth_score;
+					selected_entity = parent;
+				}
+				else if (related_entity->entity_state.u8 == 5) {
+					selected_range_stat_id = related_range_stat_id;
+					selected_wealth_score = related_wealth_score;
+					selected_entity = related_entity;
+				}
+				else if (!parent->gender.u8) {
+					selected_range_stat_id = parent_range_stat_id;
+					selected_wealth_score = parent_wealth_score;
+					selected_entity = parent;
+				}
+				else {
+					selected_range_stat_id = related_range_stat_id;
+					selected_wealth_score = related_wealth_score;
+					selected_entity = related_entity;
+				}
+				/* NOLINTEND(bugprone-branch-clone) */
+				if (selected_wealth_score <= 800) {
+					selected_wealth_score = 800;
+				}
+				best_candidate = candidates[0];
+				flags[best_candidate->entity_index.u16] = 1;
+				for (i = 1; i < candidate_count; i++) {
+					candidate = candidates[i];
+					flags[candidate->entity_index.u16] = 1;
+					if (candidate->profession_type > best_candidate->profession_type) {
+						best_candidate = candidate;
+					}
+				}
+				msg.f36 = 0x11;
+				msg.message_type = 0x5e;
+				msg.candidate_entity_id = best_candidate->entity_id.s32;
+				msg.fc = -1;
+				msg.selected_entity_id = selected_entity->entity_id.s32;
+				msg.range_stat_id = gm_GetRangeStatId(selected_range_stat_id, 1);
+				msg.wealth_score = selected_wealth_score;
+				cm_SendCopyEntityData(&msg);
+			}
+			flags[related_entity->entity_index.u16] = 1;
+			flags[ENTITY_SLOTS[slot].entity_index.u16] = 1;
+		}
+		else {
+			flags[slot] = 1;
+		}
+	}
 }
