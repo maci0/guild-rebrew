@@ -22,6 +22,7 @@ void d3_RenderSortedTrianglesSW(void)
 	float reciprocal;
 	unsigned int k;
 	unsigned char environment;
+	unsigned char clip_flags;
 	int mode;
 	int i;
 
@@ -40,10 +41,9 @@ void d3_RenderSortedTrianglesSW(void)
 			}
 			environment = texture->flags & 1;
 		}
-		if (((triangle->vertices[1]->status.clip_flags | triangle->vertices[0]->status.clip_flags |
-			  triangle->vertices[2]->status.clip_flags) &
-			 0x3f) == 0 &&
-			planes->mirrored == 0) {
+		clip_flags = triangle->vertices[0]->status.clip_flags | triangle->vertices[1]->status.clip_flags |
+					 triangle->vertices[2]->status.clip_flags;
+		if ((clip_flags & 0x3f) == 0 && planes->mirrored == 0) {
 			if (environment) {
 				vertex = triangle->vertices[0];
 				uv[0] = vertex->env_u;
@@ -93,7 +93,7 @@ void d3_RenderSortedTrianglesSW(void)
 			vertex = list[k];
 			if ((vertex->status.clip_flags & 0x80) == 0) {
 				reciprocal = 1.0f / vertex->z;
-				vertex->screen_x = d3_ProjectionDist * reciprocal * vertex->x + d3_ViewportCenterX;
+				vertex->screen_x = vertex->x * (d3_ProjectionDist * reciprocal) + d3_ViewportCenterX;
 				vertex->screen_y = d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
 			}
 		}
