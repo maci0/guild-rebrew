@@ -137,9 +137,9 @@ void d3_UpdateFloorLighting(char* floor_data)
 			((FLOOR_LIGHT*) floor->pad_8c)->green = *(float*) (search.light + 0x60) * 0.003921569f;
 			((FLOOR_LIGHT*) floor->pad_8c)->blue = *(float*) (search.light + 0x64) * 0.003921569f;
 			d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+			heights = floor->heightMap.up;
 			slope_x_scale = floor->cellYAxisZ.f32 * floor->cellZAxisY.f32;
 			slope_x_scale += slope_x_scale;
-			heights = floor->heightMap.up;
 			mask = (unsigned char*) floor->lightMask;
 			up = floor->cellYAxisZ.f32 * floor->cellXAxisX.f32 * -4.0f;
 			slope_y_scale = floor->cellZAxisY.f32 * floor->cellXAxisX.f32 * 2.0f;
