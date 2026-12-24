@@ -153,8 +153,8 @@ extern SURFACE_CACHE_SLOT* g_633f08;
 #define SURFACE_CACHE_USED g_fb907c
 #define SURFACE_CACHE_SLOTS g_633f08
 
-extern unsigned char g_633450; /* hardware rendering */
-extern unsigned char g_63342c; /* mip levels to skip */
+extern unsigned char g_633450;          /* hardware rendering */
+extern unsigned char d3_TextureMipSkip; /* mip levels to skip */
 extern unsigned int d3_CurrentTick;
 extern unsigned int d3_HiColorTextureCapacity;
 extern unsigned int d3_HiColorTextureCount;
@@ -1467,7 +1467,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 		if (texture->is_alias) {
 			texture = d3_TextureBank + texture->source;
 		}
-		saved_mip_skip = g_63342c;
+		saved_mip_skip = d3_TextureMipSkip;
 		if (g_633450) {
 			if (texture->surface == 0 || reload) {
 				if (texture->surface != 0) {
@@ -1487,7 +1487,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 					if (path != 0) {
 						int mip_levels = texture->no_mip_levels ? 0 : d3_DefaultMipLevels;
 
-						g_63342c = texture->disable_mip_skip ? 0 : saved_mip_skip;
+						d3_TextureMipSkip = texture->disable_mip_skip ? 0 : saved_mip_skip;
 						if (texture->alpha_format) {
 							d3d_LoadTextureResources(
 								path,
@@ -1514,7 +1514,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 							);
 							texture->bits = d3d_UsedTexFormat.bits;
 						}
-						texture->width = (unsigned int) texture->source_width >> g_63342c;
+						texture->width = (unsigned int) texture->source_width >> d3_TextureMipSkip;
 					}
 				}
 			}
@@ -1541,7 +1541,7 @@ void d3_LoadTextureSurface(D3_TEXTURE* texture, unsigned char reload)
 			}
 		}
 		d3_SyncClonedTextureHandles(texture);
-		g_63342c = saved_mip_skip;
+		d3_TextureMipSkip = saved_mip_skip;
 		if (texture->animation.frame.count > 1 && texture->animation.frame.index == 0) {
 			for (i = 0, candidate = d3_TextureBank; i < d3_TextureBankCount; i++, candidate++) {
 				if (candidate->reference_count > 0 && candidate->animation_id == texture->animation_id &&

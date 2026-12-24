@@ -560370,13 +560370,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 843
 status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:14:06+00:00"
-file = "src/Develop/Units/d3/d3_ResetRenderStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_ResetRenderStates"
 kind = "FUNCTION"
 symbol = "_d3_ResetRenderStates"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetRenderStates.c"
 
 ["GOLDDETL.0x0042ffc0".verification]
 source_hash = "e8ff8431fe698a00f304e51819066584eaa280eb38eaeb94039de45a54433855"
@@ -560404,12 +560405,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:49:06+00:00"
-file = "src/Develop/Units/d3/d3_viewport_fog.c"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_SetViewportAndProjection"
 kind = "FUNCTION"
 symbol = "_d3_SetViewportAndProjection"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_viewport_fog.c"
 
 ["GOLDDETL.0x00430310".verification]
 source_hash = "b754b94459811369796c4dcfd70a4c56a91a43c21eefaa2ad7f5398b61146a5d"
@@ -560437,12 +560439,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:49:06+00:00"
-file = "src/Develop/Units/d3/d3_viewport_fog.c"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_SetFogEnabled"
 kind = "FUNCTION"
 symbol = "_d3_SetFogEnabled"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_viewport_fog.c"
 
 ["GOLDDETL.0x00430490".verification]
 source_hash = "b754b94459811369796c4dcfd70a4c56a91a43c21eefaa2ad7f5398b61146a5d"
@@ -560469,13 +560472,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004304d0"]
 size = 17
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_FilterTextureMipMaps.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_FilterTextureMipMaps"
 kind = "FUNCTION"
 symbol = "_d3_FilterTextureMipMaps"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FilterTextureMipMaps.c"
 
 ["GOLDDETL.0x004304d0".verification]
 source_hash = "6a5218ccfd4b1612daea9691abad65fcee879a80088bb8934d71015d40ae98c3"
@@ -560503,12 +560507,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 286
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:17+00:00"
-file = "src/Develop/Units/d3/d3_LoadTextureFromFile.c"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_LoadTextureFromFile"
 kind = "FUNCTION"
 symbol = "_d3_LoadTextureFromFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTextureFromFile.c"
 
 ["GOLDDETL.0x004304f0".verification]
 source_hash = "996d817dc8246db1e230e0bda66f3ba1ee917abd2f1615773bcb8c28226c58b1"
@@ -560535,13 +560540,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00430610"]
 size = 78
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_CreateDeviceTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_CreateDeviceTexture"
 kind = "FUNCTION"
 symbol = "_d3_CreateDeviceTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateDeviceTexture.c"
 
 ["GOLDDETL.0x00430610".verification]
 source_hash = "26e3c4d05c06c5f2ccd907441ef768b6cfdc1104a3b9bab778d3be848c07b363"
@@ -560568,13 +560574,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00430660"]
 size = 261
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_BeginScenePass"
 kind = "FUNCTION"
 symbol = "_d3_BeginScenePass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
 
 ["GOLDDETL.0x00430660".verification]
 source_hash = "9606b8d35763f2c4c2f3c6bca5f7bb5da3aa04cec50734c313c1d3f19316dc36"
@@ -560601,13 +560608,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00430770"]
 size = 96
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_EndScenePass.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_EndScenePass"
 kind = "FUNCTION"
 symbol = "_d3_EndScenePass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EndScenePass.c"
 
 ["GOLDDETL.0x00430770".verification]
 source_hash = "d8a026538e8f63fea12b1b8fdd402f360426614c131c119061e97426df19f31b"
@@ -560634,13 +560642,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004307d0"]
 size = 778
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_SetRenderMaterialState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_SetRenderMaterialState"
 kind = "FUNCTION"
 symbol = "_d3_SetRenderMaterialState"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetRenderMaterialState.c"
 
 ["GOLDDETL.0x004307d0".verification]
 source_hash = "82e6f07f7748fd66abdc72ae88aba5c1322a32402c5ff010c55848fa3e1c3c5d"
@@ -759843,13 +759852,14 @@ updated_by = "test"
 size = 843
 status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:11:35+00:00"
-file = "src/Develop/Units/d3/d3_ResetRenderStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_ResetRenderStates"
 name = "d3_ResetRenderStates"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetRenderStates.c"
 
 ["GOLDTL.0x00436aa0".verification]
 source_hash = "e8ff8431fe698a00f304e51819066584eaa280eb38eaeb94039de45a54433855"
@@ -759889,12 +759899,13 @@ updated_by = "test"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:49:06+00:00"
-file = "src/Develop/Units/d3/d3_viewport_fog.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_SetViewportAndProjection"
 kind = "FUNCTION"
 name = "d3_SetViewportAndProjection"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_viewport_fog.c"
 
 ["GOLDTL.0x00436df0".verification]
 source_hash = "b754b94459811369796c4dcfd70a4c56a91a43c21eefaa2ad7f5398b61146a5d"
@@ -759922,12 +759933,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:49:06+00:00"
-file = "src/Develop/Units/d3/d3_viewport_fog.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_SetFogEnabled"
 kind = "FUNCTION"
 name = "d3_SetFogEnabled"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_viewport_fog.c"
 
 ["GOLDTL.0x00436f70".verification]
 source_hash = "b754b94459811369796c4dcfd70a4c56a91a43c21eefaa2ad7f5398b61146a5d"
@@ -759955,12 +759967,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 3
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:21:24+00:00"
-file = "src/Develop/Units/d3/d3_GetDefaultRenderResult.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_GetDefaultRenderResult"
 name = "d3_GetDefaultRenderResult"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetDefaultRenderResult.c"
 
 ["GOLDTL.0x00436fb0".verification]
 source_hash = "67f1ac01179362363249cd121ae855b1bf05c5a799b5a0d5cb759017ca97ffdd"
@@ -759993,13 +760006,14 @@ updated_by = "test"
 ["GOLDTL.0x00436fc0"]
 size = 1
 status = "EXACT"
-updated_by = "rename"
-updated_at = "2026-12-01T02:51:45+00:00"
-file = "src/Develop/Units/d3/d3_ShutdownFinalNoop.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_ShutdownFinalNoop"
 name = "d3_ShutdownFinalNoop"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ShutdownFinalNoop.c"
 
 ["GOLDTL.0x00436fc0".verification]
 source_hash = "fa4d1b701e86a4f4ab694858f940db1691e517b44a495e46b3971781fc5f6f0d"
@@ -760033,12 +760047,13 @@ updated_by = "test"
 size = 17
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_FilterTextureMipMaps.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_FilterTextureMipMaps"
 kind = "FUNCTION"
 name = "d3_FilterTextureMipMaps"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FilterTextureMipMaps.c"
 
 ["GOLDTL.0x00436fd0".verification]
 source_hash = "6a5218ccfd4b1612daea9691abad65fcee879a80088bb8934d71015d40ae98c3"
@@ -760066,12 +760081,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 286
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:17+00:00"
-file = "src/Develop/Units/d3/d3_LoadTextureFromFile.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_LoadTextureFromFile"
 kind = "FUNCTION"
 name = "d3_LoadTextureFromFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTextureFromFile.c"
 
 ["GOLDTL.0x00436ff0".verification]
 source_hash = "996d817dc8246db1e230e0bda66f3ba1ee917abd2f1615773bcb8c28226c58b1"
@@ -760099,12 +760115,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 78
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CreateDeviceTexture.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_CreateDeviceTexture"
 kind = "FUNCTION"
 name = "d3_CreateDeviceTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateDeviceTexture.c"
 
 ["GOLDTL.0x00437110".verification]
 source_hash = "26e3c4d05c06c5f2ccd907441ef768b6cfdc1104a3b9bab778d3be848c07b363"
@@ -760132,12 +760149,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 261
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:12:39+00:00"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_BeginScenePass"
 kind = "FUNCTION"
 name = "d3_BeginScenePass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
 
 ["GOLDTL.0x00437160".verification]
 source_hash = "9606b8d35763f2c4c2f3c6bca5f7bb5da3aa04cec50734c313c1d3f19316dc36"
@@ -760165,12 +760183,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 96
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_EndScenePass.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_EndScenePass"
 kind = "FUNCTION"
 name = "d3_EndScenePass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EndScenePass.c"
 
 ["GOLDTL.0x00437270".verification]
 source_hash = "d8a026538e8f63fea12b1b8fdd402f360426614c131c119061e97426df19f31b"
@@ -760198,12 +760217,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 778
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_SetRenderMaterialState.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_SetRenderMaterialState"
 kind = "FUNCTION"
 name = "d3_SetRenderMaterialState"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetRenderMaterialState.c"
 
 ["GOLDTL.0x004372d0".verification]
 source_hash = "82e6f07f7748fd66abdc72ae88aba5c1322a32402c5ff010c55848fa3e1c3c5d"
@@ -760231,12 +760251,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 301
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/d3_SaveDisplayOptions.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_SaveDisplayOptions"
 kind = "FUNCTION"
 name = "d3_SaveDisplayOptions"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SaveDisplayOptions.c"
 
 ["GOLDTL.0x004375e0".verification]
 source_hash = "2a21dbdd444475eef5613ca4d09d3ee61b9b3b19775b0e7a6cd8ad5588db3504"
@@ -760265,12 +760286,13 @@ size = 379
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/d3_LoadDisplayConfigFromRegistry.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_LoadDisplayConfigFromRegistry"
 kind = "FUNCTION"
 name = "d3_LoadDisplayConfigFromRegistry"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadDisplayConfigFromRegistry.c"
 
 ["GOLDTL.0x00437710".verification]
 source_hash = "b2b7935783329f6259184ff4b2a74865b6ee451a6e73e41e7fa59d12244fa131"

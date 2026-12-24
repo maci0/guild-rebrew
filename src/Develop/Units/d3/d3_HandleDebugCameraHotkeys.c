@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -7,7 +8,6 @@ void d3_ClearAuxSlotState(void);
 void d3_SetFogEnabled(char on);
 void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(void));
 void d3_InvalidateSceneRenderCache(unsigned char a);
-extern unsigned char d3_RenderQualityFlags[8];
 extern unsigned char d3_NoTextures;
 extern char d3_DebugHotkeyLastScancode;
 

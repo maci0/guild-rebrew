@@ -378,6 +378,7 @@ function(rebrew_client_path_order sources)
       "Units/d3/d3_WriteSceneNodeTree.c|Units/vfs/d3_WriteSceneNodeTree.c"
       "Units/d3/d3_WriteSceneObjectCallback.c|Units/vfs/d3_WriteSceneObjectCallback.c"
       "Units/d3/d3_WriteTxsFile.c|Units/vfs/d3_WriteTxsFile.c"
+      "Units/d3/d3_d3d.c|Units/d3/d3_ResetRenderStates.c"
       "Units/d3/d3_event.c|Units/d3/d3_HandleEventNone.c"
       "Units/d3/d3_floor_grid.c|Units/m_alloc/d3_floor.c"
       "Units/d3/d3_int_io_LoadFloor.c|Units/m_alloc/d3_int_io_LoadFloor.c"
