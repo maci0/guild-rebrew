@@ -17,7 +17,6 @@ VAR _dbl_0_0, 0x615870
 VAR _g_dbl_662950, 0x615870
 VAR _d3_ZeroVec4, 0x615c70
 VAR _d3_ZeroRotationVec4, 0x615c80
-VAR _g_6641a0, 0x617090
 VAR _d3_LightAtten0Base, 0x6264b4
 VAR _d3_LightAtten1Base, 0x6264b8
 VAR _d3_LightAtten0Scale, 0x6264c4

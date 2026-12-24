@@ -7083,7 +7083,6 @@ evt_RunGfxScript.c.obj : error LNK2001: unresolved external symbol _evt_GfxScrip
 friedhof_logic.c.obj : error LNK2001: unresolved external symbol _gv_WorkerStatSeedStep
 friedhof_logic.c.obj : error LNK2001: unresolved external symbol _g_entity_id_field
 spiel.c.obj : error LNK2001: unresolved external symbol _g_entity_id_field
-gm_AdvanceDiceStage.c.obj : error LNK2001: unresolved external symbol _g_6641a0
 main_HandleHotkeyAction.c.obj : error LNK2001: unresolved external symbol _io_OptGameSpeed
 main_RunAdvanceGameDialog.c.obj : error LNK2001: unresolved external symbol _io_OptGameSpeed
 d2_ShowGameOptions.c.obj : error LNK2001: unresolved external symbol _io_OptGameSpeed

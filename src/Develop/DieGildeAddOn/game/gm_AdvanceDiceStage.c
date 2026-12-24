@@ -1,10 +1,4 @@
-/* SIZE 0x8 */
-typedef struct {
-	int a;
-	int b;
-} DiceStageEdge;
-
-extern DiceStageEdge g_6641a0[];
+extern const int gm_ValidDiceStageTable[9][2];
 
 /* ADDRESS: GOLDDETL 0x00481840 */
 /* ADDRESS: GOLDDE 0x004933d0 */
@@ -12,7 +6,6 @@ int gm_AdvanceDiceStage(char* p, int entity, int stage)
 {
 	int* slot;
 	int i;
-	DiceStageEdge* t;
 
 	if (entity == *(int*) (p + 0xc)) {
 		slot = (int*) (p + 0x28);
@@ -23,10 +16,9 @@ int gm_AdvanceDiceStage(char* p, int entity, int stage)
 	else {
 		return 0;
 	}
-	t = g_6641a0;
 	for (i = 0; i < 9; i++) {
-		if (t[i].a == *slot && t[i].b == stage) {
-			*slot = t[i].b;
+		if (gm_ValidDiceStageTable[i][0] == *slot && gm_ValidDiceStageTable[i][1] == stage) {
+			*slot = gm_ValidDiceStageTable[i][1];
 			return 1;
 		}
 	}

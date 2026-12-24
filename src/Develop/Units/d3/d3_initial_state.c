@@ -131,6 +131,7 @@ const char d3_FormatNameTable[12][12] = {
 	"X4R4G4B4",
 	"A2B10G10R10"
 };
+const int d3_FormatBitsPerPixel[12] = {24, 32, 32, 16, 16, 16, 16, 8, 0, 16, 16, 32};
 int d3_DisplaySetupLastAdapter = -1;
 float d3_GammaContrast[3] = {1.0f, 1.0f, 1.0f};
 float d3_GammaExponent[3] = {1.0f, 1.0f, 1.0f};

@@ -8030,7 +8030,6 @@ d2_RunActiveHistoryMissionDialog.c.obj : error LNK2001: unresolved external symb
 d2_RunMissionDialog.c.obj : error LNK2001: unresolved external symbol _gm_LocalPlayerSlot
 gm_PickWirtshausGuest.c.obj : error LNK2001: unresolved external symbol _gm_WirtshausGuestScratch
 gm_ResolveWirtshausOffer.c.obj : error LNK2001: unresolved external symbol _gm_WirtshausGuestScratch
-gm_AdvanceDiceStage.c.obj : error LNK2001: unresolved external symbol _g_6641a0
 d2_ShowSellGebaeudeDialog.c.obj : error LNK2001: unresolved external symbol _gm_TownTable
 d3_ShowMapTableTowerMarkers.c.obj : error LNK2001: unresolved external symbol _gm_TownTable
 gm_ApplyMiracleEffect.c.obj : error LNK2001: unresolved external symbol _gm_TownTable
