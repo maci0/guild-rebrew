@@ -218,7 +218,7 @@ void d2_DrawField(int idx, int surf)
 						(((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > dbl_1_0_alt)
 							  ? dbl_1_0_alt
 							  : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) *
-						 *(double*) &dbl_100_0);
+						 100.0);
 					sprintf(buf3, "%i%%", width);
 					d2_SelectFont(d2_DefaultFontId + 1);
 					d2_DrawWordWrappedText(

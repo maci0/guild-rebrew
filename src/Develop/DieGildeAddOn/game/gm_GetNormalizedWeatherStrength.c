@@ -1,4 +1,4 @@
-extern float g_6ad634;
+extern float d3_DefaultParticleColor[4];
 
 float d3_ClampNormalizeFloat(float x);
 
@@ -7,5 +7,5 @@ float d3_ClampNormalizeFloat(float x);
 /* ADDRESS: GOLDDETL 0x005c9b10 */
 float gm_GetNormalizedWeatherStrength(void)
 {
-	return d3_ClampNormalizeFloat(g_6ad634);
+	return d3_ClampNormalizeFloat(d3_DefaultParticleColor[3]);
 }

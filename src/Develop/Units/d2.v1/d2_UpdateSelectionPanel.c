@@ -65,13 +65,14 @@ extern int main_LoopFlags;
 extern int d2_SelectedPerson;
 extern int d2_CurrentWindowId;
 extern char str_dollar_C[];
-extern double dbl_100_0;
-extern double dbl_0_01;
 extern int d2_CurrentElementId;
 extern int d2_InfoPanelFormId;
 extern int d2_CurrentValueBar;
 extern int sv_SelectedPersonCount;
 extern char gm_TownTable[];
+
+static const double dbl_0_01 = 0.01;
+static const double dbl_100_0 = 100.0;
 
 /* ADDRESS: GOLD 0x005293c0 */
 /* ADDRESS: GOLDTL 0x0052ea30 */

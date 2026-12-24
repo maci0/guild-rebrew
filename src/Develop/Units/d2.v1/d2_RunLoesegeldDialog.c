@@ -45,16 +45,14 @@ int d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void d2_CenterDialogWindows(int);
 void d2_DestroyForm(int);
-extern char g_62c170[];
-extern double g_5eed10;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity.h"
 /* clang-format on */
 #define RANSOM_MISSING txt_TextEntries[6600]
 #define RANSOM_NO_ACTION txt_TextEntries[6602]
-#define RANSOM_FORM g_62c170
+#define RANSOM_FORM "locations\\diebesgilde\\diebesgilde_loesegeld"
 #define RANSOM_OFFSET 0.75
-#define RANSOM_LIMIT g_5eed10
+#define RANSOM_LIMIT 1600000.0
 #define RANSOM_ENTITY_ID(i) (((ENTITY_SLOT*) g_slot_table)[i].entity_id.s32)
 #define RANSOM_DELTA_BASE cm_PacketDeltaBase
 #else

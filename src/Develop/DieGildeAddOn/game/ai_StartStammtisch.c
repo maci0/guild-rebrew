@@ -22,7 +22,7 @@ typedef struct Act {
 /* SIZE 0xc */
 
 extern unsigned char* lpGebaeudeINST;
-extern int ai_SmallCellSearchSteps[];
+extern const int ai_SmallCellSearchSteps[];
 extern int gm_EntityIdField[];
 
 unsigned short gm_RandomMod(int n);

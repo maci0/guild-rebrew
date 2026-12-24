@@ -43,7 +43,7 @@ int gm_ObjTriggerRandomCrime(char* ent, int* arg)
 		desc[0] = 1;
 		desc[1] = 0x400;
 		desc[4] = 6;
-		desc[3] = gm_TargetPersonFilter;
+		desc[3] = ((int*) &gm_TargetPersonTypeMask)[1];
 		obj = d2_OpenTargetPicker(desc, name, 0, 0);
 		if (obj == 0) {
 			goto end;

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 
 /* ADDRESS: GOLDDETL 0x00564a40 */
 /* ADDRESS: GOLDDE 0x00576410 */

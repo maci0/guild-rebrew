@@ -197,7 +197,6 @@ SNOW_SURFACE_DESC d3_SnowDither[9];
 SNOW_SURFACE_DESC d3_SnowMips16[9];
 SNOW_SURFACE_DESC d3_SnowMips32[9];
 
-extern char* g_5f35ec;
 extern unsigned char g_fd7c4c[];
 
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
@@ -889,7 +888,7 @@ void d3_DestroySnowEffect(D3_SNOW* snow)
 	p = (unsigned char*) d3_TextureBank;
 	for (; i < d3_TextureBankCount; i++) {
 		if (*(int*) (p + 0x40) > 0) {
-			if (strnicmp((char*) &g_5f35ec, (char*) p, 3) == 0 && (p[0x68] & 2) == 0) {
+			if (strnicmp("DC_", (char*) p, 3) == 0 && (p[0x68] & 2) == 0) {
 				if (d3d_UsedTexFormat.fourcc == 0 && p[0x7d] > 8) {
 					ck = 1;
 				}
@@ -1636,6 +1635,8 @@ void d3_ResetParticleEmitter(D3_PARTICLE_EMITTER* o, float f, float v)
 		p++;
 	}
 }
+
+static const double dbl_0_25 = 0.25;
 
 /* ADDRESS: GOLDTL 0x00417570 */
 unsigned char d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now)

@@ -38,7 +38,7 @@ typedef struct {
 /* clang-format on */
 extern unsigned char g_slot_table[];
 #include "Develop/Units/vfs/txt_text_ids.h"
-extern int he_GraveSlotTextIds[];
+extern const int he_GraveSlotTextIds[];
 
 GV_SLOT_ENTRY* gv_FindSlotEntryFiltered(int, char*, unsigned char*, void*, int);
 int gm_GetEntitySlotIndex(int, void*);

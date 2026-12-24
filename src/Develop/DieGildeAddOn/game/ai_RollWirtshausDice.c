@@ -1,7 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short gm_RandomMod(int);
 extern float gm_RandomFloat01(void);
-extern float g_6641e8[][6];
+/* Cumulated probability of the six faces for each skill tier. */
+const float ai_DiceFaceProbabilities[5][6] = {
+	{0.2f, 0.3787f, 0.5444f, 0.711f, 0.8999f, 1.0f},
+	{0.19f, 0.3565f, 0.5222f, 0.6898f, 0.8666f, 1.0f},
+	{0.1678f, 0.3343f, 0.5f, 0.6676f, 0.8444f, 1.0f},
+	{0.1456f, 0.311f, 0.4888f, 0.6442f, 0.8222f, 1.0f},
+	{0.1234f, 0.2998f, 0.4666f, 0.622f, 0.8111f, 1.0f},
+};
 
 /* ADDRESS: GOLDTL 0x004929e0 */
 /* ADDRESS: GOLDDETL 0x00481890 */
@@ -67,21 +74,21 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		}
 		r1 = gm_RandomFloat01();
 		for (i = 0; i < 6; i++) {
-			if (r1 <= g_6641e8[skillTier][i]) {
+			if (r1 <= ai_DiceFaceProbabilities[skillTier][i]) {
 				n0 = i + 1;
 				break;
 			}
 		}
 		r1 = gm_RandomFloat01();
 		for (i = 0; i < 6; i++) {
-			if (r1 <= g_6641e8[skillTier][i]) {
+			if (r1 <= ai_DiceFaceProbabilities[skillTier][i]) {
 				n1 = i + 1;
 				break;
 			}
 		}
 		r1 = gm_RandomFloat01();
 		for (i = 0; i < 6; i++) {
-			if (r1 <= g_6641e8[skillTier][i]) {
+			if (r1 <= ai_DiceFaceProbabilities[skillTier][i]) {
 				n2 = i + 1;
 				break;
 			}
@@ -168,7 +175,7 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 				off = gm_RandomMod(3) - 1;
 			}
 		}
-		tab = g_6641e8[skillTier];
+		tab = ai_DiceFaceProbabilities[skillTier];
 		for (i = 0, p = tab; i < 6; i++, p++) {
 			if (r2 <= *p) {
 				val = off + i + 1;

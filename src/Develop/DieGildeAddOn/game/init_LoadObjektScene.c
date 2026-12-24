@@ -21,11 +21,6 @@ extern float g_5ebba4[];
 extern void* ch_CharacterSlots[];
 extern int g_633738;
 extern char* d3_ActiveScene;
-extern char g_622eec[];
-extern char g_622f00[];
-extern char g_60c3c4[];
-extern char g_5f6bd8[];
-extern char g_60c4b0[];
 
 int main_RunFrameLoop(int, int);
 unsigned char* d2_StartScreenFade(int, int, int, int, int, int, int);
@@ -90,10 +85,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 	if (g_76faa0[objectTypeIndex] == -1) {
 		contextIndex = d3_FindFreeSceneContext();
 		if (contextIndex == -1) {
-			ReportMessage(g_622f00);
+			ReportMessage("init_LoadObjektScene:Could not find a free universe...");
 		}
 		d3_SelectSceneContext(contextIndex, 0);
-		sprintf(path, g_622eec, name + 1);
+		sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 		strupr(path);
 		if (d3_LoadScene(path, 0, progressCallback)) {
 			d3_SelectSceneContext(g_633444, 0);
@@ -111,7 +106,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		if (g_fd7ba0[(signed char) g_76faa0[objectTypeIndex] * 0xf8 * 4 + 0x3d5] != 0) {
 			contextIndex = (signed char) g_76faa0[objectTypeIndex];
 			d3_SelectSceneContext(contextIndex, 0);
-			sprintf(path, g_622eec, name + 1);
+			sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 			strupr(path);
 			if (d3_LoadScene(path, 0, progressCallback)) {
 				d3_SelectSceneContext(g_633444, 0);
@@ -127,10 +122,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 					if (character != 0 && *(int*) (character + 0x88) == (int) (g_fd7ba0 + contextIndex * 0xf8 * 4)) {
 						if (CompareVector3WithinTolerance((float*) (character + 0x38), g_5ebba4, 0.5f) != 0) {
 							if ((*(int*) (character + 0x124) != 0 &&
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, g_60c3c4)) != 0) ||
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
 								(placementNode = ch_SelectRandomDummy()) != 0 ||
-								((placementNode = d3_FindSceneObject(0, 0x100, 0, g_5f6bd8)) != 0 ||
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, g_60c4b0)) != 0)) {
+								((placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) != 0)) {
 								{
 									float* dst;
 									float* src;

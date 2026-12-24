@@ -1882,6 +1882,7 @@ seed_locals = [
 "0x34" = "game_time_tail"
 
 [records.bard_event]
+existing_header = true
 struct_name = "BARD_EVENT"
 header = "src/Develop/DieGildeAddOn/game/bard_event.h"
 include = "Develop/DieGildeAddOn/game/bard_event.h"

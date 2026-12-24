@@ -50,8 +50,6 @@ extern char he_EventCallbacks[];    /* 0x009b0840 */
 /* The second and third callback and the flag of every event kind. */
 #define cut_CmdEntryTable ((cmd_entry*) (he_EventCallbacks + 4))
 
-extern char s_68d580[]; /* "cut_type:%i" */
-
 int cut_GetRandSeed(void);
 void cut_ResetEventSlots(unsigned char*);
 int gm_LookupEntityRecordById(int);
@@ -99,7 +97,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 			}
 			memset(&msg, 0, sizeof(msg));
 			msg.head = *(int*) cutscene;
-			sprintf(msg.text, s_68d580, cutscene[8]);
+			sprintf(msg.text, "cut_type:%i", cutscene[8]);
 			cm_RequestSysMessage(0x11, &msg);
 		}
 	wait_for_turn_sync:

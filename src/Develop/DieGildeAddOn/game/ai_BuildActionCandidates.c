@@ -13,6 +13,9 @@ typedef struct {
 } Rec18;
 /* SIZE 0x18 */
 
+/* Read through the pointer only. */
+ENTITY_CANDIDATE_RING ai_CandidateRing = {ai_ActionCandidates, 1};
+ENTITY_CANDIDATE_RING* const ai_CandidateRingPtr = &ai_CandidateRing;
 extern int g_664440[];
 extern unsigned int gm_EntityCandidateCount;
 

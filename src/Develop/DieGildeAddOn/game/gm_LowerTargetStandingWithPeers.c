@@ -5,8 +5,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include <string.h>
-extern __int64 gm_TargetPersonTypeMask;
-extern int gm_TargetPersonFilter;
+extern const __int64 gm_TargetPersonTypeMask;
 char* gm_LookupEntityRecordById(int);
 int io_FormatTextBuffer(char*, int, ...);
 int d2_OpenTargetPicker(int*, char*, int, int);
@@ -53,7 +52,7 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 		query[1] = 0x400;
 		query[2] = *(unsigned int*) &gm_TargetPersonTypeMask;
 		query[4] = 6;
-		query[3] = gm_TargetPersonFilter;
+		query[3] = ((int*) &gm_TargetPersonTypeMask)[1];
 		target = (ENTITY_RECORD_VIEW*) d2_OpenTargetPicker((int*) query, pickerTitle, zeroFlag, zeroFlag);
 	}
 	else {

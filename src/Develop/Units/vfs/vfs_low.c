@@ -21,7 +21,7 @@ typedef struct {
 	unsigned int biClrImportant;
 } BmpInfoHeader;
 
-extern unsigned int vfs_Crc32Table[];
+extern const unsigned int vfs_Crc32Table[];
 extern char vfs_ConfigLineBuffer[];
 
 char* strrchr(const char*, int);

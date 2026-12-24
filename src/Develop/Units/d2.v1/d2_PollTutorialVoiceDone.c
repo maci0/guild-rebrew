@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 extern unsigned char** tp_d2_ActiveHudSlot;
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"

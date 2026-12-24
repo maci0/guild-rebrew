@@ -9,8 +9,7 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 extern int io_RightButtonReleased;
-extern int gm_TargetPersonTypeMask;
-extern int gm_TargetPersonFilter;
+extern const __int64 gm_TargetPersonTypeMask;
 
 int d2_LoadForm(int a, int b, const char* name);
 void d2_SetForm(int dialog, int slot);
@@ -120,8 +119,8 @@ void d2_RunGeliebteDetailDialog(int local_player_entity, unsigned short* partner
 					memset(flags, 0, sizeof(flags));
 					flags[1] = 0x20400;
 					flags[4] = 6;
-					flags[2] = gm_TargetPersonTypeMask;
-					flags[3] = gm_TargetPersonFilter;
+					flags[2] = *(int*) &gm_TargetPersonTypeMask;
+					flags[3] = ((int*) &gm_TargetPersonTypeMask)[1];
 					io_FormatTextBuffer(cmd, 0x1a53);
 					io_FormatTextBuffer(buf, 0x1a54);
 					picked_target = d2_OpenTargetPicker(flags, (int) txt_TextEntries[6746], 0, 0);

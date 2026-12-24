@@ -63,7 +63,7 @@ void d2_StartEntfuehrungDialog(char* building)
 	req.size = 0x400;
 	req.kind = 6;
 	req.c = (*(int*) &gm_TargetPersonTypeMask);
-	req.d = gm_TargetPersonFilter;
+	req.d = ((int*) &gm_TargetPersonTypeMask)[1];
 	io_FormatTextBuffer(text, 0x19b8);
 	d2_InitPlayerBar(building, 0);
 	d2_OpenTargetPicker(&req, text, 0, (void*) d2_RunEntfuehrungDialog);

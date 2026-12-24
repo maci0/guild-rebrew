@@ -1,4 +1,3 @@
-extern int g_67d8e8;
 extern int d2_SavedMouseBottomBound;
 extern int d2_SavedMouseTopBound;
 /* clang-format off */

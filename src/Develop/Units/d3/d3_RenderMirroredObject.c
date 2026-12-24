@@ -8,7 +8,6 @@ void m_FreeTracked(void* block);
 unsigned char d3_IsMirroredObjectVisible(char* object, char* context);
 
 extern unsigned int d3_CurrentTick;
-extern float flt_1em7;
 extern char* d3_FrameVertexCount;
 extern int* g_fc2dc8;
 extern int g_fc2dcc;
@@ -230,7 +229,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 			if (resource == mirror_resource) {
 				continue;
 			}
-			if (!(a->rhw < flt_1em7) && !(b->rhw < flt_1em7) && !(c->rhw < flt_1em7)) {
+			if (!(a->rhw < 0.0000001f) && !(b->rhw < 0.0000001f) && !(c->rhw < 0.0000001f)) {
 				continue;
 			}
 			if (!(face->flags & 4) && !((a->screen_x - b->screen_x) * (a->screen_y - face->vertices[2]->screen_y) <

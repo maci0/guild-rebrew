@@ -21,6 +21,8 @@ __declspec(dllimport) unsigned long __stdcall FormatMessageA(
 );
 __declspec(dllimport) void* __stdcall LocalFree(void*);
 
+int nt_BroadcastSocket = -1;
+
 /* Opens the UDP broadcast socket once: bound to any address, with the
  * broadcast destination on the given port. */
 /* ADDRESS: GOLD 0x00401d50 */

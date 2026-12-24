@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern s_1015f4c d2_WindowMetricsView[];

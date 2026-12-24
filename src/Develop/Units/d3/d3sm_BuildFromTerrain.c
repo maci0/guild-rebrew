@@ -18,6 +18,8 @@ typedef struct SM_ENTRY {
 #define HEIGHT(record, x, y) ((record)->f_28.up[(y) * count + (x)])
 #define ENTRY(record, x, y) (((SM_ENTRY*) (record)->f_24.vp)[(y) * count + (x)])
 
+static const float flt_1_0 = 1.0f;
+
 /* ADDRESS: GOLDTL 0x0045a3a0 */
 /* ADDRESS: GOLDDETL 0x0044f460 */
 void d3sm_BuildFromTerrain(int* floor, int* map)

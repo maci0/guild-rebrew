@@ -57,7 +57,7 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	idx = *(unsigned short*) ((int) &gm_LocalPlayerSlot);
 	slots[0] = 1;
 	value =
-		((float) gm_CalcPersonWealth(*(unsigned short*) ((int) &gm_EntitySlotTable + idx * 0x21c)) * *&flt_0_02 +
+		((float) gm_CalcPersonWealth(*(unsigned short*) ((int) &gm_EntitySlotTable + idx * 0x21c)) * 0.02f +
 		 (float) gm_CalculateGebaeudeValue(record, 100) * *&flt_0_05);
 	if (gm_CheckPrivilege(
 			0x1b,

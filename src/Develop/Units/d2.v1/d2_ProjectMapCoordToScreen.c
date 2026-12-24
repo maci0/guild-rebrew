@@ -3,7 +3,7 @@
 #include <math.h>
 
 extern char tp_ch_PathGrid[];
-static const float flt_5_33 = 5.33f;
+extern float d2_CityMapScale;
 
 /* ADDRESS: GOLDTL 0x005b00f0 */
 /* ADDRESS: GOLD 0x005a6cc0 */
@@ -18,8 +18,8 @@ void d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY)
 	float w;
 
 	mapCenter = (double) *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5;
-	a = ((*(int*) (obj + 8) - mapCenter) * flt_5_33);
-	b = (float) (*(int*) (obj + 0xc) - mapCenter) * flt_5_33;
+	a = ((*(int*) (obj + 8) - mapCenter) * d2_CityMapScale);
+	b = (float) (*(int*) (obj + 0xc) - mapCenter) * d2_CityMapScale;
 	v = fabs(a) / ((float) d2_CityMapWidth * 0.5f);
 	w = (float) fabs(b) / ((float) d2_CityMapHeight * 0.5f);
 	if (a < 0.0f) {

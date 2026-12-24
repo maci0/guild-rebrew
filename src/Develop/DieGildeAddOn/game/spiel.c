@@ -71,7 +71,7 @@ extern int d2_BuildingUiRefreshNeeded;
 extern int gm_AllEntitiesControllable;
 extern int gm_DynastySequenceCounter;
 extern unsigned short gm_GameTimeHour;
-extern const float gm_CharacterSkillRanges[17][28];
+extern const float gm_InitialTraitRanges[17][28];
 extern unsigned char gm_QueryFilterFlag1;
 extern unsigned char gm_QueryFilterFlag2;
 extern unsigned char gm_QueryFilterFlag3;
@@ -2343,11 +2343,7 @@ int gm_CalcTownSlotProductionSupply(int a, int b)
 }
 
 static const float flt_1 = 1.0f;
-#if defined(REBREW_GOLD) /* no row names this constant in Gold */
 static const double max_price_ratio = 5.0;
-#else
-#define max_price_ratio dbl_5_0
-#endif
 /* Slot price of one season slot: stock against the slot's base rate, clamped
  * to 0.25..5 and moved 0.4 of the way from the slot's last price. */
 /* ADDRESS: GOLDTL 0x005025a0 */
@@ -4688,9 +4684,6 @@ void gm_SetBuildingWorkerLimits(unsigned char* building)
  * Develop/DieGildeAddOn/game/spiel.c, which shares the field layout but not the
  * client's prototype-name selection. */
 extern char str_empty;
-extern char s_699858[];
-extern char s_69982c[];
-extern char s_699820[];
 void gm_AssignBuildingResidents(char*, int);
 #pragma pack(push, 1)
 typedef struct {
@@ -4764,7 +4757,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	{
 		char buf[0x400];
 
-		sprintf(buf, s_699858, gm_NextEntityId, (unsigned char) type);
+		sprintf(buf, "----->GebID= %i GebProt= %i", gm_NextEntityId, (unsigned char) type);
 	}
 	geb->entity_id.s32 = gm_NextEntityId;
 	gm_NextEntityId = gm_NextEntityId + 1;
@@ -4942,7 +4935,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		geb->f_30 = 0x13880;
 		break;
 	case 0x1e:
-		geb->plant_map.s32 = (int) m_alloc(0x600, s_69982c);
+		geb->plant_map.s32 = (int) m_alloc(0x600, "f3_gm:PlantMap");
 		for (i = 0; i < 0x40; i++) {
 			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].owner = 0xff;
 			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].value = 0;
@@ -4981,7 +4974,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	case 0x4b:
 	case 0x4c:
 	case 0x4d:
-		obj = m_alloc(0x3c, s_699820);
+		obj = m_alloc(0x3c, "AHM_INFO");
 		geb->f_65.s32 = (int) obj;
 		*(int*) obj = -1;
 		break;
@@ -11508,7 +11501,6 @@ draw_tail:
 	return idx;
 }
 #else
-extern const float gm_CharacterSkillRanges[17][28];
 #define B(p, o) (*(unsigned char*) ((char*) (p) + (o)))
 #define W(p, o) (*(unsigned short*) ((char*) (p) + (o)))
 #define D(p, o) (*(int*) ((char*) (p) + (o)))
@@ -11921,7 +11913,7 @@ unsigned short gm_AllocClientSpieler(
 			}
 		}
 		dst = slot + 0x88;
-		p = (char*) gm_CharacterSkillRanges + n * 0x70;
+		p = (char*) gm_InitialTraitRanges + n * 0x70;
 		for (n = 0xe; n != 0; n--) {
 			F(dst, 0) = (gm_RandomFloat01() * (double) (F(p, 4) - F(p, 0)) + F(p, 0));
 			F(dst, 8) = ((double) (gm_RandomMod(0xa) & 0xffff) + 900.0);
@@ -12898,6 +12890,8 @@ int gm_GetEntityMood(char* entity)
 
 #if !defined(REBREW_SERVER)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+static const float flt_100_0 = 100.0f;
+
 /* Scores an entity's slot chain: matching slot types 2 and 6, plus links of the
  * queried chain that repeat with the same type, as a percentage. */
 /* ADDRESS: GOLDTL 0x0050bff0 */

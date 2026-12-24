@@ -22,10 +22,7 @@ extern int g_7763c4;
 extern int g_776424;
 extern float g_7764e4;
 extern float g_776484;
-extern float d3_DefaultParticleColor;
-extern int g_6ad62c;
-extern float g_6ad630;
-extern float g_6ad634;
+extern float d3_DefaultParticleColor[4];
 
 float gm_RandomFloat01(void);
 double sin(double);
@@ -85,8 +82,8 @@ void gm_InitWeatherWave(int mode, int id, Vec24* a, Vec24* b)
 		break;
 	}
 	(*(Wave*) &gm_WeatherWave).t = gm_RandomFloat01() * 6.2831855f;
-	(*(int*) &d3_DefaultParticleColor) = g_7763c4;
-	g_6ad62c = 0;
-	(*(int*) &g_6ad630) = g_776424;
-	g_6ad634 = fabs(sin((*(Wave*) &gm_WeatherWave).t) * g_7764e4) + g_776484;
+	*(int*) &d3_DefaultParticleColor[0] = g_7763c4;
+	d3_DefaultParticleColor[1] = 0;
+	*(int*) &d3_DefaultParticleColor[2] = g_776424;
+	d3_DefaultParticleColor[3] = fabs(sin((*(Wave*) &gm_WeatherWave).t) * g_7764e4) + g_776484;
 }

@@ -1,7 +1,22 @@
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* d2_TutorialExecStateNames[];
-extern char* d2_TutorialAnimStateNames[];
+char* d2_TutorialExecStateNames[13] = {
+	"FTDisabled",
+	"FTStart",
+	"FTViewing",
+	"FTReviewing",
+	"FTIdle",
+	"FTBeginScript",
+	"FTIdleScript",
+	"FTEndScript",
+	"FTRemind",
+	"FTPartialSuccsess",
+	"FTBeginSuccsess",
+	"FTSuccsess",
+	"FTEndSuccsess"
+};
+char* d2_TutorialAnimStateNames[5] =
+	{"FTNoBezierAnim", "FTBezierAnimOff", "FTBezierStartDelay", "FTBezierAnimating", "FTBezierEndDelay"};
 
 int io_AppendText(char*, ...);
 

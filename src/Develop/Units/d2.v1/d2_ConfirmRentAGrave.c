@@ -9,7 +9,7 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-extern int he_GraveSlotTextIds[];
+extern const int he_GraveSlotTextIds[];
 
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);

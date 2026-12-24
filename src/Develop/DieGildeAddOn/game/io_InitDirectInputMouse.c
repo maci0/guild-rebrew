@@ -22,10 +22,6 @@ HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void*
 extern HINSTANCE g_1467364;
 extern int io_GoldMouseAcquireFlags;
 extern short g_14673e4;
-extern char g_5eee60[];
-extern char g_5eee50[];
-extern char g_5eee38[];
-extern char g_5eee20[];
 extern char g_5f33f8[];
 extern char g_5f33d8[];
 extern char g_5f33b8[];
@@ -45,15 +41,6 @@ extern char g_5f3254[];
 #include "Develop/Units/d2.v1/client_cursor.h"
 #define io_ActiveInputState (&io_ActiveInputCursorX)
 #define io_MouseY CursorY2
-#define DI_PTR_SYSMOUSE g_5eee60
-#define DI_PTR_SYSKEYBOARD g_5eee50
-#define DI_PTR_DFDIMOUSE g_5eee38
-#define DI_PTR_DFDIKEYBOARD g_5eee20
-#else
-#define DI_PTR_SYSMOUSE (&GUID_SysMouse)
-#define DI_PTR_SYSKEYBOARD (&GUID_SysKeyboard)
-#define DI_PTR_DFDIMOUSE (&c_dfDIMouse)
-#define DI_PTR_DFDIKEYBOARD (&c_dfDIKeyboard)
 #endif
 
 /* ADDRESS: GOLDDETL 0x00410480 */
@@ -90,12 +77,12 @@ int io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 		}
 		return 0;
 	}
-	hr = io_DirectInput->vtbl->CreateDevice(io_DirectInput, DI_PTR_SYSMOUSE, &io_MouseDevice, 0);
+	hr = io_DirectInput->vtbl->CreateDevice(io_DirectInput, &GUID_SysMouse, &io_MouseDevice, 0);
 	if (hr < 0) {
 		io_FormatInputError(0, hr, "CreateDevice(SysMouse)");
 		return 0;
 	}
-	hr = io_MouseDevice->vtbl->SetDataFormat(io_MouseDevice, DI_PTR_DFDIMOUSE);
+	hr = io_MouseDevice->vtbl->SetDataFormat(io_MouseDevice, &c_dfDIMouse);
 	if (hr < 0) {
 		io_FormatInputError(0, hr, "SetDataFormat(SysMouse, dfDIMouse)");
 		return 0;
@@ -136,12 +123,12 @@ int io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 	*(short*) io_ActiveInputState = 200;
 	io_MouseY = 200;
 	io_MouseWheelDelta = 0;
-	hr = io_DirectInput->vtbl->CreateDevice(io_DirectInput, DI_PTR_SYSKEYBOARD, &io_KeyboardDevice, 0);
+	hr = io_DirectInput->vtbl->CreateDevice(io_DirectInput, &GUID_SysKeyboard, &io_KeyboardDevice, 0);
 	if (hr < 0) {
 		io_FormatInputError(0, hr, "CreateDevice(GUID_SysKeyboard)");
 		return 0;
 	}
-	hr = io_KeyboardDevice->vtbl->SetDataFormat(io_KeyboardDevice, DI_PTR_DFDIKEYBOARD);
+	hr = io_KeyboardDevice->vtbl->SetDataFormat(io_KeyboardDevice, &c_dfDIKeyboard);
 	if (hr < 0) {
 		io_FormatInputError(0, hr, "SetDataFormat(&c_dfDIKeyboard)");
 		return 0;

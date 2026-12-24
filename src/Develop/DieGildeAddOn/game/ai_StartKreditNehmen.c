@@ -13,7 +13,7 @@ typedef struct {
 	char pad248[0x24d - 0x248];
 } BuildingRow;
 
-extern int ai_SmallCellSearchSteps[];
+extern const int ai_SmallCellSearchSteps[];
 extern int gm_GameTimeHour;
 extern unsigned char* lpGebaeudePROT;
 

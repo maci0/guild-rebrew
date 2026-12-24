@@ -6,7 +6,6 @@
 /* clang-format on */
 
 /* Character task fields used by this body. */
-extern char ch_SceneDebugSwitch; /* scene debug switch */
 
 /* Shared float pool reached through raw .rdata addresses. */
 /* clang-format off */

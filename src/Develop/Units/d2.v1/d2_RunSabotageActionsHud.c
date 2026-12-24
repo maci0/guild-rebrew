@@ -114,7 +114,7 @@ void d2_RunSabotageActionsHud(int entity, int mode)
 					req.size = 0x400;
 					req.kind = 6;
 					req.c = (*(int*) &gm_TargetPersonTypeMask);
-					req.d = gm_TargetPersonFilter;
+					req.d = ((int*) &gm_TargetPersonTypeMask)[1];
 					req.id = 0x727;
 					io_FormatTextBuffer(text, 0x1707);
 					d2_OpenTargetPicker(&req, text, 0, (void*) d2_RunBeatupDialog);

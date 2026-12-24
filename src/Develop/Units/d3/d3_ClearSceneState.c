@@ -38,10 +38,7 @@ typedef struct {
 } Cfg;
 
 #if defined(REBREW_GOLD)
-#define g_67a37c g_5fb5c0
-#define g_67a380 g_5fb5c4
 #define d3_ReleaseRenderDeviceContext d3_DestroyFloor
-extern float d3_SceneFogDistance;
 #endif
 VECTOR3 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f};
 extern VECTOR3 d3_SceneLightingVec;
@@ -50,8 +47,6 @@ extern char* d3_MegaCamera;
 extern char* d3_SideViewCamera;
 extern char* d3_FrontViewCamera;
 extern char* d3_TopViewCamera;
-extern int g_67a37c;
-extern int g_67a380;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -166,8 +161,8 @@ void d3_ClearSceneState(void)
 	d3_TopViewCamera = 0;
 	d3_CreateSceneCameras();
 	d3_UniverseStateFlags = 0;
-	g_67a37c = 4;
-	g_67a380 = 0xf;
+	d3_SceneFogMode = 4;
+	d3_SceneFogFlags = 0xf;
 	((Level*) d3_Universes)[d3_CurrentContextIndex].x84 = 0;
 	((Level*) d3_Universes)[d3_CurrentContextIndex].x80 = 0;
 	((Level*) d3_Universes)[d3_CurrentContextIndex].b3d5 = 0;

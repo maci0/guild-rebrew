@@ -18,8 +18,8 @@ struct icon {
 	char pad[0x41];
 };
 
-extern int d2_GraveSlotIconIds[4];
-extern int d2_GraveSlotObjektIds[4];
+extern const int d2_GraveSlotIconIds[4];
+extern const int d2_GraveSlotObjektIds[4];
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

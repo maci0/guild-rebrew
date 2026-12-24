@@ -30,7 +30,7 @@ void gm_RestockTownMarket(int idx)
 					((OBJECT_INSTANCE*) h)->entity_id.s32,
 					-1,
 					*(unsigned short*) rec,
-					((gm_RandomFloat01(gm_ActiveTownIndex, 0) + *&dbl_0_5) * *(float*) (rec + 0x20))
+					((gm_RandomFloat01(gm_ActiveTownIndex, 0) + 0.5) * *(float*) (rec + 0x20))
 				);
 			}
 			else {
@@ -38,7 +38,7 @@ void gm_RestockTownMarket(int idx)
 					((OBJECT_INSTANCE*) h)->entity_id.s32,
 					-1,
 					*(unsigned short*) rec,
-					((gm_RandomFloat01(gm_ActiveTownIndex, 0) + *&dbl_0_2) * *(float*) (rec + 0x20))
+					((gm_RandomFloat01(gm_ActiveTownIndex, 0) + 0.2) * *(float*) (rec + 0x20))
 				);
 			}
 		}

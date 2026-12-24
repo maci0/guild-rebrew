@@ -30,8 +30,8 @@ HE_ACTION* he_fn_Handlung(void)
 	}
 	while (1) {
 		if (he_HandlungSearchCursor->kind != 0) {
-			if (he_HandlungFilterKind[0] != 0xff) {
-				if (he_HandlungSearchCursor->kind == he_HandlungFilterKind[0]) {
+			if (he_HandlungFilterKind != 0xff) {
+				if (he_HandlungSearchCursor->kind == he_HandlungFilterKind) {
 					matched = 1;
 				}
 				else {

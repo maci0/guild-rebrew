@@ -1,12 +1,13 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
 float gm_GetSeasonPrice(int, unsigned char);
 double gm_RandomFloat01(void);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+
+static const float flt_1_0 = 1.0f;
 
 /* ADDRESS: GOLDDETL 0x00563ba0 */
 /* ADDRESS: GOLDDE 0x00575570 */

@@ -8,7 +8,6 @@ typedef long(__stdcall* D3_TEXTURE_SET_FN)(D3D_DEVICE_VIEW*, int, int);
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern char d3_LightingEnabled;
 
 /* ADDRESS: GOLDTL 0x00437160 */
 /* ADDRESS: GOLDDETL 0x00430660 */

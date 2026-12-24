@@ -59,6 +59,24 @@ void d3_DestroySnowEffect(int);
 void d3_SetSnowEffectOptions(int*, int, ...);
 void d3_SetRainEffectOptions(int*, int, ...);
 
+#include "Develop/DieGildeAddOn/game/sky_presets.h"
+SKY_LAYER_PRESET gm_FineSkyPresets[4] = {
+	{"Sky_Schoen_01", 3.0f, 0.8f, -0.25f},
+	{"Sky_Schoen_02", 3.0f, 0.8f, -0.25f},
+	{"Sky_Leicht_01", 3.0f, 0.8f, -0.25f},
+	{"Sky_Leicht_02", 3.0f, 0.8f, -0.25f},
+};
+SKY_LAYER_PRESET gm_CloudySkyPresets[3] = {
+	{"Sky_Mittel_01", 3.0f, 0.8f, -0.25f},
+	{"Sky_Mittel_02", 3.0f, 0.8f, -0.25f},
+	{"Sky_Mittel_03", 3.0f, 0.8f, -0.25f},
+};
+SKY_LAYER_PRESET gm_DarkSkyPresets[3] = {
+	{"sky_schwer_01", 3.0f, 0.8f, -0.25f},
+	{"sky_schwer_02", 3.0f, 0.8f, -0.25f},
+	{"sky_dunkel_01", 3.0f, 0.8f, -0.25f},
+};
+
 /* ADDRESS: GOLDTL 0x0052a3a0 */
 /* ADDRESS: GOLDDETL 0x005135b0 */
 /* ADDRESS: GOLDDE 0x00525510 */
@@ -178,12 +196,12 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	d3_SkyLayers[0] = d3_CreateSkyLayer(
 		d3_ActiveSky,
 		0,
-		(int) "Sky_Schoen_01",
+		(int) gm_FineSkyPresets[0].texture_name,
 		col,
-		d3_SkyLayer0ParamU,
+		gm_FineSkyPresets[0].scale,
 		0,
-		d3_SkyLayer0ParamV,
-		d3_SkyLayer0ParamBlend
+		gm_FineSkyPresets[0].v_scale,
+		gm_FineSkyPresets[0].v_offset
 	);
 	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[0], 0);
 	*(int*) &col = 0;
@@ -191,12 +209,12 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	d3_SkyLayers[1] = d3_CreateSkyLayer(
 		d3_ActiveSky,
 		0,
-		(int) "Sky_Schoen_02",
+		(int) gm_FineSkyPresets[1].texture_name,
 		col,
-		d3_SkyLayer1ParamU,
+		gm_FineSkyPresets[1].scale,
 		0,
-		d3_SkyLayer1ParamV,
-		d3_SkyLayer1ParamBlend
+		gm_FineSkyPresets[1].v_scale,
+		gm_FineSkyPresets[1].v_offset
 	);
 	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[1], 0);
 	*(int*) &col = 0;
@@ -204,12 +222,12 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	d3_SkyLayers[2] = d3_CreateSkyLayer(
 		d3_ActiveSky,
 		0,
-		(int) "sky_dunkel_01",
+		(int) gm_DarkSkyPresets[2].texture_name,
 		col,
-		d3_SkyLayer2ParamU,
+		gm_DarkSkyPresets[2].scale,
 		0,
-		d3_SkyLayer2ParamV,
-		d3_SkyLayer2ParamBlend
+		gm_DarkSkyPresets[2].v_scale,
+		gm_DarkSkyPresets[2].v_offset
 	);
 	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[2], 0);
 	player = d3_CurrentContextIndex;

@@ -9,7 +9,7 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern int ai_SlotSearchStepTable[];
+extern const int ai_SlotSearchStepTable[];
 extern char* cm_PacketDeltaBase;
 extern char str_empty[];
 typedef struct BuildingRow557460 {

@@ -27,7 +27,7 @@ void d2_OpenDuelTargetPicker(int enabled)
 	*(int*) (buf + 4) = 0x400;
 	*(int*) (buf + 0x10) = 6;
 	*(int*) (buf + 8) = (*(int*) &gm_TargetPersonTypeMask);
-	*(int*) (buf + 0xc) = gm_TargetPersonFilter;
+	*(int*) (buf + 0xc) = ((int*) &gm_TargetPersonTypeMask)[1];
 	io_FormatTextBuffer(buf + 0x50, 0x190d);
 	d2_OpenTargetPicker(buf, buf + 0x50, 0, (int) d2_RunAction0x35Dialog);
 	d3_EndCameraAndUiMode();
