@@ -6308,7 +6308,6 @@ ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_1468
 ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_14696e8
 ch_CheckAniMorph.c.obj : error LNK2001: unresolved external symbol _ch_MorphFrameValue
 ch_character_motions.c.obj : error LNK2001: unresolved external symbol _ch_MorphFrameValue
-ch_CollectCharacterOccupiedCells.c.obj : error LNK2001: unresolved external symbol _ch_GoldPathGridMap
 d3_UpdateMineExplosions.c.obj : error LNK2001: unresolved external symbol _ch_ContextCharacters
 d3snd_PlayWorkerOrderVoice.c.obj : error LNK2001: unresolved external symbol _ch_ContextCharacters
 cut_UpdateActiveBombs.c.obj : error LNK2001: unresolved external symbol _ch_ContextCharacters
@@ -10766,7 +10765,6 @@ d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowA
 d2_ConfirmTextIdMessageBox.c.obj : error LNK2001: unresolved external symbol _d2_ConfirmTextMsgBoxLock
 d2_ConfirmUseObjekt.c.obj : error LNK2001: unresolved external symbol _d2_InventoryPanelEntity
 d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_InventoryPanelEntity
-d2_ConvertShapeBankTo16.c.obj : error LNK2001: unresolved external symbol _s_67da58
 d2_CopyRgb24ToSurface16.c.obj : error LNK2001: unresolved external symbol _dd_SurfacePitchPixels
 d2_StepFadeOverlay.c.obj : error LNK2001: unresolved external symbol _dd_SurfacePitchPixels
 d3_FillFlatTriangleRows.c.obj : error LNK2001: unresolved external symbol _dd_SurfacePitchPixels
