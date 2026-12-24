@@ -9180,7 +9180,6 @@ hst_LoadHistoryText.c.obj : error LNK2001: unresolved external symbol _hst_Histo
 hst_ResetHistoryState.c.obj : error LNK2001: unresolved external symbol _hst_HistoryTextSize
 hst_ReadDueText.c.obj : error LNK2001: unresolved external symbol _hst_HistoryTextSize
 hst_ReadNextChronicleEntry.c.obj : error LNK2001: unresolved external symbol _hst_HistoryTextSize
-hst_ParseCommandline_1st_Pass.c.obj : error LNK2001: unresolved external symbol _hst_CommandCallbacks
 hst_ParseCommandline_1st_Pass.c.obj : error LNK2001: unresolved external symbol _hst_CommandTagFourcc
 d2_RunStadtStatistikDialog.c.obj : error LNK2001: unresolved external symbol _gm_CityDisplayNames
 he_RunOfficeAudit.c.obj : error LNK2001: unresolved external symbol _gm_CityDisplayNames
