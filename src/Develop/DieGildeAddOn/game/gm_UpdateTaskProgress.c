@@ -271,18 +271,17 @@ void gm_UpdateTaskProgress(char* kontext)
 								treffer = 0;
 							}
 						}
-						if (treffer) {
-							unsigned int schaden = cut_RandMod(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8;
-
-							if (ziel) {
-								aufgabe->f24 = schaden * ((ENTITY_SLOT*) ziel)->scale.f32 * 0.01;
-							}
-							else {
-								aufgabe->f24 = schaden * 9.0;
-							}
+						if (!treffer) {
+							aufgabe->f24 = 0;
 						}
 						else {
-							aufgabe->f24 = 0;
+							if (ziel) {
+								aufgabe->f24 = (cut_RandMod(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) *
+											   ((ENTITY_SLOT*) ziel)->scale.f32 * 0.01;
+							}
+							else {
+								aufgabe->f24 = (cut_RandMod(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) * 9.0;
+							}
 						}
 						aufgabe->f20 = treffer;
 						if (treffer && *(int*) (ziel_objekt + 0x16c) &&
