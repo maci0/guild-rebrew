@@ -33,6 +33,41 @@ extern unsigned char* gm_FilterCursor;
 #include "entity.h"
 #include "game_data.h"
 
+#if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/season_slots.h"
+#include "Develop/Units/net/nt_connection.h"
+#include "Develop/client_types.h"
+
+#include <math.h>
+
+extern unsigned short* lpObjekteINST;
+extern unsigned char gm_QueryFilterFlag1;
+extern unsigned char gm_QueryFilterFlag2;
+extern unsigned char gm_QueryFilterFlag3;
+extern int gm_QueryFilterMaxId;
+extern unsigned int gm_QueryFilterOwner;
+extern unsigned short gm_QueryFilterType;
+extern int gm_QueryMatchCount;
+extern int gm_QueryResultCount;
+
+int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
+char* cm_GetCommandResult(int);
+void cm_RequestChangeAttribute(void);
+int cm_SendMarktSlotDelta(void* o, unsigned char who);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void cm_StepCommandQueue(void);
+char* gm_FindCityItemHolder(int id);
+void* gm_FindKind47ByOwner(int owner);
+void gm_PackGameTime(int* src, char* dst);
+#endif
+
 /* The servers link these constants by name; the clients hold them as literals. */
 #if !defined(REBREW_SERVER)
 #define g_const_42_0 42.0f
@@ -54,10 +89,10 @@ int gm_FreeObjectListRecursive(LinkedNode** head);
 int gm_GetBuildingTypeCategory(int building_type);
 short* gm_GetEntityTableEntry(char* param);
 
-#if defined(REBREW_SERVERDE)
-unsigned short gm_RandomMod(unsigned short n);
-#else
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 int gm_RandomMod(unsigned short n);
+#else
+unsigned short gm_RandomMod(unsigned short n);
 #endif
 int gm_RemoveObjectByType(int a, int b);
 char* gm_SearchStruct(void);
@@ -156,8 +191,10 @@ struct traits5 {
 
 #if defined(__clang__) && defined(REBREW_SERVER)
 double eval_ObjektPreis2Credits(int, int);
-#else
+#elif defined(REBREW_SERVER)
 double eval_ObjektPreis2Credits(int, unsigned char);
+#else
+float eval_ObjektPreis2Credits(int id, unsigned char percentage);
 #endif
 int gm_CalculateGebaeudeValue(char*, int);
 int gm_EntityQuerySum(int);
@@ -1109,6 +1146,57 @@ void gm_CleanupObjectEntities(void)
 	memset(g_query_base, 0, 0x14f218);
 }
 
+#if !defined(REBREW_SERVER)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x005013c0 */
+int gm_MatchCraftedItemKind(unsigned short* id)
+{
+	int t[16] = {1, 3, 4, 0xb, 0xd, 0xe, 0x12, 0x13, 0x15, 0x16, 0x1a, 0x1b, 0x1c, 0x1f, 0x21, 0};
+	OBJECT_PROTOTYPE* o;
+	int i;
+
+	i = 0;
+	o = &((OBJECT_PROTOTYPE*) lpObjektePROT)[*id];
+	while (t[i] != 0) {
+		if (o->kind == t[i]) {
+			return t[i];
+		}
+		i++;
+	}
+	return 0;
+}
+#endif
+
+/* ADDRESS: GOLDDETL 0x004ecad0 */
+/* ADDRESS: GOLDDE 0x004fe900 */
+int gm_FindObjektPrototypeByName(char* name)
+{
+	int i;
+
+	for (i = 0; i < 0x2dc; i++) {
+		if (strcmpi(name, (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[i] + 1) == 0) {
+			return i;
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDDETL 0x004ecb10 */
+/* ADDRESS: GOLDDE 0x004fe940 */
+int gm_IsRawItem(int i)
+{
+	OBJECT_PROTOTYPE* e;
+
+	e = &((OBJECT_PROTOTYPE*) lpObjektePROT)[i];
+	if ((*(char*) &e->kind) == 1 || (*(char*) &e->kind) == 0x1a || (*(char*) &e->kind) == 0xb ||
+		(*(char*) &e->kind) == 0x1c || (*(char*) &e->kind) == 0x1b || (*(char*) &e->kind) == 3 ||
+		(*(char*) &e->kind) == 4) {
+		return 1;
+	}
+	return 0;
+}
+#endif /* !REBREW_SERVER */
+
 /* Finds a record in the entity table by ID. Searches the
  * global entity records for a matching entity ID. Returns
  * pointer or NULL. */
@@ -1222,6 +1310,245 @@ int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int
 	}
 	return 0;
 }
+
+#if !defined(REBREW_SERVER)
+typedef struct {
+	char used;
+	char pad[0x2f3];
+} TOWN_RECORD_2F4;
+
+/* SIZE 0x2f4 */
+/* ADDRESS: GOLDDETL 0x004ecd00 */
+void gm_UpdateAllTownSeasonPrices(void)
+{
+	int i;
+
+	for (i = 0; i < 4; i++) {
+		if (((TOWN_RECORD_2F4*) gm_TownTable)[i].used == 0) {
+			break;
+		}
+		gm_UpdateTownSeasonPrices(i, ((char*) &gm_GameTime));
+	}
+}
+
+#define TOWN_GOODS_DEST_BASE ((int) gm_MarketStockTable + 0x30)
+#define TOWN_GOODS_TEMPLATE_BASE ((int) gm_ProducerInitDataTable + 0x30)
+/* ADDRESS: GOLD 0x004feb60 */
+/* ADDRESS: GOLDTL 0x005016f0 */
+/* ADDRESS: GOLDDETL 0x004ecd30 */
+/* ADDRESS: GOLDDE 0x004feb60 */
+void gm_InitTownGoodsTable(int which)
+{
+	char* def;
+	char* dst;
+	unsigned char kind;
+	int i;
+
+	i = 0;
+	dst = (char*) TOWN_GOODS_DEST_BASE + which * 0x2a90;
+	do {
+		def = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) (dst - 0x30)]);
+		*(int*) (dst - 0x24) = *(int*) (TOWN_GOODS_TEMPLATE_BASE - 0x24 + i * 0x80);
+		*(int*) dst = *(int*) (TOWN_GOODS_TEMPLATE_BASE + i * 0x80);
+		kind = *(volatile unsigned char*) def;
+		if (kind != 0x17 && kind != 0x25) {
+			*(float*) (dst - 0x10) = gm_CalcTownSlotTargetStock(which, i);
+		}
+		else {
+			*(int*) (dst + 4) = gm_CalcTownSlotProductionSupply(which, i);
+		}
+		*(float*) (dst + 8) = eval_ObjektPreis2Credits(*(unsigned short*) (dst - 0x30), 100);
+		*(int*) (dst - 0xc) = *(int*) (dst - 0x10);
+		i++;
+		dst += 0x80;
+	} while (i < 0x55);
+}
+
+/* ADDRESS: GOLDTL 0x005017a0 */
+/* ADDRESS: GOLDDETL 0x004ecde0 */
+void gm_UpdateMarketStockSlots(int arg)
+{
+	typedef struct {
+		int v[32];
+	} B32;
+
+	int init[8];
+	char buf[128];
+	char* t;
+	char* x;
+	char* y;
+	char* z2;
+	char* s;
+	int i;
+	int k;
+	int n;
+	int v;
+	unsigned char c;
+
+	init[0] = 0x92;
+	init[1] = 0x93;
+	init[2] = 0x94;
+	init[3] = 0x95;
+	init[4] = 0x96;
+	init[5] = 0x97;
+	init[6] = 0x2db;
+	init[7] = 0;
+
+	gm_MarketEntity = (char*) gm_StartFilteredEntitySearch(1, 5, 10);
+	if (gm_MarketEntity == 0) {
+		return;
+	}
+
+	t = gm_MarketStockTable + arg * 0x2a90;
+	if (arg == gm_ActiveTownIndex) {
+		for (i = 0; i < 0x55; i++) {
+			*(int*) (t + i * 0x80 + 4) = 0;
+		}
+
+		x = (char*) gm_StartFilteredEntitySearch(1, 6);
+		while (x != 0) {
+			if (*(char*) (g_entity_type_table + *(unsigned char*) x * 0x24d) != 10) {
+				y = (char*) gm_QueryEntities(*(int*) (x + 0x5d), 1, 0, 0xff);
+				for (i = 0; y != 0 && i < 0x55; i++) {
+					if (*(unsigned short*) (t + i * 0x80) != 0 &&
+						gm_QueryEntities(*(int*) (y + 0x14), 1, 0, *(unsigned short*) (t + i * 0x80)) != 0) {
+						*(int*) (t + i * 0x80 + 4) = 1;
+						s = g_item_def_table + *(unsigned short*) (t + i * 0x80) * 0x41;
+						for (n = 0; n < 0x55; n++) {
+							for (k = 0; k < 4; k++) {
+								if (*(unsigned short*) (t + n * 0x80) == *(unsigned short*) (s + 0x2e + k * 2)) {
+									*(int*) (t + n * 0x80 + 4) = 1;
+								}
+							}
+						}
+					}
+				}
+			}
+			x = (char*) gm_FindNextFilteredEntity();
+		}
+
+		for (i = 0; i < 0x55; i++) {
+			*(B32*) buf = *(B32*) (gm_MarketStockTable + arg * 0x2a90 + i * 0x80);
+			x = (char*)
+				gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, *(unsigned short*) (t + i * 0x80 + 0x3c));
+			if (x != 0) {
+				y = (char*) gm_QueryEntities(*(int*) (x + 0x14), 1, 0, 0xff);
+				if (y == 0) {
+					v = cm_SendSellObjekt(*(int*) (x + 2), -1, 0xff, 1, gm_ActiveTownIndex, 0);
+					while (cm_GetCommandStatus(v) == 0) {
+						cm_StepCommandQueue();
+					}
+					y = (char*) cm_GetCommandResult(v);
+				}
+
+				if (*(int*) (t + i * 0x80 + 4) != 0) {
+					if (gm_QueryEntities(*(int*) (y + 0x14), 1, 0, *(unsigned short*) (t + i * 0x80)) == 0) {
+						v = cm_SendSellObjekt(
+							*(int*) (y + 2),
+							-1,
+							*(unsigned short*) (t + i * 0x80),
+							1,
+							gm_ActiveTownIndex,
+							0
+						);
+						while (cm_GetCommandStatus(v) == 0) {
+							cm_StepCommandQueue();
+						}
+					}
+				}
+				else {
+					z2 = (char*) gm_QueryEntities(*(int*) (y + 0x14), 1, 0, *(unsigned short*) (t + i * 0x80));
+					if (z2 != 0) {
+						v = cm_SendSellObjekt(
+							-1,
+							*(int*) (y + 2),
+							*(unsigned short*) (t + i * 0x80),
+							*(int*) (z2 + 0xe),
+							gm_ActiveTownIndex,
+							0
+						);
+						while (cm_GetCommandStatus(v) == 0) {
+							cm_StepCommandQueue();
+						}
+					}
+				}
+
+				cm_SendUpdateSlot80(buf, arg);
+			}
+		}
+
+		for (i = 0; init[i] != 0; i++) {
+			int j;
+
+			j = 0;
+			x = (char*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, init[i]);
+			if (x != 0) {
+				y = (char*) gm_QueryEntities(*(int*) (x + 0x14), 1, 0, 0xff);
+				if (y != 0) {
+					y = (char*) gm_QueryEntities(*(int*) (y + 0x14), 1, 5);
+					while (y != 0) {
+						j++;
+						y = (char*) gm_NextEntityQueryMatch();
+					}
+
+					x = (char*) gm_QueryEntities(*(int*) (x + 0x14), 1, 4, 0x11);
+					if (x != 0 && *(unsigned char*) (x + 0x1c) < j) {
+						j -= *(unsigned char*) (x + 0x1c);
+						cm_BeginPacketFieldDelta(x, *(int*) (x + 2));
+						cm_AppendPacketFieldValue(1, 1, x - cm_PacketDeltaBase + 0x1c, &j);
+						cm_RequestChangeAttribute();
+					}
+				}
+			}
+		}
+	}
+	else {
+		x = (char*) gm_FindKind47ByOwner(arg);
+		if (x == 0) {
+			return;
+		}
+		y = (char*) gm_QueryEntities(*(int*) (x + 0x5d), 2, 0, 0x1db, 6);
+		if (y == 0) {
+			return;
+		}
+		z2 = (char*) gm_QueryEntities(*(int*) (x + 0x5d), 2, 0, 0x1dc, 6);
+		if (z2 == 0) {
+			return;
+		}
+
+		cm_BeginCommandSync();
+		for (i = 0; i < 0x55; i++) {
+			*(B32*) buf = *(B32*) (gm_MarketStockTable + arg * 0x2a90 + i * 0x80);
+			if (*(unsigned short*) buf != 0) {
+				s = (char*) gm_QueryEntities(*(int*) (y + 0x14), 1, 0, *(unsigned short*) buf);
+				if (s == 0) {
+					s = (char*) gm_QueryEntities(*(int*) (z2 + 0x14), 1, 0, *(unsigned short*) buf);
+				}
+				if (s != 0) {
+					if (*(unsigned char*) (buf + 0x28) == 0) {
+						c = (unsigned char) gm_RandomMod(0xff);
+						*(unsigned char*) (buf + 0x28) = c;
+					}
+					else {
+						*(unsigned char*) (buf + 0x28) += gm_RandomMod(8) + 0x18;
+						c = *(unsigned char*) (buf + 0x28);
+					}
+					*(int*) (buf + 4) = c <= 0x80;
+				}
+				else {
+					*(int*) (buf + 4) = 0;
+				}
+				cm_SendUpdateSlot80(buf, arg);
+			}
+		}
+
+		cm_EndCommandSync();
+		while (cm_AreQueuedCommandsDone() == 0) {
+			cm_StepCommandQueue();
+		}
+	}
+}
+#endif /* !REBREW_SERVER */
 
 /* Mark available market items and their four related IDs, allocate missing
  * objects and refresh counts. Each market has 85 slots of 0x80 bytes.
@@ -1394,7 +1721,337 @@ int gm_IsRawItem(int item)
 #endif
 
 #if defined(REBREW_SERVERDE)
-#include "../command/cm_SendRandomMarktSlotDelta.c"
+#include "season_slots.h"
+#define gm_MarketStockTable ((char*) &gm_MarketSlots)
+int cm_SendMarktSlotDelta(void* o, unsigned char who);
+#endif
+#if defined(REBREW_SERVERDE) || !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004ff450 */
+/* ADDRESS: GOLDTL 0x00501fe0 */
+/* ADDRESS: GOLDDETL 0x004ed620 */
+/* ADDRESS: GOLDDE 0x004ff450 */
+void cm_SendRandomMarktSlotDelta(int town_index)
+{
+	MARKET_STOCK_SLOT copy;
+	MARKET_STOCK_SLOT* row;
+	int n;
+	int r;
+
+	if (gm_RandomMod(2) == 0) {
+		return;
+	}
+	for (n = gm_RandomMod(2); n > 0; n--) {
+		r = gm_RandomMod(0x54);
+		row = &((MARKET_STOCK_SLOT*) (gm_MarketStockTable + gm_ActiveTownIndex * 0x2a90))[r];
+		if (row->objekt_id != 0 && row->active != 0) {
+			copy = *row;
+			if (gm_RandomMod(1) != 0) {
+				copy.price_factor = copy.basis * 1.5;
+				copy.price = eval_ObjektPreis2Credits(row->objekt_id, 100) * 1.5;
+			}
+			else {
+				copy.price_factor = copy.basis * 0.5;
+				copy.price = eval_ObjektPreis2Credits(row->objekt_id, 100) * 0.5;
+			}
+			cm_SendMarktSlotDelta(&copy, gm_ActiveTownIndex);
+		}
+	}
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+/* Recomputes the wage/price curves of one town row: each curve is a list of
+ * (year, value) points in gm_TownTable; the current date (from the given time
+ * source) selects and interpolates a segment by month, the result is scaled by
+ * the row's factor, and then every goods cell of the row is refreshed. */
+typedef struct {
+	int key;
+	int val;
+} CurvePt;
+
+/* SIZE 0x2f4 */
+typedef struct {
+	char pad_000[0x64];
+	CurvePt a[10];
+	CurvePt b[10];
+	char pad_104[0x2f4 - 0x104];
+} CurveRow;
+
+typedef struct {
+	char day;
+	char month;
+	short year;
+	char b4;
+	char b5;
+	short x6;
+	short x8;
+} Stamp;
+
+/* ADDRESS: GOLDTL 0x005020e0 */
+/* ADDRESS: GOLDDETL 0x004ed720 */
+void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
+{
+	Stamp stamp;
+	int year;
+	int last_curve_index;
+	int year_index;
+	int slot_index;
+	int curve_value;
+	OBJECT_PROTOTYPE* proto;
+	int unscaled_curve_value;
+
+	gm_PackGameTime((int*) time_source, (char*) &stamp);
+	year = stamp.year;
+
+	for (last_curve_index = 0; last_curve_index < 9; last_curve_index++) {
+		if (((CurveRow*) gm_TownTable)[town_index].a[last_curve_index].key >=
+			((CurveRow*) gm_TownTable)[town_index].a[last_curve_index + 1].key) {
+			break;
+		}
+	}
+	if (last_curve_index >= 9) {
+		last_curve_index = 9;
+	}
+	for (year_index = 0; year_index < last_curve_index; year_index++) {
+		if (((CurveRow*) gm_TownTable)[town_index].a[year_index].key >= year) {
+			break;
+		}
+	}
+	if (year_index >= last_curve_index - 1) {
+		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) gm_TownTable)[town_index].a[last_curve_index - 1].val;
+	}
+	else if (year == ((CurveRow*) gm_TownTable)[town_index].a[year_index].key) {
+		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) gm_TownTable)[town_index].a[year_index].val;
+		gm_SeasonTable[town_index].unk_00 +=
+			(stamp.month + (year - ((CurveRow*) gm_TownTable)[town_index].a[year_index].key) * 12) *
+			(((CurveRow*) gm_TownTable)[town_index].a[year_index + 1].val -
+			 ((CurveRow*) gm_TownTable)[town_index].a[year_index].val) /
+			((((CurveRow*) gm_TownTable)[town_index].a[year_index + 1].key -
+			  ((CurveRow*) gm_TownTable)[town_index].a[year_index].key) *
+			 12);
+	}
+	else if (year_index > 0) {
+		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) gm_TownTable)[town_index].a[year_index - 1].val;
+		gm_SeasonTable[town_index].unk_00 +=
+			(stamp.month + (year - ((CurveRow*) gm_TownTable)[town_index].a[year_index - 1].key) * 12) *
+			(((CurveRow*) gm_TownTable)[town_index].a[year_index].val -
+			 ((CurveRow*) gm_TownTable)[town_index].a[year_index - 1].val) /
+			((((CurveRow*) gm_TownTable)[town_index].a[year_index].key -
+			  ((CurveRow*) gm_TownTable)[town_index].a[year_index - 1].key) *
+			 12);
+	}
+	else {
+		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) gm_TownTable)[town_index].a[0].val;
+	}
+	unscaled_curve_value = gm_SeasonTable[town_index].unk_00;
+	gm_SeasonTable[town_index].unk_00 = gm_SeasonTable[town_index].unk_04 * unscaled_curve_value / 1000;
+
+	for (last_curve_index = 0; last_curve_index < 9; last_curve_index++) {
+		if (((CurveRow*) gm_TownTable)[town_index].b[last_curve_index].key >=
+			((CurveRow*) gm_TownTable)[town_index].b[last_curve_index + 1].key) {
+			break;
+		}
+	}
+	if (last_curve_index >= 9) {
+		last_curve_index = 9;
+	}
+	for (year_index = 0; year_index < last_curve_index; year_index++) {
+		if (((CurveRow*) gm_TownTable)[town_index].b[year_index].key >= year) {
+			break;
+		}
+	}
+	if (year_index >= last_curve_index - 1) {
+		gm_SeasonTable[town_index].unk_08 = ((CurveRow*) gm_TownTable)[town_index].b[last_curve_index - 1].val;
+	}
+	else {
+		if (year == ((CurveRow*) gm_TownTable)[town_index].b[year_index].key) {
+			curve_value = (stamp.month + (year - ((CurveRow*) gm_TownTable)[town_index].b[year_index].key) * 12) *
+							  (((CurveRow*) gm_TownTable)[town_index].b[year_index + 1].val -
+							   ((CurveRow*) gm_TownTable)[town_index].b[year_index].val) /
+							  ((((CurveRow*) gm_TownTable)[town_index].b[year_index + 1].key -
+								((CurveRow*) gm_TownTable)[town_index].b[year_index].key) *
+							   12) +
+						  ((CurveRow*) gm_TownTable)[town_index].b[year_index].val;
+		}
+		else if (year_index > 0) {
+			curve_value = (stamp.month + (year - ((CurveRow*) gm_TownTable)[town_index].b[year_index - 1].key) * 12) *
+							  (((CurveRow*) gm_TownTable)[town_index].b[year_index].val -
+							   ((CurveRow*) gm_TownTable)[town_index].b[year_index - 1].val) /
+							  ((((CurveRow*) gm_TownTable)[town_index].b[year_index].key -
+								((CurveRow*) gm_TownTable)[town_index].b[year_index - 1].key) *
+							   12) +
+						  ((CurveRow*) gm_TownTable)[town_index].b[year_index - 1].val;
+		}
+		else {
+			curve_value = ((CurveRow*) gm_TownTable)[town_index].b[0].val;
+		}
+		gm_SeasonTable[town_index].unk_08 = curve_value;
+	}
+	unscaled_curve_value = gm_SeasonTable[town_index].unk_08;
+	gm_SeasonTable[town_index].unk_08 = gm_SeasonTable[town_index].unk_0c * unscaled_curve_value / 1000;
+	for (slot_index = 0; slot_index < 85; slot_index++) {
+		proto = &((OBJECT_PROTOTYPE*) lpObjektePROT)[gm_SeasonTable[town_index].slots[slot_index].objekt_id];
+		if ((*(char*) &proto->kind) != 0x17 && (*(char*) &proto->kind) != 0x25) {
+			gm_SeasonTable[town_index].slots[slot_index].basis_stock =
+				(((double) gm_CalcTownSlotTargetStock(town_index, slot_index) -
+				  gm_SeasonTable[town_index].slots[slot_index].basis_stock) *
+					 0.5 +
+				 gm_SeasonTable[town_index].slots[slot_index].basis_stock);
+		}
+		if (town_index == gm_ActiveTownIndex) {
+			gm_SeasonTable[town_index].slots[slot_index].production_supply =
+				gm_CalcTownSlotProductionSupply(town_index, slot_index);
+		}
+		else {
+			gm_SeasonTable[town_index].slots[slot_index].production_supply =
+				gm_SeasonTable[town_index].slots[slot_index].supply_stock;
+		}
+		gm_SeasonTable[town_index].slots[slot_index].price = gm_CalcMarketSlotPrice(town_index, slot_index);
+		if (gm_SeasonTable[town_index].slots[slot_index].entries[0].kind) {
+			gm_SeasonTable[town_index].slots[slot_index].basis_stock =
+				gm_SeasonTable[town_index].slots[slot_index].production_supply;
+		}
+		gm_SeasonTable[town_index].slots[slot_index].unk_10 = 0;
+		gm_SeasonTable[town_index].slots[slot_index].unk_14 = 0;
+		gm_SeasonTable[town_index].slots[slot_index].unk_1c = 0;
+		gm_SeasonTable[town_index].slots[slot_index].unk_18 = 0;
+	}
+	if (nt_ClientSocket == -1) {
+		gm_UpdateMarketStockSlots(town_index);
+		cm_SendRandomMarktSlotDelta(town_index);
+	}
+}
+
+/* ADDRESS: GOLDTL 0x00502450 */
+/* ADDRESS: GOLDDETL 0x004eda90 */
+int gm_CalcTownSlotTargetStock(int a, int b)
+{
+	unsigned short w;
+	OBJECT_PROTOTYPE* o;
+
+	w = gm_SeasonTable[a].slots[b].objekt_id;
+	o = &((OBJECT_PROTOTYPE*) lpObjektePROT)[w];
+	if ((*(char*) &o->kind) == 0x17 || (*(char*) &o->kind) == 0x25) {
+		return 0;
+	}
+	if (a == 0) {
+		return (gm_CityPopulation * gm_SeasonTable[0].slots[b].unk_08 * 0.0025 + 0.5);
+	}
+	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].unk_08 * 0.0005);
+}
+
+/* ADDRESS: GOLDTL 0x005024e0 */
+/* ADDRESS: GOLDDETL 0x004edb20 */
+/* ADDRESS: GOLDDE 0x004ff950 */
+int gm_CalcTownSlotProductionSupply(int a, int b)
+{
+	char* c;
+	int sum;
+	int j;
+	unsigned char* e;
+
+	sum = 0;
+	c = (char*) &gm_SeasonTable[a].slots[b].objekt_id;
+	if (c[0x40] == 0) {
+		return 0;
+	}
+	for (j = 0; j < 4; j++) {
+		if (c[0x40 + j * 8] != 0) {
+			for (e = (unsigned char*) gm_StartFilteredEntitySearch(1, 5, *(unsigned char*) (c + 0x40 + j * 8)); e != 0;
+				 e = gm_FindNextFilteredEntity()) {
+				sum = (sum + *(float*) (c + 0x44 + j * 8));
+			}
+		}
+	}
+	sum = (sum * 0.5);
+	if (*(float*) (c + 0x24) != flt_0_0) {
+		sum = (*(float*) (c + 0x24) / *(float*) (c + 0x20) * sum);
+	}
+	return sum;
+}
+
+static const float flt_1 = 1.0f;
+/* Slot price of one season slot: stock against the slot's base rate, clamped
+ * to 0.25..5 and moved 0.4 of the way from the slot's last price. */
+/* ADDRESS: GOLDTL 0x005025a0 */
+/* ADDRESS: GOLDDETL 0x004edbe0 */
+float gm_CalcMarketSlotPrice(int season, int slot)
+{
+	char* def;
+	char* store;
+	char* e;
+	int id;
+	float stock;
+	float last;
+	double scale;
+	double price;
+
+	id = ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].objekt_id;
+	def = lpObjektePROT + id * 0x41;
+	store = gm_FindCityItemHolder(id);
+	if (store == 0 && season != gm_ActiveTownIndex) {
+		e = gm_FindKind47ByOwner(season);
+		if (e != 0) {
+			store = (char*) gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 0, 0x1db, 6);
+		}
+	}
+	stock = 0.0f;
+	if (store != 0) {
+		e = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) store)->children, 1, 0, id);
+		if (e != 0) {
+			stock = *(int*) (e + 0xe);
+		}
+		last = ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price;
+		scale = ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price_factor /
+				((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis;
+		scale *=
+			((stock > ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis && *def != 0x17)
+				 ? ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis / (stock < 1.0 ? 1.0 : stock)
+				 : flt_1);
+		scale = scale > 0.25 ? scale : 0.25;
+		stock = (scale < dbl_5_0 ? scale : 5.0);
+		price = (eval_ObjektPreis2Credits(id, 100) * stock - last) * 0.4f +
+				((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price;
+		if (((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price <= 0.0f) {
+			if (eval_ObjektPreis2Credits(id, 100) < 512.0f) {
+				return 512.0f;
+			}
+			else {
+				price = eval_ObjektPreis2Credits(id, 100);
+			}
+		}
+		return price;
+	}
+	return eval_ObjektPreis2Credits(id, 100);
+}
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDDETL 0x004eddc0 */
+/* ADDRESS: GOLDDE 0x004ffbf0 */
+float gm_CalcMarketSlotPriceByObjektId(int a, int id)
+{
+	int i;
+
+	for (i = 0; i < 0x55; i++) {
+		if (((MARKET_STOCK_SLOT*) (gm_MarketStockTable + a * 0x2a90))[i].objekt_id == id) {
+			return gm_CalcMarketSlotPrice(a, i);
+		}
+	}
+	return -1.0f;
+}
+#endif /* !REBREW_SERVER */
+
+#if !defined(REBREW_GOLD)
+/* Reference gaps only; the emitted objects inside the span keep their own rows. */
+unsigned char _dpad_7f4e55[19];
+unsigned char _dpad_7f4e6c[414260];
+unsigned char _dpad_85a0e0[2688];
+unsigned char _dpad_85ab64[28];
+unsigned char _dpad_85ab88[8];
+#endif
+#endif /* !REBREW_SERVER */
+#if defined(REBREW_SERVERDE)
+#undef gm_MarketStockTable
 #endif
 
 /* Client-only season-table helpers (TL 0x5016f0, 0x502450; discarded). The 5 x 0x2a90 season tables are
@@ -1589,7 +2246,8 @@ char* gm_FindSlotById(int market_table_index, int item_id)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+
+#if defined(REBREW_SERVER)
 /* Client-only: map distance between two tile positions (discarded). */
 double gm_GetTileDistance(int x1, int y1, int x2, int y2)
 {
@@ -1606,6 +2264,19 @@ double gm_GetTileDistance(int x1, int y1, int x2, int y2)
 		dy = -dy;
 	}
 	return sqrt(dx * dx + dy * dy) * 2.90816330909729;
+}
+#else
+#pragma intrinsic(fabs, sqrt)
+/* ADDRESS: GOLDDETL 0x004ede60 */
+/* ADDRESS: GOLDDE 0x004ffc90 */
+double gm_GetTileDistance(int x1, int y1, int x2, int y2)
+{
+	double dx;
+	double dy;
+
+	dx = fabs((double) x1 - (double) x2);
+	dy = fabs((double) y1 - (double) y2);
+	return sqrt(dx * dx + dy * dy) * 2.9081633f;
 }
 #endif
 /* ADDRESS: SERVER 0x10016290 */
@@ -1731,6 +2402,260 @@ have_depth:
 	}
 	return (void*) matched_ent;
 }
+
+#if !defined(REBREW_SERVER)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+extern int g_773d8c;
+extern int g_8f9500[], g_8f94fc[];
+/* ADDRESS: GOLDTL 0x00502a20 */
+int* gm_FindNextQueryItem(void)
+{
+	register char hit;
+	unsigned short* next;
+
+	hit = 0;
+	if (!lpObjektePROT) {
+		return 0;
+	}
+	if (!gm_QueryCursor) {
+		return (int*) gm_QueryCursor;
+	}
+	if (gm_QueryActive) {
+		gm_QueryActive = 0;
+		if (gm_QueryFilterFlag2 && *(int*) ((char*) gm_QueryCursor + 0x14)) {
+			g_8f9500[gm_QueryMatchCount] = *(int*) ((char*) gm_QueryCursor + 0x14);
+			gm_QueryMatchCount++;
+		}
+		if (*gm_QueryCursor) {
+			gm_QueryResultCount = 1;
+		}
+		goto match;
+	}
+	if (gm_QueryFilterFlag1) {
+		gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
+		if (*gm_QueryCursor) {
+			(gm_QueryResultCount)++;
+		}
+		if (gm_QueryResultCount < g_773d8c) {
+			while (1) {
+				if (*gm_QueryCursor) {
+					break;
+				}
+				gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
+			}
+		}
+	}
+	if (gm_QueryResultCount >= g_773d8c) {
+		return 0;
+	}
+	if (!gm_QueryFilterFlag1) {
+		gm_QueryCursor = *(unsigned short**) ((char*) gm_QueryCursor + 0x3f);
+		if (gm_QueryCursor) {
+			if (gm_QueryFilterFlag2 && *(int*) ((char*) gm_QueryCursor + 0x14)) {
+				g_8f9500[gm_QueryMatchCount] = *(int*) ((char*) gm_QueryCursor + 0x14);
+				gm_QueryMatchCount++;
+				goto match;
+			}
+		}
+		else {
+			if (!gm_QueryFilterFlag2 || !gm_QueryMatchCount) {
+				return 0;
+			}
+			next = (unsigned short*) g_8f94fc[gm_QueryMatchCount];
+			gm_QueryMatchCount--;
+			gm_QueryCursor = next;
+			if (*(int*) ((char*) gm_QueryCursor + 0x14)) {
+				g_8f9500[gm_QueryMatchCount] = *(int*) ((char*) gm_QueryCursor + 0x14);
+				gm_QueryMatchCount++;
+			}
+			goto match;
+		}
+	}
+match:
+	if (gm_QueryResultCount >= g_773d8c) {
+		return 0;
+	}
+	while (1) {
+	matchloop:
+		if (gm_QueryFilterFlag3) {
+			hit = 1;
+		}
+		if (gm_QueryFilterMaxId != 0x7fff) {
+			if (*gm_QueryCursor != gm_QueryFilterMaxId) {
+				goto fail;
+			}
+			hit = 1;
+		}
+		if (gm_QueryFilterOwner != -1) {
+			if (*(int*) ((char*) gm_QueryCursor + 2) != gm_QueryFilterOwner) {
+				goto fail;
+			}
+			hit = 1;
+		}
+		if (gm_QueryFilterType != 0xffff) {
+			if (gm_GetEntityType((short*) gm_QueryCursor) != gm_QueryFilterType) {
+				goto fail;
+			}
+			hit = 1;
+		}
+		if (gm_QueryFilterState != 0xff) {
+			if ((unsigned char) lpObjektePROT[*gm_QueryCursor * 65] == gm_QueryFilterState) {
+				hit = 1;
+				goto decide;
+			}
+			goto fail;
+		}
+		goto check;
+	fail:
+		hit = 0;
+	check:
+		if (hit) {
+			goto decide;
+		}
+		if (gm_QueryFilterFlag1) {
+			gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
+			if (*gm_QueryCursor) {
+				(gm_QueryResultCount)++;
+			}
+			if (gm_QueryResultCount < g_773d8c) {
+				while (1) {
+					if (*gm_QueryCursor) {
+						break;
+					}
+					gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
+				}
+			}
+			goto decide;
+		}
+		gm_QueryCursor = *(unsigned short**) ((char*) gm_QueryCursor + 0x3f);
+		if (!gm_QueryCursor) {
+			goto unlink;
+		}
+		if (gm_QueryFilterFlag2 && *(int*) ((char*) gm_QueryCursor + 0x14)) {
+			g_8f9500[gm_QueryMatchCount++] = *(int*) ((char*) gm_QueryCursor + 0x14);
+		}
+	decide:
+		if (gm_QueryCursor) {
+			goto checkhit;
+		}
+	unlink:
+		if (!gm_QueryFilterFlag2) {
+			return 0;
+		}
+		if (!gm_QueryMatchCount) {
+			return 0;
+		}
+		next = (unsigned short*) g_8f94fc[gm_QueryMatchCount];
+		gm_QueryMatchCount--;
+		gm_QueryCursor = next;
+		if (*(int*) ((char*) gm_QueryCursor + 0x14)) {
+			g_8f9500[gm_QueryMatchCount++] = *(int*) ((char*) gm_QueryCursor + 0x14);
+		}
+	checkhit:
+		if (hit) {
+			break;
+		}
+		if (gm_QueryResultCount > g_773d8c) {
+			goto out;
+		}
+		if ((unsigned int) gm_QueryCursor < (unsigned int) ((char*) lpObjekteINST + 0x14f218)) {
+			goto matchloop;
+		}
+	out:
+		gm_QueryCursor = 0;
+		break;
+	}
+	return (int*) gm_QueryCursor;
+}
+#endif
+
+/* The clients return NULL for the invalid flag combination without a log call. */
+/* ADDRESS: GOLDDETL 0x004ee060 */
+/* ADDRESS: GOLDDE 0x004ffe90 */
+unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
+{
+	int* arg_ptr;
+	int i;
+	unsigned char flag1;
+	unsigned char flag2;
+
+	if ((*(int*) &lpObjektePROT) == 0) {
+		return (unsigned short*) 0;
+	}
+
+	gm_QueryFilterMaxId = 0x7fff;
+	gm_QueryFilterOwner = 0xffffffff;
+	gm_QueryFilterType = 0xffff;
+	gm_QueryFilterState = 0xff;
+	gm_QueryFilterFlag3 = 0;
+
+	flag1 = 0;
+	gm_QueryFilterFlag1 = flag1;
+	flag2 = 0;
+	gm_QueryFilterFlag2 = flag2;
+	gm_QueryActive = 1;
+	gm_QueryResultCount = 0;
+	gm_QueryMatchCount = 0;
+
+	if (arg_count > 0) {
+		arg_ptr = &arg_count;
+		i = arg_count;
+
+		do {
+			arg_ptr++;
+			switch (*(unsigned char*) arg_ptr) {
+			case 0:
+				arg_ptr++;
+				gm_QueryFilterMaxId = *(unsigned short*) arg_ptr;
+				break;
+			case 1:
+				gm_QueryFilterOwner = *(arg_ptr + 1);
+				arg_ptr++;
+				break;
+			case 2:
+				break;
+			case 3:
+				gm_QueryFilterType = *(short*) (arg_ptr + 1);
+				arg_ptr++;
+				break;
+			case 4:
+				gm_QueryFilterState = *(char*) (arg_ptr + 1);
+				arg_ptr++;
+				break;
+			case 5:
+				gm_QueryFilterFlag3 = 1;
+				break;
+			case 6:
+				flag2 = 1;
+				break;
+			case 7:
+				flag1 = 1;
+				break;
+			}
+			i--;
+		} while (i != 0);
+
+		gm_QueryFilterFlag1 = flag1;
+		gm_QueryFilterFlag2 = flag2;
+
+		if (flag1 != 0) {
+			if (flag2 != 0) {
+				return (unsigned short*) 0;
+			}
+			container_id = (*(int*) &lpObjekteINST);
+			goto query_tail;
+		}
+	}
+
+	if (container_id == 0) {
+		return (unsigned short*) container_id;
+	}
+
+query_tail:
+	gm_QueryCursor = (unsigned short*) container_id;
+	return gm_NextEntityQueryMatch();
+}
+#endif /* !REBREW_SERVER */
 /* Client-only: the item-list variant of gm_NextEntityQueryMatch.  It walks
  * fixed-size query records in array mode or follows their sibling links,
  * stacks child-list cursors, and applies the id, owner,
@@ -3706,10 +4631,6 @@ typedef struct {
 	int flags;
 } Figure;
 
-#if defined(REBREW_GOLD)
-extern unsigned short* lpObjekteINST;
-#endif
-
 void hp_RemoveProdEntry(int);
 void hp_AddProdSetting(Estate*);
 void gm_UpdateResidenceOwnerDecor(Estate*);
@@ -4078,7 +4999,6 @@ void gm_KillSpieler(unsigned int index, int removeMode)
  * link fields and sets capacity counters. */
 #endif
 #if !defined(REBREW_SERVER)
-#include "game_timestamp.h"
 /* Per-slot id list at slot + 0x5c: GOLDDETL lea edi,[ebp+0x79cd9c] at 0x4f1feb,
  * GOLDTL lea edi,[ebp+0x7f4cfc] at 0x506c6b, GOLD and GOLDDE lea edi,[ebp+0x770bdc]
  * at 0x503e1b. gm_EntitySlotTable + 0x5c + v12 is scheduled differently. */
@@ -5489,13 +6409,10 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	void cm_SendCopyEntityData(void*);
 	int gm_SumTreasury(char*);
 	int gm_CalcPersonWealth(unsigned short);
-	void cm_BeginPacketFieldDelta(void*, int);
-	int cm_AppendPacketFieldValue(unsigned char, unsigned char, short, void*);
 	int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, void*);
 	void cm_RequestChangeAttribute(void);
 	void io_FormatTextBuffer(char*, int, ...);
 	void he_PostEntityMessage(int, int, int, int, int, char*);
-	extern pos14_7f4c00 gm_GameTime;
 	BUILDING_RECORD* ent;
 	int cnt;
 	void* found;

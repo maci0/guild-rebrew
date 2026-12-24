@@ -239852,12 +239852,13 @@ measured_at = "2026-12-24T07:45:53+00:00"
 size = 58
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_FindObjektPrototypeByName"
 kind = "FUNCTION"
 name = "gm_FindObjektPrototypeByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
 
 ["GOLD.0x004fe900".verification]
 source_hash = "07e321630f8920302c06c41c012efbb132032fcd210f373bb7b175879c0e670e"
@@ -239885,12 +239886,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 58
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_IsRawItem"
 kind = "FUNCTION"
 name = "gm_IsRawItem"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c"
 
 ["GOLD.0x004fe940".verification]
 source_hash = "c0b7e4ca92f5aeaec28f26c516ebded9622ab4c61bf34cc0fcc2d2e24293131a"
@@ -240041,12 +240043,13 @@ updated_by = "verify"
 size = 46
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateAllCityMarkets.c"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_UpdateAllTownSeasonPrices"
 kind = "FUNCTION"
 name = "gm_UpdateAllTownSeasonPrices"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAllCityMarkets.c"
 
 ["GOLD.0x004feb30".verification]
 source_hash = "50816c13671cd17d1c6e15ea069292583db52494d6f1d48b5b6429fbe04ce6dc"
@@ -240079,13 +240082,14 @@ updated_by = "test"
 ["GOLD.0x004feb60"]
 size = 164
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:54:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitTownGoodsTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_InitTownGoodsTable"
 symbol = "_gm_InitTownGoodsTable"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitTownGoodsTable.c"
 
 ["GOLD.0x004feb60".verification]
 source_hash = "54aba7225261aafcc5ee56a39d0ccb85d78df507318fb860549f4a2a2795f0d2"
@@ -240178,13 +240182,14 @@ kind = "FUNCTION"
 ["GOLD.0x004fec10"]
 size = 1407
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:05:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_UpdateMarketStockSlots"
 symbol = "_gm_UpdateMarketStockSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c"
 
 ["GOLD.0x004fec10".verification]
 source_hash = "c56fffa2606cdebddc5f7e595f7aa40de36bef319a9f27487516b10b7e8e9583"
@@ -240400,12 +240405,13 @@ updated_by = "test"
 size = 254
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:37:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendRandomMarktSlotDelta.c"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_cm_SendRandomMarktSlotDelta"
 kind = "FUNCTION"
 name = "cm_SendRandomMarktSlotDelta"
 similarity = 97.402597
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendRandomMarktSlotDelta.c"
 
 ["GOLD.0x004ff450".verification]
 source_hash = "f0a72c571fd9c6e8e14089a2be6408861683cbf792b41e553b43708a9960f0f1"
@@ -240432,13 +240438,14 @@ measured_at = "2026-12-12T00:56:31+00:00"
 ["GOLD.0x004ff550"]
 size = 866
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:00:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketAndPrices.c"
-name = "gm_UpdateCityMarketAndPrices"
-symbol = "_gm_UpdateCityMarketAndPrices"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
+name = "gm_UpdateTownSeasonPrices"
+symbol = "_gm_UpdateTownSeasonPrices"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketAndPrices.c"
 
 ["GOLD.0x004ff550".verification]
 source_hash = "604ddc15d169ebeacde582b402b16917eb7145d8818c1ebb055d6e28cde6817f"
@@ -240544,12 +240551,13 @@ updated_by = "test"
 size = 131
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T05:12:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketPopulationDemand.c"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcTownSlotTargetStock"
 symbol = "_gm_CalcTownSlotTargetStock"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketPopulationDemand.c"
 
 ["GOLD.0x004ff8c0".verification]
 source_hash = "510c042f6706562954bf28c8534dd4283c838c7b3547b2928f566c081690ddeb"
@@ -240641,13 +240649,14 @@ kind = "FUNCTION"
 ["GOLD.0x004ff950"]
 size = 187
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T03:58:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcTownSlotProductionSupply"
 symbol = "_gm_CalcTownSlotProductionSupply"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
 
 ["GOLD.0x004ff950".verification]
 source_hash = "0aa64726aac76357d07151e5232ff3b33d05ebac4f68ec663497e2a262931184"
@@ -240795,12 +240804,13 @@ kind = "FUNCTION"
 size = 470
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T05:13:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketPriceFactor.c"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcMarketSlotPrice"
 symbol = "_gm_CalcMarketSlotPrice"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketPriceFactor.c"
 
 ["GOLD.0x004ffa10".verification]
 source_hash = "24ac953afce8a82a6bd5d4a7b08a5e36ee06189f6aed48c43812ecf7f4ae89c4"
@@ -240900,12 +240910,13 @@ updated_by = "test"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPriceByObjektId.c"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CalcMarketSlotPriceByObjektId"
 kind = "FUNCTION"
 name = "gm_CalcMarketSlotPriceByObjektId"
 similarity = 96.551724
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPriceByObjektId.c"
 
 ["GOLD.0x004ffbf0".verification]
 source_hash = "42f73b3c6fdb14c2bf2171278e02f3b8a0bd098b2bf4f2e11835484d8fefea1b"
@@ -241044,12 +241055,13 @@ kind = "FUNCTION"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:01:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
+updated_at = "2026-12-24T18:24:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetTileDistance"
 kind = "FUNCTION"
 name = "gm_GetTileDistance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 
 ["GOLD.0x004ffc90".verification]
 source_hash = "dbc48733d632def626d578529cc5d65054cb958fd94a442cd537387d2a969074"
@@ -241122,12 +241134,13 @@ updated_by = "test"
 size = 300
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T07:11:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c"
+updated_at = "2026-12-24T18:24:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_QueryEntities"
 kind = "FUNCTION"
 name = "gm_QueryEntities"
 similarity = 82.222222
+moved_from = "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c"
 
 ["GOLD.0x004ffe90".verification]
 source_hash = "54d00ccc2f027691076e89b8e1a223dbe03b165304457992a179cdb1a1296de6"
@@ -474417,13 +474430,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x004fe900"]
 size = 58
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_FindObjektPrototypeByName"
 kind = "FUNCTION"
 symbol = "_gm_FindObjektPrototypeByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
 
 ["GOLDDE.0x004fe900".verification]
 source_hash = "776ae4f73e9f26fef97b809ed3352da99af5b83fc82757ad4161c91b00c35944"
@@ -474450,13 +474464,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004fe940"]
 size = 58
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_IsRawItem"
 kind = "FUNCTION"
 symbol = "_gm_IsRawItem"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c"
 
 ["GOLDDE.0x004fe940".verification]
 source_hash = "3636d2e583f114ea5725b78c5495f2603ed6b1cf43639edb829077b554e8e647"
@@ -474582,13 +474597,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x004feb30"]
 size = 46
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateAllCityMarkets.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_UpdateAllTownSeasonPrices"
 kind = "FUNCTION"
 symbol = "_gm_UpdateAllTownSeasonPrices"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAllCityMarkets.c"
 
 ["GOLDDE.0x004feb30".verification]
 source_hash = "50816c13671cd17d1c6e15ea069292583db52494d6f1d48b5b6429fbe04ce6dc"
@@ -474615,13 +474631,14 @@ measured_at = "2026-12-22T17:20:07+00:00"
 ["GOLDDE.0x004feb60"]
 size = 164
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T03:01:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitTownGoodsTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_InitTownGoodsTable"
 kind = "FUNCTION"
 symbol = "_gm_InitTownGoodsTable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitTownGoodsTable.c"
 
 ["GOLDDE.0x004feb60".verification]
 source_hash = "54aba7225261aafcc5ee56a39d0ccb85d78df507318fb860549f4a2a2795f0d2"
@@ -474654,13 +474671,14 @@ updated_by = "test"
 ["GOLDDE.0x004fec10"]
 size = 1407
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:47:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_UpdateMarketStockSlots"
 kind = "FUNCTION"
 symbol = "_gm_UpdateMarketStockSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c"
 
 ["GOLDDE.0x004fec10".verification]
 source_hash = "c56fffa2606cdebddc5f7e595f7aa40de36bef319a9f27487516b10b7e8e9583"
@@ -474738,13 +474756,14 @@ updated_by = "test"
 ["GOLDDE.0x004ff450"]
 size = 254
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendRandomMarktSlotDelta.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "cm_SendRandomMarktSlotDelta"
 kind = "FUNCTION"
 symbol = "_cm_SendRandomMarktSlotDelta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendRandomMarktSlotDelta.c"
 
 ["GOLDDE.0x004ff450".verification]
 source_hash = "29a705573fdfa49b829f9d32e2e1d3bdf80fb65deebd57b0581eb6bf62a1e33a"
@@ -474771,13 +474790,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ff550"]
 size = 866
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:44:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketAndPrices.c"
-name = "gm_UpdateCityMarketAndPrices"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
+name = "gm_UpdateTownSeasonPrices"
 kind = "FUNCTION"
-symbol = "_gm_UpdateCityMarketAndPrices"
+symbol = "_gm_UpdateTownSeasonPrices"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketAndPrices.c"
 
 ["GOLDDE.0x004ff550".verification]
 source_hash = "760bb5c840d4a31ba8019558ea9db7dd477cabd624165e251ab148f576db07dc"
@@ -474810,13 +474830,14 @@ updated_by = "test"
 ["GOLDDE.0x004ff8c0"]
 size = 131
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketPopulationDemand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcTownSlotTargetStock"
 kind = "FUNCTION"
 symbol = "_gm_CalcTownSlotTargetStock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketPopulationDemand.c"
 
 ["GOLDDE.0x004ff8c0".verification]
 source_hash = "510c042f6706562954bf28c8534dd4283c838c7b3547b2928f566c081690ddeb"
@@ -474843,13 +474864,14 @@ measured_at = "2026-12-22T17:20:04+00:00"
 ["GOLDDE.0x004ff950"]
 size = 187
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcTownSlotProductionSupply"
 kind = "FUNCTION"
 symbol = "_gm_CalcTownSlotProductionSupply"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
 
 ["GOLDDE.0x004ff950".verification]
 source_hash = "0aa64726aac76357d07151e5232ff3b33d05ebac4f68ec663497e2a262931184"
@@ -474876,13 +474898,14 @@ measured_at = "2026-12-22T17:20:40+00:00"
 ["GOLDDE.0x004ffa10"]
 size = 470
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketPriceFactor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcMarketSlotPrice"
 kind = "FUNCTION"
 symbol = "_gm_CalcMarketSlotPrice"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketPriceFactor.c"
 
 ["GOLDDE.0x004ffa10".verification]
 source_hash = "24ac953afce8a82a6bd5d4a7b08a5e36ee06189f6aed48c43812ecf7f4ae89c4"
@@ -474909,13 +474932,14 @@ measured_at = "2026-12-22T17:20:15+00:00"
 ["GOLDDE.0x004ffbf0"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPriceByObjektId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcMarketSlotPriceByObjektId"
 kind = "FUNCTION"
 symbol = "_gm_CalcMarketSlotPriceByObjektId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPriceByObjektId.c"
 
 ["GOLDDE.0x004ffbf0".verification]
 source_hash = "bb4ba883655c5ba075786bab4c67e6851950f6af236a1f0f0fd8fa4b81412ad3"
@@ -474975,13 +474999,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x004ffc90"]
 size = 43
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetTileDistance"
 kind = "FUNCTION"
 symbol = "_gm_GetTileDistance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 
 ["GOLDDE.0x004ffc90".verification]
 source_hash = "7456f1fa34d07358cfebcc731cd9fdad698c9221248cf335dbff2d772ce9e14c"
@@ -475041,13 +475066,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x004ffe90"]
 size = 300
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_QueryEntities"
 kind = "FUNCTION"
 symbol = "_gm_QueryEntities"
 similarity = 82.222222
+moved_from = "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c"
 
 ["GOLDDE.0x004ffe90".verification]
 source_hash = "54d00ccc2f027691076e89b8e1a223dbe03b165304457992a179cdb1a1296de6"
@@ -636054,13 +636080,14 @@ measured_at = "2026-12-24T07:46:37+00:00"
 ["GOLDDETL.0x004ecad0"]
 size = 58
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_FindObjektPrototypeByName"
 kind = "FUNCTION"
 symbol = "_gm_FindObjektPrototypeByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
 
 ["GOLDDETL.0x004ecad0".verification]
 source_hash = "07e321630f8920302c06c41c012efbb132032fcd210f373bb7b175879c0e670e"
@@ -636087,13 +636114,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004ecb10"]
 size = 58
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_IsRawItem"
 kind = "FUNCTION"
 symbol = "_gm_IsRawItem"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c"
 
 ["GOLDDETL.0x004ecb10".verification]
 source_hash = "c0b7e4ca92f5aeaec28f26c516ebded9622ab4c61bf34cc0fcc2d2e24293131a"
@@ -636219,13 +636247,14 @@ measured_at = "2026-12-24T07:46:37+00:00"
 ["GOLDDETL.0x004ecd00"]
 size = 46
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_UpdateAllTownSeasonPrices"
 kind = "FUNCTION"
 symbol = "_gm_UpdateAllTownSeasonPrices"
 similarity = 82.352941
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c"
 
 ["GOLDDETL.0x004ecd00".verification]
 source_hash = "0d98679bd5b3014bb4110c00e9d12335a500a44f0a1d04d7ba19242cef5b63a7"
@@ -636252,13 +636281,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004ecd30"]
 size = 164
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T23:58:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitTownGoodsTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_InitTownGoodsTable"
 kind = "FUNCTION"
 symbol = "_gm_InitTownGoodsTable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitTownGoodsTable.c"
 
 ["GOLDDETL.0x004ecd30".verification]
 source_hash = "54aba7225261aafcc5ee56a39d0ccb85d78df507318fb860549f4a2a2795f0d2"
@@ -636291,13 +636321,14 @@ updated_by = "test"
 ["GOLDDETL.0x004ecde0"]
 size = 1407
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:53:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_UpdateMarketStockSlots"
 kind = "FUNCTION"
 symbol = "_gm_UpdateMarketStockSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c"
 
 ["GOLDDETL.0x004ecde0".verification]
 source_hash = "d89c70cd4160cc75b7e0faea53ed785055b187e3d1367d05dc30dcf836baa5cf"
@@ -636364,12 +636395,13 @@ measured_at = "2026-12-24T07:46:37+00:00"
 size = 254
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:37:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendRandomMarktSlotDelta.c"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "cm_SendRandomMarktSlotDelta"
 kind = "FUNCTION"
 symbol = "_cm_SendRandomMarktSlotDelta"
 similarity = 97.402597
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendRandomMarktSlotDelta.c"
 
 ["GOLDDETL.0x004ed620".verification]
 source_hash = "f0a72c571fd9c6e8e14089a2be6408861683cbf792b41e553b43708a9960f0f1"
@@ -636396,13 +636428,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004ed720"]
 size = 866
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:53:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_UpdateTownSeasonPrices"
 kind = "FUNCTION"
 symbol = "_gm_UpdateTownSeasonPrices"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c"
 
 ["GOLDDETL.0x004ed720".verification]
 source_hash = "4749c9372936a9ffe93b0d9b0b1c7ba8aaa640c0bf57623dcc7ee7338fadb7a9"
@@ -636436,12 +636469,13 @@ updated_by = "test"
 size = 131
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:38:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcTownSlotTargetStock"
 kind = "FUNCTION"
 symbol = "_gm_CalcTownSlotTargetStock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
 
 ["GOLDDETL.0x004eda90".verification]
 source_hash = "0aa64726aac76357d07151e5232ff3b33d05ebac4f68ec663497e2a262931184"
@@ -636469,12 +636503,13 @@ measured_at = "2026-12-22T17:21:01+00:00"
 size = 187
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:38:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcTownSlotProductionSupply"
 kind = "FUNCTION"
 symbol = "_gm_CalcTownSlotProductionSupply"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
 
 ["GOLDDETL.0x004edb20".verification]
 source_hash = "0aa64726aac76357d07151e5232ff3b33d05ebac4f68ec663497e2a262931184"
@@ -636501,13 +636536,14 @@ measured_at = "2026-12-22T17:21:01+00:00"
 ["GOLDDETL.0x004edbe0"]
 size = 470
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:44:50+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPrice.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcMarketSlotPrice"
 kind = "FUNCTION"
 symbol = "_gm_CalcMarketSlotPrice"
 similarity = 94.117647
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPrice.c"
 
 ["GOLDDETL.0x004edbe0".verification]
 source_hash = "beb6a181c585c664cbfe6611f187e192711946a77e84ad04b9957c6fbe0b6ab2"
@@ -636546,13 +636582,14 @@ updated_by = "test"
 ["GOLDDETL.0x004eddc0"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPriceByObjektId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcMarketSlotPriceByObjektId"
 kind = "FUNCTION"
 symbol = "_gm_CalcMarketSlotPriceByObjektId"
 similarity = 96.551724
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPriceByObjektId.c"
 
 ["GOLDDETL.0x004eddc0".verification]
 source_hash = "42f73b3c6fdb14c2bf2171278e02f3b8a0bd098b2bf4f2e11835484d8fefea1b"
@@ -636612,13 +636649,14 @@ measured_at = "2026-12-24T07:46:37+00:00"
 ["GOLDDETL.0x004ede60"]
 size = 43
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetTileDistance"
 kind = "FUNCTION"
 symbol = "_gm_GetTileDistance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 
 ["GOLDDETL.0x004ede60".verification]
 source_hash = "dbc48733d632def626d578529cc5d65054cb958fd94a442cd537387d2a969074"
@@ -636679,12 +636717,13 @@ measured_at = "2026-12-24T07:46:37+00:00"
 size = 300
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T07:11:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c"
+updated_at = "2026-12-24T18:24:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_QueryEntities"
 kind = "FUNCTION"
 symbol = "_gm_QueryEntities"
 similarity = 83.146067
+moved_from = "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c"
 
 ["GOLDDETL.0x004ee060".verification]
 source_hash = "54d00ccc2f027691076e89b8e1a223dbe03b165304457992a179cdb1a1296de6"
@@ -877689,12 +877728,13 @@ measured_at = "2026-12-24T07:45:31+00:00"
 size = 193
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MatchCraftedItemKind.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_MatchCraftedItemKind"
 kind = "FUNCTION"
 name = "gm_MatchCraftedItemKind"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MatchCraftedItemKind.c"
 
 ["GOLDTL.0x005013c0".verification]
 source_hash = "e4236697a829802e6563fa31e65a5d027fd665503371191d0d3d246191c2be68"
@@ -877722,12 +877762,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 58
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_FindObjektPrototypeByName"
 kind = "FUNCTION"
 name = "gm_FindObjektPrototypeByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c"
 
 ["GOLDTL.0x00501490".verification]
 source_hash = "07e321630f8920302c06c41c012efbb132032fcd210f373bb7b175879c0e670e"
@@ -877755,12 +877796,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 58
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_IsRawItem"
 kind = "FUNCTION"
 name = "gm_IsRawItem"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c"
 
 ["GOLDTL.0x005014d0".verification]
 source_hash = "c0b7e4ca92f5aeaec28f26c516ebded9622ab4c61bf34cc0fcc2d2e24293131a"
@@ -877923,12 +877965,13 @@ updated_by = "test"
 size = 46
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_UpdateAllTownSeasonPrices"
 kind = "FUNCTION"
 name = "gm_UpdateAllTownSeasonPrices"
 similarity = 82.352941
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c"
 
 ["GOLDTL.0x005016c0".verification]
 source_hash = "0d98679bd5b3014bb4110c00e9d12335a500a44f0a1d04d7ba19242cef5b63a7"
@@ -877956,12 +877999,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 164
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitTownGoodsTable.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_InitTownGoodsTable"
 name = "gm_InitTownGoodsTable"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitTownGoodsTable.c"
 
 ["GOLDTL.0x005016f0".verification]
 source_hash = "54aba7225261aafcc5ee56a39d0ccb85d78df507318fb860549f4a2a2795f0d2"
@@ -878000,13 +878044,14 @@ updated_by = "test"
 ["GOLDTL.0x005017a0"]
 size = 1407
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:14:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_UpdateMarketStockSlots"
 name = "gm_UpdateMarketStockSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c"
 
 ["GOLDTL.0x005017a0".verification]
 source_hash = "970a568f49e7f58fe5ff8461b2cffc73b08fbe9897e88c0cb7c9cf4e19509f7b"
@@ -878091,12 +878136,13 @@ updated_by = "test"
 size = 254
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:37:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendRandomMarktSlotDelta.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_cm_SendRandomMarktSlotDelta"
 kind = "FUNCTION"
 name = "cm_SendRandomMarktSlotDelta"
 similarity = 97.402597
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendRandomMarktSlotDelta.c"
 
 ["GOLDTL.0x00501fe0".verification]
 source_hash = "f0a72c571fd9c6e8e14089a2be6408861683cbf792b41e553b43708a9960f0f1"
@@ -878123,13 +878169,14 @@ measured_at = "2026-12-12T00:55:27+00:00"
 ["GOLDTL.0x005020e0"]
 size = 866
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:14:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_UpdateTownSeasonPrices"
 name = "gm_UpdateTownSeasonPrices"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c"
 
 ["GOLDTL.0x005020e0".verification]
 source_hash = "17dff7ede8cb21bb1be054e97803ab7429d0f94e54e363a63823c51e4559ffc4"
@@ -878169,12 +878216,13 @@ updated_by = "test"
 size = 131
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:38:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CalcTownSlotTargetStock"
 kind = "FUNCTION"
 name = "gm_CalcTownSlotTargetStock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
 
 ["GOLDTL.0x00502450".verification]
 source_hash = "0aa64726aac76357d07151e5232ff3b33d05ebac4f68ec663497e2a262931184"
@@ -878202,12 +878250,13 @@ measured_at = "2026-12-22T17:19:54+00:00"
 size = 187
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:38:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CalcTownSlotProductionSupply"
 kind = "FUNCTION"
 name = "gm_CalcTownSlotProductionSupply"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
 
 ["GOLDTL.0x005024e0".verification]
 source_hash = "0aa64726aac76357d07151e5232ff3b33d05ebac4f68ec663497e2a262931184"
@@ -878258,13 +878307,14 @@ updated_by = "test"
 ["GOLDTL.0x005025a0"]
 size = 470
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:50:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPrice.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CalcMarketSlotPrice"
 name = "gm_CalcMarketSlotPrice"
 kind = "FUNCTION"
 similarity = 94.117647
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPrice.c"
 
 ["GOLDTL.0x005025a0".verification]
 source_hash = "beb6a181c585c664cbfe6611f187e192711946a77e84ad04b9957c6fbe0b6ab2"
@@ -878310,12 +878360,13 @@ updated_by = "test"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPriceByObjektId.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CalcMarketSlotPriceByObjektId"
 kind = "FUNCTION"
 name = "gm_CalcMarketSlotPriceByObjektId"
 similarity = 96.551724
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPriceByObjektId.c"
 
 ["GOLDTL.0x00502780".verification]
 source_hash = "42f73b3c6fdb14c2bf2171278e02f3b8a0bd098b2bf4f2e11835484d8fefea1b"
@@ -878406,12 +878457,13 @@ updated_by = "test"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:01:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
+updated_at = "2026-12-24T18:24:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetTileDistance"
 kind = "FUNCTION"
 name = "gm_GetTileDistance"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 
 ["GOLDTL.0x00502820".verification]
 source_hash = "dbc48733d632def626d578529cc5d65054cb958fd94a442cd537387d2a969074"
@@ -878489,13 +878541,14 @@ updated_by = "test"
 ["GOLDTL.0x00502a20"]
 size = 678
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-20T13:03:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindNextQueryItem.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_FindNextQueryItem"
 name = "gm_FindNextQueryItem"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindNextQueryItem.c"
 
 ["GOLDTL.0x00502a20".verification]
 source_hash = "d754867add52e97fa61c44746563b5d59bd16493fa177f4dc594e9b38ad1755e"
@@ -878535,12 +878588,13 @@ updated_by = "test"
 size = 300
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T07:11:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c"
+updated_at = "2026-12-24T18:24:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_QueryEntities"
 kind = "FUNCTION"
 name = "gm_QueryEntities"
 similarity = 85.057471
+moved_from = "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c"
 
 ["GOLDTL.0x00502cd0".verification]
 source_hash = "54d00ccc2f027691076e89b8e1a223dbe03b165304457992a179cdb1a1296de6"
