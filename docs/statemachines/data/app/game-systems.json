@@ -124,11 +124,11 @@
       "basis": "source"
     },
     {
-      "function": "lb_ExPlayerRecordBroadcast",
+      "function": "gm_HandleIncitingHatredPrivilege",
       "module": "GOLD",
       "va": "0x004f6f10",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
     },
     {
       "file": "src/Develop/Units/net/nt_ConnectTcp.c",

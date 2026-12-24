@@ -720,7 +720,7 @@ impl = ""
 [specials.gm_LoadCityIniData]
 impl = ""
 
-[specials.d3_ApplyLobbySceneUpdate]
+[specials.lb_ExLobbyClientCommand]
 impl = ""
 
 [specials.he_RegisterActionHandlers]

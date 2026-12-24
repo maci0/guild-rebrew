@@ -205,7 +205,7 @@
         "d2_AddToRadioGroup",
         "d2_SelectRadioGroup",
         "d2_ResetSelectionAndInput",
-        "d3_GetSceneEntry"
+        "lb_GetPlayerRecord"
       ],
       "doc": "The wizard opens with the values last saved in the ini file (name, family name, crest, gender, faith) and starts at the first name field. Crests already taken by other lobby players are greyed out."
     },
@@ -460,11 +460,11 @@
       "guard": "scene_changed",
       "src": "d2_RunPlayerEditorDialog.c:219",
       "calls": [
-        "cm_RequestClearSceneEntries",
+        "lb_RequestPlayerList",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
         "lb_GetPlayerList",
-        "d3_GetSceneEntry"
+        "lb_GetPlayerRecord"
       ],
       "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
     },
@@ -475,11 +475,11 @@
       "guard": "scene_changed",
       "src": "d2_RunPlayerEditorDialog.c:219",
       "calls": [
-        "cm_RequestClearSceneEntries",
+        "lb_RequestPlayerList",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
         "lb_GetPlayerList",
-        "d3_GetSceneEntry"
+        "lb_GetPlayerRecord"
       ],
       "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
     },
@@ -490,11 +490,11 @@
       "guard": "scene_changed",
       "src": "d2_RunPlayerEditorDialog.c:219",
       "calls": [
-        "cm_RequestClearSceneEntries",
+        "lb_RequestPlayerList",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
         "lb_GetPlayerList",
-        "d3_GetSceneEntry"
+        "lb_GetPlayerRecord"
       ],
       "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
     },
@@ -505,11 +505,11 @@
       "guard": "scene_changed",
       "src": "d2_RunPlayerEditorDialog.c:219",
       "calls": [
-        "cm_RequestClearSceneEntries",
+        "lb_RequestPlayerList",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
         "lb_GetPlayerList",
-        "d3_GetSceneEntry"
+        "lb_GetPlayerRecord"
       ],
       "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
     },
@@ -520,11 +520,11 @@
       "guard": "scene_changed",
       "src": "d2_RunPlayerEditorDialog.c:219",
       "calls": [
-        "cm_RequestClearSceneEntries",
+        "lb_RequestPlayerList",
         "cm_GetCommandStatus",
         "cm_StepCommandQueue",
         "lb_GetPlayerList",
-        "d3_GetSceneEntry"
+        "lb_GetPlayerRecord"
       ],
       "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
     }

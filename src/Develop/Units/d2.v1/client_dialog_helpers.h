@@ -236,7 +236,7 @@ void d2_UpdateRoutePointImage(D2_RADIO_SLOT* slot);
 #endif
 
 void d2_InitTutCh2RathausStep(void* mode);
-void d2_ResetTextLog(void);
+void lb_ResetChatLog(void);
 void d2_RunMeisterpruefungDialog(void);
 int d2_RunStadtwacheDispatchDialog(int unused, char* param);
 int d2_UpdateTutCh2Action110Step(int* msg);

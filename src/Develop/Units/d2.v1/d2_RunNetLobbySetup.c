@@ -23,13 +23,13 @@ int d2_GetWindowListItem(int k, int i, int j);
 int d2_SetForm(int k, int i);
 extern void d2_SetBackdropResource(int);
 extern int d2_ClearBackdropResource(void);
-extern int d2_ResetTextLog(void);
+extern int lb_ResetChatLog(void);
 extern void* lb_GetPlayerList(void);
-extern int d3_GetLocalSceneEntry(void);
-extern int cm_RequestClearSceneEntries(void);
+extern int lb_GetLocalPlayerRecord(void);
+extern int lb_RequestPlayerList(void);
 extern int lb_RequestLeaveLobby(void);
-extern int cm_SendSyncStamp0x5f(void*);
-extern int cm_SendUpdateSceneEntry(void*);
+extern int lb_SendPlayerJoined(void*);
+extern int lb_SendPlayerRecord(void*);
 extern int gm_GetRangeStatId(int, int);
 extern void io_FormatTextBuffer(char*, int, ...);
 extern int d2_ShowModalMessageBox(char*, int);
@@ -101,7 +101,7 @@ int d2_RunNetLobbySetup(void)
 	int h;
 	int d;
 
-	d2_ResetTextLog();
+	lb_ResetChatLog();
 	n = 0x57;
 	/* Reviewed original fixed-EBX fill core, native 00592719..00592731;
 	 * the destination immediate and homed count also match native. */
@@ -143,7 +143,7 @@ int d2_RunNetLobbySetup(void)
 #endif
 	lb_LobbyPlayerList = (unsigned*) 0;
 	d2_NetLobbySelectedPlayerId = -1;
-	tp_d3_SceneState = d3_GetSceneState();
+	tp_d3_SceneState = lb_GetSessionState();
 	if (tp_d3_SceneState == 0) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_CenterDialogWindows(h);
@@ -200,7 +200,7 @@ int d2_RunNetLobbySetup(void)
 		strcpy((char*) d2_NetLobbyPlayerProfile + 0x22, lb_SavedPlayerLastName);
 	}
 
-	d = cm_SendSyncStamp0x5f(d2_NetLobbyPlayerProfile);
+	d = lb_SendPlayerJoined(d2_NetLobbyPlayerProfile);
 	if (d == -1) {
 		return -1;
 	}
@@ -212,7 +212,7 @@ int d2_RunNetLobbySetup(void)
 		d2_ShowModalMessageBox(v11, 0x100);
 		return -1;
 	}
-	d = cm_RequestClearSceneEntries();
+	d = lb_RequestPlayerList();
 	if (d == -1) {
 		return -1;
 	}
@@ -220,7 +220,7 @@ int d2_RunNetLobbySetup(void)
 		cm_StepCommandQueue();
 	}
 	d2_SetBackdropResource(0x7d6);
-	d2_LobbyLocalPlayerEntry = (char*) d3_GetLocalSceneEntry();
+	d2_LobbyLocalPlayerEntry = (char*) lb_GetLocalPlayerRecord();
 	if (d2_LobbyLocalPlayerEntry == 0) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_CenterDialogWindows(h);
@@ -273,10 +273,10 @@ int d2_RunNetLobbySetup(void)
 				d2_SetElementValue(h, str_empty);
 				if (strlen(inputText) != 0) {
 					if (d2_NetLobbySelectedPlayerId != -1) {
-						cm_SendChatMessage(d2_NetLobbySelectedPlayerId, inputText);
+						lb_SendChatMessage(d2_NetLobbySelectedPlayerId, inputText);
 					}
 					else {
-						cm_SendChatMessage(0, inputText);
+						lb_SendChatMessage(0, inputText);
 					}
 				}
 			}
@@ -287,7 +287,7 @@ int d2_RunNetLobbySetup(void)
 			d2_DialogCloseRequested = 1;
 			goto next;
 		}
-		if (gm_AreAllMultiplayerReady()) {
+		if (lb_AreAllPlayersReady()) {
 			d2_DialogCloseRequested = 1;
 			goto next;
 		}
@@ -308,7 +308,7 @@ int d2_RunNetLobbySetup(void)
 				}
 				((D2_GUI_CONTROL*) d2_Controls)[d2_NetLobbyReadyButtonId].value_038 =
 					*(int*) (d2_LobbyLocalPlayerEntry + 4);
-				if (gm_AreAllMultiplayerReady()) {
+				if (lb_AreAllPlayersReady()) {
 					d2_DialogCloseRequested = 1;
 				}
 			}
@@ -327,13 +327,13 @@ int d2_RunNetLobbySetup(void)
 					*(int*) (d2_NetLobbyPlayerProfile + 0xc) = *(int*) (d2_MenuPlayerSetup + 4) - 0x59a;
 					d2_NetLobbyPlayerProfile[0x10] = d2_MenuPlayerSetup[8];
 					d2_NetLobbyPlayerProfile[0x11] = d2_MenuPlayerSetup[9];
-					d = cm_SendUpdateSceneEntry(d2_NetLobbyPlayerProfile);
+					d = lb_SendPlayerRecord(d2_NetLobbyPlayerProfile);
 					while (cm_GetCommandStatus(d) == 0) {
 						cm_StepCommandQueue();
 					}
 					if (d2_ChooseProfession(0x24087)) {
 						d2_NetLobbyPlayerProfile[0xb] = d2_MenuPlayerSetup[3];
-						d = cm_SendUpdateSceneEntry(d2_NetLobbyPlayerProfile);
+						d = lb_SendPlayerRecord(d2_NetLobbyPlayerProfile);
 						while (cm_GetCommandStatus(d) == 0) {
 							cm_StepCommandQueue();
 						}
@@ -369,11 +369,11 @@ int d2_RunNetLobbySetup(void)
 	next:
 		d2_DialogButtonAction = -1;
 		if (tp_d3_SceneState[1] != 0) {
-			if (gm_AreAllMultiplayerReady()) {
+			if (lb_AreAllPlayersReady()) {
 				d2_DialogCloseRequested = 1;
 			}
 			else {
-				d = cm_RequestClearSceneEntries();
+				d = lb_RequestPlayerList();
 				while (cm_GetCommandStatus(d) == 0) {
 					cm_StepCommandQueue();
 				}

@@ -8,14 +8,14 @@
   "summary": "The time between joining a network session and the start of the game: lobby requests, player states, chat and the ready protocol.",
   "sources": [
     {
-      "function": "lb_ExPlayerRecordBroadcast",
+      "function": "gm_HandleIncitingHatredPrivilege",
       "module": "GOLD",
       "va": "0x004f6f10",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
     },
     {
-      "function": "d3_ApplyLobbySceneUpdate",
+      "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
       "basis": "source",
@@ -47,8 +47,8 @@
   "events": [
     {
       "id": "to-lb-client-hatred-reply-check",
-      "label": "Client function at the",
-      "doc": "Client code calls the function at this address: Client function at the lb_ExPlayerRecordBroadcast address."
+      "label": "Incite hatred check",
+      "doc": "Client code asks the handler of the privilege to incite hatred."
     },
     {
       "id": "to-lb-client-lobby-update-dispatch",
@@ -85,8 +85,8 @@
     },
     {
       "id": "lb-client-hatred-reply-check",
-      "label": "Client function at the",
-      "doc": "The client builds contain a function that the source lists under the name lb_ExPlayerRecordBroadcast but that has nothing to do with the lobby.",
+      "label": "Incite hatred check",
+      "doc": "Client handler of the privilege to incite hatred. It has nothing to do with the lobby.",
       "machine": "lb-client-hatred-reply-check"
     },
     {

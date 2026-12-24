@@ -239,7 +239,7 @@
   "notes": [
     "The caller only dispatches when the connection has flag 0x200 and the packet type is 0x5f (server.c:1352-1355). A return of -1 means a send failed and ends srv_LoadBuf with -1.",
     "Every request is logged as 'lb_ExLobbyServerCommand: <n>' (lobbycommands.c:526-529, not in SERVERDE).",
-    "Clients receive the answers as command 0x5f and apply them in d3_ApplyLobbySceneUpdate, see lb-client-lobby-update-dispatch.",
+    "Clients receive the answers as command 0x5f and apply them in lb_ExLobbyClientCommand, see lb-client-lobby-update-dispatch.",
     "During the game the server's command table maps 0x5f to a no-op, so lobby requests have no effect after the start."
   ]
 }

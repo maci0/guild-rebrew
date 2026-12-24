@@ -5,12 +5,12 @@
   "parent": "map-engine3d-device",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate applies one network record to the lobby tables (player id table, 0x5b byte scene entries, chat log) and marks them dirty for redraw. d3_InitSceneState clears the tables.",
-  "stateVar": "d3_LobbySceneDirty",
+  "summary": "Multiplayer lobby state: lb_ExLobbyClientCommand applies one network record to the lobby tables (player id table, 0x57 byte player records, chat log) and marks them dirty for redraw. lb_InitLobby clears the tables.",
+  "stateVar": "lb_LobbyChanged",
   "sources": [
     {
       "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c",
-      "function": "d3_ApplyLobbySceneUpdate",
+      "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
       "status": "RELOC",
@@ -18,7 +18,7 @@
     },
     {
       "file": "src/Develop/Units/d3/d3_InitSceneState.c",
-      "function": "d3_InitSceneState",
+      "function": "lb_InitLobby",
       "module": "GOLDTL",
       "va": "0x004ce100",
       "status": "RELOC",
@@ -47,14 +47,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_LookupSceneEntry found the entry named by the id at +0x14."
+      "doc": "lb_FindPlayerRecord found the entry named by the id at +0x14."
     },
     {
       "name": "has_free",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_FindFreeSceneEntry found an empty entry."
+      "doc": "lb_FindFreePlayerRecord found an empty entry."
     },
     {
       "name": "kick_flag",
@@ -98,12 +98,12 @@
   "events": [
     {
       "id": "init",
-      "label": "d3_InitSceneState(clientId, sessionParam)",
+      "label": "lb_InitLobby(clientId, sessionParam)",
       "doc": "The player enters a multiplayer lobby and the local tables are reset."
     },
     {
       "id": "update",
-      "label": "d3_ApplyLobbySceneUpdate(rec, out)",
+      "label": "lb_ExLobbyClientCommand(rec, out)",
       "doc": "A lobby update record arrived from the network."
     }
   ],
@@ -130,7 +130,7 @@
       "actions": [
         "removed_flag = 0"
       ],
-      "doc": "A lobby session starts: the player id table and all scene entries are zeroed, d3_LobbySceneState becomes 1 and the local client id and session parameter are stored.",
+      "doc": "A lobby session starts: the player id table and all scene entries are zeroed, lb_SessionState becomes 1 and the local client id and session parameter are stored.",
       "src": "d3_InitSceneState.c:21"
     },
     {
@@ -243,8 +243,8 @@
     }
   ],
   "notes": [
-    "The reader that clears d3_LobbySceneDirty is not covered by this machine; d3_LobbySceneDirty and g_9baa08 are written only in these two files among the C sources searched.",
+    "The reader that clears lb_LobbyChanged is not covered by this machine; lb_LobbyChanged and g_9baa08 are written only in these two files among the C sources searched.",
     "The entry field meanings (21 ints, a short and a byte) are not named in the source.",
-    "GOLDTL d3_ResetSceneState (0x004ce150, RELOC, d3_ResetSceneState.c:43) also clears the tables: it zeroes the player id table (0x9baa20, 36 bytes) and the 0x2b8 bytes of scene entries, sets d3_LobbySceneState (0x9baa00) and lb_LocalClientId to 0 and clears 0x9badd4. It leaves d3_LobbySceneDirty and g_9baa08 unchanged, so it does not change the state of this machine."
+    "GOLDTL lb_ResetLobby (0x004ce150, RELOC, d3_ResetSceneState.c:43) also clears the tables: it zeroes the player id table (0x9baa20, 36 bytes) and the 0x2b8 bytes of scene entries, sets lb_SessionState (0x9baa00) and lb_LocalClientId to 0 and clears 0x9badd4. It leaves lb_LobbyChanged and g_9baa08 unchanged, so it does not change the state of this machine."
   ]
 }

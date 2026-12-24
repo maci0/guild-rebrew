@@ -9,7 +9,7 @@
   "stateVar": "*(int*) (rec + 0x10)",
   "sources": [
     {
-      "function": "d3_ApplyLobbySceneUpdate",
+      "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
       "basis": "source",
@@ -52,14 +52,14 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "d3_LobbySceneDirty: the lobby screen must be redrawn."
+      "doc": "lb_LobbyChanged: the lobby screen must be redrawn."
     }
   ],
   "events": [
     {
       "id": "update",
       "label": "0x5f packet executes on the client",
-      "doc": "cm_ExecCommand dispatches table slot 0x5f to lb_DispatchLobbyCommand, which forwards to d3_ApplyLobbySceneUpdate."
+      "doc": "cm_ExecCommand dispatches table slot 0x5f to lb_DispatchLobbyCommand, which forwards to lb_ExLobbyClientCommand."
     },
     {
       "id": "return",

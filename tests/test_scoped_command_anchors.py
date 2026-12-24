@@ -26,7 +26,7 @@ EXPECTED = {
     "cm_SendAllocClientSpieler": ("0x004c46d0", "0x004c5040", "0x004b2a50"),
     "cm_SendAssignOffice": ("0x004c58a0", "0x004c6360", "0x004b3c20"),
     "cm_SendChainRecordLookup": ("0x004c5050", "0x004c5aa0", "0x004b33d0"),
-    "cm_SendChatMessage": ("0x004cd6e0", "0x004ce2a0", "0x004bba40"),
+    "lb_SendChatMessage": ("0x004cd6e0", "0x004ce2a0", "0x004bba40"),
     "cm_SendCopyEntityData": ("0x004c4b70", "0x004c5530", "0x004b2ef0"),
     "cm_SendDecreaseGameSpeed": ("0x004c3f50", "0x004c48c0", "0x004b22d0"),
     "cm_SendKillTransporter": ("0x004c5a70", "0x004c6530", "0x004b3df0"),
