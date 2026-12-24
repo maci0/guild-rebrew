@@ -16,6 +16,13 @@
 
 #include <winsock2.h>
 
+#if !defined(REBREW_SERVER)
+#include "Develop/Units/net/net.h"
+
+#include <stdio.h>
+#include <string.h>
+#endif
+
 #if defined(REBREW_SERVER)
 char s_Unknown_winsock_error_u[] = "Unknown winsock error %u!!!";
 #else
@@ -148,9 +155,10 @@ __declspec(selectany) int cm_LastSyncCount = 0;
 #define NT_CMD_HEADER 3
 #endif
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004208a0 */
+/* ADDRESS: GOLD 0x00424510 */
 /* ADDRESS: GOLDDETL 0x0041d800 */
+/* ADDRESS: GOLDDE 0x00424510 */
 void nt_LogWinsockError(int err_code)
 {
 	char buf[256];
@@ -210,146 +218,6 @@ void nt_LogWinsockError(int err_code)
 		return;
 	}
 }
-#endif
-
-#if defined(REBREW_GOLD)
-#include <stdio.h>
-
-/* ADDRESS: GOLD 0x00424510 */
-/* ADDRESS: GOLDDE 0x00424510 */
-void nt_LogWinsockError(int errorCode)
-{
-	char errorMessage[256];
-
-	switch (errorCode) {
-	case WSANOTINITIALISED:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x31, "WSANOTINITIALISED", 1);
-		return;
-	case WSAENETDOWN:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x33, "WSAENETDOWN: The network subsystem has failed!", 1);
-		return;
-	case WSAEFAULT:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x35,
-			"WSAEFAULT: The buf parameter is not completely contained in a valid part of the user address space",
-			1
-		);
-		return;
-	case WSAENOTCONN:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x37, "WSAENOTCONN: The socket is not connected.", 1);
-		return;
-	case WSAEINTR:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x39,
-			"WSAEINTR: The (blocking) call was canceled through WSACancelBlockingCall.",
-			1
-		);
-		return;
-	case WSAEINPROGRESS:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x3b,
-			"WSAEINPROGRESS: A blocking Windows Sockets 1.1 call is in progress, or the "
-			"service provider is still processing a callback function.",
-			1
-		);
-		return;
-	case WSAENETRESET:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x3d,
-			"WSAENETRESET: The connection has been broken due to the keep-alive activity "
-			"detecting a failure while the operation was in progress.",
-			1
-		);
-		return;
-	case WSAENOTSOCK:
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x3f, "WSAENOTSOCK: The descriptor is not a socket.", 1);
-		return;
-	case WSAEOPNOTSUPP:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x41,
-			"WSAEOPNOTSUPP: MSG_OOB was specified, but the socket is not stream-style such "
-			"as type SOCK_STREAM, OOB data is not supported in the communication domain "
-			"associated with this socket, or the socket is unidirectional and supports only "
-			"send operations.",
-			1
-		);
-		return;
-	case WSAESHUTDOWN:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x43,
-			"WSAESHUTDOWN: The socket has been shut down; it is not possible to receive on a "
-			"socket after shutdown has been invoked with how set to SD_RECEIVE or SD_BOTH.",
-			1
-		);
-		return;
-	case WSAEWOULDBLOCK:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x45,
-			"WSAEWOULDBLOCK: The socket is marked as nonblocking and the receive operation would block.",
-			1
-		);
-		return;
-	case WSAEMSGSIZE:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x47,
-			"WSAEMSGSIZE: The message was too large to fit into the specified buffer and was truncated.",
-			1
-		);
-		return;
-	case WSAEINVAL:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x49,
-			"WSAEINVAL: The socket has not been bound with bind, or an unknown flag was "
-			"specified, or MSG_OOB was specified for a socket with SO_OOBINLINE enabled or "
-			"(for byte stream sockets only) len was zero or negative.",
-			1
-		);
-		return;
-	case WSAECONNABORTED:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x4b,
-			"WSAECONNABORTED: The virtual circuit was terminated due to a time-out or other "
-			"failure. The application should close the socket as it is no longer usable.",
-			1
-		);
-		return;
-	case WSAETIMEDOUT:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x4d,
-			"WSAETIMEDOUT: The connection has been dropped because of a network failure or "
-			"because the peer system failed to respond.",
-			1
-		);
-		return;
-	case WSAECONNRESET:
-		LogMessageInternal(
-			"D:\\develop\\units\\net\\net.c",
-			0x4f,
-			"WSAECONNRESET: The virtual circuit was reset by the remote side executing a "
-			"hard or abortive close. The application should close the socket as it is no "
-			"longer usable. On a UPD-datagram socket this error would indicate that a "
-			"previous send operation resulted in an ICMP >Port Unreachable< message.",
-			1
-		);
-		return;
-	default:
-		sprintf(errorMessage, "Unknown winsock error %u!!!", errorCode);
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x51, errorMessage, 1);
-		return;
-	}
-}
-#endif
 
 #if defined(REBREW_SERVER)
 #if defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -715,6 +583,362 @@ int nt_Send(void)
 		nt_CountCmd(nt_SendCmd, nt_SendDone, 0);
 		nt_SendCmd = 0;
 		nt_SendDone = 0;
+	}
+	return 0;
+}
+
+#else
+
+#pragma intrinsic(memcpy, memset)
+
+NT_CONNECTION nt_Connection;
+
+/* A command starts with its type byte and its total length (unaligned word at offset 1). */
+#define NT_CMD_LEN(cmd) (*(unsigned short*) ((cmd) + 1))
+#define NT_CMD_HEADER 3
+
+/* ADDRESS: GOLDDETL 0x0041dad0 */
+/* ADDRESS: GOLDDE 0x004247e0 */
+void nt_ResetPacketStats(void)
+{
+	memset(nt_PacketStats, 0, sizeof(nt_PacketStats));
+	nt_ReceivedPacketCount = 0;
+	nt_ReceivedBytes = 0;
+	nt_SentPacketCount = 0;
+	nt_SentBytes = 0;
+}
+
+/* ADDRESS: GOLDDETL 0x0041db00 */
+/* ADDRESS: GOLDDE 0x00424810 */
+void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived)
+{
+	int packet_count_column;
+
+	if (packetData != 0 && packetLength > *packetData && *packetData < 0x6a) {
+		packet_count_column = wasReceived ? 0 : 2;
+		nt_PacketStats[*packetData][packet_count_column]++;
+		nt_PacketStats[*packetData][packet_count_column + 1] += packetLength;
+	}
+}
+
+/* Formats the totals and each command type's share; the text is not printed. */
+/* ADDRESS: GOLDTL 0x00420bf0 */
+/* ADDRESS: GOLDDETL 0x0041db50 */
+/* ADDRESS: GOLDDE 0x00424860 */
+void nt_FormatPacketStats(void)
+{
+	unsigned int packetType;
+	char statsLine[256];
+
+	sprintf(
+		statsLine,
+		"Recv: %u Packets w/ %u bytes, Send: %u Packets w/ %u bytes",
+		nt_ReceivedPacketCount,
+		nt_ReceivedBytes,
+		nt_SentPacketCount,
+		nt_SentBytes
+	);
+	for (packetType = 0; packetType < 0x6a; packetType++) {
+		sprintf(
+			statsLine,
+			"%u. Recv: %u Packets (%02f%%) w/ %u bytes (%02f%%), Send: %u Packets (%02f%%) w/ %u bytes (%02f%%)",
+			packetType,
+			nt_PacketStats[packetType][0],
+			((double) nt_PacketStats[packetType][0] * 100.0) / nt_ReceivedPacketCount,
+			nt_PacketStats[packetType][1],
+			((double) nt_PacketStats[packetType][1] * 100.0) / nt_ReceivedBytes,
+			nt_PacketStats[packetType][2],
+			((double) nt_PacketStats[packetType][2] * 100.0) / nt_SentPacketCount,
+			nt_PacketStats[packetType][3],
+			((double) nt_PacketStats[packetType][3] * 100.0) / nt_SentBytes
+		);
+	}
+}
+
+#if !defined(REBREW_GOLD)
+/* The local host's address as dotted text, resolved once. */
+/* ADDRESS: GOLDTL 0x00420d20 */
+char* nt_GetLocalIp(void)
+{
+	char host[512];
+	WSADATA wsa;
+	struct hostent* h;
+	struct in_addr addr;
+
+	if (!nt_LocalIpString[0]) {
+		if (!nt_WsaInitialized) {
+			WSAStartup(2, &wsa);
+		}
+		if (!gethostname(host, sizeof(host)) && (h = gethostbyname(host)) != 0) {
+			addr = *(struct in_addr*) h->h_addr_list[0];
+			strcpy(nt_LocalIpString, inet_ntoa(addr));
+		}
+		if (!nt_WsaInitialized) {
+			WSACleanup();
+		}
+	}
+	return nt_LocalIpString;
+}
+#endif
+
+/* Opens a non-blocking TCP connection to host:port, waiting up to 16
+ * half-second select rounds; returns the socket or -1. */
+/* ADDRESS: GOLDTL 0x00420db0 */
+/* ADDRESS: GOLDDETL 0x0041dc80 */
+/* ADDRESS: GOLD 0x00424990 */
+/* ADDRESS: GOLDDE 0x00424990 */
+int nt_ConnectTcp(char* host, int port)
+{
+	WSADATA startup_data;
+	fd_set writable_set;
+	char option_log_buffer[0x80];
+	struct sockaddr_in server_address;
+	struct timeval poll_timeout;
+	struct hostent* host_entry;
+	int option_length;
+	int option_value;
+	SOCKET socket_handle;
+	int select_poll_count;
+	int select_result;
+	int(__stdcall * get_last_error)(void);
+
+	nt_ResetPacketStats();
+	socket_handle = INVALID_SOCKET;
+	nt_ClientSocket = socket_handle;
+	nt_RecvBuffer = 0;
+	nt_SendBuffer = 0;
+	nt_RecvOffset = 0;
+	nt_SendOffset = 0;
+	nt_ConnectionClosed = 0;
+	if (host == 0) {
+		return socket_handle;
+	}
+	WSAStartup(2, &startup_data);
+	nt_WsaInitialized = 1;
+	socket_handle = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+	if (socket_handle == INVALID_SOCKET) {
+		goto cleanup;
+	}
+	option_value = 1;
+	if (setsockopt(socket_handle, SOL_SOCKET, SO_REUSEADDR, (char*) &option_value, 4) == SOCKET_ERROR) {
+		goto fail;
+	}
+	option_value = 1;
+	if (setsockopt(socket_handle, SOL_SOCKET, SO_DONTLINGER, (char*) &option_value, 4) == SOCKET_ERROR) {
+		goto fail;
+	}
+	option_value = 0x40000;
+	if (setsockopt(socket_handle, SOL_SOCKET, SO_RCVBUF, (char*) &option_value, 4) == SOCKET_ERROR) {
+		goto fail;
+	}
+	option_value = 0x20000;
+	if (setsockopt(socket_handle, SOL_SOCKET, SO_SNDBUF, (char*) &option_value, 4) == SOCKET_ERROR) {
+		goto fail;
+	}
+	option_value = 1;
+	if (ioctlsocket(socket_handle, FIONBIO, (unsigned long*) &option_value) == SOCKET_ERROR) {
+		goto fail;
+	}
+	server_address.sin_family = AF_INET;
+	server_address.sin_addr.s_addr = inet_addr(host);
+	if (server_address.sin_addr.s_addr == INADDR_NONE) {
+		host_entry = gethostbyname(host);
+		if (host_entry == 0) {
+			goto fail;
+		}
+		server_address.sin_addr.s_addr = *(unsigned long*) host_entry->h_addr_list[0];
+	}
+	server_address.sin_port = htons((unsigned short) port);
+	if (connect(socket_handle, (struct sockaddr*) &server_address, 16) != 0) {
+		get_last_error = WSAGetLastError;
+		if (get_last_error() != WSAEWOULDBLOCK) {
+			nt_LogWinsockError(get_last_error());
+			goto fail;
+		}
+	}
+	select_poll_count = 0;
+	poll_timeout.tv_sec = 0;
+	poll_timeout.tv_usec = 500000;
+poll:
+	writable_set.fd_array[0] = socket_handle;
+	writable_set.fd_count = 1;
+	select_result = select(1, 0, &writable_set, 0, &poll_timeout);
+	if (select_result == SOCKET_ERROR) {
+		goto report;
+	}
+	if (select_result == 0) {
+		select_poll_count++;
+		if (select_poll_count < 16) {
+			goto poll;
+		}
+		goto report;
+	}
+	option_length = 4;
+	if (getsockopt(socket_handle, SOL_SOCKET, SO_SNDBUF, (char*) &option_value, &option_length) != SOCKET_ERROR) {
+		sprintf(option_log_buffer, "getsockopt SO_SNDBUF: %d", option_value);
+	}
+	option_length = 4;
+	if (getsockopt(socket_handle, SOL_SOCKET, SO_RCVBUF, (char*) &option_value, &option_length) != SOCKET_ERROR) {
+		sprintf(option_log_buffer, "getsockopt SO_RCVBUF: %d", option_value);
+	}
+	nt_ClientSocket = socket_handle;
+	return socket_handle;
+report:
+	nt_LogWinsockError(WSAGetLastError());
+fail:
+	shutdown(socket_handle, 2);
+	closesocket(socket_handle);
+cleanup:
+	nt_WsaInitialized = 0;
+	WSACleanup();
+	return -1;
+}
+
+/* ADDRESS: GOLD 0x00424c30 */
+/* ADDRESS: GOLDTL 0x00421050 */
+/* ADDRESS: GOLDDETL 0x0041df20 */
+/* ADDRESS: GOLDDE 0x00424c30 */
+void nt_CloseClientConnection(void)
+{
+	if (nt_ClientSocket != -1) {
+		shutdown(nt_ClientSocket, 2);
+		closesocket(nt_ClientSocket);
+		nt_ClientSocket = -1;
+		nt_ConnectionClosed = 1;
+	}
+	WSACleanup();
+	nt_WsaInitialized = 0;
+}
+
+/* Reads the pending command into nt_RecvBuffer, header first. Returns 1 when the connection is gone, else 0. */
+/* ADDRESS: GOLDTL 0x004210a0 */
+/* ADDRESS: GOLD 0x00424c80 */
+/* ADDRESS: GOLDDETL 0x0041df70 */
+/* ADDRESS: GOLDDE 0x00424c80 */
+int nt_Recv(void)
+{
+	int(__stdcall * receiveBytes)(SOCKET, char*, int, int);
+	char sequenceMessage[256];
+	int receivedCount;
+	int err;
+	char* packet;
+
+	if (nt_ClientSocket == -1) {
+		goto ret_one;
+	}
+	if (nt_RecvBuffer == 0) {
+		return 0;
+	}
+	receiveBytes = recv;
+	if (nt_RecvOffset < NT_CMD_HEADER) {
+		receivedCount = receiveBytes(nt_ClientSocket, nt_RecvBuffer + nt_RecvOffset, NT_CMD_HEADER - nt_RecvOffset, 0);
+		if (receivedCount == 0) {
+			goto fail;
+		}
+		if (receivedCount == SOCKET_ERROR) {
+			goto got_error;
+		}
+		nt_ReceivedBytes += receivedCount;
+		nt_RecvOffset = nt_RecvOffset + receivedCount;
+		if (nt_RecvOffset < NT_CMD_HEADER) {
+			return 0;
+		}
+	}
+	receivedCount =
+		receiveBytes(nt_ClientSocket, nt_RecvBuffer + nt_RecvOffset, NT_CMD_LEN(nt_RecvBuffer) - nt_RecvOffset, 0);
+	if (receivedCount == 0) {
+		nt_CloseClientConnection();
+		return 1;
+	}
+	if (receivedCount == SOCKET_ERROR) {
+	got_error:
+		err = WSAGetLastError();
+		if (err == WSAEWOULDBLOCK) {
+			return 0;
+		}
+		nt_LogWinsockError(err);
+	fail:
+		nt_CloseClientConnection();
+	ret_one:
+		return 1;
+	}
+	nt_ReceivedBytes += receivedCount;
+	nt_RecvOffset = nt_RecvOffset + receivedCount;
+	packet = nt_RecvBuffer;
+	if (nt_RecvOffset != NT_CMD_LEN(packet)) {
+		return 0;
+	}
+	if (*(int*) (packet + 4) != -1) {
+		if (*(int*) (packet + 8) != nt_LastRecvSequence + 1) {
+			if (*(int*) (packet + 8) == cm_LastSyncCount) {
+				sprintf(
+					sequenceMessage,
+					"nt_Recv(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is "
+					"%li",
+					*(int*) (nt_RecvBuffer + 8),
+					cm_LastSyncCount
+				);
+				goto purge;
+			}
+			if (*nt_RecvBuffer == ' ' && nt_RecvBuffer[0x10] == 0x0e) {
+				sprintf(
+					sequenceMessage,
+					"nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li",
+					*(int*) (nt_RecvBuffer + 8),
+					nt_LastRecvSequence
+				);
+				goto purge;
+			}
+			sprintf(
+				sequenceMessage,
+				"nt_Recv(): Lost a Command, cmd->Count is %li, nt_LastRequCount is %li",
+				*(int*) (nt_RecvBuffer + 8),
+				nt_LastRecvSequence
+			);
+			nt_LastRecvSequence = *(int*) (nt_RecvBuffer + 8);
+		}
+		else {
+			nt_LastRecvSequence = *(int*) (packet + 8);
+		}
+	}
+purge:
+	nt_RecordPacketStats((unsigned char*) nt_RecvBuffer, nt_RecvOffset, 1);
+	nt_RecvBuffer = 0;
+	nt_RecvOffset = 0;
+	return 0;
+}
+
+/* Sends the rest of nt_SendBuffer. Returns 1 when the connection is gone, else 0. */
+/* ADDRESS: GOLDDETL 0x0041e160 */
+/* ADDRESS: GOLDDE 0x00424e70 */
+int nt_FlushSend(void)
+{
+	int bytes_sent;
+	int socket_error;
+
+	if (nt_ClientSocket == -1) {
+		return 1;
+	}
+	if (nt_SendBuffer == 0) {
+		return 0;
+	}
+	bytes_sent =
+		send(nt_ClientSocket, (char*) nt_SendBuffer + nt_SendOffset, NT_CMD_LEN(nt_SendBuffer) - nt_SendOffset, 0);
+	if (bytes_sent == SOCKET_ERROR) {
+		socket_error = WSAGetLastError();
+		if (socket_error == WSAEWOULDBLOCK) {
+			return 0;
+		}
+		nt_LogWinsockError(socket_error);
+		nt_CloseClientConnection();
+		return 1;
+	}
+	nt_SendOffset += bytes_sent;
+	nt_SentBytes += bytes_sent;
+	if (nt_SendOffset == NT_CMD_LEN(nt_SendBuffer)) {
+		nt_RecordPacketStats(nt_SendBuffer, nt_SendOffset, 0);
+		nt_SendBuffer = 0;
+		nt_SendOffset = 0;
 	}
 	return 0;
 }
