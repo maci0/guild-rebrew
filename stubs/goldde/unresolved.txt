@@ -80,7 +80,6 @@ d3_WriteSceneFile.c.obj : error LNK2001: unresolved external symbol _d3_CurrentF
 command.c.obj : error LNK2001: unresolved external symbol _gm_RandomSeed
 d2_mission_dialogs.c.obj : error LNK2001: unresolved external symbol _gm_SelectedMissionIndex
 d2_WaitHistoryMissionDialog.c.obj : error LNK2001: unresolved external symbol _gm_ActiveMissionEntityId
-d2_StartSinglePlayerChooseCity.c.obj : error LNK2001: unresolved external symbol _gm_PlayerCount
 command.c.obj : error LNK2001: unresolved external symbol _hst_DueHistoryScrollActive
 command.c.obj : error LNK2001: unresolved external symbol _gm_SyncGameTime
 command.c.obj : error LNK2001: unresolved external symbol _ai_SysMessageRoundFlag
