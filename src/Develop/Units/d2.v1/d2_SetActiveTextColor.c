@@ -1,35 +1,33 @@
-#ifdef REBREW_GOLD
-/* d2_SetActiveTextColor -- r=d2_PackColorForPixelFormat(a,b,c); [0xf8a638] = (r<<16)|r. */
-
-extern unsigned int shp_FillColor32;
-
-int d2_PackColorForPixelFormat(int, int, int);
-
-/* ADDRESS: GOLDDE 0x0047ca10 */
-void d2_SetActiveTextColor(int a, int b, int c)
-{
-	int r;
-	r = d2_PackColorForPixelFormat(a, b, c);
-	shp_FillColor32 = (r << 0x10) | r;
-}
-#else
+/* clang-format off */
 #include "Develop/Units/d2.v1/rgb.h"
+/* clang-format on */
 
+/* The text color as a pair of 16-bit pixels; T&L keeps the components too. */
+#ifdef REBREW_GOLD
+typedef int COLOR_COMPONENT;
+#define TEXT_COLOR shp_FillColor32
+extern unsigned int shp_FillColor32;
+#else
+typedef unsigned char COLOR_COMPONENT;
+#define TEXT_COLOR d2_ActiveTextColorPacked16
 extern int d2_ActiveTextColorPacked16;
 extern RGB_COLOR d2_ActiveTextColorRgb;
+#endif
 
-int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+int d2_PackColorForPixelFormat(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT b);
 
 /* ADDRESS: GOLDTL 0x00479e00 */
 /* ADDRESS: GOLDDETL 0x004692b0 */
-void d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b)
+/* ADDRESS: GOLDDE 0x0047ca10 */
+void d2_SetActiveTextColor(COLOR_COMPONENT r, COLOR_COMPONENT g, COLOR_COMPONENT b)
 {
 	int packed_color;
 
 	packed_color = d2_PackColorForPixelFormat(r, g, b);
-	d2_ActiveTextColorPacked16 = (packed_color << 16) | packed_color;
+	TEXT_COLOR = (packed_color << 16) | packed_color;
+#ifndef REBREW_GOLD
 	d2_ActiveTextColorRgb.r = r;
 	d2_ActiveTextColorRgb.g = g;
 	d2_ActiveTextColorRgb.b = b;
-}
 #endif
+}

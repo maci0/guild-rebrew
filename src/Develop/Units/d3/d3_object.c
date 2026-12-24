@@ -8,8 +8,6 @@ extern char d3_ClipVertices[];
 extern unsigned int d3_ClipInputCount;
 extern unsigned int d3_ClipOutputCount;
 
-#ifdef REBREW_GOLD
-#else
 typedef struct D3_RELEASE_COL {
 	unsigned char a;
 	unsigned char b;
@@ -26,6 +24,24 @@ typedef void (*D3_MODEL_RELEASE_FN)(char*);
 
 void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 void d3_ReleaseObjectResources(char*);
+
+/* Offsets in the drawing data of an object part and in its mesh. */
+#ifdef REBREW_GOLD
+#define PART_MESH 0x10
+#define PART_TEXTURES 0x14
+#define PART_MATERIAL 0x18
+#define PART_ANIMS 0x84
+#define PART_ALPHA 0x190
+#define MESH_TEXTURE_COUNT 0x1e0
+#define MESH_RELEASE 0x1e8
+#else
+#define PART_MESH 0x318
+#define PART_TEXTURES 0x31c
+#define PART_MATERIAL 0x320
+#define PART_ANIMS 0x390
+#define PART_ALPHA 0x49c
+#define MESH_TEXTURE_COUNT 0x1e4
+#define MESH_RELEASE 0x1ec
 #endif
 
 #ifdef REBREW_GOLD
@@ -181,106 +197,60 @@ void d3_RemoveObjectFromList(D3_OBJECT* object)
 	object->flags0 &= ~2;
 }
 
-#ifndef REBREW_GOLD
+/* ADDRESS: GOLD 0x0043cc90 */
 /* ADDRESS: GOLDTL 0x00439c90 */
 /* ADDRESS: GOLDDETL 0x00432ba0 */
-void d3_ReleaseObjectResources(char* o)
-{
-	D3_RELEASE_COL col;
-	int i;
-	D3_RELEASE_SLOT* slots;
-
-	if (*(unsigned char*) (o + 0x49c) < 0xff || (o[0x49e] & 1) != 0) {
-		*(int*) &col = 0;
-		col.c = 0;
-		col.a = 0xff;
-		d3_ChangeObjectTransparency(*(int*) (o + 0x320), o, col);
-	}
-	*(int*) (o + 0x310) = 0;
-	*(int*) (o + 0x314) = 0;
-	if (*(int**) (o + 0x31c) != 0) {
-		if (*(char**) (o + 0x318) != 0) {
-			for (i = 0; i < *(int*) (*(char**) (o + 0x318) + 0x1e4); i++) {
-				if ((*(int**) (o + 0x31c))[i] != 0) {
-					d3_ReleaseTexture((*(int**) (o + 0x31c))[i]);
-				}
-			}
-		}
-		m_FreeTracked(*(int**) (o + 0x31c));
-		*(int**) (o + 0x31c) = 0;
-	}
-	if (*(char**) (o + 0x318) != 0) {
-		(*(D3_MODEL_RELEASE_FN*) (*(char**) (o + 0x318) + 0x1ec))(*(char**) (o + 0x318));
-		*(char**) (o + 0x318) = 0;
-	}
-	slots = (D3_RELEASE_SLOT*) (o + 0x390);
-	for (i = 0; i < 3; i++) {
-		if (slots[i].name != 0) {
-			d3_ReleaseAnim(slots[i].name, 0);
-			slots[i].name = 0;
-		}
-	}
-}
-#else
-#include "Develop/Units/d3/d3_animation.h"
-
-#include <string.h>
-
-typedef struct GOLD_RESET_COLOR {
-	unsigned char a, b, c, d;
-} GOLD_RESET_COLOR;
-void d3_ChangeObjectTransparency(void*, void*, GOLD_RESET_COLOR);
-
-/* ADDRESS: GOLD 0x0043cc90 */
 /* ADDRESS: GOLDDE 0x0043cc90 */
-void d3_ReleaseObjectResources(char* record)
+void d3_ReleaseObjectResources(char* part)
 {
-	char* model;
-	char** object;
+	D3_RELEASE_COL color;
+	D3_RELEASE_SLOT* anims;
 	int i;
 
-	if ((unsigned char) record[0x190] < 0xff || (record[0x192] & 1)) {
-		GOLD_RESET_COLOR color;
-		memset(&color, 0, sizeof(color));
+	if (*(unsigned char*) (part + PART_ALPHA) < 0xff || (part[PART_ALPHA + 2] & 1) != 0) {
+		*(int*) &color = 0;
 		color.c = 0;
 		color.a = 0xff;
-		d3_ChangeObjectTransparency(*(void**) (record + 0x18), record, color);
+		d3_ChangeObjectTransparency(*(int*) (part + PART_MATERIAL), part, color);
 	}
-	if (*(int*) (record + 8) > 0 && *(void**) record != 0) {
-		m_FreeTracked(*(void**) record);
-		*(void**) record = 0;
-		*(int*) (record + 8) = 0;
+#ifdef REBREW_GOLD
+	if (*(int*) (part + 8) > 0 && *(void**) part != 0) {
+		m_FreeTracked(*(void**) part);
+		*(void**) part = 0;
+		*(int*) (part + 8) = 0;
 	}
-	if (*(int*) (record + 0xc) > 0 && *(void**) (record + 4) != 0) {
-		m_FreeTracked(*(void**) (record + 4));
-		*(void**) (record + 4) = 0;
-		*(int*) (record + 0xc) = 0;
+	if (*(int*) (part + 0xc) > 0 && *(void**) (part + 4) != 0) {
+		m_FreeTracked(*(void**) (part + 4));
+		*(void**) (part + 4) = 0;
+		*(int*) (part + 0xc) = 0;
 	}
-	if (*(void**) (record + 0x14) != 0) {
-		if (*(char**) (record + 0x10) != 0) {
-			for (i = 0; i < *(int*) (*(char**) (record + 0x10) + 0x1e0); i++) {
-				if ((*(void***) (record + 0x14))[i] != 0) {
-					d3_ReleaseTexture((*(void***) (record + 0x14))[i]);
+#else
+	*(int*) (part + 0x310) = 0;
+	*(int*) (part + 0x314) = 0;
+#endif
+	if (*(int**) (part + PART_TEXTURES) != 0) {
+		if (*(char**) (part + PART_MESH) != 0) {
+			for (i = 0; i < *(int*) (*(char**) (part + PART_MESH) + MESH_TEXTURE_COUNT); i++) {
+				if ((*(int**) (part + PART_TEXTURES))[i] != 0) {
+					d3_ReleaseTexture((*(int**) (part + PART_TEXTURES))[i]);
 				}
 			}
 		}
-		m_FreeTracked(*(void**) (record + 0x14));
-		*(void**) (record + 0x14) = 0;
+		m_FreeTracked(*(int**) (part + PART_TEXTURES));
+		*(int**) (part + PART_TEXTURES) = 0;
 	}
-	model = *(char**) (record + 0x10);
-	if (model != 0) {
-		(*(void (**)(char*))(model + 0x1e8))(model);
-		*(void**) (record + 0x10) = 0;
+	if (*(char**) (part + PART_MESH) != 0) {
+		(*(D3_MODEL_RELEASE_FN*) (*(char**) (part + PART_MESH) + MESH_RELEASE))(*(char**) (part + PART_MESH));
+		*(char**) (part + PART_MESH) = 0;
 	}
-	object = (char**) (record + 0x84);
-	for (i = 3; i != 0; i--, object = (char**) ((char*) object + 0x7c)) {
-		if (*object != 0) {
-			d3_ReleaseAnim(*object, 0);
-			*object = 0;
+	anims = (D3_RELEASE_SLOT*) (part + PART_ANIMS);
+	for (i = 0; i < 3; i++) {
+		if (anims[i].name != 0) {
+			d3_ReleaseAnim(anims[i].name, 0);
+			anims[i].name = 0;
 		}
 	}
 }
-#endif
 
 /* Inferred name and placement; native draw-part providers remain separate. */
 /* ADDRESS: GOLDDETL 0x00432c90 */
