@@ -9,6 +9,10 @@
 
 extern void d3_VisitSceneObjects(int, int, int, void*, void*);
 extern int d3_CollectObjectScreenCorners(int, int*);
+#if defined(REBREW_GOLD)
+int d3_CollectPolyScreenCorners(int, int*);
+#define d3_CollectObjectScreenCorners d3_CollectPolyScreenCorners
+#endif
 
 typedef struct {
 	int x;

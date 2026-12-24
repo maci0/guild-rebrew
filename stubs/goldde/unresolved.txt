@@ -526,6 +526,7 @@ cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_ClockDea
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_CurrentTick
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_DuelTurnPhase
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _s_68d580
+cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _cut_ArenaResetBuffer
 cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _cut_CombatDamageScale
 cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _cut_BattleArenaScale
 cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _cut_BootMarkerModel

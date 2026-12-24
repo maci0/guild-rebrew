@@ -632,9 +632,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 #if defined(REBREW_GOLDDETL)
 /* German operands paired with the native TL body; raw ones have no GOLDDETL
  * owner yet. */
-#define d2_CurrentFont (*(int*) 0x627b80)
 #define d2_DefaultFont d2_DefaultFontId
-#define d2_MouseX (*(int*) 0xfb66e0)
 #define str_67d43c "%i%%"
 #define str_67d444 ((char*) "%i")
 #endif
@@ -1074,9 +1072,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 #if defined(REBREW_GOLDDETL)
 #undef d2_Controls
 #undef d2_CurrentElementId
-#undef d2_CurrentFont
 #undef d2_DefaultFont
-#undef d2_MouseX
 #undef str_67d43c
 #undef str_67d444
 #endif

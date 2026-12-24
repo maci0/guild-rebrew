@@ -7,7 +7,7 @@ extern float gm_CannonShotDirectionZ;
 extern float flt_50_0;
 extern float flt_neg_3_0;
 extern float flt_neg_5_0;
-extern float flt_7874_0;
+static const float flt_7874_0 = 7874.0f;
 
 int d3_SpawnPhysicsParticle(char* o, float* pos, float* dir, float speed, float b, float a);
 int gm_SendCannonVolleys(

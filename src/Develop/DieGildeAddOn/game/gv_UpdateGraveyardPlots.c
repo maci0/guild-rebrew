@@ -11,10 +11,10 @@
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 extern int gm_PowerOfTwoMasks[];
-extern float flt_1;
-extern float flt_0_5;
-extern float flt_inv_255;
-extern float flt_0_66;
+static const float flt_1 = 1.0f;
+static const float flt_0_5 = 0.5f;
+static const float flt_inv_255 = 0.003921569f;
+static const float flt_0_66 = 0.66f;
 extern float flt_0_44;
 extern const float gv_GravePlotProgressDecayByType[4];
 

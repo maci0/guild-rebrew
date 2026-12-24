@@ -5,7 +5,7 @@ extern float g_fc2980[4];
 extern float g_fc2970[4];
 #define D3_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D3_MIN(a, b) ((a) < (b) ? (a) : (b))
-void __stdcall fcn_005ebbb9(float*, float*);
+float* __stdcall D3DXMatrixTranspose(float* matrix, const float* camera);
 #if defined(REBREW_GOLD)
 /* clang-format off */
 #include <math.h>
@@ -146,7 +146,7 @@ void d3_RebuildSkyDomeMesh(unsigned char* p)
 	*(float*) (p + 0x14) = (float) fmod(d3_SignedPlanarAngle(d3_UnitAxisVectors, v), 6.2831854820251465);
 	*(unsigned int*) (p + 0xc) = 0x30;
 
-	fcn_005ebbb9(m, (float*) (d3_ActiveCamera + 0x18c));
+	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 
 	corners[0][0] = d3_FrustumCornerRays[12] * m[0] + d3_FrustumCornerRays[13] * m[4] + d3_FrustumCornerRays[14] * m[8];
 	corners[0][1] = d3_FrustumCornerRays[12] * m[1] + d3_FrustumCornerRays[13] * m[5] + d3_FrustumCornerRays[14] * m[9];

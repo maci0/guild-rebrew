@@ -9,7 +9,7 @@
 #define d3_ViewportTop (*(int*) ((char*) d3_ViewportRect + 0x4))
 #define d3_ViewportRight (*(int*) ((char*) d3_ViewportRect + 0x8))
 #define d3_ViewportBottom (*(int*) ((char*) d3_ViewportRect + 0xc))
-extern float flt_1;
+static const float flt_1 = 1.0f;
 #define flt_1_0 flt_1
 #endif
 

@@ -87,7 +87,7 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 #if defined(REBREW_GOLD)
 #endif
 #if defined(REBREW_GOLD)
-extern double dbl_1e_6;
+static const double dbl_1e_6 = 1e-6;
 #endif
 
 /* ADDRESS: GOLDTL 0x00466550 */

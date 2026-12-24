@@ -26,7 +26,7 @@ extern char* io_DirectivePrefixB[];
 extern char* io_DirectivePrefixU[];
 extern char* io_DirectivePrefixE[];
 extern char* g_14a5450[];
-extern char* d2_ObjektNameTable[];
+extern char gm_TownTable[];
 extern int crt_MbCurMax;
 extern int crt_CtypeTablePtr;
 extern int txt_EntryCount;
@@ -45,18 +45,19 @@ int ReportMessage(char*);
 int gm_RandomMod(unsigned short);
 int sprintf(char*, const char*, ...);
 
+#define d2_ObjektNameTable ((char**) ((char*) txt_TextEntries + 0x26a0))
+
 /* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
 #if defined(REBREW_GOLDDETL)
 #define io_DirectivePrefixB ((char**) ((char*) txt_TextEntries + 0xe0))
 #define io_DirectivePrefixU ((char**) ((char*) txt_TextEntries + 0xec))
 #define io_DirectivePrefixE ((char**) ((char*) txt_TextEntries + 0xf8))
 #define g_14a5450 ((char**) ((char*) txt_TextEntries + 0x130))
-#define d2_ObjektNameTable ((char**) ((char*) txt_TextEntries + 0x26a0))
-#define IO_FORMAT_ENTITY_BASE 0x810154
+#define IO_FORMAT_ENTITY_BASE ((int) gm_TownTable + 0x54)
 #elif defined(REBREW_GOLD)
-#define IO_FORMAT_ENTITY_BASE 0x7e3f94
+#define IO_FORMAT_ENTITY_BASE ((int) gm_TownTable + 0x54)
 #else
-#define IO_FORMAT_ENTITY_BASE 0x8680b4
+#define IO_FORMAT_ENTITY_BASE ((int) gm_TownTable + 0x54)
 #endif
 
 #define NEXT_ARG(type) (*(type*) ((cursor += sizeof(type)) - sizeof(type)))
@@ -641,6 +642,7 @@ done:
 
 #undef BEFORE
 #undef NEXT_ARG
+#undef d2_ObjektNameTable
 #undef IO_FORMAT_ENTITY_BASE
 #if defined(REBREW_GOLDDETL)
 #undef txt_EntryVariantKinds
@@ -648,6 +650,5 @@ done:
 #undef io_DirectivePrefixU
 #undef io_DirectivePrefixE
 #undef g_14a5450
-#undef d2_ObjektNameTable
 #undef gm_ActiveTownIndex
 #endif

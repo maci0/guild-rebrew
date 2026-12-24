@@ -19,8 +19,6 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #endif
 extern char str_empty[];
-extern char str_locations_geldleihe_Wechsel[];
-extern char str_kredit[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* txt_TextEntries[];
@@ -85,9 +83,9 @@ char* itoa(int, char*, int);
 #define EXCH_FRAME d2_DrawPanelFrame
 #define EXCH_VISIBLE d2_SetSlotVisibility
 #define EXCH_CLEAR d2_ClearSelectedControl
-#define EXCH_FORM str_locations_geldleihe_Wechsel
+#define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define EXCH_EMPTY str_empty
-#define EXCH_LOG str_kredit
+#define EXCH_LOG "kredit"
 #define EXCH_REGIONS ADDR_8680B4
 #define EXCH_PLAYER_ID (*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
 #define EXCH_PLAYER_LIST (*(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18))

@@ -5,6 +5,9 @@ typedef unsigned char u8;
 extern int d3_DebugSelectedNode;
 extern int d3_DebugLightAxisMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+static const float DebugScaleBias = 1.0f;
+static const float DebugScaleMax = 3.0f;
+static const float DebugScaleStep = 30.0f;
 extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
 extern char io_ShiftKeyDown;
@@ -144,9 +147,14 @@ char d3_HandleDebugObjectInput(void)
 			d3_DebugObjLastMouseY = io_ActiveCursorY; /* R */
 			fx = (float) dx / (float) (unsigned int) d3_ScreenWidth;
 			fy = (float) dy / (float) (unsigned int) d3_ScreenHeight;
-			scale_x = DEBUG_INPUT_MIN(flt_3_0, (fabs(dx) + flt_1_0) * flt_30_0 / (float) (unsigned int) d3_ScreenWidth);
-			scale_y =
-				DEBUG_INPUT_MIN(flt_3_0, (fabs(dy) + flt_1_0) * flt_30_0 / (float) (unsigned int) d3_ScreenHeight);
+			scale_x = DEBUG_INPUT_MIN(
+				DebugScaleMax,
+				(fabs(dx) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) d3_ScreenWidth
+			);
+			scale_y = DEBUG_INPUT_MIN(
+				DebugScaleMax,
+				(fabs(dy) + DebugScaleBias) * DebugScaleStep / (float) (unsigned int) d3_ScreenHeight
+			);
 			r = scale_x * fx * 256.0f;
 			f04 = scale_y * fy * -256.0f;
 		}

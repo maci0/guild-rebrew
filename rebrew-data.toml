@@ -187725,3 +187725,27 @@ updated_at = "2026-12-24T02:43:17+00:00"
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T02:43:25+00:00"
+
+["GOLD.0x00934980"]
+type = "int[1024]"
+name = "cut_ArenaResetBuffer"
+size = 4096
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T07:35:49+00:00"
+
+["GOLDDE.0x00934980"]
+type = "int[1024]"
+name = "cut_ArenaResetBuffer"
+size = 4096
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T07:35:52+00:00"
+
+["GOLDDETL.0x00960b40"]
+type = "int[1024]"
+name = "cut_ArenaResetBuffer"
+size = 4096
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T07:35:55+00:00"

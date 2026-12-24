@@ -1,6 +1,11 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+extern char d3snd_AmbientSampleNames[6][25];
+extern char d3snd_AmbientVoiceNameA[52];
+extern char d3snd_AmbientVoiceNameB[52];
+extern float d3snd_AmbientRanges[6];
+extern int d3snd_AmbientVolumes[7];
 
 /* Water-flow sound marker ring. Samples world points around the camera,
  * projects them into the grid, and turns the covered water cells into the
@@ -59,7 +64,7 @@ extern int d3snd_AmbientVoiceSlotB;
 extern volatile unsigned int gm_GameTicks;
 extern int d3snd_AmbientLastUpdateTick;
 static const float flt_0_0005 = 0.0005f;
-extern float flt_63_0;
+static const float flt_63_0 = 63.0f;
 extern float d3_TwoPi;
 extern float d3_UnitAxisVectors[3];
 extern float flt_677688;
@@ -88,11 +93,10 @@ void d3snd_PlaySource(char* voice, int a2, int vol, int pan);
 #if defined(REBREW_GOLD)
 /* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
 static const float flt_1 = 1.0f;
-extern float g_5f38a8;
-#define flt_677688 g_5f38a8
-#define flt_677684 ((float*) 0x5f38a4)
-#define int_67769c ((int*) 0x5f38bc)
-#define str_6776b8 ((char*) 0x5f38d8)
+#define flt_677688 (*(float*) ((char*) d3snd_AmbientRanges + 0x4))
+#define flt_677684 ((float*) d3snd_AmbientRanges)
+#define int_67769c ((int*) d3snd_AmbientVolumes)
+#define str_6776b8 ((char*) d3snd_AmbientSampleNames)
 #define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x19e0
 void d3_TransposeMatrix4x4(int* src, int* dst);
 #define D3DXMatrixTranspose(dst, src) d3_TransposeMatrix4x4((int*) (src), (int*) (dst))
@@ -106,14 +110,14 @@ int sb_PrepareVoice(int, char*);
 
 #if defined(REBREW_GOLD)
 /* Native Gold ambient slots, handles, sample names and direct callees. */
-#define D3_AMBIENT_SLOT_A 0x631148
-#define D3_AMBIENT_SLOT_B 0x63119c
+#define D3_AMBIENT_SLOT_A ((int) d3snd_AmbientVoiceNameA)
+#define D3_AMBIENT_SLOT_B ((int) d3snd_AmbientVoiceNameB)
 #elif defined(REBREW_GOLDDETL)
-#define D3_AMBIENT_SLOT_A 0x65f040
-#define D3_AMBIENT_SLOT_B 0x65f094
+#define D3_AMBIENT_SLOT_A ((int) d3snd_AmbientVoiceNameA)
+#define D3_AMBIENT_SLOT_B ((int) d3snd_AmbientVoiceNameB)
 #else
-#define D3_AMBIENT_SLOT_A 0x6b5d20
-#define D3_AMBIENT_SLOT_B 0x6b5d74
+#define D3_AMBIENT_SLOT_A ((int) d3snd_AmbientVoiceNameA)
+#define D3_AMBIENT_SLOT_B ((int) d3snd_AmbientVoiceNameB)
 #endif
 
 static const float d3snd_PanCenter = 1.0f;

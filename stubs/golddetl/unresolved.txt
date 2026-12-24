@@ -40,6 +40,7 @@ d3_CreateRain.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_UpdateBuildStageMeshes.c.obj : error LNK2001: unresolved external symbol _d3_SceneCellTree
 d3_UpdateSoundSourcePan.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_RootDir
+cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _cut_ArenaResetBuffer
 cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _d3_GroupsPath
 d2_ShowProductionDialog.c.obj : error LNK2001: unresolved external symbol _g_item_def_table
 cut_RunOfficeSessions.c.obj : error LNK2001: unresolved external symbol _cut_ParticipantSlots

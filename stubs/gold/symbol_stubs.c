@@ -8,7 +8,7 @@
 
 /* Stub bodies ignore their parameters; bcc would stop at its 100-warning limit. */
 #ifdef __BORLANDC__
-#pragma warn -par
+#pragma warn - par
 #endif
 
 /* Global variable stubs */
@@ -22,12 +22,10 @@ int cut_DuelTurnPhase = 0;
 int cut_ServerNextCutsceneId = 0;
 int g_146358c = 0;
 int g_1464fc0 = 0;
-char * g_14a5450[1] = {0};
+char* g_14a5450[1] = {0};
 int g_14ac5ec = 0;
-float g_5f38a8 = 0;
 int g_631064 = 0;
 unsigned char g_631221 = 0;
-char * g_76fa84 = 0;
 int g_92cac0 = 0;
 unsigned char g_city_records[1] = {0};
 double g_const_0_2 = 0;
@@ -55,9 +53,9 @@ unsigned int gm_MarketSeedDst = 0;
 unsigned int gm_MarketSeedSrc = 0;
 char gm_ObjektNr2MinimalHersteller[1] = {0};
 float gv_WorkerStatSeedStep = 0;
-char * io_DirectivePrefixB[1] = {0};
-char * io_DirectivePrefixE[1] = {0};
-char * io_DirectivePrefixU[1] = {0};
+char* io_DirectivePrefixB[1] = {0};
+char* io_DirectivePrefixE[1] = {0};
+char* io_DirectivePrefixU[1] = {0};
 char ls_SaveSessionState[1] = {0};
 int msx_SetNamedSampleFileFn = 0;
 int plt_NextDynamicMapEntryId = 0;
@@ -69,7 +67,6 @@ unsigned int srv_OverflowConnectionFlags = 0;
 /* String literal globals */
 char s_675504[1] = "";
 char s_67da58[1] = "";
-char s_6811b0[1] = "";
 char s_68b0d8[1] = "";
 char s_68b300[1] = "";
 char s_68d580[1] = "";
@@ -85,10 +82,6 @@ char s_6a2430[1] = "";
 char s_6a2490[1] = "";
 char s_6a2498[1] = "";
 char s_6a24a8[1] = "";
-char s_6a9a28[1] = "";
-char s_6a9a30[1] = "";
-char s_6a9a38[1] = "";
-char s_6a9a5c[1] = "";
 char s_Unknown_winsock_error_u[1] = "";
 char s_WSAECONNABORTED[1] = "";
 char s_WSAECONNRESET[1] = "";
@@ -116,7 +109,10 @@ int ch_MorphFrameValue = -1;
 
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
 
-void __cdecl io_ClearInputButtonFlags(unsigned char mask) { (void) mask; }
+void __cdecl io_ClearInputButtonFlags(unsigned char mask)
+{
+	(void) mask;
+}
 
 #include "Develop/Units/m_alloc/group_node.h"
 
@@ -166,11 +162,6 @@ int __cdecl d2_RunChooseMissionDialog(void)
 	return 0;
 }
 
-int __cdecl d3_CollectObjectScreenCorners(int a, int* b)
-{
-	return 0;
-}
-
 void __cdecl d3_SetExteriorLightingDefaults(void)
 {
 }
@@ -195,4 +186,3 @@ void __cdecl he_RunCourtship(char* e)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
-

@@ -42505,3 +42505,11 @@ The maintainer asked for a cleanup, a merge of every open branch and a minor rel
 - Verification: server.dll byte identical, 314 tests passed.
 - Decision owner: user (merge PR #64).
 - 2026-12-24. Status graphs refreshed by the pre-push hook after PR 64. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
+
+## 2026-12-24 Real names and values in the files of PR #64
+
+- Change: 15 files of PR #64 use variables, texts and constants again where the PR had native addresses, renamed duplicates (`GOLD_limit`, `g_76fa84`, `s_6a9a28`, `fcn_005ebbb9`) or external constants that the link filled with zero. `aemter.c` is `main`'s file plus the PR's `amt_ValidateOfficeApplication`. The PR's additions to `stubs/` are dropped; `cut_ArenaResetBuffer` has a row and a place in the three editions that lacked it.
+- Reason: call and data operands are masked in RELOC, so a relinked game would have computed with 0 for `flt_0_5` and 14 other constants, shown empty texts and written to fixed addresses. Both German clients did not link.
+- Evidence: each value was read from the original executables. `fcn_005ebbb9` is `D3DXMatrixTranspose`, the callee of `d3snd_UpdateAmbientSources` at the same address.
+- Verification: 842 rows of the 61 files measured before and after in every edition; none is lower. `d2_DrawValueGauge` and `d2_RunStammbaumDialog` rise to RELOC in GOLDDETL, `d3_LoadFloorPatchFromSpec` from 91.56 to 91.72 in GOLD and GOLDDE. All four clients link with no LNK2001, LNK2019 or LNK2005.
+- Decision owner: user (merge PRs cleanly, keep the better code).

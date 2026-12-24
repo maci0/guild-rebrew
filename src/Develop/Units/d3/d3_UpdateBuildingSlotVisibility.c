@@ -1,7 +1,7 @@
 #if defined(REBREW_GOLD)
 #include <string.h>
 
-extern char* g_76fa84;
+extern char* g_7f3b24;
 extern char* d3_ViewedBuildingRecord;
 extern char* lpObjektePROT;
 extern char* lpGebaeudePROT;
@@ -9,7 +9,6 @@ extern char* d2_InteriorBuilding;
 extern unsigned short gm_LocalPlayerSlot;
 extern char* d3_ActiveCamera;
 extern char d3_CurrentSeason;
-extern double g_5eb8e8;
 
 extern void* gm_QueryEntities(int list, int a, int b, ...);
 extern void* gm_NextEntityQueryMatch(void);
@@ -41,8 +40,8 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 	slot = 0;
 	id = *(unsigned int*) (record + 0x48) & 0xffffff;
 	k0 = record[0x4b];
-	if (g_76fa84 != 0) {
-		list = (char*) *(int*) (g_76fa84 + 0x14);
+	if (g_7f3b24 != 0) {
+		list = (char*) *(int*) (g_7f3b24 + 0x14);
 	}
 	else {
 		list = (char*) *(int*) (d3_ViewedBuildingRecord + 0x5d);
@@ -193,7 +192,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 					if (!d3_ComputeObjectBoundingSphere(record, d3_ActiveCamera, buf, &value)) {
 						break;
 					}
-					scaled = (value * g_5eb8e8);
+					scaled = (value * 1.5);
 					handle = evt_LoadGfxScript("Effekte/upgrade2.esc");
 					if (handle != 0) {
 						evt_CallScriptFunction(

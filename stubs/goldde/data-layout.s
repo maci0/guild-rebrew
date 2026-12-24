@@ -1695,6 +1695,7 @@ VAR _g_9b4908, 0x9304c8
 VAR _gm_SmallEntityTable, 0x930600
 VAR _g_9b4bc0, 0x930780
 VAR _g_9b4bc4, 0x930784
+VAR _cut_ArenaResetBuffer, 0x934980
 VAR _d3_CombatFlagObjects, 0x935980
 VAR _cut_BombThrowSlots, 0x935a00
 VAR _g_935a00, 0x935a00
