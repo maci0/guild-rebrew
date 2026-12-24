@@ -2,22 +2,19 @@
  * calls to 0x4321A0 (d3_StepAnimFrame), which MSVC 6 only emits when the
  * callee is defined in the same translation unit. The scene callback 0x432480
  * (Gold 0x432750) keeps edx across its call in the same way. The bodies live
- * in this file in ascending VA order. d3_CreateObjectAnimation compiles like
- * native only with its two native neighbours in front of it. */
+ * in this file in ascending VA order. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_anim.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_object_animation.h"
 
 void d3_CalculateAnimNormals(char* anim, char* mesh);
 int d3_CreateObjectMesh(char* e);
 void d3_UpdateObjectAnimPose(int obj);
 void d3_InvalidateSubTreeFlags(int node, int clearBit);
 void d3_FreeObjectAnimation(char* object);
-void d3_BuildAnimSplineTangents(int* state);
 
 /* ADDRESS: GOLD 0x004324e0 */
 /* ADDRESS: GOLDTL 0x004321a0 */
@@ -49,8 +46,6 @@ int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
 	}
 	return v + 1;
 }
-
-#include <math.h>
 
 /* Inferred names. One tracked point of a building frame. */
 typedef struct ANIM_TRACK {
@@ -850,101 +845,92 @@ void d3_FreeObjectAnimation(char* object)
 /* ADDRESS: GOLDTL 0x004337c0 */
 /* ADDRESS: GOLDDETL 0x0042cd80 */
 /* ADDRESS: GOLDDE 0x00433b50 */
-void d3_BuildAnimSplineTangents(int* state)
+void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 {
 	int i;
 	int j;
 
-	if (state == 0) {
+	if (walk == 0) {
 		return;
 	}
-	if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 4) == 0) {
+	if ((walk->options.layer & OPT_SPLINE) == 0) {
 		return;
 	}
-	if (*state <= 2) {
+	if (walk->count <= 2) {
 		i = 0;
-		if (*state > 0) {
-			for (; i < *state; i++) {
-				if ((((D3_OBJECT_ANIMATION*) state)->f_34 & 1) != 0 && i < *state - 1) {
+		if (walk->count > 0) {
+			for (; i < walk->count; i++) {
+				if ((OPT_STATUS(walk) & 1) != 0 && i < walk->count - 1) {
 					d3_WrapEulerAnglesPi(
-						(float*) (i * 0x58 + (char*) state[0x10] + 0x6c),
-						(float*) (i * 0x58 + (char*) state[0x10] + 0x14),
-						(float*) (i * 0x58 + (char*) state[0x10] + 0x6c),
-						(float*) (i * 0x58 + (char*) state[0x10] + 0x14)
+						walk->keys[i + 1].rotation,
+						walk->keys[i].rotation,
+						walk->keys[i + 1].rotation,
+						walk->keys[i].rotation
 					);
 				}
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x20) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x24) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x28) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x30) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x34) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x38) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x40) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x44) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x48) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x4c) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x50) = 0;
-				*(int*) (i * 0x58 + (char*) state[0x10] + 0x54) = 0;
+				walk->keys[i].position_in[0] = 0;
+				walk->keys[i].position_in[1] = 0;
+				walk->keys[i].position_in[2] = 0;
+				walk->keys[i].position_out[0] = 0;
+				walk->keys[i].position_out[1] = 0;
+				walk->keys[i].position_out[2] = 0;
+				walk->keys[i].rotation_in[0] = 0;
+				walk->keys[i].rotation_in[1] = 0;
+				walk->keys[i].rotation_in[2] = 0;
+				walk->keys[i].rotation_out[0] = 0;
+				walk->keys[i].rotation_out[1] = 0;
+				walk->keys[i].rotation_out[2] = 0;
 			}
 		}
 	}
 	else {
-		for (j = 0; j < *state; j++) {
-			if ((((D3_OBJECT_ANIMATION*) state)->f_34 & 1) != 0 && j < *state - 1) {
+		for (j = 0; j < walk->count; j++) {
+			if ((OPT_STATUS(walk) & 1) != 0 && j < walk->count - 1) {
 				d3_WrapEulerAnglesPi(
-					(float*) ((char*) state[0x10] + j * 0x58 + 0x6c),
-					(float*) ((char*) state[0x10] + j * 0x58 + 0x14),
-					(float*) ((char*) state[0x10] + j * 0x58 + 0x6c),
-					(float*) ((char*) state[0x10] + j * 0x58 + 0x14)
+					walk->keys[j + 1].rotation,
+					walk->keys[j].rotation,
+					walk->keys[j + 1].rotation,
+					walk->keys[j].rotation
 				);
 			}
 			if (j == 0) {
-				*(int*) ((char*) state[0x10] + 0x20) = 0;
-				*(int*) ((char*) state[0x10] + 0x24) = 0;
-				*(int*) ((char*) state[0x10] + 0x28) = 0;
-				*(int*) ((char*) state[0x10] + 0x40) = 0;
-				*(int*) ((char*) state[0x10] + 0x44) = 0;
-				*(int*) ((char*) state[0x10] + 0x48) = 0;
+				walk->keys[0].position_in[0] = 0;
+				walk->keys[0].position_in[1] = 0;
+				walk->keys[0].position_in[2] = 0;
+				walk->keys[0].rotation_in[0] = 0;
+				walk->keys[0].rotation_in[1] = 0;
+				walk->keys[0].rotation_in[2] = 0;
 			}
-			else if (j < *state - 1) {
-				if (j == *state - 2) {
-					if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 0x10) || (((D3_OBJECT_ANIMATION*) state)->f_2d & 1)) {
-						*(int*) ((char*) state[0x10] + j * 0x58 + 0x30) = 0;
-						*(int*) ((char*) state[0x10] + j * 0x58 + 0x34) = 0;
-						*(int*) ((char*) state[0x10] + j * 0x58 + 0x38) = 0;
-						*(int*) ((char*) state[0x10] + j * 0x58 + 0x4c) = 0;
-						*(int*) ((char*) state[0x10] + j * 0x58 + 0x50) = 0;
-						*(int*) ((char*) state[0x10] + j * 0x58 + 0x54) = 0;
+			else if (j < walk->count - 1) {
+				if (j == walk->count - 2) {
+					if ((walk->options.layer & OPT_STOP) || (walk->options.layer & OPT_PINGPONG)) {
+						walk->keys[j].position_out[0] = 0;
+						walk->keys[j].position_out[1] = 0;
+						walk->keys[j].position_out[2] = 0;
+						walk->keys[j].rotation_out[0] = 0;
+						walk->keys[j].rotation_out[1] = 0;
+						walk->keys[j].rotation_out[2] = 0;
 					}
 				}
-				d3_ComputeSplineTangents(
-					(int*) ((char*) state[0x10] + j * 0x58 - 0x58),
-					(int*) ((char*) state[0x10] + j * 0x58),
-					(int*) ((char*) state[0x10] + (j + 1) * 0x58)
-				);
+				d3_ComputeSplineTangents(&walk->keys[j - 1], &walk->keys[j], &walk->keys[j + 1]);
 			}
 			else {
-				if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 0x10) == 0 &&
-					(((D3_OBJECT_ANIMATION*) state)->f_2d & 1) == 0) {
-					d3_ComputeSplineTangents(
-						(int*) ((char*) state[0x10] + j * 0x58 - 0x58),
-						(int*) ((char*) state[0x10] + j * 0x58),
-						(int*) state[0x10]
-					);
+				if ((walk->options.layer & OPT_STOP) == 0 && (walk->options.layer & OPT_PINGPONG) == 0) {
+					d3_ComputeSplineTangents(&walk->keys[j - 1], &walk->keys[j], &walk->keys[0]);
 				}
 				else {
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x20) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x24) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x28) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x30) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x34) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x38) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x40) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x44) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x48) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x4c) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x50) = 0;
-					*(int*) ((char*) state[0x10] + j * 0x58 + 0x54) = 0;
+					walk->keys[j].position_in[0] = 0;
+					walk->keys[j].position_in[1] = 0;
+					walk->keys[j].position_in[2] = 0;
+					walk->keys[j].position_out[0] = 0;
+					walk->keys[j].position_out[1] = 0;
+					walk->keys[j].position_out[2] = 0;
+					walk->keys[j].rotation_in[0] = 0;
+					walk->keys[j].rotation_in[1] = 0;
+					walk->keys[j].rotation_in[2] = 0;
+					walk->keys[j].rotation_out[0] = 0;
+					walk->keys[j].rotation_out[1] = 0;
+					walk->keys[j].rotation_out[2] = 0;
 				}
 			}
 		}
@@ -1047,7 +1033,7 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 			animation[2] =
 				d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (animation + 0xb), last_frame, 0, last_frame, last_frame);
 		}
-		d3_BuildAnimSplineTangents(animation);
+		d3_BuildAnimSplineTangents((WALK_STATE*) animation);
 	}
 	*(int**) (object + 0x1d0) = animation;
 	*(int*) (object + 0x40) = gm_GameTicks;
