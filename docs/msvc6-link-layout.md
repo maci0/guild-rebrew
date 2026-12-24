@@ -28,6 +28,63 @@ The Rich headers of `server.dll` and `server_de.dll` count 37 C objects each. Ou
 links have the same number, placeholder files for data included, so every added or
 removed C object breaks the byte identity even when code and data stay the same.
 
+## How the original image is laid out
+
+Measured on 2026-12-25 with CL and LINK of `msvc-6.0-sp5-pp` and compared with the
+four clients. The image follows from the order of the objects and the text of each
+file. No tool has to place anything.
+
+### Objects
+
+The Rich header counts the C objects of the compiler (product 48, build 9044):
+
+| Client | C objects | Import and library records |
+|---|---:|---|
+| GOLD | 157 | `uv run --frozen rebrew binary pe` |
+| GOLDDE | 157 | same command |
+| GOLDTL | 154 | same command |
+| GOLDDETL | 154 | same command |
+
+The count includes zlib. A client is byte-identical only with this number of C
+files, so each function has to stand in the file of its original unit.
+
+### Order inside `.data`
+
+| Part | Order |
+|---|---|
+| Initialised variables (`.data` of an object) | object order, inside an object the order of definition |
+| String literals (one COMDAT each) | object order, inside an object by function; the literals of one function stand in reverse order. An equal literal in a later object is dropped |
+| `static` variables without a value and variables set to 0 | `.bss` after the last initialised byte, in object order. The two kinds are separate groups |
+| Variables without a value and without `static` (COMMON) | after `.bss`, the exact reverse of the symbol tables of all objects: the last object comes first |
+
+A variable's place therefore shows how it was written: below the first COMMON
+variable it is `static` or set to 0, above it is a plain `int x;`.
+
+### Order of COMMON variables in a file
+
+CL writes them by a hash of the name, not by declaration or use:
+
+```c
+unsigned int h = 0;
+while (*name) h = (h >> 4) + h * 4 + (unsigned char)*name++;
+bucket = ((h >> 16) ^ h) & 0x3ff;
+```
+
+The symbol table runs from the highest bucket to the lowest; names of one bucket keep
+the order of their first mention. In the image the buckets of one file ascend with
+the address. Six generated files with 2,135 names follow the rule without exception.
+The names the developers used in messages follow it in the originals:
+
+| Unit | Address order |
+|---|---|
+| `spiel.c` | `lpGebaeudePROT` 474, `lpObjekteINST` 483, `lpGebaeudeINST` 939, `lpObjektePROT` 995 |
+| `command.c` | `cm_LastSyncCount` 63, `cm_LastRequCount` 611, `cm_LoadBuf` 713 |
+| `d3_d3d.c` | `d3d_UsedZBufferFormat` 67, `d3d_UsedCard` 149, `d3d_UsedTexFormat` 891, `d3d_PrecacheBuffer` 991 |
+
+The rule tests every inferred name of a COMMON variable: its bucket has to lie between
+the buckets of its neighbours. Where the buckets start again from a low value, another
+file begins.
+
 ## Find the actual contribution
 
 Inspect the selected objects, archive extraction and map before explaining a gap.
