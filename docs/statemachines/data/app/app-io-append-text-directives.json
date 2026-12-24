@@ -13,7 +13,7 @@
       "module": "GOLDTL",
       "va": "0x00519190",
       "basis": "native",
-      "status": "SIZE_MISMATCH"
+      "status": "NEAR_MATCHING"
     }
   ],
   "variables": [

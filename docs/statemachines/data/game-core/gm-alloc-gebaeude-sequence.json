@@ -19,7 +19,7 @@
       "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c",
       "module": "GOLDTL",
       "va": "0x005043d0",
-      "status": "NEAR_MATCHING",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -178,7 +178,7 @@
         "hp_AddProdSetting"
       ],
       "doc": "The client calls hp_AddProdSetting here when the owner slot's state byte is 6 (0x005044c6).",
-      "src": "gm_AllocGebaeude.c:127"
+      "src": "gm_AllocGebaeude.c:128"
     },
     {
       "from": "base-defaults",
@@ -196,7 +196,7 @@
         "gm_RandomMod"
       ],
       "doc": "The building has its display name, a random unused one from the prototype's list when there is one.",
-      "src": "gm_AllocGebaeude.c:206"
+      "src": "gm_AllocGebaeude.c:203"
     },
     {
       "from": "components",

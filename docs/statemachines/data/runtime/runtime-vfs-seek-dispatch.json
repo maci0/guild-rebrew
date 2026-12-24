@@ -139,7 +139,7 @@
         "ret = -1"
       ],
       "doc": "Null stream, missing handle or a memory stream: nothing happens and the call fails.",
-      "src": "vfs.c:2669"
+      "src": "vfs.c:2673"
     },
     {
       "from": "idle",
@@ -154,7 +154,7 @@
         "ReportClientMessage"
       ],
       "doc": "A file being written cannot jump to another position. The message \"Seeking only supported in read-only files\" is reported.",
-      "src": "vfs.c:2730"
+      "src": "vfs.c:2734"
     },
     {
       "from": "idle",
@@ -162,7 +162,7 @@
       "event": "seek",
       "guard": "mode & 0x10",
       "doc": "Archive member. The first-read probe bit is cleared because the next read no longer starts at the file header.",
-      "src": "vfs.c:2672"
+      "src": "vfs.c:2676"
     },
     {
       "from": "idle",
@@ -177,7 +177,7 @@
         "gzseek"
       ],
       "doc": "File behind the gzip layer: gzseek does the work.",
-      "src": "vfs.c:2721"
+      "src": "vfs.c:2725"
     },
     {
       "from": "idle",
@@ -191,7 +191,7 @@
         "fseek"
       ],
       "doc": "Plain C file: fseek does the work.",
-      "src": "vfs.c:2725",
+      "src": "vfs.c:2729",
       "guard": "!(mode & 8) && lib_ok"
     },
     {
@@ -204,7 +204,7 @@
         "ret = -1"
       ],
       "doc": "gzseek returned -1 or fseek returned nonzero: the call reports -1.",
-      "src": "vfs.c:2722"
+      "src": "vfs.c:2726"
     },
     {
       "from": "zip-seek",
@@ -215,7 +215,7 @@
         "ret = 0"
       ],
       "doc": "The member is already at the wanted position.",
-      "src": "vfs.c:2676"
+      "src": "vfs.c:2680"
     },
     {
       "from": "zip-seek",
@@ -232,7 +232,7 @@
         "m_FreeTracked"
       ],
       "doc": "Target lies ahead: bytes are read into a scratch block and thrown away.",
-      "src": "vfs.c:2681"
+      "src": "vfs.c:2685"
     },
     {
       "from": "zip-seek",
@@ -251,7 +251,7 @@
         "m_FreeTracked"
       ],
       "doc": "Target lies behind: the member is closed and opened again, which rewinds it, then bytes up to the target are read and thrown away.",
-      "src": "vfs.c:2689"
+      "src": "vfs.c:2693"
     },
     {
       "from": "zip-seek",
@@ -262,7 +262,7 @@
         "ret = -1"
       ],
       "doc": "The reopen or the discard read failed. When the reopen fails the member stays closed, so later reads of the stream fail too; a short discard read leaves the position where the read stopped.",
-      "src": "vfs.c:2692"
+      "src": "vfs.c:2696"
     },
     {
       "from": "zip-seek",
@@ -273,7 +273,7 @@
         "ret = 0"
       ],
       "doc": "A relative seek by 0 bytes succeeds at once.",
-      "src": "vfs.c:2701"
+      "src": "vfs.c:2705"
     },
     {
       "from": "zip-seek",
@@ -289,7 +289,7 @@
         "m_FreeTracked"
       ],
       "doc": "Relative seek forward: bytes are read and thrown away. The fast chunk scan skips chunks this way.",
-      "src": "vfs.c:2705"
+      "src": "vfs.c:2709"
     },
     {
       "from": "zip-seek",
@@ -300,7 +300,7 @@
         "ret = -1"
       ],
       "doc": "The discard read ended early, for example at the end of the member.",
-      "src": "vfs.c:2706"
+      "src": "vfs.c:2710"
     },
     {
       "from": "zip-seek",
@@ -314,7 +314,7 @@
         "ReportClientMessage"
       ],
       "doc": "Relative seek backward is not supported in a zip member. The message \"Unsupported vfs_fseek(inzip,SEEK_CUR)\" is reported.",
-      "src": "vfs.c:2713"
+      "src": "vfs.c:2717"
     },
     {
       "from": "zip-seek",
@@ -327,11 +327,11 @@
         "ReportClientMessage"
       ],
       "doc": "Seeking from the end is not supported in a zip member. The message \"Unsupported vfs_fseek(inzip,SEEK_END)\" is reported.",
-      "src": "vfs.c:2717"
+      "src": "vfs.c:2721"
     }
   ],
   "notes": [
-    "The absolute forward seek reads off minus pos bytes (vfs.c:2680). The backward seek reads off bytes from the reopened start (vfs.c:2691).",
-    "gzseek and fseek results are mapped to 0 or -1 (vfs.c:2722, vfs.c:2726; vfs_fseek is RELOC in all three editions). The lib_ok input covers the failing library seek."
+    "The absolute forward seek reads off minus pos bytes (vfs.c:2684). The backward seek reads off bytes from the reopened start (vfs.c:2695).",
+    "gzseek and fseek results are mapped to 0 or -1 (vfs.c:2726, vfs.c:2730; vfs_fseek is RELOC in all three editions). The lib_ok input covers the failing library seek."
   ]
 }
