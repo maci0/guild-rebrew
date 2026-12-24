@@ -60,7 +60,6 @@ int gm_ShapeBankIndex = 0;
 float gv_WorkerStatSeedStep = 0;
 int int_67769c[1] = {0};
 char ls_SaveSessionState[1] = {0};
-int msx_SetNamedSampleFileFn = 0;
 int plt_NextDynamicMapEntryId = 0;
 unsigned char srv_ConnectionSlots[22566276] = {0};
 int srv_DownloadState = 0;

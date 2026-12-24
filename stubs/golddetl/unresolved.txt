@@ -1288,7 +1288,6 @@ msx_SelectOutdoorTrack.c.obj : error LNK2001: unresolved external symbol _tp_msx
 msx_SelectOutdoorTrack.c.obj : error LNK2001: unresolved external symbol _msx_OutdoorTrackLogBuf
 msx_SetAmbientVolume.c.obj : error LNK2001: unresolved external symbol _msx_AmbientVolume
 msx_SetFadeDuration.c.obj : error LNK2001: unresolved external symbol _msx_TrackFadeDuration
-msx_SetSampleData.c.obj : error LNK2001: unresolved external symbol _msx_SetNamedSampleFileFn
 msx_ShutdownDrivers.c.obj : error LNK2001: unresolved external symbol _msx_ThreadStopFlag
 msx_StartLocationTrack.c.obj : error LNK2001: unresolved external symbol _msx_LocationTrackLogBuf
 msx_StopOutdoorTrackOnSeason.c.obj : error LNK2001: unresolved external symbol _msx_LastSelectedBuilding

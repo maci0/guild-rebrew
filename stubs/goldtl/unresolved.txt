@@ -2348,7 +2348,6 @@ msx_OpenDigOutput.c.obj : error LNK2001: unresolved external symbol _msx_WaveDri
 msx_ReleaseWaveDriver.c.obj : error LNK2001: unresolved external symbol _msx_WaveDrivers
 msx_CloseAllWaveDrivers.c.obj : error LNK2001: unresolved external symbol _msx_WaveDrivers
 msx_ReleaseAllDrivers.c.obj : error LNK2001: unresolved external symbol _msx_WaveDrivers
-msx_SetSampleData.c.obj : error LNK2001: unresolved external symbol _msx_SetNamedSampleFileFn
 txt_text_index.c.obj : error LNK2001: unresolved external symbol _txt_LabelEntryIndices
 txt_ParseTextVariants.c.obj : error LNK2001: unresolved external symbol _txt_LabelEntryIndices
 txt_OpenText.c.obj : error LNK2001: unresolved external symbol _txt_LabelEntryIndices

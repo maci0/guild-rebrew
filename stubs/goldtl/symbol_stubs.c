@@ -60,7 +60,6 @@ char* io_DirectivePrefixB[1] = {0};
 char* io_DirectivePrefixE[1] = {0};
 char* io_DirectivePrefixU[1] = {0};
 char ls_SaveSessionState[1] = {0};
-int msx_SetNamedSampleFileFn = 0;
 int plt_NextDynamicMapEntryId = 0;
 unsigned char srv_ConnectionSlots[22566276] = {0};
 int srv_DownloadState = 0;

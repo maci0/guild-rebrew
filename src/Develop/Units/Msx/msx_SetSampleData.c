@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef int(__stdcall* MSX_SET_NAMED_SAMPLE_FILE_FN)(int, int, int, int, int);
-extern MSX_SET_NAMED_SAMPLE_FILE_FN msx_SetNamedSampleFileFn;
+__declspec(dllimport) int __stdcall AIL_set_named_sample_file(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00424ee0 */
 /* ADDRESS: GOLD 0x0042bbf0 */
@@ -13,7 +12,7 @@ int msx_SetSampleData(int sampleHandle, int fileExt, int data, int size)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-			if (msx_SetNamedSampleFileFn(sampleHandle, fileExt, data, size, 0) == 0) {
+			if (AIL_set_named_sample_file(sampleHandle, fileExt, data, size, 0) == 0) {
 				r = -1;
 			}
 		}
