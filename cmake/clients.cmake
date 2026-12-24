@@ -494,9 +494,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/Msx/msx_InitSample.c
     src/Develop/Units/Msx/msx_EndSample.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ProjectObjectVertices.c
-    src/Develop/Units/d3/d3_VisitSceneObjects.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_TraverseSceneObjects.c
-    src/Develop/Units/d3/d3_ProjectObjectVertices.c)
+    src/Develop/Units/d3/d3_each.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_RaycastScreenPoint.c
     src/Develop/Units/d3/d3_ScaleNodeIntensityCallback.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_3D2SuperMap.c
