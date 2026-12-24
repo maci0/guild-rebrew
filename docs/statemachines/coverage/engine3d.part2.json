@@ -94,11 +94,6 @@
     "reason": "Rasteriser helper: computes the left edge slope and start x for one triangle edge into the global scan conversion registers, recomputed for every edge. Native GOLDTL 0x00456400 checked: it writes only those registers."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetupRightEdgeStep.c",
-    "verdict": "stateless",
-    "reason": "Rasteriser helper: computes the right edge slope and start x for one triangle edge; no value survives the triangle."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ShutdownTextures.c",
     "verdict": "machine",
     "machine": "d3-texture-bank-reload"

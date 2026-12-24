@@ -968,11 +968,6 @@
     "reason": "Returns 0 when two RGB triples are equal and 1 otherwise."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ComputeShapeSheetSizes.c",
-    "verdict": "stateless",
-    "reason": "Computes the power-of-two texture sheet sizes needed to pack a shape bank's cells, splitting into extra smaller sheets when allowed."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ComputeSliderThumbPos.c",
     "verdict": "stateless",
     "reason": "Computes the screen position of a slider thumb from its value, range and shape sizes."

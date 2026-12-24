@@ -291,7 +291,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00455c90",
   "function": "d3_SetupRightEdgeStep",
-  "file": "src/Develop/Units/d3/d3_SetupRightEdgeStep.c",
+  "file": "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c",
   "reason": "Same right edge step for the software triangle filler. Register use differs."
  },
  {
