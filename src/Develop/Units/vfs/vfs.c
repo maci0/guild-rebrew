@@ -108,12 +108,6 @@ unsigned int g_gzip_magic_8b = 0x8b;
 /* clang-format off */
 #include <io.h>
 #include <direct.h>
-extern int vfs_GzipMagic1f;
-extern int vfs_GzipMagic8b;
-#if defined(REBREW_GOLD)
-extern int vfs_GzipMagic1f;
-extern int vfs_GzipMagic8b;
-#endif
 
 /* clang-format on */
 
@@ -2463,7 +2457,7 @@ int vfs_ReadData(char* buffer, int size, int count, char* file)
 		result = unzReadCurrentFile(*(int*) (file + 0x100), buffer, bytes);
 		if ((file[0x13c] & 4) && result >= 2) {
 			file[0x13c] &= 0xfb;
-			if (((unsigned char*) buffer)[0] == vfs_GzipMagic1f && ((unsigned char*) buffer)[1] == vfs_GzipMagic8b) {
+			if (((unsigned char*) buffer)[0] == g_gzip_magic_1f && ((unsigned char*) buffer)[1] == g_gzip_magic_8b) {
 				sprintf(text, "vfs: gz-compressed file (\"%s\") in zip found!", file);
 			}
 		}
@@ -2959,8 +2953,8 @@ typedef struct {
 	unsigned char b7 : 1;
 } vfs_mode_bits_tl;
 
-#define VFS_CLIENT_GZIP_MAGIC_1F ((int) &vfs_GzipMagic1f)
-#define VFS_CLIENT_GZIP_MAGIC_8B ((int) &vfs_GzipMagic8b)
+#define VFS_CLIENT_GZIP_MAGIC_1F ((int) &g_gzip_magic_1f)
+#define VFS_CLIENT_GZIP_MAGIC_8B ((int) &g_gzip_magic_8b)
 
 /* ADDRESS: GOLDTL 0x00430cb0 */
 /* ADDRESS: GOLDDETL 0x0042a4c0 */
