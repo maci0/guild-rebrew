@@ -25,7 +25,7 @@ extern short* sv_SelectedBuilding;
 extern int sv_HoveredObjekt;
 extern int io_LeftButtonClicked;
 extern int hst_DueEventReadOffset;
-extern char* g_14a5310[];
+extern char* txt_TextEntries[];
 extern char str_empty[];
 
 unsigned short gm_RandomMod(int a);
@@ -334,7 +334,7 @@ void d2_UpdateHoverTooltip(void)
 	case 5:
 		if (hst_DueEventReadOffset != -1) {
 			n = 1;
-			names = (char**) (hst_DueEventReadOffset * 4 + (int) g_14a5310);
+			names = &txt_TextEntries[hst_DueEventReadOffset - 4];
 			do {
 				if (**names == 0) {
 					break;
