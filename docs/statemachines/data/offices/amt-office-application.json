@@ -358,7 +358,7 @@
   ],
   "notes": [
     "The checks and writes of amt_ValidateOfficeApplication were read from GoldTL 0x004e7ff0 and agree with the C body.",
-    "amt_ApplyForOffice (GOLD 0x004e6180) is the Gold twin of amt_ApplyForOffice with the same decisions.",
+    "amt_ApplyForOffice: GOLD 0x004e6180, GOLDDE 0x004e6180, GOLDTL 0x004e7d40 and GOLDDETL 0x004d4350.",
     "The server uses amt_ValidateAndAssignOffice (aemter.c:806) with the same tests and writes. amt_ValidateOfficeCandidate (aemter.c:753) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.",
     "In amt_ApplyForOffice, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at lines 82 to 90 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.",
     "Callers: d2_RunAmtsbewerbungDialog, ai_RunAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.",

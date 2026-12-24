@@ -128,7 +128,7 @@
     {
       "id": "destroy",
       "label": "Dialog frees its form",
-      "doc": "d2_DestroyForm or d2_DestroyForm after the loop."
+      "doc": "d2_DestroyForm after the loop."
     }
   ],
   "initial": "idle",

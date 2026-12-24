@@ -80,12 +80,12 @@
   "events": [
     {
       "id": "deinit",
-      "label": "d3_DeinitUniverse(arg) / GOLD d3_DeinitUniverse(arg)",
+      "label": "d3_DeinitUniverse(arg)",
       "doc": "A scene that is not shown is told to release runtime buffers to save memory; the argument names which groups."
     },
     {
       "id": "init",
-      "label": "d3_InitUniverse(arg) / GOLD d3_InitUniverse(arg)",
+      "label": "d3_InitUniverse(arg)",
       "doc": "A scene is about to be used again and the named buffer groups are rebuilt."
     },
     {
@@ -161,8 +161,8 @@
         "d3_InflateObject",
         "d3sm_Rebuild"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InitUniverse.c:30-38). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Rebuild in GOLD, d3_InitUniverse.c:40-41).",
-      "src": "d3_InitUniverse.c:77"
+      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InitUniverse.c:35-49). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InitUniverse.c:50 to 51).",
+      "src": "d3_InitUniverse.c:49"
     },
     {
       "from": "*",
@@ -179,7 +179,7 @@
       "to": "s0",
       "guard": "f == 0",
       "doc": "Nothing is released any more; the scene can be drawn.",
-      "src": "d3_InitUniverse.c:77"
+      "src": "d3_InitUniverse.c:49"
     },
     {
       "from": "route",
