@@ -2,10 +2,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 
+#include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
 extern char evt_Keywords[];
-extern int crt_MbCurMax, crt_CtypeTablePtr;
 extern char* evt_CurrentScript;
 #define LEX_426680 (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p)
 
@@ -20,7 +20,6 @@ struct tok_426680 {
 	} u;
 };
 
-int _isctype(int, int);
 int evt_ClassifyScriptType(char*);
 void* evt_FindDefinition(char*, char*);
 void* evt_FindCommand(char*);
@@ -64,13 +63,7 @@ void evt_ReadToken(char* source_text, void* token_out)
 		for (table_index = 1; table_index < 0x1e; table_index++) {
 			if (source_text[scan_offset] == *(char*) (((int) &evt_KeywordWhile + 0x490) + table_index * 5)) {
 				if (table_index == 0x1d) {
-					if (crt_MbCurMax > 1) {
-						r = _isctype(source_text[scan_offset - 1], 4);
-					}
-					else {
-						r = *((unsigned char*) crt_CtypeTablePtr + source_text[scan_offset - 1] * 2) & 4;
-					}
-					if (r != 0) {
+					if (isdigit(source_text[scan_offset - 1])) {
 						continue;
 					}
 				}
@@ -130,13 +123,7 @@ void evt_ReadToken(char* source_text, void* token_out)
 			return;
 		}
 	}
-	if (crt_MbCurMax > 1) {
-		r = _isctype(first_char, 4);
-	}
-	else {
-		r = *((unsigned char*) crt_CtypeTablePtr + first_char * 2) & 4;
-	}
-	if (r != 0) {
+	if (isdigit(first_char)) {
 		if (strchr(token_text, '.')) {
 			token->type = evt_TOKEN_FLOAT;
 			token->u.fnum = atof(token_text);

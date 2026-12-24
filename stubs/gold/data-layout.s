@@ -464,8 +464,6 @@ VAR _g_6ad62c, 0x62de64
 VAR _g_6ad630, 0x62de68
 VAR _g_0062de6c, 0x62de6c
 VAR _g_6ad634, 0x62de6c
-VAR _crt_CtypeTablePtr, 0x62e194
-VAR _crt_MbCurMax, 0x62e3a0
 VAR _vfs_ConfigLineBuffer, 0x630f50
 VAR _ch_UpdateTime, 0x631054
 VAR _d3snd_FootstepSampleBank, 0x63105c

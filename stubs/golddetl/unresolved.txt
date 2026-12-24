@@ -574,8 +574,6 @@ evt_LoadScript.c.obj : error LNK2001: unresolved external symbol _evt_NextScript
 evt_LoadScript.c.obj : error LNK2001: unresolved external symbol _evt_ScriptPath
 evt_LoadScript.c.obj : error LNK2001: unresolved external symbol _evt_NormalizeDebugOffsets
 evt_LoadScript.c.obj : error LNK2001: unresolved external symbol _evt_LoadedScriptLen
-d2_RenderMarkupText.c.obj : error LNK2001: unresolved external symbol _crt_CtypeTablePtr
-d2_RenderMarkupText.c.obj : error LNK2001: unresolved external symbol _crt_MbCurMax
 evt_RegisterCoreCommands.c.obj : error LNK2001: unresolved external symbol _ecmd_PrintFloat
 evt_RegisterCoreCommands.c.obj : error LNK2001: unresolved external symbol _PrintInt
 evt_RegisterCoreCommands.c.obj : error LNK2001: unresolved external symbol _evt_PrintStub

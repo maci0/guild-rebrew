@@ -580,8 +580,6 @@ evt_LoadScriptFromVfs.c.obj : error LNK2001: unresolved external symbol _evt_Scr
 evt_LoadScriptFromVfs.c.obj : error LNK2001: unresolved external symbol _evt_GfxScriptStack
 evt_LoadScriptFromVfs.c.obj : error LNK2001: unresolved external symbol _evt_LoadedScriptLen
 evt_ParseWhile.c.obj : error LNK2001: unresolved external symbol _evt_KeywordWhile
-d2_RenderMarkupText.c.obj : error LNK2001: unresolved external symbol _crt_CtypeTablePtr
-d2_RenderMarkupText.c.obj : error LNK2001: unresolved external symbol _crt_MbCurMax
 evt_RegisterSoundCommands.c.obj : error LNK2001: unresolved external symbol _evt_SoundVarVar
 evt_RegisterSoundCommands.c.obj : error LNK2001: unresolved external symbol _evt_SoundVarNone
 evt_RegisterSoundCommands.c.obj : error LNK2001: unresolved external symbol _evt_SoundVarHS

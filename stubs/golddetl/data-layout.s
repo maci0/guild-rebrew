@@ -420,8 +420,6 @@ VAR _d3_DefaultParticleColor, 0x657130
 VAR _g_6ad62c, 0x657134
 VAR _g_6ad630, 0x657138
 VAR _g_6ad634, 0x65713c
-VAR _crt_CtypeTablePtr, 0x65bea4
-VAR _crt_MbCurMax, 0x65c0b0
 VAR _vfs_ConfigLineBuffer, 0x65ee40
 VAR _ch_UpdateTime, 0x65ef44
 VAR _d3snd_FootstepSampleBank, 0x65ef4c

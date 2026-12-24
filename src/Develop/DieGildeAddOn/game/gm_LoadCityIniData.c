@@ -1,9 +1,8 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int crt_CtypeTablePtr;
-extern int crt_MbCurMax;
 /* clang-format off */
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,8 +11,6 @@ extern int crt_MbCurMax;
 /* clang-format on */
 
 extern char str_empty[];
-
-int _isctype(int, int);
 
 /* ADDRESS: GOLDTL 0x00517250 */
 /* ADDRESS: GOLDDETL 0x00501cc0 */
@@ -148,8 +145,7 @@ int gm_LoadCityIniData(char* name, int idx)
 			if (k >= 0x10) {
 				break;
 			}
-			while (*&crt_MbCurMax > 1 ? _isctype(*tok, 8)
-									  : (*(*(unsigned char**) (int) &crt_CtypeTablePtr + *tok * 2) & 8)) {
+			while (isspace(*tok)) {
 				tok++;
 			}
 			((unsigned short*) (p + 0x2ac))[k] = gm_FindObjektPrototypeByName((tok + 3));
@@ -167,8 +163,7 @@ int gm_LoadCityIniData(char* name, int idx)
 			if (k >= 0x10) {
 				break;
 			}
-			while (*&crt_MbCurMax > 1 ? _isctype(*tok, 8)
-									  : (*(*(unsigned char**) (int) &crt_CtypeTablePtr + *tok * 2) & 8)) {
+			while (isspace(*tok)) {
 				tok++;
 			}
 			((unsigned short*) (p + 0x2cc))[k] = gm_FindObjektPrototypeByName((tok + 3));

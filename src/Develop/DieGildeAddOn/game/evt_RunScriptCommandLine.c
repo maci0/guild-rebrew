@@ -1,15 +1,11 @@
 /* clang-format off */
+#include <ctype.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-extern int crt_CtypeTablePtr;
-extern int crt_MbCurMax;
 /* clang-format on */
 
 void evt_CallScriptFunction(char* o, int n, ...);
-int _isctype(int c, int mask);
 int atoi(char* s);
-
-/* Native Gold delimiter and CRT character tables. */
 
 /* Splits a script call line on spaces and runs the script with up to seven
  * arguments; numeric tokens are converted, other tokens pass as text. */
@@ -28,7 +24,6 @@ void evt_RunScriptLine(char* o, char* line)
 	char c;
 	int count;
 	int i;
-	int num;
 
 	*(unsigned short*) delim = *(const unsigned short*) " ";
 	count = 0;
@@ -50,13 +45,7 @@ void evt_RunScriptLine(char* o, char* line)
 	}
 	for (i = 0; i < count; i++) {
 		p = tokens + i * 0x40;
-		if (crt_MbCurMax > 1) {
-			num = _isctype(*p, 4);
-		}
-		else {
-			num = *(*(unsigned char**) &crt_CtypeTablePtr + *p * 2) & 4;
-		}
-		if (num != 0) {
+		if (isdigit(*p)) {
 			values[i] = atoi(p);
 		}
 		else {

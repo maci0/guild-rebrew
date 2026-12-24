@@ -1,9 +1,8 @@
-#include "Develop/Units/d3/d3_object.h"
-extern int crt_MbCurMax;
-extern int crt_CtypeTablePtr;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_object.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -19,7 +18,6 @@ void d3_SelectSceneContext(int, int);
 void d3_RemoveSubTreeFromCellTree(int, int);
 int gm_SearchTable67(int);
 int atoi(char*);
-int _isctype(int, int);
 
 typedef struct ObjList {
 	int handle;
@@ -57,7 +55,6 @@ void d3_UpdateBuildStageMeshes(int action)
 	int idx;
 	int num;
 	int slot;
-	int flag;
 	char* p;
 
 	saved = d3_CurrentContextIndex;
@@ -136,13 +133,7 @@ void d3_UpdateBuildStageMeshes(int action)
 				strncpy((char*) digits, p + 1, 2);
 				digits[2] = 0;
 				leader = 0;
-				if (crt_MbCurMax > 1) {
-					flag = _isctype((signed char) digits[0], 4);
-				}
-				else {
-					flag = *((unsigned char*) crt_CtypeTablePtr + (signed char) digits[0] * 2) & 4;
-				}
-				if (flag) {
+				if (isdigit((signed char) digits[0])) {
 					range[num++] = atoi((char*) digits);
 				}
 				*p = 0;

@@ -1,12 +1,10 @@
-extern int crt_CtypeTablePtr;
-extern int crt_MbCurMax;
 /* clang-format off */
+#include <ctype.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 /* clang-format on */
 
 void evt_CallScriptFunction(char* o, int n, ...);
-int _isctype(int c, int mask);
 int atoi(char* s);
 
 /* Splits a script call line on spaces and runs the script with up to seven
@@ -26,7 +24,6 @@ void evt_RunScriptLine(char* o, char* line)
 	char c;
 	int count;
 	int i;
-	int num;
 
 	strcpy(delim, " ");
 	count = 0;
@@ -48,13 +45,7 @@ void evt_RunScriptLine(char* o, char* line)
 	}
 	for (i = 0; i < count; i++) {
 		p = tokens + i * 0x40;
-		if (*&crt_MbCurMax > 1) {
-			num = _isctype(*p, 4);
-		}
-		else {
-			num = *(*(unsigned char**) (int) &crt_CtypeTablePtr + *p * 2) & 4;
-		}
-		if (num != 0) {
+		if (isdigit(*p)) {
 			values[i] = atoi(p);
 		}
 		else {
