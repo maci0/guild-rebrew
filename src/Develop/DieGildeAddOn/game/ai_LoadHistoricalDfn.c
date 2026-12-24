@@ -27,6 +27,8 @@ void m_FreeTracked(void* p);
 /* Loads /gamedata/ai/historical.dfn into the two record tables; on any
  * failure both tables are freed and emptied and -1 is returned. */
 /* ADDRESS: GOLDDETL 0x0049af40 */
+/* ADDRESS: GOLD 0x004acae0 */
+/* ADDRESS: GOLDDE 0x004acae0 */
 int ai_LoadHistoricalDfn(Table* t)
 {
 	int magic;
