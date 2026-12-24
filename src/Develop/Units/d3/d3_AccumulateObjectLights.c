@@ -102,82 +102,81 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			break;
 		}
 	}
-	if (sunStart >= q->count) {
-		return 1;
-	}
-	if (((D3_OBJECT*) o)->scene_kind == 1) {
-		d3_BuildViewMatrix(
-			o,
-			(char*) ((unsigned int) d3_ActiveCamera & ~((*(unsigned char*) (o + 0x210) & 0x80) ? -1 : 0)),
-			1,
-			mat
-		);
-		invScale = 20.0f / *(float*) (mesh[4] + 0x1d4);
-		center[1] = *(float*) (mesh[4] + 0x6c);
-		for (k = sunStart; k < q->count; k++) {
-			light = q->list[k];
-			if (*(int*) (light + 0x218) != 7) {
-				continue;
-			}
-			intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.01f;
-			normal[0] = *(float*) (*(char**) (light + 0x1e8) + 0x188);
-			normal[1] = *(float*) (*(char**) (light + 0x1e8) + 0x18c);
-			normal[2] = *(float*) (*(char**) (light + 0x1e8) + 0x190);
-			vert = (float*) mesh[0] + 12;
-			for (j = 0; j < mesh[2]; j++, vert += 20) {
-				normSrc = *(float**) (vert + 6);
-				vec[0] = normSrc[0];
-				vec[1] = normSrc[1];
-				vec[2] = normSrc[2];
-				vec[1] = (vec[1] - center[1]) * invScale;
-				delta[0] = mat[0] * vec[0] + mat[4] * vec[1] + mat[8] * vec[2];
-				delta[1] = mat[1] * vec[0] + mat[5] * vec[1] + mat[9] * vec[2];
-				delta[2] = mat[2] * vec[0] + mat[6] * vec[1] + mat[10] * vec[2];
-				d3_NormalizeVector(delta);
-				dot = normal[2] * delta[2] + normal[1] * delta[1] + normal[0] * delta[0];
-				if (dot < 0.0) {
-					d3_FloatToInt(&idx, dot * -1023.0f);
-					att = intensity * d3_FloorLightFalloffTable[idx];
-					delta[0] = att * *(float*) (light + 0x5c);
-					delta[1] = att * *(float*) (light + 0x60);
-					delta[2] = att * *(float*) (light + 0x64);
-					vert[0] += delta[0];
-					vert[1] += delta[1];
-					vert[2] += delta[2];
-				}
-			}
-		}
-	}
-	else {
-		face = (float*) mesh[1];
-		for (j = 0; j < mesh[3]; j++, face += 10) {
-			d3_CalculateTriangleNormal(*(float**) face, *(float**) (face + 1), *(float**) (face + 2), normal);
-			accum[0] = 0.0f;
-			accum[1] = 0.0f;
-			accum[2] = 0.0f;
+	if (sunStart < q->count) {
+		if (((D3_OBJECT*) o)->scene_kind == 1) {
+			d3_BuildViewMatrix(
+				o,
+				(char*) ((unsigned int) d3_ActiveCamera & ~((*(unsigned char*) (o + 0x210) & 0x80) ? -1 : 0)),
+				1,
+				mat
+			);
+			invScale = 20.0f / *(float*) (mesh[4] + 0x1d4);
+			center[1] = *(float*) (mesh[4] + 0x6c);
 			for (k = sunStart; k < q->count; k++) {
 				light = q->list[k];
-				if (*(int*) (light + 0x218) == 7) {
-					intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.001f;
-					ltBase = *(char**) (light + 0x1e8);
-					dot = normal[2] * *(float*) (ltBase + 0x190) + normal[1] * *(float*) (ltBase + 0x18c) +
-						  normal[0] * *(float*) (ltBase + 0x188);
-					if (dot < 0.0f) {
+				if (*(int*) (light + 0x218) != 7) {
+					continue;
+				}
+				intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.01f;
+				normal[0] = *(float*) (*(char**) (light + 0x1e8) + 0x188);
+				normal[1] = *(float*) (*(char**) (light + 0x1e8) + 0x18c);
+				normal[2] = *(float*) (*(char**) (light + 0x1e8) + 0x190);
+				vert = (float*) mesh[0] + 12;
+				for (j = 0; j < mesh[2]; j++, vert += 20) {
+					normSrc = *(float**) (vert + 6);
+					vec[0] = normSrc[0];
+					vec[1] = normSrc[1];
+					vec[2] = normSrc[2];
+					vec[1] = (vec[1] - center[1]) * invScale;
+					delta[0] = mat[0] * vec[0] + mat[4] * vec[1] + mat[8] * vec[2];
+					delta[1] = mat[1] * vec[0] + mat[5] * vec[1] + mat[9] * vec[2];
+					delta[2] = mat[2] * vec[0] + mat[6] * vec[1] + mat[10] * vec[2];
+					d3_NormalizeVector(delta);
+					dot = normal[2] * delta[2] + normal[1] * delta[1] + normal[0] * delta[0];
+					if (dot < 0.0) {
 						d3_FloatToInt(&idx, dot * -1023.0f);
 						att = intensity * d3_FloorLightFalloffTable[idx];
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
 						delta[2] = att * *(float*) (light + 0x64);
-						accum[0] += delta[0];
-						accum[1] += delta[1];
-						accum[2] += delta[2];
+						vert[0] += delta[0];
+						vert[1] += delta[1];
+						vert[2] += delta[2];
 					}
 				}
 			}
-			for (i = 0; i < 3; i++) {
-				*(float*) (*(char**) (face + i) + 0x30) += accum[0];
-				*(float*) (*(char**) (face + i) + 0x34) += accum[1];
-				*(float*) (*(char**) (face + i) + 0x38) += accum[2];
+		}
+		else {
+			face = (float*) mesh[1];
+			for (j = 0; j < mesh[3]; j++, face += 10) {
+				d3_CalculateTriangleNormal(*(float**) face, *(float**) (face + 1), *(float**) (face + 2), normal);
+				accum[0] = 0.0f;
+				accum[1] = 0.0f;
+				accum[2] = 0.0f;
+				for (k = sunStart; k < q->count; k++) {
+					light = q->list[k];
+					if (*(int*) (light + 0x218) == 7) {
+						intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.001f;
+						ltBase = *(char**) (light + 0x1e8);
+						dot = normal[2] * *(float*) (ltBase + 0x190) + normal[1] * *(float*) (ltBase + 0x18c) +
+							  normal[0] * *(float*) (ltBase + 0x188);
+						if (dot < 0.0f) {
+							d3_FloatToInt(&idx, dot * -1023.0f);
+							att = intensity * d3_FloorLightFalloffTable[idx];
+							delta[0] = att * *(float*) (light + 0x5c);
+							delta[1] = att * *(float*) (light + 0x60);
+							delta[2] = att * *(float*) (light + 0x64);
+							accum[0] += delta[0];
+							accum[1] += delta[1];
+							accum[2] += delta[2];
+						}
+					}
+				}
+				for (i = 0; i < 3; i++) {
+					*(float*) (*(char**) (face + i) + 0x30) += accum[0];
+					*(float*) (*(char**) (face + i) + 0x34) += accum[1];
+					*(float*) (*(char**) (face + i) + 0x38) += accum[2];
+				}
 			}
 		}
 	}

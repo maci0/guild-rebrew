@@ -23,7 +23,6 @@ int hst_ParseContext(char* line, int* arg, int* out)
 	int n;
 	char* p;
 	char buf[0x100];
-	char* t;
 	int i;
 	int index;
 	char* text;
@@ -34,8 +33,8 @@ int hst_ParseContext(char* line, int* arg, int* out)
 	if (text == 0 || arg == 0) {
 		return 0;
 	}
-	for (i = 0, t = HST_SELECTOR_NAMES; (int) t < (int) (HST_SELECTOR_NAMES + 15); t += 5, i++) {
-		if (*(int*) text == *(int*) t) {
+	for (i = 0; i < 3; i++) {
+		if (*(int*) text == *(int*) &HST_SELECTOR_NAMES[i * 5]) {
 			sel = i;
 		}
 	}

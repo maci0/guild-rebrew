@@ -98,10 +98,10 @@ void d3_RenderSortedTrianglesSW(void)
 			}
 		}
 		vertex = list[0];
-		clipped = *triangle;
-		clipped.vertices[0] = vertex;
-		clipped.uv = clip_uv;
 		clip_uv[0] = vertex->clip_u;
+		clipped = *triangle;
+		clipped.uv = clip_uv;
+		clipped.vertices[0] = vertex;
 		clip_uv[1] = vertex->clip_v;
 		for (k = 0; k < d3_ClipOutputCount - 2; k++) {
 			vertex = list[k + 1];

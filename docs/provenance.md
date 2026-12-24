@@ -42550,3 +42550,13 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
 - Decision owner: user (sweep, merge and push often).
 - 2026-12-24. Atlas references follow the third sweep batch. Decision owner: user (keep the atlas current). Verification: `bun run check` reports 0 errors.
 - 2026-12-24. Status graphs refreshed by the pre-push hook after the third sweep batch. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
+
+## 2026-12-24 Hand-written matches from native facts, and fourth sweep batch
+
+- Change: `hst_ParseContext` matches in all four clients, `ch_StartTurn90Animation` in GOLDTL (its only edition) and `d3_AllocateTexturePalette` in GOLD and GOLDDE; all three were SIZE_MISMATCH. In GOLD and GOLDDE `dd_ExtractDeviceCaps` goes from 65.6 to 99.6 % and `d3_ResampleTerrainSupermap` from 67.5 to 92.3. `d3_CreateFlightAnimation` has one body for all four clients at 94.2, `gm_EvaluateCardGameBoard` goes from 87.9 to 93.2. The sweep improves `d3_AccumulateObjectLights` 98.1 to 98.6, `d3_RenderSortedTrianglesHW` 58.0 to 60.1 and `d3_RenderSortedTrianglesSW` 72.2 to 72.7.
+- Reason: a list of constants, call counts and block fills that differ between native and rebuilt functions named the places. Typed records, bit-fields and plain counted loops replace pointer arithmetic, cached copies and helper variables.
+- Behaviour: `gm_EvaluateCardGameBoard` gave hand state 3 whenever the level equalled the best; the native code first tests for a level below 5, at most one duplicate and a highest row below 2 for state 3, then gives 2 at the best level. `d3_CreateFlightAnimation` advanced its frame index in the T&L clients for waypoints it did not store. `d3_ResampleTerrainSupermap` returned when a pass had no blocks; the native code goes on with half the scale.
+- Assembly: `dd_ExtractDeviceCaps` clears its record with the inline fill macro (GOLD `0x0041c0a3` to `0x0041c0c6`, count 0x2c); our `memset` is replaced and the evidence recorded for GOLD and GOLDDE.
+- Evidence: every row of the 9 files measured before and after in every edition; none is lower and none has more differing instructions.
+- Rejected: `vfs_Tfopen` without its shared end, a swap inside the block fill of `d3_CreateOutline`, and a `d2_RunStammbaumDialog` edit that lowered its graded similarity.
+- Decision owner: user (sweep, merge and push often).

@@ -149,8 +149,8 @@ void d3_RenderSortedTrianglesHW(void)
 			}
 		}
 		if (texture != 0) {
-			d3_TriangleOffsetU = d3_TextureScrollVOffsets[texture->scroll_u & 0x1f] + triangle->offset_u;
 			d3_TriangleOffsetV = d3_TextureScrollUOffsets[texture->scroll_v & 0x1f] + triangle->offset_v;
+			d3_TriangleOffsetU = d3_TextureScrollVOffsets[texture->scroll_u & 0x1f] + triangle->offset_u;
 		}
 		else {
 			d3_TriangleOffsetV = 0.0f;
@@ -162,16 +162,16 @@ void d3_RenderSortedTrianglesHW(void)
 			 0x3f) +
 				planes->mirrored ==
 			0) {
-			if (environment) {
-				EMIT_VERTEX(triangle->vertices[0], &triangle->vertices[0]->env_u);
-				EMIT_VERTEX(triangle->vertices[1], &triangle->vertices[1]->env_u);
-				EMIT_VERTEX(triangle->vertices[2], &triangle->vertices[2]->env_u);
-				count += 3;
-			}
-			else {
+			if (!environment) {
 				EMIT_VERTEX(triangle->vertices[0], triangle_uv);
 				EMIT_VERTEX(triangle->vertices[1], triangle_uv + 2);
 				EMIT_VERTEX(triangle->vertices[2], triangle_uv + 4);
+				count += 3;
+			}
+			else {
+				EMIT_VERTEX(triangle->vertices[0], &triangle->vertices[0]->env_u);
+				EMIT_VERTEX(triangle->vertices[1], &triangle->vertices[1]->env_u);
+				EMIT_VERTEX(triangle->vertices[2], &triangle->vertices[2]->env_u);
 				count += 3;
 			}
 		}

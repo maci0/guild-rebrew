@@ -520,141 +520,218 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, v
 	return dd_DriverCount != 8;
 }
 
+/* Fields of D3DDEVICEDESC (DirectX 6) that dd_ExtractDeviceCaps reads; the offsets are native. */
+typedef struct DD_PRIM_CAPS {
+	unsigned int size;
+	unsigned int misc;
+	unsigned int raster;
+	unsigned int zCompare;
+	unsigned int srcBlend;
+	unsigned int destBlend;
+	unsigned int alphaCompare;
+	unsigned int shade;
+	unsigned int texture;
+	unsigned int filter;
+	unsigned int blend;
+	unsigned int address;
+	unsigned int stippleWidth;
+	unsigned int stippleHeight;
+} DD_PRIM_CAPS;
+
+typedef struct DD_CAPS_DESC {
+	unsigned int size;
+	unsigned int flags;
+	unsigned int colorModel;
+	unsigned int deviceCaps;
+	unsigned int transform[2];
+	int clipping;
+	unsigned int lighting[4];
+	DD_PRIM_CAPS line;
+	DD_PRIM_CAPS tri;
+	unsigned int renderDepths;
+	unsigned int zDepths;
+	unsigned int maxBufferSize;
+	unsigned int maxVertexCount;
+	unsigned int minTextureWidth;
+	unsigned int minTextureHeight;
+	unsigned int maxTextureWidth;
+	unsigned int maxTextureHeight;
+	unsigned int limits[14];
+	unsigned int textureOps;
+	unsigned short blendStages;
+	unsigned short simultaneousTextures;
+} DD_CAPS_DESC;
+
+/* Capability block of a device record; one fill clears its 0x2c bytes. Names are inferred. */
+typedef struct DD_DEVICE_CAPS {
+	unsigned char alphaShade : 1;
+	unsigned char stipple : 1;
+	unsigned char perspective : 1;
+	unsigned char transform : 1;
+	unsigned char linear : 1;
+	unsigned char zBuffer : 1;
+	unsigned char raster11 : 1;
+	unsigned char dither : 1;
+	unsigned char raster5 : 1;
+	unsigned char multitexture : 1;
+	unsigned char keep : 1;
+	unsigned char stippleOnly : 1;
+	unsigned char wBuffer : 1;
+	unsigned char raster7 : 1;
+	unsigned int minTextureWidth;
+	unsigned int minTextureHeight;
+	unsigned int maxTextureWidth;
+	unsigned int maxTextureHeight;
+	int zValue;
+	int srcBlend;
+	int destBlend;
+	int addSrcBlend;
+	int addDestBlend;
+	int filter;
+} DD_DEVICE_CAPS;
+
+typedef struct DD_DEVICE_RECORD {
+	unsigned char head[0x30c];
+	DD_DEVICE_CAPS caps;
+} DD_DEVICE_RECORD;
+
 /* Inferred name; native capability masks and record offsets define the contract. */
 /* ADDRESS: GOLD 0x0041c080 */
 /* ADDRESS: GOLDDE 0x0041c080 */
 void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 {
-	unsigned char* volatile clear[1];
-	int saved;
+	DD_CAPS_DESC* desc = (DD_CAPS_DESC*) caps;
+	DD_DEVICE_RECORD* record = (DD_DEVICE_RECORD*) device;
 	int usable;
-	int v;
-	int size;
-	int one;
-	int two;
+	unsigned int keep;
 
-	saved = (device[0x30d] >> 2) & 1;
-	size = 0x2c;
-	clear[0] = device + 0x30c;
-	memset(clear[0], 0, size);
-	device[0x30d] = (device[0x30d] & ~4) | (saved << 2);
-	one = 1;
+	keep = record->caps.keep;
+	{
+		int bytes = sizeof(DD_DEVICE_CAPS);
+		char* dst = (char*) &record->caps;
 
-	if ((*(unsigned int*) (caps + 4) & 0x300) != 0 && (*(unsigned int*) (caps + 4) & 0x40) != 0 &&
-		(caps[0x8c] & 0x82) != 0) {
-		usable = 1;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) dst;
+			int fill_len_ = bytes;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst         ; edi = destination
+			mov ebx, bytes       ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
-	else {
-		usable = 0;
-	}
-	device[0x30c] ^=
-		(device[0x30c] ^ ((((*(unsigned int*) (caps + 4) & 1) != 0 && *(int*) (caps + 0x18) == one)) << 3)) & 8;
+	record->caps.keep = keep;
 
-	if ((*(unsigned int*) (caps + 4) & 0x40) != 0) {
-		device[0x30c] = (device[0x30c] & ~0x20) | ((((*(unsigned int*) (caps + 0x6c) >> 15) & 1) ^ 1) << 5);
-		if ((device[0x30c] & 0x20) != 0) {
-			*(int*) (device + 0x320) = one;
-			device[0x30d] = (device[0x30d] & ~0x10) | (((*(unsigned int*) (caps + 0x6c) >> 18) & 1) << 4);
+	usable = (desc->flags & 0x300) && (desc->flags & 0x40) && (desc->tri.blend & 0x82);
+	record->caps.transform = (desc->flags & 1) && desc->clipping == 1;
+	if (desc->flags & 0x40) {
+		record->caps.zBuffer = !(desc->tri.raster & 0x8000);
+		if (record->caps.zBuffer) {
+			record->caps.zValue = 1;
+			record->caps.wBuffer = (desc->tri.raster & 0x40000) != 0;
 		}
 		else {
-			*(int*) (device + 0x320) = 0;
+			record->caps.zValue = 0;
 		}
-		device[0x30c] = (device[0x30c] & ~0x80) | (((*(unsigned int*) (caps + 0x6c) & 1)) << 7);
-		device[0x30c] = (device[0x30c] & ~0x40) | ((((*(unsigned int*) (caps + 0x6c) >> 11) & 1)) << 6);
-		v = ((*(unsigned int*) (caps + 0x80) & 0x5000) != 0) ? one : 0;
-		device[0x30c] ^= (device[0x30c] ^ v) & 1;
-		two = 2;
-		if ((device[0x30c] & 1) == 0) {
-			two = 2;
-			device[0x30c] ^=
-				(device[0x30c] ^
-				 ((((*(unsigned int*) (caps + 0x80) & 0x2000) != 0 || (*(unsigned int*) (caps + 0x6c) & 0x200) != 0))
-				  << 1)) &
-				two;
+		record->caps.dither = (desc->tri.raster & 1) != 0;
+		record->caps.raster11 = (desc->tri.raster & 0x800) != 0;
+		record->caps.alphaShade = (desc->tri.shade & 0x1000) || (desc->tri.shade & 0x4000);
+		if (!record->caps.alphaShade) {
+			record->caps.stipple = (desc->tri.shade & 0x2000) || (desc->tri.raster & 0x200);
+		}
+		record->caps.stippleOnly = !record->caps.alphaShade && record->caps.stipple;
+		record->caps.raster7 = (desc->tri.raster & 0x80) != 0;
+	}
+	if (usable) {
+		record->caps.perspective = (desc->tri.texture & 1) != 0;
+		record->caps.linear = (desc->tri.filter & 2) != 0;
+		record->caps.filter = 1;
+		if (desc->tri.filter & 2) {
+			if (desc->tri.filter & 0x20) {
+				record->caps.filter = 3;
+			}
+			else if (desc->tri.filter & 8) {
+				record->caps.filter = 2;
+			}
 		}
 		else {
-			two = 2;
+			if (desc->tri.filter & 0x10) {
+				record->caps.filter = 3;
+			}
+			else if (desc->tri.filter & 4) {
+				record->caps.filter = 2;
+			}
 		}
-		device[0x30d] ^= (device[0x30d] ^ ((((device[0x30c] & 1) == 0 && (device[0x30c] & two) != 0)) << 3)) & 8;
-		device[0x30d] = (device[0x30d] & ~0x20) | ((((*(unsigned int*) (caps + 0x6c) >> 7) & 1)) << 5);
-	}
-
-	if (!usable) {
-		return;
-	}
-
-	device[0x30c] = (device[0x30c] & ~4) | (((caps[0x84] & 1)) << 2);
-
-	/* */
-	device[0x30c] = (device[0x30c] & ~0x10) | ((((*(unsigned int*) (caps + 0x88) >> 1) & 1)) << 4);
-
-	*(int*) (device + 0x334) = one;
-	one = 3;
-	if ((device[0x30c] & 0x10) != 0) {
-		if ((*(unsigned int*) (caps + 0x88) & 0x20) != 0) {
-			*(int*) (device + 0x334) = one;
+		record->caps.raster5 = (desc->tri.raster & 0x20) != 0;
+		record->caps.multitexture = desc->simultaneousTextures >= 2 && (desc->textureOps & 8) && !record->caps.keep;
+		record->caps.minTextureWidth = desc->minTextureWidth;
+		record->caps.minTextureHeight = desc->minTextureHeight;
+		record->caps.maxTextureWidth = desc->maxTextureWidth;
+		if (record->caps.maxTextureWidth == 0) {
+			record->caps.maxTextureWidth = 0x400;
 		}
-		else if ((*(unsigned int*) (caps + 0x88) & 8) != 0) {
-			*(int*) (device + 0x334) = two;
+		record->caps.maxTextureHeight = desc->maxTextureHeight;
+		if (record->caps.maxTextureHeight == 0) {
+			record->caps.maxTextureHeight = 0x400;
 		}
-	}
-	else {
-		if ((*(unsigned int*) (caps + 0x88) & 0x10) != 0) {
-			*(int*) (device + 0x334) = one;
-		}
-		else if ((*(unsigned int*) (caps + 0x88) & 4) != 0) {
-			*(int*) (device + 0x334) = two;
-		}
-	}
-
-	device[0x30d] = (device[0x30d] & ~1) | ((*(unsigned int*) (caps + 0x6c) >> 5) & 1);
-	v = (*(unsigned short*) (caps + 0xfa) >= (unsigned short) two && (caps[0xf4] & 8) != 0 && (device[0x30d] & 4) == 0);
-	device[0x30d] ^= (device[0x30d] ^ (v << 1)) & 2;
-
-	*(unsigned int*) (device + 0x310) = *(unsigned int*) (caps + 0xac);
-	*(unsigned int*) (device + 0x314) = *(unsigned int*) (caps + 0xb0);
-	v = *(unsigned int*) (caps + 0xb4);
-	*(unsigned int*) (device + 0x318) = v;
-	if (v == 0) {
-		*(unsigned int*) (device + 0x318) = 0x400;
-	}
-	v = *(unsigned int*) (caps + 0xb8);
-	*(unsigned int*) (device + 0x31c) = v;
-	if (v == 0) {
-		*(unsigned int*) (device + 0x31c) = 0x400;
-	}
-
-	if ((*(unsigned int*) (caps + 0x78) & 0x20) != 0 && (caps[0x74] & 0x10) != 0) {
-		*(int*) (device + 0x324) = 6;
-		*(int*) (device + 0x328) = 5;
-	}
-	else {
-		if ((*(unsigned int*) (caps + 0x78) & 0x20) != 0) {
-			*(int*) (device + 0x324) = 6;
-		}
-		else if ((*(unsigned int*) (caps + 0x78) & two) != 0 && (caps[0x74] & two) != 0) {
-			*(int*) (device + 0x324) = two;
-		}
-		else if ((*(unsigned int*) (caps + 0x78) & 4) != 0) {
-			*(int*) (device + 0x324) = one;
-		}
-		else if ((*(unsigned int*) (caps + 0x78) & 0x100) != 0) {
-			*(int*) (device + 0x324) = 9;
+		if ((desc->tri.destBlend & 0x20) && (desc->tri.srcBlend & 0x10)) {
+			record->caps.srcBlend = 6;
+			record->caps.destBlend = 5;
 		}
 		else {
-			*(int*) (device + 0x324) = 1;
-			device[0x30c] &= 0xfe;
+			if (desc->tri.destBlend & 0x20) {
+				record->caps.srcBlend = 6;
+			}
+			else if ((desc->tri.destBlend & 2) && (desc->tri.srcBlend & 2)) {
+				record->caps.srcBlend = 2;
+			}
+			else if (desc->tri.destBlend & 4) {
+				record->caps.srcBlend = 3;
+			}
+			else if (desc->tri.destBlend & 0x100) {
+				record->caps.srcBlend = 9;
+			}
+			else {
+				record->caps.srcBlend = 1;
+				record->caps.alphaShade = 0;
+			}
+			record->caps.destBlend = 2;
 		}
-		*(int*) (device + 0x328) = two;
+		if ((desc->tri.destBlend & 2) && (desc->tri.srcBlend & 2)) {
+			record->caps.addSrcBlend = 2;
+			record->caps.addDestBlend = 2;
+		}
+		else {
+			record->caps.addSrcBlend = record->caps.srcBlend;
+			record->caps.addDestBlend = record->caps.destBlend;
+		}
 	}
-
-	if ((caps[0x78] & two) != 0 && (caps[0x74] & two) != 0) {
-		*(int*) (device + 0x32c) = two;
-		*(int*) (device + 0x330) = two;
-		return;
-	}
-	*(int*) (device + 0x32c) = *(int*) (device + 0x324);
-	*(int*) (device + 0x330) = *(int*) (device + 0x328);
 }
 
 /* ADDRESS: GOLD 0x0041c420 */

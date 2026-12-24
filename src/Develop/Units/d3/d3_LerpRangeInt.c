@@ -57,88 +57,55 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 	return idx;
 }
 
+/* One texture palette: its 16-bit shade table, up to 256 colours and the number still free. */
+typedef struct D3_PALETTE {
+	unsigned short* shades;
+	unsigned char rgb[256][3];
+	unsigned int free;
+} D3_PALETTE;
+
 /* ADDRESS: GOLDDE 0x0045ff70 */
 unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int colorCount, unsigned char* remap)
 {
-	unsigned int palCount;
 	unsigned int i;
 	unsigned int c;
 	unsigned int j;
-	unsigned int used;
-	int matches;
+	unsigned int matches;
 	int* entry;
-	unsigned char* palBase;
-	unsigned char* rgb;
-	unsigned char* src;
-	unsigned char* palPtr;
-	unsigned char cr;
 
-	palCount = d3_PaletteCount;
 	entry = 0;
-	if (palCount > 0) {
-		palBase = d3_Palettes;
-		if (colorCount > *(unsigned int*) (palBase + palCount * 0x308 + 0x304)) {
-			if (palCount == d3_PaletteCapacity) {
-				return 0;
-			}
+	if (d3_PaletteCount > 0) {
+		if (colorCount > ((D3_PALETTE*) d3_Palettes)[d3_PaletteCount].free && d3_PaletteCount == d3_PaletteCapacity) {
+			return 0;
 		}
-		i = 0;
-		palPtr = palBase + 0x304;
-		while (1) {
+		for (i = 0; i < d3_PaletteCount; i++) {
 			matches = 0;
-			if (colorCount > 0) {
-				used = 0x100 - *(unsigned int*) palPtr;
-				src = colors;
-				c = colorCount;
-				do {
-					if (used > 0) {
-						rgb = palPtr - 0x2ff;
-						j = used;
-						while (1) {
-							cr = src[0];
-							if (rgb[-1] == cr && rgb[0] == src[1] && rgb[1] == src[2]) {
-								matches++;
-							}
-							rgb += 3;
-							if (--j == 0) {
-								break;
-							}
-						}
+			for (c = 0; c < colorCount; c++) {
+				for (j = 0; j < 256 - ((D3_PALETTE*) d3_Palettes)[i].free; j++) {
+					if (((D3_PALETTE*) d3_Palettes)[i].rgb[j][0] == colors[c * 3] &&
+						((D3_PALETTE*) d3_Palettes)[i].rgb[j][1] == colors[c * 3 + 1] &&
+						((D3_PALETTE*) d3_Palettes)[i].rgb[j][2] == colors[c * 3 + 2]) {
+						matches++;
 					}
-					src += 3;
-				} while (--c != 0);
+				}
 			}
-			palCount = d3_PaletteCount;
-			if (colorCount - (unsigned int) matches <= *(unsigned int*) palPtr) {
-				entry = (int*) (d3_Palettes + i * 0x308);
+			if (colorCount - matches <= ((D3_PALETTE*) d3_Palettes)[i].free) {
+				entry = (int*) &((D3_PALETTE*) d3_Palettes)[i];
 				break;
 			}
-			i++;
-			palPtr += 0x308;
-			if (i < palCount) {
-				continue;
-			}
-			break;
 		}
 	}
 	if (entry == 0) {
-		*(int*) (d3_Palettes + d3_PaletteCount * 0x308) = (int) m_alloc(0x8200, "d3_ts:HiColTab");
-		*(unsigned int*) (d3_Palettes + d3_PaletteCount * 0x308 + 0x304) = 0x100;
-		entry = (int*) (d3_Palettes + d3_PaletteCount * 0x308);
-		if (colorCount < 0x100) {
+		((D3_PALETTE*) d3_Palettes)[d3_PaletteCount].shades = m_alloc(0x8200, "d3_ts:HiColTab");
+		((D3_PALETTE*) d3_Palettes)[d3_PaletteCount].free = 256;
+		entry = (int*) &((D3_PALETTE*) d3_Palettes)[d3_PaletteCount];
+		if (colorCount < 256) {
 			d3_AddPaletteColor(0, 0, 0, entry);
 		}
-		(d3_PaletteCount)++;
+		d3_PaletteCount++;
 	}
-	src = colors + 1;
-	c = 0;
-	if (c < colorCount) {
-		c = 0;
-		do {
-			remap[c] = d3_AddPaletteColor(src[-1], src[0], src[1], entry);
-			src += 3;
-			c++;
-		} while (c < colorCount);
+	for (c = 0; c < colorCount; c++) {
+		remap[c] = d3_AddPaletteColor(colors[c * 3], colors[c * 3 + 1], colors[c * 3 + 2], entry);
 	}
 	return entry[0];
 }
