@@ -296,7 +296,7 @@ void d2_AddWindowFrame(int layer, int id);
 #define D2_GUI_COORD int
 #endif
 int d2_AddWindowImage(D2_GUI_COORD x, D2_GUI_COORD y, int image, int window_id, int context);
-int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int win);
+int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char flags, int win);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 int d2_AllocGuiElement(void);
 int d2_AllocHudRectSlot(int a, int b, int c, int d, int e);

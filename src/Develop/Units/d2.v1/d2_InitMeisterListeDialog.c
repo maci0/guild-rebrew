@@ -41,7 +41,7 @@ int d2_AddElementToWindow(short x, short y, int id, int win);
 void io_FormatTextBuffer(char*, char*, ...);
 
 void d2_SetElementFont(int, int);
-int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int win);
+int d2_AddWindowInputIcon(int x, int y, int width, int height, unsigned char flags, int win);
 int gm_AmountToUnits(int, unsigned char);
 #include "Develop/Units/d2.v1/d2_gui.h"
 int d2_GetControlValue(int);
