@@ -289,9 +289,10 @@ void d2_RenderFormToTextures(int slot)
 void d2_RenderFormToTextures(int k)
 {
 	char* base;
-	register char** pp;
+	int page;
 	int ybase;
-	register char* surf;
+	char* surf;
+	char* texture;
 	int surfInt;
 	int saved;
 	int v;
@@ -312,7 +313,7 @@ void d2_RenderFormToTextures(int k)
 	char* txt;
 	int oh1;
 	int oh2 = 0;
-	volatile int tflags;
+	int tflags;
 
 	saved = d2_QueuedQuadCount;
 	base = (char*) &d2_Forms[k];
@@ -323,15 +324,24 @@ void d2_RenderFormToTextures(int k)
 		return;
 	}
 	d2_ClearOwnerDirtyRects(base);
-	ybase = 0;
-	pp = (char**) (base + 0x1ac);
-	do {
-		surf = pp[-2];
+	for (page = 0; page < 2; page++) {
+		ybase = page * -256;
+		surf = ((char**) (base + 0x1a4))[page];
 		if ((*(unsigned char*) surf & 0x10) == 0) {
 			ReportMessage(s_67d7a0);
 			return;
 		}
-		d2_BlitBufferToSurface(0, 0, *(int*) (pp[0] + 4), *(int*) (pp[0] + 8), *(int*) (pp[0] + 0x20), 0, 0, surf);
+		texture = ((char**) (base + 0x1ac))[page];
+		d2_BlitBufferToSurface(
+			0,
+			0,
+			*(int*) (texture + 4),
+			*(int*) (texture + 8),
+			*(char**) (texture + 0x20),
+			0,
+			0,
+			surf
+		);
 		for (row = 0; row < *(int*) (base + 0x184); row++) {
 			win = &((D2_WIN*) d2_Windows)[((int*) (base + 4))[row]];
 			oh1 = win->left;
@@ -398,10 +408,10 @@ void d2_RenderFormToTextures(int k)
 							tflags = 1;
 						}
 						if ((*obj).value_06c) {
-							tflags = tflags | 8;
+							tflags |= 8;
 						}
 						if ((*obj).value_070) {
-							tflags = tflags | 0x10;
+							tflags |= 0x10;
 						}
 						d2_GetElementResourceSize(obj->value_000, &w, &h);
 						if ((*obj).value_1dc != -1) {
@@ -471,8 +481,6 @@ void d2_RenderFormToTextures(int k)
 			}
 		}
 		d2_FlushQueuedQuads(saved, d2_RenderToSurface, surf);
-		pp++;
-		ybase -= 0x100;
-	} while (ybase > -0x200);
+	}
 }
 #endif
