@@ -50,7 +50,7 @@ extern char g_62aaac[];
 extern int g_6f5e80[8];
 extern SceneEntry* g_6f5e78;
 
-extern SceneEntry* d3_GetSceneEntry(int);
+extern SceneEntry* lb_GetPlayerRecord(int);
 extern int d2_SetForm(int, int);
 extern void io_AppendText(const char*);
 extern int d2_AddElementToWindow(short, short, int, int);
@@ -85,7 +85,7 @@ void d2_ShowSceneSelectionInfo(void)
 	register int lineHeight;
 	const char* value;
 
-	scene = d3_GetSceneEntry(g_6f267c[g_6f5ea0 + 1]);
+	scene = lb_GetPlayerRecord(g_6f267c[g_6f5ea0 + 1]);
 	if (scene != 0) {
 		g_6f5e2c = scene->image;
 	}
@@ -131,7 +131,7 @@ void d2_ShowScenePlayerList(void)
 	io_AppendText(str_dollar_C);
 	i = 0;
 	do {
-		player = (Player*) d3_GetSceneEntry(g_6f267c[i + 1]);
+		player = (Player*) lb_GetPlayerRecord(g_6f267c[i + 1]);
 		if (player != 0) {
 			index = d2_AddElementToWindow(5, y, player->icon + 0x59a, d2_CurrentWindowId);
 			label = player->flag == 0 ? txt_TextEntries[277] : txt_TextEntries[287];

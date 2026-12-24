@@ -941,7 +941,7 @@ producer_functions = [
     "d3_FindSceneObjectByPtrOrName",
     "d3_FindSceneObjectByName",
     "d3_CreateSceneModelObject",
-    "d3_GetSceneEntry",
+    "lb_GetPlayerRecord",
 ]
 seed_params = [
     "d3_AccumulateAnimDelta:0",

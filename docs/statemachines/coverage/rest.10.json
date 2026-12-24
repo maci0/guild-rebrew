@@ -390,7 +390,7 @@
   {
     "file": "src/Develop/Units/d3/d3_GetSceneEntry.c",
     "verdict": "stateless",
-    "reason": "Wrapper around d3_LookupSceneEntry."
+    "reason": "Wrapper around lb_FindPlayerRecord."
   },
   {
     "file": "src/Develop/Units/d3/d3_GetSceneMemorySize.c",

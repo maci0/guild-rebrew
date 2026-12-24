@@ -768,7 +768,7 @@ void gm_ApplyGameSettings(void);
 int gm_ApplyLawChange(char* msg);
 void gm_ApplyMiracleEffect(char* actor, int mode);
 float gm_ApplyPlagueInfection(char* p);
-int gm_AreAllMultiplayerReady(void);
+int lb_AreAllPlayersReady(void);
 void gm_BeginPlayerTurn(void);
 int gm_BoostEntitySkill1(void* entity, void* request);
 int gm_BoostEntitySkill3(void* actor, void* request);

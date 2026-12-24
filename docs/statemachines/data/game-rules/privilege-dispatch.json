@@ -514,9 +514,9 @@
       "to": "handler",
       "guard": "index == 37",
       "calls": [
-        "lb_ExPlayerRecordBroadcast"
+        "gm_HandleIncitingHatredPrivilege"
       ],
-      "doc": "Privilege 37 (table slot 0x25) is decided by the client body filed as lb_ExPlayerRecordBroadcast (lobbycommands.c:379). It requires Amt 0x18 (of the holder, or of the target in modes 2 and 4), returns 9 when flag 0x200 of +0x1c8 is set, and in mode 3 or 4 opens d2_ShowIncitingHatredDialog.",
+      "doc": "Privilege 37 (table slot 0x25) is decided by gm_HandleIncitingHatredPrivilege. It requires Amt 0x18 (of the holder, or of the target in modes 2 and 4), returns 9 when flag 0x200 of +0x1c8 is set, and in mode 3 or 4 opens d2_ShowIncitingHatredDialog.",
       "src": "0x0069050c"
     },
     {
@@ -732,7 +732,7 @@
   ],
   "notes": [
     "The handler table was read from the GoldTL image at 0x00690478 (58 dword entries). The C file only declares it as char[].",
-    "Slot 37 holds the client body filed under the name lb_ExPlayerRecordBroadcast (lobbycommands.c:379, GoldTL 0x004f9300 RELOC). Only the server build at the same position (lobbycommands.c:304, SERVER 0x10014af0) broadcasts a player record; the client body is a privilege handler for Amt 0x18 that opens d2_ShowIncitingHatredDialog and labels the privilege with text 0x1dce.",
+    "Slot 37 holds gm_HandleIncitingHatredPrivilege (GoldTL 0x004f9300 RELOC), a privilege handler for Amt 0x18 that opens d2_ShowIncitingHatredDialog and labels the privilege with text 0x1dce.",
     "The request argument starts with the mode: 1 query own privilege, 3 execute own privilege, 2 query through a blackmailed person, 4 execute through a blackmailed person.",
     "The handler state links to privilege-request. Two more children of this machine by another author, privilege-action-handler and privilege-info-handler, describe the remaining handler families."
   ]

@@ -1,15 +1,21 @@
 [
   {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c",
+    "verdict": "machine",
+    "machine": "lb-client-hatred-reply-check",
+    "reason": "Handler of privilege 37 in slot 0x25 of the privilege table."
+  },
+  {
     "file": "src/Develop/DieGildeAddOn/command/lb_DispatchLobbyCommand.c",
     "verdict": "part-of",
     "machine": "lb-client-lobby-update-dispatch",
-    "reason": "Client table slot 0x5f. Forwards both arguments to d3_ApplyLobbySceneUpdate."
+    "reason": "Client table slot 0x5f. Forwards both arguments to lb_ExLobbyClientCommand."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
     "verdict": "machine",
     "machine": "lb-server-lobby-command-dispatch",
-    "reason": "Server lobby request switch and its seven handlers. Further machines from this file: lb-player-ready-status, lb-player-has-joined, lb-leave-lobby, lb-player-record-broadcast, lb-entity-sync, lb-route-command, lb-connection-lobby-state, lb-client-hatred-reply-check. Also a source of server-connection-slot (writes to slot flags 0x800, 0x2000 and 0x3000)."
+    "reason": "Server lobby request switch and its seven handlers. Further machines from this file: lb-player-ready-status, lb-player-has-joined, lb-leave-lobby, lb-player-record-broadcast, lb-entity-sync, lb-route-command, lb-connection-lobby-state. Also a source of server-connection-slot (writes to slot flags 0x800, 0x2000 and 0x3000)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/lb_AppendChatLog.c",

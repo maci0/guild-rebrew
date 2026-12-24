@@ -172,7 +172,7 @@
       "to": "running",
       "guard": "reply == 1",
       "calls": [
-        "d3_InitSceneState",
+        "lb_InitLobby",
         "cm_RecycleCommandQueueNode"
       ],
       "src": "cm_RecvSceneInitPacket.c:23",

@@ -198,7 +198,7 @@
   ],
   "notes": [
     "The function is named cm_RouteCommand but lives in lobbycommands.c and only serves lobby request 6. It is not the game command dispatcher; that is documented in the commands slice (cm-command-dispatch).",
-    "That the payload is chat text follows from the client side: d3_ApplyLobbySceneUpdate case 6 passes it to lb_AppendChatLog (d3_ApplyLobbySceneUpdate.c:85-87). The server does not look at the text.",
+    "That the payload is chat text follows from the client side: lb_ExLobbyClientCommand case 6 passes it to lb_AppendChatLog (d3_ApplyLobbySceneUpdate.c:85-87). The server does not look at the text.",
     "A player who whispers to itself receives the line once (lobbycommands.c:490-492)."
   ]
 }

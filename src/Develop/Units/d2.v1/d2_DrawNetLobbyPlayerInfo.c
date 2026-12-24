@@ -12,7 +12,7 @@ extern char g_779c72[];
 extern char g_779c82[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-D3_OBJECT_VIEW_TL* d3_GetSceneEntry(int);
+D3_OBJECT_VIEW_TL* lb_GetPlayerRecord(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int, int, int, int);
@@ -38,7 +38,7 @@ void d2_DrawNetLobbyPlayerInfo(void)
 	int x;
 	int y;
 
-	rec = d3_GetSceneEntry(*(int*) (lb_LobbyPlayerList + d2_NetLobbySelectedPlayerIdx * 4 + 4));
+	rec = lb_GetPlayerRecord(*(int*) (lb_LobbyPlayerList + d2_NetLobbySelectedPlayerIdx * 4 + 4));
 	if (rec != 0) {
 		g_779c6c = rec->f_c;
 	}

@@ -2239,7 +2239,7 @@ int cm_RecvSceneInitPacket(void)
 	if (packet->magic != 0xa03ef57c) {
 		return 1;
 	}
-	d3_InitSceneState(packet->client_id, packet->session_param);
+	lb_InitLobby(packet->client_id, packet->session_param);
 	cm_RecycleCommandQueueNode((char*) packet);
 	return 0;
 }
@@ -14856,7 +14856,7 @@ found:
 /* ADDRESS: GOLDDE 0x004cce00 */
 int lb_DispatchLobbyCommand(char* rec, char* out)
 {
-	return d3_ApplyLobbySceneUpdate(rec, out);
+	return lb_ExLobbyClientCommand(rec, out);
 }
 
 /* ADDRESS: GOLDTL 0x004cd990 */
