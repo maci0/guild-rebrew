@@ -101,7 +101,7 @@ extern int* d2_CityMapPreviewSurface;
 int* d2_CloneSurface(int* surface);
 void d2_ReleaseSurface(int* surface);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int* src, int dst_x, int dst_y, int* dst);
-void d2_UpdateActiveSlotImages(void);
+void d2_UpdateAllRoutePointImages(void);
 void d2_DestroyControlPanel(void* dialog);
 #endif
 
@@ -564,7 +564,7 @@ void d2_RunTradeRouteEditor(char* obj)
 		}
 		d2_UpdateRouteMapControlStates((void*) d2_ActiveRouteListHead, town);
 #ifdef REBREW_GOLD
-		d2_UpdateActiveSlotImages();
+		d2_UpdateAllRoutePointImages();
 #else
 		d2_UpdateAllRoutePointImages();
 #endif

@@ -5,7 +5,7 @@
 
 /* ADDRESS: GOLD 0x004bf3b0 */
 /* ADDRESS: GOLDDE 0x004bf3b0 */
-void d2_UpdateActiveSlotImages(void)
+void d2_UpdateAllRoutePointImages(void)
 {
 	D2_RADIO_SLOT* slot;
 	for (slot = d2_RadioSlots; (int) slot < (int) (d2_RadioSlots + 8); slot++) {

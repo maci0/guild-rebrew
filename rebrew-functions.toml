@@ -181939,11 +181939,11 @@ updated_by = "test"
 ["GOLD.0x004bf3b0"]
 size = 33
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-04T21:18:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-24T23:30:55+00:00"
 file = "src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c"
-name = "d2_UpdateActiveSlotImages"
-symbol = "_d2_UpdateActiveSlotImages"
+name = "d2_UpdateAllRoutePointImages"
+symbol = "_d2_UpdateAllRoutePointImages"
 kind = "FUNCTION"
 similarity = 100.0
 
@@ -446338,12 +446338,12 @@ measured_at = "2026-12-24T21:44:57+00:00"
 ["GOLDDE.0x004bf3b0"]
 size = 33
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "rename"
+updated_at = "2026-12-24T23:30:55+00:00"
 file = "src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c"
-name = "d2_UpdateActiveSlotImages"
+name = "d2_UpdateAllRoutePointImages"
 kind = "FUNCTION"
-symbol = "_d2_UpdateActiveSlotImages"
+symbol = "_d2_UpdateAllRoutePointImages"
 similarity = 100.0
 
 ["GOLDDE.0x004bf3b0".verification]
