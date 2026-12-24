@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
 
 #include <string.h>
 extern char str_empty;
@@ -12,7 +13,7 @@ extern char str_empty;
 extern unsigned short gm_GameTimeHour;
 #endif
 #include "Develop/Units/vfs/txt_text_ids.h"
-extern int gm_GameTime;
+extern pos14_7f4c00 gm_GameTime;
 
 /* Out-parameter block of the einbrecher search helper at 0x55be70. */
 typedef struct {
@@ -53,6 +54,7 @@ double gm_RandomFloat01(void);
 int __ftol(void);
 int sprintf(char*, const char*, ...);
 void he_FreeAction(char*);
+char* he_fn_Handlung(void);
 int he_HasNoActiveAction0x62(char*);
 float gm_GetSeasonPrice(int id, unsigned char a);
 int gm_GetMsgField(char*, char*);
@@ -72,11 +74,35 @@ int gm_GetMsgField(char*, char*);
 #define MSG_COPY(dst)                                                                                                  \
 	do {                                                                                                               \
 		char* _msg = (dst);                                                                                            \
-		*(int*) _msg = gm_GameTime;                                                                                    \
+		*(int*) _msg = *(int*) &gm_GameTime;                                                                           \
 		*(int*) (_msg + 4) = *(int*) &gm_GameTimeHour;                                                                 \
 		*(int*) (_msg + 8) = EINBRUCH_TIME_SLICE;                                                                      \
 		*(unsigned short*) (_msg + 12) = *(unsigned short*) &gm_GameTimeTailWord;                                      \
 	} while (0)
+
+/* Finds a record other than the entity whose 0xac field matches the entity's,
+ * flags that entity, then copies the current selection into it. */
+void he_StartEinbruch(char* action)
+{
+	pos14_7f4c00* clockPtr;
+	char* cur;
+
+	cur = (char*) he_StartHandlungSearch(1, 0, 0x3f);
+	if (cur != 0) {
+		do {
+			if (cur != action && ((HE_ACTION_RECORD*) cur)->f_ac.s32 == *(int*) (action + 0xac)) {
+				break;
+			}
+			cur = (char*) he_fn_Handlung();
+		} while (cur != 0);
+		if (cur != 0) {
+			*(int*) (action + 0x70) = -1;
+		}
+	}
+	clockPtr = (pos14_7f4c00*) (action + 0x52);
+	*clockPtr = gm_GameTime;
+	gm_AddTime(clockPtr, 0, 0, 1);
+}
 
 /* Advances the active message of the player object through its states. */
 /* ADDRESS: GOLDTL 0x00569ff0 */
