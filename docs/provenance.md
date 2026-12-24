@@ -42515,3 +42515,6 @@ The maintainer asked for a cleanup, a merge of every open branch and a minor rel
 - Decision owner: user (merge PRs cleanly, keep the better code).
 - 2026-12-24. The 842 rows of PR #64's files are recorded in every edition, and the atlas references follow the new lines. Decision owner: user (merge contributed PRs, keep the atlas current). Reason: the PR recorded its own editions only. Change: 86 more rows are RELOC, most of them German; four atlas references were set by hand. Verification: measured on the gate VMs from the committed sources; `bun run check` reports 0 errors; server.dll byte identical.
 - 2026-12-24. Status graphs refreshed by the pre-push hook after the merge of PR 64. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
+
+## 2026-12-24 Release 1.60.0
+Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Matched functions rise from 4500 to 4549 (GOLD), 5162 to 5206 (GOLDTL), 4499 to 4548 (GOLDDE) and 4476 to 4516 (GOLDDETL); the servers stay complete. Verification: `server.dll` byte identical, all four clients link without LNK2001, LNK2019 or LNK2005, lint 0 errors and 0 warnings on all targets, checkpoint without a fall below RELOC, 314 tests pass. The relinked clients were not started.
