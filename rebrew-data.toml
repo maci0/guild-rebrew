@@ -128826,16 +128826,15 @@ updated_by = "data"
 updated_at = "2026-12-14T12:23:49+00:00"
 
 ["GOLD.0x009367e0"]
-file = "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_CommandQueuePool"
 type = "struct CMD_FREE_NODE[8192]"
 size = 1253376
 section = ".data"
 storage_kind = "object"
-moved_from = "0x9367d8"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:17:53+00:00"
 
 ["GOLD.0x009367e0".verification]
 status = "DISPLACED"
