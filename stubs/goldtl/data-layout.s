@@ -385,7 +385,6 @@ VAR _gm_AmbientAnimalSpawnTick, 0x7728f0
 VAR _gm_QueuedAnimalModelCount, 0x7728f4
 VAR _g_6f0748, 0x7728f8
 VAR _plt_NextPlantSlotId, 0x7728f8
-VAR _d2_SelectedRoutePointObj, 0x772904
 VAR _msx_OutdoorTrackLogBuf, 0x772910
 VAR _msx_SeasonTrackLogBuf, 0x772a10
 VAR _gm_AmbientLogBuf, 0x772b10

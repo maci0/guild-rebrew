@@ -179925,13 +179925,13 @@ kind = "FUNCTION"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_AllocRoutePoint"
 symbol = "_rt_AllocRoutePoint"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_AllocRoutePoint.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c"
 
 ["GOLD.0x004bd950".verification]
 source_hash = "09a3a5bf8439ae6235828c866e400ee151dcbaebe0e0e25445874782afc9b269"
@@ -180036,13 +180036,13 @@ kind = "FUNCTION"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_m_UnlinkAndFreeNode"
 kind = "FUNCTION"
 name = "m_UnlinkAndFreeNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
+moved_from = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
 
 ["GOLD.0x004bd9b0".verification]
 source_hash = "deec0630f2147c4c308552b952b394d6644f7edbeac59edaf2838fa5b327962e"
@@ -180070,13 +180070,13 @@ measured_at = "2026-12-24T22:14:50+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_rt_FreeRoutePoints"
 kind = "FUNCTION"
 name = "rt_FreeRoutePoints"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_FreeRoutePoints.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c"
 
 ["GOLD.0x004bd9e0".verification]
 source_hash = "acfe3fdb8839c3c9e7ae61f2087d8a294288b68a9718ba3ebcc545d00006de4d"
@@ -180104,13 +180104,13 @@ measured_at = "2026-12-24T22:14:50+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_CloneRoutePoints"
 symbol = "_rt_CloneRoutePoints"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_CloneRoutePoints.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c"
 
 ["GOLD.0x004bda00".verification]
 source_hash = "f278886e74b8b4ba0294240f6c89f63b21576ffeccd6f0e6b20551f902958455"
@@ -180202,13 +180202,14 @@ kind = "FUNCTION"
 ["GOLD.0x004bda60"]
 size = 27
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-11-30T22:08:54+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_FindLinkedRecordIndex"
 symbol = "_d2_FindLinkedRecordIndex"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c"
 
 ["GOLD.0x004bda60".verification]
 source_hash = "6f18f91252cdeed91c1d4c0f6dc2fb09cde9f9e834e3fcb7fe3b64810278abab"
@@ -180306,13 +180307,14 @@ kind = "FUNCTION"
 ["GOLD.0x004bda80"]
 size = 27
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-11-30T20:45:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetChainNodeAtIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "gm_GetChainNodeAtIndex"
 symbol = "_gm_GetChainNodeAtIndex"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetChainNodeAtIndex.c"
 
 ["GOLD.0x004bda80".verification]
 source_hash = "f132800fe44f5e3b00735b073e43126b8a95ed41ab59d6468f794d2ceb18f350"
@@ -180411,13 +180413,13 @@ kind = "FUNCTION"
 size = 19
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-21T07:04:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_CountRoutePoints"
 symbol = "_rt_CountRoutePoints"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLD.0x004bdaa0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -180509,13 +180511,14 @@ kind = "FUNCTION"
 ["GOLD.0x004bdac0"]
 size = 30
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T03:59:50+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ResetRouteRadioGroup"
 symbol = "_d2_ResetRouteRadioGroup"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c"
 
 ["GOLD.0x004bdac0".verification]
 source_hash = "612ac10f21c6655bd511b651a9ea39d7593bb6283d99732a41036a4f296f7f1e"
@@ -180585,13 +180588,14 @@ kind = "FUNCTION"
 ["GOLD.0x004bdae0"]
 size = 65
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:12:33+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildRadioGroupFromSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_BuildRadioGroupFromSlots"
 symbol = "_d2_BuildRadioGroupFromSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BuildRadioGroupFromSlots.c"
 
 ["GOLD.0x004bdae0".verification]
 source_hash = "9cee06170eeea66acf1c542754163a5dacf33127eb8e846ffaf9a6ea236e8f2e"
@@ -180684,12 +180688,13 @@ kind = "FUNCTION"
 size = 351
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:31:43+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddRoutePointMarker.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_AddRoutePointMarker"
 symbol = "_d2_AddRoutePointMarker"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddRoutePointMarker.c"
 
 ["GOLD.0x004bdb30".verification]
 source_hash = "7814137ac3f5a4a3eaec402fc9240670833052fab7022a9596d74b819950631e"
@@ -180782,13 +180787,14 @@ kind = "FUNCTION"
 ["GOLD.0x004bdc90"]
 size = 15
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:10:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_PollRadioSlotControl.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_PollRadioSlotControl"
 symbol = "_d2_PollRadioSlotControl"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PollRadioSlotControl.c"
 
 ["GOLD.0x004bdc90".verification]
 source_hash = "628cf849ea0a4a0c0d386651f49b892c84516c2207d48b28b9d3582ecf190a9c"
@@ -180880,13 +180886,14 @@ kind = "FUNCTION"
 ["GOLD.0x004bdca0"]
 size = 33
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T20:30:38+00:00"
-file = "src/Develop/Units/d2.v1/d2_PollRadioSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_PollRadioSlots"
 symbol = "_d2_PollRadioSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PollRadioSlots.c"
 
 ["GOLD.0x004bdca0".verification]
 source_hash = "0acdfffaf702b53ad19481ca1591d48c3d9ecf2bc7d89e85c31f20f8f6fdaa39"
@@ -180978,13 +180985,14 @@ kind = "FUNCTION"
 ["GOLD.0x004bdcd0"]
 size = 1185
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T01:55:12+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ShowRoutingChooseGoodDialog"
 symbol = "_d2_ShowRoutingChooseGoodDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
 
 ["GOLD.0x004bdcd0".verification]
 source_hash = "50a42fbf42fb409702d4270f735dd8df789b7419cddc7e31b24234ebce97f6cb"
@@ -181083,13 +181091,14 @@ updated_by = "test"
 ["GOLD.0x004be180"]
 size = 549
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T01:03:53+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RunChooseRoutingGoodDialog"
 symbol = "_d2_RunChooseRoutingGoodDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c"
 
 ["GOLD.0x004be180".verification]
 source_hash = "8882a5fe699027df24f041c4c40a3d5c5dc21827f4af5895850c60adc18253ae"
@@ -181188,13 +181197,14 @@ updated_by = "test"
 ["GOLD.0x004be3b0"]
 size = 990
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T23:57:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
 symbol = "_d2_ChooseRoutingGood"
 name = "d2_ChooseRoutingGood"
 kind = "FUNCTION"
-file = "src/Develop/Units/d2.v1/d2_ChooseRoutingGood.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChooseRoutingGood.c"
 
 ["GOLD.0x004be3b0".verification]
 source_hash = "0e80df8a808be8c4b6d82f865646f63c9025b3cfadb6350f7357df733d0d1e39"
@@ -181288,13 +181298,13 @@ kind = "FUNCTION"
 size = 329
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_CreateRouteWareSlot"
 symbol = "_d2_CreateRouteWareSlot"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLD.0x004be790".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -181451,13 +181461,13 @@ kind = "FUNCTION"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_DestroyElementTriple"
 symbol = "_d2_DestroyElementTriple"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLD.0x004be8e0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -181550,13 +181560,13 @@ kind = "FUNCTION"
 size = 16
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-23T15:55:28+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ResetElementTriple"
 symbol = "_d2_ResetElementTriple"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ResetElementTriple.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLD.0x004be930".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -181648,14 +181658,14 @@ kind = "FUNCTION"
 ["GOLD.0x004be940"]
 size = 1854
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:31:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_EditRoutePointDialog"
 symbol = "_d2_EditRoutePointDialog"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLD.0x004be940".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -181771,13 +181781,14 @@ updated_by = "test"
 ["GOLD.0x004bf080"]
 size = 734
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:13:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RunRoutingSettingsDialog"
 symbol = "_d2_RunRoutingSettingsDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c"
 
 ["GOLD.0x004bf080".verification]
 source_hash = "733e496eb5071e641ad5b51f2d26ae80f69cc79c90b898e6546194f57df592ae"
@@ -181870,13 +181881,14 @@ kind = "FUNCTION"
 ["GOLD.0x004bf360"]
 size = 73
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T21:41:31+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_UpdateRoutePointImage"
 symbol = "_d2_UpdateRoutePointImage"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c"
 
 [["GOLD.0x004bf360".binding_history]]
 action = "retire"
@@ -181939,13 +181951,14 @@ updated_by = "test"
 ["GOLD.0x004bf3b0"]
 size = 33
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-24T23:30:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_UpdateAllRoutePointImages"
 symbol = "_d2_UpdateAllRoutePointImages"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c"
 
 ["GOLD.0x004bf3b0".verification]
 source_hash = "a1882ba3583d832a67fd535291439c94b5cd1965f97ba915e4cd5d656236b7af"
@@ -182038,12 +182051,13 @@ kind = "FUNCTION"
 size = 36
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:11:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindRadioSlotByValue.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_FindRadioSlotByValue"
 kind = "FUNCTION"
 name = "d2_FindRadioSlotByValue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindRadioSlotByValue.c"
 
 ["GOLD.0x004bf3e0".verification]
 source_hash = "0542bcfa7939ec9499b3ef52b06aee5606ee5a1494a1326c0f236450e37c70f1"
@@ -182071,13 +182085,13 @@ measured_at = "2026-12-24T20:27:33+00:00"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:23+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearRoutePointSlot.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_ClearRoutePointSlot"
 kind = "FUNCTION"
 name = "d2_ClearRoutePointSlot"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ClearRouteMarkerSlot.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ClearRoutePointSlot.c"
 
 ["GOLD.0x004bf410".verification]
 source_hash = "6c3d58256a94524d9acc739aa9bfdd807cf81c3560ada5150a776613e620104a"
@@ -182104,13 +182118,14 @@ measured_at = "2026-12-24T22:14:50+00:00"
 ["GOLD.0x004bf440"]
 size = 358
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:10:28+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_UpdateRouteMapControlStates"
 symbol = "_d2_UpdateRouteMapControlStates"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c"
 
 ["GOLD.0x004bf440".verification]
 source_hash = "9601033e3eccb639d7ffa0f475d90cd35e62a43f3b78b23b84b7d5b5df359512"
@@ -182266,13 +182281,14 @@ kind = "FUNCTION"
 ["GOLD.0x004bf5b0"]
 size = 1158
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T01:55:27+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
 symbol = "_d2_RunTradeRouteEditor"
 name = "d2_RunTradeRouteEditor"
 kind = "FUNCTION"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLD.0x004bf5b0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -182435,13 +182451,14 @@ updated_by = "test"
 ["GOLD.0x004bfa40"]
 size = 543
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T21:38:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_UnloadTransportCargoAtStop.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "he_UnloadTransportCargoAtStop"
 symbol = "_he_UnloadTransportCargoAtStop"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_UnloadTransportCargoAtStop.c"
 
 ["GOLD.0x004bfa40".verification]
 source_hash = "ac5bc4ac0aecf26e73d6e5285473107e51887846edb2d04c8ae84617ab297f1a"
@@ -182540,13 +182557,14 @@ updated_by = "test"
 ["GOLD.0x004bfc60"]
 size = 730
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T21:00:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_BuyTransportCargoAtStop.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "he_BuyTransportCargoAtStop"
 symbol = "_he_BuyTransportCargoAtStop"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_BuyTransportCargoAtStop.c"
 
 ["GOLD.0x004bfc60".verification]
 source_hash = "394912746c4c45450f9223f716b18e0b8eca4e768a1a6916e7f603cc04905567"
@@ -182639,13 +182657,13 @@ kind = "FUNCTION"
 size = 241
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:29+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "ls_SaveRoutes"
 symbol = "_ls_SaveRoutes"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveRoutes.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c"
 
 ["GOLD.0x004bff40".verification]
 source_hash = "2f56b748dc995dd70698eba78005b69e2629e7823a9177f1e8eb658351c5a47d"
@@ -182737,13 +182755,14 @@ kind = "FUNCTION"
 ["GOLD.0x004c0040"]
 size = 354
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T00:04:14+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRoutePoints.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:35+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "ls_LoadRoutePoints"
 symbol = "_ls_LoadRoutePoints"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRoutePoints.c"
 
 ["GOLD.0x004c0040".verification]
 source_hash = "6d6a59492c02fc4c24e1d5750eb72da3f1a6a0131df8ff65b4ba0846923e9ec2"
@@ -445615,13 +445634,13 @@ measured_at = "2026-12-24T20:29:33+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_AllocRoutePoint"
 kind = "FUNCTION"
 symbol = "_rt_AllocRoutePoint"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_AllocRoutePoint.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c"
 
 ["GOLDDE.0x004bd950".verification]
 source_hash = "09a3a5bf8439ae6235828c866e400ee151dcbaebe0e0e25445874782afc9b269"
@@ -445649,13 +445668,13 @@ measured_at = "2026-12-24T22:16:23+00:00"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "m_UnlinkAndFreeNode"
 kind = "FUNCTION"
 symbol = "_m_UnlinkAndFreeNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
+moved_from = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
 
 ["GOLDDE.0x004bd9b0".verification]
 source_hash = "deec0630f2147c4c308552b952b394d6644f7edbeac59edaf2838fa5b327962e"
@@ -445683,13 +445702,13 @@ measured_at = "2026-12-24T22:16:23+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_FreeRoutePoints"
 kind = "FUNCTION"
 symbol = "_rt_FreeRoutePoints"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_FreeRoutePoints.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c"
 
 ["GOLDDE.0x004bd9e0".verification]
 source_hash = "acfe3fdb8839c3c9e7ae61f2087d8a294288b68a9718ba3ebcc545d00006de4d"
@@ -445717,13 +445736,13 @@ measured_at = "2026-12-24T22:16:23+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_CloneRoutePoints"
 kind = "FUNCTION"
 symbol = "_rt_CloneRoutePoints"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_CloneRoutePoints.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c"
 
 ["GOLDDE.0x004bda00".verification]
 source_hash = "f278886e74b8b4ba0294240f6c89f63b21576ffeccd6f0e6b20551f902958455"
@@ -445750,13 +445769,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004bda60"]
 size = 27
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_FindLinkedRecordIndex"
 kind = "FUNCTION"
 symbol = "_d2_FindLinkedRecordIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c"
 
 ["GOLDDE.0x004bda60".verification]
 source_hash = "6f18f91252cdeed91c1d4c0f6dc2fb09cde9f9e834e3fcb7fe3b64810278abab"
@@ -445783,13 +445803,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004bda80"]
 size = 27
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetChainNodeAtIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "gm_GetChainNodeAtIndex"
 kind = "FUNCTION"
 symbol = "_gm_GetChainNodeAtIndex"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetChainNodeAtIndex.c"
 
 ["GOLDDE.0x004bda80".verification]
 source_hash = "f132800fe44f5e3b00735b073e43126b8a95ed41ab59d6468f794d2ceb18f350"
@@ -445816,13 +445837,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004bdaa0"]
 size = 19
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_CountRoutePoints"
 kind = "FUNCTION"
 symbol = "_rt_CountRoutePoints"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDE.0x004bdaa0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -445849,13 +445871,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004bdac0"]
 size = 30
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ResetRouteRadioGroup"
 kind = "FUNCTION"
 symbol = "_d2_ResetRouteRadioGroup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c"
 
 ["GOLDDE.0x004bdac0".verification]
 source_hash = "612ac10f21c6655bd511b651a9ea39d7593bb6283d99732a41036a4f296f7f1e"
@@ -445882,13 +445905,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004bdae0"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildRadioGroupFromSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_BuildRadioGroupFromSlots"
 kind = "FUNCTION"
 symbol = "_d2_BuildRadioGroupFromSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BuildRadioGroupFromSlots.c"
 
 ["GOLDDE.0x004bdae0".verification]
 source_hash = "9cee06170eeea66acf1c542754163a5dacf33127eb8e846ffaf9a6ea236e8f2e"
@@ -445915,13 +445939,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004bdb30"]
 size = 351
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddRoutePointMarker.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_AddRoutePointMarker"
 kind = "FUNCTION"
 symbol = "_d2_AddRoutePointMarker"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddRoutePointMarker.c"
 
 ["GOLDDE.0x004bdb30".verification]
 source_hash = "7814137ac3f5a4a3eaec402fc9240670833052fab7022a9596d74b819950631e"
@@ -445948,13 +445973,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004bdc90"]
 size = 15
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_PollRadioSlotControl.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_PollRadioSlotControl"
 kind = "FUNCTION"
 symbol = "_d2_PollRadioSlotControl"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PollRadioSlotControl.c"
 
 ["GOLDDE.0x004bdc90".verification]
 source_hash = "628cf849ea0a4a0c0d386651f49b892c84516c2207d48b28b9d3582ecf190a9c"
@@ -445981,13 +446007,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004bdca0"]
 size = 33
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_PollRadioSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_PollRadioSlots"
 kind = "FUNCTION"
 symbol = "_d2_PollRadioSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PollRadioSlots.c"
 
 ["GOLDDE.0x004bdca0".verification]
 source_hash = "0acdfffaf702b53ad19481ca1591d48c3d9ecf2bc7d89e85c31f20f8f6fdaa39"
@@ -446014,13 +446041,14 @@ measured_at = "2026-12-24T21:44:57+00:00"
 ["GOLDDE.0x004bdcd0"]
 size = 1185
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:22:36+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ShowRoutingChooseGoodDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowRoutingChooseGoodDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
 
 ["GOLDDE.0x004bdcd0".verification]
 source_hash = "50a42fbf42fb409702d4270f735dd8df789b7419cddc7e31b24234ebce97f6cb"
@@ -446053,13 +446081,14 @@ updated_by = "test"
 ["GOLDDE.0x004be180"]
 size = 549
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RunChooseRoutingGoodDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseRoutingGoodDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c"
 
 ["GOLDDE.0x004be180".verification]
 source_hash = "8882a5fe699027df24f041c4c40a3d5c5dc21827f4af5895850c60adc18253ae"
@@ -446086,13 +446115,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004be3b0"]
 size = 990
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T23:57:45+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseRoutingGood.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ChooseRoutingGood"
 kind = "FUNCTION"
 symbol = "_d2_ChooseRoutingGood"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChooseRoutingGood.c"
 
 ["GOLDDE.0x004be3b0".verification]
 source_hash = "0e80df8a808be8c4b6d82f865646f63c9025b3cfadb6350f7357df733d0d1e39"
@@ -446120,13 +446150,13 @@ measured_at = "2026-12-24T22:16:23+00:00"
 size = 329
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_CreateRouteWareSlot"
 kind = "FUNCTION"
 symbol = "_d2_CreateRouteWareSlot"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDE.0x004be790".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -446154,13 +446184,13 @@ measured_at = "2026-12-24T22:16:23+00:00"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_DestroyElementTriple"
 kind = "FUNCTION"
 symbol = "_d2_DestroyElementTriple"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDE.0x004be8e0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -446188,13 +446218,13 @@ measured_at = "2026-12-24T22:16:23+00:00"
 size = 16
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-23T15:55:40+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ResetElementTriple"
 kind = "FUNCTION"
 symbol = "_d2_ResetElementTriple"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ResetElementTriple.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDE.0x004be930".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -446221,14 +446251,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004be940"]
 size = 1854
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:31:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_EditRoutePointDialog"
 kind = "FUNCTION"
 symbol = "_d2_EditRoutePointDialog"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDE.0x004be940".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -446272,13 +446302,14 @@ updated_by = "test"
 ["GOLDDE.0x004bf080"]
 size = 734
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RunRoutingSettingsDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunRoutingSettingsDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c"
 
 ["GOLDDE.0x004bf080".verification]
 source_hash = "733e496eb5071e641ad5b51f2d26ae80f69cc79c90b898e6546194f57df592ae"
@@ -446305,13 +446336,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004bf360"]
 size = 73
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_UpdateRoutePointImage"
 kind = "FUNCTION"
 symbol = "_d2_UpdateRoutePointImage"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c"
 
 ["GOLDDE.0x004bf360".verification]
 source_hash = "371e02bf8cf410e1b5a9673f5c25bf2140c289d0765a0d1099fa49e1f2691a72"
@@ -446338,13 +446370,14 @@ measured_at = "2026-12-24T21:44:57+00:00"
 ["GOLDDE.0x004bf3b0"]
 size = 33
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-24T23:30:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_UpdateAllRoutePointImages"
 kind = "FUNCTION"
 symbol = "_d2_UpdateAllRoutePointImages"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c"
 
 ["GOLDDE.0x004bf3b0".verification]
 source_hash = "a1882ba3583d832a67fd535291439c94b5cd1965f97ba915e4cd5d656236b7af"
@@ -446371,13 +446404,14 @@ measured_at = "2026-12-24T21:44:57+00:00"
 ["GOLDDE.0x004bf3e0"]
 size = 36
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindRadioSlotByValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_FindRadioSlotByValue"
 kind = "FUNCTION"
 symbol = "_d2_FindRadioSlotByValue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindRadioSlotByValue.c"
 
 ["GOLDDE.0x004bf3e0".verification]
 source_hash = "0542bcfa7939ec9499b3ef52b06aee5606ee5a1494a1326c0f236450e37c70f1"
@@ -446405,13 +446439,13 @@ measured_at = "2026-12-24T20:29:33+00:00"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:29+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearRoutePointSlot.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ClearRoutePointSlot"
 kind = "FUNCTION"
 symbol = "_d2_ClearRoutePointSlot"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ClearRouteMarkerSlot.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ClearRoutePointSlot.c"
 
 ["GOLDDE.0x004bf410".verification]
 source_hash = "6c3d58256a94524d9acc739aa9bfdd807cf81c3560ada5150a776613e620104a"
@@ -446438,13 +446472,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004bf440"]
 size = 358
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_UpdateRouteMapControlStates"
 kind = "FUNCTION"
 symbol = "_d2_UpdateRouteMapControlStates"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c"
 
 ["GOLDDE.0x004bf440".verification]
 source_hash = "9601033e3eccb639d7ffa0f475d90cd35e62a43f3b78b23b84b7d5b5df359512"
@@ -446471,13 +446506,14 @@ measured_at = "2026-12-24T21:44:57+00:00"
 ["GOLDDE.0x004bf5b0"]
 size = 1158
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:22:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RunTradeRouteEditor"
 kind = "FUNCTION"
 symbol = "_d2_RunTradeRouteEditor"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDE.0x004bf5b0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -446510,13 +446546,14 @@ updated_by = "test"
 ["GOLDDE.0x004bfa40"]
 size = 543
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_UnloadTransportCargoAtStop.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "he_UnloadTransportCargoAtStop"
 kind = "FUNCTION"
 symbol = "_he_UnloadTransportCargoAtStop"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_UnloadTransportCargoAtStop.c"
 
 ["GOLDDE.0x004bfa40".verification]
 source_hash = "ac5bc4ac0aecf26e73d6e5285473107e51887846edb2d04c8ae84617ab297f1a"
@@ -446543,13 +446580,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004bfc60"]
 size = 730
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_BuyTransportCargoAtStop.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "he_BuyTransportCargoAtStop"
 kind = "FUNCTION"
 symbol = "_he_BuyTransportCargoAtStop"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_BuyTransportCargoAtStop.c"
 
 ["GOLDDE.0x004bfc60".verification]
 source_hash = "394912746c4c45450f9223f716b18e0b8eca4e768a1a6916e7f603cc04905567"
@@ -446577,13 +446615,13 @@ measured_at = "2026-12-24T20:29:33+00:00"
 size = 241
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "ls_SaveRoutes"
 kind = "FUNCTION"
 symbol = "_ls_SaveRoutes"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveRoutes.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c"
 
 ["GOLDDE.0x004bff40".verification]
 source_hash = "2f56b748dc995dd70698eba78005b69e2629e7823a9177f1e8eb658351c5a47d"
@@ -446610,13 +446648,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004c0040"]
 size = 354
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRoutePoints.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "ls_LoadRoutePoints"
 kind = "FUNCTION"
 symbol = "_ls_LoadRoutePoints"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRoutePoints.c"
 
 ["GOLDDE.0x004c0040".verification]
 source_hash = "6d6a59492c02fc4c24e1d5750eb72da3f1a6a0131df8ff65b4ba0846923e9ec2"
@@ -606999,13 +607038,13 @@ measured_at = "2026-12-24T20:29:53+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_AllocRoutePoint"
 kind = "FUNCTION"
 symbol = "_rt_AllocRoutePoint"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_AllocRoutePoint.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c"
 
 ["GOLDDETL.0x004abd70".verification]
 source_hash = "09a3a5bf8439ae6235828c866e400ee151dcbaebe0e0e25445874782afc9b269"
@@ -607033,13 +607072,13 @@ measured_at = "2026-12-24T22:16:40+00:00"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "m_UnlinkAndFreeNode"
 kind = "FUNCTION"
 symbol = "_m_UnlinkAndFreeNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
+moved_from = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
 
 ["GOLDDETL.0x004abdd0".verification]
 source_hash = "deec0630f2147c4c308552b952b394d6644f7edbeac59edaf2838fa5b327962e"
@@ -607067,13 +607106,13 @@ measured_at = "2026-12-24T22:16:40+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_FreeRoutePoints"
 kind = "FUNCTION"
 symbol = "_rt_FreeRoutePoints"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_FreeRoutePoints.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c"
 
 ["GOLDDETL.0x004abe00".verification]
 source_hash = "acfe3fdb8839c3c9e7ae61f2087d8a294288b68a9718ba3ebcc545d00006de4d"
@@ -607101,13 +607140,13 @@ measured_at = "2026-12-24T22:16:40+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_CloneRoutePoints"
 kind = "FUNCTION"
 symbol = "_rt_CloneRoutePoints"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_CloneRoutePoints.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c"
 
 ["GOLDDETL.0x004abe20".verification]
 source_hash = "f278886e74b8b4ba0294240f6c89f63b21576ffeccd6f0e6b20551f902958455"
@@ -607134,13 +607173,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x004abe80"]
 size = 27
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_FindLinkedRecordIndex"
 kind = "FUNCTION"
 symbol = "_d2_FindLinkedRecordIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c"
 
 ["GOLDDETL.0x004abe80".verification]
 source_hash = "6f18f91252cdeed91c1d4c0f6dc2fb09cde9f9e834e3fcb7fe3b64810278abab"
@@ -607167,13 +607207,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x004abea0"]
 size = 27
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetChainNodeAtIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "gm_GetChainNodeAtIndex"
 kind = "FUNCTION"
 symbol = "_gm_GetChainNodeAtIndex"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetChainNodeAtIndex.c"
 
 ["GOLDDETL.0x004abea0".verification]
 source_hash = "f132800fe44f5e3b00735b073e43126b8a95ed41ab59d6468f794d2ceb18f350"
@@ -607201,13 +607242,13 @@ measured_at = "2026-12-24T20:29:53+00:00"
 size = 19
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-21T07:04:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "rt_CountRoutePoints"
 kind = "FUNCTION"
 symbol = "_rt_CountRoutePoints"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDETL.0x004abec0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -607234,13 +607275,14 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004abee0"]
 size = 30
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ResetRouteRadioGroup"
 kind = "FUNCTION"
 symbol = "_d2_ResetRouteRadioGroup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c"
 
 ["GOLDDETL.0x004abee0".verification]
 source_hash = "612ac10f21c6655bd511b651a9ea39d7593bb6283d99732a41036a4f296f7f1e"
@@ -607267,13 +607309,14 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004abf00"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildRadioGroupFromSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_BuildRadioGroupFromSlots"
 kind = "FUNCTION"
 symbol = "_d2_BuildRadioGroupFromSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BuildRadioGroupFromSlots.c"
 
 ["GOLDDETL.0x004abf00".verification]
 source_hash = "9cee06170eeea66acf1c542754163a5dacf33127eb8e846ffaf9a6ea236e8f2e"
@@ -607301,12 +607344,13 @@ measured_at = "2026-12-24T22:16:40+00:00"
 size = 333
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:31:43+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddRoutePointMarker.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_AddRoutePointMarker"
 kind = "FUNCTION"
 symbol = "_d2_AddRoutePointMarker"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddRoutePointMarker.c"
 
 ["GOLDDETL.0x004abf50".verification]
 source_hash = "7814137ac3f5a4a3eaec402fc9240670833052fab7022a9596d74b819950631e"
@@ -607333,13 +607377,14 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004ac0a0"]
 size = 15
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_PollRadioSlotControl.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_PollRadioSlotControl"
 kind = "FUNCTION"
 symbol = "_d2_PollRadioSlotControl"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PollRadioSlotControl.c"
 
 ["GOLDDETL.0x004ac0a0".verification]
 source_hash = "628cf849ea0a4a0c0d386651f49b892c84516c2207d48b28b9d3582ecf190a9c"
@@ -607366,13 +607411,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x004ac0b0"]
 size = 33
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_PollRadioSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_PollRadioSlots"
 kind = "FUNCTION"
 symbol = "_d2_PollRadioSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PollRadioSlots.c"
 
 ["GOLDDETL.0x004ac0b0".verification]
 source_hash = "0acdfffaf702b53ad19481ca1591d48c3d9ecf2bc7d89e85c31f20f8f6fdaa39"
@@ -607399,13 +607445,14 @@ measured_at = "2026-12-24T21:45:09+00:00"
 ["GOLDDETL.0x004ac0e0"]
 size = 1173
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T11:01:08+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ShowRoutingChooseGoodDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowRoutingChooseGoodDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
 
 ["GOLDDETL.0x004ac0e0".verification]
 source_hash = "50a42fbf42fb409702d4270f735dd8df789b7419cddc7e31b24234ebce97f6cb"
@@ -607438,13 +607485,14 @@ updated_by = "test"
 ["GOLDDETL.0x004ac580"]
 size = 543
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RunChooseRoutingGoodDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunChooseRoutingGoodDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c"
 
 ["GOLDDETL.0x004ac580".verification]
 source_hash = "8882a5fe699027df24f041c4c40a3d5c5dc21827f4af5895850c60adc18253ae"
@@ -607471,13 +607519,14 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004ac7a0"]
 size = 977
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T15:37:50+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseRoutingGood.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ChooseRoutingGood"
 kind = "FUNCTION"
 symbol = "_d2_ChooseRoutingGood"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChooseRoutingGood.c"
 
 ["GOLDDETL.0x004ac7a0".verification]
 source_hash = "0e80df8a808be8c4b6d82f865646f63c9025b3cfadb6350f7357df733d0d1e39"
@@ -607511,13 +607560,13 @@ updated_by = "test"
 size = 326
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_CreateRouteWareSlot"
 kind = "FUNCTION"
 symbol = "_d2_CreateRouteWareSlot"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDETL.0x004acb80".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -607545,13 +607594,13 @@ measured_at = "2026-12-24T22:16:40+00:00"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_DestroyElementTriple"
 kind = "FUNCTION"
 symbol = "_d2_DestroyElementTriple"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDETL.0x004accd0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -607579,13 +607628,13 @@ measured_at = "2026-12-24T22:16:40+00:00"
 size = 16
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-23T15:55:51+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ResetElementTriple"
 kind = "FUNCTION"
 symbol = "_d2_ResetElementTriple"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ResetElementTriple.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDETL.0x004acd20".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -607612,14 +607661,14 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004acd30"]
 size = 1840
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:31:47+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_EditRoutePointDialog"
 kind = "FUNCTION"
 symbol = "_d2_EditRoutePointDialog"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDETL.0x004acd30".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -607681,13 +607730,14 @@ updated_by = "test"
 ["GOLDDETL.0x004ad460"]
 size = 734
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RunRoutingSettingsDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunRoutingSettingsDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c"
 
 ["GOLDDETL.0x004ad460".verification]
 source_hash = "733e496eb5071e641ad5b51f2d26ae80f69cc79c90b898e6546194f57df592ae"
@@ -607714,13 +607764,14 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004ad740"]
 size = 70
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_UpdateRoutePointImage"
 kind = "FUNCTION"
 symbol = "_d2_UpdateRoutePointImage"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c"
 
 ["GOLDDETL.0x004ad740".verification]
 source_hash = "371e02bf8cf410e1b5a9673f5c25bf2140c289d0765a0d1099fa49e1f2691a72"
@@ -607747,13 +607798,14 @@ measured_at = "2026-12-24T21:45:09+00:00"
 ["GOLDDETL.0x004ad790"]
 size = 33
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateAllRoutePointImages.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_UpdateAllRoutePointImages"
 kind = "FUNCTION"
 symbol = "_d2_UpdateAllRoutePointImages"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateAllRoutePointImages.c"
 
 ["GOLDDETL.0x004ad790".verification]
 source_hash = "5df267794c4e2dbb89c309ae1c8ccbec2672585fcfee1a53fab1488ebb2ad0e4"
@@ -607780,13 +607832,14 @@ measured_at = "2026-12-24T21:45:09+00:00"
 ["GOLDDETL.0x004ad7c0"]
 size = 36
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindRadioSlotByValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_FindRadioSlotByValue"
 kind = "FUNCTION"
 symbol = "_d2_FindRadioSlotByValue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindRadioSlotByValue.c"
 
 ["GOLDDETL.0x004ad7c0".verification]
 source_hash = "0542bcfa7939ec9499b3ef52b06aee5606ee5a1494a1326c0f236450e37c70f1"
@@ -607813,13 +607866,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x004ad7f0"]
 size = 45
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearRoutePointSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_ClearRoutePointSlot"
 kind = "FUNCTION"
 symbol = "_d2_ClearRoutePointSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearRoutePointSlot.c"
 
 ["GOLDDETL.0x004ad7f0".verification]
 source_hash = "6c3d58256a94524d9acc739aa9bfdd807cf81c3560ada5150a776613e620104a"
@@ -607846,13 +607900,14 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004ad820"]
 size = 346
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_UpdateRouteMapControlStates"
 kind = "FUNCTION"
 symbol = "_d2_UpdateRouteMapControlStates"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c"
 
 ["GOLDDETL.0x004ad820".verification]
 source_hash = "9601033e3eccb639d7ffa0f475d90cd35e62a43f3b78b23b84b7d5b5df359512"
@@ -607879,13 +607934,14 @@ measured_at = "2026-12-24T21:45:09+00:00"
 ["GOLDDETL.0x004ad980"]
 size = 1088
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T07:06:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RunTradeRouteEditor"
 kind = "FUNCTION"
 symbol = "_d2_RunTradeRouteEditor"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDDETL.0x004ad980".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -607924,13 +607980,14 @@ updated_by = "test"
 ["GOLDDETL.0x004addc0"]
 size = 543
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_UnloadTransportCargoAtStop.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "he_UnloadTransportCargoAtStop"
 kind = "FUNCTION"
 symbol = "_he_UnloadTransportCargoAtStop"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_UnloadTransportCargoAtStop.c"
 
 ["GOLDDETL.0x004addc0".verification]
 source_hash = "ac5bc4ac0aecf26e73d6e5285473107e51887846edb2d04c8ae84617ab297f1a"
@@ -607957,13 +608014,14 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004adfe0"]
 size = 730
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_BuyTransportCargoAtStop.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "he_BuyTransportCargoAtStop"
 kind = "FUNCTION"
 symbol = "_he_BuyTransportCargoAtStop"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_BuyTransportCargoAtStop.c"
 
 ["GOLDDETL.0x004adfe0".verification]
 source_hash = "394912746c4c45450f9223f716b18e0b8eca4e768a1a6916e7f603cc04905567"
@@ -607991,13 +608049,13 @@ measured_at = "2026-12-24T20:29:53+00:00"
 size = 241
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:34+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "ls_SaveRoutes"
 kind = "FUNCTION"
 symbol = "_ls_SaveRoutes"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveRoutes.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c"
 
 ["GOLDDETL.0x004ae2c0".verification]
 source_hash = "2f56b748dc995dd70698eba78005b69e2629e7823a9177f1e8eb658351c5a47d"
@@ -608024,13 +608082,14 @@ measured_at = "2026-12-24T22:16:40+00:00"
 ["GOLDDETL.0x004ae3c0"]
 size = 354
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T18:17:02+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRoutePoints.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:51+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "ls_LoadRoutePoints"
 kind = "FUNCTION"
 symbol = "_ls_LoadRoutePoints"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRoutePoints.c"
 
 ["GOLDDETL.0x004ae3c0".verification]
 source_hash = "6d6a59492c02fc4c24e1d5750eb72da3f1a6a0131df8ff65b4ba0846923e9ec2"
@@ -840366,13 +840425,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_rt_AllocRoutePoint"
 kind = "FUNCTION"
 name = "rt_AllocRoutePoint"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_AllocRoutePoint.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c"
 
 ["GOLDTL.0x004be1f0".verification]
 source_hash = "09a3a5bf8439ae6235828c866e400ee151dcbaebe0e0e25445874782afc9b269"
@@ -840400,13 +840459,13 @@ measured_at = "2026-12-24T22:15:07+00:00"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_m_UnlinkAndFreeNode"
 kind = "FUNCTION"
 name = "m_UnlinkAndFreeNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
+moved_from = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
 
 ["GOLDTL.0x004be250".verification]
 source_hash = "deec0630f2147c4c308552b952b394d6644f7edbeac59edaf2838fa5b327962e"
@@ -840434,13 +840493,13 @@ measured_at = "2026-12-24T22:15:07+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_rt_FreeRoutePoints"
 kind = "FUNCTION"
 name = "rt_FreeRoutePoints"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_FreeRoutePoints.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c"
 
 ["GOLDTL.0x004be280".verification]
 source_hash = "acfe3fdb8839c3c9e7ae61f2087d8a294288b68a9718ba3ebcc545d00006de4d"
@@ -840480,13 +840539,13 @@ updated_by = "verify"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_rt_CloneRoutePoints"
 kind = "FUNCTION"
 name = "rt_CloneRoutePoints"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/rt_CloneRoutePoints.c"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c"
 
 ["GOLDTL.0x004be2a0".verification]
 source_hash = "f278886e74b8b4ba0294240f6c89f63b21576ffeccd6f0e6b20551f902958455"
@@ -840514,12 +840573,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 27
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_FindLinkedRecordIndex"
 kind = "FUNCTION"
 name = "d2_FindLinkedRecordIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c"
 
 ["GOLDTL.0x004be300".verification]
 source_hash = "6f18f91252cdeed91c1d4c0f6dc2fb09cde9f9e834e3fcb7fe3b64810278abab"
@@ -840547,12 +840607,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 27
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetChainNodeAtIndex.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_gm_GetChainNodeAtIndex"
 kind = "FUNCTION"
 name = "gm_GetChainNodeAtIndex"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetChainNodeAtIndex.c"
 
 ["GOLDTL.0x004be320".verification]
 source_hash = "f132800fe44f5e3b00735b073e43126b8a95ed41ab59d6468f794d2ceb18f350"
@@ -840580,13 +840641,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 19
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-21T07:04:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_rt_CountRoutePoints"
 kind = "FUNCTION"
 name = "rt_CountRoutePoints"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDTL.0x004be340".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -840614,12 +840675,13 @@ measured_at = "2026-12-24T22:15:07+00:00"
 size = 30
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_ResetRouteRadioGroup"
 kind = "FUNCTION"
 name = "d2_ResetRouteRadioGroup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c"
 
 ["GOLDTL.0x004be360".verification]
 source_hash = "612ac10f21c6655bd511b651a9ea39d7593bb6283d99732a41036a4f296f7f1e"
@@ -840647,12 +840709,13 @@ measured_at = "2026-12-24T22:15:07+00:00"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildRadioGroupFromSlots.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_BuildRadioGroupFromSlots"
 kind = "FUNCTION"
 name = "d2_BuildRadioGroupFromSlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BuildRadioGroupFromSlots.c"
 
 ["GOLDTL.0x004be380".verification]
 source_hash = "9cee06170eeea66acf1c542754163a5dacf33127eb8e846ffaf9a6ea236e8f2e"
@@ -840680,12 +840743,13 @@ measured_at = "2026-12-24T22:15:07+00:00"
 size = 333
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:31:43+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddRoutePointMarker.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_AddRoutePointMarker"
 name = "d2_AddRoutePointMarker"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddRoutePointMarker.c"
 
 ["GOLDTL.0x004be3d0".verification]
 source_hash = "7814137ac3f5a4a3eaec402fc9240670833052fab7022a9596d74b819950631e"
@@ -840725,12 +840789,13 @@ updated_by = "test"
 size = 15
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_PollRadioSlotControl.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_PollRadioSlotControl"
 kind = "FUNCTION"
 name = "d2_PollRadioSlotControl"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PollRadioSlotControl.c"
 
 ["GOLDTL.0x004be520".verification]
 source_hash = "628cf849ea0a4a0c0d386651f49b892c84516c2207d48b28b9d3582ecf190a9c"
@@ -840758,12 +840823,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 33
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_PollRadioSlots.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_PollRadioSlots"
 symbol = "_d2_PollRadioSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PollRadioSlots.c"
 
 ["GOLDTL.0x004be530".verification]
 source_hash = "0acdfffaf702b53ad19481ca1591d48c3d9ecf2bc7d89e85c31f20f8f6fdaa39"
@@ -840790,13 +840856,14 @@ measured_at = "2026-12-24T21:43:35+00:00"
 ["GOLDTL.0x004be560"]
 size = 1173
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:08:17+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_ShowRoutingChooseGoodDialog"
 name = "d2_ShowRoutingChooseGoodDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
 
 ["GOLDTL.0x004be560".verification]
 source_hash = "50a42fbf42fb409702d4270f735dd8df789b7419cddc7e31b24234ebce97f6cb"
@@ -840836,12 +840903,13 @@ updated_by = "test"
 size = 543
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_RunChooseRoutingGoodDialog"
 name = "d2_RunChooseRoutingGoodDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c"
 
 ["GOLDTL.0x004bea00".verification]
 source_hash = "8882a5fe699027df24f041c4c40a3d5c5dc21827f4af5895850c60adc18253ae"
@@ -840880,13 +840948,14 @@ updated_by = "test"
 ["GOLDTL.0x004bec20"]
 size = 977
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T06:41:43+00:00"
-file = "src/Develop/Units/d2.v1/d2_ChooseRoutingGood.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_ChooseRoutingGood"
 name = "d2_ChooseRoutingGood"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ChooseRoutingGood.c"
 
 ["GOLDTL.0x004bec20".verification]
 source_hash = "0e80df8a808be8c4b6d82f865646f63c9025b3cfadb6350f7357df733d0d1e39"
@@ -840926,13 +840995,13 @@ updated_by = "test"
 size = 326
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_CreateRouteWareSlot"
 kind = "FUNCTION"
 name = "d2_CreateRouteWareSlot"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDTL.0x004bf000".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -840960,13 +841029,13 @@ measured_at = "2026-12-24T22:15:07+00:00"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_DestroyElementTriple"
 kind = "FUNCTION"
 name = "d2_DestroyElementTriple"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDTL.0x004bf150".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -840994,13 +841063,13 @@ measured_at = "2026-12-24T22:15:07+00:00"
 size = 16
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-23T15:56:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_ResetElementTriple"
 kind = "FUNCTION"
 name = "d2_ResetElementTriple"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_ResetElementTriple.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDTL.0x004bf1a0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -841027,14 +841096,14 @@ measured_at = "2026-12-24T22:15:07+00:00"
 ["GOLDTL.0x004bf1b0"]
 size = 1840
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:30:59+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_EditRoutePointDialog"
 name = "d2_EditRoutePointDialog"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDTL.0x004bf1b0".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -841103,12 +841172,13 @@ updated_by = "test"
 size = 734
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:08:52+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_RunRoutingSettingsDialog"
 kind = "FUNCTION"
 name = "d2_RunRoutingSettingsDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c"
 
 ["GOLDTL.0x004bf8e0".verification]
 source_hash = "733e496eb5071e641ad5b51f2d26ae80f69cc79c90b898e6546194f57df592ae"
@@ -841136,12 +841206,13 @@ measured_at = "2026-12-24T22:15:07+00:00"
 size = 70
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_UpdateRoutePointImage"
 name = "d2_UpdateRoutePointImage"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c"
 
 ["GOLDTL.0x004bfbc0".verification]
 source_hash = "371e02bf8cf410e1b5a9673f5c25bf2140c289d0765a0d1099fa49e1f2691a72"
@@ -841175,12 +841246,13 @@ updated_by = "test"
 size = 33
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateAllRoutePointImages.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_UpdateAllRoutePointImages"
 kind = "FUNCTION"
 name = "d2_UpdateAllRoutePointImages"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateAllRoutePointImages.c"
 
 ["GOLDTL.0x004bfc10".verification]
 source_hash = "5df267794c4e2dbb89c309ae1c8ccbec2672585fcfee1a53fab1488ebb2ad0e4"
@@ -841208,12 +841280,13 @@ measured_at = "2026-12-24T21:43:35+00:00"
 size = 36
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:11:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindRadioSlotByValue.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_FindRadioSlotByValue"
 kind = "FUNCTION"
 name = "d2_FindRadioSlotByValue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindRadioSlotByValue.c"
 
 ["GOLDTL.0x004bfc40".verification]
 source_hash = "0542bcfa7939ec9499b3ef52b06aee5606ee5a1494a1326c0f236450e37c70f1"
@@ -841241,12 +841314,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearRoutePointSlot.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_ClearRoutePointSlot"
 kind = "FUNCTION"
 name = "d2_ClearRoutePointSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearRoutePointSlot.c"
 
 ["GOLDTL.0x004bfc70".verification]
 source_hash = "6c3d58256a94524d9acc739aa9bfdd807cf81c3560ada5150a776613e620104a"
@@ -841274,12 +841348,13 @@ measured_at = "2026-12-24T22:15:07+00:00"
 size = 346
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_UpdateRouteMapControlStates"
 kind = "FUNCTION"
 name = "d2_UpdateRouteMapControlStates"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c"
 
 ["GOLDTL.0x004bfca0".verification]
 source_hash = "9601033e3eccb639d7ffa0f475d90cd35e62a43f3b78b23b84b7d5b5df359512"
@@ -841306,13 +841381,14 @@ measured_at = "2026-12-24T21:43:35+00:00"
 ["GOLDTL.0x004bfe00"]
 size = 1088
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T07:05:54+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_d2_RunTradeRouteEditor"
 name = "d2_RunTradeRouteEditor"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDTL.0x004bfe00".verification]
 source_hash = "9cd66bf8f1b80335af827d7f9fc08cd05c3e621e18fa1cb4c4016aee39f099eb"
@@ -841357,13 +841433,14 @@ updated_by = "test"
 ["GOLDTL.0x004c0240"]
 size = 543
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-28T14:56:09+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_UnloadTransportCargoAtStop.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_he_UnloadTransportCargoAtStop"
 name = "he_UnloadTransportCargoAtStop"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_UnloadTransportCargoAtStop.c"
 
 ["GOLDTL.0x004c0240".verification]
 source_hash = "ac5bc4ac0aecf26e73d6e5285473107e51887846edb2d04c8ae84617ab297f1a"
@@ -841403,12 +841480,13 @@ updated_by = "test"
 size = 730
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_BuyTransportCargoAtStop.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_he_BuyTransportCargoAtStop"
 kind = "FUNCTION"
 name = "he_BuyTransportCargoAtStop"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_BuyTransportCargoAtStop.c"
 
 ["GOLDTL.0x004c0460".verification]
 source_hash = "394912746c4c45450f9223f716b18e0b8eca4e768a1a6916e7f603cc04905567"
@@ -841436,13 +841514,13 @@ measured_at = "2026-12-24T20:27:53+00:00"
 size = 241
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_ls_SaveRoutes"
 kind = "FUNCTION"
 name = "ls_SaveRoutes"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveRoutes.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c"
 
 ["GOLDTL.0x004c0740".verification]
 source_hash = "2f56b748dc995dd70698eba78005b69e2629e7823a9177f1e8eb658351c5a47d"
@@ -841469,13 +841547,14 @@ measured_at = "2026-12-24T22:15:07+00:00"
 ["GOLDTL.0x004c0840"]
 size = 354
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T18:16:59+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRoutePoints.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:24+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 symbol = "_ls_LoadRoutePoints"
 name = "ls_LoadRoutePoints"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRoutePoints.c"
 
 ["GOLDTL.0x004c0840".verification]
 source_hash = "6d6a59492c02fc4c24e1d5750eb72da3f1a6a0131df8ff65b4ba0846923e9ec2"

@@ -1195,7 +1195,6 @@ d2_RunProdSettingsDialog.c.obj : error LNK2001: unresolved external symbol _d2_P
 d2_RunRoundSummaryDialog.c.obj : error LNK2001: unresolved external symbol _d2_RoundSummaryPendingFlag
 d2_RunStadtStatistikDialog.c.obj : error LNK2001: unresolved external symbol _d2_CityStatsSeriesMask
 d2_RunTechTreeDialog.c.obj : error LNK2001: unresolved external symbol _g_7f3f24
-d2_RunTradeRouteEditor.c.obj : error LNK2001: unresolved external symbol _d2_SelectedRoutePointObj
 d2_RunWorldHudLoop.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonDragLock
 d2_SaveScreenshot.c.obj : error LNK2001: unresolved external symbol _d2_ScreenshotIndex
 d2_ScrollMapViewport.c.obj : error LNK2001: unresolved external symbol _d2_CityMapScrollY

@@ -1288,8 +1288,10 @@ kind = "GLOBAL"
 type = "char[3]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T05:53:31+00:00"
+updated_at = "2026-12-24T23:35:37+00:00"
 size = 3
+storage_kind = "literal"
+link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
 ["GOLD.0x005f8318".verification]
 status = "DISPLACED"
@@ -4199,17 +4201,17 @@ built_va = "0x46732bc"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00f812a0"]
-file = "src/Develop/Units/d2.v1/d2_radio_slots.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RadioSlots"
 kind = "GLOBAL"
 type = "D2_RADIO_SLOT[8]"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
 storage_kind = "object"
 size = 64
 note = "Eight 8-byte radio slots; native poll bounds f812a0..f812e0 and stride8. One source-owned 64B array replaces the undersized int[8] scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_radio_slots.c"
 
 ["GOLD.0x00f812a0".verification]
 status = "DISPLACED"
@@ -5964,8 +5966,10 @@ kind = "GLOBAL"
 type = "char[3]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T05:55:03+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
 size = 3
+storage_kind = "literal"
+link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
 ["GOLDTL.0x00679060".verification]
 status = "DISPLACED"
@@ -6901,12 +6905,13 @@ file = "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c"
 name = "str_empty"
 kind = "STRING"
 type = "char[1]"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-11T14:27:21+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
 storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL) passed as dummy name; native push operand proved; extent 1, no separate allocation claimed."
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDTL.0x006b5c60".verification]
 status = "DISPLACED"
@@ -8545,17 +8550,17 @@ built_va = "0x70a25c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x010058a0"]
-file = "src/Develop/Units/d2.v1/d2_radio_slots.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RadioSlots"
 kind = "GLOBAL"
 type = "D2_RADIO_SLOT[8]"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-04T20:45:44+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:41+00:00"
 storage_kind = "object"
 size = 64
 note = "Eight 8-byte radio slots; complete native64B traversal. Storage defined once in d2_radio_slots.c."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_radio_slots.c"
 
 ["GOLDTL.0x010058a0".verification]
 status = "DISPLACED"
@@ -23310,15 +23315,15 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00631090"]
 type = "char[1]"
 name = "str_empty"
-section = ".data"
+section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 kind = "STRING"
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
 storage_kind = "literal"
 size = 1
-status = "DISPLACED"
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLD.0x00631090".verification]
 status = "DISPLACED"
@@ -24612,11 +24617,12 @@ size = 4
 ["GOLDTL.0x00664174"]
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T10:43:18+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
 name = "flt_1_1"
 storage_kind = "literal"
 type = "float"
 size = 4
+link_symbol = "__real@3f8ccccd"
 
 ["GOLDTL.0x0100b0c0"]
 type = "char[8192]"
@@ -26467,13 +26473,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int[]"
 name = "d2_ObjektNameTable"
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Type conflict canonicalized: majority .c declaration 'int[]' (6 of 9 .c files). Native text-pointer table view: backing txt_TextEntries, byte offset 0x26a0. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:17+00:00"
+updated_at = "2026-12-24T23:32:57+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
-moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDTL.0x014a79c0".verification]
 status = "DISPLACED"
@@ -27858,13 +27864,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "ROUTING_NODE *"
 name = "d2_ActiveRouteListHead"
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Four-byte UI route-list head pointer; native helper load and route allocation/use establish pointer ownership and width. Defined once in d2_route_state.c; forward declaration retains the existing private node layout."
-updated_by = "verify"
-updated_at = "2026-12-04T21:47:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDTL.0x00772908".verification]
 status = "DISPLACED"
@@ -29076,12 +29082,12 @@ name = "d2_RouteRadioGroupId"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-04T23:10:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is -1 (ffffffff) in all3editions; canonical declarations and one definition replace the scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDTL.0x006816d8".verification]
 status = "DISPLACED"
@@ -29097,12 +29103,12 @@ name = "d2_RouteRadioGroupId"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is -1 (ffffffff) in all3editions; canonical declarations and one definition replace the scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLD.0x00602a70".verification]
 status = "DISPLACED"
@@ -32967,12 +32973,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 kind = "STRING"
 name = "str_empty"
 type = "char[1]"
-section = ".data"
+section = ".bss"
 storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
 updated_by = "data"
-updated_at = "2026-12-11T14:27:51+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDETL.0x00615c70"]
 kind = "GLOBAL"
@@ -33845,7 +33852,9 @@ type = "char[3]"
 section = ".data"
 size = 3
 updated_by = "data"
-updated_at = "2026-12-19T05:56:20+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
 ["GOLDDETL.0x01470870"]
 kind = "GLOBAL"
@@ -35047,22 +35056,24 @@ size = 4
 type = "int"
 section = ".data"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is -1 (ffffffff) in all3editions; canonical declarations and one definition replace the scaffold."
-updated_by = "data"
-updated_at = "2026-12-04T22:11:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDETL.0x00fad460"]
 kind = "GLOBAL"
 name = "d2_RadioSlots"
 type = "D2_RADIO_SLOT[8]"
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 size = 64
-file = "src/Develop/Units/d2.v1/d2_radio_slots.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Eight 8-byte radio slots; complete native64B traversal. Shared storage definition in d2_radio_slots.c; German raw link remains unavailable."
 updated_by = "data"
-updated_at = "2026-12-04T20:28:02+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_radio_slots.c"
 
 ["GOLDDETL.0x0071bc28"]
 kind = "GLOBAL"
@@ -35071,10 +35082,11 @@ type = "ROUTING_NODE *"
 section = ".bss"
 storage_kind = "object"
 size = 4
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Four-byte UI route-list head pointer; native helper load and route allocation/use establish pointer ownership and width. Defined once in d2_route_state.c; forward declaration retains the existing private node layout."
-updated_by = "data"
-updated_at = "2026-12-04T21:36:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDETL.0x0071c030"]
 kind = "GLOBAL"
@@ -37018,7 +37030,9 @@ name = "str_misc_routing_choose_good_enhanced"
 size = 34
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CC@FDDM@misc?2routing_choose_good_enhance@"
 
 ["GOLDTL.0x0067a194"]
 type = "char[31]"
@@ -37651,7 +37665,9 @@ name = "str_rt_load"
 size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07OFGG@rt_load?$AA@"
 
 ["GOLDTL.0x006a5ad0"]
 type = "char[8]"
@@ -47165,9 +47181,10 @@ type = "char[8]"
 name = "str_rt_load"
 size = 8
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07OFGG@rt_load?$AA@"
 
 ["GOLD.0x00602ae0".verification]
 status = "DRIFT"
@@ -57665,7 +57682,9 @@ name = "str_misc_routing_choose_good_enhanced"
 size = 34
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CC@FDDM@misc?2routing_choose_good_enhance@"
 
 ["GOLDDETL.0x00624df8"]
 type = "char[31]"
@@ -58297,7 +58316,9 @@ name = "str_rt_load"
 size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:42+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07OFGG@rt_load?$AA@"
 
 ["GOLDDETL.0x0064fd40"]
 type = "char[8]"
@@ -67065,10 +67086,10 @@ type = "const float"
 name = "flt_1_1"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
 storage_kind = "literal"
-status = "DISPLACED"
+link_symbol = "__real@3f8ccccd"
 
 ["GOLD.0x005ecee8".verification]
 status = "DISPLACED"
@@ -70564,9 +70585,10 @@ type = "char[9]"
 name = "str_rt_point"
 size = 9
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08CCLH@rt_point?$AA@"
 
 ["GOLD.0x00602a74".verification]
 status = "DISPLACED"
@@ -70581,9 +70603,10 @@ type = "char[34]"
 name = "str_misc_routing_choose_good_enhanced"
 size = 34
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CC@FDDM@misc?2routing_choose_good_enhance@"
 
 ["GOLD.0x00602a80".verification]
 status = "DISPLACED"
@@ -80269,12 +80292,12 @@ type = "int"
 name = "d2_RouteRadioSlotCount"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is zero in all3editions; canonical declarations and one definition replace the scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLD.0x006f0750".verification]
 status = "DISPLACED"
@@ -80288,10 +80311,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "char *"
 name = "d2_SelectedRoutePointObj"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLD.0x006f0754".verification]
 status = "DISPLACED"
@@ -90249,7 +90273,9 @@ name = "str_rt_point"
 size = 9
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08CCLH@rt_point?$AA@"
 
 ["GOLDTL.0x00681750"]
 type = "float"
@@ -96099,12 +96125,12 @@ type = "int"
 name = "d2_RouteRadioSlotCount"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-04T23:10:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is zero in all3editions; canonical declarations and one definition replace the scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDTL.0x00772900".verification]
 status = "DISPLACED"
@@ -96118,9 +96144,11 @@ measured_at = "2026-12-04T23:10:25+00:00"
 type = "char *"
 name = "d2_SelectedRoutePointObj"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLDTL.0x00772910"]
 type = "char[256]"
@@ -100809,8 +100837,9 @@ name = "flt_1_1"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T10:44:42+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
 storage_kind = "literal"
+link_symbol = "__real@3f8ccccd"
 
 ["GOLDDETL.0x0061707c"]
 type = "float"
@@ -103102,7 +103131,9 @@ name = "str_rt_point"
 size = 9
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08CCLH@rt_point?$AA@"
 
 ["GOLDDETL.0x0062bda0"]
 type = "float"
@@ -108679,19 +108710,22 @@ type = "int"
 name = "d2_RouteRadioSlotCount"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-04T22:11:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is zero in all3editions; canonical declarations and one definition replace the scaffold."
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDETL.0x0071bc24"]
 type = "char *"
 name = "d2_SelectedRoutePointObj"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLDDETL.0x0071bc30"]
 type = "char[256]"
@@ -114050,11 +114084,11 @@ type = "ROUTING_NODE *"
 name = "d2_ActiveRouteListHead"
 size = 4
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Four-byte UI route-list head pointer; native helper load and route allocation/use establish pointer ownership and width. Defined once in d2_route_state.c; forward declaration retains the existing private node layout."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLD.0x006f0758".verification]
 status = "DISPLACED"
@@ -143295,7 +143329,8 @@ size = 4
 section = ".rdata"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+link_symbol = "__real@3f8ccccd"
 
 ["GOLDDE.0x005eceec"]
 name = "flt_0_66"
@@ -145861,7 +145896,9 @@ size = 3
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
 ["GOLDDE.0x005f831c"]
 name = "str_rt"
@@ -147917,9 +147954,10 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDE.0x00602a94"]
 name = "str_rt_point"
@@ -147927,7 +147965,9 @@ type = "char[9]"
 size = 9
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08CCLH@rt_point?$AA@"
 
 ["GOLDDE.0x00602aa0"]
 name = "str_misc_routing_choose_good_enhanced"
@@ -147935,7 +147975,9 @@ type = "char[34]"
 size = 34
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CC@FDDM@misc?2routing_choose_good_enhance@"
 
 ["GOLDDE.0x00602b00"]
 name = "str_rt_load"
@@ -147943,7 +147985,9 @@ type = "char[8]"
 size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07OFGG@rt_load?$AA@"
 
 ["GOLDDE.0x00602b08"]
 name = "d3snd_VoiceVolumeScale"
@@ -154143,11 +154187,12 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "str_empty"
 type = "char[1]"
 size = 1
-section = ".data"
+section = ".bss"
 kind = "STRING"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDE.0x006310b0"]
 name = "io_MouseLeftBound"
@@ -156164,17 +156209,20 @@ type = "int"
 size = 4
 section = ".bss"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDE.0x006f0754"]
 name = "d2_SelectedRoutePointObj"
 type = "char *"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLDDE.0x006f0758"]
 name = "d2_ActiveRouteListHead"
@@ -156182,9 +156230,10 @@ type = "ROUTING_NODE *"
 size = 4
 section = ".bss"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDE.0x006f0760"]
 name = "msx_OutdoorTrackLogBuf"
@@ -160518,12 +160567,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "d2_RadioSlots"
 type = "D2_RADIO_SLOT[8]"
 size = 64
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_radio_slots.c"
+updated_at = "2026-12-24T23:35:39+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_radio_slots.c"
 
 ["GOLDDE.0x00f812e0"]
 name = "g_aux_entity_count"
@@ -188363,7 +188413,9 @@ name = "d2_RouteMapBackup"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:44+00:00"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLD.0x006f2314"]
 type = "int"
@@ -189307,7 +189359,9 @@ name = "d2_RouteMapBackup"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:48+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLDDE.0x006f2314"]
 type = "int"

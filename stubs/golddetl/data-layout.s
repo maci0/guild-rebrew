@@ -355,7 +355,6 @@ VAR _gm_AmbientAnimalRetireCursor, 0x71bc0c
 VAR _gm_AmbientAnimalSpawnTick, 0x71bc10
 VAR _g_6f0748, 0x71bc18
 VAR _plt_NextPlantSlotId, 0x71bc18
-VAR _d2_SelectedRoutePointObj, 0x71bc24
 VAR _msx_OutdoorTrackLogBuf, 0x71bc30
 VAR _msx_SeasonTrackLogBuf, 0x71bd30
 VAR _gm_AmbientLogBuf, 0x71be30
