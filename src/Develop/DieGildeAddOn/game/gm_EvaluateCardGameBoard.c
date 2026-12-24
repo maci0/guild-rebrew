@@ -38,10 +38,11 @@ void gm_EvaluateCardGameBoard(void)
 	int g;
 	int j;
 	int c;
-	int level;
+	CardGameHand* hand;
 
 	bestColumn = 0;
 	for (i = 1; i < 3; i++) {
+		hand = &((CardGameState*) gm_CardGameState)->hands[i];
 		duplicateRows = 0;
 		maxRowCount = 0;
 		best = 0;
@@ -73,15 +74,15 @@ void gm_EvaluateCardGameBoard(void)
 			}
 			counts[g] = c;
 		}
-		level = ((CardGameState*) gm_CardGameState)->level;
-		if ((unsigned char) level < 5 && duplicateRows <= 1 && maxRowCount < 2) {
-			((CardGameState*) gm_CardGameState)->hands[i].action = 3;
+		if (((CardGameState*) gm_CardGameState)->level < 5 && duplicateRows <= 1 && maxRowCount < 2) {
+			hand->action = 3;
 		}
-		else if ((unsigned char) level == best) {
-			((CardGameState*) gm_CardGameState)->hands[i].action = 2;
+		else if (((CardGameState*) gm_CardGameState)->level == best) {
+			hand->action = 2;
 		}
 		else {
-			if (((CardGameState*) gm_CardGameState)->hands[0].round < 6 && (unsigned char) level - best <= 1) {
+			if (((CardGameState*) gm_CardGameState)->hands[0].round < 6 &&
+				((CardGameState*) gm_CardGameState)->level - best <= 1) {
 				for (c = 0; c < 6; c++) {
 					if (gm_CardGameSlots[bestColumn + c * 4].count != i &&
 						gm_CardGameSlots[bestColumn + c * 4].owner == 0) {
@@ -89,15 +90,15 @@ void gm_EvaluateCardGameBoard(void)
 					}
 				}
 				if (c == 6) {
-					((CardGameState*) gm_CardGameState)->hands[i].action = 2;
+					hand->action = 2;
 					continue;
 				}
 			}
-			if ((unsigned char) level == 5 && maxRowCount < 2) {
-				((CardGameState*) gm_CardGameState)->hands[i].action = 0;
+			if (((CardGameState*) gm_CardGameState)->level == 5 && maxRowCount < 2) {
+				hand->action = 0;
 			}
 			else {
-				((CardGameState*) gm_CardGameState)->hands[i].action = 1;
+				hand->action = 1;
 			}
 		}
 	}
