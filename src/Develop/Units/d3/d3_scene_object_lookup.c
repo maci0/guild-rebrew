@@ -30,9 +30,17 @@ int d3_MatchSceneObjectCallback(char* obj, char** state)
 	return state[2] != obj;
 }
 
-#if !defined(REBREW_GOLD)
+/* Offset of the link to the next object */
+#ifdef REBREW_GOLD
+#define OBJECT_NEXT 0x1f0
+#else
+#define OBJECT_NEXT 0x1f4
+#endif
+
 /* ADDRESS: GOLDTL 0x00445600 */
 /* ADDRESS: GOLDDETL 0x0043d390 */
+/* ADDRESS: GOLD 0x00449690 */
+/* ADDRESS: GOLDDE 0x00449690 */
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName)
 {
 	char* state[3];
@@ -45,13 +53,12 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 	state[0] = matchName;
 	state[2] = 0;
 	if (rootObj != 0) {
-		saved = *(int*) (rootObj + 0x1f4);
-		*(int*) (rootObj + 0x1f4) = 0;
+		saved = *(int*) (rootObj + OBJECT_NEXT);
+		*(int*) (rootObj + OBJECT_NEXT) = 0;
 	}
 	d3_VisitSceneObjects(d3_ActiveScene, rootObj, flags | 0x200, d3_MatchSceneObjectCallback, state);
 	if (rootObj != 0) {
-		*(int*) (rootObj + 0x1f4) = saved;
+		*(int*) (rootObj + OBJECT_NEXT) = saved;
 	}
 	return state[2];
 }
-#endif

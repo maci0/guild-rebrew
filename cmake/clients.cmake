@@ -109,7 +109,7 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3sm_Build.c)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
   # Unassigned; keep it at the former slot before d3_GetSceneById.
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowAlignedText.c
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowCenteredText.c
     src/Develop/Units/d3/d3_GetSceneEntry.c)
   # d2_ShowSceneSelection merged GOLD 0x58ac10..0x58b070 from Unassigned;
   # keep it at the former slot.
@@ -129,7 +129,7 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/hst_ParseTextPasses.c)
   # d3_model_lifecycle merged GOLD 0x44c5d0, 0x44cbb0, 0x44cd40; keep it at
   # the former d3_FindModelByName slot.
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_model_lifecycle.c
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ReleaseStockModel.c
     src/Develop/Units/d3/d3_FindNearestConquerNode.c)
   # d3_sine_table merged GOLD 0x453910 and 0x453980; keep it at the former
   # d3_ResetGeometryScratchState slot.
@@ -527,6 +527,38 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/Msx/msx_StartStream.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/msx_InitSample.c
     src/Develop/Units/Msx/msx_EndSample.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ProjectObjectVertices.c
+    src/Develop/Units/d3/d3_VisitSceneObjects.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_TraverseSceneObjects.c
+    src/Develop/Units/d3/d3_ProjectObjectVertices.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSkyLayer.c
+    src/Develop/Units/d2.v1/d2_UnlockSurface.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_RemoveSkyLayer.c
+    src/Develop/Units/d3/d3_CreateSkyLayer.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3sm_RaycastScreenPoint.c
+    src/Develop/Units/d3/d3_ScaleNodeIntensityCallback.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3sm_3D2SuperMap.c
+    src/Develop/Units/d3/d3sm_RaycastScreenPoint.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ClearSelectionBox.c
+    src/Develop/Units/d3/d3_ResetSelectionBox.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_texture_release.c
+    src/Develop/Units/d3/d3_ReleaseSceneResource.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CalculateAnimNormals.c
+    src/Develop/Units/d3/d3_GetModelRadius.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_AttachCachedModelParts.c
+    src/Develop/Units/d3/d3_ReleaseStockModel.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_FindCachedModel.c
+    src/Develop/Units/d3/d3_AttachCachedModelParts.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_FindTextureVariant.c
+    src/Develop/Units/d3/d3_EndCameraAndUiMode.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c
+    src/Develop/Units/d2.v1/d2_ShowAnschwaerzenDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CloseBookPagerDialog.c
+    src/Develop/Units/d2.v1/d2_OpenBuildingInfoPanel.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_OpenJournalBook.c
+    src/Develop/Units/d3/d3_CloseBookPagerDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateRightAlignedText.c
+    src/Develop/Units/d3/d3_GetSceneEntry.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

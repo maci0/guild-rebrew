@@ -5,6 +5,8 @@
 void d2_RunAmtCandidatesDialog(int office);
 
 /* ADDRESS: GOLDDETL 0x005af8c0 */
+/* ADDRESS: GOLD 0x005c1c70 */
+/* ADDRESS: GOLDDE 0x005c1b20 */
 void d2_RunAmtCandidatesMenu(void)
 {
 	d2_RunAmtChamberMenu((void*) d2_RunAmtCandidatesDialog, (int) txt_TextEntries[140], 1);
