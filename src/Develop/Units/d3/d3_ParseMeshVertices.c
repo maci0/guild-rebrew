@@ -11,7 +11,9 @@ typedef struct Vert {
 #include "Develop/Units/vfs/vfs.h"
 /* clang-format on */
 
-char* strtok(char*, char*);
+extern const char str_space[];
+
+char* strtok(char*, const char*);
 double atof(char*);
 
 /* ADDRESS: GOLDDETL 0x004433d0 */
@@ -23,9 +25,9 @@ void d3_ParseMeshVertices(void* r, char* o)
 
 	for (i = 0; i < *(int*) (o + 0x24); i++) {
 		line = vfs_ReadConfigLine(r);
-		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].x = atof(strtok(line, " "));
-		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].y = atof(strtok(0, " "));
-		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].z = atof(strtok(0, " "));
+		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].x = atof(strtok(line, str_space));
+		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].y = atof(strtok(0, str_space));
+		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].z = atof(strtok(0, str_space));
 		(*(int*) (o + 0x28))++;
 	}
 	vfs_ReadConfigLine(r);

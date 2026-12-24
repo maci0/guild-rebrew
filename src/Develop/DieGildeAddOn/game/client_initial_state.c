@@ -103,9 +103,6 @@ float ch_PathTerrainCostMatrix[6][15] = {
 };
 int sb_SampleFadeDuration = 3000;
 int sb_StopAllFadeDuration = 3000;
-char evt_ScriptPath[256] = "x:\\engine\\gfx\\scripts\\";
-int evt_ActiveContextId = -1;
-int evt_NextScriptId = 1;
 char main_IniLanguage[64] = "german";
 int sv_ActiveSceneDialogId = -1;
 int gm_LastDomizilActionTick = -1;

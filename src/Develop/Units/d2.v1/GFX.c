@@ -209,13 +209,9 @@ char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag);
 void dd_ReleaseSurface(void* surface);
 int d3_UnlockSurface(void* surface);
 #else
-extern int d2_MaxBmpTextureSize;
 extern int d3_RenderPixelFormat;
-extern signed char d2_CreateSurfFlagBit1;
-extern signed char d2_CreateSurfFlagBit5;
+extern unsigned long d3_LastReleaseRefCount;
 extern void* tp_d2_QuadVertexBuffer;
-extern void* d2_RenderToSurface;
-int d2_ReadBmpDimensions(const char* name);
 short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 void d3_SetRenderMaterialState(int alpha, int flags, int color, int test, int cull);
 long __stdcall D3DXCreateTexture(
@@ -228,9 +224,100 @@ long __stdcall D3DXCreateTexture(
 	int pool,
 	GFX_HANDLE** texture
 );
+long __stdcall D3DXCreateRenderToSurface(int, int, int, int, int, int, int);
+
+signed char d2_CreateSurfFlagBit1 = 1;
+signed char d2_CreateSurfFlagBit5 = 1;
+int d2_MaxBmpTextureSize = 256;
+
+void* d2_RenderToSurface = 0;
 #endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+typedef struct BmpInfo {
+	int size;
+	int width;
+	int height;
+	unsigned short planes;
+	unsigned short bits;
+	int compression;
+	int image_size;
+	int xppm;
+	int yppm;
+	int clr_used;
+	int clr_important;
+} BmpInfo;
+/* SIZE 0x28 */
+
+typedef struct Quad {
+	unsigned char b;
+	unsigned char g;
+	unsigned char r;
+	unsigned char a;
+} Quad;
+/* SIZE 4 */
+
+/* ADDRESS: GOLDTL 0x00475320 */
+int d2_SwapWordBytesExceptLast(unsigned char* buf, int n)
+{
+	int lim;
+	int i;
+	unsigned char t;
+
+	lim = n * 2 - 2;
+	for (i = 0; i < lim; i += 2) {
+		t = buf[i];
+		buf[i] = buf[i + 1];
+		buf[i + 1] = t;
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x00475360 */
+int d2_ReadBmpDimensions(const char* name)
+{
+	BmpInfo bi;
+	FILE* f;
+
+	f = fopen(name, "rb");
+	if (f) {
+		fseek(f, 14, SEEK_SET);
+		fread(&bi, 1, 0x28, f);
+		fclose(f);
+		if (bi.planes == 1 && bi.bits == 8 && (bi.compression == 1 || bi.compression == 0)) {
+			return (abs(bi.height) << 16) | bi.width;
+		}
+		return -2;
+	}
+	return -1;
+}
+
+/* ADDRESS: GOLDTL 0x004753f0 */
+void d2_LoadBmpPalette(const char* name, unsigned char* pal)
+{
+	BmpInfo bi;
+	Quad quads[0x100];
+	FILE* f;
+	int i;
+
+	memset(pal, 0, 0x300);
+	f = fopen(name, "rb");
+	if (!f) {
+		return;
+	}
+	fseek(f, 14, SEEK_SET);
+	fread(&bi, 1, 0x28, f);
+	if (bi.clr_used == 0) {
+		bi.clr_used = 0x100;
+	}
+	fread(quads, 4, bi.clr_used, f);
+	fclose(f);
+	for (i = 0; i < bi.clr_used; i++) {
+		pal[i * 4] = quads[i].r;
+		pal[i * 4 + 1] = quads[i].g;
+		pal[i * 4 + 2] = quads[i].b;
+	}
+}
+
 /* ADDRESS: GOLDTL 0x004754b0 */
 unsigned char d2_GetBMPData(const char* bitmapPath, void* pixelBuffer, unsigned char flipRows)
 {
@@ -340,7 +427,6 @@ void* d2_LoadBitmap8(const char* bitmap_path)
 	d2_GetBMPData(bitmap_path, pixel_buffer, 1);
 	return pixel_buffer;
 }
-#endif
 
 /* ADDRESS: GOLD 0x00478920 */
 /* ADDRESS: GOLDTL 0x00475780 */
@@ -354,7 +440,6 @@ int d2_CompareRgb(char* left, char* right)
 	return 1;
 }
 
-#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00478950 */
 /* ADDRESS: GOLDTL 0x004757b0 */
 /* ADDRESS: GOLDDE 0x00478960 */
@@ -364,9 +449,7 @@ void d2_WritePixelRgb(char* pixel, char r, char g, char b)
 	pixel[1] = g;
 	pixel[2] = b;
 }
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004757d0 */
 int d2_GetBmpBitDepth(const char* name)
 {
@@ -382,7 +465,6 @@ int d2_GetBmpBitDepth(const char* name)
 	}
 	return -1;
 }
-#endif
 
 /* ADDRESS: GOLD 0x00478970 */
 /* ADDRESS: GOLDTL 0x00475830 */
@@ -406,7 +488,6 @@ int d2_ReadBmp24Dimensions(const char* name)
 	return -1;
 }
 
-#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x004789f0 */
 /* ADDRESS: GOLDTL 0x004758b0 */
 /* ADDRESS: GOLDDE 0x00478a00 */
@@ -473,7 +554,6 @@ int d2_ReadBmp24Pixels(char* name, unsigned char* rgb_pixels)
 fail_1:
 	return 1;
 }
-#endif
 
 #ifndef REBREW_GOLD
 /* ADDRESS: GOLDTL 0x00475a00 */
@@ -605,7 +685,6 @@ GFX_SURFACE* d2_LoadBmp24Surface(char* name)
 	return t;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* Writes a top-down 24-bit BMP from w*h RGB pixels (rows of at most 1024). */
 /* ADDRESS: GOLDTL 0x00475cb0 */
 int d2_SaveBMP24(const char* name, int w, int h, unsigned char* pixels)
@@ -713,7 +792,6 @@ void d2_FillSurfaceConst(int dst_x, int dst_y, int w, int h, int src, int src_x,
 		}
 	}
 }
-#endif
 
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00478bc0 */
@@ -1502,7 +1580,6 @@ typedef GFX_SURFACE GFX_BLIT_SOURCE;
 typedef GFX_HANDLE GFX_BLIT_TARGET;
 #endif
 
-#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00479600 */
 /* ADDRESS: GOLDDE 0x00479610 */
 int d2_BlitSurfaceToTexture(int x, int y, int w, int h, GFX_BLIT_SOURCE* t, int sx, int sy, GFX_BLIT_TARGET* target)
@@ -1591,7 +1668,6 @@ int d2_BlitSurfaceToTexture(int x, int y, int w, int h, GFX_BLIT_SOURCE* t, int 
 #endif
 	return 1;
 }
-#endif
 
 #ifndef REBREW_GOLD
 /* ADDRESS: GOLDDETL 0x00468a10 */
@@ -1717,7 +1793,6 @@ int d2_ClearSurface(GFX_SURFACE* tex)
 }
 #endif
 
-#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00479770 */
 /* ADDRESS: GOLDDE 0x00479780 */
 /* ADDRESS: GOLDTL 0x00476a00 */
@@ -1733,7 +1808,6 @@ GFX_SURFACE* d2_CloneSurface(GFX_SURFACE* req)
 	d2_BlitSurfaceToSurface(0, 0, r->width, r->height, req, 0, 0, r);
 	return r;
 }
-#endif
 
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x004797c0 */
@@ -1923,7 +1997,6 @@ int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigne
 }
 #endif
 
-#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00479b50 */
 /* ADDRESS: GOLDTL 0x00476c70 */
 /* ADDRESS: GOLDDE 0x00479b60 */
@@ -1945,9 +2018,7 @@ int d2_SetPixel16(int x, int y, short value, GFX_SURFACE* img)
 	}
 	return 0;
 }
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00476d00 */
 void d2_DrawVerticalLine(int x, int y, int height, unsigned char r, unsigned char g, unsigned char b, GFX_SURFACE* surf)
 {
@@ -2057,9 +2128,7 @@ void d2_DrawSurfaceLine(
 		d2_WriteSurfacePixel(x0, y0, r, g, b, s);
 	} while (y0 != y1);
 }
-#endif
 
-#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00479be0 */
 /* ADDRESS: GOLDTL 0x00476f90 */
 /* ADDRESS: GOLDDE 0x00479bf0 */
@@ -2078,7 +2147,6 @@ void d2_DrawSurfaceRect(int x, int y, int w, int h, unsigned char r, unsigned ch
 		}
 	}
 }
-#endif
 
 /* ADDRESS: GOLD 0x00479cc0 */
 /* ADDRESS: GOLDDE 0x00479cd0 */
@@ -2288,5 +2356,95 @@ void d2_ClearSurfaceRect(int x, int y, int w, int h, GFX_SURFACE* s)
 	else {
 		d2_UnlockSurface(s);
 	}
+}
+
+/* ADDRESS: GOLDTL 0x00477410 */
+void d2_FinalizeSurfaceClearNoop(void)
+{
+}
+
+/* ADDRESS: GOLDTL 0x00477420 */
+/* ADDRESS: GOLDDETL 0x004691e0 */
+int d2_NextPowerOfTwo(int n)
+{
+	int i;
+	int v;
+	int r;
+
+	v = n;
+	for (i = 0; i < 24; i++) {
+		if (v <= 0) {
+			break;
+		}
+		v >>= 1;
+	}
+	r = 1 << i;
+	if (r < n) {
+		r += r;
+	}
+	return r;
+}
+
+/* ADDRESS: GOLDDETL 0x00469210 */
+int d2_CreateRenderToSurface(void)
+{
+	D3DXCreateRenderToSurface(
+		*(int*) &d3_Direct3DDevice8,
+		0x100,
+		0x100,
+		*&d3_RenderPixelFormat,
+		0,
+		0,
+		(int) &d2_RenderToSurface
+	);
+	return 1;
+}
+
+typedef int(__stdcall* D2_COM_RELEASE_FN)(void*);
+
+/* ADDRESS: GOLDDETL 0x00469240 */
+void d2_ReleaseRenderToSurface(void)
+{
+	void* p;
+
+	p = d2_RenderToSurface;
+	if (p != 0) {
+		*(int*) &d3_LastReleaseRefCount = ((D2_COM_RELEASE_FN) ((int*) *(int*) p)[2])(p);
+		*(int*) &d2_RenderToSurface = 0;
+	}
+}
+
+typedef void(__stdcall* D2_COM_LOST_FN)(int self);
+
+/* ADDRESS: GOLDDETL 0x00469260 */
+void d2_OnLostRenderToSurface(void)
+{
+	int self = (int) d2_RenderToSurface;
+	if (self != 0) {
+		((D2_COM_LOST_FN) * (void**) (*(int*) self + 0x1c))(self);
+	}
+}
+
+typedef void(__stdcall* D2_COM_RESET_FN)(void*);
+
+/* ADDRESS: GOLDDETL 0x00469270 */
+void d2_ResetRenderToSurface(void)
+{
+	void* p;
+
+	p = d2_RenderToSurface;
+	if (p != 0) {
+		(*(D2_COM_RESET_FN) ((int*) *(int*) p)[0x20 / 4])(p);
+	}
+}
+
+/* ADDRESS: GOLDTL 0x004774c0 */
+void d2_LeaveRenderSurfaceUnchanged(void)
+{
+}
+
+/* ADDRESS: GOLDTL 0x004774d0 */
+void d2_LeaveSpriteStateUnchanged(void)
+{
 }
 #endif

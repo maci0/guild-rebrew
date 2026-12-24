@@ -31,29 +31,10 @@ const char d3_TerrainSurfaceNames[15][9] = {
 	"_ill*",
 	""
 };
-const float d3_TextureScrollSpeeds[15] = {
-	0.000033333334f,
-	0.00006666667f,
-	0.000100000005f,
-	0.00013333333f,
-	0.00016666668f,
-	0.00023333333f,
-	0.00029999999f,
-	0.00004f,
-	0.000050000002f,
-	0.00063333334f,
-	0.00080000004f,
-	0.0009666667f,
-	0.0011666667f,
-	0.0014f,
-	0.0016666666f
-};
-/* Milliseconds a frame lasts, by animation rate minus one. */
 float d3snd_AmbientRanges[6] = {0.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f};
 int d3snd_AmbientVolumes[7] = {0, 70, 70, 70, 70, 60};
 char d3snd_AmbientSampleNames[6][25] =
 	{"", "FliesstSchnell_l", "FliesstMittel_l", "FliesstLangsam_l", "Platsch_s", "Platsch_s"};
-const unsigned int d3_TextureFramePeriods[10] = {15, 13, 11, 9, 8, 7, 5, 3, 2, 1};
 int d3snd_SourceCount = 10;
 unsigned int d3_AnimCacheBudget = 0x400000;
 /* Flag bits, fill mode and, in Gold, the largest mip filter (D3D_RENDER_OPTIONS). */
@@ -66,7 +47,6 @@ int d3_ActiveFogPaletteIndex = -1;
 float d3_FogDistanceScale = 1.0f;
 unsigned int d3_ModelDetailMode = 2;
 char d3_AnimationBaseDir[256] = "animations/";
-int d3_DefaultMipLevels = 8;
 float d3snd_VoiceVolumeScale = 1.0f;
 char d3_FloorDetailStep = 2;
 float d3snd_AmbientVolumeScale = 0.7f;
@@ -133,14 +113,8 @@ const int d3_FormatBitsPerPixel[12] = {24, 32, 32, 16, 16, 16, 16, 8, 0, 16, 16,
 int d3_DisplaySetupLastAdapter = -1;
 float d3_GammaContrast[3] = {1.0f, 1.0f, 1.0f};
 float d3_GammaExponent[3] = {1.0f, 1.0f, 1.0f};
-float d3_CachedViewportWidth = -1.0f;
-float d3_CachedViewportHeight = -1.0f;
-float d3_CachedViewportX = -1.0f;
-float d3_CachedViewportY = -1.0f;
-float d3_CachedProjZNear = -1.0f;
-float d3_CachedProjZFar = -1.0f;
-float d3_CachedProjFov = -1.0f;
-float d3_CachedProjAspect = -1.0f;
+/* Belongs to d8_vesa.c. */
+void* d3_Direct3DDevice8 = 0;
 float d3_DefaultMaterialDiffuseR = 1.0f;
 float d3_DefaultMaterialDiffuseG = 1.0f;
 float d3_DefaultMaterialDiffuseB = 1.0f;

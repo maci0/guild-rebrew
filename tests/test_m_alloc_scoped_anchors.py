@@ -81,7 +81,7 @@ EXPECTED = {
             ("GOLDDE", "0x004c01b0"),
         ]
     },
-    "DieGildeAddOn/game/evt_AllocVariable.c": {
+    "Units/script/script.c": {
         "evt_AllocVariable": [
             ("GOLD", "0x00428eb0"),
             ("GOLDTL", "0x00427740"),
@@ -108,7 +108,7 @@ EXPECTED = {
             ("GOLDDE", "0x004bb810"),
         ]
     },
-    "DieGildeAddOn/game/hp_UpdateProdSetting.c": {
+    "DieGildeAddOn/windows/hp.c": {
         "ls_FreeProdNodes": [
             ("GOLD", "0x005a84e0"),
             ("GOLDTL", "0x005b1960"),
@@ -127,8 +127,6 @@ EXPECTED = {
             ("GOLDDETL", "0x005964a0"),
             ("GOLDDE", "0x005a84d0"),
         ],
-    },
-    "DieGildeAddOn/game/hp_prod_setting_lookup.c": {
         "hp_FindProdSettingNode": [
             ("GOLD", "0x005a8600"),
             ("GOLDTL", "0x005b1a80"),
@@ -146,6 +144,12 @@ EXPECTED = {
             ("GOLDTL", "0x005b1e40"),
             ("GOLDDETL", "0x00596840"),
             ("GOLDDE", "0x005a8870"),
+        ],
+        "hp_SetProdSettingScale": [
+            ("GOLD", "0x005a8a50"),
+            ("GOLDTL", "0x005b1ed0"),
+            ("GOLDDETL", "0x005968d0"),
+            ("GOLDDE", "0x005a8900"),
         ],
     },
     "DieGildeAddOn/game/main_InitRuntime.c": {
@@ -193,14 +197,6 @@ EXPECTED = {
             ("GOLDDE", "0x0040f4f0"),
         ]
     },
-    "DieGildeAddOn/game/hp_SetProdSettingScale.c": {
-        "hp_SetProdSettingScale": [
-            ("GOLD", "0x005a8a50"),
-            ("GOLDTL", "0x005b1ed0"),
-            ("GOLDDETL", "0x005968d0"),
-            ("GOLDDE", "0x005a8900"),
-        ]
-    },
     "DieGildeAddOn/loadsave/ls_CaptureSavePreview.c": {
         "ls_CaptureSavePreview": [
             ("GOLD", "0x005d72b0"),
@@ -222,7 +218,7 @@ EXPECTED = {
             ("GOLDTL", "0x00424270"),
         ]
     },
-    "DieGildeAddOn/game/rt_AllocRoutePoint.c": {
+    "DieGildeAddOn/auxillary/routes.c": {
         "rt_AllocRoutePoint": [
             ("GOLD", "0x004bd950"),
             ("GOLDTL", "0x004be1f0"),
@@ -370,13 +366,13 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
         "Units/d3_tools/d3_tools.c": ("#include <stdlib.h>", "rand()"),
         "Units/d3/d3_event.c": ("#include <string.h>", "strncpy("),
         "Units/d3/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
-        "DieGildeAddOn/game/evt_AllocVariable.c": ("#include <string.h>", "memset("),
+        "Units/script/script.c": ("#include <string.h>", "memset("),
         "DieGildeAddOn/game/hmt_CreateBinaryFile.c": (
             "#include <windows.h>",
             "GetPrivateProfileStringA(",
         ),
         "DieGildeAddOn/game/main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
-        "DieGildeAddOn/game/rt_AllocRoutePoint.c": ("#include <string.h>", "memset("),
+        "DieGildeAddOn/auxillary/routes.c": ("#include <string.h>", "memset("),
     }
     for name, (include, call) in expectations.items():
         text = (DEVELOP / name).read_text(encoding="latin-1")

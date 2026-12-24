@@ -27,7 +27,7 @@ Prefix witnesses in the current source tree:
 
 | Prefix | Witness |
 | --- | --- |
-| `evt_` | `src/Develop/DieGildeAddOn/game/evt_LoadScript.c`, diagnostic naming `evt_LoadScript` |
+| `evt_` | `src/Develop/Units/script/script.c`, diagnostic naming `evt_LoadScript` |
 | `ecmd_` | `src/Develop/DieGildeAddOn/game/ecmd_LoadScene.c`, diagnostic naming `ecmd_LoadScene` |
 | `hst_` | `src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c`, diagnostic naming `hst_ParseText_Fake_1st_Pass` |
 | `msx_` | `src/Develop/Units/Msx/msx.c`, assertion path `D:\develop\units\Msx\msx.c`; attests the unit, not a function spelling |

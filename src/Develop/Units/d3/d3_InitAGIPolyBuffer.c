@@ -1,6 +1,7 @@
 char d3_AgiPolyBufferTag[] = "d3_io_a:AGIPolyBuffer";
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern const char str_space[];
 
 char* strtok(char* s, const char* delim);
 int atoi(const char* s);
@@ -14,7 +15,7 @@ void d3_InitAGIPolyBuffer(int unused, char* s)
 {
 	int n;
 
-	n = atoi(strtok(0, " "));
+	n = atoi(strtok(0, str_space));
 	*(int*) (s + 0x14) = n;
 	if (n > 0 && *(void**) (s + 0x20) == 0) {
 		*(int*) (s + 0x18) = 0;

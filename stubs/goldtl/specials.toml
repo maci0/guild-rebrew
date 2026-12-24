@@ -128,14 +128,6 @@ impl = "unsigned char* g_7e4544 = 0;"
 [specials.g_7f4e18]
 impl = "char g_7f4e18[] = {0};"
 
-# Native initial value measured at reference row g_6791c8 (first bytes: ff ff ff ff).
-[specials.g_6791c8]
-impl = "int g_6791c8 = -1;"
-
-# Native initial value measured at reference row evt_LastGfxScriptId (first bytes: ff ff ff ff).
-[specials.evt_LastGfxScriptId]
-impl = "int evt_LastGfxScriptId = -1;"
-
 # Native initial value measured at reference row g_67bbe0 (first bytes: 00 00 48 43).
 [specials.g_67bbe0]
 impl = "float g_67bbe0 = 200.0;"
