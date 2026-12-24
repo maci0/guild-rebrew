@@ -40,6 +40,14 @@ typedef struct {
 	char pad_b1[0x47];   /* +0xb1 */
 } COPY_MESSAGE;          /* SIZE 0xf8 */
 
+/* Colour of a particle effect, passed by value. */
+typedef struct {
+	unsigned char r; /* +0x00 */
+	unsigned char g; /* +0x01 */
+	unsigned char b; /* +0x02 */
+	unsigned char a; /* +0x03 */
+} EFFECT_COLOR;      /* SIZE 0x4 */
+
 extern unsigned char gm_ActiveTownIndex;
 extern int d3_CurrentContextIndex;
 extern char gm_EntitySlotTable[];
@@ -87,7 +95,7 @@ void d3_CreateSmokeEmitter(
 	float* direction,
 	int duration_ticks,
 	int spawn_interval_ticks,
-	int color
+	EFFECT_COLOR color
 );
 void d3_SpawnRockDebrisEffect(
 	int attached_scene_object,
@@ -101,7 +109,7 @@ void d3_SpawnRockDebrisEffect(
 	float horizontal_launch_speed,
 	float minimum_vertical_launch_speed,
 	float vertical_launch_speed_spread,
-	int packed_particle_color
+	EFFECT_COLOR packed_particle_color
 );
 void d3_CreateExplosionEmitter(
 	int attached_scene_object,
@@ -347,6 +355,8 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 				ENTITIES[building->slot_index.u16].entity_id.s32,
 				building->entity_id.s32
 			);
+			action->action_state = -1;
+			break;
 		}
 		action->action_state = -1;
 		break;
@@ -361,7 +371,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 			int voice;
 			char* object;
 			BUILDING_PROTOTYPE* prototype;
-			unsigned char color[4];
+			EFFECT_COLOR color;
 
 			scale = 1.0f;
 			context = d3_CurrentContextIndex;
@@ -408,10 +418,10 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 					position[0] = gm_RandomMod(64) + position[0] - 32.0f;
 					position[1] = gm_RandomMod(64) + position[1];
 					position[2] = gm_RandomMod(64) + position[2] - 32.0f;
-					color[3] = 0x3f;
-					color[2] = 0xc0;
-					color[1] = 0xc0;
-					color[0] = 0xc0;
+					color.a = 0x3f;
+					color.b = 0xc0;
+					color.g = 0xc0;
+					color.r = 0xc0;
 					d3_CreateSmokeEmitter(
 						context,
 						position,
@@ -425,7 +435,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 						direction,
 						400,
 						6,
-						*(int*) color
+						color
 					);
 					d3_SpawnRockDebrisEffect(
 						context,
@@ -439,7 +449,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 						4.0f,
 						7.0f,
 						8.0f,
-						*(int*) color
+						color
 					);
 					d3_CreateExplosionEmitter(
 						context,
