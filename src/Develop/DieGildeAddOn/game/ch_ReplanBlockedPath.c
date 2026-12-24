@@ -153,7 +153,6 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	int x, y;
 	float height;
 	int i, j, k;
-	int end;
 	int reach;
 	int last;
 	int tail_count;
@@ -223,7 +222,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 				else if (cells[j].flags & 1) {
 					if (cells[j].x == self_x && cells[j].y == self_y) {
 						blocked = 5;
-						break;
+						goto next_blocker;
 					}
 					if (cells[j].x == next_x && cells[j].y == next_y) {
 						if (IS_WALKING(other_walk)) {
@@ -307,10 +306,10 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 					else {
 						j = max(1, other_walk->position);
 					}
-					for (end = j + 2; j < end && j < other_walk->count; j++) {
-						x = other_walk->points[j].x;
-						y = other_walk->points[j].y;
-						if (j == other_walk->count - 1) {
+					for (k = j; k < j + 2 && k < other_walk->count; k++) {
+						x = other_walk->points[k].x;
+						y = other_walk->points[k].y;
+						if (k == other_walk->count - 1) {
 							ch_MarkGridDiamond(x, y, scene, BLOCKED_CELL, reach);
 						}
 						else {
