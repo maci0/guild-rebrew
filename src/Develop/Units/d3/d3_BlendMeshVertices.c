@@ -209,14 +209,14 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 				 offset[1][1][0] + offset[2][0][0] + offset[2][1][0];
 			y = &vertex->y;
 			*y = ((MORPH_POINT*) mesh->vertexPositions)[i].y + scale[0][0][1] * (float) position[0][0][o1] +
-				 scale[0][1][1] * (float) position[0][1][o1] + scale[2][0][1] * (float) position[2][0][o1] +
-				 scale[2][1][1] * (float) position[2][1][o1] + scale[1][0][1] * (float) position[1][0][o1] +
-				 scale[1][1][1] * (float) position[1][1][o1] + offset[0][0][1] + offset[0][1][1] + offset[1][0][1] +
+				 scale[0][1][1] * (float) position[0][1][o1] + scale[1][0][1] * (float) position[1][0][o1] +
+				 scale[1][1][1] * (float) position[1][1][o1] + scale[2][0][1] * (float) position[2][0][o1] +
+				 scale[2][1][1] * (float) position[2][1][o1] + offset[0][0][1] + offset[0][1][1] + offset[1][0][1] +
 				 offset[1][1][1] + offset[2][0][1] + offset[2][1][1];
 			z = &vertex->z;
-			*z = ((MORPH_POINT*) mesh->vertexPositions)[i].z + scale[2][0][2] * (float) position[2][0][o2] +
-				 scale[2][1][2] * (float) position[2][1][o2] + scale[1][0][2] * (float) position[1][0][o2] +
-				 scale[1][1][2] * (float) position[1][1][o2] + scale[0][0][2] * (float) position[0][0][o2] +
+			*z = ((MORPH_POINT*) mesh->vertexPositions)[i].z + scale[0][0][2] * (float) position[0][0][o2] +
+				 scale[1][0][2] * (float) position[1][0][o2] + scale[1][1][2] * (float) position[1][1][o2] +
+				 scale[2][0][2] * (float) position[2][0][o2] + scale[2][1][2] * (float) position[2][1][o2] +
 				 scale[0][1][2] * (float) position[0][1][o2] + offset[0][0][2] + offset[0][1][2] + offset[1][0][2] +
 				 offset[1][1][2] + offset[2][0][2] + offset[2][1][2];
 			nx = &vertex->nx;
