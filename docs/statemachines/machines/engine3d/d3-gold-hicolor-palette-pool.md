@@ -60,8 +60,8 @@ stateDiagram-v2
 | 6 | Pool full | allocate | `too_many` | Pool full | The pool is full and the early check fails, so the texture gets no palette. | returns `0` |  | `d3_LerpRangeInt.c:82` |
 | 7 | Pool full | allocate | `fits_existing` | Pool full | The colors fit an existing entry and are added there. |  | `d3_AddPaletteColor` | `0x0045ff60` |
 | 8 | Pool full | allocate |  | Pool full | The early check passed but no open entry has room: a new entry is opened at index capacity, one past the bank, and the count grows beyond the capacity. | `count++` | `m_alloc` `d3_AddPaletteColor` | `0x0045ff60` |
-| 9 | Entry opened | automatic | `count == capacity` | Pool full | The last entry of the bank was opened. |  |  | `d3_LerpRangeInt.c:134` |
-| 10 | Entry opened | automatic |  | Palettes in use | Entries remain for later textures. |  |  | `d3_LerpRangeInt.c:134` |
+| 9 | Entry opened | automatic | `count == capacity` | Pool full | The last entry of the bank was opened. |  |  | `d3_LerpRangeInt.c:131` |
+| 10 | Entry opened | automatic |  | Palettes in use | Entries remain for later textures. |  |  | `d3_LerpRangeInt.c:131` |
 | 11 | Palettes in use | release-all |  | No palettes | Each entry's shade table is freed, then the bank, and the count is reset. | `count = 0` |  | `d3_ReleaseAllRenderTextures.c:30` |
 | 12 | Pool full | release-all |  | No palettes | Each entry's shade table is freed, then the bank, and the count is reset. | `count = 0` |  | `d3_ReleaseAllRenderTextures.c:30` |
 

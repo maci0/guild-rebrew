@@ -222,13 +222,13 @@
       "to": "full",
       "guard": "count == capacity",
       "doc": "The last entry of the bank was opened.",
-      "src": "d3_LerpRangeInt.c:134"
+      "src": "d3_LerpRangeInt.c:131"
     },
     {
       "from": "opened",
       "to": "partial",
       "doc": "Entries remain for later textures.",
-      "src": "d3_LerpRangeInt.c:134"
+      "src": "d3_LerpRangeInt.c:131"
     },
     {
       "from": "partial",
