@@ -97,13 +97,13 @@ stateDiagram-v2
 | 15 | Which owned object? | automatic | `slot_idx != 0` | Selected (returns 0x1d or sub-method id) | Object 0x15b is used directly. | `ret = 0x1d`<br>returns `0x1d` |  | `ai_StartUseObjectAps:61` |
 | 16 | Which owned object? | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Object 0x173 goes through a sub-method with request code 4. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:52` |
 | 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:57` |
-| 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseObjectAps:19` |
-| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:22` |
-| 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:23` |
-| 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:28` |
-| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:29` |
-| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:33` |
-| 24 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:37` |
+| 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseObjectAps:12` |
+| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:15` |
+| 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:16` |
+| 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:21` |
+| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:22` |
+| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:27` |
+| 24 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:31` |
 
 ## Events
 
@@ -141,4 +141,4 @@ stateDiagram-v2
 ## Notes
 
 - ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.
-- The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_RunUseObjectAps:3-9).
+- The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (ai_RunUseObjectAps:29).

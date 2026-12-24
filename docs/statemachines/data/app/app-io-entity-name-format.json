@@ -149,7 +149,7 @@
         "ret = 0"
       ],
       "doc": "No such entity: a placeholder text is written.",
-      "src": "io_FormatEntityNameMarkup:15"
+      "src": "io_FormatEntityNameMarkup:9"
     },
     {
       "from": "check",
@@ -160,7 +160,7 @@
         "ret = 1"
       ],
       "doc": "The entity is the town, so its name comes from the town table.",
-      "src": "io_FormatEntityNameMarkup:27"
+      "src": "io_FormatEntityNameMarkup:21"
     },
     {
       "from": "check",
@@ -171,7 +171,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 1.",
-      "src": "io_FormatEntityNameMarkup:35"
+      "src": "io_FormatEntityNameMarkup:29"
     },
     {
       "from": "check",
@@ -182,7 +182,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 2.",
-      "src": "io_FormatEntityNameMarkup:47"
+      "src": "io_FormatEntityNameMarkup:41"
     },
     {
       "from": "check",
@@ -193,7 +193,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 3.",
-      "src": "io_FormatEntityNameMarkup:60"
+      "src": "io_FormatEntityNameMarkup:54"
     },
     {
       "from": "check",
@@ -204,7 +204,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 4.",
-      "src": "io_FormatEntityNameMarkup:96"
+      "src": "io_FormatEntityNameMarkup:90"
     },
     {
       "from": "check",
@@ -215,7 +215,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 5.",
-      "src": "io_FormatEntityNameMarkup:134"
+      "src": "io_FormatEntityNameMarkup:128"
     },
     {
       "from": "check",
@@ -226,7 +226,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 6.",
-      "src": "io_FormatEntityNameMarkup:137"
+      "src": "io_FormatEntityNameMarkup:131"
     },
     {
       "from": "check",
@@ -237,7 +237,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 7.",
-      "src": "io_FormatEntityNameMarkup:155"
+      "src": "io_FormatEntityNameMarkup:149"
     },
     {
       "from": "check",
@@ -248,7 +248,7 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 8.",
-      "src": "io_FormatEntityNameMarkup:179"
+      "src": "io_FormatEntityNameMarkup:173"
     },
     {
       "from": "check",
@@ -259,70 +259,70 @@
         "ret = 1"
       ],
       "doc": "The caller asked for name layout 9.",
-      "src": "io_FormatEntityNameMarkup:201"
+      "src": "io_FormatEntityNameMarkup:195"
     },
     {
       "from": "first-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:35"
+      "src": "io_FormatEntityNameMarkup:29"
     },
     {
       "from": "title-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:47"
+      "src": "io_FormatEntityNameMarkup:41"
     },
     {
       "from": "office-full-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:60"
+      "src": "io_FormatEntityNameMarkup:54"
     },
     {
       "from": "role-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:96"
+      "src": "io_FormatEntityNameMarkup:90"
     },
     {
       "from": "office-only",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:134"
+      "src": "io_FormatEntityNameMarkup:128"
     },
     {
       "from": "family-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:137"
+      "src": "io_FormatEntityNameMarkup:131"
     },
     {
       "from": "full-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:155"
+      "src": "io_FormatEntityNameMarkup:149"
     },
     {
       "from": "titled-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:179"
+      "src": "io_FormatEntityNameMarkup:173"
     },
     {
       "from": "status-name",
       "to": "written",
       "event": "done",
       "doc": "The text for this layout is complete.",
-      "src": "io_FormatEntityNameMarkup:201"
+      "src": "io_FormatEntityNameMarkup:195"
     },
     {
       "from": "check",
@@ -332,7 +332,7 @@
         "ret = 1"
       ],
       "doc": "An unknown layout number writes nothing but still returns 1.",
-      "src": "io_FormatEntityNameMarkup:34"
+      "src": "io_FormatEntityNameMarkup:28"
     }
   ],
   "notes": [

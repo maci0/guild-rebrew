@@ -21,12 +21,6 @@
       "basis": "source"
     },
     {
-      "function": "d2_UpdateActiveSlotImages",
-      "module": "GOLD",
-      "va": "0x004bf3b0",
-      "basis": "source"
-    },
-    {
       "function": "d2_FindLinkedRecordIndex",
       "module": "GOLDTL",
       "va": "0x004be300",
@@ -109,17 +103,16 @@
         "d2_SetElementImage"
       ],
       "doc": "The stop moved up or down in the route, so the badge gets its new number.",
-      "src": "d2_UpdateRoutePointImage:14"
+      "src": "d2_UpdateRoutePointImage:6"
     },
     {
       "from": "compare",
       "to": "current",
       "doc": "The number is still right and the picture is left alone.",
-      "src": "d2_UpdateRoutePointImage:14"
+      "src": "d2_UpdateRoutePointImage:6"
     }
   ],
   "notes": [
-    "A stop that is not found in the list gets the number after the last one, because d2_FindLinkedRecordIndex returns the list length.",
-    "d2_UpdateActiveSlotImages is the GOLD build of d2_UpdateAllRoutePointImages."
+    "A stop that is not found in the list gets the number after the last one, because d2_FindLinkedRecordIndex returns the list length."
   ]
 }

@@ -112,7 +112,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_FormatTextBuffer` | native disassembly | RELOC | GOLDTL `0x0051af00` | [`io_FormatTextBuffer.c`](../../../../src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c) |
+| `io_FormatTextBuffer` | native disassembly | RELOC | GOLDTL `0x0051af00` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 
 ## Notes
 

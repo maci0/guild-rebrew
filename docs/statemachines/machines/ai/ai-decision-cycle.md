@@ -77,8 +77,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_UpdateEntityTurn` | C source | RELOC | GOLDTL `0x0047d810` | [`ai_UpdateEntityTurn.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c) |
-| `ai_SelectEntityMethod` | C source | RELOC | GOLDTL `0x00495180` | [`ai_SelectEntityMethod.c`](../../../../src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c) |
-| `ai_RunSelectedMethod` | C source | RELOC | GOLDTL `0x00495690` | [`ai_RunSelectedMethod.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c) |
+| `ai_SelectEntityMethod` | C source | RELOC | GOLDTL `0x00495180` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
+| `ai_RunSelectedMethod` | C source | RELOC | GOLDTL `0x00495690` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
 
 ## Sub-machines
 

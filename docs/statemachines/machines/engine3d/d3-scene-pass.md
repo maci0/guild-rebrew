@@ -63,8 +63,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_BeginScenePass` | C source | RELOC | GOLDTL `0x00437160` | [`d3_BeginScenePass.c`](../../../../src/Develop/Units/d3/d3_BeginScenePass.c) |
-| `d3_EndScenePass` | C source | RELOC | GOLDTL `0x00437270` | [`d3_EndScenePass.c`](../../../../src/Develop/Units/d3/d3_EndScenePass.c) |
+| `d3_BeginScenePass` | C source | RELOC | GOLDTL `0x00437160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
+| `d3_EndScenePass` | C source | RELOC | GOLDTL `0x00437270` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 
 ## Notes
 

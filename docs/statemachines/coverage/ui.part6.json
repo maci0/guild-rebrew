@@ -202,12 +202,6 @@
     "machine": "ui-d2-inventory-item-slot"
   },
   {
-    "functions": ["d2_UpdateActiveSlotImages"],
-    "verdict": "part-of",
-    "machine": "ui-d2-trade-route-stop-number",
-    "reason": "GOLD build of the same loop."
-  },
-  {
     "functions": ["d2_UpdateAllRoutePointImages"],
     "verdict": "part-of",
     "machine": "ui-d2-trade-route-stop-number",

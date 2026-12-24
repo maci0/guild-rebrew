@@ -129,7 +129,7 @@ stateDiagram-v2
 | `d3_SetHardwareRendering` | C source | RELOC | GOLD `0x0043bb70` | [`d3_SetHardwareRendering.c`](../../../../src/Develop/Units/d3/d3_SetHardwareRendering.c) |
 | `d3d_ApplyRenderOptions` | native disassembly | RELOC | GOLD `0x00436560` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `lb_ExLobbyClientCommand` | C source | RELOC | GOLDTL `0x004ce430` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `d3_SetFogEnabled` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_viewport_fog.c`](../../../../src/Develop/Units/d3/d3_viewport_fog.c) |
+| `d3_SetFogEnabled` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 
 ## Sub-machines
 

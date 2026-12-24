@@ -1411,7 +1411,6 @@ Game functions cited as the source of a machine.
 | `d2_UpdateActionPopupFocus` | [User interface overview](machines/ui/ui-overview.md) | source | RELOC |
 | `d2_UpdateActiveItemSlots` | [Inventory panel item slot](machines/ui/ui-d2-inventory-item-slot.md) | source | RELOC |
 | `d2_UpdateActiveItemSlots` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
-| `d2_UpdateActiveSlotImages` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | RELOC |
 | `d2_UpdateAllRoutePointImages` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | RELOC |
 | `d2_UpdateAnimations` | [2D animation slot playback](machines/ui/ui-d2-animation-slot.md) | source | RELOC |
 | `d2_UpdateAnimations` | [User interface overview](machines/ui/ui-overview.md) | source | RELOC |

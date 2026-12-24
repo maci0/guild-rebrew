@@ -289,6 +289,17 @@ export function ledgerByFunction(files: Map<string, FileRow[]>, sources: Sources
   return new Map([...files].map(([page, list]) => [page, list.flatMap(converted)]));
 }
 
+/** Two names of one function became one: its ruling stays where the present name is, the row of the former name loses it. */
+export function joinRulings(files: Map<string, FileRow[]>, renamed: Map<string, string>): Map<string, FileRow[]> {
+  const ruled = new Set([...files.values()].flat().flatMap((row) => row.functions ?? []));
+  const joined = (row: FileRow): FileRow[] => {
+    const functions = row.functions?.filter((name) => !ruled.has(renamed.get(name) ?? ""));
+    if (!functions || functions.length === row.functions?.length) return [row];
+    return functions.length ? [{ ...row, functions }] : [];
+  };
+  return new Map([...files].map(([page, rows]) => [page, rows.flatMap(joined)]));
+}
+
 /** What the lock has to keep for the given texts. */
 export function lockOf(texts: Iterable<string>, sources: Sources, old: Lock = new Map()): Lock {
   const cited = new Map<string, Set<number>>();
@@ -381,7 +392,7 @@ export function updateRefs(write: boolean): number {
   const report: Report = { edited: [], open: [], errors: [] };
   const now = new Map<string, string>();
   const ledger = new Map([...texts].filter(([page]) => page.startsWith("coverage/")).map(([page, text]) => [page, JSON.parse(text) as FileRow[]]));
-  const byFunction = ledgerByFunction(ledger, sources, report);
+  const byFunction = joinRulings(ledgerByFunction(ledger, sources, report), renamed);
   for (const [page, text] of texts) {
     const rows = byFunction.get(page);
     const ruled = rows && JSON.stringify(rows) !== JSON.stringify(ledger.get(page)) ? ledgerText(rows) : text;

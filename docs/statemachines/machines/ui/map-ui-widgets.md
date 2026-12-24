@@ -238,7 +238,7 @@ stateDiagram-v2
 | `d2_AppendShapeNode` | C source | EXACT | GOLDTL `0x0047ac20` | [`d2_AppendShapeNode.c`](../../../../src/Develop/Units/d2.v1/d2_AppendShapeNode.c) |
 | `d2_HandleSliderInput` | C source | RELOC | GOLDTL `0x00474040` | [`d2_HandleSliderInput.c`](../../../../src/Develop/Units/d2.v1/d2_HandleSliderInput.c) |
 | `d2_RenderMarkupText` | native disassembly | RELOC | GOLDTL `0x0046c5a0` | [`d2_RenderMarkupText.c`](../../../../src/Develop/Units/d2.v1/d2_RenderMarkupText.c) |
-| `d2_AppendPlaceholderMarkup` | native disassembly | RELOC | GOLDTL `0x0051c840` | [`d2_AppendPlaceholderMarkup.c`](../../../../src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c) |
+| `d2_AppendPlaceholderMarkup` | native disassembly | RELOC | GOLDTL `0x0051c840` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 | `d2_UpdateWindowDrag` | C source | RELOC | GOLDTL `0x005b0f00` | [`d2_UpdateWindowDrag.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateWindowDrag.c) |
 | `d2_UpdateWindowScroll` | native disassembly | RELOC | GOLDTL `0x0046c310` | [`d2_UpdateWindowScroll.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c) |
 

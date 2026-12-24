@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_EditRoutePointDialog` | native disassembly | RELOC | GOLDTL `0x004bf1b0` | [`d2_RunTradeRouteEditor.c`](../../../../src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c) |
-| `d2_ResetElementTriple` | C source | EXACT | GOLDTL `0x004bf1a0` | [`d2_RunTradeRouteEditor.c`](../../../../src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c) |
+| `d2_EditRoutePointDialog` | native disassembly | RELOC | GOLDTL `0x004bf1b0` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
+| `d2_ResetElementTriple` | C source | EXACT | GOLDTL `0x004bf1a0` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
 
 ## Notes
 

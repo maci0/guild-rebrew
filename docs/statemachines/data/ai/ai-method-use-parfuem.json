@@ -300,7 +300,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem:24",
+      "src": "ai_RunUseParfuem:28",
       "doc": "Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record negated half values."
     },
     {
@@ -314,7 +314,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem:30",
+      "src": "ai_RunUseParfuem:38",
       "doc": "The use succeeded with the result-text flag clear, which only object 0x175 can produce; the globals stay unchanged. The action still counts as executed."
     }
   ],

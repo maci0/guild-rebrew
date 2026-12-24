@@ -74,8 +74,8 @@ stateDiagram-v2
 | 10 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseParfuem:13` |
 | 11 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseParfuem:16` |
 | 12 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set, which holds for every object the code 3 requests name (0x170, 0x171, 0x16f, 0x15c), so the four effect values are recorded for the desire update. | `run_ret = 0x23`<br>`effect_scale_x2 = 2`<br>returns `0x23` | `gm_UseSpecialObject` | `ai_RunUseParfuem:17` |
-| 13 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record negated half values. | `run_ret = 0x23`<br>`effect_scale_x2 = -1`<br>returns `0x23` | `gm_UseSpecialObject` | `ai_RunUseParfuem:24` |
-| 14 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, which only object 0x175 can produce; the globals stay unchanged. The action still counts as executed. | `run_ret = 0x23`<br>`effect_scale_x2 = 0`<br>returns `0x23` | `gm_UseSpecialObject` | `ai_RunUseParfuem:30` |
+| 13 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record negated half values. | `run_ret = 0x23`<br>`effect_scale_x2 = -1`<br>returns `0x23` | `gm_UseSpecialObject` | `ai_RunUseParfuem:28` |
+| 14 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, which only object 0x175 can produce; the globals stay unchanged. The action still counts as executed. | `run_ret = 0x23`<br>`effect_scale_x2 = 0`<br>returns `0x23` | `gm_UseSpecialObject` | `ai_RunUseParfuem:38` |
 
 ## Events
 

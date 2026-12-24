@@ -82,8 +82,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetRenderMaterialState` | C source | RELOC | GOLDTL `0x004372d0` | [`d3_SetRenderMaterialState.c`](../../../../src/Develop/Units/d3/d3_SetRenderMaterialState.c) |
-| `d3_ResetRenderStates` | C source | RELOC | GOLDTL `0x00436aa0` | [`d3_ResetRenderStates.c`](../../../../src/Develop/Units/d3/d3_ResetRenderStates.c) |
+| `d3_SetRenderMaterialState` | C source | RELOC | GOLDTL `0x004372d0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
+| `d3_ResetRenderStates` | C source | RELOC | GOLDTL `0x00436aa0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 
 ## Notes
 

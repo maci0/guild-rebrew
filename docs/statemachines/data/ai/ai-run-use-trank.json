@@ -180,7 +180,7 @@
         "effect_scale_x2 = 0"
       ],
       "returns": "0x24",
-      "src": "ai_RunUseTrank:30",
+      "src": "ai_RunUseTrank:34",
       "doc": "Object 0x175 was used but its 0.66 roll failed (field +0xc is 0). The effect globals stay unchanged and the action still counts as executed."
     },
     {

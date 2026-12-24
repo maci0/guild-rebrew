@@ -190,7 +190,7 @@
       ],
       "returns": "0x1e",
       "doc": "Field +0xc reads -1: the stored effect is set to minus the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunEducationObject:23"
+      "src": "ai_RunEducationObject:24"
     },
     {
       "from": "*",
@@ -208,7 +208,7 @@
       ],
       "returns": "0x1e",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunEducationObject:26"
+      "src": "ai_RunEducationObject:28"
     },
     {
       "from": "*",
@@ -225,7 +225,7 @@
       ],
       "returns": "0",
       "doc": "The character keeps its education object, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunEducationObject:29"
+      "src": "ai_RunEducationObject:31"
     },
     {
       "from": "*",
@@ -278,7 +278,7 @@
       ],
       "returns": "0x22",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunSecurityObject:23"
+      "src": "ai_RunSecurityObject:24"
     },
     {
       "from": "*",
@@ -296,7 +296,7 @@
       ],
       "returns": "0x22",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunSecurityObject:26"
+      "src": "ai_RunSecurityObject:28"
     },
     {
       "from": "*",
@@ -313,7 +313,7 @@
       ],
       "returns": "0",
       "doc": "The character gains no safety, because its object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunSecurityObject:29"
+      "src": "ai_RunSecurityObject:31"
     },
     {
       "from": "*",
@@ -366,7 +366,7 @@
       ],
       "returns": "0x20",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunUseDynastyObject:21"
+      "src": "ai_RunUseDynastyObject:22"
     },
     {
       "from": "*",
@@ -384,7 +384,7 @@
       ],
       "returns": "0x20",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunUseDynastyObject:24"
+      "src": "ai_RunUseDynastyObject:26"
     },
     {
       "from": "*",
@@ -401,7 +401,7 @@
       ],
       "returns": "0",
       "doc": "The dynasty object has no effect on the chosen person, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseDynastyObject:27"
+      "src": "ai_RunUseDynastyObject:29"
     },
     {
       "from": "*",
@@ -454,7 +454,7 @@
       ],
       "returns": "0x1c",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunUseObjectAnsehen:23"
+      "src": "ai_RunUseObjectAnsehen:24"
     },
     {
       "from": "*",
@@ -472,7 +472,7 @@
       ],
       "returns": "0x1c",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunUseObjectAnsehen:26"
+      "src": "ai_RunUseObjectAnsehen:28"
     },
     {
       "from": "*",
@@ -489,7 +489,7 @@
       ],
       "returns": "0",
       "doc": "The character gains no reputation (Ansehen), because its object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseObjectAnsehen:29"
+      "src": "ai_RunUseObjectAnsehen:31"
     },
     {
       "from": "*",
@@ -542,7 +542,7 @@
       ],
       "returns": "0x21",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunUseObjectGemeinheit:24"
+      "src": "ai_RunUseObjectGemeinheit:28"
     },
     {
       "from": "*",
@@ -560,7 +560,7 @@
       ],
       "returns": "0x21",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunUseObjectGemeinheit:30"
+      "src": "ai_RunUseObjectGemeinheit:38"
     },
     {
       "from": "*",
@@ -577,7 +577,7 @@
       ],
       "returns": "0",
       "doc": "The victim is spared the mean trick (Gemeinheit), because the object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseObjectGemeinheit:33"
+      "src": "ai_RunUseObjectGemeinheit:41"
     },
     {
       "from": "*",
@@ -630,7 +630,7 @@
       ],
       "returns": "0x1b",
       "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
-      "src": "ai_RunUseObjectMilitary:23"
+      "src": "ai_RunUseObjectMilitary:24"
     },
     {
       "from": "*",
@@ -648,7 +648,7 @@
       ],
       "returns": "0x1b",
       "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
-      "src": "ai_RunUseObjectMilitary:26"
+      "src": "ai_RunUseObjectMilitary:28"
     },
     {
       "from": "*",
@@ -665,7 +665,7 @@
       ],
       "returns": "0",
       "doc": "The military object does not help the building, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseObjectMilitary:29"
+      "src": "ai_RunUseObjectMilitary:31"
     }
   ],
   "notes": [
