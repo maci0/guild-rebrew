@@ -107,4 +107,4 @@ stateDiagram-v2
 ## Notes
 
 - The residence request uses parent id 0x28 (Drohen), not 0x29 (line 46).
-- functions.tsv also lists a GOLD address 0x0049d0e0; the C file annotates GOLDTL and GOLDDETL.
+- Addresses: GOLD 0x0049d0e0, GOLDDE 0x0049d0f0, GOLDTL 0x0049cb20 and GOLDDETL 0x0048b560.

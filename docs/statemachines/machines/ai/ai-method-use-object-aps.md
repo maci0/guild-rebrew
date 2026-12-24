@@ -140,5 +140,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Both functions exist in GOLDTL and GOLDDETL. ai_RunUseObjectAps lives in ai_StartEducationObject.c.
+- ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.c.
 - The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_StartEducationObject.c:60..66).

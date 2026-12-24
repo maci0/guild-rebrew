@@ -291,7 +291,7 @@
       "from": "c-partner",
       "to": "c-grave",
       "calls": [
-        "FindSlotEntryFiltered"
+        "gv_FindSlotEntryFiltered"
       ],
       "doc": "Scans the building table for graveyards and stops at the first one that holds a grave slot of the entity (gv_MatchEntityGraveyardSlot).",
       "src": "ai_StartHandleGrave.c:62"
@@ -333,7 +333,7 @@
       "to": "rejected",
       "guard": "better_grade <= grave_grade",
       "calls": [
-        "FindSlotEntryFiltered"
+        "gv_FindSlotEntryFiltered"
       ],
       "returns": "0",
       "src": "ai_StartHandleGrave.c:93",
@@ -371,7 +371,7 @@
       "guard": "!free_slot",
       "calls": [
         "gm_RandomMod",
-        "FindSlotEntryFiltered"
+        "gv_FindSlotEntryFiltered"
       ],
       "returns": "0",
       "src": "ai_StartHandleGrave.c:111",
@@ -402,7 +402,7 @@
     }
   ],
   "notes": [
-    "ai_StartHandleGrave exists in GOLDTL and GOLDDETL only.",
+    "ai_StartHandleGrave: GOLD 0x004908c0, GOLDDE 0x004908d0, GOLDTL 0x0048fe70 and GOLDDETL 0x0047ed40.",
     "The upgrade path tolerates a price equal to the budget less than the buy path does: <= at line 95, < at line 114."
   ]
 }

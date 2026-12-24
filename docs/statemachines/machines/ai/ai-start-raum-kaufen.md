@@ -128,4 +128,4 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartRaumKaufen exists in GOLDTL and GOLDDETL only. The request records are not modified.
+- ai_StartRaumKaufen: GOLD 0x00497ae0, GOLDDE 0x00497af0, GOLDTL 0x004974e0 and GOLDDETL 0x00485f60. The request records are not modified.

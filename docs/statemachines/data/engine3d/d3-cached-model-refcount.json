@@ -5,7 +5,7 @@
   "parent": "map-engine3d-loading",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "A model loaded by d3_LoadCachedModel is linked into d3_ModelList and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_AcquireModel loads it and each time d3_AttachModelPart attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.",
+  "summary": "A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_AcquireModel loads it and each time d3_AttachModelPart attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.",
   "stateVar": "model +0x1e0 (reference count)",
   "sources": [
     {
@@ -82,12 +82,12 @@
     {
       "id": "absent",
       "label": "Not loaded",
-      "doc": "No model with this name is in d3_ModelList."
+      "doc": "No model with this name is in d3_ModelListSentinel."
     },
     {
       "id": "cached",
       "label": "Loaded and referenced",
-      "doc": "The model is linked into d3_ModelList with the release, bounds and radius callbacks set."
+      "doc": "The model is linked into d3_ModelListSentinel with the release, bounds and radius callbacks set."
     }
   ],
   "transitions": [
@@ -169,7 +169,7 @@
         "d3_ReleaseTexture",
         "m_FreeTracked"
       ],
-      "doc": "The last reference is gone: the model is unlinked from d3_ModelList, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed.",
+      "doc": "The last reference is gone: the model is unlinked from d3_ModelListSentinel, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed.",
       "src": "d3_ReleaseAGFMesh.c:31"
     }
   ],

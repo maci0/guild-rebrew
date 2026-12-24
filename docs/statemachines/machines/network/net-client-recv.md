@@ -113,7 +113,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from the disassembly of Europa1400Gold_TL.exe at 0x004210a0 (488 bytes). The C body in nt_Recv.c shows the same control flow.
+- Read from the disassembly of Europa1400Gold_TL.exe at 0x004210a0 (488 bytes). The C body in net.c shows the same control flow.
 - The three sequence messages are built with sprintf into a stack buffer and not passed to a logger in the client (0x004211f5, 0x0042121e, 0x0042123c).
 - Unlike the server, the client has no idle deadline. recv returning 0 closes the connection at once.
 - nt_ReceivedBytes grows by every recv result (0x00421112, 0x004211ac).

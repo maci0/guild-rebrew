@@ -90,6 +90,6 @@ stateDiagram-v2
 
 ## Notes
 
-- There is no GOLD row in functions.tsv although the C file has a REBREW_GOLD block. All transitions were read from the GOLDTL listing and decompile of 0x005c35d0 (586 bytes). The control flow equals the C body.
+- Addresses: GOLD 0x005b7cd0, GOLDDE 0x005b7b80, GOLDTL 0x005c35d0 and GOLDDETL 0x005a5a10. All transitions were read from the GOLDTL listing and decompile of 0x005c35d0 (586 bytes). The control flow equals the C body.
 - The function name says sell, but the checks (gm_CanBuildBuildingType for the local player, the local player's funds, the owner as message subject) show the local player as the bidder.
 - The reject text address differs by edition according to the C file: GOLDTL 0x14ab29c, GOLDDETL 0x14501fc, GOLD 0x144013c.

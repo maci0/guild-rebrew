@@ -302,6 +302,6 @@
   "notes": [
     "A top-level call replaces kind 0 by 0x1c (line 67), the id of UseObject (Ansehen), not 0x1b. The buy request therefore runs under parent id 0x1c. This is the matched code.",
     "With no entity attached to the building the mean divides by zero in float; the comparison then decides the branch as the FPU reports it.",
-    "GOLD.ai_StartUseObjectMilitary.c is the GOLD edition variant (GOLD 0x0049a380)."
+    "Addresses: GOLD 0x0049a380, GOLDDE 0x0049a390, GOLDTL 0x00499dc0 and GOLDDETL 0x00488800."
   ]
 }

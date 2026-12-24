@@ -208,10 +208,10 @@
     }
   ],
   "notes": [
-    "d2_SubDisplayCounter exists only in GOLDTL (functions.tsv) and has no caller in the reconstruction; GOLD and GOLDDETL have the add, set and reset functions.",
+    "Only GOLDTL has a row for d2_SubDisplayCounter (0x00473700), and nothing in the source calls it. All four clients have the add, set and reset functions.",
     "d2_DrawCursorAndCounters draws up to 6 held slots in rows of 3 beside the cursor, skipping it all while d2_SuppressOverlay is set.",
     "Which callers own which keys (goods ids, worker ids) is not modelled here; see the dialog machines that test CountDisplayCounters, such as ui-d2-equipment-dialog.",
-    "The GOLDTL address of ResetDisplayCounters comes from functions.tsv; the source file annotates only GOLDDETL 0x004664c0.",
+    "ResetDisplayCounters: GOLD 0x00476c60, GOLDDE 0x00476c70, GOLDTL 0x004737c0 and GOLDDETL 0x004664c0.",
     "d2_InitOverlayState.c:92 also clears all slots at overlay start."
   ]
 }

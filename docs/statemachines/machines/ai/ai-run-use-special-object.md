@@ -141,4 +141,4 @@ stateDiagram-v2
 - Effect handlers gm_LowerTargetStandingWithPeers, gm_ObjInflictTargetAffliction and gm_UseSmokeOrUnkendunkEffect were checked in C only, not in native code, for writes to request field +0xc.
 - ai_RunUseObjectGemeinheit scales four effect slots, the others one.
 - ai_RunAlchemistryItems contains a seventh copy of this body; see ai-run-alchemistry-items.
-- ai_RunUseObjectGemeinheit has no GOLD address in the source header (functions.tsv: GOLD 0x0049bc40).
+- ai_RunUseObjectGemeinheit: GOLD 0x0049bc40, GOLDDE 0x0049bc50, GOLDTL 0x0049b680 and GOLDDETL 0x0048a0c0.

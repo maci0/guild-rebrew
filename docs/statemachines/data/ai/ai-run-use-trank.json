@@ -206,6 +206,6 @@
     }
   ],
   "notes": [
-    "ai_RunUseTrank exists in GOLDTL and GOLDDETL only. Its body equals ai_RunUseParfuem apart from the return value and the output global."
+    "ai_RunUseTrank: GOLD 0x0049c3d0, GOLDDE 0x0049c3e0, GOLDTL 0x0049be10 and GOLDDETL 0x0048a850. Its body equals ai_RunUseParfuem apart from the return value and the output global."
   ]
 }

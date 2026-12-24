@@ -123,5 +123,5 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartKreditNehmen exists in GOLDTL and GOLDDETL only.
+- ai_StartKreditNehmen: GOLD 0x0049eec0, GOLDDE 0x0049eec0, GOLDTL 0x0049e900 and GOLDDETL 0x0048d330.
 - On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (lines 136..147).

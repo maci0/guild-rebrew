@@ -71,4 +71,4 @@ stateDiagram-v2
 ## Notes
 
 - State values below -2 and above 0 return without freeing.
-- RELOC in GOLDTL 0x00566b80 and GOLDDETL 0x0054cc10; no GOLD address is recorded. Registered with he_InitAction0x38 in he_RegisterActionHandlers.c:227.
+- Addresses: GOLD 0x0055e8a0, GOLDDE 0x0055e600, GOLDTL 0x00566b80 and GOLDDETL 0x0054cc10. Registered with he_InitAction0x38 in he_RegisterActionHandlers.c:227.

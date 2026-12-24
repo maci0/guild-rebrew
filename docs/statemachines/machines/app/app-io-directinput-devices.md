@@ -110,7 +110,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The file's ADDRESS comments list GoldDETL 0x410480 and Gold 0x410770. functions.tsv lists GoldTL 0x411820 as RELOC with the same size as GoldDETL.
+- io_InitDirectInputMouse: GOLD 0x00410770, GOLDDE 0x00410770, GOLDTL 0x00411820 and GOLDDETL 0x00410480, 733 bytes in GOLD and GOLDDE, 738 bytes in GOLDTL and GOLDDETL.
 - In the reconstructed helpers the names are crossed: io_AcquireKeyboard acquires or unacquires the object stored in io_MouseDevice and io_AcquireMouse the one in io_KeyboardDevice. Both are always called as a pair, so the effect is the same.
 - No release of the DirectInput objects is part of these files; shutdown is outside this slice.
 - The cooperative level constants are passed as numbers. In the DirectInput headers 5 is exclusive foreground, 0xa is non-exclusive background and 0x15 adds the no-Windows-key bit to exclusive foreground.

@@ -115,4 +115,4 @@ stateDiagram-v2
 - The code makes one indexed call. The three handler states exist only so that each opcode range links the machine that documents it.
 - gm_NextRandMod is a linear congruential generator on gm_LocalPrngState: state = state * 0x41c64e6d + 0x3039, result = (high word % 0x7fff) % n, and 0 when n is 0.
 - Entity byte +0x1b1 counts the rounds the person is still away (jail, kidnapped, held for ransom); the dispatcher only tests it for being above 0. Command 0x5B (cm_ExModifyStamina, command.c:14699) adds to it, clamped to 0..255; each round start takes one off.
-- gm_HandleMsg42PostNews has no GOLDDETL address in its source file; the GOLDDETL table was not dumped.
+- gm_HandleMsg42PostNews: GOLD 0x004bb630, GOLDDE 0x004bb630, GOLDTL 0x004bba20 and GOLDDETL 0x004a9a90. The GOLDDETL table was not dumped.

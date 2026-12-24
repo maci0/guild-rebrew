@@ -303,6 +303,6 @@
     "lb_DispatchLobbyCommand only forwards its two arguments (command.c:14852).",
     "Types 4 and 5 run identical code (lobbycommands.c:949-962).",
     "A refusal from the server arrives as packet type 2, not 0x5f, and is handled by the command table's reject slot, so this function never sees it.",
-    "The function is listed for GOLD, GOLDTL and GOLDDETL with status RELOC. The file carries address comments for GOLDTL and GOLDDETL only."
+    "lb_ExLobbyClientCommand: GOLD 0x004cd870, GOLDDE 0x004cd870, GOLDTL 0x004ce430 and GOLDDETL 0x004bbbd0."
   ]
 }

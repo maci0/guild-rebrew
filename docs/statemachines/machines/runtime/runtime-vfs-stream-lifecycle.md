@@ -81,7 +81,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No stream | fopen | `!args_ok` | No stream | A null or empty path, a null mode string or a null root is refused before the mode is parsed. | `ret = 0`<br>`err = 2` |  | `0x0042ff69` |
 | 1 | No stream | fopen | `want_read && !found` | No stream | The path is not in the directory tree. The text "vfs_Tfopen: Could not find ..." is formatted and the caller gets no stream. | `ret = 0`<br>`err = 2` | `vfs_LookupPath` `sprintf` | `0x00430018` |
-| 2 | No stream | fopen | `want_read && in_archive && !binary` | No stream | Text mode is not supported for archive members. The message "Unsupported Read-Mode in vfs:Open (textfile inside zip)" is reported. | `ret = 0`<br>`err = 1` | `ReportClientMessage` | `0x00430031` |
+| 2 | No stream | fopen | `want_read && in_archive && !binary` | No stream | Text mode is not supported for archive members. The message "Unsupported Read-Mode in vfs:Open (textfile inside zip)" is reported. | `ret = 0`<br>`err = 1` | `ReportMessage` | `0x00430031` |
 | 3 | No stream | fopen | `want_read && in_archive && !member_ok` | No stream | The archive cannot be opened or the member is not where the tree says. Treated as file not found. | `ret = 0`<br>`err = 2` | `unzOpen` `unzClose` | `0x00430272` |
 | 4 | No stream | fopen | `want_read && in_archive` | Reading an archive member | The archive named by the entry is opened, the member is reached by its recorded position (or by walking the archive when no position is recorded) and a stream is created with the zip and first-read bits set. | `open_count++`<br>`ret = 1`<br>`err = 0` | `unzOpen` `unzGoToFilePos` `unzGetCurrentFileInfo` `unzOpenCurrentFile` `m_PoolAlloc` | `0x004301a0` |
 | 5 | No stream | fopen | `want_read && !handle_ok` | No stream | The file is listed in the tree but cannot be opened on disk. Treated as file not found. | `ret = 0`<br>`err = 2` |  | `0x00430272` |
@@ -159,7 +159,7 @@ stateDiagram-v2
 ## Notes
 
 - The transitions of the fopen event cite the native code of vfs_Tfopen, which was compared with the C branch by branch: argument checks 0x0042ff69 to 0x0042ff90, lookup 0x0043000c, stream flag writes 0x004301b5 (zip), 0x0043032e (file), 0x00430346 (read streams) and 0x00430507 (write streams).
-- When the lookup still fails after the new name was added, the write branch reports "vfs_Tfopen: Could write to ..." through ReportClientMessage (0x0043050e). This case has no input in the model.
+- When the lookup still fails after the new name was added, the write branch reports "vfs_Tfopen: Could write to ..." through ReportMessage (0x0043050e). This case has no input in the model.
 - The "Could not find" text is formatted but not reported in the client build.
 - GOLD: the memory open function is vfs_OpenStream at 0x004311d0. Its letter jump table (0x00431464), pool allocation (0x0043125f) and cleanup (0x004313d0) match vfs_OpenStream.
 - Mode byte at stream + 0x13c: mask 1 read, mask 2 binary, mask 4 first read not yet probed, mask 8 compressed, mask 0x10 zip member, mask 0x20 memory.

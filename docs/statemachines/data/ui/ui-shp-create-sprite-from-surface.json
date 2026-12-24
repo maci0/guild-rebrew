@@ -247,7 +247,7 @@
   ],
   "notes": [
     "All grabbers receive the origin, the size, the surface pixel pointer (+0x1c), the mode and the row stride.",
-    "GOLD twin shp_CreateShapeFromSurface (0x0047b210, file src/Develop/Units/d2.v1/shp_CreateShapeFromSurface.c): same switch and the same five grabbers. The row stride is read as a 16 bit value at surface +0x04 and passed as short. GOLDTL reads a 32 bit value at +0x04.",
+    "The GOLD body (0x0047b210) has the same switch and the same five grabbers. The row stride is read as a 16 bit value at surface +0x04 and passed as short. GOLDTL reads a 32 bit value at +0x04.",
     "The kind byte matches the shape type byte tested by shp_ShowScaledShapeFromBank at shape +0x0c. That link is by offset only."
   ]
 }

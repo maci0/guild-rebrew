@@ -82,4 +82,4 @@ stateDiagram-v2
 ## Notes
 
 - d2_OpenAngriffDialog (d2_OpenAngriffDialog.c:32-39) builds the city map query (size 0x400, kind 7, mask 0x90010), opens the player bar and runs d2_RunCityScrollMapDialog with this dialog as callback.
-- GOLD (GOLD.d2_OpenTaschendiebstahlDialog.c, 0x005a4a20, RELOC) has the same body as the GoldTL file, line for line.
+- Addresses: GOLD 0x005a4a20, GOLDDE 0x005a48d0, GOLDTL 0x005add40 and GOLDDETL 0x00592850, 597 bytes each.

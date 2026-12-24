@@ -54,7 +54,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `lookup` | ch_AssignHeadIcon (head set path) | A character without a loaded model, or before the head icon table exists, gets its portrait from its head set. |
-| `resolve` | gm_ResolveHeadSetIcons() | Head set selection (gm_SelectEntityHeadSet, gm_SelectEntityHeadSet, gm_FindOrAllocHeadSet) makes sure the set's icons are known, without assigning a portrait. |
+| `resolve` | gm_ResolveHeadSetIcons() | Head set selection (gm_SelectEntityHeadSet, gm_FindOrAllocHeadSet) makes sure the set's icons are known, without assigning a portrait. |
 
 ## Variables
 

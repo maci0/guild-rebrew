@@ -75,4 +75,4 @@ stateDiagram-v2
 - A character who moves into the residence he already has is counted in and then out again (command.c:12432 and command.c:12438), so the count does not change; when that house is full he is refused.
 - The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:12435-12438).
 - The handler dereferences the resident record even when the id was -1 and no record was found (command.c:12410 and command.c:12435).
-- Client handler: cm_ExAssignResidence.c (GOLDTL 0x004cb6f0), not a candidate of this slice.
+- Client handler: cm_ExAssignResidence in command.c (GOLDTL 0x004cb6f0), not a candidate of this slice.

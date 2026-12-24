@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | d2_UpdateMarktplatzInteractions(building) | One frame of the market square scene. |
+| `update` | d2_HandleMarketSquareObjects(building) | One frame of the market square scene. |
 
 ## Variables
 
@@ -78,10 +78,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateMarktplatzInteractions` | C source | UNKNOWN | GOLD `0x0059a950` | [`d2_HandleMarketSquareObjects.c`](../../../../src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c) |
+| `d2_HandleMarketSquareObjects` | C source | RELOC | GOLD `0x0059a950` | [`d2_HandleMarketSquareObjects.c`](../../../../src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c) |
 
 ## Notes
 
-- functions.tsv lists this file for GOLD only. The GOLDTL and GOLDDETL twin is d2_HandleMarketSquareObjects (GOLDTL 0x005a3b30, RELOC, d2_HandleMarketSquareObjects.c:86) with the same logic and the Nuernberg spot fields at +0x1fc and +0x204 instead of +0x1f8 and +0x200; machine ui-d2-market-square-objects models that twin.
+- Addresses: GOLD 0x0059a950, GOLDDE 0x0059a800, GOLDTL 0x005a3b30 and GOLDDETL 0x00588840. GOLD and GOLDDE read the Nuernberg spot fields at +0x1f8 and +0x200, GOLDTL and GOLDDETL at +0x1fc and +0x204; the logic is the same. Machine ui-d2-market-square-objects models the GOLDTL build.
 - The three contact_MARKTFLECKEN objects are registered only when the active town is named Nuernberg.
 - The clicked variable stands for the string compares against sv_ClickedObjekt.

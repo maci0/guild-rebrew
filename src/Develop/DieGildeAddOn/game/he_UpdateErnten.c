@@ -16,6 +16,7 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_EntityIdField[];
+extern char evt_ScriptPath[];
 extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 extern void* vfs_RootDir;
@@ -84,14 +85,7 @@ void he_UpdateErnten(char* harvest_action)
 								(char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) building->type.c];
 
 							sprintf(erm, "Ernten_start_%s", plantInfo + 2);
-							sprintf(
-								path,
-								"%slocations/%s/%s_%s.esc",
-								"x:\\engine\\gfx\\scripts\\",
-								ent + 1,
-								erm,
-								ent + 1
-							);
+							sprintf(path, "%slocations/%s/%s_%s.esc", evt_ScriptPath, ent + 1, erm, ent + 1);
 							if (vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &found)) {
 								EVT_SCRIPT_RECORD* script = evt_LoadScript(path);
 
@@ -146,14 +140,7 @@ void he_UpdateErnten(char* harvest_action)
 								(char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) building->type.c];
 
 							sprintf(erm, "Ernten_end_%s", plantInfo + 2);
-							sprintf(
-								path,
-								"%slocations/%s/%s_%s.esc",
-								"x:\\engine\\gfx\\scripts\\",
-								ent + 1,
-								erm,
-								ent + 1
-							);
+							sprintf(path, "%slocations/%s/%s_%s.esc", evt_ScriptPath, ent + 1, erm, ent + 1);
 							if (vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &found)) {
 								EVT_SCRIPT_RECORD* script = evt_LoadScript(path);
 

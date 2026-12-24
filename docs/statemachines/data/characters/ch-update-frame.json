@@ -385,7 +385,7 @@
       "event": "next",
       "guard": "!universe_ok",
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "Reports \"ch_Update(): invalid c->universe!\".",
       "src": "ch_Update.c:129"

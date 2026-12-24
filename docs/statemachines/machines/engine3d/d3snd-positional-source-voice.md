@@ -92,5 +92,5 @@ stateDiagram-v2
 - Leaving the scene also sets bit 8 in the voice field +0x14 (line 42). The replay path clears the same bit.
 - The keep flag blocks the idle release in line 55. In the transition list the guard is simplified: a kept voice stays in the sounding state.
 - The else branch at line 59 (idle above 500 with playbackControl 0) can only be reached if the idle counter survives the reset in d3_UpdateSoundSourceVolume line 46. That was not shown to happen.
-- d3_UpdateSoundSourceVolume carries only a GOLDDETL address annotation in its file. functions.tsv lists it as RELOC for all three client builds.
+- d3_UpdateSoundSourceVolume: GOLD 0x00417b10, GOLDDE 0x00417b10, GOLDTL 0x004190d0 and GOLDDETL 0x00416e10.
 - The object scene pointer is read at object+0x20c (Gold: +0x208).

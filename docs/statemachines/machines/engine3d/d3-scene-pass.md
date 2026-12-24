@@ -70,4 +70,4 @@ stateDiagram-v2
 
 - Neither function checks the current state; calling begin twice or end without begin is passed straight to Direct3D.
 - In the Direct3D 8 enumeration render state 7 is ZENABLE, 0xe ZWRITEENABLE, 0x1c FOGENABLE, 0x22 FOGCOLOR and 0x2f ZBIAS. Those names are not in the source.
-- GOLD has no address for these two functions; its counterpart d3d_BeginScene is modelled in d3d-begin-scene-flags.
+- GOLD and GOLDDE have no row for these two functions; their counterpart d3d_BeginScene (GOLD 0x004385a0 and GOLDDE 0x004385a0) is modelled in d3d-begin-scene-flags.

@@ -119,5 +119,5 @@ stateDiagram-v2
 ## Notes
 
 - The playing and stopped states are AIL's. The game keeps only the handle table.
-- msx_StartSamplePlayback is the GOLD build's twin of msx_StartSample (it calls msx_FindSampleHandleIndex). GOLD 0x0042bd30. It has no GOLDTL address.
+- msx_StartSamplePlayback is the GOLD build's twin of msx_StartSample (it calls msx_FindSampleHandleIndex). msx_StartSamplePlayback: GOLD 0x0042bd30 and GOLDDE 0x0042bd30. msx_StartSample: GOLDTL 0x0042a7f0 and GOLDDETL 0x00425020.
 - msx_ReleaseWaveDriverSamples (GOLDTL 0x0042a700, RELOC) and msx_ReleaseAllWaveSamples (0x0042a760, RELOC) walk the handle table of one driver or of every open driver up to its sample_handle_limit and call msx_ReleaseSampleHandle for each nonzero entry, so every recorded handle takes the release transition. msx_ReleaseWaveDriver (msx_ReleaseWaveDriver.c:20) instead frees the driver's whole handle table after AIL_waveOutClose without calling AIL_release_sample_handle per handle. They return -1 when the system is not initialised, the driver is unknown, or any single release returned -1, otherwise 0.

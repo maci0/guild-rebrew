@@ -200,4 +200,4 @@ stateDiagram-v2
 - Mode 3 in state 3 sends cm_SendSetHE(6) and then cm_SendSetHE(4) in the same call (he_RunAssassinAction.c:157 and 164). The machine follows the later packet. In practice mode 3 leaves state 0 directly for state 6 and does not pass state 3.
 - he_RunSpyKillerCheck treats +0xc4 as a check counter: it checks only while +0xc4 < 0x14 and adds 1 to it (he_RunSpyKillerCheck.c:44-45), but state 6 stores the spy record's serial there (he_RunAssassinAction.c:230). Serials come from the global he_NextEventSerial, so once a game has created 20 actions every check returns -1 at once and the spy killer never catches a spy. With a lower serial the increment makes the next state 7 lookup search for serial + 1. In state 6, he_FindNearestAction0x18 skips the record whose serial equals +0xc4, so the assassin alternates between spies or roams.
 - On a replica the handler returns before the switch; the state follows the driving peer's packets.
-- GoldDETL uses a different address for the movement label string (ADDR_6A7E3C), no logic difference.
+- All clients pass the movement label "Spy Killer" (ADDR_6A7E3C in the C file).

@@ -111,5 +111,5 @@ stateDiagram-v2
 ## Notes
 
 - ai_SelectEntityMethod and ai_RunSelectedMethod form the decision loop documented by the other part of this slice (ai-decision-cycle).
-- ai_IsEntityTurnActive is in gm_IsNpcEntityState.c and exists in GOLDTL and GOLDDETL.
+- ai_IsEntityTurnActive: GOLD 0x0047dd80, GOLDDE 0x0047dd90, GOLDTL 0x0047d240 and GOLDDETL 0x0046c200.
 - The scan flagged a state write in this file: g_6f0468 is set to the feud target for the duration of the turn and cleared at the end (lines 107 and 116).

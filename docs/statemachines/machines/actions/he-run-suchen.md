@@ -80,4 +80,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Only GOLDDETL is annotated in the file; functions.tsv lists GOLD 0x0056a410, GOLDTL 0x005727f0 and GOLDDETL 0x00558780 as RELOC with 496 bytes each.
+- Addresses: GOLD 0x0056a410, GOLDDE 0x0056a170, GOLDTL 0x005727f0 and GOLDDETL 0x00558780, 496 bytes each.

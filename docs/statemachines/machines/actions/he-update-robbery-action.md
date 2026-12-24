@@ -183,5 +183,5 @@ stateDiagram-v2
 
 - The file and function are named he_UpdateRobberyAction, but the handler is registered for kind 67 together with he_InitStreife (he_RegisterEventHandlers.c:181) and all its strings say Streife (patrol).
 - A -2 abort is handled by running state 1 with a flag that frees the record before the payment. If +0xd4 is set at that moment the abort is lost: the function overwrites action_state with 0x400 first (lines 79 to 85).
-- The source of he_InitStreife carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0054d840 as RELOC.
+- he_InitStreife: GOLD 0x005458c0, GOLDDE 0x00545670, GOLDTL 0x0054d840 and GOLDDETL 0x00533ce0.
 - The sprintf calls that build GOTO_START, GOTO_TARGET and GOTO_NEXT texts have no consumer in the function.

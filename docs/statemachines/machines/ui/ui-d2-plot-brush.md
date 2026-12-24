@@ -54,7 +54,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Waiting for a point | plot |  | May the point be drawn? | Drawing code asks for a point in the current window. |  |  | `d2_Plot.c:79` |
 | 1 | May the point be drawn? | automatic | `!window_active` | Nothing drawn | The current window is not in use, so the point is dropped. |  |  | `d2_Plot.c:81` |
-| 2 | May the point be drawn? | automatic | `!has_surface` | Nothing drawn | The window has no pixel surface. The message 'd2_Plot:Window is not a paintbox!' is reported. |  | `ReportClientMessage` | `d2_Plot.c:84` |
+| 2 | May the point be drawn? | automatic | `!has_surface` | Nothing drawn | The window has no pixel surface. The message 'd2_Plot:Window is not a paintbox!' is reported. |  | `ReportMessage` | `d2_Plot.c:84` |
 | 3 | May the point be drawn? | automatic | `!in_bounds` | Nothing drawn | The brush would cross the window edge, so the point is dropped to avoid writing outside the surface. |  |  | `d2_Plot.c:89` |
 | 4 | May the point be drawn? | automatic |  | Pick the brush | The point is valid. The window surface is locked for writing. |  | `d2_LockSurface` | `d2_Plot.c:91` |
 | 5 | Pick the brush | automatic | `radius == 0` | Point drawn | Thin brush: exactly the one pixel is colored. | `pixels = 1` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot.c:94` |

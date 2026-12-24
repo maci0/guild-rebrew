@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-cached-model-refcount.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Model, scene and texture files](map-engine3d-loading.md)
 
-A model loaded by d3_LoadCachedModel is linked into d3_ModelList and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_AcquireModel loads it and each time d3_AttachModelPart attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.
+A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec. The reference count at +0x1e0 rises when d3_AcquireModel loads it and each time d3_AttachModelPart attaches it to an object and falls on every release call; at 0 or below the model is unlinked and its textures, meshes and arrays are freed. Scene reset and engine shutdown call the callback on the list head until the list is empty.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-cached-model-refcount)
 
@@ -34,8 +34,8 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Not loaded |  | initial | No model with this name is in d3_ModelList. |  |
-| Loaded and referenced |  | normal | The model is linked into d3_ModelList with the release, bounds and radius callbacks set. |  |
+| Not loaded |  | initial | No model with this name is in d3_ModelListSentinel. |  |
+| Loaded and referenced |  | normal | The model is linked into d3_ModelListSentinel with the release, bounds and radius callbacks set. |  |
 
 ## Transitions
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | 3 | Loaded and referenced | attach |  | Loaded and referenced | An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference. | `refs++` | `d3_FindCachedModel` `d3_AddRefTexture` | `d3_AttachModelPart.c:372` |
 | 4 | Not loaded | attach |  | Not loaded | The model is not in the cache, so nothing is attached and no count changes. |  |  | `d3_AttachModelPart.c:335` |
 | 5 | Loaded and referenced | release | `refs > 1` | Loaded and referenced | Other references remain, so the model stays. | `refs = refs - 1` |  | `d3_ReleaseAGFMesh.c:28` |
-| 6 | Loaded and referenced | release | `refs <= 1` | Not loaded | The last reference is gone: the model is unlinked from d3_ModelList, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed. | `refs = refs - 1` | `d3_ReleaseTexture` `m_FreeTracked` | `d3_ReleaseAGFMesh.c:31` |
+| 6 | Loaded and referenced | release | `refs <= 1` | Not loaded | The last reference is gone: the model is unlinked from d3_ModelListSentinel, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed. | `refs = refs - 1` | `d3_ReleaseTexture` `m_FreeTracked` | `d3_ReleaseAGFMesh.c:31` |
 
 ## Events
 

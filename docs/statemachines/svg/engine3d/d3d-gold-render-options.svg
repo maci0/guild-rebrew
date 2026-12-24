@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 332" width="506" height="332" role="img" aria-labelledby="t d" data-machine="d3d-gold-render-options" data-body="0 74 506 258">
-<title id="t">Gold render option cache</title><desc id="d">Gold only. d3d_ApplyRenderOptions sends a 12 byte render option block (option bits, filter or blend word at +4, mip level at +8) to the Direct3D device. The byte at 0x00633433 says whether the device already holds a full set: the first call after device creation sets every render and texture stage state and marks the byte, later calls only send the options that differ from the copy cached at 0x00fe7670. Both paths then copy the new block into that cache.</desc>
+<title id="t">Gold render option cache</title><desc id="d">Gold only. d3d_ApplyRenderOptions sends a 12 byte render option block (option bits, fill mode at +4, largest mip filter at +8) to the Direct3D device. The byte at 0x00633433 says whether the device already holds a full set: the first call after device creation sets every render and texture stage state and marks the byte, later calls only send the options that differ from the copy cached at 0x00fe7670. Both paths then copy the new block into that cache.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

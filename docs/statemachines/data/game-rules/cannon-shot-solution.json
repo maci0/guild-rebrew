@@ -6,7 +6,7 @@
   "subsystem": "game-rules",
   "kind": "fsm",
   "summary": "gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a target and stores the firing solution in globals keyed by gunner and building. Every call first invalidates the stored solution; only a call that passes all checks leaves one behind.",
-  "stateVar": "gm_CachedCannonActorId, gm_CachedCannonBuildingId",
+  "stateVar": "gm_CachedCannonActorId, gm_CannonShot.building_id",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/gm_ComputeCannonShot.c",
@@ -122,7 +122,7 @@
       "id": "none",
       "label": "No solution",
       "value": "-1",
-      "doc": "No shot is prepared. gm_CachedCannonActorId and gm_CachedCannonBuildingId are -1."
+      "doc": "No shot is prepared. gm_CachedCannonActorId and gm_CannonShot.building_id are -1."
     },
     {
       "id": "ready",

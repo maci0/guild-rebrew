@@ -77,7 +77,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `report-fatal` | ReportFatalError(module, line, msg) | Game code hit a condition it cannot continue from and names the source module and line. |
 | `report-error` | ReportError(module, line, msg) | Reports a recoverable error with source module and line. No function in src/Develop calls it, and it is absent from the GOLD program (Error.c:1358-1362). |
-| `report-message` | ReportClientMessage(msg) | Server name: ReportMessage. |
+| `report-message` | ReportMessage(msg) | Server name: ReportMessage. |
 | `log-internal` | LogMessageInternal(module, line, msg, severity) | Game code writes a line to one of the topic logs (AI, simulation, script, cutscene, sound and so on) selected by severity. |
 | `log-message` | LogClientMessage(msg) | Server name: LogMessage. No client function in src/Develop calls LogClientMessage (Error.c:1470-1472). |
 
@@ -99,7 +99,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ReportFatalError` | C source | RELOC | GOLDTL `0x0041d8b0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 | `ReportError` | C source | RELOC | GOLDTL `0x0041d950` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
-| `ReportClientMessage` | C source | UNKNOWN | GOLDTL `0x0041d9e0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
+| `ReportMessage` | C source | RELOC | GOLDTL `0x0041d9e0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 | `LogMessageInternal` | C source | RELOC | GOLDTL `0x0041da60` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 | `LogClientMessage` | C source | RELOC | GOLDTL `0x0041daf0` | [`Error.c`](../../../../src/Develop/Units/Error/Error.c) |
 
@@ -109,4 +109,4 @@ stateDiagram-v2
 - LogMessageInternal and LogClientMessage do not test flags == 0 separately and never show a report box.
 - The format string without timestamp starts with a literal 't' ("tModule"), as stored in the binary (Error.c:1464).
 - SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc.c:515, m_alloc.c:583, m_alloc.c:683, m_alloc.c:797 inside the server-only m_FreeTracked body, m_alloc.c:1323), so no client function in src/Develop calls ReportFatalError.
-- GOLD has no LogClientMessage (Error.c:1485).
+- Only GOLDTL has rows for ReportError and LogClientMessage; ReportFatalError has rows in GOLDTL and SERVER. GOLD and GOLDDE compile no LogClientMessage (Error.c:1485).

@@ -26,7 +26,7 @@
     },
     {
       "function": "srv_InitBuildingTypeTable",
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e7810",

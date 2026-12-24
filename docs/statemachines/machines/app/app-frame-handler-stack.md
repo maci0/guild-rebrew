@@ -57,7 +57,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Running | frame-top |  | Running | The loop that is already on top asks for another frame and may go on. | `result = 1` |  | `main_RunFrameLoop.c:288` |
-| 1 | Running | frame-new | `duplicate` | Running | Reports "MASTER: Function already registrated". | `result = 0` | `ReportClientMessage` | `main_RunFrameLoop.c:299` |
+| 1 | Running | frame-new | `duplicate` | Running | Reports "MASTER: Function already registrated". | `result = 0` | `ReportMessage` | `main_RunFrameLoop.c:299` |
 | 2 | Running | frame-new |  | Running | A dialog or other modal loop opens on top of the current one. | `depth++`<br>`result = 1` |  | `main_RunFrameLoop.c:305` |
 | 3 | any state | frame-none | `close_req == 0` | Running | A fade or loading loop without handler runs a frame; it is never closed through the stack. | `result = 1` |  | `main_RunFrameLoop.c:319` |
 | 4 | any state | frame-none |  | Unwinding | A handler-less frame never pops. | `result = 1` |  | `main_RunFrameLoop.c:319` |

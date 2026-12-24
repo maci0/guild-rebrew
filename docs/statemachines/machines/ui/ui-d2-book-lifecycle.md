@@ -1,4 +1,4 @@
-# 3D book open and close (GOLD)
+# 3D book open and close (GOLD body)
 
 Generated from [`data/ui/ui-d2-book-lifecycle.json`](../../data/ui/ui-d2-book-lifecycle.json). Do not edit.
 
@@ -14,7 +14,7 @@ GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textur
 
 Reviewed: a second reader compared every transition with the code.
 
-![3D book open and close (GOLD)](../../svg/ui/ui-d2-book-lifecycle.svg)
+![3D book open and close (GOLD body)](../../svg/ui/ui-d2-book-lifecycle.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -71,10 +71,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_OpenJournalBook` | C source | RELOC | GOLD `0x0052f390` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenJournalBook.c) |
-| `d3_CloseBookPagerDialog` | C source | RELOC | GOLD `0x0052f560` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenJournalBook.c) |
+| `d3_CloseBookPagerDialog` | C source | RELOC | GOLD `0x0052f560` | [`d3_CloseBookPagerDialog.c`](../../../../src/Develop/Units/d3/d3_CloseBookPagerDialog.c) |
 
 ## Notes
 
-- GOLD only. No GOLDTL row exists for these functions in functions.tsv.
+- This machine follows the body that GOLD and GOLDDE compile: d2_OpenJournalBook (0x0052f390 and 0x0052f360, 452 bytes) and d3_CloseBookPagerDialog (0x0052f560 and 0x0052f530, 208 bytes). GOLDTL and GOLDDETL compile a longer body of both functions; ui-journal-book-open models their d2_OpenJournalBook.
 - When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (lines 77-81 and 117-119).
 - A failed page leaves the page forms created so far allocated (line 62 frees only the record). With a parent the room's own book was already hidden and a copy spawned (lines 40-45); a failed page leaves the room book hidden and the copy in the scene.

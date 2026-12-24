@@ -13,6 +13,7 @@ extern int vfs_RootDir;
 extern int gm_PlayerCount;
 extern char d2_SelectedPlayerName[];
 extern int main_LoopFlags;
+extern char main_CitiesDataPath[];
 extern int cut_EventLoopFlags;
 extern short d2_ScreenHeight;
 extern short d2_ViewportWidth;
@@ -107,10 +108,10 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d3_SetObjectRotation(d3_ActiveCamera, d3_ActiveCamera + 0x90);
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
 	if (network == 0) {
-		count = vfs_ListFilesByExtension("gamedata/cities", ".CTY", names);
+		count = vfs_ListFilesByExtension(main_CitiesDataPath, ".CTY", names);
 	}
 	else {
-		count = vfs_ListFilesByExtension("gamedata/cities", ".NET", names);
+		count = vfs_ListFilesByExtension(main_CitiesDataPath, ".NET", names);
 	}
 	for (i = 0; i < count; i++) {
 		h = vfs_Tfopen(names[i].path, "rb", vfs_RootDir);

@@ -41,7 +41,7 @@ stateDiagram-v2
 | Idle |  | initial | No model load is running for the slot. |  |
 | Build file name |  | choice | The plant's model file is chosen from its name, its growth stage and whether the normal or the _FALL look is wanted. |  |
 | Load object |  | choice | The 3D object file is loaded from the vegetation group directory. |  |
-| Load failed |  | normal | Reports "init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'..." through ReportClientMessage. Slot +0x14 is not written. |  |
+| Load failed |  | normal | Reports "init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'..." through ReportMessage. Slot +0x14 is not written. |  |
 | Loaded, not placed |  | normal | The plant model is loaded, but it stays at its default position. Slot +0x14 is set, the object name gets the suffix _ID<slot id> and object +0x224 is set to 1. No floor is active, so no position is set. |  |
 | Loaded and placed |  | normal | Position is the floor origin (+0x50) plus map_x times the +0x60 axis, map_y times the +0x70 axis and the floor height byte of the cell times the +0x80 axis. |  |
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 0 | any state | call |  | Build file name | A plant needs its 3D object: after planting, after a round update, or when a worker claims or releases it. The growth stage is divided by the plant's stage divisor to pick one of the model files, never below model 1. | `model_stage = max(1, stage / divisor)` |  | `0x004bcf50` |
 | 1 | Build file name | automatic | `mode == 0` | Load object | "%svegetation/*pfl_%s_0%i.ogr" | `fall = 0` |  | `0x004bcf6d` |
 | 2 | Build file name | automatic |  | Load object | "%svegetation/*pfl_%s_0%i_FALL.ogr" | `fall = 1` |  | `0x004bcf8a` |
-| 3 | Load object | automatic | `!load_ok` | Load failed | The model file is missing or broken. The player gets an error message and the plant stays invisible. |  | `d3_LoadObjectFile` `ReportClientMessage` | `0x004bcfbf` |
+| 3 | Load object | automatic | `!load_ok` | Load failed | The model file is missing or broken. The player gets an error message and the plant stays invisible. |  | `d3_LoadObjectFile` `ReportMessage` | `0x004bcfbf` |
 | 4 | Load object | automatic | `!floor` | Loaded, not placed | The model loaded but no building floor is active, so the plant object is not moved to its cell. |  | `d3_LoadObjectFile` | `0x004bd037` |
 | 5 | Load object | automatic |  | Loaded and placed | The model loaded and is placed on its garden cell at the height of the floor there. It becomes clickable (pick mask 1). |  | `d3_LoadObjectFile` `d3_SetNodePosition` | `0x004bd12f` |
 

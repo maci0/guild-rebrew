@@ -160,7 +160,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "src": "character.c:150",
       "doc": "All pool entries are in use, so the new action is dropped and the game reports an error message."
@@ -191,7 +191,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ReportClientMessage",
+        "ReportMessage",
         "ch_RemoveQueueEntry"
       ],
       "doc": "The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message.",

@@ -47,7 +47,8 @@
       "basis": "native"
     },
     {
-      "function": "GOLD 0x0041d2e0 (display mode setup, no source file)",
+      "function": "dd_InitDisplayMode",
+      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041d2e0",
       "basis": "native"

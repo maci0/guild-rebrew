@@ -130,6 +130,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Gold (0x5309d0) is a stub in the source tree. GoldTL (0x5373e0) and GoldDETL (0x51ed60) are RELOC and share this body.
+- Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop.c holds one body with small REBREW_GOLD branches.
 - hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (line 526); the simulator output shows the flag part only.
 - The mission overlay check at line 592 runs d2_HandleMissionTurnEnd(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered.

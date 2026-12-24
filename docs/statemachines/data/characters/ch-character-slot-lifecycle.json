@@ -179,7 +179,7 @@
       "event": "create",
       "calls": [
         "m_FreeTracked",
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "src": "ch_Create.c:50",
       "doc": "No slot is free: the new record is freed again, a too many characters message is reported and 0 is returned."

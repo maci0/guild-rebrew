@@ -108,4 +108,4 @@ stateDiagram-v2
 - The loop is a while loop: main_RunFrameLoop runs before the first input check.
 - The packet buffer ev is also used for the 0x1705 message text, so the packet fields that the loop does not write keep whatever the stack held. The source comment records this as native behavior.
 - No credit move is sent here. The price travels in the packet at +0x7c.
-- GOLDTL and GOLDDETL are RELOC. functions.tsv has no GOLD entry for this function.
+- Addresses: GOLD 0x005b3780, GOLDDE 0x005b3630, GOLDTL 0x005bf0d0 and GOLDDETL 0x005a1510.

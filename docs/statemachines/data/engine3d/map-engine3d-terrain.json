@@ -15,7 +15,8 @@
       "basis": "source"
     },
     {
-      "function": "GOLD 0x00451f00 (flicker and apply, no source file)",
+      "function": "d3_ApplyLightFlicker",
+      "file": "src/Develop/Units/d3/d3_ApplyLightFlicker.c",
       "module": "GOLD",
       "va": "0x00451f00",
       "basis": "native"

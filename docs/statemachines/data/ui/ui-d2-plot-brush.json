@@ -119,7 +119,7 @@
       "to": "skipped",
       "guard": "!has_surface",
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "The window has no pixel surface. The message 'd2_Plot:Window is not a paintbox!' is reported.",
       "src": "d2_Plot.c:84"

@@ -127,5 +127,5 @@ stateDiagram-v2
 - amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders.c:366, 391): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.
 - Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.
 - No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.
-- amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcOfficeFavor (Gold only) uses the same order.
+- amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcOfficeFavor uses the same order.
 - amt_ProcessPrivilegeIncome computes a salary only for a character with an entity index, type below 0xa and health above 0 besides the office test (amt_ProcessPrivilegeIncome.c:79-84). It pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the level (cm_RequestModifyHealth); level is the role level of the title template fetched last (out->c), not of the city or council office.

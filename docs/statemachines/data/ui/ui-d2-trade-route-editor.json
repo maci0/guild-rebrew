@@ -378,6 +378,6 @@
     "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
     "Route points can be removed inside d2_EditRoutePointDialog; the points counter here does not model that.",
     "d2_UpdateRouteMapControlStates, d2_UpdateAllRoutePointImages and d2_PollRadioSlots run every frame.",
-    "Only GOLDTL and GOLDDETL (0x004ad980) have this function in functions.tsv."
+    "Addresses: GOLD 0x004bf5b0, GOLDDE 0x004bf5b0, GOLDTL 0x004bfe00 and GOLDDETL 0x004ad980."
   ]
 }

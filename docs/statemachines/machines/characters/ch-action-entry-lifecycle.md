@@ -46,9 +46,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free pool entry | insert | `!pool_free` | Free pool entry | All pool entries are in use, so the new action is dropped and the game reports an error message. | `ret = 0` | `ReportClientMessage` | `character.c:150` |
+| 0 | Free pool entry | insert | `!pool_free` | Free pool entry | All pool entries are in use, so the new action is dropped and the game reports an error message. | `ret = 0` | `ReportMessage` | `character.c:150` |
 | 1 | Free pool entry | insert | `beyond_map` | Linked, not run yet | A walk target outside the map removes the entry given as insert position instead of the new one. The new walk entry stays linked in the queue and will run, but the caller gets 0. | `zustand = 0`<br>`cancel_requested = 0`<br>`ret = 0` | `ch_GetFreeQueueEntry` `ch_RemoveQueueEntry` | `character.c:196` |
-| 2 | Free pool entry | insert | `!args_valid` | Free pool entry | The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message. | `ret = 0` | `ReportClientMessage` `ch_RemoveQueueEntry` | `character.c:173` |
+| 2 | Free pool entry | insert | `!args_valid` | Free pool entry | The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message. | `ret = 0` | `ReportMessage` `ch_RemoveQueueEntry` | `character.c:173` |
 | 3 | Free pool entry | insert |  | Linked, not run yet | A free pool entry is taken and linked into the character's queue as a new pending action. | `zustand = 0`<br>`cancel_requested = 0`<br>`ret = 1` | `ch_GetFreeQueueEntry` `ch_ValidateActionLinks` | `character.c:154` |
 | 4 | Linked, not run yet | execute |  | Linked, handler has run | The action reaches the head of the queue and its handler runs for the first time. | `zustand++` |  | `character.c:269` |
 | 5 | Linked, handler has run | execute |  | Linked, handler has run | The handler runs again on a later frame because the action is not finished. | `zustand++` |  | `character.c:270` |

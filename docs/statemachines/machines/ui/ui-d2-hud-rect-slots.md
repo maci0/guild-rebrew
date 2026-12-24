@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `alloc` | d2_AllocHudRectSlot(x, y, w, h, flag) | Registers a clickable HUD rectangle, called from d2_InitHudPanels (GOLD: d2_InitScreenControls) for the clock. |
+| `alloc` | d2_AllocHudRectSlot(x, y, w, h, flag) | Registers a clickable HUD rectangle, called from d2_InitHudPanels for the clock. |
 | `free` | d2_FreeHudRectSlot(index) | Removes a rectangle, called from d2_DestroyAllHudPanels when the clock slot is not -1. |
 
 ## Variables

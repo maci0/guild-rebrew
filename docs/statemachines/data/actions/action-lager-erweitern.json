@@ -136,7 +136,7 @@
       "doc": "Reports \"he_RunLagerErweitern():Wrong LagerID...\" and frees the action.",
       "calls": [
         "gm_ResolveEntityById",
-        "ReportClientMessage",
+        "ReportMessage",
         "he_FreeAction"
       ],
       "src": "he_RunLagerErweitern.c:113"

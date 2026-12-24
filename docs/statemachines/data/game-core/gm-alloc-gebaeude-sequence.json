@@ -217,7 +217,7 @@
         "f30 = indoor_type ? 0x1388 : 0"
       ],
       "calls": [
-        "gm_ff_Objekt",
+        "gm_QueryEntities",
         "gm_NextEntityQueryMatch",
         "gm_SetupEntityQuery",
         "gm_CheckEntityType"
@@ -251,7 +251,7 @@
   ],
   "notes": [
     "The GOLDTL bytes of gm_AllocGebaeude at 0x005043d0 were read: the call order (gm_SearchStruct, hp_AddProdSetting, gm_RandomMod, gm_AllocObjekt, gm_AllocRaum, gm_QueryEntities, gm_NextEntityQueryMatch, gm_SetupEntityQuery, gm_CheckEntityType, the switch, gm_SetBuildingWorkerLimits, gm_GetBuildingTypeCategory, gm_InitBuildingStartingGoods) and the field stores agree with the C body. The name loop between 0x005044fb and 0x0050469b was checked only for its calls and strings, not instruction by instruction.",
-    "GOLD compiles the spiel.c body (REBREW_GOLD) and has no row for gm_AllocGebaeude in functions.tsv.",
+    "gm_AllocGebaeude: GOLD 0x00501580, GOLDDE 0x00501580, GOLDTL 0x005043d0, GOLDDETL 0x004ef750, SERVER 0x100174d0 and SERVERDE 0x10015c30.",
     "gm_SetupEntityQuery returns object 0xfd for indoor types, object 0x54 for prototype category 4, else the first kind 2 object that is not 0xfd (spiel.c:5337)."
   ]
 }

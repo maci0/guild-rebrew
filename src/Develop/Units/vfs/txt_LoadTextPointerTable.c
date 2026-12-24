@@ -51,7 +51,7 @@ unsigned int txt_LoadTextPointerTable(char* name)
 	if (idx >= 0x80) {
 		return 0;
 	}
-	sprintf(path, "textbin_%s\\%s.res", "german", name);
+	sprintf(path, "textbin_%s\\%s.res", main_IniLanguage, name);
 	f = vfs_Tfopen(path, "rb", vfs_RootDir);
 	if (f == 0) {
 		sprintf(msg, "Could not open textfile:%s", path);

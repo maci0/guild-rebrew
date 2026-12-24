@@ -287,6 +287,6 @@
     }
   ],
   "notes": [
-    "ai_StartBetriebUpgraden exists in GOLDTL and GOLDDETL only. The parent id passed to ai_SelectBestMethod is 0x15 itself, so ai_IsMethodActive blocks recursion."
+    "ai_StartBetriebUpgraden: GOLD 0x004993f0, GOLDDE 0x00499400, GOLDTL 0x00498e20 and GOLDDETL 0x00487870. The parent id passed to ai_SelectBestMethod is 0x15 itself, so ai_IsMethodActive blocks recursion."
   ]
 }

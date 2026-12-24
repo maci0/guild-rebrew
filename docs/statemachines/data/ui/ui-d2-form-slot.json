@@ -5,7 +5,7 @@
   "parent": "map-ui-widgets",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "Every dialog is built from a .form file into one of the 0x30 records of d2_Forms (0x2bc bytes each). d2_LoadForm reads the file, claims the first slot from 1 up whose window count is 0, creates the form's windows and controls, marks the slot used and makes it the current form. d2_DestroyForm (GOLD: d2_DestroyForm) closes the windows from last to first, releases the two page surfaces and zeroes the record. d2_LoadFormDirect sets a one-shot flag so the next load takes the name as a full path instead of a name under the forms directory.",
+  "summary": "Every dialog is built from a .form file into one of the 0x30 records of d2_Forms (0x2bc bytes each). d2_LoadForm reads the file, claims the first slot from 1 up whose window count is 0, creates the form's windows and controls, marks the slot used and makes it the current form. d2_DestroyForm closes the windows from last to first, releases the two page surfaces and zeroes the record. d2_LoadFormDirect sets a one-shot flag so the next load takes the name as a full path instead of a name under the forms directory.",
   "stateVar": "d2_Forms[slot].used",
   "sources": [
     {
@@ -98,7 +98,7 @@
     {
       "id": "destroy",
       "label": "d2_DestroyForm(slot)",
-      "doc": "The dialog closes its form (GOLD: d2_DestroyForm)."
+      "doc": "The dialog closes its form."
     }
   ],
   "initial": "free",

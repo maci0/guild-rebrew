@@ -104,7 +104,7 @@
     {
       "id": "character-created",
       "label": "amt_InitRulerEntity()",
-      "doc": "Called while the new character record is filled (gm_AllocClientSpieler, gm_AllocClientSpieler)."
+      "doc": "Called while the new character record is filled (gm_AllocClientSpieler)."
     },
     {
       "id": "retire-check",

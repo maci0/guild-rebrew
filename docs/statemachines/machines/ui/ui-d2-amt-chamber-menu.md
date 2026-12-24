@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
 | Overview open |  | normal | The player sees a picture of seven office buildings of the town and clicks one to look inside. |  |
-| Callback dialog |  | normal | d2_RunAmtCandidatesMenu and d2_ShowAmtInfo pass d2_RunAmtCandidatesDialog, d2_OpenTagesordnungDialog passes d2_RunTagesordnungDialog, d2_RunAmtChamberMenuEntry passes d2_RunAmtChamberDialog, d2_RunHighOfficePrivilegeDialog passes d2_RunOfficeDiscordDialog or d2_RunOfficeFeudDialog. | [Amt (office) candidates dialog](ui-d2-amt-candidates-dialog.md) |
+| Callback dialog |  | normal | d2_RunAmtCandidatesMenu and d2_ShowAmtInfo pass d2_RunAmtCandidatesDialog, d2_OpenTagesordnungDialog passes d2_RunTagesordnungDialog, d2_RunHighOfficePrivilegeDialog passes d2_RunOfficeDiscordDialog or d2_RunOfficeFeudDialog. | [Amt (office) candidates dialog](ui-d2-amt-candidates-dialog.md) |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions
@@ -83,6 +83,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Button 0 gets its clickable fields only when enableFirst is nonzero (line 65). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog, d2_ShowAmtInfo and d2_RunAmtChamberMenuEntry pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog.c:56-59). The title text is the second argument, or text 0xa2 when it is 0 (line 50).
+- Button 0 gets its clickable fields only when enableFirst is nonzero (line 65). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog and d2_ShowAmtInfo pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog.c:56-59). The title text is the second argument, or text 0xa2 when it is 0 (line 50).
 - d2_RunAmtCandidatesMenu (d2_RunAmtCandidatesMenu.c:12) and d2_OpenTagesordnungDialog (d2_OpenTagesordnungDialog.c:12) call d3_EndCameraAndUiMode after the menu returns.
 - The callback state links to the candidates dialog. With d2_RunTagesordnungDialog as callback another dialog runs in that state.

@@ -314,7 +314,7 @@
   "Storage objects of type 0x116 have a single slot axis and use texts 0x104 to 0x107 and the plain production slot grid; type 0x2a has two axes (limits at prototype bytes +0x240 and +0x241, single axis limit at +0x242).",
   "When capacity is at level 3 and both axes are full, both buttons are removed and text 0x112 is shown instead.",
   "Each payment waits in a cm_StepCommandQueue loop for the command status; the paid amount is also added to player table entry field +0x50.",
-  "The C body in the repository mirrors the native code and carries GOLDDETL addresses (0x005a05a0) beside the GOLDTL ones. GOLD has no entry in functions.tsv.",
+  "Addresses: GOLD 0x005b2800, GOLDDE 0x005b26b0, GOLDTL 0x005be140 and GOLDDETL 0x005a05a0.",
   "capLevel is not advanced here; it rises when the building action completes."
  ]
 }

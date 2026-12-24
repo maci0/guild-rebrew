@@ -163,7 +163,7 @@
       ],
       "calls": [
         "vfs_FreeDirs",
-        "ReportClientMessage",
+        "ReportMessage",
         "m_pool_first",
         "CloseVfsStream",
         "m_pool_next",
@@ -201,7 +201,7 @@
       "doc": "Without a tree vfs_FreeDirs is skipped. Streams that do not need the tree (memory streams from vfs_OpenStream) are still reported when verbose and closed, then the stream counter and the compare mode are reset.",
       "src": "vfs.c:3140",
       "calls": [
-        "ReportClientMessage",
+        "ReportMessage",
         "m_pool_first",
         "CloseVfsStream",
         "m_pool_next",

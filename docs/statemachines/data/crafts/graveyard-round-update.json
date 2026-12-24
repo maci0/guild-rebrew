@@ -101,7 +101,7 @@
     },
     {
       "id": "next-plot",
-      "label": "FindSlotEntryFiltered(...)",
+      "label": "gv_FindSlotEntryFiltered(...)",
       "doc": "The plot loop moves to the next valid plot."
     }
   ],
@@ -148,7 +148,7 @@
         "told_neglect = 0"
       ],
       "calls": [
-        "FindSlotEntryFiltered"
+        "gv_FindSlotEntryFiltered"
       ],
       "doc": "The graveyard has at least one valid plot, so the plot loop starts.",
       "src": "0x004f3f59"
@@ -174,7 +174,7 @@
         "plots--"
       ],
       "calls": [
-        "FindSlotEntryFiltered"
+        "gv_FindSlotEntryFiltered"
       ],
       "doc": "The next plot is fetched and handled.",
       "src": "0x004f432c"
@@ -258,7 +258,7 @@
     }
   ],
   "notes": [
-    "The flow was read from GOLDTL 0x004f3ef0. Every branch and call of the native code has a counterpart in the C body. GOLD 0x004f1de0 and GOLDDETL 0x004dffb0 were disassembled and compared with it: all three are 390 instructions with the same opcodes and operands apart from addresses. GOLDDETL calls the same functions; GOLD calls its own copies under other names (gv_FindSlotEntryFiltered for FindSlotEntryFiltered, gm_GetEntitySlotIndex for gm_GetEntitySlotIndex) at the same places.",
+    "The flow was read from GOLDTL 0x004f3ef0. Every branch and call of the native code has a counterpart in the C body. GOLD 0x004f1de0 and GOLDDETL 0x004dffb0 were disassembled and compared with it: all three are 390 instructions with the same opcodes and operands apart from addresses. GOLDDETL calls the same functions; GOLD calls its own copies under other names (gv_FindSlotEntryFiltered for gv_FindSlotEntryFiltered, gm_GetEntitySlotIndex for gm_GetEntitySlotIndex) at the same places.",
     "Entity state is the person kind byte +0x02: 6 is the local human player and 7 another human player (see entity-kind-lifecycle)."
   ]
 }

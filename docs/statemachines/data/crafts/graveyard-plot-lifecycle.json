@@ -257,7 +257,7 @@
         "paid = cost"
       ],
       "calls": [
-        "FindSlotEntryFiltered",
+        "gv_FindSlotEntryFiltered",
         "gm_SubObjectNoKill",
         "gm_AddObjekt",
         "he_NotifyFriedhofEvent08"
@@ -284,6 +284,6 @@
   "notes": [
     "Failed checks return -1 (no graveyard or city owned), -2 (not category 0x1d), -3 (no record), -4 (section inactive), -6 (entity in the command not found) or -7 (no such plot) and change nothing. The simulator ignores commands with valid == 0.",
     "friedhof_logic.c holds a SERVER and a client copy of gv_SetGraveHolder. The line references point to the client copy (GOLDTL 0x004f2a80).",
-    "Renting and burial were read. gv_RentGravePlot (spiel_client_004f.c, GOLDTL 0x004f25a0, RELOC) is the rent event. gv_BuryInGrave is RELOC in all four clients; its GOLDTL native (0x004f2350..0x004f2536) was read and matches gv_BuryInGrave.c: the same return codes (0x004f23ca -2, 0x004f23dc -3, 0x004f23f8 -4, 0x004f2420 -6, 0x004f2526 -7, 0x004f2531 -1), the comparison of plot word +8 with the person's word +0x50 (0x004f2445), the pick of an empty or the oldest record (0x004f2463..0x004f2488) and the copies into it (0x004f248b..0x004f251c)."
+    "Renting and burial were read. gv_RentGravePlot (friedhof_logic.c, GOLDTL 0x004f25a0) is the rent event. gv_BuryInGrave is RELOC in all four clients; its GOLDTL native (0x004f2350..0x004f2536) was read and matches the C body: the same return codes (0x004f23ca -2, 0x004f23dc -3, 0x004f23f8 -4, 0x004f2420 -6, 0x004f2526 -7, 0x004f2531 -1), the comparison of plot word +8 with the person's word +0x50 (0x004f2445), the pick of an empty or the oldest record (0x004f2463..0x004f2488) and the copies into it (0x004f248b..0x004f251c)."
   ]
 }

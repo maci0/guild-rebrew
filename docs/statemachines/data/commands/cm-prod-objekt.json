@@ -205,7 +205,7 @@
         "cm_ResolveSpecialEntityId",
         "gm_ResolveEntityById",
         "gm_ResolveParentEntity",
-        "gm_ff_Objekt",
+        "gm_QueryEntities",
         "gm_GetMsgField",
         "gm_eval_SlotVoll"
       ],
@@ -244,7 +244,7 @@
       "from": "consume",
       "to": "store",
       "calls": [
-        "gm_ff_Objekt",
+        "gm_QueryEntities",
         "gm_FindSlotById",
         "gm_RemoveObjectByType"
       ],
@@ -270,7 +270,7 @@
         "ret = 0"
       ],
       "calls": [
-        "gm_ff_Objekt",
+        "gm_QueryEntities",
         "gm_AllocObjekt",
         "eval_ObjektPreis2Credits",
         "gm_EntityAccumulate",
@@ -298,6 +298,6 @@
   "notes": [
     "The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:8461-8488).",
     "An allocation failure happens after the materials were consumed.",
-    "Client handler: cm_ExProdObjekt.c (GOLDTL 0x004c8460), not a candidate of this slice."
+    "Client handler: the client branch of cm_ExProdObjekt in command.c (GOLDTL 0x004c8460), not a candidate of this slice."
   ]
 }

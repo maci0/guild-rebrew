@@ -195,7 +195,7 @@ void ch_WalkOnPath58(char* obj)
 		if (*(int*) (inst + 0x70) != 0) {
 			d3_RemoveObjectAnimation(
 				*(int*) (*(int*) (*(char**) (obj + 0x14) + 0x34) + 0x1ec) + 0xf4,
-				*(int*) (*(int*) (inst + 0x70) + 0x68)
+				*(char**) (*(int*) (inst + 0x70) + 0x68)
 			);
 		}
 		*(int*) (inst + 0x70) = 0;
@@ -224,7 +224,7 @@ void ch_WalkOnPath58(char* obj)
 	if (*(int*) (obj + 0x104) == 0 && *(int*) (inst + 0x70) != 0) {
 		return;
 	}
-	state = ch_AdjustHeightToGround(obj);
+	state = (int) ch_AdjustHeightToGround(obj);
 	p = *(char**) (inst + 0x70);
 	if (p != 0 && d3snd_FootstepSampleBank != 0 && d3_ActiveScene == *(int*) (inst + 0x88) &&
 		ch_RenderSceneId == *(int*) (inst + 0x2c) && *(int*) p != *(unsigned char*) (obj + 0x100) &&
@@ -249,13 +249,13 @@ void ch_WalkOnPath58(char* obj)
 				else if (state == 0x0a) {
 					strcpy(buf, "Pfuetze_s");
 				}
-				r = sb_PrepareVoice(d3snd_FootstepSampleBank, buf);
+				r = (int) sb_PrepareVoice(d3snd_FootstepSampleBank, buf);
 			}
 			else {
-				r = sb_PrepareVoice(d3snd_FootstepSampleBank, "normal_s");
+				r = (int) sb_PrepareVoice(d3snd_FootstepSampleBank, ch_StepSampleName);
 			}
 			if (r != 0) {
-				d3snd_PlayObjectSound(r, *(char**) (inst + 0x34), 0x28, 500.0f);
+				d3snd_PlayObjectSound((char*) r, *(char**) (inst + 0x34), 0x28, 500.0f);
 				ch_FootstepVoicesThisFrame++;
 			}
 		}

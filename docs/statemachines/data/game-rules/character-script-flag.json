@@ -24,6 +24,7 @@
     },
     {
       "function": "gm_AllocClientSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050a7e0",
       "basis": "native"
@@ -44,6 +45,7 @@
     },
     {
       "function": "gm_UpdateOwnerBuildings",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c",
       "module": "GOLDTL",
       "va": "0x005422c0",
       "basis": "native"
@@ -57,6 +59,7 @@
     },
     {
       "function": "he_RunAction0x93",
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x93.c",
       "module": "GOLDTL",
       "va": "0x0057b390",
       "basis": "native"

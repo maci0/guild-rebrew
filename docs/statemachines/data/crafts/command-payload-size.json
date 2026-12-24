@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "file": "src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c",
       "function": "ahm_GetCommandPayloadSize",
       "module": "SERVER",
       "va": "0x1000c710",

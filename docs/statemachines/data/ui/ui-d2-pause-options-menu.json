@@ -410,8 +410,8 @@
   ],
   "notes": [
     "main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (lines 175 to 186) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.",
-    "GOLDDETL uses the same code with different global addresses (see the ADDR_ macros). No GOLD entry exists in functions.tsv, but GOLD.d2_RunPauseOptionsMenu.c holds the GOLD body: the same control flow, buttons, flag tests and exits, with GOLD names for the helpers (d2_AddMenuOptionButton, d2_SetElementEnabled, d2_PauseTutorialUpdates and d2_ResumeTutorialUpdates for the tutorial pause, main_ExitToFrameHandler(0x53bd80)). Its status is not recorded, so it is unproven.",
+    "GOLDTL and GOLDDETL share one body. The file holds a second body for GOLD and GOLDDE with the same control flow, buttons, flag tests and exits. Addresses: GOLD 0x005d78c0, GOLDDE 0x005d7770, GOLDTL 0x005e43f0 and GOLDDETL 0x005c5800.",
     "Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.",
-    "Bit 0x10 of gm_ClientModeFlags marks the hosting side: it is set only by d2_StartLocalSessionSetup (GOLD name d2_StartLocalSessionSetup, RELOC), which sets the host name to 127.0.0.1 and publishes the local session, and by ls_LoadNetworkSaveHeader (0x50) when a network save is loaded for hosting. With bit 4 (network game) set, the save button stays enabled only for the host."
+    "Bit 0x10 of gm_ClientModeFlags marks the hosting side: it is set only by d2_StartLocalSessionSetup, which sets the host name to 127.0.0.1 and publishes the local session, and by ls_LoadNetworkSaveHeader (0x50) when a network save is loaded for hosting. With bit 4 (network game) set, the save button stays enabled only for the host."
   ]
 }

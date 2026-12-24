@@ -76,4 +76,4 @@ stateDiagram-v2
 
 - The visit uses mask 6, the same mask d3_SetHighlightMode uses for kind 5 and 6 nodes (see d3-object-highlight-mode).
 - The reader of the float at +0x1a4 of the extension block is not covered by this machine. d3_SpawnObject initialises that neighbourhood (+0x1a0 = 1.0 in GOLDTL).
-- d3_ToggleSceneObjFlag has only a GOLDDETL address annotation in its file.
+- d3_ToggleSceneObjFlag: GOLD 0x00525ac0, GOLDDE 0x00525a80, GOLDTL 0x0052a910 and GOLDDETL 0x00513b20.

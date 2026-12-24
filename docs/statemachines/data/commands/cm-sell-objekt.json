@@ -301,7 +301,7 @@
         "cm_ResolveSpecialEntityId",
         "gm_ResolveEntityById",
         "gm_ResolveParentEntity",
-        "gm_ff_Objekt",
+        "gm_QueryEntities",
         "gm_GetMsgField",
         "gm_QueryEntitySum"
       ],
@@ -356,7 +356,7 @@
         "gm_ResolveEntityById",
         "gm_eval_SlotVoll",
         "gm_ResolveParentEntity",
-        "gm_ff_Objekt",
+        "gm_QueryEntities",
         "gm_QueryEntitySum"
       ],
       "src": "command.c:7809",
@@ -393,7 +393,7 @@
       "calls": [
         "gm_ResolveParentEntity",
         "gm_GetMsgField",
-        "compute_size",
+        "gm_GetStorageSlotCapacity",
         "gm_CheckInventoryCapacity",
         "gm_FindSlotById"
       ],
@@ -518,8 +518,8 @@
     "The transitions follow the server body, which is EXACT in SERVER. The GOLDTL body of the client twin (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, command.c:8327-8331). Register level details of the client twin were not compared.",
     "With a price, the seller is credited through gm_AddObjekt on source_owner_entity + 2 without a null test (command.c:7885-7887), although a building source with no owner (+0x27 = 0xffff) leaves that pointer 0.",
     "Rejections 10 to 13 happen after the source was already decremented or credited. The command is not atomic at that point.",
-    "Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (command.c:7809-7828) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from compute_size (GOLDTL gm_GetStorageSlotCapacity 0x0050dfd0, EXACT) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, command.c:7952-7960). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.",
-    "The group check cm_ChkSellObjekt (command.c:6044) repeats the source, storage and credit tests so that a group fails before any member runs. Client check: cm_ChkClientSellObjekt.c.",
+    "Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (command.c:7809-7828) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from gm_GetStorageSlotCapacity (GOLDTL 0x0050dfd0) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, command.c:7952-7960). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.",
+    "The group check cm_ChkSellObjekt (command.c:6044) repeats the source, storage and credit tests so that a group fails before any member runs. Client check: cm_ChkClientSellObjekt in command.c.",
     "Sales into or out of the market types 0x1db and 0x1dc update separate statistics; those lines were not modelled."
   ]
 }

@@ -109,5 +109,5 @@ stateDiagram-v2
 
 ## Notes
 
-- GoldTL 0x538250 and GoldDETL 0x51fb20 are RELOC. The file has no Gold address; GOLD has the function at 0x005317b0, inside the native ledger row 0x00531780, with the same message switch. Its WM_ERASEBKGND (0x14) copies the back surface to the screen when both surfaces exist instead of clearing a surface, and its WM_ACTIVATEAPP restores DirectDraw surfaces instead of resetting the Direct3D device (see app-window-activation).
+- main_WindowProc: GOLD 0x005317b0, GOLDDE 0x00531780, GOLDTL 0x00538250 and GOLDDETL 0x0051fb20. GOLD has the same message switch. Its WM_ERASEBKGND (0x14) copies the back surface to the screen when both surfaces exist instead of clearing a surface, and its WM_ACTIVATEAPP restores DirectDraw surfaces instead of resetting the Direct3D device (see app-window-activation).
 - Message names for 0x14 and 0x20a follow the standard Windows headers; the source macros use other names and the binary compares the numbers only.

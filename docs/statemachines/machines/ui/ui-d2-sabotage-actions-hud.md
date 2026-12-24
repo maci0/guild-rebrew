@@ -77,4 +77,4 @@ stateDiagram-v2
 ## Notes
 
 - The status text names were read from the GOLDTL strings at 0x6aa714, 0x6aa700, 0x6aa6e4 and 0x6aa6d0.
-- The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL.
+- Addresses: GOLD 0x005964e0, GOLDDE 0x00596400, GOLDTL 0x0059f6c0 and GOLDDETL 0x00584540.

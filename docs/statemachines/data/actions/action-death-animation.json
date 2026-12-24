@@ -128,7 +128,7 @@
       "event": "create",
       "guard": "!entity_found",
       "calls": [
-        "ReportClientMessage",
+        "ReportMessage",
         "he_FreeAction"
       ],
       "doc": "Logs \"he_AllocDiePlayer: player not found!\".",

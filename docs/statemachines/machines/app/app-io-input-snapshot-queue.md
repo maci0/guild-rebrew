@@ -88,12 +88,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `io_UpdateMouseClickState` | C source | RELOC | GOLDTL `0x00411b80` | [`io_UpdateMouseClickState.c`](../../../../src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c) |
 | `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`io_input_state.c`](../../../../src/Develop/DieGildeAddOn/game/io_input_state.c) |
-| `io_PollInputSnapshots` | C source | UNKNOWN | GOLD `0x00411440` | [`io_PollInputSnapshots.c`](../../../../src/Develop/DieGildeAddOn/game/io_PollInputSnapshots.c) |
+| `io_PopQueuedInputState` | C source | RELOC | GOLD `0x00411440` | [`io_input_state.c`](../../../../src/Develop/DieGildeAddOn/game/io_input_state.c) |
 
 ## Notes
 
 - The append logic was read from the GoldTL bytes of io_UpdateMouseClickState, 0x411e7e to 0x411f80. It scans pending flags from slot 31 down, stores into the slot after the first pending one found, and into slot 1 when none is pending.
 - The compared fields are state indices 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16 and 17 (left released, held, drag, double click; right released, held, drag; middle released, held, drag; wheel up and down). Cursor movement alone queues nothing.
 - io_PopQueuedInputState copies indices 3 to 17 and the three shorts at +6, +8 and +10 (movement deltas). The cursor position is taken from the polled state only when CursorOsBypass is set.
-- Gold's io_PollInputSnapshots (0x411440) is the same pop on Gold addresses (table at 0x1467440).
+- GOLD and GOLDDE have the same pop at 0x00411440 (table at 0x1467440).
 - If io_InputSuspended (0x6b5c90) is nonzero io_UpdateMouseClickState returns at once and nothing is queued or published.

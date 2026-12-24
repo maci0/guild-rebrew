@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "function": "ReportClientMessage",
+      "function": "ReportMessage",
       "file": "src/Develop/Units/Error/Error.c",
       "module": "GOLDTL",
       "va": "0x0041d9e0",
@@ -123,7 +123,7 @@
     },
     {
       "id": "report-message",
-      "label": "ReportClientMessage(msg)",
+      "label": "ReportMessage(msg)",
       "doc": "Server name: ReportMessage."
     },
     {
@@ -409,6 +409,6 @@
     "LogMessageInternal and LogClientMessage do not test flags == 0 separately and never show a report box.",
     "The format string without timestamp starts with a literal 't' (\"tModule\"), as stored in the binary (Error.c:1464).",
     "SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc.c:515, m_alloc.c:583, m_alloc.c:683, m_alloc.c:797 inside the server-only m_FreeTracked body, m_alloc.c:1323), so no client function in src/Develop calls ReportFatalError.",
-    "GOLD has no LogClientMessage (Error.c:1485)."
+    "Only GOLDTL has rows for ReportError and LogClientMessage; ReportFatalError has rows in GOLDTL and SERVER. GOLD and GOLDDE compile no LogClientMessage (Error.c:1485)."
   ]
 }

@@ -82,4 +82,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The C file records only the GOLDDETL address. functions.tsv lists RELOC for GOLDDETL and GOLDTL.
+- Only GOLDTL (0x005918f0) and GOLDDETL (0x005775a0) have a row for this function.

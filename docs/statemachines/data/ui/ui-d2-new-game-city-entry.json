@@ -189,7 +189,7 @@
     }
   ],
   "notes": [
-    "d2_StartLocalSessionSetup has no GOLD row in functions.tsv.",
+    "d2_StartLocalSessionSetup: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90.",
     "d2_ChoosePlayerCount (GOLDTL 0x00539380, RELOC in all editions) loads form Menu\\CHOOSE_PLAYERCOUNT, sets a value control to the range 2..8 starting at the stored gm_PlayerCount (raised to 2 when lower), and runs its own loop with flags 0x24087. Button action 1 or a right click cancels and returns 0; the accept action (2, in GOLD 0) stores the control value in gm_PlayerCount and returns 1."
   ]
 }

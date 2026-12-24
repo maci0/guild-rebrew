@@ -73,4 +73,4 @@ stateDiagram-v2
 
 - The strength table is read here for any season, so the ended weather can be rain or snow.
 - While the object exists and belongs to the active scene, d3_UpdateCameraAnimAndSunRays calls d3_UpdateSunRays for it every frame (line 28).
-- StopSonnenstrahlen sets SonnenstrahlenAktiv to -1 with a start tick and phase 1 and does not destroy the object (sonnenstrahlen.c:9 to 19); d3-sun-rays-fade covers the fade and the release.
+- StopSonnenstrahlen sets SonnenstrahlenAktiv to -1 with a start tick and phase 1 and does not destroy the object (sonnenstrahlen.c:13 to 18); d3-sun-rays-fade covers the fade and the release.

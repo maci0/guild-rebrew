@@ -1,10 +1,10 @@
-# gm_ff_Objekt filter tag dispatcher
+# gm_QueryEntities filter tag dispatcher
 
 Generated from [`data/game-core/gm-objekt-query-filter-args.json`](../../data/game-core/gm-objekt-query-filter-args.json). Do not edit.
 
-[Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Objekt (object) record lifecycle](gm-objekt-lifecycle.md) / [gm_ff_Objekt object query iterator](gm-objekt-query-iterator.md)
+[Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md) / [Objekt (object) record lifecycle](gm-objekt-lifecycle.md) / [gm_QueryEntities object query iterator](gm-objekt-query-iterator.md)
 
-gm_ff_Objekt reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.
+gm_QueryEntities reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-objekt-query-filter-args)
 
@@ -14,7 +14,7 @@ gm_ff_Objekt reads arg_count tagged arguments from its variable argument list. E
 
 Reviewed: a second reader compared every transition with the code.
 
-![gm_ff_Objekt filter tag dispatcher](../../svg/game-core/gm-objekt-query-filter-args.svg)
+![gm_QueryEntities filter tag dispatcher](../../svg/game-core/gm-objekt-query-filter-args.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -112,9 +112,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ff_Objekt` | C source | UNKNOWN | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_QueryEntities` | C source | RELOC | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 
-- Tags 6 and 7 together make gm_ff_Objekt log 'Invalid Combination of Flags' and return 0 (spiel.c:3255). The client twin gm_QueryEntities (gm_QueryEntities.c, RELOC in GOLD, GOLDTL, GOLDDETL) parses the same tags and returns 0 without the log.
+- Tags 6 and 7 together make gm_QueryEntities log 'Invalid Combination of Flags' and return 0 (spiel.c:3255). The client branch of gm_QueryEntities in spiel.c parses the same tags and returns 0 without the log.
 - Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (spiel.c:3198).

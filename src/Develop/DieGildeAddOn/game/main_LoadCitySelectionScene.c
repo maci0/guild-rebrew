@@ -29,10 +29,10 @@ void main_LoadCitySelectionScene(char* name, int net)
 	d3_ClearSceneState();
 	gm_LoadCityMap(name);
 	if (net != 0) {
-		sprintf(path, "%s/%s.NET", "gamedata/cities", name);
+		sprintf(path, "%s/%s.NET", main_CitiesDataPath, name);
 	}
 	else {
-		sprintf(path, "%s/%s.CTY", "gamedata/cities", name);
+		sprintf(path, "%s/%s.CTY", main_CitiesDataPath, name);
 	}
 	(*(int*) &gm_GameTime) = 0;
 	(*(short*) &gm_GameTimeHour) = 6;

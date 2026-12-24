@@ -2,7 +2,7 @@
 
 Generated from [`data/ui/ui-d2-book-action-gauge.json`](../../data/ui/ui-d2-book-action-gauge.json). Do not edit.
 
-[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Worker roster book (GOLD)](ui-d2-worker-roster-book.md)
+[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Worker roster book](ui-d2-worker-roster-book.md)
 
 A person slot on a book page (for example in the worker roster) shows who fills a post. Each refresh sets its state: busy while the building runs the related action, assigned when a person is in the slot, empty otherwise.
 

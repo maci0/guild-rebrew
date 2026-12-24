@@ -74,5 +74,5 @@ stateDiagram-v2
 ## Notes
 
 - With a missing file the first pass leaves the count at 0 and m_alloc(0) is still called.
-- GOLD frees through a raw address (0x6f1b94) instead of the named global (sim.c:1134).
+- GOLD and GOLDDE compile their own body of gm_FreeHeadIconTable (sim.c:1134); it frees the same table.
 - sim_CountBmpFiles (sim.c:1044) only increments gm_HeadIconCount for .BMP/.bmp paths. Its caller is outside this file.

@@ -105,7 +105,7 @@
     },
     {
       "id": "test",
-      "label": "d2_IsPrivilegeMessageEnabled(id) (GOLD: d2_IsPrivilegeMessageEnabled)",
+      "label": "d2_IsPrivilegeMessageEnabled(id)",
       "doc": "Code asks whether the bit of a message type is set."
     },
     {

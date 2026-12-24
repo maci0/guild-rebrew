@@ -386,7 +386,7 @@
     }
   ],
   "notes": [
-    "ai_StartBuergermeisterRathaus exists in GOLDTL and GOLDDETL only.",
+    "ai_StartBuergermeisterRathaus: GOLD 0x0049def0, GOLDDE 0x0049def0, GOLDTL 0x0049d930 and GOLDDETL 0x0048c360.",
     "The result of gm_QueryEntities for object 0x115 is dereferenced without a null check (line 76)."
   ]
 }

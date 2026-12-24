@@ -1,10 +1,10 @@
-# Worker roster book (GOLD)
+# Worker roster book
 
 Generated from [`data/ui/ui-d2-worker-roster-book.json`](../../data/ui/ui-d2-worker-roster-book.json). Do not edit.
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-GOLD: the book in which the player manages the workers of a building, hires and fires them, sets wages and can hire Soeldner (mercenaries). It runs as a modal loop over a 3D book whose pages are turned with the arrow keys or the page buttons. On exit the wage gauges are sent to the server and the book closes.
+The book in which the player manages the workers of a building, hires and fires them, sets wages and can hire Soeldner (mercenaries). It runs as a modal loop over a 3D book whose pages are turned with the arrow keys or the page buttons. On exit the wage gauges are sent to the server and the book closes.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-worker-roster-book)
 
@@ -14,7 +14,7 @@ GOLD: the book in which the player manages the workers of a building, hires and 
 
 Reviewed: a second reader compared every transition with the code.
 
-![Worker roster book (GOLD)](../../svg/ui/ui-d2-worker-roster-book.svg)
+![Worker roster book](../../svg/ui/ui-d2-worker-roster-book.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -133,10 +133,10 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD only (Europa1400Gold.exe, 5520 bytes). This machine is read from native code.
-- Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls fcn.005aaaf0, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after d3_CloseBookPagerDialog at 0x005ac247.
+- This machine was read from the GOLD code of d2_ShowPersonalbuch, and its instruction addresses are those of GOLD. d2_gauge_controls.c holds one body for all four clients: GOLD 0x005aacd0, GOLDDE 0x005aab80, GOLDTL 0x005b6300 and GOLDDETL 0x00598b00.
+- Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls d2_UpdateWorkerOverlaySlots, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after d3_CloseBookPagerDialog at 0x005ac247.
 - Verified natively since: the handlers 0x005ab275 to 0x005ab97e (field +0x3d update, pay button with stock check and per worker share, kind 7 request, master dismissal with kind 0x31) and the person slot rebuild 0x005ab97e to 0x005abb33. Despite the prompt function's name, the amount is a bonus paid to the listed workers and the master (log actions pay_worker and pay_meister), not a mercenary hire. The set up code 0x005aacd0 to 0x005ab218 and the slot handlers 0x005abba3 to 0x005ac16d were read since and are modelled by the enter, slot-click, search-click, dismiss-click and promote-click transitions.
 - While byte +0x270 of the book record is nonzero (a page turn is running), the frame skips every button handler from 0x005ab275 to 0x005ab97e, including the master and pay buttons; the person slot handlers after 0x005ab97e still run.
 - On exit the five step setting (field +0x41) and the wage gauge (field +0x3d) are read with d2_GetControlValue and appended with cm_AppendPacketFieldDelta before cm_RequestChangeAttribute (0x005ac1d0 to 0x005ac230).
 - The exact instruction addresses of the key tests inside the loop were not recorded. Those transitions cite the loop start 0x005ab218.
-- fcn.00521180 (GOLD, no C) shows a text popup; its second argument is 1 or 0 for a yes/no popup whose result is tested, and 4 for a plain message. The texts come from Text_M40_Personalbuch: 0x1a20 bonus, 0x1a21 dismiss, 0x1a22 search, 0x1a25 promote, 0x1a27 years, 0x1a28 and 0x1a29 promotion question.
+- d2_ShowModalMessageBox (GOLD 0x00521180) shows a text popup; its second argument is 1 or 0 for a yes/no popup whose result is tested, and 4 for a plain message. The texts come from Text_M40_Personalbuch: 0x1a20 bonus, 0x1a21 dismiss, 0x1a22 search, 0x1a25 promote, 0x1a27 years, 0x1a28 and 0x1a29 promotion question.

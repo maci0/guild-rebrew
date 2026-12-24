@@ -61,9 +61,9 @@ stateDiagram-v2
 | 2 | Check town index | step | `!is_active_town` | Returned early | The request is for another town, so nothing happens. |  |  | `spiel.c:1972` |
 | 3 | Check town index | step |  | Clear slot flags | The request is for the active town. |  |  | `spiel.c:1975` |
 | 4 | Clear slot flags | step |  | Mark produced items | Every product starts as unavailable. |  |  | `spiel.c:1979` |
-| 5 | Mark produced items | step |  | Create missing stall goods | Products that some workshop in town can make, and their ingredients, are now marked available. |  | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` `gm_FindNextFilteredEntity` | `spiel.c:2007` |
-| 6 | Create missing stall goods | step |  | Refresh stall counters | Each market stall now holds one unit of every available product it sells. |  | `gm_ff_Objekt` `gm_AllocObjekt` | `spiel.c:2033` |
-| 7 | Refresh stall counters | step |  | Finished | Each stall knows how many different goods it offers. | `done = 1` | `gm_ff_Objekt` `gm_NextEntityQueryMatch` | `spiel.c:2051` |
+| 5 | Mark produced items | step |  | Create missing stall goods | Products that some workshop in town can make, and their ingredients, are now marked available. |  | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gm_FindNextFilteredEntity` | `spiel.c:2007` |
+| 6 | Create missing stall goods | step |  | Refresh stall counters | Each market stall now holds one unit of every available product it sells. |  | `gm_QueryEntities` `gm_AllocObjekt` | `spiel.c:2033` |
+| 7 | Refresh stall counters | step |  | Finished | Each stall knows how many different goods it offers. | `done = 1` | `gm_QueryEntities` `gm_NextEntityQueryMatch` | `spiel.c:2051` |
 
 ## Events
 
@@ -88,6 +88,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Only GOLD and the servers have a row for this function in functions.tsv.
+- Addresses: GOLD 0x004ff190, GOLDDE 0x004ff190, GOLDTL 0x00501d20, GOLDDETL 0x004ed360, SERVER 0x10015f70 and SERVERDE 0x10014830.
 - In the stocking pass the 0xff container of a found stall is used without a null test (spiel.c:2018).
 - The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:6439).

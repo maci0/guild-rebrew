@@ -56,8 +56,8 @@ stateDiagram-v2
 | 6 | Fading | sweep | `flags & 8` | No overlay | Nothing is drawn now, so a self removing fade is dropped without playing to its end. | `finished = 0` | `d2_ReleaseOverlaySprite` | `d2_SweepFadeOverlays.c:17` |
 | 7 | Fade finished | sweep | `flags & 8` | No overlay | Nothing is drawn now, so a self removing fade that just ended is removed. | `finished = 0` | `d2_ReleaseOverlaySprite` | `d2_SweepFadeOverlays.c:17` |
 | 8 | Fading | sweep |  | Fade finished | Nothing is drawn now, so the fade counts as finished at once and no waiting screen hangs. | `finished = 1` |  | `d2_SweepFadeOverlays.c:22` |
-| 9 | Fading | release |  | No overlay | The owner removes the overlay before it finished and the picture behind it is visible. |  | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite.c:37` |
-| 10 | Fade finished | release |  | No overlay | The owner has swapped the view and removes the cover, so the new picture is visible. | `finished = 0` | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite.c:37` |
+| 9 | Fading | release |  | No overlay | The owner removes the overlay before it finished and the picture behind it is visible. |  | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite.c:22` |
+| 10 | Fade finished | release |  | No overlay | The owner has swapped the view and removes the cover, so the new picture is visible. | `finished = 0` | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite.c:22` |
 
 ## Events
 
@@ -86,10 +86,10 @@ stateDiagram-v2
 | `d2_SweepFadeOverlays` | C source | RELOC | GOLDTL `0x00473320` | [`d2_SweepFadeOverlays.c`](../../../../src/Develop/Units/d2.v1/d2_SweepFadeOverlays.c) |
 | `d2_ReleaseOverlaySprite` | C source | RELOC | GOLDTL `0x00473150` | [`d2_ReleaseOverlaySprite.c`](../../../../src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c) |
 | `d2_TickFadeOverlays` | C source | RELOC | GOLD `0x00472a50` | [`d2_TickFadeOverlays.c`](../../../../src/Develop/Units/d2.v1/d2_TickFadeOverlays.c) |
-| `d2_CreateOverlaySprite` | C source | UNKNOWN | GOLD `0x004767c0` | [`d2_StartScreenFade.c`](../../../../src/Develop/Units/d2.v1/d2_StartScreenFade.c) |
+| `d2_StartScreenFade` | C source | RELOC | GOLD `0x004767c0` | [`d2_StartScreenFade.c`](../../../../src/Develop/Units/d2.v1/d2_StartScreenFade.c) |
 
 ## Notes
 
-- d2_TickFadeOverlays and d2_CreateOverlaySprite are the GOLD builds of d2_SweepFadeOverlays and d2_StartScreenFade. GOLD passes 1 instead of 0 as the second texture load argument.
+- d2_TickFadeOverlays is the GOLD build of d2_SweepFadeOverlays. GOLD passes 1 instead of 0 as the second texture load argument.
 - With neither flag 1 nor 2 set the opacity is never assigned in d2_UpdateScreenFade; no such caller was looked for.
 - main_RunFrameLoop.c:590 calls the sweep only when the render branch was skipped and d2_InsideBuildingActive is set.

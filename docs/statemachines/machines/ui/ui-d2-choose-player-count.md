@@ -2,7 +2,7 @@
 
 Generated from [`data/ui/ui-d2-choose-player-count.json`](../../data/ui/ui-d2-choose-player-count.json). Do not edit.
 
-[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Host a network game (GOLD)](ui-d2-host-network-game.md)
+[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Host a network game](ui-d2-host-network-game.md)
 
 Modal dialog Menu\CHOOSE_PLAYERCOUNT with a spin control for the number of players in a network game. Accept stores the value in gm_PlayerCount, cancel or a right click leaves it unchanged apart from the minimum of 2.
 

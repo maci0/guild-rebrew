@@ -136,6 +136,6 @@
   "notes": [
     "The loop has no retry limit. It ends when Lock succeeds, when Restore fails or when Lock fails for another reason.",
     "Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (Dd_vesa.c:2829, Dd_vesa.c:2833).",
-    "The function exists only in the GOLD target. It is called by the software viewport clear and the surface lock (Dd_vesa.c:3260, Dd_vesa.c:2907)."
+    "Only GOLD and GOLDDE have a row for the function. It is called by the software viewport clear and the surface lock (Dd_vesa.c:3260, Dd_vesa.c:2907)."
   ]
 }

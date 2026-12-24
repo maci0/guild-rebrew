@@ -41,7 +41,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | View shown |  | initial | The current view is on screen and the player does nothing. |  |
-| 3D book open and close |  | normal | GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenJournalBook builds the book record and its pages and plays the opening sound. d3_CloseBookPagerDialog restores the room object, frees the pages and plays the closing sound. | [3D book open and close (GOLD)](ui-d2-book-lifecycle.md) |
+| 3D book open and close |  | normal | GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenJournalBook builds the book record and its pages and plays the opening sound. d3_CloseBookPagerDialog restores the room object, frees the pages and plays the closing sound. | [3D book open and close (GOLD body)](ui-d2-book-lifecycle.md) |
 | 3D book open sequence |  | normal | Creates the state record for a 3D book whose pages are GUI forms rendered to textures. | [3D book open sequence](ui-journal-book-open.md) |
 | Book style paged panel |  | normal | A panel that shows two pages of a book at a time. Pages outside the open pair are hidden, clicks on the two corner elements turn pages, and to save time only one of the two visible pages is rendered to its texture per call, alternating. | [Book style paged panel](ui-d2-paged-panel.md) |
 | Dependency diagram node state |  | normal | Display state of one node of the upgrade and item dependency diagram (tech tree). Each refresh recomputes the state from ownership, the two parent nodes and running Handlung (action) records. | [Dependency diagram node state](ui-d2-dependency-node-state.md) |
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `to-ui-d2-book-lifecycle` | 3D book open and close | The player opens a book or a list: 3D book open and close (GOLD). |
+| `to-ui-d2-book-lifecycle` | 3D book open and close | The player opens a book or a list: 3D book open and close (GOLD body). |
 | `to-ui-journal-book-open` | 3D book open sequence | The player opens a book or a list: 3D book open sequence. |
 | `to-ui-d2-paged-panel` | Book style paged panel | The player opens a book or a list: Book style paged panel. |
 | `to-ui-d2-dependency-node-state` | Dependency diagram node state | The player opens a book or a list: Dependency diagram node state. |
@@ -80,12 +80,12 @@ stateDiagram-v2
 | `d2_OpenJournalBook` | C source | RELOC | GOLD `0x0052f390` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenJournalBook.c) |
 | `d2_OpenJournalBook` | C source | RELOC | GOLDTL `0x00534c40` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenJournalBook.c) |
 | `d2_UpdatePagedPanel` | C source | RELOC | GOLDTL `0x005350d0` | [`d2_UpdatePagedPanel.c`](../../../../src/Develop/Units/d2.v1/d2_UpdatePagedPanel.c) |
-| `d2_UpdateDependencyDiagram` | native disassembly | RELOC | GOLDTL `0x0050ee80` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `d2_UpdateDependencyDiagram` | native disassembly | RELOC | GOLDTL `0x0050ee80` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `d2_RunMeisterListeDialog` | C source | RELOC | GOLDTL `0x005c89a0` | [`d2_RunMeisterListeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c) |
 
 ## Sub-machines
 
-- [3D book open and close (GOLD)](ui-d2-book-lifecycle.md): GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenJournalBook builds the book record and its pages and plays the opening sound. d3_CloseBookPagerDialog restores the room object, frees the pages and plays the closing sound.
+- [3D book open and close (GOLD body)](ui-d2-book-lifecycle.md): GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenJournalBook builds the book record and its pages and plays the opening sound. d3_CloseBookPagerDialog restores the room object, frees the pages and plays the closing sound.
 - [3D book open sequence](ui-journal-book-open.md): Creates the state record for a 3D book whose pages are GUI forms rendered to textures. The function finds the book scene object, optionally swaps it for a model instance, then for each page form creates a renderable form, binds its two textures to the book materials named Buch_Seite_<n>_oben and Buch_Seite_<n>_unten, and renders it. It ends by switching fog off when the W buffer is active and playing the opening sound.
 - [Book style paged panel](ui-d2-paged-panel.md): A panel that shows two pages of a book at a time. Pages outside the open pair are hidden, clicks on the two corner elements turn pages, and to save time only one of the two visible pages is rendered to its texture per call, alternating.
 - [Dependency diagram node state](ui-d2-dependency-node-state.md): Display state of one node of the upgrade and item dependency diagram (tech tree). Each refresh recomputes the state from ownership, the two parent nodes and running Handlung (action) records. A changed state closes the node's windows and rebuilds them with another frame.

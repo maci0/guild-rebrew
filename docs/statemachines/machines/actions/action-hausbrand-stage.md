@@ -71,5 +71,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Each effect is placed at the named dummy object, or at dummy_FAHNE when that is missing, with a random offset of up to 32 units in x and z and 20 units lower (he_RunHausbrand.c:126 to 177).
+- Each effect is placed at the named dummy object, or at dummy_FAHNE when that is missing, with a random offset of up to 32 units in x and z and 20 units lower (he_RunHausbrand.c:126 to 142).
 - Without a scene object no effect or sound starts but the byte still counts up on instances without flags bit 2.

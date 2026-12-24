@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunMissionAssignmentDialog(key, context) | A mission is offered to the player and must be accepted or refused. |
+| `enter` | d2_ShowMissionBriefingDialog(key, context) | A mission is offered to the player and must be accepted or refused. |
 | `accept` | Button action 0 | The player presses the accept button and takes the mission. |
 | `decline` | Right button released or button action 1 | The player refuses with a right click or the decline button. |
 | `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
@@ -68,8 +68,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunMissionAssignmentDialog` | C source | UNKNOWN | GOLD `0x004b3d50` | [`d2_ShowMissionBriefingDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c) |
+| `d2_ShowMissionBriefingDialog` | C source | RELOC | GOLD `0x004b3d50` | [`d2_ShowMissionBriefingDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c) |
 
 ## Notes
 
-- GOLD only (0x004b3d50, RELOC).
+- Addresses: GOLD 0x004b3d50, GOLDDE 0x004b3d50, GOLDTL 0x004b3ec0 and GOLDDETL 0x004a21b0.

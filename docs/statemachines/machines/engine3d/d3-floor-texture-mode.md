@@ -63,4 +63,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Callers: d3_SetTextureQuality and d2_RunIntroCutsceneGate (d3_OptFloorMipmapping). Only a GOLD address is listed.
+- Callers: d3_SetTextureQuality and d3_ApplyGraphicsOptions (d3_OptFloorMipmapping). Only a GOLD address is listed.

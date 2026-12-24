@@ -120,4 +120,4 @@ stateDiagram-v2
 ## Notes
 
 - The loops pass handler 0 to main_RunFrameLoop and ignore its return value, so d2_DialogCloseRequested and right clicks do not end this dialog.
-- Only GOLDTL and GOLDDETL addresses are recorded in the C file. functions.tsv also lists a GOLD RELOC entry at 0x004b5460.
+- Addresses: GOLD 0x004b5460, GOLDDE 0x004b5460, GOLDTL 0x004b5630 and GOLDDETL 0x004a38c0.

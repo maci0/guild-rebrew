@@ -186,6 +186,6 @@
   ],
   "notes": [
     "The callee names come from the reconstruction: DROHBRIEF (threat letter) calls d2_OpenStraftatAccusePicker and PAMPHLET calls d2_OpenDuelTargetPicker. The pairing is as written in the matched code.",
-    "The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL."
+    "Addresses: GOLD 0x005966d0, GOLDDE 0x005965f0, GOLDTL 0x0059f8b0 and GOLDDETL 0x00584730."
   ]
 }

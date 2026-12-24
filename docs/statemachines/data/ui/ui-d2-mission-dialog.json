@@ -319,7 +319,7 @@
   "notes": [
     "When no job is found the code still calls d2_RunMissionBriefingDialog with a null spec.",
     "b_ok starts at -1 and is only assigned when level is 0 to 3, so the next mission button cannot match otherwise.",
-    "GOLD.d2_RunMissionDialog.c (GOLD 0x004b5c20) has the same body. Only include order and the cast in the main_ExitToGameLoop call differ.",
+    "Addresses: GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080, 711 bytes each.",
     "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside main_RunFrameLoop that this file does not show."
   ]
 }

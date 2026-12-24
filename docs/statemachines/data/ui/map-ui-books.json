@@ -30,7 +30,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "d2_UpdateDependencyDiagram",
       "module": "GOLDTL",
       "va": "0x0050ee80",
@@ -50,7 +50,7 @@
     {
       "id": "to-ui-d2-book-lifecycle",
       "label": "3D book open and close",
-      "doc": "The player opens a book or a list: 3D book open and close (GOLD)."
+      "doc": "The player opens a book or a list: 3D book open and close (GOLD body)."
     },
     {
       "id": "to-ui-journal-book-open",

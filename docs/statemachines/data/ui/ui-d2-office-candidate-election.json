@@ -223,7 +223,7 @@
     }
   ],
   "notes": [
-    "GOLD only (0x004dab50, RELOC).",
+    "Addresses: GOLD 0x004dab50, GOLDDE 0x004dab50, GOLDTL 0x004dc3a0 and GOLDDETL 0x004c8e70.",
     "The loop passes d2_RunCouncilVoteDialog as the frame handler, not its own address.",
     "The unit of the 0x5dc gauge duration is defined by d2_UpdateProgressBar (ui-progress-bar-countdown)."
   ]

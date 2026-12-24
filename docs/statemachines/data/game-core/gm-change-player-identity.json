@@ -239,7 +239,7 @@
     }
   ],
   "notes": [
-    "Only the servers have rows for this function in functions.tsv. spiel_c/gm_ChangePlayerIdentityImpl.c is a second copy of the same body that addresses the tables through raw server addresses (0x100358a0 and neighbours). It has no row of its own.",
+    "Only the servers have rows for this function. gm_ChangePlayerIdentityImpl.c is a second copy of the same body that addresses the tables through raw server addresses (0x100358a0 and neighbours). It has no row of its own.",
     "Field +0x194 = 4 gives the continuing character 4 action points."
   ]
 }

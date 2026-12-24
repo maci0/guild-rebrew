@@ -89,7 +89,7 @@ stateDiagram-v2
 | 13 | Low poly switch | next | `has_lowpoly` | Idle noise animation | The character has a simple model, so the detail switch is evaluated. |  | `ch_Updatelowpoly` | `ch_Update.c:97` |
 | 14 | Low poly switch | next |  | Idle noise animation | The character has no simple model. |  |  | `ch_Update.c:96` |
 | 15 | Idle noise animation | next |  | Universe consistency check | The idle animation step runs and the pass goes on to the debug check. |  | `ch_AttachAni` | `ch_Update.c:99` |
-| 16 | Universe consistency check | next | `!universe_ok` | Next slot | Reports "ch_Update(): invalid c->universe!". |  | `ReportClientMessage` | `ch_Update.c:129` |
+| 16 | Universe consistency check | next | `!universe_ok` | Next slot | Reports "ch_Update(): invalid c->universe!". |  | `ReportMessage` | `ch_Update.c:129` |
 | 17 | Universe consistency check | next |  | Next slot | The debug check is done and the pass leaves this character. |  |  | `ch_Update.c:128` |
 | 18 | Next slot | next | `more_slots` | Slot check | More character slots remain in this pass. |  |  | `ch_Update.c:61` |
 | 19 | Next slot | next |  | Global fade slots | All slots were visited, so the pass ends with the global fades. |  | `ch_UpdateFades` | `ch_Update.c:132` |

@@ -1,15 +1,15 @@
 {
   "id": "gm-objekt-query-iterator",
-  "title": "gm_ff_Objekt object query iterator",
+  "title": "gm_QueryEntities object query iterator",
   "level": 3,
   "parent": "gm-objekt-lifecycle",
   "subsystem": "game-core",
   "kind": "fsm",
-  "summary": "One global iterator over object records. gm_ff_Objekt (client twin gm_QueryEntities) resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.",
+  "summary": "One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.",
   "stateVar": "gm_QueryCursor, gm_QueryActive",
   "sources": [
     {
-      "function": "gm_ff_Objekt",
+      "function": "gm_QueryEntities",
       "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10016460",
@@ -82,7 +82,7 @@
   "events": [
     {
       "id": "start",
-      "label": "gm_ff_Objekt(list, n, tags...)",
+      "label": "gm_QueryEntities(list, n, tags...)",
       "doc": "Some game code looks something up in an inventory, for example how much of a good a store holds."
     },
     {
@@ -266,7 +266,7 @@
   "notes": [
     "Filter order in gm_NextEntityQueryMatch: allow-any flag, type id (0x7fff = off), instance id (-1 = off), owner slot via gm_GetEntityType (0xffff = off), prototype kind byte (0xff = off). The kind test overwrites the match flag, the other tests can only clear it or set it.",
     "The visited count is incremented only in array mode. In list mode the walk ends on a null sibling pointer with an empty traversal stack.",
-    "gm_NextQueryItemMatch (spiel.c:3039) is a second iterator over the same globals that returns on the first match without advancing past it. It has no row in functions.tsv and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.",
-    "The client twin of gm_ff_Objekt is gm_QueryEntities (gm_QueryEntities.c, GOLDTL 0x00502cd0, RELOC in all clients). Compared line by line with spiel.c:3191: same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_QueryResultCount and gm_QueryMatchCount for the visited count and traversal depth)."
+    "gm_NextQueryItemMatch (spiel.c:3039) is a second iterator over the same globals that returns on the first match without advancing past it. No target has a row for it, and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.",
+    "gm_QueryEntities: GOLD 0x004ffe90, GOLDDE 0x004ffe90, GOLDTL 0x00502cd0, GOLDDETL 0x004ee060, SERVER 0x10016460 and SERVERDE 0x10014d10. gm_ff_Objekt is its name in the server's log text. The client body was compared line by line with the server body (spiel.c:3191): same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_QueryResultCount and gm_QueryMatchCount for the visited count and traversal depth)."
   ]
 }

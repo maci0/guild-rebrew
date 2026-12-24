@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunRouteSupervisor lives in he_ProcessTradeCartRoute.c and is RELOC in GOLDTL and GOLDDETL. functions.tsv has no GOLD row for it or for he_StartTradeCartRoutes.
+- he_RunRouteSupervisor lives in he_ProcessTradeCartRoute.c: GOLD 0x005684c0, GOLDDE 0x00568220, GOLDTL 0x00570870 and GOLDDETL 0x00556830. he_StartTradeCartRoutes: GOLD 0x005681a0, GOLDDE 0x00567f00, GOLDTL 0x00570550 and GOLDDETL 0x00556510.
 - States below -2 and above 0 are ignored: the handler returns without freeing or sweeping.
 - The create handler (he_StartTradeCartRoutes, RELOC) copies gm_GameTime to the due time at +0x52, then stores 6 in the hour word at +0x56 and 0 in the minute field at +0x58 (layout from gm_CompareGameTime, EXACT, GOLDTL 0x00500cb0: day +0, hour +4, minute +6, second +0xa). The first due time is today at 06:00 with the current seconds, so a supervisor created after 06:00 is already due on the next tick and one created earlier waits until 06:00.

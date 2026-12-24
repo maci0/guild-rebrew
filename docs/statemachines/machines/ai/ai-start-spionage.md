@@ -92,4 +92,4 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartSpionage exists in GOLDTL and GOLDDETL only. The first argument is not tested.
+- ai_StartSpionage: GOLD 0x0049c560, GOLDDE 0x0049c570, GOLDTL 0x0049bfa0 and GOLDDETL 0x0048a9e0. The first argument is not tested.

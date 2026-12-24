@@ -68,5 +68,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The participant counting is inverted (the count grows when a lookup returns no record, ai_RunBlutrache.c:32 to 45), and native GOLDTL 0x4ab83f to 0x4ab873 agrees. The loop then passes those null entries to gm_CalcSkillDuelScore and reads the slot word at address 0 (0x4ab8cb), so a failed later lookup would fault; when all lookups succeed only participant 0 is processed.
-- No GOLD address in the source header; functions.tsv lists GOLD 0x004ab6b0.
+- The participant counting is inverted (the count grows when a lookup returns no record, ai_RunBlutrache.c:34 to 48), and native GOLDTL 0x4ab83f to 0x4ab873 agrees. The loop then passes those null entries to gm_CalcSkillDuelScore and reads the slot word at address 0 (0x4ab8cb), so a failed later lookup would fault; when all lookups succeed only participant 0 is processed.
+- Addresses: GOLD 0x004ab6b0, GOLDDE 0x004ab6b0, GOLDTL 0x004ab7d0 and GOLDDETL 0x00499b10.

@@ -94,4 +94,4 @@ stateDiagram-v2
 - The class shift has opposite sign in the two functions: law 9 lowers the target by 1 for classes other than 1, 2, 3, 5; law 10 lowers it by 1 for exactly those classes.
 - The random number used in the guard and in the proposal are separate draws in the code; the model uses one input.
 - Callers: the two functions are the check pointers (+0x20) of rows 9 and 10 of the law table gm_LawEntries (GOLDTL 0x0068ff68, rows of 0x24 bytes; pointers stored at 0x006900cc and 0x006900f0). ai_CheckLawActionPredicate (GOLDTL 0x004a8b70, RELOC) copies the row with gm_GetLawEntry and calls st.check(actor, st.id, &value); a proposal is made when the returned value differs from the current one and lies within the row's minimum and maximum. No direct call exists.
-- ai_EvaluateLaw0x09 has no GOLD address in the source header (functions.tsv: GOLD 0x004916c0).
+- ai_EvaluateLaw0x09: GOLD 0x004916c0, GOLDDE 0x004916d0, GOLDTL 0x00490c90 and GOLDDETL 0x0047fb40.

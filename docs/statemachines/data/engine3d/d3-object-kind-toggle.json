@@ -173,7 +173,7 @@
         "d3_InvalidateSubTreeFlags"
       ],
       "doc": "Gold: an 'r' light is switched to kind 6, the flickering kind; the current game tick is stored at +0x40 and the subtree is marked dirty.",
-      "src": "d3_ToggleObjectHighlightCallback.c:12"
+      "src": "d3_ToggleObjectHighlightCallback.c:18"
     },
     {
       "from": "visible",
@@ -188,7 +188,7 @@
         "d3_InvalidateSubTreeFlags"
       ],
       "doc": "Gold: a kind 6 light goes back to kind 5, its light nodes are freed and the subtree is marked dirty.",
-      "src": "d3_ToggleObjectHighlightCallback.c:19"
+      "src": "d3_ToggleObjectHighlightCallback.c:25"
     }
   ],
   "notes": [

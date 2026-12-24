@@ -1,14 +1,14 @@
 {
   "id": "gm-objekt-query-filter-args",
-  "title": "gm_ff_Objekt filter tag dispatcher",
+  "title": "gm_QueryEntities filter tag dispatcher",
   "level": 4,
   "parent": "gm-objekt-query-iterator",
   "subsystem": "game-core",
   "kind": "dispatcher",
-  "summary": "gm_ff_Objekt reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.",
+  "summary": "gm_QueryEntities reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.",
   "sources": [
     {
-      "function": "gm_ff_Objekt",
+      "function": "gm_QueryEntities",
       "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10016460",
@@ -299,7 +299,7 @@
     }
   ],
   "notes": [
-    "Tags 6 and 7 together make gm_ff_Objekt log 'Invalid Combination of Flags' and return 0 (spiel.c:3255). The client twin gm_QueryEntities (gm_QueryEntities.c, RELOC in GOLD, GOLDTL, GOLDDETL) parses the same tags and returns 0 without the log.",
+    "Tags 6 and 7 together make gm_QueryEntities log 'Invalid Combination of Flags' and return 0 (spiel.c:3255). The client branch of gm_QueryEntities in spiel.c parses the same tags and returns 0 without the log.",
     "Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (spiel.c:3198)."
   ]
 }

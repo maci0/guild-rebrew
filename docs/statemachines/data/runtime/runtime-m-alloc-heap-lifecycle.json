@@ -148,7 +148,7 @@
         "capacity = 0"
       ],
       "calls": [
-        "ReportClientMessage",
+        "ReportMessage",
         "m_ReportGroupInfo",
         "free"
       ],

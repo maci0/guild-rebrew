@@ -102,7 +102,7 @@
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
-      "function": "d2_UpdateMarktplatzInteractions",
+      "function": "d2_HandleMarketSquareObjects",
       "module": "GOLD",
       "va": "0x0059a950",
       "basis": "source"
@@ -266,7 +266,7 @@
     {
       "id": "to-ui-d2-town-view-fade",
       "label": "Options menu fade transition",
-      "doc": "The player is in the town view or uses the HUD: Options menu fade transition (GOLD)."
+      "doc": "The player is in the town view or uses the HUD: Options menu fade transition."
     },
     {
       "id": "to-ui-d2-player-bar-form",
@@ -276,7 +276,7 @@
     {
       "id": "to-ui-d2-player-bar-open",
       "label": "Player bar open",
-      "doc": "The player is in the town view or uses the HUD: Player bar open (GOLD)."
+      "doc": "The player is in the town view or uses the HUD: Player bar open."
     },
     {
       "id": "to-ui-d2-quick-chat-overlay",
@@ -419,7 +419,7 @@
     {
       "id": "ui-d2-town-view-fade",
       "label": "Options menu fade transition",
-      "doc": "Screen transition between the 3D world HUD and the in-game options menu in the GOLD edition (the only callers are the options menu at 0x005d78c0 and d2_ShowGameOptions).",
+      "doc": "Screen transition between the 3D world HUD and the in-game options menu (the only callers are d2_RunPauseOptionsMenu and d2_ShowGameOptions).",
       "machine": "ui-d2-town-view-fade"
     },
     {
@@ -431,7 +431,7 @@
     {
       "id": "ui-d2-player-bar-open",
       "label": "Player bar open",
-      "doc": "GOLD: opens the player bar, the side panel that lists the player's workers so they can be selected for an order. It only opens when no player bar exists, hides the info panel, empties the 32 worker slots and clears old selection marks.",
+      "doc": "Opens the player bar, the side panel that lists the player's workers so they can be selected for an order. It only opens when no player bar exists, hides the info panel, empties the 32 worker slots and clears old selection marks.",
       "machine": "ui-d2-player-bar-open"
     },
     {

@@ -91,5 +91,5 @@ stateDiagram-v2
 ## Notes
 
 - The random start time of plague, fire and storm adds 7 to 10 hours when the hour field is at least 0x17, else 0 to 3 hours, plus 0 or 30 minutes.
-- The source file has no ADDRESS annotation; functions.tsv lists the function only for GOLDTL at 0x005b3b60. The loop registers itself with that literal address.
-- The source scans the entity table through literal addresses (0x7f4e06, 0x7f4ca2, 0x7f4ca0).
+- Only GOLDTL has a row for this function (0x005b3b60).
+- The scans walk gm_EntitySlotTable (GOLDTL 0x7f4ca0) with a byte pointer that starts at +0x166, +0x2 or +0.

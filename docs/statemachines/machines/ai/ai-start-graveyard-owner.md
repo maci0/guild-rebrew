@@ -115,4 +115,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The C file annotates GOLD 0x00490680 and GOLDDETL; functions.tsv lists GOLDTL 0x0048fc30 and GOLDDETL 0x0047eb00.
+- Addresses: GOLD 0x00490680, GOLDDE 0x00490690, GOLDTL 0x0048fc30 and GOLDDETL 0x0047eb00.

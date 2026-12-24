@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-trade-search.json`](../../data/ui/ui-d2-trade-sea
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-GOLD only modal dialog (form HANDEL\HANDEL_SUCHEN) that sends selected workers to search for one of two or three raw goods, action 0x8c. Each frame it recounts the running searches per good and rewrites the button labels.
+Modal dialog (form HANDEL\HANDEL_SUCHEN) that sends selected workers to search for one of two or three raw goods, action 0x8c. Each frame it recounts the running searches per good and rewrites the button labels.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-trade-search)
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## Notes
 
-- No GOLDTL row exists for this function in functions.tsv.
+- Addresses: GOLD 0x00585030, GOLDDE 0x00584d70, GOLDTL 0x0058d5f0 and GOLDDETL 0x005732b0.
 - Prototype category 0x1f offers goods 0x293, 0x294, 0x295, every other category 0x225, 0x226, 0x227 (lines 81-98).
 - The right button is only read in frames without a button action (else-if at line 253).
 - When cm_SendCopyEntityData returns -1 the wait is skipped (line 236).

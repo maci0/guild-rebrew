@@ -21,14 +21,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_WeatherState.snow (snow effect handle) is set."
+      "doc": "gm_HourlyWeatherSlots.snow_effect (snow effect handle) is set."
     },
     {
       "name": "rain",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_WeatherState.rain (rain effect handle) is set."
+      "doc": "gm_HourlyWeatherSlots.rain_effect (rain effect handle) is set."
     },
     {
       "name": "sky",
@@ -145,13 +145,13 @@
         "d3_SetSnowEffectOptions"
       ],
       "doc": "The weather value of the current game hour is looked up and the snowfall is steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot.",
-      "src": "d3_UpdateWeatherAndSkyBlend.c:56"
+      "src": "d3_UpdateWeatherAndSkyBlend.c:46"
     },
     {
       "from": "rain-count",
       "to": "sky-check",
       "guard": "!rain",
-      "src": "d3_UpdateWeatherAndSkyBlend.c:60",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:50",
       "doc": "There is no rain effect in this scene."
     },
     {
@@ -164,7 +164,7 @@
       "calls": [
         "d3_SetRainEffectOptions"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend.c:63",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:53",
       "doc": "Snow season with an odd weather value: a light rain of one fifth of the value falls with the snow (sleet)."
     },
     {
@@ -177,7 +177,7 @@
       "calls": [
         "d3_SetRainEffectOptions"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend.c:66",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:56",
       "doc": "Snow season with an even weather value: it only snows, rain is faded to nothing."
     },
     {
@@ -189,7 +189,7 @@
       "calls": [
         "d3_SetRainEffectOptions"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend.c:70",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:60",
       "doc": "No snow effect: the weather value of the hour becomes the rain strength."
     },
     {
@@ -201,7 +201,7 @@
         "d3_SetRainEffectOptions"
       ],
       "doc": "Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls.",
-      "src": "d3_UpdateWeatherAndSkyBlend.c:102"
+      "src": "d3_UpdateWeatherAndSkyBlend.c:92"
     },
     {
       "from": "sky-check",
@@ -210,7 +210,7 @@
         "d3_SetSnowEffectOptions",
         "d3_SetRainEffectOptions"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend.c:105",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:95",
       "doc": "A sky exists, so clouds are updated."
     },
     {
@@ -225,7 +225,7 @@
         "d3_SetSkyLayerScrollSpeed",
         "d3_SetSkyLayerTransition"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend.c:166",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:156",
       "doc": "Clear weather: the dark cloud layer is faded away slowly."
     },
     {
@@ -239,13 +239,13 @@
         "d3_SetSkyLayerScrollSpeed",
         "d3_SetSkyLayerTransition"
       ],
-      "src": "d3_UpdateWeatherAndSkyBlend.c:169",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:159",
       "doc": "Bad weather: the dark cloud layer becomes more opaque the stronger the weather is."
     }
   ],
   "notes": [
     "Evidence is the C body, which is RELOC for Gold 0x005301d0. GoldTL 0x00536bb0 and GOLDDETL 0x0051e570 compile the same text.",
     "Scroll speed f = sqrt(c*c + d*d) * (lim + 150) / 8: base layer 0.75 * f, weather layer f, cloud layer 1.5 * f.",
-    "The meaning of the two float tables gm_WeatherState.c and .d (wind components per hour) is inferred from their use as rain and snow drift."
+    "The meaning of the two float tables wave_sine_samples and wave_cosine_samples of gm_HourlyWeatherSlots (wind components per hour) is inferred from their use as rain and snow drift."
   ]
 }

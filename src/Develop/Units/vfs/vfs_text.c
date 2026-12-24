@@ -70,7 +70,7 @@ int txt_ReloadTextFile(const char* name)
 	if (idx == -1) {
 		return 0;
 	}
-	sprintf(path, "textbin_%s\\%s.res", "german", ((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].name);
+	sprintf(path, "textbin_%s\\%s.res", main_IniLanguage, ((TEXT_BANK_ENTRY*) txt_TextBanks)[idx].name);
 	f = vfs_Tfopen(path, "rb", vfs_RootDir);
 	if (f == 0) {
 		return 0;

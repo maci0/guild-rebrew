@@ -46,8 +46,8 @@ stateDiagram-v2
 | 2 | Hidden (kind 1) | show | `saved == 5 \|\| (single && saved == 6)` | Visible (kind != 1) | A hidden light comes back: a leading '!' is stripped from its name, the scene is relit and the saved kind is restored. The subtree callback relights only for kind 5. | `kind = saved` | `UpdateSceneLighting(0)` | `d3_SetObjectVisible.c:21` |
 | 3 | Hidden (kind 1) | show |  | Visible (kind != 1) | Any other hidden object comes back with its saved kind after a leading '!' is stripped from its name. | `kind = saved` |  | `d3_SetObjectVisible.c:24` |
 | 4 | Visible (kind != 1) | show |  | Visible (kind != 1) | Showing a visible object changes nothing. |  |  | `d3_SetObjectVisible.c:16` |
-| 5 | Visible (kind != 1) | light-on | `kind == 5 && name_r` | Visible (kind != 1) | Gold: an 'r' light is switched to kind 6, the flickering kind; the current game tick is stored at +0x40 and the subtree is marked dirty. | `kind = 6` | `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback.c:12` |
-| 6 | Visible (kind != 1) | light-off | `kind == 6` | Visible (kind != 1) | Gold: a kind 6 light goes back to kind 5, its light nodes are freed and the subtree is marked dirty. | `kind = 5` | `d3_FreeObjectLightNodes` `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback.c:19` |
+| 5 | Visible (kind != 1) | light-on | `kind == 5 && name_r` | Visible (kind != 1) | Gold: an 'r' light is switched to kind 6, the flickering kind; the current game tick is stored at +0x40 and the subtree is marked dirty. | `kind = 6` | `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback.c:18` |
+| 6 | Visible (kind != 1) | light-off | `kind == 6` | Visible (kind != 1) | Gold: a kind 6 light goes back to kind 5, its light nodes are freed and the subtree is marked dirty. | `kind = 5` | `d3_FreeObjectLightNodes` `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback.c:25` |
 
 ## Events
 

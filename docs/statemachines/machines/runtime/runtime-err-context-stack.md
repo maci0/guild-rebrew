@@ -101,5 +101,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The stack exists only in the client builds (error.h:26).
+- Only GOLDTL has rows for PushErrorContext, PopErrorContext and DumpErrorContext. The servers compile no stack (error.h:26).
 - tr_AllocTraceBuffer.c is filed under Units/m_alloc by address. It belongs to the error context code.
