@@ -108,9 +108,9 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3e_ReadSceneEvents.c
     src/Develop/Units/d3/d3sm_Build.c)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
-  # Unassigned; keep it at the former slot before d3_GetSceneById.
+  # Unassigned; keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowAlignedText.c
-    src/Develop/Units/d3/d3_GetSceneEntry.c)
+    src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
   # d2_ShowSceneSelection merged GOLD 0x58ac10..0x58b070 from Unassigned;
   # keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
@@ -349,8 +349,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/Msx/msx_UpdateTracks.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_DeinitUniverse.c
     src/Develop/Units/d3/d3_SetViewport.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_GetSceneEntry.c
-    src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_CreateMap.c
     src/Develop/Units/d3/d3sm_Destroy.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UnlockSurface.c
@@ -432,7 +430,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitPlayerBar.c
     src/Develop/Units/d2.v1/d2_OpenPlayerStats.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_PositionControl.c
-    src/Develop/Units/d2.v1/d2_NextTextLogRecord.c)
+    src/Develop/Units/d2.v1/d2_OnKanoneSlotUpdate.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetBackgroundTexture.c
     src/Develop/Units/d2.v1/d2_LoadBuildingGroundplan.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c

@@ -389,7 +389,6 @@ function(rebrew_client_path_order sources)
       "Units/d3/d3_FreeSkyDome.c|Units/d3/d3_DestroySky.c"
       "Units/d3/d3_GenerateVertexExpandedMesh.c|Units/m_alloc/d3_GenerateVertexExpandedMesh.c"
       "Units/d3/d3_GetContextIndex.c|Units/d3/d3_GetSceneContextIndex.c"
-      "Units/d3/d3_GetSceneEntry.c|Unassigned/d3_GetSceneById.c"
       "Units/d3/d3_InflateObjectTree.c|Units/d3/d3_ObjectNoopStub.c"
       "Units/d3/d3_Init.c|Units/d3/GOLD.d3_Init.c"
       "Units/d3/d3_InitAGIPolyBuffer.c|Units/m_alloc/d3_InitAGIPolyBuffer.c"
