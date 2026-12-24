@@ -116,7 +116,7 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 				normal[0] = inverse_length * slope_x;
 				normal[1] = vertical * inverse_length;
 				normal[2] = inverse_length * slope_y;
-				dot = direction[2] * normal[2] + direction[1] * normal[1] + direction[0] * normal[0];
+				dot = (direction[1] * normal[1] + direction[0] * normal[0]) + (direction[2] * normal[2]);
 				if (dot < 0.0f) {
 					channel_index = -(int) (dot * -1023.0);
 					d3_FloatToInt(&channel, strength * d3_FloorLightFalloffTable[-channel_index]);

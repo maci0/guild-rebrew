@@ -137,44 +137,52 @@ void d3_RenderProjectedShadow(
 			rec[0x1a] = ((maxz - map->floorOriginZ.f32) / map->cellYAxisZ.f32);
 			rec[0x1b] = ((minz - map->floorOriginZ.f32) / map->cellYAxisZ.f32 + 1.0);
 			w = map->heightGridSide;
-			if (rec[0x18] < w && rec[0x19] > 0 && rec[0x1a] < w && rec[0x1b] > 0) {
-				mask = 0;
-				x0 = rec[0x18] < 0 ? 0 : rec[0x18];
-				x1 = w - 1 < rec[0x19] ? w - 1 : rec[0x19];
-				z = rec[0x1a] < 0 ? 0 : rec[0x1a];
-				z1 = w - 1 < rec[0x1b] ? w - 1 : rec[0x1b];
-				rec[0x1d] = x0 / map->floorCellSpan;
-				rec[0x1f] = x1 / map->floorCellSpan;
-				rec[0x1c] = z / map->floorCellSpan;
-				rec[0x1e] = z1 / map->floorCellSpan;
-				for (z = rec[0x1c]; z <= rec[0x1e]; z++) {
-					for (x = rec[0x1d]; x <= rec[0x1f]; x++) {
-						top = *(unsigned char*) (((char*) map) + (x + z * 8) * 500 + 0x28e);
-						if (mask <= top) {
-							mask = top;
+			if (rec[0x18] < w) {
+				if (rec[0x19] > 0 && rec[0x1a] < w && rec[0x1b] > 0) {
+					mask = 0;
+					x0 = rec[0x18] < 0 ? 0 : rec[0x18];
+					if (w - 1 < rec[0x19]) {
+						x1 = w - 1;
+						z = rec[0x1a] < 0 ? 0 : rec[0x1a];
+					}
+					else {
+						x1 = rec[0x19];
+						z = rec[0x1a] < 0 ? 0 : rec[0x1a];
+					}
+					z1 = w - 1 < rec[0x1b] ? w - 1 : rec[0x1b];
+					rec[0x1d] = x0 / map->floorCellSpan;
+					rec[0x1f] = x1 / map->floorCellSpan;
+					rec[0x1c] = z / map->floorCellSpan;
+					rec[0x1e] = z1 / map->floorCellSpan;
+					for (z = rec[0x1c]; z <= rec[0x1e]; z++) {
+						for (x = rec[0x1d]; x <= rec[0x1f]; x++) {
+							top = *(unsigned char*) (((char*) map) + (x + z * 8) * 500 + 0x28e);
+							if (mask <= top) {
+								mask = top;
+							}
 						}
 					}
+					rec[6] = mask;
+					if (mask > 1) {
+						top = mask - 1;
+						rec[0x18] &= ~top;
+						rec[0x19] = (rec[0x19] & (mask - 1)) ? (rec[0x19] + mask) & ~(mask - 1) : rec[0x19];
+						rec[0x1a] &= ~top;
+						rec[0x1b] = (rec[0x1b] & (mask - 1)) ? (rec[0x1b] + mask) & ~(mask - 1) : rec[0x1b];
+					}
+					rec[4] = map->heightMap.s32;
+					rec[5] = map->heightGridSide - 1;
+					rec[0xb] = map->cellXAxisX.s32;
+					rec[0xc] = map->cellZAxisY.s32;
+					rec[0xd] = map->cellYAxisZ.s32;
+					rec[0xf] = map->floorOriginX.s32;
+					rec[0x10] = map->floorOriginY.s32;
+					rec[0x11] = map->floorOriginZ.s32;
+					minx = (float) rec[0x18] * map->cellXAxisX.f32 + map->floorOriginX.f32;
+					maxx = (float) rec[0x19] * map->cellXAxisX.f32 + map->floorOriginX.f32;
+					minz = (float) rec[0x1a] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
+					maxz = (float) rec[0x1b] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
 				}
-				rec[6] = mask;
-				if (mask > 1) {
-					top = mask - 1;
-					rec[0x18] &= ~(top);
-					rec[0x19] = (rec[0x19] & (mask - 1)) ? (rec[0x19] + mask) & ~(mask - 1) : rec[0x19];
-					rec[0x1a] &= ~(top);
-					rec[0x1b] = (rec[0x1b] & (mask - 1)) ? (rec[0x1b] + mask) & ~(mask - 1) : rec[0x1b];
-				}
-				rec[4] = map->heightMap.s32;
-				rec[5] = map->heightGridSide - 1;
-				rec[0xb] = map->cellXAxisX.s32;
-				rec[0xc] = map->cellZAxisY.s32;
-				rec[0xd] = map->cellYAxisZ.s32;
-				rec[0xf] = map->floorOriginX.s32;
-				rec[0x10] = map->floorOriginY.s32;
-				rec[0x11] = map->floorOriginZ.s32;
-				minx = (float) rec[0x18] * map->cellXAxisX.f32 + map->floorOriginX.f32;
-				maxx = (float) rec[0x19] * map->cellXAxisX.f32 + map->floorOriginX.f32;
-				minz = (float) rec[0x1a] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
-				maxz = (float) rec[0x1b] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
 			}
 		}
 		else if (d3_InteriorSupermap != 0 && *(unsigned char*) &rec[0x26] == 0) {
@@ -207,82 +215,86 @@ void d3_RenderProjectedShadow(
 	if (*(unsigned char*) &rec[0x26] != 0) {
 		return;
 	}
-	size = *(unsigned int*) ((char*) rec[0] + 0x64);
-	point[0] = 0.0f;
-	point[1] = height;
-	point[2] = 0.0f;
-	normal[0] = 0.0f;
-	normal[1] = 1.0f;
-	normal[2] = 0.0f;
-	D3DXPlaneFromPointNormal(plane, point, normal);
-	if (((D3_OBJECT_VIEW_TL*) node)->zusatz_flag.u8 & 4) {
-		light[0] = -va[0];
-		light[1] = -va[1];
-		light[2] = -va[2];
-		light[3] = 0.0f;
-	}
 	else {
-		light[3] = 1.0f;
-		light[0] = vb[0];
-		light[1] = vb[1];
-		light[2] = vb[2];
-	}
-	D3DXMatrixShadow(m, light, plane);
-	D3DXMatrixMultiply(m, (float*) (((D3_OBJECT_VIEW_TL*) object)->zeichendaten.p + 8), m);
-	D3DXMatrixTranslation(t, 0.0f, -height - 1.0f, 0.0f);
-	D3DXMatrixMultiply(m, m, t);
-	D3DXMatrixRotationX(t, -1.5707964f);
-	D3DXMatrixMultiply(m, m, t);
-	vp[2] = size;
-	vp[3] = vp[2];
-	*(float*) &vp[4] = 0.0f;
-	*(float*) &vp[5] = 1.0f;
-	vp[1] = 0;
-	vp[0] = 0;
-	(*(int(__stdcall**)(void*, int, void**))(**(char***) ((char*) rec[0] + 0x50) + 0x3c))(
-		*(void**) ((char*) rec[0] + 0x50),
-		0,
-		&surf
-	);
-	idx = 0;
-	n = d3_ShadowTextureSize;
-	while (n != *(unsigned int*) ((char*) rec[0] + 0x64)) {
-		n += n;
-		idx++;
-	}
-	if ((*(int(__stdcall**)(void*, void*, int*))((char*) *d3_ShadowRenderToSurfaces[idx] + 0x14))(
-			d3_ShadowRenderToSurfaces[idx],
-			surf,
-			vp
-		) >= 0) {
-		(*(int(__stdcall**)(void*, int, float*))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x94))(
-			d3_Direct3DDevice8,
-			0x100,
-			m
-		);
-		D3DXMatrixOrthoOffCenterLH(t, minx, maxx, minz, maxz, 0.5f, 1.5f);
-		(*(int(__stdcall**)(void*, int, float*))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x94))(
-			d3_Direct3DDevice8,
-			3,
-			t
-		);
-		(*(int(__stdcall**)(void*, int, void*, int, int, float, int))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x90))(
-			d3_Direct3DDevice8,
-			0,
-			0,
-			1,
-			0,
-			1.0f,
-			0
-		);
-		mesh = d3_GetObjectMesh(renderObj, 0);
-		for (i = 0; i < *(unsigned int*) (*(char**) (renderObj + 0x318) + 0x1e4); i++) {
-			(*(int(__stdcall**)(void*, unsigned int))(*(char**) mesh + 0xc))(mesh, i);
+		size = *(unsigned int*) ((char*) rec[0] + 0x64);
+		normal[0] = 0.0f;
+		point[0] = 0.0f;
+		point[1] = height;
+		point[2] = 0.0f;
+		*(int*) &normal[2] = 0;
+		normal[1] = 1.0f;
+		D3DXPlaneFromPointNormal(plane, point, normal);
+		if (((D3_OBJECT_VIEW_TL*) node)->zusatz_flag.u8 & 4) {
+			light[0] = -va[0];
+			light[1] = -va[1];
+			light[2] = -va[2];
+			light[3] = 0.0f;
 		}
-		(*(int(__stdcall**)(void*))((char*) *d3_ShadowRenderToSurfaces[idx] + 0x18))(d3_ShadowRenderToSurfaces[idx]);
-	}
-	d3_LastReleaseRefCount = (*(unsigned long(__stdcall**)(void*))(*(char**) surf + 8))(surf);
-	if (*(unsigned char*) ((char*) rec[3] + 0x10) != 0) {
-		d3_FilterTextureMipMaps(*(int*) (tex + 0x50));
+		else {
+			light[3] = 1.0f;
+			light[0] = vb[0];
+			light[1] = vb[1];
+			light[2] = vb[2];
+		}
+		D3DXMatrixShadow(m, light, plane);
+		D3DXMatrixMultiply(m, (float*) (((D3_OBJECT_VIEW_TL*) object)->zeichendaten.p + 8), m);
+		D3DXMatrixTranslation(t, 0.0f, -height - 1.0f, 0.0f);
+		D3DXMatrixMultiply(m, m, t);
+		D3DXMatrixRotationX(t, -1.5707964f);
+		D3DXMatrixMultiply(m, m, t);
+		vp[2] = size;
+		vp[3] = vp[2];
+		*(float*) &vp[4] = 0.0f;
+		*(float*) &vp[5] = 1.0f;
+		vp[1] = 0;
+		vp[0] = 0;
+		(*(int(__stdcall**)(void*, int, void**))(**(char***) ((char*) rec[0] + 0x50) + 0x3c))(
+			*(void**) ((char*) rec[0] + 0x50),
+			0,
+			&surf
+		);
+		idx = 0;
+		n = d3_ShadowTextureSize;
+		while (n != *(unsigned int*) ((char*) rec[0] + 0x64)) {
+			n += n;
+			idx++;
+		}
+		if ((*(int(__stdcall**)(void*, void*, int*))((char*) *d3_ShadowRenderToSurfaces[idx] + 0x14))(
+				d3_ShadowRenderToSurfaces[idx],
+				surf,
+				vp
+			) >= 0) {
+			(*(int(__stdcall**)(void*, int, float*))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x94))(
+				d3_Direct3DDevice8,
+				0x100,
+				m
+			);
+			D3DXMatrixOrthoOffCenterLH(t, minx, maxx, minz, maxz, 0.5f, 1.5f);
+			(*(int(__stdcall**)(void*, int, float*))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x94))(
+				d3_Direct3DDevice8,
+				3,
+				t
+			);
+			(*(int(__stdcall**)(void*, int, void*, int, int, float, int))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x90))(
+				d3_Direct3DDevice8,
+				0,
+				0,
+				1,
+				0,
+				1.0f,
+				0
+			);
+			mesh = d3_GetObjectMesh(renderObj, 0);
+			for (i = 0; i < *(unsigned int*) (*(char**) (renderObj + 0x318) + 0x1e4); i++) {
+				(*(int(__stdcall**)(void*, unsigned int))(*(char**) mesh + 0xc))(mesh, i);
+			}
+			(*(int(__stdcall**)(void*))((char*) *d3_ShadowRenderToSurfaces[idx] + 0x18))(
+				d3_ShadowRenderToSurfaces[idx]
+			);
+		}
+		d3_LastReleaseRefCount = (*(unsigned long(__stdcall**)(void*))(*(char**) surf + 8))(surf);
+		if (*(unsigned char*) ((char*) rec[3] + 0x10) != 0) {
+			d3_FilterTextureMipMaps(*(int*) (tex + 0x50));
+		}
 	}
 }

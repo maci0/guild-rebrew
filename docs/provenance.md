@@ -42518,3 +42518,11 @@ The maintainer asked for a cleanup, a merge of every open branch and a minor rel
 
 ## 2026-12-24 Release 1.60.0
 Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Matched functions rise from 4500 to 4549 (GOLD), 5162 to 5206 (GOLDTL), 4499 to 4548 (GOLDDE) and 4476 to 4516 (GOLDDETL); the servers stay complete. Verification: `server.dll` byte identical, all four clients link without LNK2001, LNK2019 or LNK2005, lint 0 errors and 0 warnings on all targets, checkpoint without a fall below RELOC, 314 tests pass. The relinked clients were not started.
+
+## 2026-12-24 First sweep batch after 1.60.0
+
+- Change: 11 client files. `d3d_LogResultError` matches in GOLD and GOLDDE (RELOC, was SIZE_MISMATCH at 70.5 %), `txt_OpenText` in GOLDDETL (was NEAR_MATCHING). Nine functions come closer: `d3_CreateGraphicsDevice` 78.5 to 90.0, `d3_AllocateTexturePalette` 81.5 to 87.6, `d2_BuildShapeBank` 73.2 to 76.9, `d3_RenderFloor` 82.3 to 83.5, and five by less than one point.
+- Behaviour: `d3d_LogResultError` had 688 for `DDERR_INVALIDSTREAM`; the native code tests 521. It returns early for `DD_OK` and has a case without a text for each of the 54 codes of `d3d.h` and the 20 of `d3d8.h`.
+- Reason: rebrew-sr searches (0.112.0) on the VM fleet; the switch was read from the native compare tree. Its largest jump table ends at 739 and the next compare is 740, which only cases without a text explain. The bytes fix the number of codes above 740 (20 or 21), not their values; the Direct3D 8 list has 20.
+- Evidence: 27 rows of the 11 files measured before and after in every edition; none is lower. Changed code was run against the old code where the test inputs reach it, and read where they do not.
+- Decision owner: user (sweep, merge and push often).

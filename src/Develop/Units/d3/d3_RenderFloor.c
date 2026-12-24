@@ -270,24 +270,33 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 				VEC_SCALE(step_y, scale, d3_FloorAxisY);
 				vertex = chunk->vertices;
 				row_cell = (y0 * side + x0) & mask;
-				for (y = 0; y < ny; y++) {
-					position[0] = base[0];
-					position[1] = base[1];
-					position[2] = base[2];
-					cell = row_cell;
-					for (x = 0; x < nx; x++) {
-						height = (float) heights[cell];
-						VEC_SCALE(a, height, d3_FloorAxisZ);
-						vertex->x = position[0] + a[0];
-						vertex->y = position[1] + a[1];
-						vertex->z = position[2] + a[2];
-						LIGHT_VERTEX(vertex, lights[cell]);
-						VEC_ADD(position, position, step_x);
-						cell = (cell + step) & mask;
-						vertex++;
-					}
-					VEC_ADD(base, base, step_y);
-					row_cell = (row_cell + step * side) & mask;
+				y = 0;
+				if (y < ny) {
+					y = 0;
+					do {
+						position[0] = base[0];
+						position[1] = base[1];
+						position[2] = base[2];
+						cell = row_cell;
+						x = 0;
+						if (x < nx) {
+							do {
+								height = (float) heights[cell];
+								VEC_SCALE(a, height, d3_FloorAxisZ);
+								vertex->x = position[0] + a[0];
+								vertex->y = position[1] + a[1];
+								vertex->z = position[2] + a[2];
+								LIGHT_VERTEX(vertex, lights[cell]);
+								VEC_ADD(position, position, step_x);
+								cell = (cell + step) & mask;
+								vertex++;
+								x++;
+							} while (x < nx);
+						}
+						VEC_ADD(base, base, step_y);
+						row_cell = (row_cell + step * side) & mask;
+						y++;
+					} while (y < ny);
 				}
 				if (step > 0 && changed) {
 					chunk->face_count = 0;

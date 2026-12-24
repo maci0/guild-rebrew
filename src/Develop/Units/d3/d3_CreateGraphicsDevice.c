@@ -122,23 +122,23 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 		}
 	}
 	entry = (int*) (*(int*) (rec + 0x504) + index * 0x10);
-	pos[0] = entry[0];
 	pos[1] = entry[1];
-	pos[3] = entry[3];
 	pos[2] = entry[2];
-	*(int*) PRESENT_BACK_BUFFER_HEIGHT_VA = pos[1];
-	*(int*) &d3d_PresentParams = pos[0];
-	*(int*) PRESENT_BACK_BUFFER_FORMAT_VA = pos[3];
-	*(int*) PRESENT_WINDOWED_VA = windowed;
-	*(int*) PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA = pos[2] != 0;
-	*(int*) PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA = pos[2];
+	pos[0] = entry[0];
+	pos[3] = entry[3];
 	*(int*) PRESENT_BACK_BUFFER_COUNT_VA = triple_buffer + 1;
+	*(int*) PRESENT_BACK_BUFFER_FORMAT_VA = pos[3];
+	*(int*) &d3d_PresentParams = pos[0];
+	*(int*) PRESENT_BACK_BUFFER_HEIGHT_VA = pos[1];
+	*(int*) PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA = pos[2];
+	*(int*) PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA = pos[2] != 0;
 	*(int*) PRESENT_FLAGS_VA = 0;
 	*(int*) PRESENT_INTERVAL_VA = 0;
 	*(int*) PRESENT_REFRESH_RATE_VA = 0;
 	*(int*) PRESENT_DEVICE_WINDOW_VA = hwnd;
 	*(int*) PRESENT_MULTISAMPLE_TYPE_VA = 0;
 	*(int*) PRESENT_SWAP_EFFECT_VA = 1;
+	*(int*) PRESENT_WINDOWED_VA = windowed;
 	ok = *(unsigned int*) (rec + 0x4cc) >= 8 && (*(unsigned int*) (rec + 0x4c8) & 8) &&
 		 (*(unsigned int*) (rec + 0x4c8) & 0x10);
 	*(int*) &d3_Direct3DDevice8 = 0;

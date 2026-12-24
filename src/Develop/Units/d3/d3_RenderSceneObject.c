@@ -170,7 +170,7 @@ char d3_RenderSceneObject(char* object, void* context)
 				if (depth < *(float*) (*(char**) (face + 8) + 8)) {
 					depth = *(float*) (*(char**) (face + 8) + 8);
 				}
-				d3_FloatToInt(g_fc2dc8, d3_InvViewportZFar * 16777216.0f * depth * 3.0f);
+				d3_FloatToInt(g_fc2dc8, (d3_InvViewportZFar * 16777216.0f) * 3.0f * depth);
 				resource = *(char**) (face + 0x14);
 				if (resource) {
 					*(unsigned int*) (resource + 0x54) = d3_CurrentTick;

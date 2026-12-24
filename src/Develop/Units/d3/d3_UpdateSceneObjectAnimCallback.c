@@ -620,10 +620,11 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				fs->vec[2] = f;
 				fs->vec[0] += *(float*) (anim_zustand + 0x20);
 				fs->vec[1] += *(float*) (anim_zustand + 0x24);
-				fs->vec[2] = (*(float*) (anim_zustand + 0x28)) + fs->vec[2];
+				fs->vec[2] += *(float*) (anim_zustand + 0x28);
 				d3_SetObjectRotation(o, fs->vec);
 			}
 		}
+		flags = *(unsigned char*) (anim_zustand + 0x2d);
 	}
 	else {
 		fs->vec[0] = *(float*) (KEY_AT(4) + 4) * fs->f18;
@@ -635,7 +636,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 		if (CompareVector3WithinTolerance(fs->vec, (float*) d3_ZeroVec4, 0.0f) == 0) {
 			fs->vec[0] += *(float*) (anim_zustand + 0x14);
 			fs->vec[1] += *(float*) (anim_zustand + 0x18);
-			fs->vec[2] += *(float*) (anim_zustand + 0x1c);
+			fs->vec[2] = fs->vec[2] + *(float*) (anim_zustand + 0x1c);
 			d3_SetNodePosition(o, fs->vec);
 		}
 		if (*(int*) (o + 0x218) < 5) {
@@ -650,9 +651,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			fs->vec[2] += *(float*) (anim_zustand + 0x28);
 			d3_SetObjectRotation(o, fs->vec);
 		}
-	}
 
-	flags = *(unsigned char*) (anim_zustand + 0x2d);
+		flags = *(unsigned char*) (anim_zustand + 0x2d);
+	}
 	fs->sb = 0;
 	if ((flags & 4) && (flags & 0x10) && !(flags & 1) && !(*(unsigned char*) (anim_zustand + 0x34) & 0x20)) {
 		cur = *(int*) (anim_zustand);
@@ -700,10 +701,10 @@ adv2:
 		}
 		if (flags & 1) {
 			*(int*) (anim_zustand + 0xc) = -*(int*) (anim_zustand + 0xc);
-			*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
 			flags &= ~2;
-			*(unsigned char*) (anim_zustand + 0x2d) = flags;
+			*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
 			*(int*) (anim_zustand + 4) = 0;
+			*(unsigned char*) (anim_zustand + 0x2d) = flags;
 			goto dec2c;
 		}
 		prev = cnt2 - 1;
@@ -836,7 +837,7 @@ place2:
 		d3_SetObjectRotation(o, fs->vec);
 		if (*(unsigned char*) (anim_zustand + 0x2d) & 8) {
 			*(unsigned char*) (anim_zustand + 0x34) &= ~2;
-			*(unsigned char*) (anim_zustand + 0x2d) |= 0x20;
+			*(unsigned short*) (anim_zustand + 0x2c) |= 0x2000;
 			return 1;
 		}
 		d3_FreeObjectAnimation(o);

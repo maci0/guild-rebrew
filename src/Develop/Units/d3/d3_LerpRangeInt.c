@@ -90,7 +90,7 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 				used = 0x100 - *(unsigned int*) palPtr;
 				src = colors;
 				c = colorCount;
-				while (1) {
+				do {
 					if (used > 0) {
 						rgb = palPtr - 0x2ff;
 						j = used;
@@ -106,10 +106,7 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 						}
 					}
 					src += 3;
-					if (--c == 0) {
-						break;
-					}
-				}
+				} while (--c != 0);
 			}
 			palCount = d3_PaletteCount;
 			if (colorCount - (unsigned int) matches <= *(unsigned int*) palPtr) {
@@ -133,13 +130,9 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 		}
 		(d3_PaletteCount)++;
 	}
-	src = colors + 1;
-	c = 0;
-	while (c < colorCount) {
-		cr = src[1];
-		remap[c] = d3_AddPaletteColor(src[-1], src[0], cr, entry);
-		src += 3;
-		c++;
+	for (c = 0; c < colorCount; c++) {
+		src = colors + 1 + c * 3;
+		remap[c] = d3_AddPaletteColor(src[-1], src[0], src[1], entry);
 	}
 	return entry[0];
 }

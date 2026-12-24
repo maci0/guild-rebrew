@@ -80,7 +80,8 @@ long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, u
 /* ADDRESS: GOLDDETL 0x00469ce0 */
 char* d2_BuildShapeBank(char* list)
 {
-	int hdr[0x17];
+	int size;
+	int n;
 	int sizes[0x20];
 	char path[0x108];
 	char* bank;
@@ -91,7 +92,7 @@ char* d2_BuildShapeBank(char* list)
 	int i;
 	int j;
 	int k;
-	int n;
+	int hdr[0x17];
 	int split;
 	int sheets;
 	int packed;
@@ -119,9 +120,10 @@ char* d2_BuildShapeBank(char* list)
 	((D2_SHAPE_BANK*) bank)->count = 0;
 	((D2_SHAPE_BANK*) bank)->width = ((D2_SHAPE_LIST*) list)->width;
 	((D2_SHAPE_BANK*) bank)->height = ((D2_SHAPE_LIST*) list)->height;
-	((D2_SHAPE_BANK*) bank)->f_14 = ((D2_SHAPE_LIST*) list)->f_42;
+	size = ((D2_SHAPE_LIST*) list)->count << 2;
 	((D2_SHAPE_BANK*) bank)->f_16 = ((D2_SHAPE_LIST*) list)->f_43;
-	((D2_SHAPE_BANK*) bank)->shapes = (int) m_alloc(((D2_SHAPE_LIST*) list)->count << 2, "plyshpshapes");
+	((D2_SHAPE_BANK*) bank)->f_14 = ((D2_SHAPE_LIST*) list)->f_42;
+	((D2_SHAPE_BANK*) bank)->shapes = (int) m_alloc(size, "plyshpshapes");
 	if (((D2_SHAPE_BANK*) bank)->kind == 2) {
 		((D2_SHAPE_BANK*) bank)->use_dxt5 = 0;
 	}
@@ -174,8 +176,8 @@ char* d2_BuildShapeBank(char* list)
 			}
 			cols = ((float) ((D2_SHAPE_DIMS*) shape)->f_6 / (float) sz + 0.99f);
 			rows = ((float) ((D2_SHAPE_DIMS*) shape)->f_a / (float) sz + 0.99f);
-			cells = rows * cols;
 			sourceCols = cols;
+			cells = rows * cols;
 			for (k = 0; k < cells; k++) {
 				sizes[k] = sz;
 			}

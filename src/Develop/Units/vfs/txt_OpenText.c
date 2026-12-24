@@ -39,6 +39,7 @@ char* strncat(char* dst, char* src, int n);
 /* ADDRESS: GOLDDETL 0x00425eb0 */
 int txt_OpenText(char* definitionPath, char* writeHeader)
 {
+	int name_laenge;
 	int zeilen_pos;
 	int spalten_pos;
 	int label_count;
@@ -316,7 +317,8 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 						ende_pos++;
 					}
 					memset(txt_LabelNames[label_count], 0, 0x50);
-					strncpy(txt_LabelNames[label_count], line + zeilen_pos, ende_pos - zeilen_pos);
+					name_laenge = ende_pos - zeilen_pos;
+					strncpy(txt_LabelNames[label_count], line + zeilen_pos, name_laenge);
 					for (k = 0; k < 8; k++) {
 						if (spalten_pos <= indentation_limits[k]) {
 							txt_LabelDepths[label_count] = k;
