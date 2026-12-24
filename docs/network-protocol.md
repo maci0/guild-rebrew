@@ -443,7 +443,7 @@ opcode length and use the sender or handler for variant-specific meanings.
 | `14` | Clear storage slot record. | [Layout](../src/Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h) |
 | `24`, `25` | Link or clear evidence records. | [Clear layout](../src/Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h), [link layout](../src/Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h) |
 | `31` | Cancel character actions record. | [Layout](../src/Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h) |
-| `32` | Character position update. See the writer for the position data and build-specific length above. | [Writer](../src/Develop/DieGildeAddOn/command/cm_SendSetCharacterPosition.c) |
+| `32` | Character position update. See the writer for the position data and build-specific length above. | [Writer](../src/Develop/DieGildeAddOn/command/command.c) |
 | `38`, `39` | Assign building owner or residence. | [Owner layout](../src/Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h), [residence layout](../src/Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h) |
 | `3c`, `3d` | Update crime state or employ a worker. | [Crime layout](../src/Develop/DieGildeAddOn/command/cm_ex_update_straftat_state_cmd.h), [employment layout](../src/Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h) |
 | `40`, `43` | Market slot delta or residence decoration update. | [Market layout](../src/Develop/DieGildeAddOn/command/cm_market_slot_delta.h), [decoration layout](../src/Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h) |

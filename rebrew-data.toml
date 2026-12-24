@@ -6264,14 +6264,15 @@ built_va = "0x696cb8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068ae64"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestChrMoveToUniverse.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "str_cm_RequestChrMoveToUniverse_dummyname"
 kind = "GLOBAL"
 type = "char[56]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T05:55:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:24:10+00:00"
 size = 56
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestChrMoveToUniverse.c"
 
 ["GOLDTL.0x0068ae64".verification]
 status = "DISPLACED"
