@@ -16,9 +16,9 @@ void d3_UpdateObjectLighting(char*);
 /* clang-format off */
 #include <stdio.h>
 #include <string.h>
-#include "../ch_motion.h"
+#include "ch_motion.h"
 
-#include "../../../Units/d3/d3_object.h"
+#include "../../Units/d3/d3_object.h"
 /* clang-format on */
 
 int d3_GetContextIndex(void*);
@@ -36,12 +36,11 @@ char* d3sm_GetObjectSuperMap(char*);
 #include "Develop/Units/d3/client_scene_transform.h"
 /* clang-format on */
 void d3_SetObjectRotation(char*, float*);
-char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 /* clang-format off */
-#include "../../../Units/d3/d3_animation.h"
+#include "../../Units/d3/d3_animation.h"
 
-#include "../../../Units/d3/d3_camera.h"
+#include "../../Units/d3/d3_camera.h"
 /* clang-format on */
 
 char d3_SetObjectVisible(char*, char);
@@ -54,7 +53,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 
 /* clang-format off */
 #include <stdarg.h>
-#include "../ch_queue.h"
+#include "ch_queue.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 /* clang-format on */
@@ -75,7 +74,7 @@ int ch_MoveCharacter2Universe(char* obj, void* universe)
 
 	if (obj != 0 && *(void**) (obj + 0x88) != 0 && universe != 0 &&
 		d3_MoveObjectToScene(*(void**) (obj + 0x34), *(void**) (obj + 0x88), universe)) {
-		d3_SetObjectPosition(*(void**) (obj + 0x34), d3_ZeroVec4);
+		d3_SetObjectPosition(*(void**) (obj + 0x34), (int*) d3_ZeroVec4);
 		if (*(void***) (obj + 0x124) != 0) {
 			d3_MoveObjectToScene(**(void***) (obj + 0x124), *(void**) (obj + 0x88), universe);
 		}

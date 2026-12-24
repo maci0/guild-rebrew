@@ -7,8 +7,8 @@ void d3_SetNodePosition(char*, int*);
 #ifdef REBREW_GOLD
 void d3_UpdateObjectLighting(char*);
 #endif
-#include "../../../Units/d3/d3_object.h"
-#include "../ch_motion.h"
+#include "../../Units/d3/d3_object.h"
+#include "ch_motion.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -25,10 +25,9 @@ void evt_LogScriptError(char*, int, const char*);
 char* d3sm_GetObjectSuperMap(char*);
 #include "Develop/Units/d3/client_scene_transform.h"
 void d3_SetObjectRotation(char*, float*);
-char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
-#include "../../../Units/d3/d3_animation.h"
-#include "../../../Units/d3/d3_camera.h"
+#include "../../Units/d3/d3_animation.h"
+#include "../../Units/d3/d3_camera.h"
 
 char d3_SetObjectVisible(char*, char);
 
@@ -39,9 +38,9 @@ D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateSubTreeFlags(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);
 
-#include "../ch_queue.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "ch_queue.h"
 
 #ifdef REBREW_GOLD
 #define ch_UNIVERSE_STRIDE 0x3e0

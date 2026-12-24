@@ -1,6 +1,6 @@
-#include "../command_internal.h"
 #include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "command_internal.h"
 
 /* Inferred name. Writes found ? 1 : 2 to result[0], clears result[1], [6..9]. */
 

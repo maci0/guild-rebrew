@@ -55,7 +55,7 @@ void gm_AssignBuildingOwner(char*, int, int);
 int gm_GetBuildingTypeCategory(int);
 int gm_CheckStatLevel(int, int);
 int gm_GetOppositeStatIndex(int);
-#include "../spiel.h"
+#include "spiel.h"
 
 void gm_AddObjekt(int, int, int);
 void gm_KillSpieler(int, int);

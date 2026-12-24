@@ -187,10 +187,10 @@ int ls_LoadCharacter(void* stream)
 					if (*(char**) ((char*) u + 0x17c) != 0) {
 						*((char*) u + 0x180) = **(char**) ((char*) u + 0x17c);
 					}
-					ch_UpdateHeldObjectAttachment(u);
+					ch_UpdateHeldObjectAttachment((char*) u);
 				}
 				else if (*(unsigned int**) (rec + 0x12c) != 0) {
-					d3_BindEntitySceneObject(*(char**) (rec + 0x34), u, 1);
+					d3_BindEntitySceneObject(*(char**) (rec + 0x34), (unsigned char*) u, 1);
 					sprintf(*(char**) (rec + 0x34), s_68b0d8, *(unsigned int*) ((char*) u + 2));
 					*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
 					if (*(unsigned short*) u == 0x134) {
@@ -218,7 +218,7 @@ int ls_LoadCharacter(void* stream)
 						SelectTextureSet(found, *(void**) ((char*) found + 0x1cc), tex, 1);
 						ch_AttachTransport(rec, found);
 						((SCENE_OBJECT_VIEW*) found)->SCENE_PICK_MASK = 1;
-						d3_BindEntitySceneObject(found, u, 1);
+						d3_BindEntitySceneObject((char*) found, (unsigned char*) u, 1);
 					}
 				}
 				if ((*(unsigned char*) (rec + 0x8c) & 0x20) != 0) {
