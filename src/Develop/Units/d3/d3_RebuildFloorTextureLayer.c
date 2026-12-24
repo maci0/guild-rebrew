@@ -75,6 +75,43 @@ void d3_ReloadFloorTextureMipmaps(char* floor)
 char* vfs_BuildDirPath(void* directory, void* root, char* path);
 void d3_InitializeFloorGrid(char* floor);
 
+/* the floor's x, z and y axes from +0xa0, four floats each */
+#define FLOOR_AXES(floor) ((float (*)[4]) & (floor)->horizontalCellSize)
+
+__inline static void CopyBytes(char* dst, char* src, int n)
+{
+#ifdef NOASM
+	while (n-- > 0) {
+		*dst++ = *src++;
+	}
+#else
+	/* Block copy: copy n bytes from src to dst: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+	 * edi. Asm because the original likely used an inline asm copy macro, and
+	 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, dst         ; edi = destination
+		mov esi, src         ; esi = source
+		mov ebx, n           ; ebx = byte count
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L1         ; too short for the aligned path: do it all bytewise
+		rep movsb            ; copy one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep movsd            ; copy four bytes at a time
+	L1:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep movsb            ; copy one byte at a time
+	}
+	/* clang-format on */
+#endif
+}
+
 /* Inferred: construct a Gold floor patch from supplied maps or bitmap paths. */
 /* ADDRESS: GOLD 0x00442390 */
 /* ADDRESS: GOLDDE 0x00442390 */
@@ -82,397 +119,174 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 {
 	int width;
 	int height;
-	char* dst;
-	char* name;
-	int count;
-	char* texture_basename_or_layer_cursor;
-	int* floor_patch;
-	char* raw;
+	int i;
+	int value;
+	int minValue;
+	int maxValue;
+	float size;
+	D3_FLOOR_GOLD* floor;
+	char (*textureNames)[64];
 	char path[256];
 	char msg[256];
 	char prefix[256];
-	int minv;
-	int maxv;
-	int value;
 
-	floor_patch = m_alloc(0x1c78, "d3_fl:Floor");
-	raw = (char*) floor_patch;
-	strcpy(raw + 0x19e4, (char*) floorSpec->height_map_basename);
-	texture_basename_or_layer_cursor = (char*) floorSpec->texture_map_basename;
-	strcpy(raw + 0x1a24, texture_basename_or_layer_cursor);
-	*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags =
-		(*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags ^ d3_FloorRenderModeFlags) & 0xf ^
-		*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags;
+	floor = (D3_FLOOR_GOLD*) m_alloc(sizeof(D3_FLOOR_GOLD), "d3_fl:Floor");
+	strcpy((char*) floor->pad_19e4, (char*) floorSpec->height_map_basename);
+	strcpy(&floor->f_1a24, (char*) floorSpec->texture_map_basename);
+	floor->chunkRenderModeFlags =
+		(floor->chunkRenderModeFlags ^ d3_FloorRenderModeFlags) & 0xf ^ floor->chunkRenderModeFlags;
+
 	if (floorSpec->height_map_data && floorSpec->grid_size > 0) {
-		*floor_patch = floorSpec->grid_size;
-		dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Height");
-		floor_patch[4] = (int) dst;
-		name = (char*) floorSpec->height_map_data;
-		count = *floor_patch * *floor_patch;
-		{
-			int n;
-			char* src;
-			char* dst2;
-			n = (int) count;
-			src = (char*) name;
-			dst2 = (char*) dst;
-#ifdef NOASM
-			{
-				char* copy_dst_ = (char*) dst2;
-				const char* copy_src_ = (const char*) src;
-				int copy_len_ = (int) n;
-
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
-				}
-			}
-#else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
-			/* clang-format off */
-			__asm {
-				mov edi, dst2        ; edi = destination
-				mov esi, src         ; esi = source
-				mov ebx, n           ; ebx = byte count
-				lea ecx, [edi+edi*2] ; ecx = 3 * destination
-				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-				sub ebx, ecx         ; bytes left after the head
-				jle short L1         ; too short for the aligned path: do it all bytewise
-				rep movsb            ; copy one byte at a time
-				mov ecx, ebx         ; ecx = bytes after the head
-				and ebx, 3           ; ebx = tail bytes
-				shr ecx, 2           ; ecx = whole dwords
-				rep movsd            ; copy four bytes at a time
-			L1:
-				add ecx, ebx         ; ecx = remaining bytes
-				rep movsb            ; copy one byte at a time
-			}
-			/* clang-format on */
-#endif
-		}
+		floor->heightGridSide.s32 = floorSpec->grid_size;
+		floor->heightMap.up =
+			(unsigned char*) m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Height");
+		CopyBytes(
+			(char*) floor->heightMap.up,
+			(char*) floorSpec->height_map_data,
+			floor->heightGridSide.s32 * floor->heightGridSide.s32
+		);
 	}
 	else {
 		vfs_BuildDirPath(d3_ObjectBasePathDir, vfs_RootDir, path);
 		strcat(path, "boden/");
-		{
-			int j = 0;
-			do {
-				prefix[j] = path[j];
-			} while (path[j++]);
-		}
+		i = 0;
+		do {
+			prefix[i] = path[i];
+		} while (path[i++]);
 		strcat(path, (char*) floorSpec->height_map_basename);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
-			*floor_patch = width;
-			dst = (char*) m_alloc(width * width, "d3_fl:Height");
-			floor_patch[4] = (int) dst;
-			vfs_LoadBmpBuffer(path, dst, 0, 5);
+			floor->heightGridSide.s32 = width;
+			floor->heightMap.up = (unsigned char*) m_alloc(width * width, "d3_fl:Height");
+			vfs_LoadBmpBuffer(path, (char*) floor->heightMap.up, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open HeightMap-File %s or HeightMap has wrong size!!!", path);
 		}
 	}
-	floor_patch[2] = (*floor_patch * *floor_patch - 1) | (*floor_patch - 1);
-	floor_patch[3] = *floor_patch - 1;
+	*(int*) floor->pad_8 =
+		(floor->heightGridSide.s32 * floor->heightGridSide.s32 - 1) | (floor->heightGridSide.s32 - 1);
+	floor->gridWrapMask = floor->heightGridSide.s32 - 1;
+
 	if (floorSpec->water_record_count.s32 > 0 && floorSpec->water_records) {
 		if (floorSpec->water_height_map_data && floorSpec->grid_size > 0) {
-			dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
-			floor_patch[6] = (int) dst;
-			name = (char*) floorSpec->water_height_map_data;
-			count = *floor_patch * *floor_patch;
-			{
-				int n;
-				char* src;
-				char* dst2;
-				n = (int) count;
-				src = (char*) name;
-				dst2 = (char*) dst;
-#ifdef NOASM
-				{
-					char* copy_dst_ = (char*) dst2;
-					const char* copy_src_ = (const char*) src;
-					int copy_len_ = (int) n;
-
-					while (copy_len_-- > 0) {
-						*copy_dst_++ = *copy_src_++;
-					}
-				}
-#else
-				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-				 * destination boundary, then dwords, then the tail. Inputs: edi
-				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-				 * edi. Asm because the original likely used an inline asm copy macro, and
-				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
-				/* clang-format off */
-				__asm {
-					mov edi, dst2        ; edi = destination
-					mov esi, src         ; esi = source
-					mov ebx, n           ; ebx = byte count
-					lea ecx, [edi+edi*2] ; ecx = 3 * destination
-					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-					sub ebx, ecx         ; bytes left after the head
-					jle short L2         ; too short for the aligned path: do it all bytewise
-					rep movsb            ; copy one byte at a time
-					mov ecx, ebx         ; ecx = bytes after the head
-					and ebx, 3           ; ebx = tail bytes
-					shr ecx, 2           ; ecx = whole dwords
-					rep movsd            ; copy four bytes at a time
-				L2:
-					add ecx, ebx         ; ecx = remaining bytes
-					rep movsb            ; copy one byte at a time
-				}
-				/* clang-format on */
-#endif
-			}
+			floor->waterHeightMap.up =
+				(unsigned char*) m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(height)");
+			CopyBytes(
+				(char*) floor->waterHeightMap.up,
+				(char*) floorSpec->water_height_map_data,
+				floor->heightGridSide.s32 * floor->heightGridSide.s32
+			);
 		}
 		else {
-			{
-				int j = 0;
-				do {
-					path[j] = prefix[j];
-				} while (prefix[j++]);
-			}
+			i = 0;
+			do {
+				path[i] = prefix[i];
+			} while (prefix[i++]);
 			strcat(path, (char*) floorSpec->height_map_basename);
 			strcat(path, "_w.bmp");
-			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
-				dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
-				floor_patch[6] = (int) dst;
-				vfs_LoadBmpBuffer(path, dst, 0, 5);
+			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
+				floor->waterHeightMap.up = (unsigned char*)
+					m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(height)");
+				vfs_LoadBmpBuffer(path, (char*) floor->waterHeightMap.up, 0, 5);
 			}
 			else {
 				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
 			}
 		}
-		((D3_FLOOR_GOLD*) raw)->waterRegionCount = floorSpec->water_record_count.u8;
-		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
-		dst = (char*) m_alloc(count, "d3_fl:Water(regions)");
-		floor_patch[0x678] = (int) dst;
-		name = (char*) floorSpec->water_records;
-		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
-		{
-			int n;
-			char* src;
-			char* dst2;
-			n = (int) count;
-			src = (char*) name;
-			dst2 = (char*) dst;
-#ifdef NOASM
-			{
-				char* copy_dst_ = (char*) dst2;
-				const char* copy_src_ = (const char*) src;
-				int copy_len_ = (int) n;
-
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
-				}
-			}
-#else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
-			/* clang-format off */
-			__asm {
-				mov edi, dst2        ; edi = destination
-				mov esi, src         ; esi = source
-				mov ebx, n           ; ebx = byte count
-				lea ecx, [edi+edi*2] ; ecx = 3 * destination
-				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-				sub ebx, ecx         ; bytes left after the head
-				jle short L3         ; too short for the aligned path: do it all bytewise
-				rep movsb            ; copy one byte at a time
-				mov ecx, ebx         ; ecx = bytes after the head
-				and ebx, 3           ; ebx = tail bytes
-				shr ecx, 2           ; ecx = whole dwords
-				rep movsd            ; copy four bytes at a time
-			L3:
-				add ecx, ebx         ; ecx = remaining bytes
-				rep movsb            ; copy one byte at a time
-			}
-			/* clang-format on */
-#endif
-		}
+		floor->waterRegionCount = floorSpec->water_record_count.u8;
+		floor->waterRegions.p =
+			(char*) m_alloc(floor->waterRegionCount * sizeof(D3_FLOOR_MATERIAL), "d3_fl:Water(regions)");
+		CopyBytes(
+			floor->waterRegions.p,
+			(char*) floorSpec->water_records,
+			floor->waterRegionCount * sizeof(D3_FLOOR_MATERIAL)
+		);
 	}
-	if (floorSpec->texture_map_data && floorSpec->grid_size > 0) {
-		dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
-		floor_patch[5] = (int) dst;
-		name = (char*) floorSpec->texture_map_data;
-		count = *floor_patch * *floor_patch;
-		{
-			int n;
-			char* src;
-			char* dst2;
-			n = (int) count;
-			src = (char*) name;
-			dst2 = (char*) dst;
-#ifdef NOASM
-			{
-				char* copy_dst_ = (char*) dst2;
-				const char* copy_src_ = (const char*) src;
-				int copy_len_ = (int) n;
 
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
-				}
-			}
-#else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
-			/* clang-format off */
-			__asm {
-				mov edi, dst2        ; edi = destination
-				mov esi, src         ; esi = source
-				mov ebx, n           ; ebx = byte count
-				lea ecx, [edi+edi*2] ; ecx = 3 * destination
-				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-				sub ebx, ecx         ; bytes left after the head
-				jle short L4         ; too short for the aligned path: do it all bytewise
-				rep movsb            ; copy one byte at a time
-				mov ecx, ebx         ; ecx = bytes after the head
-				and ebx, 3           ; ebx = tail bytes
-				shr ecx, 2           ; ecx = whole dwords
-				rep movsd            ; copy four bytes at a time
-			L4:
-				add ecx, ebx         ; ecx = remaining bytes
-				rep movsb            ; copy one byte at a time
-			}
-			/* clang-format on */
-#endif
-		}
+	if (floorSpec->texture_map_data && floorSpec->grid_size > 0) {
+		floor->textureMap =
+			(unsigned char*) m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Texture");
+		CopyBytes(
+			(char*) floor->textureMap,
+			(char*) floorSpec->texture_map_data,
+			floor->heightGridSide.s32 * floor->heightGridSide.s32
+		);
 	}
 	else {
-		{
-			int j = 0;
-			do {
-				path[j] = prefix[j];
-			} while (prefix[j++]);
-		}
-		strcat(path, texture_basename_or_layer_cursor);
+		i = 0;
+		do {
+			path[i] = prefix[i];
+		} while (prefix[i++]);
+		strcat(path, (char*) floorSpec->texture_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
-			dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
-			floor_patch[5] = (int) dst;
-			vfs_LoadBmpBuffer(path, dst, 0, 5);
+		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == floor->heightGridSide.s32) {
+			floor->textureMap =
+				(unsigned char*) m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Texture");
+			vfs_LoadBmpBuffer(path, (char*) floor->textureMap, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open Texture-Information-File %s or Texture-Information has wrong size!!!", path);
 		}
 	}
 
-	width = 0;
-	if (floorSpec->light_offset_data != width && floorSpec->grid_size > width) {
-		dst = (char*) m_alloc(*floor_patch * *floor_patch * 4, "d3_fl:LightOffset");
-		floor_patch[8] = (int) dst;
-		name = (char*) floorSpec->light_offset_data;
-		count = *floor_patch * *floor_patch * 4;
-		{
-			int n;
-			char* src;
-			char* dst2;
-			n = (int) count;
-			src = (char*) name;
-			dst2 = (char*) dst;
-#ifdef NOASM
-			{
-				char* copy_dst_ = (char*) dst2;
-				const char* copy_src_ = (const char*) src;
-				int copy_len_ = (int) n;
-
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
-				}
-			}
-#else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-			 * destination boundary, then dwords, then the tail. Inputs: edi
-			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-			 * edi. Asm because the original likely used an inline asm copy macro, and
-			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
-			/* clang-format off */
-			__asm {
-				mov edi, dst2        ; edi = destination
-				mov esi, src         ; esi = source
-				mov ebx, n           ; ebx = byte count
-				lea ecx, [edi+edi*2] ; ecx = 3 * destination
-				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-				sub ebx, ecx         ; bytes left after the head
-				jle short L5         ; too short for the aligned path: do it all bytewise
-				rep movsb            ; copy one byte at a time
-				mov ecx, ebx         ; ecx = bytes after the head
-				and ebx, 3           ; ebx = tail bytes
-				shr ecx, 2           ; ecx = whole dwords
-				rep movsd            ; copy four bytes at a time
-			L5:
-				add ecx, ebx         ; ecx = remaining bytes
-				rep movsb            ; copy one byte at a time
-			}
-			/* clang-format on */
-#endif
-		}
+	if (floorSpec->light_offset_data && floorSpec->grid_size > 0) {
+		floor->lightOffsets.vp =
+			m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32 * 4, "d3_fl:LightOffset");
+		CopyBytes(
+			(char*) floor->lightOffsets.vp,
+			(char*) floorSpec->light_offset_data,
+			floor->heightGridSide.s32 * floor->heightGridSide.s32 * 4
+		);
 	}
-	if (floor_patch[5] == width || floor_patch[4] == width) {
-		d3_DestroyFloor((char*) floor_patch);
+
+	if (!floor->textureMap || !floor->heightMap.up) {
+		d3_DestroyFloor((char*) floor);
 		return 0;
 	}
-	*(float*) (raw + 0x90) = (float) (-*floor_patch) * floorSpec->horizontal_cell_size * 0.5f;
-	floor_patch[1] = *floor_patch / 8;
-	*(float*) (raw + 0x94) = floorSpec->height_unit_scale * (-64.0f);
-	*(float*) (raw + 0x98) = (float) *floor_patch * floorSpec->horizontal_cell_size * 0.5f;
-	((D3_FLOOR_GOLD*) raw)->horizontalCellSize.f32 = floorSpec->horizontal_cell_size;
-	*(int*) (raw + 0xa8) = width;
-	*(int*) (raw + 0xb0) = width;
-	*(int*) (raw + 0xa4) = width;
-	((D3_FLOOR_GOLD*) raw)->negativeCellStep = -floorSpec->horizontal_cell_size;
-	*(int*) (raw + 0xc0) = width;
-	*(int*) (raw + 0xb4) = width;
-	((D3_FLOOR_GOLD*) raw)->renderFlags.u8 &= 0xe1;
-	*(int*) (raw + 0xc8) = width;
-	((D3_FLOOR_GOLD*) raw)->mediumLodDistance = 20.0f;
-	((D3_FLOOR_GOLD*) raw)->coarseLodDistance = 40.0f;
-	((D3_FLOOR_GOLD*) raw)->heightUnitScale.f32 = floorSpec->height_unit_scale;
-	texture_basename_or_layer_cursor = ((D3_FLOOR_GOLD*) raw)->textureNames;
-	name = ((char*) floorSpec) + 0xa4;
-	count = 8;
-	do {
-		*texture_basename_or_layer_cursor = str_empty[0];
-		if (name && *name) {
-			d3_LoadFloorTextureMipmaps((char*) floor_patch, name, -1);
+
+	floor->origin[0] = (float) -floor->heightGridSide.s32 * floorSpec->horizontal_cell_size * 0.5f;
+	floor->origin[1] = floorSpec->height_unit_scale * -64.0f;
+	floor->origin[2] = (float) floor->heightGridSide.s32 * floorSpec->horizontal_cell_size * 0.5f;
+	size = floorSpec->horizontal_cell_size;
+	FLOOR_AXES(floor)[0][0] = size;
+	FLOOR_AXES(floor)[0][1] = 0.0f;
+	FLOOR_AXES(floor)[0][2] = 0.0f;
+	FLOOR_AXES(floor)[1][0] = 0.0f;
+	FLOOR_AXES(floor)[1][1] = 0.0f;
+	size = -floorSpec->horizontal_cell_size;
+	FLOOR_AXES(floor)[1][2] = size;
+	FLOOR_AXES(floor)[2][0] = 0.0f;
+	size = floorSpec->height_unit_scale;
+	FLOOR_AXES(floor)[2][1] = size;
+	FLOOR_AXES(floor)[2][2] = 0.0f;
+	floor->floorCellSpan.s32 = floor->heightGridSide.s32 / 8;
+	floor->mediumLodDistance = 20.0f;
+	floor->coarseLodDistance = 40.0f;
+	floor->renderFlags.u8 &= 0xe1;
+
+	/* eight texture names follow the spec record */
+	textureNames = (char (*)[64])(floorSpec + 1);
+	for (i = 0; i < 8; i++) {
+		floor->textureNames[i * 64] = str_empty[0];
+		if (textureNames[i] && *textureNames[i]) {
+			d3_LoadFloorTextureMipmaps((char*) floor, textureNames[i], -1);
 		}
-		texture_basename_or_layer_cursor += 0x40;
-		name += 0x40;
-	} while (--count);
-	count = *floor_patch * *floor_patch;
-	width = 0;
-	minv = 0xff;
-	maxv = 0;
-	if (count > 0) {
-		do {
-			value = *(unsigned char*) (floor_patch[5] + width);
-			if (maxv <= value) {
-				maxv = value;
-			}
-			if (minv >= value) {
-				minv = value;
-			}
-			width++;
-		} while (width < count);
 	}
-	value = 0;
-	if (count > 0) {
-		do {
-			*(char*) (floor_patch[5] + value) = *(char*) (floor_patch[5] + value) - (char) minv;
-			value++;
-		} while (value < *floor_patch * *floor_patch);
+
+	/* the texture indices start at 0 */
+	minValue = 255;
+	maxValue = 0;
+	for (i = 0; i < floor->heightGridSide.s32 * floor->heightGridSide.s32; i++) {
+		value = floor->textureMap[i];
+		maxValue = maxValue > value ? maxValue : value;
+		minValue = minValue < value ? minValue : value;
 	}
-	d3_InitializeFloorGrid((char*) floor_patch);
-	return floor_patch;
+	for (i = 0; i < floor->heightGridSide.s32 * floor->heightGridSide.s32; i++) {
+		floor->textureMap[i] -= minValue;
+	}
+	d3_InitializeFloorGrid((char*) floor);
+	return (int*) floor;
 }
 
 float d3_FloorOrigin[4];
