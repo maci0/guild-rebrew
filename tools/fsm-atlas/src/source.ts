@@ -223,11 +223,15 @@ function statements(text: string): string[] {
 }
 
 const RANK: Record<Definition["kind"], number> = { function: 0, variable: 1, macro: 2, type: 3, declaration: 4 };
+const rank = (id: string): number => MODULES.findIndex((m) => id.startsWith(`${m} `));
 const first = (d: Definition): number => MODULES.findIndex((m) => d.modules.includes(m));
 
 /** All definitions under `src/` with the function rows bound to them. */
 export class Sources {
   readonly rows = new Map<string, FunctionRow>();
+  // Name of each address that holds data.
+  private readonly data = new Map<string, string>();
+  private readonly dataNames = new Map<string, string>();
   private readonly names = new Map<string, Definition[]>();
   private readonly paths = new Map<string, Definition[]>();
   private readonly lines = new Map<string, string[]>();
@@ -235,7 +239,7 @@ export class Sources {
   private readonly fileNames = new Map<string, string | undefined>();
   private readonly distinct = new Map<string, Definition[]>();
 
-  constructor(files: Iterable<[path: string, text: string]>, builds: Builds, rows: Record<string, unknown>) {
+  constructor(files: Iterable<[path: string, text: string]>, builds: Builds, rows: Record<string, unknown>, data: Record<string, unknown> = {}) {
     const functions = new Map<string, Definition[]>();
     for (const [path, text] of files) {
       const found = definitionsOf(path, text, builds);
@@ -260,6 +264,15 @@ export class Sources {
       const modules = this.bound.get(body) ?? new Set();
       this.bound.set(body, modules.add(module));
       if (!body.addresses.includes(address(module, va))) body.addresses.push(address(module, va));
+    }
+    for (const [key, value] of Object.entries(data)) {
+      const [module, va] = key.split(".");
+      const name = (value as { name?: unknown } | null)?.name;
+      if (!va || typeof name !== "string") continue;
+      const id = address(module, va);
+      this.data.set(id, name);
+      const known = this.dataNames.get(name);
+      if (known === undefined || rank(id) < rank(known)) this.dataNames.set(name, id);
     }
     for (const [body, modules] of this.bound) body.modules = body.modules.filter((m) => modules.has(m));
   }
@@ -304,6 +317,16 @@ export class Sources {
     return row && this.bodies(row.name).find((d) => d.addresses.includes(id));
   }
 
+  /** The name an address has today, of a function or of data. */
+  nameAt(id: string): string | undefined {
+    return this.rows.get(id)?.name ?? this.data.get(id);
+  }
+
+  /** The address of a variable or table, in the first program that has it. */
+  dataAddress(name: string): string | undefined {
+    return this.dataNames.get(name);
+  }
+
   /** The definition whose text holds a line of a file. */
   enclosing(path: string, line: number): Definition | undefined {
     const inside = (this.paths.get(path) ?? []).filter((d) => d.kind !== "declaration" && d.start <= line && line <= d.end);
@@ -315,7 +338,7 @@ export class Sources {
   }
 
   has(name: string): boolean {
-    return this.names.has(name);
+    return this.names.has(name) || this.dataNames.has(name);
   }
 
   isFunction(name: string): boolean {
@@ -344,5 +367,5 @@ export function loadSources(root: string): Sources {
     .filter((f) => /\.[ch]$/.test(f))
     .sort()
     .map((f): [string, string] => [`src/${f}`, readFileSync(join(root, "src", f), "utf8")]);
-  return new Sources(files, builds, toml("rebrew-functions.toml"));
+  return new Sources(files, builds, toml("rebrew-functions.toml"), toml("rebrew-data.toml"));
 }
