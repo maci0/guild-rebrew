@@ -112974,13 +112974,14 @@ updated_by = "test"
 ["GOLD.0x0046d3c0"]
 size = 3451
 status = "STUB"
-updated_by = "test"
-updated_at = "2026-12-24T16:14:40+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-24T16:27:28+00:00"
 file = "src/Develop/Units/d2.v1/d2_RenderAllElements.c"
 name = "d2_RenderAllElements"
 symbol = "_d2_RenderAllElements"
 kind = "FUNCTION"
 similarity = 96.142175
+blocker = "Real body at 98 graded similarity; the label counts equal byte positions at equal size. Left: a few register and order differences."
 
 ["GOLD.0x0046d3c0".verification]
 source_hash = "46ed370cf25923d6c3c6c2b301b0105248ad215affe663709cfbf33b554b145d"
@@ -416622,13 +416623,14 @@ measured_at = "2026-12-22T19:59:01+00:00"
 ["GOLDDE.0x0046d3d0"]
 size = 3451
 status = "STUB"
-updated_by = "test"
-updated_at = "2026-12-24T16:16:46+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-24T16:27:34+00:00"
 file = "src/Develop/Units/d2.v1/d2_RenderAllElements.c"
 name = "d2_RenderAllElements"
 kind = "FUNCTION"
 symbol = "_d2_RenderAllElements"
 similarity = 95.543054
+blocker = "Real body at 98 graded similarity; the label counts equal byte positions at equal size. Left: a few register and order differences."
 
 ["GOLDDE.0x0046d3d0".verification]
 source_hash = "46ed370cf25923d6c3c6c2b301b0105248ad215affe663709cfbf33b554b145d"
