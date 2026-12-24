@@ -214,6 +214,7 @@ void d2_ShowPersonalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 	char* zeiger;
 	char* chef;
 	char* meister_person;
+	ENTITY_RECORD* person;
 	WIN* win;
 
 	slot_zahl = 0;
@@ -389,37 +390,39 @@ void d2_ShowPersonalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 				d2_ClearGauge((int*) &meister);
 				handle_b = -1;
 			}
-			meister_person = meister.entity_record;
-			if (d2_DialogButtonAction != -1 && d2_CurrentElementId == meister.selection_element &&
-				meister.selection_element != -1) {
-				for (j = 0; j < 3; j++) {
-					d2_SetForm(fenster[0x8a + j], 2);
-					io_AppendText(str_dollar_C);
-				}
-				handle_c = -1;
-				handle_b = -1;
-				handle_d = -1;
-				auswahl = i;
-				if (meister_person == 0 && meister.row_state != 2) {
-					lohn = (int)
-						gm_GetHireWage((unsigned char*) &ENTITY(gebaeude->slot_index.u16), gebaeude->type.u8, 0, -1);
-					element = meister.window_id;
-					d2_SetForm(element, 2);
-					meister_c = d2_GetWindowListItem(
-						element,
-						2,
-						io_AppendText((char*) 0x1a22, lohn, typ->worker_kind[0] + 0x130)
-					);
-				}
-				else if (meister.row_state == 1) {
-					element = meister.window_id;
-					d2_SetForm(element, 2);
-					io_AppendText(str_dollar_C);
-					meister_b = d2_GetWindowListItem(
-						element,
-						2,
-						io_AppendText((char*) 0x1a21, *(unsigned short*) meister_person)
-					);
+			if (d2_DialogButtonAction != -1) {
+				meister_person = meister.entity_record;
+				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == meister.selection_element &&
+					meister.selection_element != -1) {
+					for (j = 0; j < 3; j++) {
+						d2_SetForm(fenster[0x8a + j], 2);
+						io_AppendText(str_dollar_C);
+					}
+					handle_c = -1;
+					handle_b = -1;
+					handle_d = -1;
+					auswahl = i;
+					if (meister_person == 0 && meister.row_state != 2) {
+						chef = (char*) &ENTITY(gebaeude->slot_index.u16);
+						lohn = (int) gm_GetHireWage((unsigned char*) chef, gebaeude->type.u8, 0, -1);
+						element = meister.window_id;
+						d2_SetForm(element, 2);
+						meister_c = d2_GetWindowListItem(
+							element,
+							2,
+							io_AppendText((char*) 0x1a22, lohn, typ->worker_kind[0] + 0x130)
+						);
+					}
+					else if (meister.row_state == 1) {
+						element = meister.window_id;
+						d2_SetForm(element, 2);
+						io_AppendText(str_dollar_C);
+						meister_b = d2_GetWindowListItem(
+							element,
+							2,
+							io_AppendText((char*) 0x1a21, *(unsigned short*) meister_person)
+						);
+					}
 				}
 			}
 			if (d2_DialogButtonAction != -1 && d2_CurrentElementId == handle_e && slot_zahl != 0 &&
@@ -573,8 +576,9 @@ void d2_ShowPersonalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 					if (belegt >= anzahl) {
 						for (frei = 0; frei < anzahl; frei++) {
 							if (zeilen[frei].entity_record == 0) {
-								zeilen[frei].entity_record = (char*) &ENTITY(slots.workers[k * 12 + slot]);
-								zeilen[frei].role = ENTITY(slots.workers[k * 12 + slot]).role_flags[0];
+								person = &ENTITY(slots.workers[k * 12 + slot]);
+								zeilen[frei].entity_record = (char*) person;
+								zeilen[frei].role = person->role_flags[0];
 								break;
 							}
 						}
@@ -627,12 +631,8 @@ void d2_ShowPersonalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 					auswahl = i;
 					zeiger = zeilen[i].entity_record;
 					if (zeiger == 0) {
-						lohn = (int) gm_GetHireWage(
-							(unsigned char*) &ENTITY(gebaeude->slot_index.u16),
-							gebaeude->type.u8,
-							-1,
-							1
-						);
+						chef = (char*) &ENTITY(gebaeude->slot_index.u16);
+						lohn = (int) gm_GetHireWage((unsigned char*) chef, gebaeude->type.u8, -1, 1);
 						element = zeilen[i].window_id;
 						d2_SetForm(element, 2);
 						handle_c = d2_GetWindowListItem(
