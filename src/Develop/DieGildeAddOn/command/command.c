@@ -1909,6 +1909,8 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/cm_ex_update_straftat_state_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_execute_office_body.h"
 #include "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
@@ -1916,6 +1918,7 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/client_table_names.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -4602,6 +4605,85 @@ int cm_SendUpdateCharacterSubRecord(char* e)
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
 
+/* ADDRESS: GOLD 0x004c5c40 */
+/* ADDRESS: GOLDTL 0x004c67c0 */
+/* ADDRESS: GOLDDETL 0x004b3fc0 */
+/* ADDRESS: GOLDDE 0x004c5c40 */
+int cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x50;
+	*(int*) (buf + 0x10) = slotId;
+	*(int*) (buf + 0x40) = cut_ActiveCutscene != 0 ? *cut_ActiveCutscene : -1;
+	memcpy(buf + 0x14, payload, 0x2c);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5ca0 */
+/* ADDRESS: GOLDTL 0x004c6820 */
+/* ADDRESS: GOLDDETL 0x004b4020 */
+/* ADDRESS: GOLDDE 0x004c5ca0 */
+void cm_SendCutCommand51(int cutscene_id, void* payload)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x51;
+	*(int*) (buf + 0x10) = cutscene_id;
+	*(int*) (buf + 0x40) = cut_ActiveCutscene != 0 ? *cut_ActiveCutscene : -1;
+	memcpy(buf + 0x14, payload, 0x2c);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5d00 */
+/* ADDRESS: GOLDTL 0x004c6880 */
+/* ADDRESS: GOLDDETL 0x004b4080 */
+/* ADDRESS: GOLDDE 0x004c5d00 */
+void cm_RequestReduceLifespan(int entityId, int amount, int flag)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x52;
+	*(int*) (buf + 0x10) = entityId;
+	*(int*) (buf + 0x14) = amount;
+	*(int*) (buf + 0x18) = flag;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+typedef struct CM_ELECTION_TRADE_BODY {
+	int v[5];
+} CM_ELECTION_TRADE_BODY;
+/* ADDRESS: GOLD 0x004c5d40 */
+/* ADDRESS: GOLDTL 0x004c68c0 */
+/* ADDRESS: GOLDDETL 0x004b40c0 */
+/* ADDRESS: GOLDDE 0x004c5d40 */
+void cm_RequestElectionOrTrade(CM_ELECTION_TRADE_BODY* body)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_ELECTION_OR_TRADE;
+	*(CM_ELECTION_TRADE_BODY*) (buf + 0x10) = *body;
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+typedef struct {
+	int code;
+	int entity_id;
+	int unknown_8;
+} CM_JOIN_LEAVE_ELECTION_BODY;
+/* ADDRESS: GOLD 0x004c5d80 */
+/* ADDRESS: GOLDTL 0x004c6900 */
+/* ADDRESS: GOLDDETL 0x004b4100 */
+/* ADDRESS: GOLDDE 0x004c5d80 */
+void cm_RequestJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_BODY* data)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_JOIN_LEAVE_ELECTION;
+	*(CM_JOIN_LEAVE_ELECTION_BODY*) (buf + 0x10) = *data;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
 /* ADDRESS: GOLD 0x004c5dc0 */
 /* ADDRESS: GOLDTL 0x004c6940 */
 /* ADDRESS: GOLDDETL 0x004b4140 */
@@ -4639,6 +4721,178 @@ int cm_SendCutCommand55(void* entity, int kind, void* data)
 		}
 	}
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+typedef struct {
+	int v[0xa];
+} SCHEDULER_STATE_CMD;
+/* ADDRESS: GOLD 0x004c5e80 */
+/* ADDRESS: GOLDTL 0x004c6a00 */
+/* ADDRESS: GOLDDETL 0x004b4200 */
+/* ADDRESS: GOLDDE 0x004c5e80 */
+void cm_SendRandomEventState(SCHEDULER_STATE_CMD* body)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_COND_WRITE2;
+	*(SCHEDULER_STATE_CMD*) (buf + 0x10) = *body;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLDDETL 0x004b4240 */
+/* ADDRESS: GOLDDE 0x004c5ec0 */
+void cm_SendEntityLookup(int entity_id)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x57;
+	*(int*) (buf + 0x10) = entity_id;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* Dispatch 0x58 -> cut_RemoveCutsceneCommand (ledger 1897). */
+#define cmdt_REMOVE_CUTSCENE 0x58
+/* ADDRESS: GOLD 0x004c5ef0 */
+/* ADDRESS: GOLDTL 0x004c6a70 */
+/* ADDRESS: GOLDDETL 0x004b4270 */
+/* ADDRESS: GOLDDE 0x004c5ef0 */
+void cm_RequestRemoveCutscene(int cutsceneId)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_REMOVE_CUTSCENE;
+	*(int*) (buf + 0x10) = cutsceneId;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+typedef struct {
+	int v[0x12];
+} CUTSCENE_READY_BODY;
+/* ADDRESS: GOLD 0x004c5f20 */
+/* ADDRESS: GOLDTL 0x004c6aa0 */
+/* ADDRESS: GOLDDETL 0x004b42a0 */
+/* ADDRESS: GOLDDE 0x004c5f20 */
+void cm_RequestCutsceneReady(CUTSCENE_READY_BODY* body)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_CUTSCENE_READY;
+	*(CUTSCENE_READY_BODY*) (buf + 0x10) = *body;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5f60 */
+/* ADDRESS: GOLDTL 0x004c6ae0 */
+/* ADDRESS: GOLDDETL 0x004b42e0 */
+/* ADDRESS: GOLDDE 0x004c5f60 */
+void cm_RequestModifyHealth(int entityId, int delta)
+{
+	char buf[0x9c];
+	CM_MODIFY_HEALTH_CMD* packet;
+
+	packet = (CM_MODIFY_HEALTH_CMD*) buf;
+	packet->command_id = cmdt_MODIFY_HEALTH;
+	packet->entity_id = entityId;
+	packet->health_delta = delta;
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5fa0 */
+/* ADDRESS: GOLDTL 0x004c6b20 */
+/* ADDRESS: GOLDDETL 0x004b4320 */
+/* ADDRESS: GOLDDE 0x004c5fa0 */
+void cm_SendBlockCharacter(int entityId, int delta, int vacateOffices)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_MODIFY_STAMINA;
+	*(int*) (buf + 0x10) = entityId;
+	*(int*) (buf + 0x14) = delta;
+	*(int*) (buf + 0x18) = vacateOffices;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#pragma pack(push, 1)
+typedef struct {
+	int entity_id;
+	unsigned char first_office_kind;
+	unsigned char second_office_kind;
+	int cost;
+} OFFICE_SWAP_BODY;
+/* SIZE 0xa */
+#pragma pack(pop)
+/* ADDRESS: GOLD 0x004c5fe0 */
+/* ADDRESS: GOLDTL 0x004c6b60 */
+/* ADDRESS: GOLDDETL 0x004b4360 */
+/* ADDRESS: GOLDDE 0x004c5fe0 */
+void cm_SendSwapOfficeOccupants(OFFICE_SWAP_BODY* body)
+{
+	char buf[0x9c];
+	CLIENT_QUEUED_PACKET* pkt;
+
+	pkt = (CLIENT_QUEUED_PACKET*) buf;
+	pkt->type = cmdt_SIM_COMMAND;
+	*(OFFICE_SWAP_BODY*) pkt->data = *body;
+	cm_EnqueueClientPacket(pkt);
+}
+
+/* ADDRESS: GOLDTL 0x004c6ba0 */
+/* ADDRESS: GOLD 0x004c6020 */
+/* ADDRESS: GOLDDETL 0x004b43a0 */
+/* ADDRESS: GOLDDE 0x004c6020 */
+void cm_RequestModifyEntityLevel(int entityId, int index, int delta)
+{
+	char buf[0x9c];
+	CM_MODIFY_ENTITY_LEVEL_CMD* packet;
+
+	packet = (CM_MODIFY_ENTITY_LEVEL_CMD*) buf;
+	packet->command_id = cmdt_MODIFY_STAT;
+	packet->entity_id = entityId;
+	packet->stat_index = index;
+	packet->stat_delta = delta;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#pragma intrinsic(memcpy, memset)
+/* ADDRESS: GOLD 0x004c6060 */
+/* ADDRESS: GOLDTL 0x004c6be0 */
+/* ADDRESS: GOLDDETL 0x004b43e0 */
+/* ADDRESS: GOLDDE 0x004c6060 */
+void cm_RequestAllocWarEvent(BUILDING_RECORD* entity, char* src)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_ALLOC_WAR_EVENT;
+	*(int*) (buf + 0x14) = entity->entity_id.s32;
+	memcpy(buf + 0x18, src, 0x1c);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+#pragma intrinsic(memcpy, memset)
+/* ADDRESS: GOLD 0x004c60b0 */
+/* ADDRESS: GOLDDETL 0x004b4430 */
+/* ADDRESS: GOLDDE 0x004c60b0 */
+void gv_EnqueueSlotCommand(char* data)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x60;
+	memcpy(buf + 0x10, data, 0x1f);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#pragma intrinsic(memcpy, memset)
+/* ADDRESS: GOLD 0x004c60f0 */
+/* ADDRESS: GOLDTL 0x004c6c70 */
+/* ADDRESS: GOLDDETL 0x004b4470 */
+/* ADDRESS: GOLDDE 0x004c60f0 */
+void cm_RequestMoveSlot(char* source)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_MOVE_SLOT;
+	memcpy(buf + 0x10, source, 0x19);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
 
 /* ADDRESS: GOLD 0x004c61b0 */
