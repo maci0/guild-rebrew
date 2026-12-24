@@ -242221,13 +242221,14 @@ measured_at = "2026-12-24T07:45:53+00:00"
 ["GOLD.0x00501580"]
 size = 1486
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:46:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AllocGebaeude"
 symbol = "_gm_AllocGebaeude"
 kind = "FUNCTION"
 similarity = 92.209178
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
 
 ["GOLD.0x00501580".verification]
 source_hash = "2b43a7e7cedaec295bbaa1a6d5c0f94b48473f83df2ae0e8009d16be83209269"
@@ -243309,12 +243310,13 @@ kind = "FUNCTION"
 size = 465
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_BuyBuilding"
 kind = "FUNCTION"
 name = "gm_BuyBuilding"
 similarity = 95.424836
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
 
 ["GOLD.0x00502fd0".verification]
 source_hash = "e93b409eb95e103c0aebdcf73bf603319e943d1f026146e6ccce0c7897aa8957"
@@ -243441,12 +243443,13 @@ kind = "FUNCTION"
 size = 35
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RemoveObjectWrapper.c"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RemoveObjectWrapper"
 kind = "FUNCTION"
 name = "gm_RemoveObjectWrapper"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveObjectWrapper.c"
 
 ["GOLD.0x00503480".verification]
 source_hash = "4ad083b58ebee6057c7d9cb0bd74f59c5154eea425704a4e080233c72ff5133b"
@@ -243474,12 +243477,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 123
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RemoveClientEntityLink"
 kind = "FUNCTION"
 name = "gm_RemoveClientEntityLink"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c"
 
 ["GOLD.0x005034b0".verification]
 source_hash = "b80635afc8ca8acc4e40563baf47e5972b696719dd0c1179eca6afd307c9147e"
@@ -243506,13 +243510,14 @@ measured_at = "2026-12-23T16:02:09+00:00"
 ["GOLD.0x00503530"]
 size = 1773
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:15:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetEntityUiFlags"
 symbol = "_gm_GetEntityUiFlags"
 kind = "FUNCTION"
 similarity = 93.084112
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
 
 ["GOLD.0x00503530".verification]
 source_hash = "157c080ac7d629688b37f1d77e1215dc8ad623ea9eb30b65f135848da5049a13"
@@ -243611,12 +243616,13 @@ updated_by = "test"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CleanupPlayerActions.c"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CleanupPlayerActions"
 kind = "FUNCTION"
 name = "gm_CleanupPlayerActions"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CleanupPlayerActions.c"
 
 ["GOLD.0x00503c20".verification]
 source_hash = "77060827af032845891c5565d85ef9563e6274c51e9e1f585151b3f868371757"
@@ -243733,12 +243739,13 @@ measured_at = "2026-12-24T07:45:53+00:00"
 size = 66
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetStatRecord.c"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetStatRecord"
 kind = "FUNCTION"
 name = "gm_GetStatRecord"
 similarity = 90.47619
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetStatRecord.c"
 
 ["GOLD.0x00503ee0".verification]
 source_hash = "6acb6de0247e5de291a194d0bc485cceda879a3d4c8138eb35ae4ee1006dce9e"
@@ -243766,12 +243773,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:11:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_IsInRange"
 kind = "FUNCTION"
 name = "gm_IsInRange"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
 
 ["GOLD.0x00503f30".verification]
 source_hash = "987c8b5e22e5fa43e6662a6bedaf8c8129f90a945191b78ecbb0f5113dd210e5"
@@ -243844,13 +243852,14 @@ updated_by = "test"
 ["GOLD.0x00503fa0"]
 size = 176
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-26T22:33:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_JobToBuildingCategory"
 kind = "FUNCTION"
 name = "gm_JobToBuildingCategory"
 similarity = 52.348993
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
 
 ["GOLD.0x00503fa0".verification]
 source_hash = "4c55a0a049607ecd87726e01607df65de7f98d4419561906db600df5e0dfcea5"
@@ -243877,13 +243886,14 @@ measured_at = "2026-12-12T00:56:31+00:00"
 ["GOLD.0x00504050"]
 size = 164
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:54:51+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_MapZunftToBuildingCategory"
 symbol = "_gm_MapZunftToBuildingCategory"
 kind = "FUNCTION"
 similarity = 53.225806
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c"
 
 ["GOLD.0x00504050".verification]
 source_hash = "5d252f79e91c08b4be35ad36e49d984cd2b26d3b5e09360c3fec04c783439088"
@@ -243976,12 +243986,13 @@ kind = "FUNCTION"
 size = 400
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MapJobClassToSkillPair.c"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetJobTrainingAttributes"
 name = "gm_GetJobTrainingAttributes"
 kind = "FUNCTION"
 similarity = 69.026548
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MapJobClassToSkillPair.c"
 
 ["GOLD.0x00504100".verification]
 source_hash = "6b5d61aac12a3f9319ae790c24211dcc4fec7686d9fdc39e4fcd2f824fc41569"
@@ -244020,13 +244031,14 @@ updated_by = "test"
 ["GOLD.0x00504290"]
 size = 184
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-26T22:39:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_JobToBuildingType"
 kind = "FUNCTION"
 name = "gm_JobToBuildingType"
 similarity = 56.375838
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
 
 ["GOLD.0x00504290".verification]
 source_hash = "4c55a0a049607ecd87726e01607df65de7f98d4419561906db600df5e0dfcea5"
@@ -244054,12 +244066,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 119
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetItemGuild.c"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetItemGuild"
 symbol = "_gm_GetItemGuild"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetItemGuild.c"
 
 ["GOLD.0x00504350".verification]
 source_hash = "87f482f71d48db965b325d2d1dce50ff092437f9b2dcef4b9ea5859babed5b43"
@@ -244164,12 +244177,13 @@ kind = "FUNCTION"
 size = 220
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetRangeStatId.c"
+updated_at = "2026-12-24T18:34:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetRangeStatId"
 kind = "FUNCTION"
 name = "gm_GetRangeStatId"
 similarity = 59.574468
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetRangeStatId.c"
 
 ["GOLD.0x005043d0".verification]
 source_hash = "427c7053d5ed0c50fdffc8f94b2a65b43d151ea3fbc3d542fdc91b99b79b8b00"
@@ -475762,13 +475776,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x00501580"]
 size = 1486
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:46:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AllocGebaeude"
 kind = "FUNCTION"
 symbol = "_gm_AllocGebaeude"
 similarity = 92.209178
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
 
 ["GOLDDE.0x00501580".verification]
 source_hash = "2b43a7e7cedaec295bbaa1a6d5c0f94b48473f83df2ae0e8009d16be83209269"
@@ -476378,13 +476393,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00502fd0"]
 size = 465
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_BuyBuilding"
 kind = "FUNCTION"
 symbol = "_gm_BuyBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
 
 ["GOLDDE.0x00502fd0".verification]
 source_hash = "c0f0bcb96097cb5b0141d57303ffa181fa110c74883f0dd85463b81f7aa3602b"
@@ -476444,13 +476460,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x00503480"]
 size = 35
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RemoveObjectWrapper.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_RemoveObjectWrapper"
 kind = "FUNCTION"
 symbol = "_gm_RemoveObjectWrapper"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveObjectWrapper.c"
 
 ["GOLDDE.0x00503480".verification]
 source_hash = "8bca7b0245433c49144b06184be64c52ca1a87a8d4c054fedcc0186e98c69ac9"
@@ -476477,13 +476494,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x005034b0"]
 size = 123
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_RemoveClientEntityLink"
 kind = "FUNCTION"
 symbol = "_gm_RemoveClientEntityLink"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c"
 
 ["GOLDDE.0x005034b0".verification]
 source_hash = "b80635afc8ca8acc4e40563baf47e5972b696719dd0c1179eca6afd307c9147e"
@@ -476510,13 +476528,14 @@ measured_at = "2026-12-23T16:02:29+00:00"
 ["GOLDDE.0x00503530"]
 size = 1773
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:16:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetEntityUiFlags"
 kind = "FUNCTION"
 symbol = "_gm_GetEntityUiFlags"
 similarity = 93.084112
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
 
 ["GOLDDE.0x00503530".verification]
 source_hash = "157c080ac7d629688b37f1d77e1215dc8ad623ea9eb30b65f135848da5049a13"
@@ -476548,13 +476567,14 @@ updated_by = "test"
 ["GOLDDE.0x00503c20"]
 size = 64
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CleanupPlayerActions.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CleanupPlayerActions"
 kind = "FUNCTION"
 symbol = "_gm_CleanupPlayerActions"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CleanupPlayerActions.c"
 
 ["GOLDDE.0x00503c20".verification]
 source_hash = "475e36617449a1fbc14fe74acec026527e15c0e075a78827f74503137f747b95"
@@ -476653,13 +476673,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x00503ee0"]
 size = 66
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetStatRecord.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetStatRecord"
 kind = "FUNCTION"
 symbol = "_gm_GetStatRecord"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetStatRecord.c"
 
 ["GOLDDE.0x00503ee0".verification]
 source_hash = "28b082853c35097a32596033d635d05675819a0ab9661f2775196444abc367ef"
@@ -476686,13 +476707,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00503f30"]
 size = 32
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_IsInRange"
 kind = "FUNCTION"
 symbol = "_gm_IsInRange"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
 
 ["GOLDDE.0x00503f30".verification]
 source_hash = "987c8b5e22e5fa43e6662a6bedaf8c8129f90a945191b78ecbb0f5113dd210e5"
@@ -476752,13 +476774,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x00503fa0"]
 size = 176
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_JobToBuildingCategory"
 kind = "FUNCTION"
 symbol = "_gm_JobToBuildingCategory"
 similarity = 53.691275
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
 
 ["GOLDDE.0x00503fa0".verification]
 source_hash = "a7068a8ef5f097d16723a3739647c5b9020d865665f4c36adf541b83b5c17352"
@@ -476785,13 +476808,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00504050"]
 size = 164
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_MapZunftToBuildingCategory"
 kind = "FUNCTION"
 symbol = "_gm_MapZunftToBuildingCategory"
 similarity = 54.838709
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c"
 
 ["GOLDDE.0x00504050".verification]
 source_hash = "45114460c153e0326c06cc87a671931523d58eb85bd8f80ddae7f35f860c24dc"
@@ -476818,13 +476842,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00504100"]
 size = 400
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MapJobClassToSkillPair.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetJobTrainingAttributes"
 kind = "FUNCTION"
 symbol = "_gm_GetJobTrainingAttributes"
 similarity = 69.026548
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MapJobClassToSkillPair.c"
 
 ["GOLDDE.0x00504100".verification]
 source_hash = "6b5d61aac12a3f9319ae790c24211dcc4fec7686d9fdc39e4fcd2f824fc41569"
@@ -476851,13 +476876,14 @@ measured_at = "2026-12-22T17:20:03+00:00"
 ["GOLDDE.0x00504290"]
 size = 184
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_JobToBuildingType"
 kind = "FUNCTION"
 symbol = "_gm_JobToBuildingType"
 similarity = 57.71812
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
 
 ["GOLDDE.0x00504290".verification]
 source_hash = "a7068a8ef5f097d16723a3739647c5b9020d865665f4c36adf541b83b5c17352"
@@ -476884,13 +476910,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00504350"]
 size = 119
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetItemGuild.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetItemGuild"
 kind = "FUNCTION"
 symbol = "_gm_GetItemGuild"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetItemGuild.c"
 
 ["GOLDDE.0x00504350".verification]
 source_hash = "816d06cffb4d003c6f0273c457ca18b46d169c92de00deb102ed5cbaee9d0f34"
@@ -476917,13 +476944,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x005043d0"]
 size = 220
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetRangeStatId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetRangeStatId"
 kind = "FUNCTION"
 symbol = "_gm_GetRangeStatId"
 similarity = 60.638297
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetRangeStatId.c"
 
 ["GOLDDE.0x005043d0".verification]
 source_hash = "c2428d809d1d805a257e093f875138bfc86156e086e06ff20b49572f40e5283c"
@@ -637442,13 +637470,14 @@ measured_at = "2026-12-24T07:46:37+00:00"
 size = 1486
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Close-push body kept at 219/1488, obj 1398, frame now 0x71c (type and comp widened to int give the 7th scalar). Head still diverges at the prologue: reference pushes ebx and holds the zero in it, then stores *(int*)(ebp-0x1c)=0 before gm_SearchStruct; candidate keeps the zero in edi and hoists the g_868050 load before the register saves. Remaining 90 bytes are the client-only statements not yet transcribed (attested strings AHM_INFO, f3_gm:PlantMap and the msg-buffer paths)."
-updated_by = "test"
-updated_at = "2026-12-24T17:46:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AllocGebaeude"
 kind = "FUNCTION"
 symbol = "_gm_AllocGebaeude"
 similarity = 93.914807
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
 
 ["GOLDDETL.0x004ef750".verification]
 source_hash = "2b43a7e7cedaec295bbaa1a6d5c0f94b48473f83df2ae0e8009d16be83209269"
@@ -638082,13 +638111,14 @@ updated_by = "test"
 ["GOLDDETL.0x004f11a0"]
 size = 465
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_BuyBuilding"
 kind = "FUNCTION"
 symbol = "_gm_BuyBuilding"
 similarity = 95.424836
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
 
 ["GOLDDETL.0x004f11a0".verification]
 source_hash = "e93b409eb95e103c0aebdcf73bf603319e943d1f026146e6ccce0c7897aa8957"
@@ -638148,13 +638178,14 @@ measured_at = "2026-12-24T07:46:37+00:00"
 ["GOLDDETL.0x004f1650"]
 size = 35
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RemoveObjectWrapper.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_RemoveObjectWrapper"
 kind = "FUNCTION"
 symbol = "_gm_RemoveObjectWrapper"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveObjectWrapper.c"
 
 ["GOLDDETL.0x004f1650".verification]
 source_hash = "4ad083b58ebee6057c7d9cb0bd74f59c5154eea425704a4e080233c72ff5133b"
@@ -638181,13 +638212,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f1680"]
 size = 123
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_RemoveClientEntityLink"
 kind = "FUNCTION"
 symbol = "_gm_RemoveClientEntityLink"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c"
 
 ["GOLDDETL.0x004f1680".verification]
 source_hash = "b80635afc8ca8acc4e40563baf47e5972b696719dd0c1179eca6afd307c9147e"
@@ -638214,13 +638246,14 @@ measured_at = "2026-12-23T16:02:48+00:00"
 ["GOLDDETL.0x004f1700"]
 size = 1773
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:16:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetEntityUiFlags"
 kind = "FUNCTION"
 symbol = "_gm_GetEntityUiFlags"
 similarity = 95.626822
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
 
 ["GOLDDETL.0x004f1700".verification]
 source_hash = "157c080ac7d629688b37f1d77e1215dc8ad623ea9eb30b65f135848da5049a13"
@@ -638252,13 +638285,14 @@ updated_by = "test"
 ["GOLDDETL.0x004f1df0"]
 size = 64
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CleanupPlayerActions.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CleanupPlayerActions"
 kind = "FUNCTION"
 symbol = "_gm_CleanupPlayerActions"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CleanupPlayerActions.c"
 
 ["GOLDDETL.0x004f1df0".verification]
 source_hash = "77060827af032845891c5565d85ef9563e6274c51e9e1f585151b3f868371757"
@@ -638357,13 +638391,14 @@ measured_at = "2026-12-24T07:46:37+00:00"
 ["GOLDDETL.0x004f20b0"]
 size = 66
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetStatRecord.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetStatRecord"
 kind = "FUNCTION"
 symbol = "_gm_GetStatRecord"
 similarity = 90.47619
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetStatRecord.c"
 
 ["GOLDDETL.0x004f20b0".verification]
 source_hash = "6acb6de0247e5de291a194d0bc485cceda879a3d4c8138eb35ae4ee1006dce9e"
@@ -638391,12 +638426,13 @@ measured_at = "2026-12-12T00:57:39+00:00"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:11:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_IsInRange"
 kind = "FUNCTION"
 symbol = "_gm_IsInRange"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
 
 ["GOLDDETL.0x004f2100".verification]
 source_hash = "987c8b5e22e5fa43e6662a6bedaf8c8129f90a945191b78ecbb0f5113dd210e5"
@@ -638456,13 +638492,14 @@ measured_at = "2026-12-24T07:46:37+00:00"
 ["GOLDDETL.0x004f2170"]
 size = 176
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_JobToBuildingCategory"
 kind = "FUNCTION"
 symbol = "_gm_JobToBuildingCategory"
 similarity = 56.296296
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
 
 ["GOLDDETL.0x004f2170".verification]
 source_hash = "4c55a0a049607ecd87726e01607df65de7f98d4419561906db600df5e0dfcea5"
@@ -638489,13 +638526,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f2220"]
 size = 164
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_MapZunftToBuildingCategory"
 kind = "FUNCTION"
 symbol = "_gm_MapZunftToBuildingCategory"
 similarity = 51.16279
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c"
 
 ["GOLDDETL.0x004f2220".verification]
 source_hash = "5d252f79e91c08b4be35ad36e49d984cd2b26d3b5e09360c3fec04c783439088"
@@ -638522,13 +638560,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f22d0"]
 size = 400
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetJobTrainingAttributes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetJobTrainingAttributes"
 kind = "FUNCTION"
 symbol = "_gm_GetJobTrainingAttributes"
 similarity = 72.641509
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetJobTrainingAttributes.c"
 
 ["GOLDDETL.0x004f22d0".verification]
 source_hash = "3136fbda2f93a14913c6885718932c99bb4aa116c3132a8802ab8b7609d59bab"
@@ -638555,13 +638594,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f2460"]
 size = 184
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_JobToBuildingType"
 kind = "FUNCTION"
 symbol = "_gm_JobToBuildingType"
 similarity = 61.764705
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
 
 ["GOLDDETL.0x004f2460".verification]
 source_hash = "4c55a0a049607ecd87726e01607df65de7f98d4419561906db600df5e0dfcea5"
@@ -638588,13 +638628,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f2520"]
 size = 119
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetItemGuild.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetItemGuild"
 kind = "FUNCTION"
 symbol = "_gm_GetItemGuild"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetItemGuild.c"
 
 ["GOLDDETL.0x004f2520".verification]
 source_hash = "87f482f71d48db965b325d2d1dce50ff092437f9b2dcef4b9ea5859babed5b43"
@@ -638621,13 +638662,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f25a0"]
 size = 220
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetRangeStatId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:35:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetRangeStatId"
 kind = "FUNCTION"
 symbol = "_gm_GetRangeStatId"
 similarity = 65.882352
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetRangeStatId.c"
 
 ["GOLDDETL.0x004f25a0".verification]
 source_hash = "427c7053d5ed0c50fdffc8f94b2a65b43d151ea3fbc3d542fdc91b99b79b8b00"
@@ -879698,13 +879740,14 @@ status = "RELOC"
 blocker = "Close-push body measures 531/1488, obj 1490 (GoldDETL 531/1486), frame 0x71c. Head still diverges at the prologue: reference pushes ebx and holds the zero in it, then stores *(int*)(ebp-0x1c)=0 before gm_SearchStruct; candidate keeps the zero in edi and hoists the g_868050 load before the register saves. Seven scalar frame slots differ (native -0x1c/-0x10/-0x18/-8/-4/-0x14/-0xc for candidate -0x14/-0xc/-0x1c/-4/-0x10/-0x18/-8) and the names array sits at ebp-0x41c natively vs -0x71c; reordering tmp/names and hoisting the nested buf/msg declarations is byte-identical. Dropping the & 0xffff on gm_RandomMod(n) lifts positional bytes to 848 (GoldDETL 847, same-size STUB) only by realigning: native keeps the and eax,0xffff, so it was rejected. Client-only statements not yet transcribed (AHM_INFO, f3_gm:PlantMap, msg-buffer paths)."
 blocker_delta = 2
 note = "Identified building factory from native type table0x868050, gm_SearchStruct0x504100, building field/owner initialization and f3_gm:PlantMap/AHM_INFO labels. The shared server reconstruction seed compiled to1050 bytes versus the complete1488-byte native client extent; the trial is historical, not a current source-provider claim. The seed assembly is guarded by REBREW_SERVER and the client branch uses C memset. Native client code still requires real C reconstruction and original unit confirmation. Complete native inventory extent1488 includes switch regions. .scratch/goal34/tl-building-true-kuna.c and tl-building-true-dossier.json"
-updated_by = "test"
-updated_at = "2026-12-24T17:45:41+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:46+00:00"
 name = "gm_AllocGebaeude"
-file = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AllocGebaeude"
 kind = "FUNCTION"
 similarity = 94.201424
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
 
 ["GOLDTL.0x005043d0".verification]
 source_hash = "2b43a7e7cedaec295bbaa1a6d5c0f94b48473f83df2ae0e8009d16be83209269"
@@ -880490,12 +880533,13 @@ updated_by = "test"
 size = 465
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_BuyBuilding"
 kind = "FUNCTION"
 name = "gm_BuyBuilding"
 similarity = 95.424836
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c"
 
 ["GOLDTL.0x00505e20".verification]
 source_hash = "e93b409eb95e103c0aebdcf73bf603319e943d1f026146e6ccce0c7897aa8957"
@@ -880574,12 +880618,13 @@ updated_by = "test"
 size = 35
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RemoveObjectWrapper.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RemoveObjectWrapper"
 kind = "FUNCTION"
 name = "gm_RemoveObjectWrapper"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveObjectWrapper.c"
 
 ["GOLDTL.0x005062d0".verification]
 source_hash = "4ad083b58ebee6057c7d9cb0bd74f59c5154eea425704a4e080233c72ff5133b"
@@ -880607,12 +880652,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 123
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RemoveClientEntityLink"
 kind = "FUNCTION"
 name = "gm_RemoveClientEntityLink"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c"
 
 ["GOLDTL.0x00506300".verification]
 source_hash = "b80635afc8ca8acc4e40563baf47e5972b696719dd0c1179eca6afd307c9147e"
@@ -880639,13 +880685,14 @@ measured_at = "2026-12-23T16:01:48+00:00"
 ["GOLDTL.0x00506380"]
 size = 1773
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:15:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetEntityUiFlags"
 name = "gm_GetEntityUiFlags"
 kind = "FUNCTION"
 similarity = 94.825964
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
 
 ["GOLDTL.0x00506380".verification]
 source_hash = "157c080ac7d629688b37f1d77e1215dc8ad623ea9eb30b65f135848da5049a13"
@@ -880684,12 +880731,13 @@ updated_by = "test"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CleanupPlayerActions.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CleanupPlayerActions"
 kind = "FUNCTION"
 name = "gm_CleanupPlayerActions"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CleanupPlayerActions.c"
 
 ["GOLDTL.0x00506a70".verification]
 source_hash = "77060827af032845891c5565d85ef9563e6274c51e9e1f585151b3f868371757"
@@ -880813,12 +880861,13 @@ measured_at = "2026-12-24T07:45:31+00:00"
 size = 6
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityCount.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetEntityCount"
 name = "gm_GetEntityCount"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityCount.c"
 
 ["GOLDTL.0x00506d30".verification]
 source_hash = "2ab867ab052a4b0842228e8a9ef418e462bd3d3b1359ea1e721ab1f30a9b51b5"
@@ -880851,13 +880900,14 @@ updated_by = "test"
 ["GOLDTL.0x00506d40"]
 size = 6
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:19:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetDynastyCounter.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetDynastyCounter"
 name = "gm_GetDynastyCounter"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetDynastyCounter.c"
 
 ["GOLDTL.0x00506d40".verification]
 source_hash = "18ee3c20fa8716ea2d4d18dfd516dabbdc8acef56ea3014473095372328f606f"
@@ -880897,12 +880947,13 @@ updated_by = "test"
 size = 66
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetStatRecord.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetStatRecord"
 kind = "FUNCTION"
 name = "gm_GetStatRecord"
 similarity = 90.47619
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetStatRecord.c"
 
 ["GOLDTL.0x00506d50".verification]
 source_hash = "6acb6de0247e5de291a194d0bc485cceda879a3d4c8138eb35ae4ee1006dce9e"
@@ -880930,12 +880981,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 66
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetCategoryStatTemplate.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetCategoryStatTemplate"
 kind = "FUNCTION"
 name = "gm_GetCategoryStatTemplate"
 similarity = 90.47619
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetCategoryStatTemplate.c"
 
 ["GOLDTL.0x00506da0".verification]
 source_hash = "3dd1bf3fb0030e8c899ac205339c8c8c348094a0fcef417441b7a065f33edfa5"
@@ -880963,12 +881015,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:11:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_IsInRange"
 kind = "FUNCTION"
 name = "gm_IsInRange"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
 
 ["GOLDTL.0x00506df0".verification]
 source_hash = "987c8b5e22e5fa43e6662a6bedaf8c8129f90a945191b78ecbb0f5113dd210e5"
@@ -881020,12 +881073,13 @@ updated_by = "test"
 size = 6
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:11:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetDefaultStatRangeResult"
 symbol = "_gm_GetDefaultStatRangeResult"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c"
 
 ["GOLDTL.0x00506e10".verification]
 source_hash = "987c8b5e22e5fa43e6662a6bedaf8c8129f90a945191b78ecbb0f5113dd210e5"
@@ -881290,12 +881344,13 @@ updated_by = "test"
 size = 103
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HasEntityClassOrGrade.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_HasEntityClassOrGrade"
 name = "gm_HasEntityClassOrGrade"
 kind = "FUNCTION"
 similarity = 97.619047
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HasEntityClassOrGrade.c"
 
 ["GOLDTL.0x00506e70".verification]
 source_hash = "7b2f0e3edd8fff5c917ccec6be50f71c89c09c7e471c8f7fc9e83d05669823b3"
@@ -881335,12 +881390,13 @@ updated_by = "test"
 size = 132
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-04T16:48:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_EntityKindMatchesAny.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_EntityKindMatchesAny"
 kind = "FUNCTION"
 name = "gm_EntityKindMatchesAny"
 similarity = 97.777777
+moved_from = "src/Develop/DieGildeAddOn/game/gm_EntityKindMatchesAny.c"
 
 ["GOLDTL.0x00506ee0".verification]
 source_hash = "c47dcb309f0950c061da469989ed7c5b6f99ff1bbf98dec1454e4f43c91b5474"
@@ -881368,12 +881424,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 92
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T01:57:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MapClassToBuildingCategory.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_MapClassToBuildingCategory"
 kind = "FUNCTION"
 name = "gm_MapClassToBuildingCategory"
 similarity = 64.615384
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MapClassToBuildingCategory.c"
 
 ["GOLDTL.0x00506f70".verification]
 source_hash = "105d42773ab10a9a02324d88b30a0df30e6914ca65bb7568ff094f7cf1c126e9"
@@ -881412,13 +881469,14 @@ updated_by = "test"
 ["GOLDTL.0x00506fd0"]
 size = 176
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-26T22:33:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_JobToBuildingCategory"
 kind = "FUNCTION"
 name = "gm_JobToBuildingCategory"
 similarity = 54.166666
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
 
 ["GOLDTL.0x00506fd0".verification]
 source_hash = "4c55a0a049607ecd87726e01607df65de7f98d4419561906db600df5e0dfcea5"
@@ -881446,12 +881504,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 164
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_MapZunftToBuildingCategory"
 kind = "FUNCTION"
 name = "gm_MapZunftToBuildingCategory"
 similarity = 54.09836
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c"
 
 ["GOLDTL.0x00507080".verification]
 source_hash = "5d252f79e91c08b4be35ad36e49d984cd2b26d3b5e09360c3fec04c783439088"
@@ -881491,12 +881550,13 @@ updated_by = "test"
 size = 400
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetJobTrainingAttributes.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetJobTrainingAttributes"
 name = "gm_GetJobTrainingAttributes"
 kind = "FUNCTION"
 similarity = 72.300469
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetJobTrainingAttributes.c"
 
 ["GOLDTL.0x00507130".verification]
 source_hash = "3136fbda2f93a14913c6885718932c99bb4aa116c3132a8802ab8b7609d59bab"
@@ -881547,13 +881607,14 @@ updated_by = "test"
 ["GOLDTL.0x005072c0"]
 size = 184
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-26T22:39:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_JobToBuildingType"
 kind = "FUNCTION"
 name = "gm_JobToBuildingType"
 similarity = 57.931034
+moved_from = "src/Develop/DieGildeAddOn/game/gm_stat_range.c"
 
 ["GOLDTL.0x005072c0".verification]
 source_hash = "4c55a0a049607ecd87726e01607df65de7f98d4419561906db600df5e0dfcea5"
@@ -881593,12 +881654,13 @@ updated_by = "test"
 size = 119
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetItemGuild.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetItemGuild"
 kind = "FUNCTION"
 name = "gm_GetItemGuild"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetItemGuild.c"
 
 ["GOLDTL.0x00507380".verification]
 source_hash = "87f482f71d48db965b325d2d1dce50ff092437f9b2dcef4b9ea5859babed5b43"
@@ -881626,12 +881688,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 220
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetRangeStatId.c"
+updated_at = "2026-12-24T18:34:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetRangeStatId"
 kind = "FUNCTION"
 name = "gm_GetRangeStatId"
 similarity = 64.367816
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetRangeStatId.c"
 
 ["GOLDTL.0x00507400".verification]
 source_hash = "427c7053d5ed0c50fdffc8f94b2a65b43d151ea3fbc3d542fdc91b99b79b8b00"
@@ -1373263,21 +1373326,6 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 source_hash = "069e19e4e1ef4e2be1ce96daf787b637eb98f3294d9989acd5f1a18f55e971cb"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ce6df, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c".gm_AllocGebaeude.GOLD]
-source_hash = "b96bdfa15b46601d9e2ea2ed64faa30457d35c75dd23f26241201e96b28abfbe"
-evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5016b9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c".gm_AllocGebaeude.GOLDDE]
-source_hash = "b96bdfa15b46601d9e2ea2ed64faa30457d35c75dd23f26241201e96b28abfbe"
-evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5016b9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c".gm_AllocGebaeude.GOLDDETL]
-source_hash = "b96bdfa15b46601d9e2ea2ed64faa30457d35c75dd23f26241201e96b28abfbe"
-evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ef889, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c".gm_AllocGebaeude.GOLDTL]
-source_hash = "b96bdfa15b46601d9e2ea2ed64faa30457d35c75dd23f26241201e96b28abfbe"
-evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x504509, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.definitions."src/Develop/Units/d2.v1/d2_RunDunkleEckeOwnerDialog.c".d2_RunDunkleEckeOwnerDialog.GOLD]
 source_hash = "4d87a8bd7d23c9c40cc6d5388cd15ad86504f99ed09cd064b7a39a233cc4398b"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5996a9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1373741,6 +1373789,23 @@ evidence = "The native body stores the first pixel address of each span to the p
 [source.definitions."src/Develop/Units/d3/d3_FillFlatTriangleRows.c".d3_FillFlatTriangleRows.GOLDDE]
 source_hash = "bf7c72d3d43e4865a9ed671e37c6957546be1b869e929e8450a0ffcbfbd6f7ef"
 evidence = "The native body stores the first pixel address of each span to the parameter slot and loads it into edi, loads d3_RasterRowWidth again into ecx, which already holds it, and fills with rep stosb (GOLD 0x45a790) and a lone rep stosw (GOLD 0x45a826; GOLDDE 16 bytes later each). MSVC 6 compiles C fill loops to rep stosd with a tail (docs/handwritten-asm.md, d3_FillFlatTriangleRows)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLDTL]
+source_hash = "b96bdfa15b46601d9e2ea2ed64faa30457d35c75dd23f26241201e96b28abfbe"
+evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x504509, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLD]
+source_hash = "b96bdfa15b46601d9e2ea2ed64faa30457d35c75dd23f26241201e96b28abfbe"
+evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5016b9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLDDE]
+source_hash = "b96bdfa15b46601d9e2ea2ed64faa30457d35c75dd23f26241201e96b28abfbe"
+evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5016b9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.GOLDDETL]
+source_hash = "b96bdfa15b46601d9e2ea2ed64faa30457d35c75dd23f26241201e96b28abfbe"
+evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ef889, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
