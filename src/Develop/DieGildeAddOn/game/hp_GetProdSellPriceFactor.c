@@ -6,7 +6,7 @@ char* hp_FindProdSetting(int);
 /* ADDRESS: GOLDDE 0x005a88e0 */
 float hp_GetProdSellPriceFactor(char* entity)
 {
-	int setting;
+	char* setting;
 	setting = hp_FindProdSetting(*(int*) (entity + 1));
 	if (setting != 0) {
 		return *(float*) (setting + 0x38);
