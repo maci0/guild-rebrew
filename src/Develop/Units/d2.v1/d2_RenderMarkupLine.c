@@ -178,14 +178,14 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 	int right;
 
 	w = MARKUP_WINDOW(win);
-	savedFlags = MARKUP_FLAGS(w);
-	step = d2_DefaultFontSpaceWidth;
-	sum = 0;
 	rem = 0;
+	sum = 0;
+	step = d2_DefaultFontSpaceWidth;
 	hflag = 0;
 #if !defined(REBREW_GOLD)
 	back = -1;
 #endif
+	savedFlags = MARKUP_FLAGS(w);
 	special = -1;
 	if (newflags != 0) {
 		MARKUP_FLAGS(w) = newflags;
