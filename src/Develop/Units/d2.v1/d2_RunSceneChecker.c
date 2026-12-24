@@ -33,7 +33,6 @@ int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_SetFormVisibility(int k, int flag);
-void d2_Plot(int, int, unsigned char, unsigned char, unsigned char);
 void d2_DestroyForm(int);
 
 void d2_RunSceneChecker(void)

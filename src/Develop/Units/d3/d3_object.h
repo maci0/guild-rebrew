@@ -447,6 +447,10 @@ void d3_RasterizeFlatHeightSpan(int z, int dz, int mode, int w, unsigned char* d
 void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int unused, int startY);
 void d3_RebuildSceneQuadtreeAndLighting(void);
 void d3_RebuildWorldScene(void);
+#if !defined(REBREW_GOLD)
+void d3_ReadMeshTimeIndex(void* stream, char* out);
+void d3_SkipMatDword(void* stream);
+#endif
 void d3_ReduceOctreeColors(unsigned int limit);
 void d3_RefreshBuildingPennants(void);
 void d3_ReleaseAllRenderTextures(void);
@@ -547,6 +551,7 @@ void d3_ShutdownNoop(void);
 void d3_ShutdownSurfaceCache(void);
 void d3_ShutdownTextures(void);
 float d3_SignedPlanarAngle(float* a, float* b);
+void d3_SkipVector3(void* r);
 float d3_Smoothstep(float lo, float hi, float x);
 extern void* d3_SnowVertexBuffer;
 int* d3_SpawnBlutEffect(
