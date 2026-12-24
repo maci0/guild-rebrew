@@ -1,4 +1,5 @@
 #include "../Develop/DieGildeAddOn/auxillary/bk_box.h"
+#include "../Develop/Units/m_alloc/group_node.h"
 /* Game .bss that follows the CRT's. Historical gen_bss_layout.py output; generator removed. See docs/tooling-upstream.md. */
 
 #if defined(REBREW_SERVERDE)
@@ -120,15 +121,7 @@ int cm_NextActionChainId = 0;
 int srv_AllPlayersSynced = 0;
 void* srv_ThreadHandle = 0;
 char g_gap_11764098[8] = {0};
-int g_alloc_root_name = 0;
-int g_alloc_root_name_4 = 0;
-char m_AllocRoot_layout_at_8[8] = {0};
-int g_alloc_root_size_total = 0;
-int g_alloc_root_count = 0;
-int g_alloc_root_size_max = 0;
-int g_alloc_root_count_max = 0;
-int g_alloc_root_spare = 0;
-struct ALLOC_GROUP_NODE* g_list_head = 0;
+struct ALLOC_GROUP_NODE m_AllocRoot = {0};
 char g_gap_117640c8[24] = {0};
 char err_MessageBuffer[8192] = {0};
 void* err_MainWindow = 0;

@@ -2262,13 +2262,6 @@ impl = "int d2_TutorialSampleBanks[6] = {0};"
 impl = "unsigned char cm_CrimeRecords[512 * 0x2d] = {0};"
 # gm_GameTime GOLD row is alias at 0x770ae0 via gm_CurrentYear; stub keeps int view, no extent own.
 
-# The allocator follows the link at offset 36 of this comparison record.
-[specials.m_AllocRoot]
-impl = """
-#include "Develop/Units/m_alloc/group_node.h"
-struct ALLOC_GROUP_NODE m_AllocRoot = {0};
-"""
-
 [specials.g_14cc5e4]
 impl = ""
 

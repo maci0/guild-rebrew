@@ -2270,9 +2270,9 @@ type = "int"
 size = 4
 section = ".bss"
 note = "Existing extern declaration only, not a source storage-owner claim. Complete native tracking-check operands identify this four-byte scalar/pointer in the PE zero-filled .data tail. Legacy address-derived declaration spelling retained; original name and definition owner remain unresolved. The pointer cell extent is four bytes, not the heap array extent."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00632384".verification]
 status = "DISPLACED"
@@ -2290,9 +2290,9 @@ type = "TRACKED_MEMORY_BLOCK*"
 size = 4
 section = ".bss"
 note = "Existing extern declaration only, not a source storage-owner claim. Complete native tracking-check operands identify this four-byte scalar/pointer in the PE zero-filled .data tail. Legacy address-derived declaration spelling retained; original name and definition owner remain unresolved. The pointer cell extent is four bytes, not the heap array extent."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
 
 ["GOLD.0x006323a0".verification]
 status = "DISPLACED"
@@ -7058,8 +7058,9 @@ type = "int"
 size = 4
 section = ".bss"
 note = "Existing extern declaration only, not a source storage-owner claim. Complete native tracking-check operands identify this four-byte scalar/pointer in the PE zero-filled .data tail. Legacy address-derived declaration spelling retained; original name and definition owner remain unresolved. The pointer cell extent is four bytes, not the heap array extent."
-updated_by = "rename"
-updated_at = "2026-11-28T12:18:36+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b6f64".verification]
 status = "DISPLACED"
@@ -7077,8 +7078,9 @@ type = "TRACKED_MEMORY_BLOCK*"
 size = 4
 section = ".bss"
 note = "Existing extern declaration only, not a source storage-owner claim. Complete native tracking-check operands identify this four-byte scalar/pointer in the PE zero-filled .data tail. Legacy address-derived declaration spelling retained; original name and definition owner remain unresolved. The pointer cell extent is four bytes, not the heap array extent."
-updated_by = "rename"
-updated_at = "2026-11-28T12:18:40+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b6f80".verification]
 status = "DISPLACED"
@@ -33659,14 +33661,22 @@ kind = "GLOBAL"
 name = "m_TrackedSlotCapacity"
 size = 4
 type = "int"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:18+00:00"
 
 ["GOLDDETL.0x006602a0"]
 kind = "GLOBAL"
 name = "m_TrackedSlotArray"
 size = 4
 type = "TRACKED_MEMORY_BLOCK*"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:18+00:00"
 
 ["GOLDDETL.0x014714a0"]
 kind = "GLOBAL"
@@ -78919,10 +78929,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_AllocatedBytes"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x00632388".verification]
 status = "DISPLACED"
@@ -78936,10 +78947,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_AllocatedBlockCount"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x0063238c".verification]
 status = "DISPLACED"
@@ -78953,10 +78965,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_PeakBytes"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x00632390".verification]
 status = "DISPLACED"
@@ -78970,10 +78983,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_PeakBlockCount"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x00632394".verification]
 status = "DISPLACED"
@@ -78987,10 +79001,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_AllocationBalance"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x00632398".verification]
 status = "DISPLACED"
@@ -79004,10 +79019,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_ReportGroupsOnShutdown"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x0063239c".verification]
 status = "DISPLACED"
@@ -86837,10 +86853,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
 size = 40
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x01461400".verification]
 status = "DISPLACED"
@@ -95105,49 +95122,61 @@ file = "src/Develop/Units/Error/Error.c"
 type = "int"
 name = "m_AllocatedBytes"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f6c"]
 type = "int"
 name = "m_AllocatedBlockCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f70"]
 type = "int"
 name = "m_PeakBytes"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f74"]
 type = "int"
 name = "m_PeakBlockCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f78"]
 type = "int"
 name = "m_AllocationBalance"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f7c"]
 type = "int"
 name = "m_ReportGroupsOnShutdown"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f88"]
 type = "__int64"
@@ -99915,9 +99944,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
 size = 40
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:06+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x014cc600"]
 type = "char[8192]"
@@ -107770,49 +107801,61 @@ file = "src/Develop/Units/Error/Error.c"
 type = "int"
 name = "m_AllocatedBytes"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x0066028c"]
 type = "int"
 name = "m_AllocatedBlockCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x00660290"]
 type = "int"
 name = "m_PeakBytes"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x00660294"]
 type = "int"
 name = "m_PeakBlockCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x00660298"]
 type = "int"
 name = "m_AllocationBalance"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x0066029c"]
 type = "int"
 name = "m_ReportGroupsOnShutdown"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x006602a8"]
 type = "__int64"
@@ -112449,9 +112492,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
 size = 40
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:26+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x01471500"]
 type = "char[8192]"
@@ -154646,55 +154691,69 @@ size = 4
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x00632388"]
 name = "m_AllocatedBytes"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x0063238c"]
 name = "m_AllocatedBlockCount"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x00632390"]
 name = "m_PeakBytes"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x00632394"]
 name = "m_PeakBlockCount"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x00632398"]
 name = "m_AllocationBalance"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x0063239c"]
 name = "m_ReportGroupsOnShutdown"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x006323a0"]
 name = "m_TrackedSlotArray"
@@ -154703,7 +154762,9 @@ size = 4
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x006323a4"]
 name = "tp_VideoListHead"
@@ -162551,9 +162612,11 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "m_AllocRoot"
 type = "struct ALLOC_GROUP_NODE"
 size = 40
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x01461440"]
 name = "err_MessageBuffer"
