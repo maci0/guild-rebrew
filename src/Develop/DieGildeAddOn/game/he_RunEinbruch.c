@@ -307,18 +307,19 @@ void he_RunEinbruch(char* aktions_rec)
 	}
 	case 5: {
 		int beute;
+		BUILDING_RECORD* tatort;
 		float chance;
 
-		gebaeude = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
+		tatort = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
 		lager = gm_StartFilteredEntitySearch(1, 1, aktion->f_b0);
 		if (lager != 0) {
 			auftraggeber = gm_LookupEntityRecordById(EINBRUCH_SLOT(lager->slot_index.u16)->entity_id.s32);
 		}
-		if (gebaeude == 0 || auftraggeber == 0) {
+		if (tatort == 0 || auftraggeber == 0) {
 			aktion->action_state = -1;
 			break;
 		}
-		besitzer = EINBRUCH_SLOT(gebaeude->slot_index.u16);
+		besitzer = EINBRUCH_SLOT(tatort->slot_index.u16);
 		if (besitzer == 0) {
 			aktion->action_state = -1;
 			break;
@@ -351,7 +352,7 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 			loot_container = gm_QueryEntities(lager->object_list_head.s32, 1, 0, 0xca);
 			while (loot_container != 0) {
-				if (*(int*) ((char*) loot_container + 0x2a) == gebaeude->entity_id.s32) {
+				if (*(int*) ((char*) loot_container + 0x2a) == tatort->entity_id.s32) {
 					break;
 				}
 				loot_container = gm_NextEntityQueryMatch();
@@ -368,15 +369,15 @@ void he_RunEinbruch(char* aktions_rec)
 			{
 				float schutz;
 
-				besitzer = EINBRUCH_SLOT(gebaeude->slot_index.u16);
-				schutz = gm_GetBuildingTechEffect((char*) gebaeude, 7, 1) * 0.01f;
+				besitzer = EINBRUCH_SLOT(tatort->slot_index.u16);
+				schutz = gm_GetBuildingTechEffect((char*) tatort, 7, 1) * 0.01f;
 				beute = gm_RandomFloat01() < (chance = chance - schutz * 0.35);
 			}
 		}
 		else {
 			beute = 0;
 		}
-		if (he_HasNoActiveAction0x62((char*) gebaeude) == 0) {
+		if (he_HasNoActiveAction0x62((char*) tatort) == 0) {
 			beute = 0;
 		}
 		gm_TryRecordCrime(
@@ -384,7 +385,7 @@ void he_RunEinbruch(char* aktions_rec)
 			1,
 			EINBRUCH_SLOT(lager->slot_index.u16)->entity_id.s32,
 			besitzer->entity_id.s32,
-			gebaeude->entity_id.s32
+			tatort->entity_id.s32
 		);
 		if (beute != 0) {
 			char beute_summe_buf[0x400] = "";
@@ -394,9 +395,9 @@ void he_RunEinbruch(char* aktions_rec)
 			ENTITY_TABLE_ENTRY* tabelle;
 			int wert[4];
 
-			gebaeude = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
-			truhe = gm_QueryEntities(gebaeude->object_list_head.s32, 2, 6, 0, 0x2a);
-			gm_EvalEntityInventoryValue((char*) gebaeude, wert);
+			tatort = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
+			truhe = gm_QueryEntities(tatort->object_list_head.s32, 2, 6, 0, 0x2a);
+			gm_EvalEntityInventoryValue((char*) tatort, wert);
 			beute = wert[0];
 			beute = (gm_RandomMod(0x32) * 0.001f + 1.0) * beute;
 			beute = (gm_GetBuildingTechEffect((char*) lager, 1, 1) * 0.0025f + 1.0f) * beute;
@@ -458,7 +459,7 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 			lager->round_activity_value += beute;
 			if (auftraggeber->entity_state.c == 6 || auftraggeber->entity_state.c == 7) {
-				io_FormatTextBuffer(nachricht_buf, 0x19e6, 0x19c1, besitzer->entity_index.u16, gebaeude);
+				io_FormatTextBuffer(nachricht_buf, 0x19e6, 0x19c1, besitzer->entity_index.u16, tatort);
 				strcat(nachricht_buf, beute_summe_buf);
 				he_MessageBoxQuickjump(
 					auftraggeber->entity_id.s32,
@@ -466,21 +467,21 @@ void he_RunEinbruch(char* aktions_rec)
 					nachricht_buf,
 					1,
 					0x5f0,
-					gebaeude->entity_id.s32,
+					tatort->entity_id.s32,
 					-1,
 					0,
 					"_NACHRICHTEN_HS_74"
 				);
 			}
 			if (besitzer->entity_state.c == 6 || besitzer->entity_state.c == 7) {
-				io_FormatTextBuffer(nachricht_buf, 0x19e8, gebaeude, beute);
+				io_FormatTextBuffer(nachricht_buf, 0x19e8, tatort, beute);
 				he_MessageBoxQuickjump(
 					besitzer->entity_id.s32,
 					besitzer->entity_id.s32,
 					nachricht_buf,
 					0,
 					0x5f0,
-					gebaeude->entity_id.s32,
+					tatort->entity_id.s32,
 					-1,
 					0,
 					"_NACHRICHTEN_HS_27"
@@ -488,31 +489,31 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 		}
 		else {
-			gebaeude = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
-			if (gebaeude != 0) {
+			tatort = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
+			if (tatort != 0) {
 				if (auftraggeber->entity_state.c == 6 || auftraggeber->entity_state.c == 7) {
-					io_FormatTextBuffer(nachricht_buf, 0x19e7, besitzer->entity_index.u16, gebaeude, 0x19c1);
+					io_FormatTextBuffer(nachricht_buf, 0x19e7, besitzer->entity_index.u16, tatort, 0x19c1);
 					he_MessageBoxQuickjump(
 						auftraggeber->entity_id.s32,
 						auftraggeber->entity_id.s32,
 						nachricht_buf,
 						1,
 						0x5f0,
-						gebaeude->entity_id.s32,
+						tatort->entity_id.s32,
 						-1,
 						0,
 						"_NACHRICHTEN_HS_75"
 					);
 				}
 				if (besitzer->entity_state.c == 6 || besitzer->entity_state.c == 7) {
-					io_FormatTextBuffer(nachricht_buf, 0x19e9, gebaeude);
+					io_FormatTextBuffer(nachricht_buf, 0x19e9, tatort);
 					he_MessageBoxQuickjump(
 						besitzer->entity_id.s32,
 						besitzer->entity_id.s32,
 						nachricht_buf,
 						1,
 						0x5f0,
-						gebaeude->entity_id.s32,
+						tatort->entity_id.s32,
 						-1,
 						0,
 						0
