@@ -18,6 +18,7 @@ extern int d3snd_DoorRoomSampleBank;
 extern int d3snd_CartSampleBank;
 extern int d3snd_FootstepSampleBank;
 extern int d3_ActiveSky;
+extern int d3_SkyLayers[6];
 extern char d3_FloorFogClampEnabled;
 extern char* SonnenstrahlenObjekt;
 extern int gm_GameSessionRunning;
@@ -122,9 +123,7 @@ void gm_ShutdownGameRuntime(void)
 	}
 	if (d3_ActiveSky != 0) {
 		int ctx = d3_ActiveSky;
-		for (entry = (int*) ((int) &gm_HourlyWeatherSlots.snow_effect + 0x4);
-			 (int) entry < ((int) &gm_HourlyWeatherSlots.snow_effect + 0x1c);
-			 entry++) {
+		for (entry = d3_SkyLayers; (int) entry < (int) (d3_SkyLayers + 6); entry++) {
 			if (*entry != 0) {
 				d3_RemoveSkyLayer(ctx, *entry);
 				ctx = d3_ActiveSky;
