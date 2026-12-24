@@ -6982,14 +6982,15 @@ built_va = "0x6d982c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b5de0"]
-file = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_Direct3DDevice8"
 kind = "GLOBAL"
 type = "void *"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
 size = 4
+moved_from = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
 
 ["GOLDTL.0x006b5de0".verification]
 status = "DISPLACED"
@@ -8936,14 +8937,15 @@ built_va = "0x8743fc"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x014ce820"]
-file = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3d_PresentParams"
 kind = "GLOBAL"
 type = "int[13]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T22:52:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
 size = 52
+moved_from = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
 
 ["GOLDTL.0x014ce820".verification]
 status = "DISPLACED"
@@ -24489,10 +24491,11 @@ type = "float[3]"
 name = "d3_GammaBrightness"
 size = 12
 section = ".data"
-file = "src/Develop/Units/d3/d3_SetGammaParams.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Reference .data reads zero at this VA; scaffold definition carries the measured values."
-updated_by = "rename"
-updated_at = "2026-11-28T12:09:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
+moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x006b5df8".verification]
 status = "DISPLACED"
@@ -24507,10 +24510,11 @@ type = "float[3]"
 name = "d3_GammaContrast"
 size = 12
 section = ".data"
-file = "src/Develop/Units/d3/d3_SetGammaParams.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Reference .data reads 1.0f,1.0f,1.0f at this VA."
-updated_by = "rename"
-updated_at = "2026-11-28T12:09:35+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
+moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x006777b0".verification]
 status = "DISPLACED"
@@ -24525,10 +24529,11 @@ type = "float[3]"
 name = "d3_GammaExponent"
 size = 12
 section = ".data"
-file = "src/Develop/Units/d3/d3_SetGammaParams.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Reference .data reads 1.0f,1.0f,1.0f at this VA."
-updated_by = "rename"
-updated_at = "2026-11-28T12:09:40+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
+moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x006777bc".verification]
 status = "DISPLACED"
@@ -25386,11 +25391,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "unsigned long"
 name = "d3_LastReleaseRefCount"
 section = ".bss"
-file = "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Type conflict canonicalized: majority .c declaration 'unsigned long' (13 of 15 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
 size = 4
+moved_from = "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c"
 
 ["GOLDTL.0x014ce728".verification]
 status = "DISPLACED"
