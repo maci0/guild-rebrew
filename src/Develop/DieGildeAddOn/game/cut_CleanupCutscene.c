@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-int evt_LastGfxScriptId = 0xffffffff;
 /* clang-format off */
 extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"

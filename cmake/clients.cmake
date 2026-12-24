@@ -276,8 +276,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/gm_GetCitySkillAverage.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c
     src/Develop/DieGildeAddOn/game/gm_FreeHistoricalTable.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/evt_EnterFunction.c
-    src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/KillSampleBank.c
     src/Develop/DieGildeAddOn/game/ecmd_LoadScene.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/StopScript.c

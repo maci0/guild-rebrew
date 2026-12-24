@@ -81,7 +81,7 @@ EXPECTED = {
             ("GOLDDE", "0x004c01b0"),
         ]
     },
-    "DieGildeAddOn/game/evt_AllocVariable.c": {
+    "Units/script/script.c": {
         "evt_AllocVariable": [
             ("GOLD", "0x00428eb0"),
             ("GOLDTL", "0x00427740"),
@@ -370,7 +370,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
         "Units/d3_tools/d3_tools.c": ("#include <stdlib.h>", "rand()"),
         "Units/d3/d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
         "Units/d3/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
-        "DieGildeAddOn/game/evt_AllocVariable.c": ("#include <string.h>", "memset("),
+        "Units/script/script.c": ("#include <string.h>", "memset("),
         "DieGildeAddOn/game/hmt_CreateBinaryFile.c": (
             "#include <windows.h>",
             "GetPrivateProfileStringA(",

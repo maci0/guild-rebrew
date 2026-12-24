@@ -59,7 +59,7 @@ void d2_DestroyForm(int);
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 void main_RunFrameLoop(int, int);
 void d2_ReleaseOverlaySprite(unsigned char*);
-void evt_AllocScriptEngineBuffers(void);
+void evt_InitScriptEngine(void);
 void evt_GetLoadAndRunGfxScriptFunc(void);
 int main_PumpWindowMessages(void);
 /* clang-format off */

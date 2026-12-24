@@ -233,9 +233,6 @@ impl = ""
 impl = ""
 
 # Real Gold translation units now define these symbols; no placeholder is emitted.
-[specials.evt_LastGfxScriptId]
-impl = ""
-
 [specials.CloseVideo]
 impl = ""
 
