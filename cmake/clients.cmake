@@ -306,7 +306,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_Destroy.c
     src/Develop/Units/d3/d3sm_FindNearestValidCell.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c
-    src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c)
+    src/Develop/Units/d2.v1/d2_EnterMenuScreen.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c
     src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c
