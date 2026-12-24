@@ -8,9 +8,7 @@ typedef struct Handler {
 extern Handler main_FrameHandlerStack[];
 extern int main_FrameLoopDepth;
 extern volatile unsigned int gm_GameTicks;
-#if !defined(REBREW_GOLD)
 int d2_QuickChatLastTick = 0xffffffff;
-#endif
 extern int d2_QuickChatFormId;
 extern char lb_QuickChatBuffer[];
 

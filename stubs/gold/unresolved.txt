@@ -3144,9 +3144,6 @@ cm_WaitNetworkSyncBanner.c.obj : error LNK2001: unresolved external symbol _cut_
 cut_CleanupCutscene.c.obj : error LNK2001: unresolved external symbol _cut_EventLoopFlags
 cut_ExecuteCutscene.c.obj : error LNK2001: unresolved external symbol _cut_EventLoopFlags
 cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _cut_EventLoopFlags
-cm_ex_handlers.c.obj : error LNK2001: unresolved external symbol _d2_QuickChatLastTick
-d2_RunChatConsole.c.obj : error LNK2001: unresolved external symbol _d2_QuickChatLastTick
-d2_UpdateQuickChatOverlay.c.obj : error LNK2001: unresolved external symbol _d2_QuickChatLastTick
 cm_ex_handlers.c.obj : error LNK2001: unresolved external symbol _lb_QuickChatBuffer
 d2_RunChatConsole.c.obj : error LNK2001: unresolved external symbol _lb_QuickChatBuffer
 d2_UpdateQuickChatOverlay.c.obj : error LNK2001: unresolved external symbol _lb_QuickChatBuffer

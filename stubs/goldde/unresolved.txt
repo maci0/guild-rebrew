@@ -63,7 +63,6 @@ lb_RequestToggleReady.c.obj : error LNK2001: unresolved external symbol _lb_Loca
 he_RunMarktSupervisor.c.obj : error LNK2001: unresolved external symbol _gm_MarketStockTable
 gm_ResetCityStats.c.obj : error LNK2001: unresolved external symbol _gm_CrimeGrid
 d2_duell_prompts.c.obj : error LNK2001: unresolved external symbol _cut_EventLoopFlags
-cm_ex_handlers.c.obj : error LNK2001: unresolved external symbol _d2_QuickChatLastTick
 cm_ex_handlers.c.obj : error LNK2001: unresolved external symbol _lb_QuickChatBuffer
 command.c.obj : error LNK2001: unresolved external symbol _srv_ConnectionSlots
 loadsave.c.obj : error LNK2001: unresolved external symbol _gm_NextEntityId

@@ -345,7 +345,6 @@ VAR _ch_UpdateCharactersEnabled, 0x623eac
 VAR _main_RenderSceneLayerFlag, 0x623eb0
 VAR _main_RenderHudLayerFlag, 0x623eb4
 VAR _d2_ChatFilterChannelFlags, 0x623ebc
-VAR _d2_QuickChatLastTick, 0x623ec4
 VAR _d2_QuickChatFormId, 0x623ec8
 VAR _d3_LastStormHour, 0x623ecc
 VAR _cut_PendingCutscenesReady, 0x624560
