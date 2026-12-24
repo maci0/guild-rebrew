@@ -1121,7 +1121,6 @@ VAR _tp_d2_ActiveHudSlot, 0x7749e4
 VAR _d2_UiActionModalActive, 0x7749e8
 VAR _he_SensenmannMusicActive, 0x7749ec
 VAR _he_TradeCartSearchList, 0x7749f0
-VAR _g_7749f4, 0x7749f4
 VAR _main_MessageFilterMask, 0x7749f4
 VAR _d2_TutorialSampleBanks, 0x7749f8
 VAR _d2_TutorialNodeList, 0x774a10
@@ -1854,7 +1853,7 @@ VAR _d3_SceneRenderListTailSentinel, 0x1040640
 VAR _g_1040954, 0x1040954
 VAR _d3_SceneRenderListTail, 0x1040958
 VAR _tp_d3_RenderVertexBuffer, 0x104095c
-VAR _g_1040960, 0x1040960
+VAR _d3_SceneRenderListHeadSentinel, 0x1040960
 VAR _d3_SceneRenderListHead, 0x1040c74
 VAR _g_1040c78, 0x1040c78
 VAR _d3_ReflectionNormalMatrix, 0x1040c80
@@ -1882,7 +1881,7 @@ VAR _d3_ViewportZFar, 0x10421a0
 VAR _g_10421c0, 0x10421c0
 VAR _d3_AnimListHead, 0x1042320
 VAR _g_1042324, 0x1042324
-VAR _d3_SceneObjectSentinel, 0x1042340
+VAR _d3_SceneRootSentinel, 0x1042340
 VAR _d3_SceneRootSentinelTail, 0x1042538
 VAR _d3_SceneObjectTailSentinelFlags, 0x1042557
 VAR _d3_ViewportLeft, 0x1042570

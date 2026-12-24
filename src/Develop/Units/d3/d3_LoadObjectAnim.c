@@ -1,26 +1,28 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object_animation.h"
+#include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/vfs/vfs.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/Error/error_message.h"
+extern volatile int gm_GameTicks;
+extern void* vfs_RootDir;
 /* clang-format on */
-extern char vfs_RootDir[];
-extern char gm_GameTicks[];
+
+#ifdef REBREW_GOLD
+#define READ_DWORD vfs_ReadDword
+#else
+int vfs_ReadDwordTL(void*, void*);
+#define READ_DWORD vfs_ReadDwordTL
+#endif
+
 void d3_FreeObjectAnimation(void*);
 char* d3_AppendVfsAssetPath(char*, char*);
-void* vfs_Tfopen(const char*, const char*, void*);
-int vfs_ReadDwordTL(void*, void*);
-char* m_alloc(int, char*);
-int bio_rd_array_quick(void*, int, void**);
-void ReportMessage(const char*);
-void CloseVfsStream(void*);
+int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
 
-typedef struct {
-	int a;
-	int b;
-	int c;
-} T4321a0;
-int d3_StepAnimFrame(T4321a0, int, int, int, int);
-
+/* ADDRESS: GOLD 0x0044e2e0 */
 /* ADDRESS: GOLDTL 0x0044c460 */
 /* ADDRESS: GOLDDETL 0x00442900 */
+/* ADDRESS: GOLDDE 0x0044e2e0 */
 char* d3_LoadObjectAnim(char* path, char* object, char loop)
 {
 	char* r;
@@ -36,12 +38,12 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 	}
 	p = d3_AppendVfsAssetPath(path, ".oam");
 	if ((p && *(int*) (object + 0x218) == 4) || *(int*) (object + 0x218) == 3) {
-		h = vfs_Tfopen(p, "rb", *(void**) &vfs_RootDir);
-		vfs_ReadDwordTL(h, &hdr);
+		h = vfs_Tfopen(p, "rb", vfs_RootDir);
+		READ_DWORD(h, &hdr);
 		if (hdr == 0x3a610001) {
 			r = m_alloc(0x44, "d3_io:ObjAnim");
-			vfs_ReadDwordTL(h, r);
-			vfs_ReadDwordTL(h, r + 0x2c);
+			READ_DWORD(h, r);
+			READ_DWORD(h, r + 0x2c);
 			((unsigned char*) r)[0x2d] &= 0xdf;
 			((unsigned char*) r)[0x34] =
 				((((unsigned char*) r)[0x34] ^ ((unsigned char) loop << 1)) & 2) ^ ((unsigned char*) r)[0x34];
@@ -65,7 +67,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 				i = n - 1;
 				((D3_OBJECT_ANIMATION*) r)->f_4 = i;
 				((D3_OBJECT_ANIMATION*) r)->f_c = *(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + i * 0x58) - 1;
-				((D3_OBJECT_ANIMATION*) r)->f_8 = d3_StepAnimFrame(*(T4321a0*) (r + 0x2c), i, 0, i, n);
+				((D3_OBJECT_ANIMATION*) r)->f_8 = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (r + 0x2c), i, 0, i, n);
 			}
 			else {
 				((D3_OBJECT_ANIMATION*) r)->f_8 = 1;
@@ -76,6 +78,6 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 		CloseVfsStream(h);
 	}
 	*(char**) (object + 0x1d0) = r;
-	*(int*) (object + 0x40) = *(int*) &gm_GameTicks;
+	*(int*) (object + 0x40) = gm_GameTicks;
 	return r;
 }

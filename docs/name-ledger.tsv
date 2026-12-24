@@ -11346,3 +11346,21 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-25	GOLDTL.0x009baa04	d3_LobbySceneDirty	lb_LobbyChanged	inferred	medium	GOLD.0x00936404, GOLDDE.0x00936404, GOLDDETL.0x009625c4	Set by every lobby command.
 2026-12-25	GOLDTL.0x00772e8c	d2_ChatLogReadCursor	lb_ChatLogReadCursor	inferred	medium	GOLD.0x006f0cdc, GOLDDE.0x006f0cdc, GOLDDETL.0x0071c1ac	Read cursor of the lobby chat log.
 2026-12-25	GOLDTL.0x004f9300	lb_ExPlayerRecordBroadcast	gm_HandleIncitingHatredPrivilege	inferred	high	GOLD.0x004f6f10, GOLDDE.0x004f6f10, GOLDDETL.0x004e50e0	Handler of privilege 37 in slot 0x25 of the privilege table, opens d2_ShowIncitingHatredDialog, text 0x1dce (_PA_UNIQUE_HASS_ERZEUGEN_LISTE). The server function lb_ExPlayerRecordBroadcast is another one and keeps its name.
+2026-12-25	GOLDTL.0x00437890	d3_NextVisibleSceneNode	d3_GetNextSceneNode	inferred	high	GOLD.0x00438c30	Same code as d3_GetNextSceneNode in Gold; the flag it tests marks the children list, not visibility.
+2026-12-25	GOLDDETL.0x00430ae0	d3_NextVisibleSceneNode	d3_GetNextSceneNode	inferred	high	GOLD.0x00438c30	Same code as d3_GetNextSceneNode in Gold; the flag it tests marks the children list, not visibility.
+2026-12-25	GOLD.0x004556d0	d3_UnlinkEffect	d3_UnlinkFromRenderList	inferred	high	GOLDTL.0x004523a0	Same code as d3_UnlinkFromRenderList in T&L: takes a node out of the scene render list.
+2026-12-25	GOLDDE.0x004556e0	d3_UnlinkEffect	d3_UnlinkFromRenderList	inferred	high	GOLDTL.0x004523a0	Same code as d3_UnlinkFromRenderList in T&L: takes a node out of the scene render list.
+2026-12-25	GOLD.0x0044e2e0	d3_LoadObjectAnimFromFile	d3_LoadObjectAnim	attested	high	GOLDTL.0x0044c460	Its error text names it: "d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!"
+2026-12-25	GOLDDE.0x0044e2e0	d3_LoadObjectAnimFromFile	d3_LoadObjectAnim	attested	high	GOLDTL.0x0044c460	Its error text names it: "d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!"
+2026-12-25	GOLD.0x0053dd30	d2_SetTooltipPanelVisible	d2_SetEventLeisteVisibility	inferred	high	GOLDTL.0x00545a80	Same code as in T&L; shows the form that d2_CreateEventBar loads from Panel\Event_Leiste.
+2026-12-25	GOLDDE.0x0053dad0	d2_SetTooltipPanelVisible	d2_SetEventLeisteVisibility	inferred	high	GOLDTL.0x00545a80	Same code as in T&L; shows the form that d2_CreateEventBar loads from Panel\Event_Leiste.
+2026-12-25	GOLDTL.0x01042340	d3_SceneObjectSentinel	d3_SceneRootSentinel	inferred	high	GOLD.0x00fc2700	Same operand of d3_SaveScene and d3_GetNextSceneNode callers; one name in all four clients.
+2026-12-25	GOLDDETL.0x00fe7640	d3_SceneObjectSentinel	d3_SceneRootSentinel	inferred	high	GOLD.0x00fc2700	Same operand of d3_SaveScene and d3_GetNextSceneNode callers; one name in all four clients.
+2026-12-25	GOLDTL.0x01040960	g_1040960	d3_SceneRenderListHeadSentinel	inferred	high	GOLD.0x00fb95e0	Same operand of d3_UnlinkFromRenderList and d3_InitSceneLevel.
+2026-12-25	GOLDDETL.0x00fe5da0	g_1040960	d3_SceneRenderListHeadSentinel	inferred	high	GOLD.0x00fb95e0	Same operand of d3_UnlinkFromRenderList and d3_InitSceneLevel.
+2026-12-25	GOLD.0x00fb9598	g_fb9598	d3_SceneRenderListTail	inferred	high	GOLDTL.0x01040958	Same operand of d3_UnlinkFromRenderList and d3_SelectSceneContext.
+2026-12-25	GOLDDE.0x00fb9598	g_fb9598	d3_SceneRenderListTail	inferred	high	GOLDTL.0x01040958	Same operand of d3_UnlinkFromRenderList and d3_SelectSceneContext.
+2026-12-25	GOLD.0x00633b1c	g_633b1c	d3_SceneLightingVec	inferred	medium	GOLDTL.0x006b86c4	Same operand of d3_SaveScene and d3_ClearSceneState.
+2026-12-25	GOLDDE.0x00633b1c	g_633b1c	d3_SceneLightingVec	inferred	medium	GOLDTL.0x006b86c4	Same operand of d3_SaveScene and d3_ClearSceneState.
+2026-12-25	GOLD.0x00633df8	g_633df8	d3_InteriorSupermap	inferred	high	GOLDTL.0x006b89e4	Same operand of d3_InitUniverse and d3_SelectSceneContext.
+2026-12-25	GOLDDE.0x00633df8	g_633df8	d3_InteriorSupermap	inferred	high	GOLDTL.0x006b89e4	Same operand of d3_InitUniverse and d3_SelectSceneContext.

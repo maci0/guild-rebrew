@@ -8,7 +8,7 @@ extern char d3_SceneRenderListTailSentinel[];
 extern int g_fb98f4;
 extern int g_fb9594;
 extern int g_fb98f8;
-extern int g_fb9598;
+extern char* d3_SceneRenderListTail;
 extern int g_fb95a0;
 extern int g_fb95a4;
 extern float g_fb95a8;
@@ -28,7 +28,7 @@ void d3_ResetRenderGeometryScratch(void)
 	g_fb98f4 = ((int) d3_SceneRenderListTailSentinel);
 	g_fb9594 = 0;
 	g_fb98f8 = 0;
-	g_fb9598 = ((int) d3_SceneRenderListHeadSentinel);
+	d3_SceneRenderListTail = d3_SceneRenderListHeadSentinel;
 	g_fb95a0 = 0;
 	g_fb95a4 = 0;
 	g_fb95a8 = 1.0f;

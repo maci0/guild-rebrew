@@ -148,7 +148,7 @@ typedef struct D3_PARTICLE_SYSTEM {
 extern int g_fb9074;
 extern int g_6333cc;
 extern int d3_ActiveScene;
-extern char* g_fb9598;
+extern char* d3_SceneRenderListTail;
 extern char g_fb9280[];
 
 SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
@@ -214,10 +214,10 @@ char* d3_CreateParticleSystem(
 			d3_InitSceneObject(((char*) s) + 0xe8);
 			s->f_2e0 = a4;
 			s->f_2f0 = d3_ActiveScene;
-			s->f_318 = g_fb9598;
+			s->f_318 = d3_SceneRenderListTail;
 			s->f_314 = g_fb9280;
-			*(char**) (g_fb9598 + 0x314) = (char*) s;
-			g_fb9598 = (char*) s;
+			*(char**) (d3_SceneRenderListTail + 0x314) = (char*) s;
+			d3_SceneRenderListTail = (char*) s;
 		}
 	}
 	return (char*) s;

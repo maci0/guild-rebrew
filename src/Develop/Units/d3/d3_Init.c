@@ -429,9 +429,9 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 	d3_SceneObjectTailSentinelFlags |= 2;
 	g_1043277 |= 2;
 	d3_InitSceneObject((&d3_SceneObjectHeadSentinel));
-	d3_InitSceneObject(d3_SceneObjectSentinel);
+	d3_InitSceneObject(d3_SceneRootSentinel);
 	n = d3d_CapsMaxActiveLights;
-	d3_ObjectListHead = d3_SceneObjectSentinel;
+	d3_ObjectListHead = d3_SceneRootSentinel;
 	d3_SceneRootSentinelTail = (&d3_SceneObjectHeadSentinel);
 	d3_ActiveCamera = 0;
 	d3_ModelListHead = d3_ModelListSentinel;

@@ -148,7 +148,7 @@ extern short io_PolledCursorY;
 extern char hst_EventHistoryFlags[];
 extern char hst_HistoryGroups[];
 extern char d3_SceneRenderListTailSentinel[];
-extern char d3_SceneObjectSentinel[];
+extern char d3_SceneRootSentinel[];
 extern char d3_ModelListSentinel[];
 extern char d3_AnimListSentinel[];
 extern char d3_D3DViewport[];

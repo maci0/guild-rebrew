@@ -149,7 +149,7 @@ kind = "GLOBAL"
 type = "void (__stdcall *)(int)"
 section = ".rdata"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:30+00:00"
+updated_at = "2026-12-24T19:53:37+00:00"
 storage_kind = "import"
 size = 4
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -169,7 +169,7 @@ kind = "GLOBAL"
 type = "void (__stdcall *)(void)"
 section = ".rdata"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:30+00:00"
+updated_at = "2026-12-24T19:53:37+00:00"
 storage_kind = "import"
 size = 4
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -189,7 +189,7 @@ kind = "GLOBAL"
 type = "void (__stdcall *)(int, int)"
 section = ".rdata"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:30+00:00"
+updated_at = "2026-12-24T19:53:37+00:00"
 storage_kind = "import"
 size = 4
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -2399,7 +2399,7 @@ kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:30+00:00"
+updated_at = "2026-12-24T19:53:37+00:00"
 size = 4
 storage_kind = "object"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -4758,7 +4758,7 @@ kind = "GLOBAL"
 type = "NT_CONNECTION"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:30+00:00"
+updated_at = "2026-12-24T19:53:37+00:00"
 size = 24
 storage_kind = "object"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -4778,7 +4778,7 @@ kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:41:30+00:00"
+updated_at = "2026-12-24T19:53:37+00:00"
 size = 4
 storage_kind = "alias"
 backing = "nt_Connection"
@@ -6990,7 +6990,7 @@ kind = "GLOBAL"
 type = "void *"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:50:25+00:00"
+updated_at = "2026-12-24T20:27:46+00:00"
 size = 4
 moved_from = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
 
@@ -8955,7 +8955,7 @@ kind = "GLOBAL"
 type = "int[13]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:50:25+00:00"
+updated_at = "2026-12-24T20:27:46+00:00"
 size = 52
 moved_from = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
 
@@ -23616,7 +23616,7 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x006311fc".verification]
@@ -23637,7 +23637,7 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x006311f8".verification]
@@ -23658,7 +23658,7 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x005f3c48".verification]
@@ -23679,7 +23679,7 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x01464fa8".verification]
@@ -23700,7 +23700,7 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x014635b0".verification]
@@ -23721,7 +23721,7 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0146356c".verification]
@@ -23740,7 +23740,7 @@ type = "DD_DEVICE[8]"
 note = "Declaration-only native operand view; no C definition or storage owner established. Complete array allocation extent unknown; element stride is evidenced separately. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 size = 6592
 
@@ -23760,7 +23760,7 @@ type = "DD_DRIVER[]"
 note = "Declaration-only native operand view; no C definition or storage owner established. Complete array allocation extent unknown; element stride is evidenced separately. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x01465100".verification]
@@ -23781,7 +23781,7 @@ storage_kind = "alias"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership. Native text-pointer table view: backing txt_TextEntries, byte offset 0xe1fc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 backing = "txt_TextEntries"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
@@ -23803,7 +23803,7 @@ storage_kind = "alias"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership. Native text-pointer table view: backing txt_TextEntries, byte offset 0xe200. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 backing = "txt_TextEntries"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
@@ -23825,7 +23825,7 @@ storage_kind = "alias"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership. Native text-pointer table view: backing txt_TextEntries, byte offset 0xe204. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 backing = "txt_TextEntries"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
@@ -23847,7 +23847,7 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".rdata"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x005eeed0".verification]
@@ -23868,7 +23868,7 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".rdata"
 updated_by = "rehome"
-updated_at = "2026-12-24T20:47:51+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x005eeec0".verification]
@@ -24503,7 +24503,7 @@ section = ".data"
 file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Reference .data reads zero at this VA; scaffold definition carries the measured values."
 updated_by = "rehome"
-updated_at = "2026-12-24T20:50:35+00:00"
+updated_at = "2026-12-24T20:27:46+00:00"
 moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x006b5df8".verification]
@@ -24522,7 +24522,7 @@ section = ".data"
 file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Reference .data reads 1.0f,1.0f,1.0f at this VA."
 updated_by = "rehome"
-updated_at = "2026-12-24T20:50:35+00:00"
+updated_at = "2026-12-24T20:27:46+00:00"
 moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x006777b0".verification]
@@ -24541,7 +24541,7 @@ section = ".data"
 file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Reference .data reads 1.0f,1.0f,1.0f at this VA."
 updated_by = "rehome"
-updated_at = "2026-12-24T20:50:35+00:00"
+updated_at = "2026-12-24T20:27:46+00:00"
 moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x006777bc".verification]
@@ -24780,7 +24780,7 @@ section = ".bss"
 file = "src/Develop/Units/Msx/msx.c"
 note = "Type conflict canonicalized: majority .c declaration 'CRITICAL_SECTION' (4 of 6 .c files)."
 updated_by = "rehome"
-updated_at = "2026-12-24T20:45:19+00:00"
+updated_at = "2026-12-24T20:05:44+00:00"
 size = 24
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
@@ -25403,7 +25403,7 @@ section = ".bss"
 file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Type conflict canonicalized: majority .c declaration 'unsigned long' (13 of 15 .c files)."
 updated_by = "rehome"
-updated_at = "2026-12-24T20:50:15+00:00"
+updated_at = "2026-12-24T20:27:46+00:00"
 size = 4
 moved_from = "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c"
 
@@ -163507,10 +163507,10 @@ updated_at = "2026-12-23T17:40:03+00:00"
 
 ["GOLD.0x00633b1c"]
 type = "VECTOR3"
-name = "g_633b1c"
+name = "d3_SceneLightingVec"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-23T17:40:03+00:00"
+updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x0063373c"]
 type = "unsigned char"
@@ -163600,10 +163600,10 @@ updated_at = "2026-12-23T17:40:31+00:00"
 
 ["GOLDDE.0x00633b1c"]
 type = "VECTOR3"
-name = "g_633b1c"
+name = "d3_SceneLightingVec"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-23T17:40:31+00:00"
+updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x0063373c"]
 type = "unsigned char"
@@ -164368,16 +164368,20 @@ updated_at = "2026-12-23T22:52:44+00:00"
 ["GOLD.0x00633b20"]
 name = "g_633b20"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:48+00:00"
 
 ["GOLD.0x00633b24"]
 name = "g_633b24"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:48+00:00"
 
 ["GOLD.0x00633dc4"]
 name = "d3s_ShadowCellCount"
@@ -164396,9 +164400,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:44+00:00"
 
 ["GOLD.0x00633df8"]
-name = "g_633df8"
+name = "d3_InteriorSupermap"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x00633f08"]
 name = "g_633f08"
@@ -166646,11 +166652,13 @@ type = "int"
 size = 4
 
 ["GOLD.0x00fb9598"]
-name = "g_fb9598"
+name = "d3_SceneRenderListTail"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "char *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x00fb95a0"]
 name = "g_fb95a0"
@@ -171951,8 +171959,10 @@ type = "void *"
 size = 4
 
 ["GOLDTL.0x01040960"]
-name = "g_1040960"
+name = "d3_SceneRenderListHeadSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:41+00:00"
 
 ["GOLDTL.0x01040c78"]
 name = "g_1040c78"
@@ -171969,8 +171979,10 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x01042340"]
-name = "d3_SceneObjectSentinel"
+name = "d3_SceneRootSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:41+00:00"
 
 ["GOLDTL.0x01042574"]
 name = "d3_ViewportTop"
@@ -175372,16 +175384,20 @@ updated_at = "2026-12-23T22:53:48+00:00"
 ["GOLDDE.0x00633b20"]
 name = "g_633b20"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:51+00:00"
 
 ["GOLDDE.0x00633b24"]
 name = "g_633b24"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:51+00:00"
 
 ["GOLDDE.0x00633dc4"]
 name = "d3s_ShadowCellCount"
@@ -175400,9 +175416,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:48+00:00"
 
 ["GOLDDE.0x00633df8"]
-name = "g_633df8"
+name = "d3_InteriorSupermap"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x00633f08"]
 name = "g_633f08"
@@ -177642,11 +177660,13 @@ type = "int"
 size = 4
 
 ["GOLDDE.0x00fb9598"]
-name = "g_fb9598"
+name = "d3_SceneRenderListTail"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "char *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x00fb95a0"]
 name = "g_fb95a0"
@@ -183052,8 +183072,10 @@ type = "void *"
 size = 4
 
 ["GOLDDETL.0x00fe5da0"]
-name = "g_1040960"
+name = "d3_SceneRenderListHeadSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:44+00:00"
 
 ["GOLDDETL.0x00fe60b8"]
 name = "g_1040c78"
@@ -183070,8 +183092,10 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x00fe7640"]
-name = "d3_SceneObjectSentinel"
+name = "d3_SceneRootSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:44+00:00"
 
 ["GOLDDETL.0x00fe7874"]
 name = "d3_ViewportTop"
@@ -188171,7 +188195,6 @@ file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
 updated_by = "data"
 updated_at = "2026-12-24T12:01:52+00:00"
 section = ".data"
-
 ["GOLDTL.0x0067b668"]
 type = "D3_CHUNK_ENTRY[16]"
 name = "d3_MaterialChunkTable"

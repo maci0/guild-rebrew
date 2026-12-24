@@ -127,10 +127,9 @@ void d3_CleanupObjectDrawData(D3_OBJECT* object);
 void d3_CleanupObjectAuxSlots(D3_OBJECT* object);
 
 #ifdef REBREW_GOLD
+void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix);
 /* Declaration views of the list sentinel and its pointer field at +0x1f4.
  * The sentinel's complete extent and storage owner remain unknown. */
-/* ADDRESS: GOLD 0x00fc2700 */
-extern char d3_SceneRootSentinel[];
 /* ADDRESS: GOLD 0x00fc28f4 */
 extern char* d3_SceneRootSentinelTail;
 void d3_RegisterSceneObject(char* object);
@@ -487,7 +486,8 @@ extern float d3_SceneAmbientColorB;
 extern float d3_SceneAmbientColorG;
 extern char lb_PlayerRecords[];
 extern int d3_SceneLightingColors[];
-extern char d3_SceneObjectSentinel[];
+/* ADDRESS: GOLD 0x00fc2700 */
+extern char d3_SceneRootSentinel[];
 extern char* d3_SceneRenderListHead;
 extern int d3_SceneRenderLock;
 void d3_ScheduleActionTimer(char* owner, int duration, int arg);
@@ -569,7 +569,7 @@ char d3_ToggleObjectHighlightCallback(char* a, char on);
 char d3_ToggleSceneObjFlag(char* e, int flag);
 void d3_TransformToObjectSpace(char* o, float* v, float* out);
 void d3_TransposeMatrix4x4(int* src, int* dst);
-void d3_UnlinkEffect(char* node);
+char* d3_GetNextSceneNode(char* node);
 void d3_UnlinkFromRenderList(char* node);
 void d3_RemoveSkyLayer(char* owner, char* n);
 int d3_UnlockSurface(void* surface);
@@ -856,7 +856,7 @@ extern float d3_LightAtten1Scale;
 extern float d3_LightAtten2Base;
 extern float d3_LightAtten2Scale;
 extern void* d3_LineVertexBuffer;
-char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag);
+void d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag);
 extern int lb_LobbyChanged;
 extern int lb_SessionState;
 extern int d3_MaxGeometryUpdateVerts;

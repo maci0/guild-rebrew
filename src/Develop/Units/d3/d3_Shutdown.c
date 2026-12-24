@@ -184,7 +184,7 @@ void d3_Shutdown(void)
 	for (i = 0; i < 64; i++) {
 		if (i != saved && ((Slot_439490*) d3_SceneContextSlots)[i].used != 0) {
 			d3_SelectSceneContext(i, 1);
-			while (d3_ObjectListHead != d3_SceneObjectSentinel) {
+			while (d3_ObjectListHead != d3_SceneRootSentinel) {
 				d3_DisposeObject(d3_ObjectListHead);
 			}
 			d3_MegaCamera = 0;
@@ -208,7 +208,7 @@ void d3_Shutdown(void)
 	if (saved != d3_CurrentContextIndex) {
 		d3_SelectSceneContext(saved, 1);
 	}
-	while (d3_ObjectListHead != d3_SceneObjectSentinel) {
+	while (d3_ObjectListHead != d3_SceneRootSentinel) {
 		d3_DisposeObject(d3_ObjectListHead);
 	}
 	if (d3_CurrentFloor != 0) {

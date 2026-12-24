@@ -637,7 +637,7 @@ VAR _g_633b10, 0x633b10
 VAR _d3_LightingUpdatePending, 0x633b14
 VAR _g_633b14, 0x633b14
 VAR _d3_MorphLightRadius, 0x633b18
-VAR _g_633b1c, 0x633b1c
+VAR _d3_SceneLightingVec, 0x633b1c
 VAR _g_633b20, 0x633b20
 VAR _g_633b24, 0x633b24
 VAR _d3_TransformedBoundsCorners, 0x633b30
@@ -655,7 +655,7 @@ VAR _d3s_ShadowCacheEntries, 0x633dd0
 VAR _d3_ActiveSky, 0x633dd4
 VAR _g_633dd4, 0x633dd4
 VAR _d3_TerrainLayerSurfaceTypes, 0x633dd8
-VAR _g_633df8, 0x633df8
+VAR _d3_InteriorSupermap, 0x633df8
 VAR _d3_CachedTerrainMap, 0x633dfc
 VAR _d3_ResolvedTexturePathBuf, 0x633e00
 VAR _d3_TextureReloadResetState, 0x633f00
@@ -1130,7 +1130,6 @@ VAR _tp_d2_ActiveHudSlot, 0x6f262c
 VAR _d2_UiActionModalActive, 0x6f2630
 VAR _he_SensenmannMusicActive, 0x6f2634
 VAR _he_TradeCartSearchList, 0x6f2638
-VAR _g_6f263c, 0x6f263c
 VAR _main_MessageFilterMask, 0x6f263c
 VAR _d2_TutorialSampleBanks, 0x6f2640
 VAR _d2_TutorialNodeList, 0x6f2658
@@ -1938,7 +1937,7 @@ VAR _d3_RasterHeightGrid, 0xfb9270
 VAR _d3_SceneRenderListTailSentinel, 0xfb9280
 VAR _g_fb9280, 0xfb9280
 VAR _g_fb9594, 0xfb9594
-VAR _g_fb9598, 0xfb9598
+VAR _d3_SceneRenderListTail, 0xfb9598
 VAR _g_fb95a0, 0xfb95a0
 VAR _g_fb95a4, 0xfb95a4
 VAR _g_fb95a8, 0xfb95a8
@@ -1990,7 +1989,6 @@ VAR _d3_AnimListTailSentinel, 0xfc2580
 VAR _d3_AnimListHead, 0xfc26e0
 VAR _g_fc26e0, 0xfc26e0
 VAR _d3_TriangleOffsetV, 0xfc26ec
-VAR _d3_SceneObjectSentinel, 0xfc2700
 VAR _d3_SceneRootSentinel, 0xfc2700
 VAR _g_fc2700, 0xfc2700
 VAR _d3_SceneRootSentinelTail, 0xfc28f4

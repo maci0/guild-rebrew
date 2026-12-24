@@ -20,6 +20,6 @@ int m_UnlinkAndFreeNode(char* a)
 	if (q != 0) {
 		*(char**) (q + 0x38) = *(char**) (a + 0x38);
 	}
-	m_FreeTracked((int) a);
+	m_FreeTracked(a);
 	return 1;
 }

@@ -5,7 +5,6 @@
 /* clang-format on */
 void d3_ClearAuxSlotState(void);
 void d3_SetFogEnabled(char on);
-char* d3_NextVisibleSceneNode(char* node);
 void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(void));
 void d3_InvalidateSceneRenderCache(unsigned char a);
 extern unsigned char d3_RenderQualityFlags[8];
@@ -72,12 +71,12 @@ char d3_HandleDebugCameraHotkeys(void)
 		case 0x2e:
 			node = d3_ActiveCamera;
 			if (d3_DebugSelectedNode == (int) node) {
-				for (node = d3_ObjectListHead; *(int*) (node + 0x218) != 4; node = d3_NextVisibleSceneNode(node)) {
-					if (node == d3_SceneObjectSentinel) {
+				for (node = d3_ObjectListHead; *(int*) (node + 0x218) != 4; node = d3_GetNextSceneNode(node)) {
+					if (node == d3_SceneRootSentinel) {
 						return 0;
 					}
 				}
-				if (node == d3_SceneObjectSentinel) {
+				if (node == d3_SceneRootSentinel) {
 					return 0;
 				}
 			}
