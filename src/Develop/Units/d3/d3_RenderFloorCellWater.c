@@ -226,8 +226,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					*(unsigned int*) (o + 0xc) = ((col << 8 | (red & 0xff)) << 8 | (green & 0xff)) << 8 | (blue & 0xff);
 					*(float*) (o + 0x10) = (float) span_column + ((D3_FLOOR_MATERIAL*) patch_record)->u_scroll;
 					*(float*) (o + 0x14) = (float) span_end_field[-2] + ((D3_FLOOR_MATERIAL*) patch_record)->v_scroll;
-					vertex_position[0] = vertex_position[0] + *(float*) (floor + 0x60);
 					o += 0x18;
+					vertex_position[0] += *(float*) (floor + 0x60);
 				}
 			}
 			span_end_field = (int*) ((char*) span_end_field + 20);

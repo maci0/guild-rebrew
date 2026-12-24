@@ -1690,9 +1690,9 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		((vfs_mode_bits*) (stream + 0x13c))->b5 = 0;
 		((vfs_mode_bits*) (stream + 0x13c))->read = 1;
 	set_mode:
+		vfs_OpenStreamCount++;
 		((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
 		((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
-		vfs_OpenStreamCount++;
 		return stream;
 	}
 	for (p = path; *p == '\\' || *p == '/'; p++) {
@@ -1739,9 +1739,9 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 	stream = (char*) m_PoolAlloc(vfs_ServerStreamPool, 0x140, 0x10);
 	*(void**) (stream + 0x100) = h;
 	strcpy(stream, path);
-	((vfs_mode_bits*) (stream + 0x13c))->read = 0;
+	((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
 	((vfs_mode_bits*) (stream + 0x13c))->b5 = 0;
-	goto set_mode;
+	((vfs_mode_bits*) (stream + 0x13c))->read = 0;
 done:
 	return stream;
 }

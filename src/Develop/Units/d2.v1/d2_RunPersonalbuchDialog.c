@@ -408,7 +408,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 					);
 				}
 			}
-			if (d2_DialogButtonAction != -1 && d2_CurrentElementId == handle_d && besitzer == 0) {
+			if (d2_DialogButtonAction != -1 && handle_d == d2_CurrentElementId && besitzer == 0) {
 				zeiger = he_StartHandlungSearch(2, 0, 7, 3, *(int*) (gebaeude + 1));
 				while (zeiger != 0) {
 					if (zeiger[0xac] == 0) {

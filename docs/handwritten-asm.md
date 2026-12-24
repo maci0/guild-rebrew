@@ -25,10 +25,6 @@ excluded. Most hits are compiler output or data decoded as code:
 - Single `pushad`, `popad`, `loop*`, `daa` or `aaa` hits inside functions
   that already reach RELOC from C are switch tables or strings decoded as
   code.
-- `imul edx; shrd eax, edx, n` in d3_SetupLeftEdgeStep (Gold 0x459e40,
-  GoldTL 0x456400, GoldDETL 0x44bbc0) and d3_RasterizeHeightRows (Gold
-  0x459fa0) is the MSVC 6 form of a 32-bit result of `(__int64) a * b >> n`
-  inside a frameless compiler body. Weak evidence, documented only.
 - Isolated 16-bit `add`, `sub`, `xor` and `inc` in large dialog and
   simulation functions sit in compiler code (short locals). Not asm.
 
@@ -150,6 +146,24 @@ assembler parser, used by clang-tidy, has no `$`).
   `src/Develop/Units/d3/d3_float_to_int.h`, used at 58 places in 13 files and
   in d3_RasterizeHeightTriangle. 24 places in d3_RenderFloor have no C yet.
 - NOASM: rounds half to even with `floor`.
+
+## Fixed-point helpers of the software rasterizer
+
+- d3_SetupLeftEdgeStep, d3_SetupRightEdgeStep, d3_SetupShadowLeftEdgeStep and
+  d3_RasterizeHeightRows (Gold 0x459d70-0x45a2c7, 0x45a660).
+- Native: each operand is stored to its stack slot and loaded again before
+  `imul edx; shrd eax, edx, n`, or before `sar edx, 16; shl eax, 16; idiv ebx`
+  with ebx saved around it. MSVC 6 compiles the same `__int64` expressions to
+  calls of `__allmul`, `__alldiv` and `__allshr`, which these functions lack.
+  d3_RasterizeHeightRows also fills a row with `clc`, `ror` by 16 and an
+  `adc` loop.
+- The T&L clients compute the same expressions with macros that do not
+  parenthesize the first argument: GoldTL 0x456441-0x45645b is
+  `(x1 - x0 * slope) >> 14`.
+- Reconstruction: `imul14`, `imul16` and `idiv16` in
+  `src/Develop/Units/d3/d3_fixed_math.h` (names from public texture mapping
+  tutorials, not from the binary) and d3_FillHeightSpan. The edge functions
+  match in every edition from one source.
 
 ## dd_InitDisplayMode
 

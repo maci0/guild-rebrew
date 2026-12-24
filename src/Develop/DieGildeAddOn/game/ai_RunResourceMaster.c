@@ -576,7 +576,7 @@ ltail:
 					st.kind = 4;
 				}
 				ai_DispatchMeisterAction((int*) &st);
-				if ((char*) meister->home_building.s32 == ai_MeisterDebugState.owner && ai_MeisterDebugProdCount < 4) {
+				if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 && ai_MeisterDebugProdCount < 4) {
 					*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + ai_MeisterDebugProdCount * 0x58) =
 						*(PRODUCTION_GOODS_RECORD*) st.rec;
 					ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;

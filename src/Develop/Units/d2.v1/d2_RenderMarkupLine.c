@@ -284,14 +284,17 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 		}
 		if (flag == 0) {
 			if (base < w->count) {
-				nrem = w->count - base;
 				kp = w->children + base;
+				nrem = w->count - base;
 				do {
 					tile = &MARKUP_TILES[*kp];
 					if (MARKUP_SKIP(tile) == 0) {
 						tval = MARKUP_TOKEN(i)->x_position;
 						lim = MARKUP_X(tile);
-						while (tval + x > lim) {
+						while (1) {
+							if (tval + x <= lim) {
+								break;
+							}
 							base = MARKUP_X(tile) + MARKUP_WIDTH(tile) + 6;
 							if (x >= base) {
 								break;
@@ -340,7 +343,10 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 					}
 				}
 				else {
-					for (j = 0; j < MARKUP_LENGTH(MARKUP_TOKEN(i)->text); j++) {
+					for (j = 0;; j++) {
+						if (j >= MARKUP_LENGTH(MARKUP_TOKEN(i)->text)) {
+							break;
+						}
 						lastc = MARKUP_TOKEN(i)->text[j];
 						if (lastc != '~') {
 							glyph = MARKUP_GLYPH(MARKUP_FONT_BANK, (unsigned char) lastc);

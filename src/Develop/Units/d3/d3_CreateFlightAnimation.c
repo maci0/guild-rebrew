@@ -132,11 +132,12 @@ int d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoi
 #endif
 	}
 	options.layer = 0x1c;
+	i = 0;
+	options.queue = 1;
 	stepTicks = duration / count;
 	frames[0].duration = stepTicks;
 	used = 1;
-	options.queue = 1;
-	for (i = 0; i < count; i++) {
+	for (; i < count; i++) {
 		waypoint = waypoints[i];
 		if (waypoint != 0) {
 			d3_TransformPoint(waypoint, (float*) (waypoint + 0x4c), frames[used].position);

@@ -97,8 +97,8 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 		*(unsigned int*) (destination + offset * 8 + 4) = *(unsigned int*) (base_ptr + index * 8 + 4);
 	} while ((int) --index >= 0);
 
-	d3_RadixSource = *(unsigned char**) &d3_PolyList2;
 	*(unsigned char**) ((char*) d3_FrustumPlanes + 0x60) = *(unsigned char**) &d3_PolyList1;
+	d3_RadixSource = *(unsigned char**) &d3_PolyList2;
 
 	size = 0x400;
 	hist_ptr = (unsigned int*) d3_RadixHistogram;

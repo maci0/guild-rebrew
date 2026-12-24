@@ -63,11 +63,11 @@ void d3_RenderSortedTrianglesSW(void)
 		d3_ClipVertexLists[0][2] = triangle->vertices[2];
 		if (environment) {
 			vertex = triangle->vertices[0];
-			vertex->clip_u = vertex->env_u;
 			vertex->clip_v = vertex->env_v;
+			vertex->clip_u = vertex->env_u;
 			vertex = triangle->vertices[1];
-			vertex->clip_u = vertex->env_u;
 			vertex->clip_v = vertex->env_v;
+			vertex->clip_u = vertex->env_u;
 			vertex = triangle->vertices[2];
 			vertex->clip_u = vertex->env_u;
 			vertex->clip_v = vertex->env_v;

@@ -17,7 +17,6 @@ void d3_SetupShadowLeftEdgeStep(int top, int bottom);
 /* ADDRESS: GOLDDE 0x0045a880 */
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 {
-	float *first_vertex, *second_vertex, *third_vertex;
 	int* reverse_vertex_cursor;
 	int top_vertex_index, top_y_fixed, texture_limit_fixed, i, t1, right_end_scanline;
 	int left_top_vertex, left_bottom_vertex, right_top_vertex, right_bottom_vertex, y1, y2, start_scanline,
@@ -26,11 +25,8 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 
 	texture_limit_fixed = size << 16;
 	top_y_fixed = size << 16;
-	second_vertex = ((float**) face)[1];
-	first_vertex = ((float**) face)[0];
-	third_vertex = ((float**) face)[2];
-	if ((first_vertex[5] - second_vertex[5]) * (first_vertex[4] - third_vertex[4]) >
-		(first_vertex[5] - third_vertex[5]) * (first_vertex[4] - second_vertex[4])) {
+	if ((((float**) face)[0][5] - ((float**) face)[2][5]) * (((float**) face)[0][4] - ((float**) face)[1][4]) <
+		(((float**) face)[0][5] - ((float**) face)[1][5]) * (((float**) face)[0][4] - ((float**) face)[2][4])) {
 		if (!(face[0x26] & 4)) {
 			return;
 		}

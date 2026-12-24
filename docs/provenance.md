@@ -42529,3 +42529,11 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
 - 2026-12-24. Assembly evidence of `d3_UpdateFloorLighting` and `d3_LoadFloorPatchFromSpec` renewed for GOLD and GOLDDE. Decision owner: user (sweep and push often). Reason: their files changed outside the `__asm` blocks (this batch and the names restored after PR #64), which made two lint warnings per edition. Evidence: the `__asm` blocks equal those of the reviewed commit. Verification: all four clients link without LNK2001, LNK2019 or LNK2005; checkpoint without a fall; no server source changed.
 - 2026-12-24. Atlas references follow the first sweep batch. Decision owner: user (keep the atlas current). Verification: `bun run check` reports 0 errors.
 - 2026-12-24. Status graphs refreshed by the pre-push hook after the first sweep batch after 1.60.0. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
+
+## 2026-12-24 Fixed-point helpers and second sweep batch
+
+- Change: `d3_SetupLeftEdgeStep` and `d3_SetupRightEdgeStep` match in all four clients from one source, `d3_SetupShadowLeftEdgeStep` in GOLD and GOLDDE. They were at 28 to 35 % in GOLD; the T&L left edge at 90 %. `d3_RasterizeHeightRows` is plain loops round two inline helpers, 56.4 to 84.0. The sweeps improve 17 more functions, among them `d3_RenderObjectShadowMap` 84.2 to 97.3, `d2_RenderMarkupLine` 81.3 to 89.5 in GOLD, `vfs_Tfopen` 72.8 to 83.8 in GOLD and `d2_LoadForm` 72.7 to 78.0 in GOLD.
+- Reason: the Gold rasterizer has the 16.16 multiply and divide as inline assembly (`src/Develop/Units/d3/d3_fixed_math.h`), where our C called `__allmul` and `__alldiv`. A comparison of call counts between native and rebuilt functions showed it. The T&L clients use macros that do not parenthesize the first argument.
+- Evidence: `docs/handwritten-asm.md`, which had listed the sequence as compiler output. Every row of the changed files was measured before and after in every edition; none is lower.
+- Rejected: one sweep result cleared a single element through `sizeof` of a pointer (`gm_HandleHausbau`), another inverted a test in `ai_CalcMeisterDiebe`. Both mutations are fixed in rebrew-sr.
+- Decision owner: user (sweep, merge and push often).

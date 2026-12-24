@@ -174,7 +174,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		sum1 = prod1 + prod2 + matrix[0];
 		prod1 = matrix[5] * 0.0f;
 		prod2 = matrix[9] * 0.0f;
-		sum2 = prod1 + prod2 + matrix[1];
+		sum2 = (prod2 + matrix[1]) + prod1;
 		out[12] = sum1 * scale4 + x4;
 		out[13] = sum2 * scale4 + y4;
 		prod1 = matrix[8] * 0.0f;

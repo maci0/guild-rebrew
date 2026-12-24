@@ -49,15 +49,15 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		do {
 			a = sources[0] + offset;
 			b = sources[1] + offset;
-			w1 = w[1];
 			w2 = w[2];
-			pa = *(unsigned int*) a;
-			pb = *(unsigned int*) b;
-			c = sources[2] + offset;
-			d = sources[3] + offset;
+			w1 = w[1];
 			w0 = w[0];
-			pc = *(unsigned int*) c;
+			d = sources[3] + offset;
+			pa = *(unsigned int*) a;
+			c = sources[2] + offset;
+			pb = *(unsigned int*) b;
 			w3 = w[3];
+			pc = *(unsigned int*) c;
 			pd = *(unsigned int*) d;
 			offset += d3_FloorTexelBytes;
 			w += d3_FloorTexelBytes;

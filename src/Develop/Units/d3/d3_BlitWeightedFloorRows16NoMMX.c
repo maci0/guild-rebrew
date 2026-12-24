@@ -67,11 +67,11 @@ void d3_BlitWeightedFloorRows16NoMMX(char* output, unsigned char* weights, unsig
 			c += d3_FloorTexelBytes;
 			d += d3_FloorTexelBytes;
 		}
+		output += d3_FloorOutputPitch;
+		weights += d3_FloorWeightPitch;
 		sources[0] += d3_FloorSourcePitch;
 		sources[1] += d3_FloorSourcePitch;
 		sources[2] += d3_FloorSourcePitch;
 		sources[3] += d3_FloorSourcePitch;
-		weights += d3_FloorWeightPitch;
-		output += d3_FloorOutputPitch;
 	}
 }

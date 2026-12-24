@@ -130,9 +130,15 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 		}
 		(d3_PaletteCount)++;
 	}
-	for (c = 0; c < colorCount; c++) {
-		src = colors + 1 + c * 3;
-		remap[c] = d3_AddPaletteColor(src[-1], src[0], src[1], entry);
+	src = colors + 1;
+	c = 0;
+	if (c < colorCount) {
+		c = 0;
+		do {
+			remap[c] = d3_AddPaletteColor(src[-1], src[0], src[1], entry);
+			src += 3;
+			c++;
+		} while (c < colorCount);
 	}
 	return entry[0];
 }

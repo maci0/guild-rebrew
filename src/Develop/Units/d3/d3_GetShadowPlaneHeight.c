@@ -193,6 +193,7 @@ void d3_RenderObjectShadowMap(
 	int* decal
 )
 {
+	int* rect = decal;
 	int tex;
 	float planeY;
 	float minX, maxX, minZ, maxZ;
@@ -227,9 +228,9 @@ void d3_RenderObjectShadowMap(
 	else {
 		(*(void (**)(void*, unsigned int*, int))(meshBuf[4] + 0x1f0))(obj, meshBuf, ((int*) obj)[0x7b] + 8);
 		((unsigned char*) obj)[0x210] |= 0x10;
-		v = (float*) meshBuf[0];
 		if (((unsigned char*) lightObj)[0x211] & 0x10) {
 			step = 1.0f / -lightDir[1];
+			v = (float*) meshBuf[0];
 			for (i = 0; i < (int) meshBuf[2]; i++, v += 0x14) {
 				t = (v[1] - planeY) * step;
 				v[0] = t * lightDir[0] + v[0];
@@ -250,6 +251,7 @@ void d3_RenderObjectShadowMap(
 			}
 		}
 		else {
+			v = (float*) meshBuf[0];
 			for (i = 0; i < (int) meshBuf[2]; i++, v += 0x14) {
 				pt[0] = lightPos[0] - v[0];
 				pt[1] = lightPos[1] - v[1];
@@ -289,8 +291,15 @@ void d3_RenderObjectShadowMap(
 			decal[0x1a] = (int) ((minZ - ((float*) lodMap)[0x26]) / ((float*) lodMap)[0x2e] + 1.0);
 			if (decal[0x17] < lodMap[0] && decal[0x18] > 0 && decal[0x19] < lodMap[0] && decal[0x1a] > 0) {
 				maxStep = 0;
-				bx0 = decal[0x17] < 0 ? 0 : decal[0x17];
-				bx1 = lodMap[0] - 1 < decal[0x18] ? lodMap[0] - 1 : decal[0x18];
+				if (rect[0x17] < 0) {
+					bx0 = 0;
+				}
+				else {
+					bx0 = rect[0x17];
+				}
+				bx1 = lodMap[0];
+				bx1 -= 1;
+				bx1 = (bx1 < rect[0x18]) ? bx1 : rect[0x18];
 				by0 = decal[0x19] < 0 ? 0 : decal[0x19];
 				by1 = lodMap[0] - 1 < decal[0x1a] ? lodMap[0] - 1 : decal[0x1a];
 				decal[0x1c] = bx0 / lodMap[1];
