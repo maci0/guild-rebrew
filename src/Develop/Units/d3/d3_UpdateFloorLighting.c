@@ -121,7 +121,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 	{
 		int size = floor->heightGridSide;
 
-		fill0((void*) floor->lightMask, size * size);
+		fill0((void*) floor->lightMask, floor->heightGridSide * floor->heightGridSide);
 		search.floor = floor;
 		search.light = 0;
 		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &search);
@@ -130,13 +130,14 @@ void d3_UpdateFloorLighting(char* floor_data)
 			float normal[4];
 			float direction[4];
 			float strength, slope_x_scale, slope_y_scale, up, dx, dy, scale, dot;
-			int x, y;
+			int x, y, wrap;
 
 			strength = *(float*) (search.light + 0x94) * 0.5f;
 			((FLOOR_LIGHT*) floor->pad_8c)->red = *(float*) (search.light + 0x5c) * 0.003921569f;
 			((FLOOR_LIGHT*) floor->pad_8c)->green = *(float*) (search.light + 0x60) * 0.003921569f;
 			((FLOOR_LIGHT*) floor->pad_8c)->blue = *(float*) (search.light + 0x64) * 0.003921569f;
 			d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+			wrap = size - 1;
 			heights = floor->heightMap.up;
 			slope_x_scale = floor->cellYAxisZ.f32 * floor->cellZAxisY.f32;
 			slope_x_scale += slope_x_scale;
@@ -145,10 +146,8 @@ void d3_UpdateFloorLighting(char* floor_data)
 			slope_y_scale = floor->cellZAxisY.f32 * floor->cellXAxisX.f32 * 2.0f;
 			for (y = 0; y < size; y++) {
 				for (x = 0; x < size; x++) {
-					dx = (heights[y * size + ((x + 1) & (size - 1))] - heights[y * size + ((x - 1) & (size - 1))]) *
-						 slope_x_scale;
-					dy = (heights[((y + 1) & (size - 1)) * size + x] - heights[((y - 1) & (size - 1)) * size + x]) *
-						 slope_y_scale;
+					dx = (heights[y * size + ((x + 1) & wrap)] - heights[y * size + ((x - 1) & wrap)]) * slope_x_scale;
+					dy = (heights[((y + 1) & wrap) * size + x] - heights[((y - 1) & wrap) * size + x]) * slope_y_scale;
 					scale = 1.0f / (float) sqrt(dx * dx + dy * dy + up * up);
 					normal[0] = dx * scale;
 					normal[1] = up * scale;
