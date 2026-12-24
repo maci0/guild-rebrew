@@ -5,7 +5,6 @@ function(rebrew_client_path_order sources)
   set(relocated
       "DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c|Units/d3/plt_ExecutePlantSlotCommand.c"
       "DieGildeAddOn/auxillary/plt_UpdatePlantStages.c|Units/d3/plt_UpdatePlantStages.c"
-      "DieGildeAddOn/command/cm_ChkCutsceneReady.c|DieGildeAddOn/command/command_c/cm_ChkCutsceneReady.c"
       "DieGildeAddOn/command/cm_ExAddCutsceneParticipant.c|DieGildeAddOn/command/command_c/cm_ExAddCutsceneParticipant.c"
       "DieGildeAddOn/command/cm_ExChrGotoBuilding.c|DieGildeAddOn/command/command_c/cm_ExChrGotoBuilding.c"
       "DieGildeAddOn/command/cm_ExChrWalkToDummy.c|DieGildeAddOn/command/command_c/cm_ExChrWalkToDummy.c"

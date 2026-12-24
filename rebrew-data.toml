@@ -6285,15 +6285,16 @@ built_va = "0x6a1eb8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068aec4"]
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "str_cm_LoadBuf"
 kind = "GLOBAL"
 type = "char[11]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T06:28:46+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:34+00:00"
 storage_kind = "object"
 size = 11
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDTL.0x0068aec4".verification]
 status = "DISPLACED"
@@ -8488,16 +8489,17 @@ built_va = "0x9a52a3"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00aed328"]
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_LoadBufSize"
 kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T13:33:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:34+00:00"
 note = "Inferred: receives the load command length right after cm_LoadBuf is allocated."
 size = 4
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDTL.0x00aed328".verification]
 status = "VERIFIED"
@@ -8506,15 +8508,16 @@ input_hash = "b076bf865f43b57f1bf9d65d6c19113a5442ecaac7d9a49ef742ee636d2123c2"
 definition_hash = "c377e96d75603aeaefd5ce0aed137b5dabd0ed39fd8d1e203710b9fb377779c3"
 measured_at = "2026-10-27T19:30:02+00:00"
 ["GOLDTL.0x00fb5740"]
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_LoadBuf"
 kind = "GLOBAL"
 type = "char *"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T13:33:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:34+00:00"
 size = 4
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDTL.0x00fb5740".verification]
 status = "DISPLACED"
@@ -8525,15 +8528,16 @@ built_va = "0xc2a270"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x01005820"]
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_LoadBufOffset"
 kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T13:33:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:34+00:00"
 size = 4
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDTL.0x01005820".verification]
 status = "DISPLACED"

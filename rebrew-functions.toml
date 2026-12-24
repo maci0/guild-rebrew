@@ -190797,12 +190797,13 @@ measured_at = "2026-12-12T00:56:29+00:00"
 size = 54
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_SendAllocGraveyardWorker"
 kind = "FUNCTION"
 name = "cm_SendAllocGraveyardWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c"
 
 ["GOLD.0x004c6130".verification]
 source_hash = "9e64606b1e55f29072362773ad0c70533102c257878a5b22c562a0715f3912a8"
@@ -190830,12 +190831,13 @@ measured_at = "2026-12-12T00:56:29+00:00"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_SendAllocAlchemist"
 kind = "FUNCTION"
 name = "cm_SendAllocAlchemist"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c"
 
 ["GOLD.0x004c6170".verification]
 source_hash = "eb3a149b50fb02f1773b56e90b21f87d469ab15043183d012c1556ffe3426feb"
@@ -190897,12 +190899,13 @@ measured_at = "2026-12-15T00:17:35+00:00"
 size = 55
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RequestSetCutsceneMaster.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_RequestSetCutsceneMaster"
 kind = "FUNCTION"
 name = "cm_RequestSetCutsceneMaster"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestSetCutsceneMaster.c"
 
 ["GOLD.0x004c61f0".verification]
 source_hash = "ef394e2dd243f211a43ee84b1064d6dedcfc675acede082f7fd83b97bd22c336"
@@ -190930,12 +190933,13 @@ measured_at = "2026-12-12T00:56:29+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RequestSlot170Command.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_RequestSlot170Command"
 kind = "FUNCTION"
 name = "cm_RequestSlot170Command"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestSlot170Command.c"
 
 ["GOLD.0x004c6230".verification]
 source_hash = "88436d4889226e5c0bda2f78ff466d45d34751218fd40c695f520936f13e6918"
@@ -190963,12 +190967,13 @@ measured_at = "2026-12-14T22:07:44+00:00"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_SendAdjustResourceSlots"
 kind = "FUNCTION"
 name = "cm_SendAdjustResourceSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
 
 ["GOLD.0x004c6260".verification]
 source_hash = "73c29efd00983e62212daf7f3d5f9d2e682d3dc250c3aa99e2ee6aab77ca1e10"
@@ -191217,13 +191222,14 @@ measured_at = "2026-12-24T11:23:30+00:00"
 ["GOLD.0x004c63e0"]
 size = 456
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T23:02:53+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkClientSellObjekt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ChkClientSellObjekt"
 symbol = "_cm_ChkClientSellObjekt"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkClientSellObjekt.c"
 
 ["GOLD.0x004c63e0".verification]
 source_hash = "8dda9580996181839299802544d91018abf86b63713ce2c8935c0e8f405d770c"
@@ -191323,12 +191329,13 @@ updated_by = "test"
 size = 265
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:31:17+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ValidateAttributeDelta"
 symbol = "_cm_ValidateAttributeDelta"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c"
 
 ["GOLD.0x004c65b0".verification]
 source_hash = "7c125a18a4811eeba913c0d06c91b6a23b68f898cd7e3ac63e68d12735bf3435"
@@ -191544,12 +191551,13 @@ measured_at = "2026-12-12T00:56:29+00:00"
 size = 22
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:28:24+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateGeneric.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ValidateGeneric"
 kind = "FUNCTION"
 name = "cm_ValidateGeneric"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateGeneric.c"
 
 ["GOLD.0x004c67a0".verification]
 source_hash = "1acc19ae677dbc8b0e013d4486682624ca424a83ac9eb0cc23e0d8c347754ffc"
@@ -191577,12 +191585,13 @@ measured_at = "2026-12-12T00:56:29+00:00"
 size = 169
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:29:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkClientElectionOrTrade.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ChkClientElectionOrTrade"
 kind = "FUNCTION"
 name = "cm_ChkClientElectionOrTrade"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkClientElectionOrTrade.c"
 
 ["GOLD.0x004c67c0".verification]
 source_hash = "4041ef35105fc7424f588ccf5f0d511027de008140ada1cba8bca087ced3a990"
@@ -191655,13 +191664,13 @@ updated_by = "test"
 size = 86
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:40+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkCutsceneReady.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ChkCutsceneReady"
 kind = "FUNCTION"
 name = "cm_ChkCutsceneReady"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/command/command_c/cm_ChkCutsceneReady.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkCutsceneReady.c"
 
 ["GOLD.0x004c69c0".verification]
 source_hash = "98ef083c9c02cf2943d5899a93865190fb1c5be682690107ac2f12ec861e4aa2"
@@ -191851,12 +191860,13 @@ measured_at = "2026-12-24T11:23:30+00:00"
 size = 37
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_OrCommandFlags"
 symbol = "_cm_OrCommandFlags"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c"
 
 ["GOLD.0x004c6a60".verification]
 source_hash = "5e6b67da2bf438d23ab1bcf210d84f8b1d39e7148c5fae6413e86c27974f93d1"
@@ -191955,12 +191965,13 @@ kind = "FUNCTION"
 size = 55
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:46:50+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+updated_at = "2026-12-24T19:27:32+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_AllocateLoadBuffer"
 kind = "FUNCTION"
 name = "cm_AllocateLoadBuffer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLD.0x004c6a90".verification]
 source_hash = "5829cc95e0c938fbad68bfefd54ce3d2426d130324966f2ad26a4e89f05feea5"
@@ -191988,12 +191999,13 @@ measured_at = "2026-12-22T21:59:30+00:00"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_AppendLoadChunk"
 kind = "FUNCTION"
 name = "cm_AppendLoadChunk"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c"
 
 ["GOLD.0x004c6ad0".verification]
 source_hash = "f109daa13c51da7cb4155872e1975a95f9729e9eabf5dec308859e605dc7f5f6"
@@ -192021,12 +192033,13 @@ measured_at = "2026-12-22T21:59:18+00:00"
 size = 206
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:29:34+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CreateGebaeude.c"
+updated_at = "2026-12-24T19:27:15+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_CreateGebaeude"
 kind = "FUNCTION"
 name = "cm_CreateGebaeude"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CreateGebaeude.c"
 
 ["GOLD.0x004c6b20".verification]
 source_hash = "c071557ef62a19610e9002a964d627ea3a2ee07e7c861217f91ddd8c631133cd"
@@ -450982,13 +450995,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004c6130"]
 size = 54
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SendAllocGraveyardWorker"
 kind = "FUNCTION"
 symbol = "_cm_SendAllocGraveyardWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c"
 
 ["GOLDDE.0x004c6130".verification]
 source_hash = "05c372276d452713faf1215e3b4a4eeb43986864c984e3c764b752f1a60b348b"
@@ -451015,13 +451029,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004c6170"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SendAllocAlchemist"
 kind = "FUNCTION"
 symbol = "_cm_SendAllocAlchemist"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c"
 
 ["GOLDDE.0x004c6170".verification]
 source_hash = "d629316b4463ab7c333485c3565466dea32c10e514eddbfae0aa13b89590b955"
@@ -451082,13 +451097,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004c61f0"]
 size = 55
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RequestSetCutsceneMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_RequestSetCutsceneMaster"
 kind = "FUNCTION"
 symbol = "_cm_RequestSetCutsceneMaster"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestSetCutsceneMaster.c"
 
 ["GOLDDE.0x004c61f0".verification]
 source_hash = "645ce4a586176d571da049c05dd4f6b7567bfc8b9a3a8a829b5565a34f4e6252"
@@ -451115,13 +451131,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004c6230"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RequestSlot170Command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_RequestSlot170Command"
 kind = "FUNCTION"
 symbol = "_cm_RequestSlot170Command"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestSlot170Command.c"
 
 ["GOLDDE.0x004c6230".verification]
 source_hash = "87d1d90ecc16335efba2ccc1f71b816ff08ddcd3f4094b2bae3c0b6452b5c9eb"
@@ -451148,13 +451165,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004c6260"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SendAdjustResourceSlots"
 kind = "FUNCTION"
 symbol = "_cm_SendAdjustResourceSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
 
 ["GOLDDE.0x004c6260".verification]
 source_hash = "fd1a616c9bd6c4908b244a281d9aa552d4d79bbb0a0bbf81693811ba453c391c"
@@ -451288,13 +451306,14 @@ measured_at = "2026-12-24T11:23:36+00:00"
 ["GOLDDE.0x004c63e0"]
 size = 456
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkClientSellObjekt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ChkClientSellObjekt"
 kind = "FUNCTION"
 symbol = "_cm_ChkClientSellObjekt"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkClientSellObjekt.c"
 
 ["GOLDDE.0x004c63e0".verification]
 source_hash = "8dda9580996181839299802544d91018abf86b63713ce2c8935c0e8f405d770c"
@@ -451321,13 +451340,14 @@ measured_at = "2026-12-22T21:59:42+00:00"
 ["GOLDDE.0x004c65b0"]
 size = 265
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ValidateAttributeDelta"
 kind = "FUNCTION"
 symbol = "_cm_ValidateAttributeDelta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c"
 
 ["GOLDDE.0x004c65b0".verification]
 source_hash = "7c125a18a4811eeba913c0d06c91b6a23b68f898cd7e3ac63e68d12735bf3435"
@@ -451453,13 +451473,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004c67a0"]
 size = 22
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateGeneric.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ValidateGeneric"
 kind = "FUNCTION"
 symbol = "_cm_ValidateGeneric"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateGeneric.c"
 
 ["GOLDDE.0x004c67a0".verification]
 source_hash = "4112c708d25ee213f79b1158dc8a5c89ac7051f55279dfa49e5d4522f0b90160"
@@ -451486,13 +451507,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004c67c0"]
 size = 169
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkClientElectionOrTrade.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ChkClientElectionOrTrade"
 kind = "FUNCTION"
 symbol = "_cm_ChkClientElectionOrTrade"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkClientElectionOrTrade.c"
 
 ["GOLDDE.0x004c67c0".verification]
 source_hash = "a8c5b88d0b92a471a3778f743a25c2bbaa45b5942b8e30c16ea0fd5425457845"
@@ -451553,13 +451575,13 @@ measured_at = "2026-12-24T11:23:36+00:00"
 size = 86
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:46+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkCutsceneReady.c"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ChkCutsceneReady"
 kind = "FUNCTION"
 symbol = "_cm_ChkCutsceneReady"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/command/command_c/cm_ChkCutsceneReady.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkCutsceneReady.c"
 
 ["GOLDDE.0x004c69c0".verification]
 source_hash = "98ef083c9c02cf2943d5899a93865190fb1c5be682690107ac2f12ec861e4aa2"
@@ -451652,13 +451674,14 @@ measured_at = "2026-12-24T11:23:36+00:00"
 ["GOLDDE.0x004c6a60"]
 size = 37
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_OrCommandFlags"
 kind = "FUNCTION"
 symbol = "_cm_OrCommandFlags"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c"
 
 ["GOLDDE.0x004c6a60".verification]
 source_hash = "3aa3200e8154f75f4ef2c237ed9831ff75740d955d945279f6c28912ec7e04b2"
@@ -451685,13 +451708,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004c6a90"]
 size = 55
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:32+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_AllocateLoadBuffer"
 kind = "FUNCTION"
 symbol = "_cm_AllocateLoadBuffer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDDE.0x004c6a90".verification]
 source_hash = "5829cc95e0c938fbad68bfefd54ce3d2426d130324966f2ad26a4e89f05feea5"
@@ -451718,13 +451742,14 @@ measured_at = "2026-12-22T21:59:50+00:00"
 ["GOLDDE.0x004c6ad0"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_AppendLoadChunk"
 kind = "FUNCTION"
 symbol = "_cm_AppendLoadChunk"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c"
 
 ["GOLDDE.0x004c6ad0".verification]
 source_hash = "f109daa13c51da7cb4155872e1975a95f9729e9eabf5dec308859e605dc7f5f6"
@@ -451751,13 +451776,14 @@ measured_at = "2026-12-22T21:59:38+00:00"
 ["GOLDDE.0x004c6b20"]
 size = 206
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CreateGebaeude.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:21+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_CreateGebaeude"
 kind = "FUNCTION"
 symbol = "_cm_CreateGebaeude"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CreateGebaeude.c"
 
 ["GOLDDE.0x004c6b20".verification]
 source_hash = "c071557ef62a19610e9002a964d627ea3a2ee07e7c861217f91ddd8c631133cd"
@@ -612071,13 +612097,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004b44b0"]
 size = 54
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SendAllocGraveyardWorker"
 kind = "FUNCTION"
 symbol = "_cm_SendAllocGraveyardWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c"
 
 ["GOLDDETL.0x004b44b0".verification]
 source_hash = "9e64606b1e55f29072362773ad0c70533102c257878a5b22c562a0715f3912a8"
@@ -612104,13 +612131,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004b44f0"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SendAllocAlchemist"
 kind = "FUNCTION"
 symbol = "_cm_SendAllocAlchemist"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c"
 
 ["GOLDDETL.0x004b44f0".verification]
 source_hash = "eb3a149b50fb02f1773b56e90b21f87d469ab15043183d012c1556ffe3426feb"
@@ -612171,13 +612199,14 @@ measured_at = "2026-12-15T00:18:30+00:00"
 ["GOLDDETL.0x004b4570"]
 size = 55
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RequestSetCutsceneMaster.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_RequestSetCutsceneMaster"
 kind = "FUNCTION"
 symbol = "_cm_RequestSetCutsceneMaster"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestSetCutsceneMaster.c"
 
 ["GOLDDETL.0x004b4570".verification]
 source_hash = "ef394e2dd243f211a43ee84b1064d6dedcfc675acede082f7fd83b97bd22c336"
@@ -612204,13 +612233,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004b45b0"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RequestSlot170Command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_RequestSlot170Command"
 kind = "FUNCTION"
 symbol = "_cm_RequestSlot170Command"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestSlot170Command.c"
 
 ["GOLDDETL.0x004b45b0".verification]
 source_hash = "88436d4889226e5c0bda2f78ff466d45d34751218fd40c695f520936f13e6918"
@@ -612237,13 +612267,14 @@ measured_at = "2026-12-14T22:08:39+00:00"
 ["GOLDDETL.0x004b45e0"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SendAdjustResourceSlots"
 kind = "FUNCTION"
 symbol = "_cm_SendAdjustResourceSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
 
 ["GOLDDETL.0x004b45e0".verification]
 source_hash = "73c29efd00983e62212daf7f3d5f9d2e682d3dc250c3aa99e2ee6aab77ca1e10"
@@ -612378,12 +612409,13 @@ measured_at = "2026-12-24T11:23:45+00:00"
 size = 456
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:26:43+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkClientSellObjekt.c"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ChkClientSellObjekt"
 kind = "FUNCTION"
 symbol = "_cm_ChkClientSellObjekt"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkClientSellObjekt.c"
 
 ["GOLDDETL.0x004b4760".verification]
 source_hash = "8dda9580996181839299802544d91018abf86b63713ce2c8935c0e8f405d770c"
@@ -612411,12 +612443,13 @@ measured_at = "2026-12-22T22:00:02+00:00"
 size = 265
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:31:17+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ValidateAttributeDelta"
 kind = "FUNCTION"
 symbol = "_cm_ValidateAttributeDelta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c"
 
 ["GOLDDETL.0x004b4930".verification]
 source_hash = "7c125a18a4811eeba913c0d06c91b6a23b68f898cd7e3ac63e68d12735bf3435"
@@ -612510,12 +612543,13 @@ measured_at = "2026-12-24T11:23:45+00:00"
 size = 22
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:31:29+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateOfficeCandidateCmd.c"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ValidateOfficeCandidateCmd"
 kind = "FUNCTION"
 symbol = "_cm_ValidateOfficeCandidateCmd"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateOfficeCandidateCmd.c"
 
 ["GOLDDETL.0x004b4b00".verification]
 source_hash = "8cae9a9f9eb76a02fe2d2c3e06acdaa7ae1b2f4be9612c4629976eea51c85e87"
@@ -612543,12 +612577,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 22
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:26:28+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateGeneric.c"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ValidateGeneric"
 kind = "FUNCTION"
 symbol = "_cm_ValidateGeneric"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateGeneric.c"
 
 ["GOLDDETL.0x004b4b20".verification]
 source_hash = "1acc19ae677dbc8b0e013d4486682624ca424a83ac9eb0cc23e0d8c347754ffc"
@@ -612576,12 +612611,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 169
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:29:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkClientElectionOrTrade.c"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ChkClientElectionOrTrade"
 kind = "FUNCTION"
 symbol = "_cm_ChkClientElectionOrTrade"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkClientElectionOrTrade.c"
 
 ["GOLDDETL.0x004b4b40".verification]
 source_hash = "4041ef35105fc7424f588ccf5f0d511027de008140ada1cba8bca087ced3a990"
@@ -612642,13 +612678,13 @@ measured_at = "2026-12-24T11:23:45+00:00"
 size = 86
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:52+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkCutsceneReady.c"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ChkCutsceneReady"
 kind = "FUNCTION"
 symbol = "_cm_ChkCutsceneReady"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/command/command_c/cm_ChkCutsceneReady.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkCutsceneReady.c"
 
 ["GOLDDETL.0x004b4d40".verification]
 source_hash = "98ef083c9c02cf2943d5899a93865190fb1c5be682690107ac2f12ec861e4aa2"
@@ -612741,13 +612777,14 @@ measured_at = "2026-12-24T11:23:45+00:00"
 ["GOLDDETL.0x004b4de0"]
 size = 37
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_OrCommandFlags"
 kind = "FUNCTION"
 symbol = "_cm_OrCommandFlags"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c"
 
 ["GOLDDETL.0x004b4de0".verification]
 source_hash = "5e6b67da2bf438d23ab1bcf210d84f8b1d39e7148c5fae6413e86c27974f93d1"
@@ -612775,12 +612812,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 55
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:46:50+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+updated_at = "2026-12-24T19:27:32+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_AllocateLoadBuffer"
 kind = "FUNCTION"
 symbol = "_cm_AllocateLoadBuffer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDDETL.0x004b4e10".verification]
 source_hash = "5829cc95e0c938fbad68bfefd54ce3d2426d130324966f2ad26a4e89f05feea5"
@@ -612807,13 +612845,14 @@ measured_at = "2026-12-22T22:00:11+00:00"
 ["GOLDDETL.0x004b4e50"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_AppendLoadChunk"
 kind = "FUNCTION"
 symbol = "_cm_AppendLoadChunk"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c"
 
 ["GOLDDETL.0x004b4e50".verification]
 source_hash = "f109daa13c51da7cb4155872e1975a95f9729e9eabf5dec308859e605dc7f5f6"
@@ -612841,12 +612880,13 @@ measured_at = "2026-12-22T21:59:58+00:00"
 size = 206
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:29:34+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CreateGebaeude.c"
+updated_at = "2026-12-24T19:27:26+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_CreateGebaeude"
 kind = "FUNCTION"
 symbol = "_cm_CreateGebaeude"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CreateGebaeude.c"
 
 ["GOLDDETL.0x004b4ea0".verification]
 source_hash = "c071557ef62a19610e9002a964d627ea3a2ee07e7c861217f91ddd8c631133cd"
@@ -845965,12 +846005,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 54
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_SendAllocGraveyardWorker"
 kind = "FUNCTION"
 name = "cm_SendAllocGraveyardWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c"
 
 ["GOLDTL.0x004c6cb0".verification]
 source_hash = "9e64606b1e55f29072362773ad0c70533102c257878a5b22c562a0715f3912a8"
@@ -845998,12 +846039,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_SendAllocAlchemist"
 kind = "FUNCTION"
 name = "cm_SendAllocAlchemist"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c"
 
 ["GOLDTL.0x004c6cf0".verification]
 source_hash = "eb3a149b50fb02f1773b56e90b21f87d469ab15043183d012c1556ffe3426feb"
@@ -846065,12 +846107,13 @@ measured_at = "2026-12-15T00:09:07+00:00"
 size = 55
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RequestSetCutsceneMaster.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_RequestSetCutsceneMaster"
 kind = "FUNCTION"
 name = "cm_RequestSetCutsceneMaster"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestSetCutsceneMaster.c"
 
 ["GOLDTL.0x004c6d70".verification]
 source_hash = "ef394e2dd243f211a43ee84b1064d6dedcfc675acede082f7fd83b97bd22c336"
@@ -846098,12 +846141,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RequestSlot170Command.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_RequestSlot170Command"
 kind = "FUNCTION"
 name = "cm_RequestSlot170Command"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestSlot170Command.c"
 
 ["GOLDTL.0x004c6db0".verification]
 source_hash = "88436d4889226e5c0bda2f78ff466d45d34751218fd40c695f520936f13e6918"
@@ -846131,12 +846175,13 @@ measured_at = "2026-12-14T22:06:56+00:00"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_SendAdjustResourceSlots"
 kind = "FUNCTION"
 name = "cm_SendAdjustResourceSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c"
 
 ["GOLDTL.0x004c6de0".verification]
 source_hash = "73c29efd00983e62212daf7f3d5f9d2e682d3dc250c3aa99e2ee6aab77ca1e10"
@@ -846316,12 +846361,13 @@ updated_by = "test"
 size = 3
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExNoop.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExNoop"
 kind = "FUNCTION"
 symbol = "_cm_ExNoop"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExNoop.c"
 
 [["GOLDTL.0x004c6ed0".status_history]]
 old_status = "MISSING_SIZE"
@@ -846388,12 +846434,13 @@ measured_at = "2026-12-24T11:23:22+00:00"
 size = 456
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:26:43+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkClientSellObjekt.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ChkClientSellObjekt"
 name = "cm_ChkClientSellObjekt"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkClientSellObjekt.c"
 
 ["GOLDTL.0x004c6f70".verification]
 source_hash = "8dda9580996181839299802544d91018abf86b63713ce2c8935c0e8f405d770c"
@@ -846433,12 +846480,13 @@ updated_by = "test"
 size = 265
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:31:17+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ValidateAttributeDelta"
 kind = "FUNCTION"
 name = "cm_ValidateAttributeDelta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c"
 
 ["GOLDTL.0x004c7140".verification]
 source_hash = "7c125a18a4811eeba913c0d06c91b6a23b68f898cd7e3ac63e68d12735bf3435"
@@ -846532,12 +846580,13 @@ measured_at = "2026-12-24T11:23:22+00:00"
 size = 22
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:31:29+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateOfficeCandidateCmd.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ValidateOfficeCandidateCmd"
 kind = "FUNCTION"
 name = "cm_ValidateOfficeCandidateCmd"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateOfficeCandidateCmd.c"
 
 ["GOLDTL.0x004c7310".verification]
 source_hash = "8cae9a9f9eb76a02fe2d2c3e06acdaa7ae1b2f4be9612c4629976eea51c85e87"
@@ -846565,12 +846614,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 22
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:26:28+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ValidateGeneric.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ValidateGeneric"
 kind = "FUNCTION"
 name = "cm_ValidateGeneric"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ValidateGeneric.c"
 
 ["GOLDTL.0x004c7330".verification]
 source_hash = "1acc19ae677dbc8b0e013d4486682624ca424a83ac9eb0cc23e0d8c347754ffc"
@@ -846598,12 +846648,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 169
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:29:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkClientElectionOrTrade.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ChkClientElectionOrTrade"
 kind = "FUNCTION"
 name = "cm_ChkClientElectionOrTrade"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkClientElectionOrTrade.c"
 
 ["GOLDTL.0x004c7350".verification]
 source_hash = "4041ef35105fc7424f588ccf5f0d511027de008140ada1cba8bca087ced3a990"
@@ -846676,13 +846727,13 @@ updated_by = "test"
 size = 86
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ChkCutsceneReady.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ChkCutsceneReady"
 kind = "FUNCTION"
 name = "cm_ChkCutsceneReady"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/command/command_c/cm_ChkCutsceneReady.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ChkCutsceneReady.c"
 
 ["GOLDTL.0x004c7550".verification]
 source_hash = "98ef083c9c02cf2943d5899a93865190fb1c5be682690107ac2f12ec861e4aa2"
@@ -846833,12 +846884,13 @@ measured_at = "2026-12-24T11:23:22+00:00"
 size = 37
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_OrCommandFlags"
 kind = "FUNCTION"
 name = "cm_OrCommandFlags"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c"
 
 ["GOLDTL.0x004c7600".verification]
 source_hash = "5e6b67da2bf438d23ab1bcf210d84f8b1d39e7148c5fae6413e86c27974f93d1"
@@ -846866,12 +846918,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 55
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:46:50+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+updated_at = "2026-12-24T19:27:32+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_AllocateLoadBuffer"
 kind = "FUNCTION"
 name = "cm_AllocateLoadBuffer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDTL.0x004c7630".verification]
 source_hash = "5829cc95e0c938fbad68bfefd54ce3d2426d130324966f2ad26a4e89f05feea5"
@@ -846899,12 +846952,13 @@ measured_at = "2026-12-22T21:59:09+00:00"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_AppendLoadChunk"
 kind = "FUNCTION"
 name = "cm_AppendLoadChunk"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c"
 
 ["GOLDTL.0x004c7670".verification]
 source_hash = "f109daa13c51da7cb4155872e1975a95f9729e9eabf5dec308859e605dc7f5f6"
@@ -846932,12 +846986,13 @@ measured_at = "2026-12-22T21:58:55+00:00"
 size = 206
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:29:34+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CreateGebaeude.c"
+updated_at = "2026-12-24T19:27:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_CreateGebaeude"
 kind = "FUNCTION"
 name = "cm_CreateGebaeude"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CreateGebaeude.c"
 
 ["GOLDTL.0x004c76c0".verification]
 source_hash = "c071557ef62a19610e9002a964d627ea3a2ee07e7c861217f91ddd8c631133cd"

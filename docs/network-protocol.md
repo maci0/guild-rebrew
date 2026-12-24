@@ -214,8 +214,8 @@ established meaning. The server opens the uploaded save through the gzip
 read path and can relay the buffered game state to other clients using the same frame pair.
 
 Sources: [host upload](../src/Develop/DieGildeAddOn/loadsave/ls_SendGame.c),
-[client allocation](../src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c),
-[client chunk handling](../src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c),
+[client allocation](../src/Develop/DieGildeAddOn/command/command.c),
+[client chunk handling](../src/Develop/DieGildeAddOn/command/command.c),
 [server transfer](../src/Develop/DieGildeAddOnServer/server.c),
 [save reader](../src/Develop/DieGildeAddOn/loadsave/loadsave.c).
 
@@ -433,7 +433,7 @@ opcode length and use the sender or handler for variant-specific meanings.
 
 | Opcode | Body fields | Evidence |
 | --- | --- | --- |
-| `04` | Sync flag byte at `10`, ORed into client flags. Server startup sends 9 to the uploading host and 2 to the other clients. | [Client flag handler](../src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c) |
+| `04` | Sync flag byte at `10`, ORed into client flags. Server startup sends 9 to the uploading host and 2 to the other clients. | [Client flag handler](../src/Develop/DieGildeAddOn/command/command.c) |
 | `0b`, `0c` | Player allocation records. | [Player layout](../src/Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h), [client player layout](../src/Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h) |
 | `0d` | Change player identity record. | [Layout](../src/Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h) |
 | `0f` | Destination `i32@10`, source `i32@14`, assigned object `i32@18`, slot kind `u8@1c`, amount `i32@1d`. | [Layout](../src/Develop/DieGildeAddOn/command/cm_move_credits_cmd.h) |
