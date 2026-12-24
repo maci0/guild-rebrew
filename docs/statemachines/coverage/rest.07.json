@@ -620,12 +620,6 @@
     "reason": "Resets the new game player profile to the defaults (profession 0x33, coat of arms 0x59a, male, first faith, patrician head icon, default names and the profession's stat record)."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-graveyard-picker-dialog",
-    "reason": "Rebuilds the four grave option icons of the graveyard picker, enables options 1 to 3 by the building's flags, and marks the stored choice (or option 0 when it is not available) as pressed and checked."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_InitMeisterListeDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-meister-liste-dialog",
@@ -839,12 +833,6 @@
     "file": "src/Develop/Units/d2.v1/d2_PointInRect.c",
     "verdict": "stateless",
     "reason": "Returns 1 when a point lies inside a rectangle given by left, top, width and height, edges included."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-graveyard-picker-dialog",
-    "reason": "Fills the graveyard slot list of the picker: one button per occupied slot of the chosen type with a care marker, clamps and marks the selected row, clears unused rows and keeps the scroll position when the type did not change."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_PopulateGeldleiheRows.c",

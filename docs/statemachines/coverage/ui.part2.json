@@ -353,11 +353,6 @@
     "reason": "Loads the form tutorial\\progress, centers it and adds one gauge of 400 steps. No branch and no state besides the two stored ids."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c",
-    "verdict": "machine",
-    "machine": "ui-d2-hire-candidate-rows"
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_PopulateSaveSlotList.c",
     "verdict": "machine",
     "machine": "ui-d2-save-slot-list"
