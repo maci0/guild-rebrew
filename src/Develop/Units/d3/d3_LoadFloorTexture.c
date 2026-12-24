@@ -15,7 +15,7 @@ typedef struct {
 
 int d3_ResolveTexturePath(char* name);
 int d3_LoadOrReuseTexture(char* name, D3_FLOOR_TINT tint, int flags, int control);
-void d3_LoadTextureSurfaceTl(int texture);
+void d3_LoadTextureSurface(int texture);
 
 /* ADDRESS: GOLDTL 0x0043f7e0 */
 /* ADDRESS: GOLDDETL 0x00438390 */
@@ -46,7 +46,7 @@ int d3_LoadFloorTexture(D3_FLOOR_TL* floorView, char* textureName, int textureSl
 				tint.level = 0xff;
 				floorView->textureHandles[textureSlot] = d3_LoadOrReuseTexture(lookupBuffer, tint, 0, 0);
 				if (floorView->textureHandles[textureSlot] != 0) {
-					d3_LoadTextureSurfaceTl(floorView->textureHandles[textureSlot]);
+					d3_LoadTextureSurface(floorView->textureHandles[textureSlot]);
 					return textureSlot;
 				}
 			}

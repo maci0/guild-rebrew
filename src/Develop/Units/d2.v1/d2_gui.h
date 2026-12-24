@@ -790,7 +790,6 @@ void d2_RunFortuneTellerHud(int a);
 void d2_SetElementEnabled(int idx, int flag);
 void d2_RenderAndPresentFrame(void);
 void d2_InitWindowBounds(int index);
-void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, char* e);
 void main_Menue(void);
 int shp_BuildLightTable(signed char bias);
 #endif

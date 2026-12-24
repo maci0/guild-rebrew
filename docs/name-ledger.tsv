@@ -11291,3 +11291,35 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-23	GOLDDE.0x004311d0	vfs_OpenMemoryStream	vfs_OpenStream	evidence	high	GOLDTL.0x00430cb0, SERVER.0x10009020, GOLDDETL.0x0042a4c0, SERVERDE.0x100089c0	Same function as the twin under its existing name: matched callers in both editions call the two addresses at the same place (rebrew-sr edition-diff --names).
 2026-12-23	GOLDDE.0x0050dc30	init_LoadBuildingScene	init_LoadGebaeudeScene	evidence	high	GOLDTL.0x005110d0, GOLDDETL.0x004fbda0	Same function as the twin under its existing name: matched callers in both editions call the two addresses at the same place (rebrew-sr edition-diff --names).
 2026-12-23	GOLDDE.0x0046f1a0	d2_RenderWrappedText	d2_DrawWordWrappedText	evidence	high	GOLDTL.0x0046bd20, GOLDDETL.0x0045f3a0	Same function as the twin under its existing name: matched callers in both editions call the two addresses at the same place (rebrew-sr edition-diff --names).
+2026-12-25	GOLD.0x0044aa10	d3_WriteSceneFile	d3_SaveScene	inferred	high		Gold twin of the T&L function: same magic 0x3a6c00bb, same fields in the same order, both write the object list, the floor and the event table.
+2026-12-25	GOLDDE.0x0044aa10	d3_WriteSceneFile	d3_SaveScene	inferred	high		Gold twin of the T&L function: same magic 0x3a6c00bb, same fields in the same order, both write the object list, the floor and the event table.
+2026-12-25	GOLD.0x0044e2c0	gv_SpawnIfPending	d3_ReleaseModelIfUsed	inferred	medium		Releases a model whose use count is above 0; it spawns nothing; stands among the d3_ model functions.
+2026-12-25	GOLDDE.0x0044e2c0	gv_SpawnIfPending	d3_ReleaseModelIfUsed	inferred	medium		Releases a model whose use count is above 0; it spawns nothing; stands among the d3_ model functions.
+2026-12-25	GOLDDETL.0x004428e0	gv_SpawnIfPending	d3_ReleaseModelIfUsed	inferred	medium		Releases a model whose use count is above 0; it spawns nothing; stands among the d3_ model functions.
+2026-12-25	GOLDTL.0x0044c440	gv_SpawnIfPending	d3_ReleaseModelIfUsed	inferred	medium		Releases a model whose use count is above 0; it spawns nothing; stands among the d3_ model functions.
+2026-12-25	GOLD.0x00479cc0	d2_SetSurfaceClipRectGold	d2_SetSurfaceClipRect	inferred	high		Gold twin of the T&L function in GFX.c.
+2026-12-25	GOLDDE.0x00479cd0	d2_SetSurfaceClipRectGold	d2_SetSurfaceClipRect	inferred	high		Gold twin of the T&L function in GFX.c.
+2026-12-25	GOLD.0x0045db10	d3_DestroyActiveSky	d3_DestroySkySystem	inferred	high		Gold twin: frees the active sky, same place in d3_sky.c.
+2026-12-25	GOLDDE.0x0045db20	d3_DestroyActiveSky	d3_DestroySkySystem	inferred	high		Gold twin: frees the active sky, same place in d3_sky.c.
+2026-12-25	GOLD.0x0045d4f0	d3_RenderSky	d3_UpdateAndRenderSky	inferred	high		Gold twin: same place in d3_sky.c, updates the angle and renders the layers.
+2026-12-25	GOLDDE.0x0045d500	d3_RenderSky	d3_UpdateAndRenderSky	inferred	high		Gold twin: same place in d3_sky.c, updates the angle and renders the layers.
+2026-12-25	GOLD.0x0045fa70	d3_InitTextureStorage	d3_InitTextures	attested	high		Gold twin; the allocation tag in both is "d3_ts:InitTextures(tex)", so InitTextures is attested.
+2026-12-25	GOLDDE.0x0045fa80	d3_InitTextureStorage	d3_InitTextures	attested	high		Gold twin; the allocation tag in both is "d3_ts:InitTextures(tex)", so InitTextures is attested.
+2026-12-25	GOLD.0x0045fb20	d3_SetTextureDir	d3_SetTextureRootPath	inferred	high		Gold twin with the same body.
+2026-12-25	GOLDDE.0x0045fb30	d3_SetTextureDir	d3_SetTextureRootPath	inferred	high		Gold twin with the same body.
+2026-12-25	GOLD.0x0045fb40	d3_ReleaseSceneResourceData	d3_ReleaseTextureData	inferred	medium		Gold: releases surface, interface and pixels of a texture; no scene resource.
+2026-12-25	GOLDDE.0x0045fb50	d3_ReleaseSceneResourceData	d3_ReleaseTextureData	inferred	medium		Gold: releases surface, interface and pixels of a texture; no scene resource.
+2026-12-25	GOLD.0x00460a90	d3_EncodeTextureFlags	d3_PackTextureFlags	inferred	high		Gold twin: same flag layout.
+2026-12-25	GOLDDE.0x00460aa0	d3_EncodeTextureFlags	d3_PackTextureFlags	inferred	high		Gold twin: same flag layout.
+2026-12-25	GOLD.0x00460dd0	d3_PropagateTextureAliasState	d3_SyncClonedTextureHandles	inferred	high		Gold twin: copies the texture of a slot to its aliases.
+2026-12-25	GOLDDE.0x00460de0	d3_PropagateTextureAliasState	d3_SyncClonedTextureHandles	inferred	high		Gold twin: copies the texture of a slot to its aliases.
+2026-12-25	GOLDDETL.0x00451e40	d3_LoadTextureSurfaceTl	d3_LoadTextureSurface	inferred	high		T&L twin of the Gold function; the suffix only marked the edition.
+2026-12-25	GOLDTL.0x0045ce90	d3_LoadTextureSurfaceTl	d3_LoadTextureSurface	inferred	high		T&L twin of the Gold function; the suffix only marked the edition.
+2026-12-25	GOLDDETL.0x00451f50	d3_ReloadSceneTextureSurfaces	d3_ReloadAllTextures	inferred	high		T&L twin of the Gold function: walks the whole bank.
+2026-12-25	GOLDTL.0x0045cfa0	d3_ReloadSceneTextureSurfaces	d3_ReloadAllTextures	inferred	high		T&L twin of the Gold function: walks the whole bank.
+2026-12-25	GOLD.0x00461130	d3_ReloadTextureSurfaces	d3_ReloadTexture	inferred	high		Gold twin: releases and loads one texture.
+2026-12-25	GOLDDE.0x00461140	d3_ReloadTextureSurfaces	d3_ReloadTexture	inferred	high		Gold twin: releases and loads one texture.
+2026-12-25	GOLD.0x00461690	d3_CloneTextureWithColorKey	d3_CloneTextureIfOpaque	inferred	medium		Clones only a texture with full alpha and without colour key.
+2026-12-25	GOLDDE.0x004616a0	d3_CloneTextureWithColorKey	d3_CloneTextureIfOpaque	inferred	medium		Clones only a texture with full alpha and without colour key.
+2026-12-25	GOLDDETL.0x00452360	d3_CloneTextureWithColorKey	d3_CloneTextureIfOpaque	inferred	medium		Clones only a texture with full alpha and without colour key.
+2026-12-25	GOLDTL.0x0045d3b0	d3_CloneTextureWithColorKey	d3_CloneTextureIfOpaque	inferred	medium		Clones only a texture with full alpha and without colour key.

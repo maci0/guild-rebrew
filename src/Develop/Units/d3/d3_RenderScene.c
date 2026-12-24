@@ -23,7 +23,7 @@ char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*ca
 char d3_RenderSceneObject(char*, void*);
 char d3_RenderMirroredObject(char*, void*);
 void d3_UpdateAndRenderEffect(char*);
-void d3_RenderSky(void*);
+void d3_UpdateAndRenderSky(void*);
 void d3_UpdateSceneOverlayObjects(void);
 void d3_FlushRenderQueues(void);
 
@@ -106,7 +106,7 @@ void d3_RenderScene(unsigned int pass, int overlay)
 		} while (next != d3_SceneRenderListTailSentinel);
 	}
 	if (d3_ActiveSky) {
-		d3_RenderSky(d3_ActiveSky);
+		d3_UpdateAndRenderSky(d3_ActiveSky);
 	}
 	if ((unsigned char) overlay) {
 		d3_UpdateSceneOverlayObjects();

@@ -56,7 +56,7 @@ int d3_LoadOrReuseTexture(char* name, LoadFlags style, int flags, int control);
 #if defined(REBREW_GOLD)
 void d3_LoadTextureSurface(void* resource, int selector);
 #else
-void d3_LoadTextureSurfaceTl(int texture);
+void d3_LoadTextureSurface(int texture);
 #endif
 
 /* ADDRESS: GOLD 0x004148f0 */
@@ -180,7 +180,7 @@ int* d3_CreateSnowEffect(int count)
 #if defined(REBREW_GOLD)
 		d3_LoadTextureSurface((void*) s->handle, 0);
 #else
-		d3_LoadTextureSurfaceTl(s->handle);
+		d3_LoadTextureSurface(s->handle);
 #endif
 	}
 	return (int*) s;

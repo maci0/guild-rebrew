@@ -8,7 +8,7 @@ typedef struct Tint {
 } Tint;
 
 int d3_LoadOrReuseTexture(char* name, Tint tint, int flags, int control);
-void d3_LoadTextureSurfaceTl(int texture);
+void d3_LoadTextureSurface(int texture);
 
 /* The one-bit assignment preserves the other bits in style byte 2. */
 /* ADDRESS: GOLDTL 0x0047ce00 */
@@ -23,7 +23,7 @@ int d3_LoadTextureWithDefaultTint(char* name, unsigned char force_full_resolutio
 	tint.force_full_resolution = force_full_resolution;
 	texture = d3_LoadOrReuseTexture(name, tint, 0, 0);
 	if (texture != 0) {
-		d3_LoadTextureSurfaceTl(texture);
+		d3_LoadTextureSurface(texture);
 	}
 	return texture;
 }

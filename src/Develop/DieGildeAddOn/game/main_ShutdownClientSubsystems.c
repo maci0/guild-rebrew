@@ -40,7 +40,7 @@ char dd_EnumerateDisplayModes(int, int, HWND, int);
 void main_PumpWindowMessages(void);
 void d3_CreateSceneCameras(void);
 void io_InitDirectInputMouse(HWND, int, int);
-void d3_SetTextureDir(int);
+void d3_SetTextureRootPath(int);
 void d3_SetAnimDir(int);
 
 extern void io_LoadIniSettings();

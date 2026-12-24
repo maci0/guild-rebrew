@@ -5,7 +5,7 @@
 #ifdef REBREW_GOLD
 extern unsigned char* lpGebaeudeINST;
 #define SCENE_OBJECT_BUILDING 0x200
-#define SAVE_SCENE d3_WriteSceneFile
+#define SAVE_SCENE d3_SaveScene
 #else
 #define SCENE_OBJECT_BUILDING 0x204
 #define SAVE_SCENE d3_SaveScene

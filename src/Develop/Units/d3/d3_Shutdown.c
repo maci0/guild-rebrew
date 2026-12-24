@@ -33,7 +33,7 @@ void d3_FreeMeshObject(char*);
 void d3_DestroyFloor(char*);
 void d3_FreeSkyDome(char*);
 void d3_DestroyAllEffects(void);
-void d3_DestroyActiveSky(void);
+void d3_DestroySkySystem(void);
 void d3_ShutdownFloorTiles(void);
 void d3_ResetGeometryScratchState(void);
 void d3d_ReleaseRenderDevice(void);
@@ -126,7 +126,7 @@ void d3_Shutdown(void)
 	g_fc2de0 = 0;
 	m_FreeTracked(g_fe75c0);
 	g_fe75c0 = 0;
-	d3_DestroyActiveSky();
+	d3_DestroySkySystem();
 	d3_ShutdownShadowSystem();
 	d3_ShutdownFloorTiles();
 	d3_ReleaseAllRenderTextures();

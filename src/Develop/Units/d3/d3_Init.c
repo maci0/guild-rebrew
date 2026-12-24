@@ -64,7 +64,6 @@ char dd_InitDisplayMode(unsigned int w, unsigned int h, int driver, int mode, in
 void dd_SetSoftwareClipRect(int x0, int y0, int x1, int y1);
 void* m_alloc(int size, char* tag);
 void d3_InitSineTable(int count, int lights);
-void d3_InitTextureStorage(int textures, int hicol, int flags, int mode);
 char d3d_CreateRenderDevice(int bits, int a, int b, int c);
 void d3_SetZEnable(int on);
 void d3_InitFloorTileRenderer(int a, int b, unsigned char c, unsigned char d);
@@ -215,7 +214,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 	d3_InitSineTable(0x200, 1);
 	d3_CurrentTick = 0;
 	d3_InitConfig.f20 = 0;
-	d3_InitTextureStorage(d3_InitConfig.texA, 0, d3_InitConfig.texB, 0x40);
+	d3_InitTextures(d3_InitConfig.texA, 0, d3_InitConfig.texB, 0x40);
 	if (d3_HardwareAvailable) {
 		d3_HardwareAvailable =
 			d3d_CreateRenderDevice(8, d3_InitConfig.f2c, dd_RedBits + dd_GreenBits + dd_BlueBits, d3_InitConfig.f28);

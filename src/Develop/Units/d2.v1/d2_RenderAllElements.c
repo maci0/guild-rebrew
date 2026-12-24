@@ -403,7 +403,7 @@ void d2_RenderAllElements(void)
 				break;
 			case 0x40:
 				if (e->mode > 0) {
-					d2_SetSurfaceClipRectGold(left, top, right - left, bottom - top, (char*) d2_ScreenSurface);
+					d2_SetSurfaceClipRect(left, top, right - left, bottom - top, (char*) d2_ScreenSurface);
 					d2_DrawWindow(e->f_78.s32, d2_ScreenSurface);
 					if ((d2_Windows[e->f_78.s32].window_flags & 0x1000) &&
 						*(short*) d2_Windows[e->f_78.s32].unk_268 == 1) {
@@ -417,7 +417,7 @@ void d2_RenderAllElements(void)
 							d2_AddDirtyRect(e->x, e->y, e->width, e->height);
 						}
 					}
-					d2_SetSurfaceClipRectGold(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) d2_ScreenSurface);
+					d2_SetSurfaceClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) d2_ScreenSurface);
 				}
 				break;
 			case 0x41:
@@ -487,7 +487,7 @@ void d2_RenderAllElements(void)
 				break;
 			case 0x45:
 				if (e->parent.s32) {
-					d2_SetSurfaceClipRectGold(
+					d2_SetSurfaceClipRect(
 						e->clip_left,
 						e->clip_top,
 						((GOLD_GUI_WINDOW*) e->parent.p)->width,
@@ -499,7 +499,7 @@ void d2_RenderAllElements(void)
 				if (!e->parent.s32) {
 					d2_AddDirtyRect(e->x, e->y - 4, e->width, e->height + 8);
 				}
-				d2_SetSurfaceClipRectGold(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) d2_ScreenSurface);
+				d2_SetSurfaceClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) d2_ScreenSurface);
 				break;
 			case 9:
 				d2_DrawTextButton(e->id, d2_ScreenSurface);

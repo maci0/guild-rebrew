@@ -17,7 +17,7 @@ extern int cut_BombSampleBank;
 
 void d3_DestroyObject(int);
 void sb_ReleaseSampleBank(int);
-void gv_SpawnIfPending(int);
+void d3_ReleaseModelIfUsed(int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void ch_DestroyCharacter(int);
 void d2_SetMouseTooltip(char*);
@@ -61,7 +61,7 @@ void cut_CleanupCombatScene(int dlg)
 	}
 	v = *(int*) ((int) &cut_CombatUnitCount + 0x4);
 	if (v) {
-		gv_SpawnIfPending(v);
+		d3_ReleaseModelIfUsed(v);
 		*(int*) ((int) &cut_CombatUnitCount + 0x4) = 0;
 	}
 	q = (int*) &g_9b4bc4;

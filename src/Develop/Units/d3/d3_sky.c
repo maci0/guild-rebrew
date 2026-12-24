@@ -245,7 +245,7 @@ void d3_SetRenderMaterialState(
 );
 void d3_ReleaseTexture(SKY_TEXTURE* texture);
 SKY_TEXTURE* d3_LoadOrReuseTexture(const char* name, unsigned int style, int flags, int control);
-void d3_LoadTextureSurfaceTl(SKY_TEXTURE* texture);
+void d3_LoadTextureSurface(SKY_TEXTURE* texture);
 
 /* IDirect3DDevice8 view */
 typedef struct SKY_DEVICE SKY_DEVICE;
@@ -484,7 +484,7 @@ void d3_RebuildSkyDomeMesh(SKY_DOME* dome)
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x0045d4f0 */
 /* ADDRESS: GOLDDE 0x0045d500 */
-unsigned char d3_RenderSky(SKY_DOME* dome)
+unsigned char d3_UpdateAndRenderSky(SKY_DOME* dome)
 {
 	SKY_LAYER* layer;
 	SKY_LAYER* first_visible_layer;
@@ -710,7 +710,9 @@ void d3_RemoveSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
 }
 
 #ifdef REBREW_GOLD
-#define d3_LoadTextureSurfaceTl(texture) d3_LoadTextureSurface(texture, 0)
+#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
+#else
+#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture)
 #endif
 
 /* ADDRESS: GOLDTL 0x00459870 */
@@ -747,7 +749,7 @@ SKY_LAYER* d3_CreateSkyLayer(
 			layer->style.value = style;
 			layer->texture = d3_LoadOrReuseTexture(texture_name, style, 0, 0);
 			if (layer->texture != 0) {
-				d3_LoadTextureSurfaceTl(layer->texture);
+				LOAD_TEXTURE_SURFACE(layer->texture);
 			}
 			if (insert_at_head == 0) {
 				layer->next = 0;
@@ -840,7 +842,7 @@ void d3_SetSkyLayerTexture(void* owner, int name)
 	texture = d3_LoadOrReuseTexture((const char*) name, layer->style.value, 0, 0);
 	layer->texture = texture;
 	if (texture != 0) {
-		d3_LoadTextureSurfaceTl(texture);
+		d3_LoadTextureSurface(texture);
 	}
 }
 
@@ -955,17 +957,8 @@ void InitColorTable(void)
 	d3_SceneLightingColors[5] = SKY_COLOR(0xe08080);
 }
 
-#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x0045db10 */
 /* ADDRESS: GOLDDE 0x0045db20 */
-void d3_DestroyActiveSky(void)
-{
-	if (d3_ActiveSky != 0) {
-		d3_FreeSkyDome((SKY_DOME*) d3_ActiveSky);
-		d3_ActiveSky = 0;
-	}
-}
-#else
 /* ADDRESS: GOLDTL 0x00459bc0 */
 /* ADDRESS: GOLDDETL 0x0044f380 */
 void d3_DestroySkySystem(void)
@@ -975,4 +968,3 @@ void d3_DestroySkySystem(void)
 		d3_ActiveSky = 0;
 	}
 }
-#endif

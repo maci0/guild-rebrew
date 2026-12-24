@@ -18,7 +18,7 @@ extern void* d2_GetResourceData(int);
 extern int d2_GetResourceBankEntry(int, unsigned int);
 extern void d2_SetClipRect(int, int, int, int);
 extern int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
-extern void d2_SetSurfaceClipRectGold(int, int, int, int, int);
+extern void d2_SetSurfaceClipRect(int, int, int, int, int);
 extern int d2_BlitSurface(int, int, int, int, int, int, int, int, int);
 
 extern unsigned char g_5fe71c;
@@ -233,7 +233,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 	if (((GOLD_GUI_WINDOW*) rec)->map_preview_enabled != 0) {
 		tileH = ((int*) g_6ed930)[2];
 		tileW = ((int*) g_6ed930)[1];
-		d2_SetSurfaceClipRectGold(
+		d2_SetSurfaceClipRect(
 			*(short*) (rec + 4),
 			*(short*) (rec + 6),
 			*(short*) (rec + 8),
@@ -268,7 +268,7 @@ void d2_RenderFormRecord(unsigned char* rec, int surf)
 				);
 			}
 		}
-		d2_SetSurfaceClipRectGold(0, 0, d2_ViewportWidth, d2_ScreenHeight, surf);
+		d2_SetSurfaceClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight, surf);
 	}
 
 	if (*(int*) (rec + 0x28) != 0) {

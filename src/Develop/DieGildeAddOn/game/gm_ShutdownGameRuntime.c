@@ -31,7 +31,7 @@ void d2_SetMouseTooltip(void* p);
 void d2_ShowStatusBanner(void* p);
 void tb_CloseFunction(void* p);
 void evt_CloseAllScripts(void);
-void gv_SpawnIfPending(int p);
+void d3_ReleaseModelIfUsed(int p);
 void d3snd_StopTrackedVoices(void);
 void d3snd_StopAllObjectSounds(void);
 void sb_ReleaseSampleBank(int p);
@@ -78,7 +78,7 @@ void gm_ShutdownGameRuntime(void)
 	cut_SkipMode = 0;
 	evt_CloseAllScripts();
 	if (gm_BookSceneModelId != 0) {
-		gv_SpawnIfPending(gm_BookSceneModelId);
+		d3_ReleaseModelIfUsed(gm_BookSceneModelId);
 	}
 	if (d3snd_SoundEnabled != 0) {
 		d3snd_StopTrackedVoices();

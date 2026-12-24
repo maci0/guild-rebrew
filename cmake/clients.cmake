@@ -356,7 +356,9 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_SpawnObject.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_SetObjectColorRgb.c
     src/Develop/Units/d3/d3_SetObjectColorBytes.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/gv_SpawnIfPending.c
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_SaveScene.c
+    src/Develop/Units/d3/d3_anim_frames.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ReleaseModelIfUsed.c
     src/Develop/Units/d3/d3_RegisterSceneObject.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadFlInfoChunks.c
     src/Develop/Units/d3/d3_ReadBgiHeaderValue.c)

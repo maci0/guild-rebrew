@@ -2302,6 +2302,6 @@ impl = """
 char gm_SlotTableKindView[3072] = {0};
 """
 
-# Source now defines d3_CloneTextureWithColorKey; drop the Gold comparison stub.
-[specials.d3_CloneTextureWithColorKey]
+# Source now defines d3_CloneTextureIfOpaque; drop the Gold comparison stub.
+[specials.d3_CloneTextureIfOpaque]
 impl = ""
