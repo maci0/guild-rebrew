@@ -4129,12 +4129,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x009364e0"]
 file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
-name = "d3_SceneEntries"
+name = "lb_PlayerRecords"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:42:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T20:57:55+00:00"
 moved_from = "src/Develop/Units/d3/d3_FindFreeSceneEntry.c"
 
 ["GOLD.0x009364e0".verification]
@@ -8416,12 +8416,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x009baae0"]
 file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
-name = "d3_SceneEntries"
+name = "lb_PlayerRecords"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:42:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T20:58:03+00:00"
 moved_from = "src/Develop/Units/d3/d3_FindFreeSceneEntry.c"
 
 ["GOLDTL.0x009baae0".verification]
@@ -35264,9 +35264,11 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDETL.0x009626a0"]
 kind = "GLOBAL"
-name = "d3_SceneEntries"
+name = "lb_PlayerRecords"
 type = "char[]"
 section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T20:58:00+00:00"
 
 ["GOLDDETL.0x00962990"]
 kind = "GLOBAL"
@@ -80536,12 +80538,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f0cdc"]
 type = "int"
-name = "d2_ChatLogReadCursor"
+name = "lb_ChatLogReadCursor"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:57:55+00:00"
 
 ["GOLD.0x006f0cdc".verification]
 status = "DISPLACED"
@@ -84539,12 +84540,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00936400"]
 type = "int"
-name = "d3_LobbySceneState"
+name = "lb_SessionState"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:57:55+00:00"
 
 ["GOLD.0x00936400".verification]
 status = "DISPLACED"
@@ -84556,12 +84556,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00936404"]
 type = "int"
-name = "d3_LobbySceneDirty"
+name = "lb_LobbyChanged"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:57:55+00:00"
 
 ["GOLD.0x00936404".verification]
 status = "DISPLACED"
@@ -95941,11 +95940,11 @@ storage_kind = "object"
 
 ["GOLDTL.0x00772e8c"]
 type = "int"
-name = "d2_ChatLogReadCursor"
+name = "lb_ChatLogReadCursor"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T20:58:03+00:00"
 
 ["GOLDTL.0x00772e94"]
 type = "int"
@@ -98044,19 +98043,19 @@ storage_kind = "object"
 
 ["GOLDTL.0x009baa00"]
 type = "int"
-name = "d3_LobbySceneState"
+name = "lb_SessionState"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:58:03+00:00"
 
 ["GOLDTL.0x009baa04"]
 type = "int"
-name = "d3_LobbySceneDirty"
+name = "lb_LobbyChanged"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:58:03+00:00"
 
 ["GOLDTL.0x009baa20"]
 type = "LB_LOBBY_PLAYER_ID_TABLE"
@@ -108256,11 +108255,11 @@ storage_kind = "object"
 
 ["GOLDDETL.0x0071c1ac"]
 type = "int"
-name = "d2_ChatLogReadCursor"
+name = "lb_ChatLogReadCursor"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T20:58:00+00:00"
 
 ["GOLDDETL.0x0071c1b4"]
 type = "int"
@@ -110342,19 +110341,19 @@ storage_kind = "object"
 
 ["GOLDDETL.0x009625c0"]
 type = "int"
-name = "d3_LobbySceneState"
+name = "lb_SessionState"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:58:00+00:00"
 
 ["GOLDDETL.0x009625c4"]
 type = "int"
-name = "d3_LobbySceneDirty"
+name = "lb_LobbyChanged"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:58:00+00:00"
 
 ["GOLDDETL.0x009625e0"]
 type = "LB_LOBBY_PLAYER_ID_TABLE"
@@ -155279,12 +155278,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006f0cdc"]
-name = "d2_ChatLogReadCursor"
+name = "lb_ChatLogReadCursor"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:57:57+00:00"
 
 ["GOLDDE.0x006f0ce0"]
 name = "cut_HoveredCombatObject"
@@ -158936,20 +158935,20 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00936400"]
-name = "d3_LobbySceneState"
+name = "lb_SessionState"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:57:57+00:00"
 
 ["GOLDDE.0x00936404"]
-name = "d3_LobbySceneDirty"
+name = "lb_LobbyChanged"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:57:57+00:00"
 
 ["GOLDDE.0x00936420"]
 name = "lb_LobbyPlayerIdTable"
@@ -158970,12 +158969,12 @@ storage_kind = "alias"
 backing = "d2_BrowserSelectedHost"
 
 ["GOLDDE.0x009364e0"]
-name = "d3_SceneEntries"
+name = "lb_PlayerRecords"
 type = "char[]"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:57:57+00:00"
 
 ["GOLDDE.0x00936798"]
 name = "d3_SceneEntriesEnd"
