@@ -192,6 +192,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 	float step_x[4];
 	float step_y[4];
 	double fog;
+	double x_scale;
 	char* texture;
 	char* tile_cells;
 	void* buffer;
@@ -259,10 +260,10 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 				}
 				half = step >> 1;
 				/* Native multiplies [1] by a separate float copy; the spelling of that copy is inferred. */
-				fog = x0;
-				a[0] = fog * d3_FloorAxisX[0];
-				a[1] = (float) fog * d3_FloorAxisX[1];
-				a[2] = fog * d3_FloorAxisX[2];
+				x_scale = x0;
+				a[0] = x_scale * d3_FloorAxisX[0];
+				a[1] = (float) x_scale * d3_FloorAxisX[1];
+				a[2] = x_scale * d3_FloorAxisX[2];
 				scale = (float) y0;
 				VEC_SCALE(b, scale, d3_FloorAxisY);
 				a[0] = a[0] + b[0];
@@ -452,10 +453,10 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 					}
 					if (col > 0 && floor->chunks[row][col - 1].step > 0 && floor->chunks[row][col - 1].step < step) {
 						/* As above, [1] uses its own float copy. */
-						fog = x0;
-						a[0] = fog * d3_FloorAxisX[0];
-						a[1] = (float) fog * d3_FloorAxisX[1];
-						a[2] = fog * d3_FloorAxisX[2];
+						x_scale = x0;
+						a[0] = x_scale * d3_FloorAxisX[0];
+						a[1] = (float) x_scale * d3_FloorAxisX[1];
+						a[2] = x_scale * d3_FloorAxisX[2];
 						VEC_ADD(a, a, d3_FloorOrigin);
 						VEC_SCALE(b, (float) (y0 + half), d3_FloorAxisY);
 						VEC_ADD(a, a, b);
