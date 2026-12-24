@@ -71,4 +71,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The constant 10 is the lease term in years. gv_RequestRentGrave puts it in command field +0x11; gv_RentGravePlot (spiel_client_004f.c:62) stores the year counter (first dword of gm_GameTime, year minus 1400, see gm_PackGameTime.c:6) plus that term in plot field +0xa. gv_UpdateGraveyardPlots.c:169 acts on a plot when that year comes: the owner renews for another 10 or the plot is released. The player dialog d2_ConfirmRentAGrave.c:83 passes the same 10.
+- The constant 10 is the lease term in years. gv_RequestRentGrave puts it in command field +0x11; gv_RentGravePlot (spiel_client_004f.c:62) stores the year counter (first dword of gm_GameTime, year minus 1400, see gm_PackGameTime.c:8) plus that term in plot field +0xa. gv_UpdateGraveyardPlots.c:169 acts on a plot when that year comes: the owner renews for another 10 or the plot is released. The player dialog d2_ConfirmRentAGrave.c:83 passes the same 10.

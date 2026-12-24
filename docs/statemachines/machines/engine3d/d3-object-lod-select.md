@@ -86,7 +86,7 @@ stateDiagram-v2
 | `d3_UpdateObjectLodMesh` | C source | RELOC | GOLD `0x0043d7c0` | [`d3_UpdateObjectLodMesh.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectLodMesh.c) |
 | `d3_UpdateAllObjectLods` | C source | RELOC | GOLD `0x0043d840` | [`d3_UpdateAllObjectLods.c`](../../../../src/Develop/Units/d3/d3_UpdateAllObjectLods.c) |
 | `d3_UpdateObjectLodAndLighting` | C source | RELOC | GOLD `0x00452ee0` | [`d3_UpdateObjectLodAndLighting.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectLodAndLighting.c) |
-| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00438450` | [`d3_UpdateSceneObjectLodAndBounds.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c) |
+| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | RELOC | GOLDTL `0x00438450` | [`d3_UpdateSceneObjectLodAndBounds.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c) |
 
 ## Notes
 

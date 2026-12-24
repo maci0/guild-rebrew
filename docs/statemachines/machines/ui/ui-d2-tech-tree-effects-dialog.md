@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowTechTreeEffects` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005c3820` | [`d2_ShowTechTreeEffects.c`](../../../../src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c) |
+| `d2_ShowTechTreeEffects` | native disassembly | RELOC | GOLDTL `0x005c3820` | [`d2_ShowTechTreeEffects.c`](../../../../src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c) |
 
 ## Notes
 

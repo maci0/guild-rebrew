@@ -40,7 +40,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Collecting | driver | `count == 7` | Table full | The eighth driver is stored and the callback returns 0, which ends the enumeration. | `count++`<br>`cont = 0` | `strcpy` `memcpy` | `0x0041c063` |
 | 1 | Collecting | driver |  | Collecting | The driver is stored. A null GUID (the primary display) is kept as a null pointer with 16 zero bytes. | `count++`<br>`cont = 1` | `strcpy` `memcpy` | `0x0041c063` |
-| 2 | any state | enumerate |  | Collecting | The driver table is emptied before DirectDraw lists the drivers again. With no driver stored afterwards the selection fails. | `count = 0`<br>`cont = 1` |  | `dd_Dd_vesa.c:1123` |
+| 2 | any state | enumerate |  | Collecting | The driver table is emptied before DirectDraw lists the drivers again. With no driver stored afterwards the selection fails. | `count = 0`<br>`cont = 1` |  | `dd_Dd_vesa.c:1253` |
 
 ## Events
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_EnumDriversCallback` | native disassembly | SIZE_MISMATCH | GOLD `0x0041bf80` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `dd_EnumDriversCallback` | native disassembly | RELOC | GOLD `0x0041bf80` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 | `dd_SelectDirectDrawDriver` | C source | RELOC | GOLD `0x0041cfb0` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 
 ## Notes

@@ -54,11 +54,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 empty | queue | `visible` | quads queued | The clipped image becomes the first queued quad, tinted 200,200,200. | `count++`<br>`depth++` | `d2_BuildQuadVertices` `d2_SetQuadVertexColor` | `d2_BuildQuadVertices.c:141` |
-| 1 | quads queued | queue | `visible && count < 1023` | quads queued | Another image is queued in front of the earlier ones. | `count++`<br>`depth++` |  | `d2_BuildQuadVertices.c:141` |
-| 2 | quads queued | queue | `visible && count == 1023` | 0x400 full | The 1024th image fills the queue. | `count++`<br>`depth++` |  | `d2_BuildQuadVertices.c:141` |
-| 3 | any state | queue | `!visible` | same state | An image outside the clip rectangle is not queued. |  |  | `d2_BuildQuadVertices.c:98` |
-| 4 | 0x400 full | queue |  | 0x400 full | The image is dropped because the queue is full. |  |  | `d2_BuildQuadVertices.c:94` |
+| 0 | 0 empty | queue | `visible` | quads queued | The clipped image becomes the first queued quad, tinted 200,200,200. | `count++`<br>`depth++` | `d2_BuildQuadVertices` `d2_SetQuadVertexColor` | `d2_BuildQuadVertices.c:271` |
+| 1 | quads queued | queue | `visible && count < 1023` | quads queued | Another image is queued in front of the earlier ones. | `count++`<br>`depth++` |  | `d2_BuildQuadVertices.c:271` |
+| 2 | quads queued | queue | `visible && count == 1023` | 0x400 full | The 1024th image fills the queue. | `count++`<br>`depth++` |  | `d2_BuildQuadVertices.c:271` |
+| 3 | any state | queue | `!visible` | same state | An image outside the clip rectangle is not queued. |  |  | `d2_BuildQuadVertices.c:228` |
+| 4 | 0x400 full | queue |  | 0x400 full | The image is dropped because the queue is full. |  |  | `d2_BuildQuadVertices.c:224` |
 | 5 | 0x400 full | queue-auto | `lock_ok && visible` | quads queued | The full queue is drawn and emptied, then the new image becomes its first quad. | `count = 1`<br>`depth++` | `d2_FlushQueuedQuads` `d2_BuildQuadVertices` | `d2_QueueTexturedQuad.c:52` |
 | 6 | 0x400 full | queue-auto | `lock_ok && !visible` | 0 empty | The full queue is drawn and emptied, but the new image lies outside the clip rectangle and is not queued. | `count = 0` | `d2_FlushQueuedQuads` | `d2_QueueTexturedQuad.c:58` |
 | 7 | 0x400 full | queue-auto |  | 0x400 full | The flush could not lock the vertex buffer, so the queue stays full and the image is dropped. |  |  | `d2_QueueTexturedQuad.c:54` |
@@ -96,7 +96,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_QueueClippedTexturedQuad` | C source | RELOC | GOLDTL `0x0047c1f0` | [`d2_BuildQuadVertices.c`](../../../../src/Develop/Units/d2.v1/d2_BuildQuadVertices.c) |
-| `d2_FlushQueuedQuads` | native disassembly | NEAR_MATCHING | GOLDTL `0x0047c560` | [`d2_FlushQueuedQuads.c`](../../../../src/Develop/Units/d2.v1/d2_FlushQueuedQuads.c) |
+| `d2_FlushQueuedQuads` | native disassembly | RELOC | GOLDTL `0x0047c560` | [`d2_FlushQueuedQuads.c`](../../../../src/Develop/Units/d2.v1/d2_FlushQueuedQuads.c) |
 | `d2_ResetDrawState` | C source | RELOC | GOLDTL `0x0047cdf0` | [`d2_ResetDrawState.c`](../../../../src/Develop/Units/d2.v1/d2_ResetDrawState.c) |
 
 ## Notes

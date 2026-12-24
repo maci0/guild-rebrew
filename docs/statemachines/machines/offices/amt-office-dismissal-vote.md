@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `amt_ResolveOfficeApplications` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e99e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ResolveOfficeApplications` | native disassembly | RELOC | GOLDTL `0x004e99e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 

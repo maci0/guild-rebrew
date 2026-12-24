@@ -44,14 +44,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Buffer not locked | lock | `mode == 2 \|\| mode == 4` | Buffer locked | Memory buffer modes need no lock: the pointer is the engine's own frame buffer. | `ret = 1` |  | `dd_Dd_vesa.c:1332` |
-| 1 | Buffer not locked | lock | `mode == 0` | Buffer locked | GDI mode: when a DIB section exists its pointer is used with negative pitch and row step, because Windows DIBs are stored bottom row first; otherwise the memory buffer is used. | `ret = 1` |  | `dd_Dd_vesa.c:1337` |
-| 2 | Buffer not locked | lock | `mode == 1 \|\| mode == 3` | Locking the DirectDraw surface | Surface modes: dd_LockDrawingBuffer calls dd_LockPrimarySurface, the WithWait variant calls d3_LockSurface with flags 0. |  | `dd_LockPrimarySurface` `d3_LockSurface` | `dd_Dd_vesa.c:1351` |
-| 3 | Buffer not locked | lock |  | Buffer not locked | An unknown display mode cannot be locked. | `ret = 0` |  | `dd_Dd_vesa.c:1355` |
-| 4 | Locking the DirectDraw surface | surface-result | `lock_ok` | Buffer locked | The surface memory is mapped and its pointer stored. | `ret = 1` |  | `dd_Dd_vesa.c:1353` |
-| 5 | Locking the DirectDraw surface | surface-result |  | Buffer not locked | The lock failed, so the caller must skip drawing this frame. The stored pointer is 0. | `ret = 0` |  | `dd_Dd_vesa.c:1353` |
-| 6 | Buffer locked | unlock |  | Buffer not locked | In modes 1 and 3 the surface is unlocked (vtable slot 32); in modes 0 to 4 the pixel pointer is then set to 0. For a mode above 4 nothing happens and the pointer stays. |  |  | `dd_Dd_vesa.c:1408` |
-| 7 | Buffer not locked | unlock |  | Buffer not locked | With a null pixel pointer the unlock call does nothing. |  |  | `dd_Dd_vesa.c:1403` |
+| 0 | Buffer not locked | lock | `mode == 2 \|\| mode == 4` | Buffer locked | Memory buffer modes need no lock: the pointer is the engine's own frame buffer. | `ret = 1` |  | `dd_Dd_vesa.c:1462` |
+| 1 | Buffer not locked | lock | `mode == 0` | Buffer locked | GDI mode: when a DIB section exists its pointer is used with negative pitch and row step, because Windows DIBs are stored bottom row first; otherwise the memory buffer is used. | `ret = 1` |  | `dd_Dd_vesa.c:1467` |
+| 2 | Buffer not locked | lock | `mode == 1 \|\| mode == 3` | Locking the DirectDraw surface | Surface modes: dd_LockDrawingBuffer calls dd_LockPrimarySurface, the WithWait variant calls d3_LockSurface with flags 0. |  | `dd_LockPrimarySurface` `d3_LockSurface` | `dd_Dd_vesa.c:1481` |
+| 3 | Buffer not locked | lock |  | Buffer not locked | An unknown display mode cannot be locked. | `ret = 0` |  | `dd_Dd_vesa.c:1485` |
+| 4 | Locking the DirectDraw surface | surface-result | `lock_ok` | Buffer locked | The surface memory is mapped and its pointer stored. | `ret = 1` |  | `dd_Dd_vesa.c:1483` |
+| 5 | Locking the DirectDraw surface | surface-result |  | Buffer not locked | The lock failed, so the caller must skip drawing this frame. The stored pointer is 0. | `ret = 0` |  | `dd_Dd_vesa.c:1483` |
+| 6 | Buffer locked | unlock |  | Buffer not locked | In modes 1 and 3 the surface is unlocked (vtable slot 32); in modes 0 to 4 the pixel pointer is then set to 0. For a mode above 4 nothing happens and the pointer stays. |  |  | `dd_Dd_vesa.c:1538` |
+| 7 | Buffer not locked | unlock |  | Buffer not locked | With a null pixel pointer the unlock call does nothing. |  |  | `dd_Dd_vesa.c:1533` |
 
 ## Events
 
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (dd_Dd_vesa.c:1412, reached by fall-through from the surface unlock), so 'unlocked' is the stored value 0 in every valid mode.
+- dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (dd_Dd_vesa.c:1542, reached by fall-through from the surface unlock), so 'unlocked' is the stored value 0 in every valid mode.
 - A second lock call while locked is not guarded by these functions.
 - All four functions are RELOC in GOLD; no GoldTL or GOLDDETL address is recorded for them.

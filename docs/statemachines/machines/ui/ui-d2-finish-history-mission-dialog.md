@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_FinishHistoryMissionDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004b62e0` | [`d2_FinishHistoryMissionDialog.c`](../../../../src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c) |
+| `d2_FinishHistoryMissionDialog` | native disassembly | RELOC | GOLDTL `0x004b62e0` | [`d2_FinishHistoryMissionDialog.c`](../../../../src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c) |
 
 ## Notes
 

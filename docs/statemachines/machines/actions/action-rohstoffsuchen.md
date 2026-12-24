@@ -102,13 +102,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunRohstoffsuchen` | native disassembly | NEAR_MATCHING | GOLDTL `0x005797a0` | [`he_RunRohstoffsuchen.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c) |
+| `he_RunRohstoffsuchen` | native disassembly | RELOC | GOLDTL `0x005797a0` | [`he_RunRohstoffsuchen.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c) |
 | `he_StartRohstoffsuchen` | C source | RELOC | GOLDTL `0x00579690` | [`he_StartRohstoffsuchen.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartRohstoffsuchen.c) |
 
 ## Notes
 
 - he_RunRohstoffsuchen is SIZE_MISMATCH in GOLDTL and GOLDDETL (0x0055f600), so the run transitions were read from the GOLDTL disassembly. Its control flow agrees with the C body.
 - The yield is a float in the game. The simulator keeps it as an integer scaled by 6000 (minutes times percent).
-- The return value of gm_eval_SlotVoll (RELOC, GOLDTL 0x0050e000) is used as the delivered amount (he_RunRohstoffsuchen.c:159-169). It is the part of the yield that fits: min(yield, slot capacity - held) when the store already has an entry for the item, 0 when it has none and all its stack slots are used, else min(slot capacity, yield). A partial delivery therefore happens when the entry is nearly full; the rest of the yield is lost. The simulator models only room (full yield) or no room (0).
+- The return value of gm_eval_SlotVoll (RELOC, GOLDTL 0x0050e000) is used as the delivered amount (he_RunRohstoffsuchen.c:166-175). It is the part of the yield that fits: min(yield, slot capacity - held) when the store already has an entry for the item, 0 when it has none and all its stack slots are used, else min(slot capacity, yield). A partial delivery therefore happens when the entry is nearly full; the rest of the yield is lost. The simulator models only room (full yield) or no room (0).
 - The code that writes -2 into action_state is outside these functions; the cancel event stands for it. A -1 written from outside is handled like the internal -1.
 - The run handler has no ADDRESS annotation for GOLD and functions.tsv lists none.

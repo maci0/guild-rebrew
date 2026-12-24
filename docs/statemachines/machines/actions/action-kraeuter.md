@@ -120,7 +120,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunKraeuter` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00560290` | [`he_RunKraeuter.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunKraeuter.c) |
+| `he_RunKraeuter` | native disassembly | RELOC | GOLDTL `0x00560290` | [`he_RunKraeuter.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunKraeuter.c) |
 | `he_StartKraeuter` | C source | RELOC | GOLDTL `0x005601e0` | [`he_StartKraeuter.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartKraeuter.c) |
 
 ## Notes

@@ -79,6 +79,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Callers that seed: cut_ExecuteCutscene.c:302 (from cutscene record +0x78); cut_RunTurnRound.c:257 and cut_RunCombatCutscene.c:165 restore a saved seed.
+- Callers that seed: cut_ExecuteCutscene.c:304 (from cutscene record +0x78); cut_RunTurnRound.c:257 and cut_RunCombatCutscene.c:165 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
 - cut_SetRandSeed (Gold 0x4e52a0) has the same body as cut_SetRandSeed; GoldTL and GoldDeTL list only cut_SetRandSeed.

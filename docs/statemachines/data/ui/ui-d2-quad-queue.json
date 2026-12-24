@@ -125,7 +125,7 @@
         "d2_BuildQuadVertices",
         "d2_SetQuadVertexColor"
       ],
-      "src": "d2_BuildQuadVertices.c:141",
+      "src": "d2_BuildQuadVertices.c:271",
       "doc": "The clipped image becomes the first queued quad, tinted 200,200,200."
     },
     {
@@ -137,7 +137,7 @@
         "count++",
         "depth++"
       ],
-      "src": "d2_BuildQuadVertices.c:141",
+      "src": "d2_BuildQuadVertices.c:271",
       "doc": "Another image is queued in front of the earlier ones."
     },
     {
@@ -149,7 +149,7 @@
         "count++",
         "depth++"
       ],
-      "src": "d2_BuildQuadVertices.c:141",
+      "src": "d2_BuildQuadVertices.c:271",
       "doc": "The 1024th image fills the queue."
     },
     {
@@ -157,14 +157,14 @@
       "to": "*",
       "event": "queue",
       "guard": "!visible",
-      "src": "d2_BuildQuadVertices.c:98",
+      "src": "d2_BuildQuadVertices.c:228",
       "doc": "An image outside the clip rectangle is not queued."
     },
     {
       "from": "full",
       "to": "full",
       "event": "queue",
-      "src": "d2_BuildQuadVertices.c:94",
+      "src": "d2_BuildQuadVertices.c:224",
       "doc": "The image is dropped because the queue is full."
     },
     {
