@@ -373,7 +373,7 @@
     "file": "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c",
     "verdict": "machine",
     "machine": "ui-radio-group-update",
-    "reason": "Selection index and mouse or keyboard steering flag, read from GOLDTL bytes (C is SIZE_MISMATCH)."
+    "reason": "Selection index and mouse or keyboard steering flag, read from GOLDTL bytes."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c",
@@ -401,7 +401,7 @@
     "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c",
     "verdict": "machine",
     "machine": "ui-selected-control",
-    "reason": "Selected field pointer, button latch, drag and caret state, read from GOLDTL bytes (C is SIZE_MISMATCH). Also primary source of ui-text-caret-element. CountDisplayCounters in the same file is a stateless counter used as a guard."
+    "reason": "Selected field pointer, button latch, drag and caret state, read from GOLDTL bytes. Also primary source of ui-text-caret-element. CountDisplayCounters in the same file is a stateless counter used as a guard."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControlDrag.c",
@@ -530,7 +530,7 @@
     "file": "src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c",
     "verdict": "machine",
     "machine": "ui-window-scroll",
-    "reason": "Pending scroll distance per axis stepped per call, read from GOLDTL bytes (C is NEAR_MATCHING)."
+    "reason": "Pending scroll distance per axis stepped per call, read from GOLDTL bytes."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_UpdateWindowSpriteBounds.c",
@@ -565,7 +565,7 @@
     "file": "src/Develop/Units/d2.v1/gfx_CreateSurface.c",
     "verdict": "machine",
     "machine": "ui-gfx-create-surface",
-    "reason": "Storage and pixel format dispatch read from GOLD bytes (C is a STUB)."
+    "reason": "Storage and pixel format dispatch read from GOLD bytes."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c",
@@ -628,7 +628,7 @@
     "file": "src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c",
     "verdict": "machine",
     "machine": "runtime-d2-debug-hotkey-dispatch",
-    "reason": "Jump table on scancode, read from GOLDTL bytes (C is SIZE_MISMATCH)."
+    "reason": "Jump table on scancode, read from GOLDTL bytes."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_GetBMPData.c",

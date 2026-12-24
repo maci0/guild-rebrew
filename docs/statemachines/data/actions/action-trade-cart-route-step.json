@@ -352,7 +352,7 @@
     }
   ],
   "notes": [
-    "he_ProcessTradeCartRoute is NEAR_MATCHING in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The GOLDTL native code at 0x005705a0 (718 bytes) was read in full; its branches, constants and calls agree with the C body. The GOLD row (0x005681f0, 960 bytes) was disassembled: its first 206 instructions, up to the ret at 0x005684bd, equal GOLDTL apart from addresses and the _ftol call, with the same float constant; the rest of the 960 bytes is 2 nop bytes and the next function, he_RunRouteSupervisor at 0x005684c0 (it calls 0x005681f0), which functions.tsv does not list for GOLD.",
+    "The GOLDTL native code at 0x005705a0 (718 bytes) was read in full; its branches, constants and calls agree with the C body. The GOLD row (0x005681f0, 960 bytes) was disassembled: its first 206 instructions, up to the ret at 0x005684bd, equal GOLDTL apart from addresses and the _ftol call, with the same float constant; the rest of the 960 bytes is 2 nop bytes and the next function, he_RunRouteSupervisor at 0x005684c0 (it calls 0x005681f0), which functions.tsv does not list for GOLD.",
     "The new route index is not written locally. It is sent with cm_SendSetAttribute and applied by the command; the machine applies it at once.",
     "The dwell counter is incremented and stored before the comparison, and reset to 0 when it reaches the pattern value. After a reset without arrival the next visit counts from 0 again.",
     "The repair path runs before the route lookup, so a worn cart gets a repair request on every sweep until its condition is at or above the rolled threshold (40 to 71)."

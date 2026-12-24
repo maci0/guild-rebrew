@@ -204,7 +204,7 @@
     }
   ],
   "notes": [
-    "RELOC in GoldTL (0x4124b0); NEAR_MATCHING in Gold (0x4112e0) and GoldDETL (0x411000). Gold reads DirectInput 7 event records of 0x10 bytes, the others 0x14 bytes.",
+    "RELOC in GoldTL (0x4124b0); Gold (0x4112e0) and GoldDETL (0x411000). Gold reads DirectInput 7 event records of 0x10 bytes, the others 0x14 bytes.",
     "Key-up events clear the key-down table entry and set the matching entry of a key-up table (0x14cf960 in GoldTL). Nothing in this function clears the key-up table.",
     "While io_InputSuspended is set a key that is already repeating keeps repeating, because the repeat part of the function does not test the flag. The machine shows the suspended case only for the idle state.",
     "The length of one tb_TimerTicks tick is not defined in this file."

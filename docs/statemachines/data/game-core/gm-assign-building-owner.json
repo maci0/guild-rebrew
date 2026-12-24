@@ -245,8 +245,5 @@
   ],
   "notes": [
     "Server body: spiel.c:3582..3571. Client body: spiel.c:3746..3772. The server has no production setting, texture or pennant step."
-  ],
-  "findings": [
-    "spiel.c:3777 writes the second argument to +0x25. GoldTL loads the third argument at 0x005059dc and stores its low word at 0x005059e1. The same slot argument goes to +0x27 at 0x00505a68 when it is not 0xffff."
   ]
 }

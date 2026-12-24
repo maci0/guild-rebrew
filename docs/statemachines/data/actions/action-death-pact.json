@@ -594,7 +594,7 @@
     }
   ],
   "notes": [
-    "he_RunDeathPact is NEAR_MATCHING and he_StartDeathPact is SIZE_MISMATCH in GoldTL. Both were read from the GoldTL disassembly; the control flow, every write to +0x70 and every call agree with the C bodies.",
+    "he_RunDeathPact and he_StartDeathPact were read from the GoldTL disassembly; the control flow, every write to +0x70 and every call agree with the C bodies.",
     "States 1 and 2 loop once per collected building: state 2 decrements action_state back to 1 while +0xb4[idx] is nonzero and idx < 5.",
     "State 2 repeats the actor lookup and writes -1 if it fails. The function entry already frees the record in that case, so this path is not modelled.",
     "The prompt for a human victim is a separate record of kind 0x8b, see action-death-pact-prompt. Accepting sets bit 0x1 of the victim's field +0x1cc through cm_RequestChangeBits, which is the bit tested in victim_can_pay.",

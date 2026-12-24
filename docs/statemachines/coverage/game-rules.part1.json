@@ -25,13 +25,13 @@
     "file": "src/Develop/DieGildeAddOn/game/SearchGridPathBidirectionally.c",
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Gold twin of RunBidirectionalPathSearch (SIZE_MISMATCH in C, listing not compared; recorded in the notes)."
+    "reason": "Gold twin of RunBidirectionalPathSearch (listing not compared; recorded in the notes)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/SearchGridPathForward.c",
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Gold twin of RunForwardPathSearch. SIZE_MISMATCH in C, but the Gold listing matches the RELOC GoldTL body 0x00421890 (206 instructions) once addresses are masked, as the grid-path-search notes record."
+    "reason": "Gold twin of RunForwardPathSearch. The Gold listing matches the GoldTL body 0x00421890 (206 instructions) once addresses are masked, as the grid-path-search notes record."
   },
   {
     "file": "src/Develop/Units/d3/UpdateSceneLighting.c",
@@ -365,7 +365,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c",
     "verdict": "part-of",
     "machine": "privilege-request",
-    "reason": "Privilege handler of slot 0, read from GoldTL 0x004f7210 because the C is SIZE_MISMATCH; described in the notes."
+    "reason": "Privilege handler of slot 0, read from GoldTL 0x004f7210; described in the notes."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_HandleDebitPercentMsg.c",

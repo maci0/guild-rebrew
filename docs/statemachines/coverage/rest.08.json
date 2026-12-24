@@ -745,7 +745,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ShowMoneyExchangeDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-bank-contact-menu",
-    "reason": "Currency exchange at the bank (form geldleihe\\Wechsel): the player picks coins on the bank or the own side, then a different currency on the other side; the exchange charges the owner's fee percentage (at least one unit, none for the owner) and moves the money with four sell commands. Native 0x005a59d0 has the same texts and eight sell calls; the rest of this SIZE_MISMATCH body was not compared."
+    "reason": "Currency exchange at the bank (form geldleihe\\Wechsel): the player picks coins on the bank or the own side, then a different currency on the other side; the exchange charges the owner's fee percentage (at least one unit, none for the owner) and moves the money with four sell commands. Native 0x005a59d0 has the same texts and eight sell calls; the rest of the body was not compared."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c",
@@ -763,7 +763,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ShowObjectTooltip.c",
     "verdict": "part-of",
     "machine": "ui-d2-scene-tooltip",
-    "reason": "Builds the goods tooltip form for an item (weapon or plain variant): name, icon, price or weapon value, production time at the current building, the up to four ingredients and the building types that make or use it, and returns the form handle; it keeps no state. Status SIZE_MISMATCH, native not compared."
+    "reason": "Builds the goods tooltip form for an item (weapon or plain variant): name, icon, price or weapon value, production time at the current building, the up to four ingredients and the building types that make or use it, and returns the form handle; it keeps no state. Native not compared."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowOfficeApplicationDialog.c",
@@ -817,7 +817,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-trade-route-editor",
-    "reason": "Good picker called from d2_EditRoutePointDialog: builds icons from the goods held by the building (category 0x1c and 9 use their own object lists, others gm_CollectTradeItemsByKind) plus an empty entry, and returns the clicked good id or the passed default; SIZE_MISMATCH, native call order and the 0x1c and 9 category tests match the C."
+    "reason": "Good picker called from d2_EditRoutePointDialog: builds icons from the goods held by the building (category 0x1c and 9 use their own object lists, others gm_CollectTradeItemsByKind) plus an empty entry, and returns the clicked good id or the passed default; Native call order and the 0x1c and 9 category tests match the C."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c",
@@ -931,7 +931,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-wirtshaus-contact-menu",
-    "reason": "Tavern dice game: offers a deal when a random draw is below the player's float at entity table +0x5c after hour 11 and with at least 10000 wealth (the float then decays to x * 0.66 - 0.1, or x * 0.66 - 0.02 without offer), resolves the deal side, then runs the turns through gm_ExecuteDiceStage, gm_UpdateDiceGameState and ai_EvalBlackjackAction and pays the winner; SIZE_MISMATCH, the native offer test and decay match the C."
+    "reason": "Tavern dice game: offers a deal when a random draw is below the player's float at entity table +0x5c after hour 11 and with at least 10000 wealth (the float then decays to x * 0.66 - 0.1, or x * 0.66 - 0.02 without offer), resolves the deal side, then runs the turns through gm_ExecuteDiceStage, gm_UpdateDiceGameState and ai_EvalBlackjackAction and pays the winner; The native offer test and decay match the C."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausRoundResult.c",
@@ -949,6 +949,6 @@
     "file": "src/Develop/Units/d2.v1/d2_ShowProductionDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-produktion-panel",
-    "reason": "Production dialog for workshops: builds up to 16 product panels from the building's producible goods with the count each can make from stock, and a panel click either toggles worker selection or sends production action kind 9 (panel 0) or kind 8 for the product and assigns the selected workers; if one of the three building object queries fails it returns without destroying the form or restoring the HUD, which the native code at GOLDTL 0x0059b397 also does (SIZE_MISMATCH)."
+    "reason": "Production dialog for workshops: builds up to 16 product panels from the building's producible goods with the count each can make from stock, and a panel click either toggles worker selection or sends production action kind 9 (panel 0) or kind 8 for the product and assigns the selected workers; if one of the three building object queries fails it returns without destroying the form or restoring the HUD, which the native code at GOLDTL 0x0059b397 also does."
   }
 ]

@@ -321,7 +321,7 @@
     }
   ],
   "notes": [
-    "Read from the GoldTL bytes at 0x411b80 (the function is SIZE_MISMATCH in all three client editions).",
+    "Read from the GoldTL bytes at 0x411b80.",
     "The repository symbol names for indices 5 and 7 are io_LeftButtonDoubleClicked and io_LeftButtonDragLock. By behaviour index 5 is the drag latch and index 7 the double click; sv_UpdateObjectSelection starts the selection box from index 5.",
     "The press point (0x6b5ca4, 0x6b5ca8) is shared with the right and middle button detectors, so pressing another button moves the reference point.",
     "The function does nothing while io_InputSuspended (0x6b5c90) is set.",

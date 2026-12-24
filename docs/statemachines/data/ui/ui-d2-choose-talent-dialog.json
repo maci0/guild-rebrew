@@ -214,7 +214,7 @@
   }
  ],
  "notes": [
-  "The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x0053b1b0; it agrees with the C body.",
+  "Read from GoldTL 0x0053b1b0; it agrees with the C body.",
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "Natively the plus test is only pool > 0 (0x0053b5eb) and the minus test is value above the minimum table entry (0x0053b61d). The limits of 126 are enforced by disabling the buttons during redraw (0x0053b44c).",
   "Enter (scancode 0x1c) also accepts, but only in a frame with a button action, and without testing the pool (0x0053b4eb).",

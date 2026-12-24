@@ -330,7 +330,7 @@
     }
   ],
   "notes": [
-    "The C body has status NEAR_MATCHING (GOLD: SIZE_MISMATCH). The transitions were read from GoldTL 0x0053ed60 and agree with the C body unless a note says otherwise.",
+    "The transitions were read from GoldTL 0x0053ed60 and agree with the C body unless a note says otherwise.",
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
     "The load part before 0x0053f1a0 was checked against the C body only by its call order; its src refs use the function address.",
     "After the opponents dialog returns, the code tests the button action and current element again (0x0053f34a), so a click that ended that dialog can count as the first row button. The model returns to browsing.",

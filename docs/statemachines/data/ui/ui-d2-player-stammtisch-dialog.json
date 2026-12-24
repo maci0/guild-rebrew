@@ -367,7 +367,7 @@
     }
   ],
   "notes": [
-    "GOLDTL and GOLDDETL are NEAR_MATCHING; the GOLDTL listing of 0x005a2080 was read in full and agrees with the C body in the #else branch.",
+    "The GOLDTL listing of 0x005a2080 was read in full and agrees with the C body in the #else branch.",
     "GOLD (0x00598ea0, RELOC) tests d2_DialogButtonAction == 0 instead of 2 for the join, and reads the window width as a short at +8 instead of an int at +0xc, according to the REBREW_GOLD branch of the C file.",
     "A right click takes priority: in the same frame the button is not evaluated (0x005a23c0).",
     "Value 0 of state exists only inside the classification pass and is never visible to the button code.",

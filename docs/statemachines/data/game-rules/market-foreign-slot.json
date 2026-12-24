@@ -250,7 +250,7 @@
     }
   ],
   "notes": [
-    "gm_UpdateMarketStockSlots is SIZE_MISMATCH (GoldTL 0x005017a0). The foreign town branch (0x00501bbc to 0x00501cfd) was read natively and agrees with the C body: seed with rand(0xff) when the counter is 0, else add (byte) rand(8) + 0x18, active = value <= 0x80.",
+    "gm_UpdateMarketStockSlots: GoldTL 0x005017a0. The foreign town branch (0x00501bbc to 0x00501cfd) was read natively and agrees with the C body: seed with rand(0xff) when the counter is 0, else add (byte) rand(8) + 0x18, active = value <= 0x80.",
     "A seed or wrap that lands exactly on 0 makes the slot look unseeded again (on offer, since 0 <= 0x80) and it is seeded anew on the next update.",
     "With a mean step of 27.5 a full cycle takes about nine updates, a little more than half of them on offer.",
     "The branch for the active town (0x00501835 to 0x00501bba) was read natively too and agrees with C: it marks a slot active when some production building of the town holds the good or a good made from it, creates or removes the matching sale objects at the market building, and trims the counters of the market stands 0x92 to 0x97 and 0x2db.",

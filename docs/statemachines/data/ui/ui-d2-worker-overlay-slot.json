@@ -172,7 +172,7 @@
     "The overlay is never destroyed here, also not when the worker returns to the current building. d2_InitWorkerOverlaySlots resets the ids on every book open without destroying old elements; it formats both label kinds with text 0x1a3e, while the refresh uses 0x1a3f for the unassigned kind.",
     "Place resolution (lines 62 to 77): a worker with an assignment (+0x24) uses gm_StartFilteredEntitySearch(1, 1, assignment+0xb4) and text id 0x1a3e; otherwise gm_EntityAccumulate(worker) with text id 0x1a3f, replaced by gm_MarketEntity when its first byte is 0x44.",
     "When the assignment search returns nothing the label buffer is not formatted but still written to the label (line 81).",
-    "GOLDTL is RELOC. The GOLDDETL twin (0x00598930) is NEAR_MATCHING and uses the addresses 0x720264, 0x720270 and 0x72027c for the three arrays.",
+    "GOLDTL is RELOC. The GOLDDETL twin (0x00598930) uses the addresses 0x720264, 0x720270 and 0x72027c for the three arrays.",
     "When the assignment search returns nothing, the place pointer is 0, which differs from the building, so an overlay is created with associated object 0 (lines 82 to 88; same in d2_InitWorkerOverlaySlots)."
   ]
 }

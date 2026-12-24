@@ -202,7 +202,7 @@
     }
   ],
   "notes": [
-    "he_fn_Handlung is SIZE_MISMATCH in all three clients; its transitions were read from GOLDTL 0x005462a0 (252 bytes, fully read). he_StartHandlungSearch is RELOC and read from C.",
+    "The transitions of he_fn_Handlung were read from GOLDTL 0x005462a0 (252 bytes, fully read), those of he_StartHandlungSearch from C.",
     "Native match rule per slot (0x00546334 to 0x0054636f): an empty slot never matches. A kind, serial or house filter that is set must equal the record field and marks the slot as matched. If the target filter is set, the slot matches exactly when +0x10 equals it. If the target filter is the wildcard, the slot matches only when at least one other filter marked it, so a search with no filter at all returns nothing.",
     "he_fn_Handlung returns 0 immediately when the cursor is null, equals the address of slot he_LastEventSlot, or lies above it (0x005462e7 to 0x005462f7), and in that case does not clear the cursor. A cursor that returned the record in the last used slot therefore ends the search on the next call without the state change to a null cursor; the model folds this into exhausted.",
     "When he_LastEventSlot is outside 0..0x3ff the function reports \"he_fn_Handlung(): invalid Handlungen_LAST\" and uses a null base, which makes every call return 0.",

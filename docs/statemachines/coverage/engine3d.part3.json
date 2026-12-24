@@ -115,7 +115,7 @@
   {
     "file": "src/Develop/Units/d3/d3d_LogResultError.c",
     "verdict": "lookup",
-    "reason": "C body is a STUB. Native GOLD 0x00418e90 read: a switch on the last HRESULT at 0x14661a4; each arm copies the error name and message into a 1024-byte stack buffer and returns, with no call and no global write, so the text is never used in this build. Pure value to string table."
+    "reason": "Native GOLD 0x00418e90 read: a switch on the last HRESULT at 0x14661a4; each arm copies the error name and message into a 1024-byte stack buffer and returns, with no call and no global write, so the text is never used in this build. Pure value to string table."
   },
   {
     "file": "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c",

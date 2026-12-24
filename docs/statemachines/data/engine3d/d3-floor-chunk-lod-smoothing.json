@@ -174,7 +174,7 @@
     }
   ],
   "notes": [
-    "GOLD only; the C body is a STUB, so everything here was read from Europa1400Gold.exe 0x004437f0 to 0x004439dd.",
+    "GOLD only; everything here was read from Europa1400Gold.exe 0x004437f0 to 0x004439dd.",
     "Pass one also stores the frustum mask at +0x12, the averaged chunk centre and its squared distance, and counts visible chunks; the sum of squared distances and the count are passed to d3_SelectFloorChunkLod as its third and fourth arguments.",
     "GOLDTL splits this work between d3_UpdateFloorVisibility (visible byte, centre, distance) and code not covered by this machine."
   ]

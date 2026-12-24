@@ -677,7 +677,7 @@
   "notes": [
     "Method ids: 0x1e education, 0x22 security, 0x20 dynasty, 0x1c Ansehen, 0x21 Gemeinheit, 0x1b military.",
     "Targets: education and security pass no target (-1, -1); dynasty and military pass the id from the second order; Ansehen and Gemeinheit pass two ids from the second order.",
-    "ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear fields +0xc and +0x10 before the call (ai_RunUseDynastyObject.c:33, ai_RunUseObjectGemeinheit.c:32); the other four do. It makes no difference: gm_UseSpecialObject writes +0x10 (gm_UseSpecialObject.c:60) and +0xc (gm_UseSpecialObject.c:71) on every path that can return 1.", "Effect handlers gm_LowerTargetStandingWithPeers (SIZE_MISMATCH), gm_ObjInflictTargetAffliction and gm_UseSmokeOrUnkendunkEffect (NEAR_MATCHING) were checked in C only, not in native code, for writes to request field +0xc.",
+    "ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear fields +0xc and +0x10 before the call (ai_RunUseDynastyObject.c:33, ai_RunUseObjectGemeinheit.c:32); the other four do. It makes no difference: gm_UseSpecialObject writes +0x10 (gm_UseSpecialObject.c:60) and +0xc (gm_UseSpecialObject.c:71) on every path that can return 1.", "Effect handlers gm_LowerTargetStandingWithPeers, gm_ObjInflictTargetAffliction and gm_UseSmokeOrUnkendunkEffect were checked in C only, not in native code, for writes to request field +0xc.",
     "ai_RunUseObjectGemeinheit scales four effect slots, the others one.",
     "ai_RunAlchemistryItems contains a seventh copy of this body; see ai-run-alchemistry-items.",
     "ai_RunUseObjectGemeinheit has no GOLD address in the source header (functions.tsv: GOLD 0x0049bc40)."

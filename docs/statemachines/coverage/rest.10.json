@@ -370,7 +370,7 @@
     "file": "src/Develop/Units/d3/d3_GetObjectMesh.c",
     "verdict": "part-of",
     "machine": "d3-blended-mesh-lifecycle",
-    "reason": "Returns the mesh to draw for an object: for an animated object (+0x4a0) whose model has an original mesh and flag 2 it creates the blended mesh once at model+0x268, refills its vertices with d3_BlendMeshVertices and returns it; otherwise the original mesh. Checked against GOLDTL 0x00436930 (SIZE_MISMATCH), same control flow."
+    "reason": "Returns the mesh to draw for an object: for an animated object (+0x4a0) whose model has an original mesh and flag 2 it creates the blended mesh once at model+0x268, refills its vertices with d3_BlendMeshVertices and returns it; otherwise the original mesh. Checked against GOLDTL 0x00436930, same control flow."
   },
   {
     "file": "src/Develop/Units/d3/d3_GetObjectScreenRect.c",
@@ -561,7 +561,7 @@
     "file": "src/Develop/Units/d3/d3_InitializeFloorGrid.c",
     "verdict": "part-of",
     "machine": "d3-floor-chunk-lod",
-    "reason": "GOLD floor setup: allocates the subdivision, light and offset maps, zeroes all 64 chunk records (so no chunk has a previous LOD step) before initializing their geometry, rebuilds geometry and light mask and sets dirty bit 0 of renderFlags. Native GOLD 0x00441f50 (SIZE_MISMATCH) has the same calls and writes."
+    "reason": "GOLD floor setup: allocates the subdivision, light and offset maps, zeroes all 64 chunk records (so no chunk has a previous LOD step) before initializing their geometry, rebuilds geometry and light mask and sets dirty bit 0 of renderFlags. Native GOLD 0x00441f50 has the same calls and writes."
   },
   {
     "file": "src/Develop/Units/d3/d3_InitializeGridCell.c",

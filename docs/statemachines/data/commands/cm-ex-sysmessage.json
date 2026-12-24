@@ -720,7 +720,7 @@
     }
   ],
   "notes": [
-    "The client function is SIZE_MISMATCH in GOLDTL, so the dispatch was read from the binary: the bounds check at 0x004c9586, the 21 entry jump table at 0x004c9920 and each case target. The calls and global stores of every case were compared with the C body and agree.",
+    "The dispatch was read from the GOLDTL binary: the bounds check at 0x004c9586, the 21 entry jump table at 0x004c9920 and each case target. The calls and global stores of every case were compared with the C body and agree.",
     "Global addresses are GOLDTL addresses. Most have no name in the inventory; state labels use the address.",
     "The handler copies the 0x99 byte packet to the stack first and formats 'cm_ExSysMessage() type: %i' into that copy before writing the result.",
     "The client always returns 0. The result record gets kind 0 and a null pointer.",

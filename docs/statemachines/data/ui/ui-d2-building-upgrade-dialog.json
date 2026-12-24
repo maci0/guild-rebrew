@@ -317,7 +317,7 @@
     }
   ],
   "notes": [
-    "Status NEAR_MATCHING in all three editions. The transitions were read from GoldTL 0x005c30e0 and agree with the C body.",
+    "The transitions were read from GoldTL 0x005c30e0 and agree with the C body.",
     "This function has no frame loop of its own. Every dialog in it is a d2_ShowModalMessageBox call.",
     "For kind 3 the native code does not test the queried guild hall entity for null before d2_CheckFundsAndNotify (0x005c34e0)."
   ]

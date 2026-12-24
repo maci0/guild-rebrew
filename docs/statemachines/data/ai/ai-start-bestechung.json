@@ -473,7 +473,7 @@
     }
   ],
   "notes": [
-    "GOLDDETL status is NEAR_MATCHING; GOLD and GOLDTL match the C body, which is the evidence used here.",
+    "The C body is the evidence used here.",
     "c-rival and c-ranked leave the scan of candidates and the loop over the office list as single inputs (rival_found, ranked_found)."
   ]
 }

@@ -379,7 +379,7 @@
     }
   ],
   "notes": [
-    "GOLDTL and GOLDDETL are SIZE_MISMATCH. All transitions were read from the GOLDTL listing 0x0059ba40 to 0x0059bff5. The control flow of the C body agrees with it.",
+    "All transitions were read from the GOLDTL listing 0x0059ba40 to 0x0059bff5. The control flow of the C body agrees with it.",
     "The whole listing was read. No part is unverified.",
     "The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.",
     "The row limit is the address compare against 0x7796e0 at 0x0059bedd, which is 16 rows of 0x58 bytes from 0x779160.",

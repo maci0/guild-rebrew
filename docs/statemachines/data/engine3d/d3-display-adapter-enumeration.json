@@ -234,7 +234,7 @@
     }
   ],
   "notes": [
-    "Read from GoldTL 0x0041a380 (C status SIZE_MISMATCH). The 0x47 and 0x4d branches agree with the C text.",
+    "Read from GoldTL 0x0041a380. The 0x47 and 0x4d branches agree with the C text.",
     "Format names follow the Direct3D 8 enum: 0x47 D3DFMT_D24X8, 0x4d D3DFMT_D24S8, 0x50 D3DFMT_D16.",
     "After all modes of an adapter are filtered the list is sorted with d3_CompareDisplayModes.",
     "Adapter removal (0x0041a895): windowed play wanted and caps bit 0x80000 at +0x438 clear (D3DCAPS2_CANRENDERWINDOWED), or no modes left.",

@@ -225,7 +225,7 @@
     }
   ],
   "notes": [
-    "The C body is SIZE_MISMATCH in all editions. The key switch was read from the GOLDTL jump table at 0x00474714 (scancode minus 1, range 0x57): 1, 59 to 68, 87 and 88 go to the common tail, 14 to 0x47433a, 15 to 0x474426, 28 to 0x474364, all others to 0x47461e.",
+    "The key switch was read from the GOLDTL jump table at 0x00474714 (scancode minus 1, range 0x57): 1, 59 to 68, 87 and 88 go to the common tail, 14 to 0x47433a, 15 to 0x474426, 28 to 0x474364, all others to 0x47461e.",
     "For numeric fields the code converts the stored number to text before appending (call at 0x00474663 to the libcmt _itoa at 0x00657a73, radix 10) and back to a number in the common tail (call at 0x004743c5 to the libcmt atoi at 0x0064eeec), stored at element +0x12c.",
     "The maximum length is field +0x18 for text fields (flag 1) and byte +0x24 otherwise."
   ]

@@ -175,7 +175,7 @@
   {
     "file": "src/Develop/Units/d3/d3_ScaleSurface.c",
     "verdict": "stateless",
-    "reason": "Gold surface resize that picks the copy, downsample, upsample or 8-bit scatter routine from the bit depth and the size relation of the two surfaces (native 0x00420140 shows the same routing despite the STUB status), plus two pixel format converters to 16 bit."
+    "reason": "Gold surface resize that picks the copy, downsample, upsample or 8-bit scatter routine from the bit depth and the size relation of the two surfaces (native 0x00420140 shows the same routing), plus two pixel format converters to 16 bit."
   },
   {
     "file": "src/Develop/Units/d3/d3_ScaleSurface8.c",
@@ -218,7 +218,7 @@
     "file": "src/Develop/Units/d3/d3_SelectSceneContext.c",
     "verdict": "part-of",
     "machine": "d3-scene-context",
-    "reason": "Gold build (STUB status) of the scene context switch: saves the current context's lists, floor, camera, lighting and fog into its d3_Universes slot, initialises an unused target slot, loads the target's values, switches d3_CurrentContextIndex and the active camera, and builds or destroys the interior supermap."
+    "reason": "Gold build of the scene context switch: saves the current context's lists, floor, camera, lighting and fog into its d3_Universes slot, initialises an unused target slot, loads the target's values, switches d3_CurrentContextIndex and the active camera, and builds or destroys the interior supermap."
   },
   {
     "file": "src/Develop/Units/d3/d3_SelectShadowTextureFormat.c",
@@ -667,7 +667,7 @@
   {
     "file": "src/Develop/Units/d3/d3_TransformMorphBoundsCorners.c",
     "verdict": "stateless",
-    "reason": "Gold function (NEAR_MATCHING) that appends eight bounding box corners after the mesh vertices in view space, the box taken from the current frames of the three animation slots when the part is animated, otherwise from the stored corner sources."
+    "reason": "Gold function that appends eight bounding box corners after the mesh vertices in view space, the box taken from the current frames of the three animation slots when the part is animated, otherwise from the stored corner sources."
   },
   {
     "file": "src/Develop/Units/d3/d3_TransformPoint.c",
@@ -746,7 +746,7 @@
     "file": "src/Develop/Units/d3/d3_UnlinkSkyLayer.c",
     "verdict": "part-of",
     "machine": "d3-sky-layer-alpha-fade",
-    "reason": "Removes a layer from the Gold sky layer list and frees it; d3_CreateSkyLayer (NEAR_MATCHING, init stores checked in native 0x0045d870) creates a layer with both alpha bytes at the start style, fade position 1.0 and rate 0, loads its texture and appends or prepends it."
+    "reason": "Removes a layer from the Gold sky layer list and frees it; d3_CreateSkyLayer (init stores checked in native 0x0045d870) creates a layer with both alpha bytes at the start style, fade position 1.0 and rate 0, loads its texture and appends or prepends it."
   },
   {
     "file": "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c",
@@ -757,7 +757,7 @@
   {
     "file": "src/Develop/Units/d3/d3_UpsampleSurface16.c",
     "verdict": "stateless",
-    "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so the STUB status hides no state."
+    "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so it keeps no state."
   },
   {
     "file": "src/Develop/Units/d3/d3_VisitObjectAttachments.c",
@@ -777,7 +777,7 @@
   {
     "file": "src/Develop/Units/d3/d3_VisitSceneNodes.c",
     "verdict": "stateless",
-    "reason": "Gold scene walker that calls a callback for each node whose kind matches the mask; the file also holds d3_ProjectObjectVertices (STUB), which projects the visible vertices of an object to the screen with optional per-vertex fog and marks back-facing faces for the current frame."
+    "reason": "Gold scene walker that calls a callback for each node whose kind matches the mask; the file also holds d3_ProjectObjectVertices, which projects the visible vertices of an object to the screen with optional per-vertex fog and marks back-facing faces for the current frame."
   },
   {
     "file": "src/Develop/Units/d3/d3_VisitSceneObjects.c",
@@ -897,7 +897,7 @@
     "file": "src/Develop/Units/d3/d3sm_Build.c",
     "verdict": "part-of",
     "machine": "d3-interior-supermap",
-    "reason": "Gold supermap build (C body is an empty STUB; read from native 0x0045e610): moves the helper camera over the map, updates object LODs, collects and sorts the scene's render entries, rasterises their triangles into the height and cell grid, relabels matching cells and restores the camera; the Gold counterpart of d3sm_Rebuild."
+    "reason": "Gold supermap build (read from native 0x0045e610): moves the helper camera over the map, updates object LODs, collects and sorts the scene's render entries, rasterises their triangles into the height and cell grid, relabels matching cells and restores the camera; the Gold counterpart of d3sm_Rebuild."
   },
   {
     "file": "src/Develop/Units/d3/d3sm_BuildFromTerrain.c",

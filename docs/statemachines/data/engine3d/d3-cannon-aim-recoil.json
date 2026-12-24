@@ -144,7 +144,7 @@
     }
   ],
   "notes": [
-    "C status SIZE_MISMATCH in all editions (GOLD 0x0057f3a0, GOLDDETL 0x0056d710). Read from GOLDTL bytes: the recoil flag at +0x7c, start tick +0x78, current tick +0x6c and the end test (start + 0x54 <= now) with the flag clear at 0x00587db4.",
+    "GOLD 0x0057f3a0, GOLDDETL 0x0056d710. Read from GOLDTL bytes: the recoil flag at +0x7c, start tick +0x78, current tick +0x6c and the end test (start + 0x54 <= now) with the flag clear at 0x00587db4.",
     "The four tick ramp test is at 0x00587dd9 (start + 4 > now, unsigned) and the decay at 0x00587dfa to 0x00587e1f. d3_UpdateCannonAimMatrices runs only while +0x7c is 0 (0x00587b34, 0x00587d89), so the aim vectors stay frozen during the recoil.",
     "d3_UpdateCannonAimMatrices (RELOC, 73 bytes) rebuilds the two aim matrices from the state and keeps no state of its own."
   ]

@@ -213,7 +213,7 @@
     }
   ],
   "notes": [
-    "The tick transitions come from GOLDTL 0x00420491 to 0x00420519 because msx_UpdateTracks is SIZE_MISMATCH. The tick does nothing when msx_TrackDriver is 0.",
+    "The tick transitions come from msx_UpdateTracks, GOLDTL 0x00420491 to 0x00420519. The tick does nothing when msx_TrackDriver is 0.",
     "SetMasterVolume clamps msx_MasterFadeScale to 0.0 and 1.0 and sends vol * scale to the track driver. The ambient driver is not scaled.",
     "msx_FadeMasterVolumeIfTrackActive forwards to FadeMasterVolume only when tp_msx_CurrentTrack is not null.",
     "Time is gm_GameTicks * 13, the same millisecond clock the voice code uses."

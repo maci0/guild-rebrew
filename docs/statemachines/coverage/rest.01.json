@@ -987,7 +987,7 @@
     "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExChrGotoBuilding.c",
     "verdict": "part-of",
     "machine": "ch-action-queue",
-    "reason": "Client handler of 0x35 that queues stand-up, gate, walk (0x2d), fade (0x38), scene change (0x33) and enter (0x39) actions to bring a character into a building; native GOLDTL 0x004ca970 (SIZE_MISMATCH) shows the same action calls. Error messages and branch order also match native; the C call sites that differ in count are merged in native."
+    "reason": "Client handler of 0x35 that queues stand-up, gate, walk (0x2d), fade (0x38), scene change (0x33) and enter (0x39) actions to bring a character into a building; native GOLDTL 0x004ca970 shows the same action calls. Error messages and branch order also match native; the C call sites that differ in count are merged in native."
   },
   {
     "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExChrWalkToDummy.c",
@@ -1103,7 +1103,7 @@
     "file": "src/Develop/DieGildeAddOn/game/ExpandPathNode.c",
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 (SIZE_MISMATCH) computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (ExpandPathNode.c:60-69) does the same, so the machine needs no finding."
+    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (ExpandPathNode.c:60-69) does the same, so the machine needs no finding."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/FindPath.c",
@@ -1212,7 +1212,7 @@
     "file": "src/Develop/DieGildeAddOn/game/ReversePathLinks.c",
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Rebuilds the prev links along the found path from the meet node and then reverses its next links; native GOLDTL 0x00421f10 (SIZE_MISMATCH) does the same walk."
+    "reason": "Rebuilds the prev links along the found path from the meet node and then reverses its next links; native GOLDTL 0x00421f10 does the same walk."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/RunBuergermeister.c",

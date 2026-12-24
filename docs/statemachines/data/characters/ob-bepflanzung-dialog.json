@@ -5,7 +5,7 @@
   "parent": "characters-overview",
   "subsystem": "characters",
   "kind": "sequence",
-  "summary": "ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepflanzung = planting). It opens the plant bar, shows a preview object under the cursor, colors it red where planting is not allowed, sends a plant command on a left click and runs until the frame loop reports the dialog as closed. Verified against the native body because the C body is NEAR_MATCHING.",
+  "summary": "ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepflanzung = planting). It opens the plant bar, shows a preview object under the cursor, colors it red where planting is not allowed, sends a plant command on a left click and runs until the frame loop reports the dialog as closed. Verified against the native body.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",

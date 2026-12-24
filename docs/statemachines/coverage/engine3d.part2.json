@@ -13,7 +13,7 @@
     "file": "src/Develop/Units/d3/d3_RenderFloor.c",
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
-    "reason": "GOLD floor draw stage of the scene pass. STUB in C; only the entry guards were read, see the machine notes."
+    "reason": "GOLD floor draw stage of the scene pass. Only the entry guards were read, see the machine notes."
   },
   {
     "file": "src/Develop/Units/d3/d3_RenderScene.c",
@@ -143,7 +143,7 @@
     "file": "src/Develop/Units/d3/d3_StepObjectBasisTransform.c",
     "verdict": "part-of",
     "machine": "d3-free-camera-input",
-    "reason": "One rotation or translation step along the node basis for the editor drag; keeps no state. SIZE_MISMATCH, bytes not read."
+    "reason": "One rotation or translation step along the node basis for the editor drag; keeps no state. Bytes not read."
   },
   {
     "file": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
