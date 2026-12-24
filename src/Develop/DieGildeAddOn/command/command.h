@@ -137,7 +137,7 @@ void cm_SendSetGebUpgrade(int building_id);
 int cm_SendSetHE(char mode, unsigned char* action_record);
 void cm_SendSwapEntityModel(int entityId, char* modelName);
 void cm_SendTraceEnd(int source);
-void cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
+int cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
 void cm_SendUpdateSlot80(char* data, char slot_kind);
 int cm_StageRawPacketPayload(unsigned short payload_size, void* payload);
 int cm_StartUseTrank(int a1, int a2, int a3, unsigned char* a4);

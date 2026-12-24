@@ -15,7 +15,7 @@ unsigned char* cut_FindCombatTarget(char* actor);
 char* d3_FindNearestEscapeNode(char* e);
 void d3_TransformPoint(char* object, float* in, float* out);
 char d3sm_3D2SuperMap(float* tex, float* pt, int* outx, int* outy, float* out);
-void cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
+int cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
 void* memcpy(void* dst, const void* src, unsigned int n);
 /* ADDRESS: GOLDTL 0x004d7fa0 */
 void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
@@ -97,42 +97,44 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	for (teamPtr = 0; teamPtr < 0x10; teamPtr++) {
 		entityId = *(int*) (base + teamPtr * 4);
 		if (entityId != -1) {
-		CUT_ENTITY_SLOT tmp;
-		s = gm_LookupEntityRecordIn32SlotTable(entityId);
-		slotPtr = gm_FindOrCreateEntitySlot(rec, s);
-		tmp = *slotPtr;
-		val = gm_GetEntityHealthRatio(s) * 100.0;
-		status = val;
-		if (status >= 0x14) goto attack;
-		if (gm_RandomMod(0x64) <= 0x1e) {
-		attack:
-			targetPtr = (char*) cut_FindCombatTarget(s);
-			if (targetPtr == 0) {
-				continue;
+			CUT_ENTITY_SLOT tmp;
+			s = gm_LookupEntityRecordIn32SlotTable(entityId);
+			slotPtr = gm_FindOrCreateEntitySlot(rec, s);
+			tmp = *slotPtr;
+			val = gm_GetEntityHealthRatio(s) * 100.0;
+			status = val;
+			if (status >= 0x14) {
+				goto attack;
 			}
-			tmp.f_0 = ((ENTITY_SLOT*) s)->entity_id.s32;
-			tmp.f_4 = 2;
-			tmp.f_10 = *(int*) (targetPtr + 4);
-			cm_SendUpdateCutsceneEntitySlot(*(int*) (rec + 0x10), &tmp);
-		}
-		else {
-			int scene;
+			if (gm_RandomMod(0x64) <= 0x1e) {
+			attack:
+				targetPtr = (char*) cut_FindCombatTarget(s);
+				if (targetPtr == 0) {
+					continue;
+				}
+				tmp.f_0 = ((ENTITY_SLOT*) s)->entity_id.s32;
+				tmp.f_4 = 2;
+				tmp.f_10 = *(int*) (targetPtr + 4);
+				cm_SendUpdateCutsceneEntitySlot(*(int*) (rec + 0x10), &tmp);
+			}
+			else {
+				int scene;
 
-			int map_y;
-			float height;
-			scene = *(int*) (g_67a370 + 0xb0);
-			targetPtr = d3_FindNearestEscapeNode(s);
-			d3_TransformPoint(targetPtr, (float*) (targetPtr + 0x4c), point);
-			status = d3sm_3D2SuperMap((float*) scene, point, &ctx, &map_y, &height);
-			if (status != 0) {
-				continue;
+				int map_y;
+				float height;
+				scene = *(int*) (g_67a370 + 0xb0);
+				targetPtr = d3_FindNearestEscapeNode(s);
+				d3_TransformPoint(targetPtr, (float*) (targetPtr + 0x4c), point);
+				status = d3sm_3D2SuperMap((float*) scene, point, &ctx, &map_y, &height);
+				if (status != 0) {
+					continue;
+				}
+				tmp.f_0 = ((ENTITY_SLOT*) s)->entity_id.s32;
+				tmp.f_10 = ctx;
+				tmp.f_4 = 3;
+				tmp.f_14 = map_y;
+				cm_SendUpdateCutsceneEntitySlot(*(int*) (rec + 0x10), &tmp);
 			}
-			tmp.f_0 = ((ENTITY_SLOT*) s)->entity_id.s32;
-			tmp.f_10 = ctx;
-			tmp.f_4 = 3;
-			tmp.f_14 = map_y;
-			cm_SendUpdateCutsceneEntitySlot(*(int*) (rec + 0x10), &tmp);
-		}
 		}
 	}
 }
