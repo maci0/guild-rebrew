@@ -248,7 +248,6 @@ VAR _cut_SceneScriptId, 0x6365fc
 VAR _d2_ProgressBarTotalDuration, 0x636604
 VAR _srv_EntityKindNames, 0x637d70
 VAR _ahm_DrawStepCandidates, 0x638440
-VAR _gm_PrivilegeHandlers, 0x63a9f8
 VAR _gm_PregnancyAgeWeights, 0x6409c4
 VAR _gm_ProducerInitDataTable, 0x640b58
 VAR _gm_BuildingDefaultsTable, 0x6435d8
