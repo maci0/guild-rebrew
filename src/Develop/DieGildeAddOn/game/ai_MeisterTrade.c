@@ -432,10 +432,10 @@ next_request:
 		v.m.state = *(int*) (MEISTER_TRADE_ADDR_7F4CA4 + slot * 0x21c);
 		v.m.p2c = gm_GameTimeHour;
 		v.m.f0c = gebaeude_rec->entity_id.s32;
-		v.m.p28 = gm_GameTime;
 		v.m.flag2 = 1;
-		v.m.p30 = gm_GameTimeSliceDword;
+		v.m.p28 = gm_GameTime;
 		v.m.p34 = gm_GameTimeTailWord;
+		v.m.p30 = gm_GameTimeSliceDword;
 		gm_AddTime(&v.m.p28, 0, 0, 0xa);
 		v.m.f58 = objekt_b->entity_id.s32;
 		v.m.slots[0] = 5;
@@ -601,8 +601,8 @@ next_request:
 				);
 				zwischen = gm_GetSeasonPrice(v.s1.ids[j], gm_ActiveTownIndex);
 				cm_SendSellObjekt(-1, *(int*) (anfrage + 2), v.s1.ids[j], v.s1.vals[j], gm_ActiveTownIndex, zwischen);
-				preis = (int) gm_GetSeasonPrice(v.s1.ids[j], gm_ActiveTownIndex) +
-						((ENTITY_SLOT*) besitzer)->ai_spending_budget;
+				preis =
+					((ENTITY_SLOT*) besitzer)->ai_spending_budget + gm_GetSeasonPrice(v.s1.ids[j], gm_ActiveTownIndex);
 				v.s1.ids[j] = 0;
 				((ENTITY_SLOT*) besitzer)->ai_spending_budget = preis;
 				v.s1.vals[j] = 0;
@@ -653,7 +653,7 @@ next_request:
 			);
 			zwischen = gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			cm_SendSellObjekt(-1, *(int*) (anfrage + 2), id, v.s2.vals[i], gm_ActiveTownIndex, zwischen);
-			preis = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex) + ((ENTITY_SLOT*) besitzer)->ai_spending_budget;
+			preis = ((ENTITY_SLOT*) besitzer)->ai_spending_budget + gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			((ENTITY_SLOT*) besitzer)->ai_spending_budget = preis;
 			v.s2.ids[i] = 0;
 			v.s2.vals[i] = 0;

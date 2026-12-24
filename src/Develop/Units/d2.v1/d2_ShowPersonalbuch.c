@@ -589,12 +589,12 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 			p += 4;
 		} while (--i);
 		memset(&f.msg, 0, 0xf8);
-		f.msg.type = 0x31;
 		f.msg.b36 = 1;
-		f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
+		f.msg.type = 0x31;
 		f.msg.f0c = *(int*) (entity + 1);
-		f.msg.time = gm_GameTime;
+		f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 		f.msg.f58 = G(f.sel.a08 + 4);
+		f.msg.time = gm_GameTime;
 		cm_SendCopyEntityData(&f.msg);
 		p = f.book + 0x228;
 		i = 3;
@@ -749,10 +749,10 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				memset(&f.msg, 0, 0xf8);
 				f.msg.type = 6;
 				f.msg.b36 = 1;
-				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 				f.msg.f0c = *(int*) (entity + 1);
-				f.msg.time = gm_GameTime;
+				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 				f.msg.f5c[f.auswahl_i] = 1;
+				f.msg.time = gm_GameTime;
 				if (gm_CheckEntityType(entity) != 0) {
 					f.msg.f8c = -1;
 				}

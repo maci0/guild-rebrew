@@ -990,7 +990,7 @@ draw_target_tooltip:
 		d2_TooltipTargetElemId = 0;
 		d2_TooltipTargetElement = 0;
 	}
-	if (tp_d2_SelectedControl && *(signed char*) (tp_d2_SelectedControl + 0x28) < 0 &&
+	if (tp_d2_SelectedControl && (*(signed char*) (tp_d2_SelectedControl + 0x28) & 0x80) &&
 		*(int*) (tp_d2_SelectedControl + 0x12c) != -1 &&
 		*(int*) (tp_d2_SelectedControl + 0x18) > *(int*) (tp_d2_SelectedControl + 0x1c) && io_LeftButtonDoubleClicked) {
 		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, d2_ScreenSurface);

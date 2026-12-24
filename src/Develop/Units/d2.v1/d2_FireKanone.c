@@ -230,7 +230,7 @@ void d2_FireKanone(Emitter* emitter, char* building)
 		Vec4 pos2;
 		Vec4 pos3;
 
-		pos.x = dir1.x * 40.0f;
+		pos.x = (dir1.x * 40.0f);
 		pos.z = dir1.z * 40.0f;
 		pos3.x = pos.x + emitter->pos.x;
 		pos.y = dir1.y * 40.0f;
@@ -242,7 +242,7 @@ void d2_FireKanone(Emitter* emitter, char* building)
 		pos.x += emitter->pos.x;
 		pos.y += emitter->pos.y;
 		pos.z += emitter->pos.z;
-		delta.x = dir3.x * 5.0f;
+		delta.x = (dir3.x * 5.0f);
 		delta.y = dir3.y * 5.0f;
 		delta.z = dir3.z * 5.0f;
 		pos.x += delta.x;
