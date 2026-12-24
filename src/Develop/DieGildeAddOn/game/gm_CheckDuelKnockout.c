@@ -11,7 +11,12 @@ typedef struct {
 } blk19;
 /* SIZE 0x19 */
 
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+/* Only GOLDTL has cut_TriggerUnitCollapse.c, which defines the name there. */
+blk19 str_bewegung_zu_boden_sinken = {"bewegung/zu_boden_sinken"};
+#else
 extern blk19 str_bewegung_zu_boden_sinken;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_SpawnBlutEffect(char*, int, float, float, float, float);

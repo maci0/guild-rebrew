@@ -8075,7 +8075,6 @@ main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _main_BaseFr
 d2_AddStatusTextButton.c.obj : error LNK2001: unresolved external symbol _main_BaseFrameLoopDepth
 gm_CheckDomizilActionState.c.obj : error LNK2001: unresolved external symbol _gm_DomizilActionCounter
 gm_CheckDomizilActionState.c.obj : error LNK2001: unresolved external symbol _gm_LastDomizilActionTick
-gm_CheckDuelKnockout.c.obj : error LNK2001: unresolved external symbol _str_bewegung_zu_boden_sinken
 gm_CheckMissionCondition.c.obj : error LNK2001: unresolved external symbol _gm_MissionCheckTriggerFlag
 gm_CheckPrivilege.c.obj : error LNK2001: unresolved external symbol _gm_PrivilegeHandlers
 gm_CollectCityTaxOffers.c.obj : error LNK2001: unresolved external symbol _g_99f6e0
