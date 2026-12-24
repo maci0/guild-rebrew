@@ -5026,16 +5026,16 @@ built_va = "0x7488a8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01468ae0"]
-file = "src/Develop/DieGildeAddOn/game/client_scene_transform.c"
+file = "src/Develop/DieGildeAddOn/game/ch_character_lookup.c"
 name = "ch_CharacterSlots"
 kind = "GLOBAL"
 type = "void *[768]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:08:40+00:00"
+updated_at = "2026-12-24T18:32:42+00:00"
 storage_kind = "object"
 size = 3072
-moved_from = "src/Develop/DieGildeAddOn/game/character_c/client_scene_transform.c"
+moved_from = "src/Develop/DieGildeAddOn/game/client_scene_transform.c"
 
 ["GOLD.0x01468ae0".verification]
 status = "DISPLACED"
@@ -8988,16 +8988,16 @@ built_va = "0x8766a0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x014d0020"]
-file = "src/Develop/DieGildeAddOn/game/client_scene_transform.c"
+file = "src/Develop/DieGildeAddOn/game/ch_character_lookup.c"
 name = "ch_CharacterSlots"
 kind = "GLOBAL"
 type = "void *[768]"
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:08:40+00:00"
+updated_at = "2026-12-24T18:32:42+00:00"
 storage_kind = "object"
 size = 3072
-moved_from = "src/Develop/DieGildeAddOn/game/character_c/client_scene_transform.c"
+moved_from = "src/Develop/DieGildeAddOn/game/client_scene_transform.c"
 
 ["GOLDTL.0x014d0020".verification]
 status = "DISPLACED"

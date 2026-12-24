@@ -10,7 +10,10 @@ void d2_UpdateHudVisibility();
 void main_RunFrameLoop();
 void d2_SetBackdropResource(int arg);
 void d2_ReleaseOverlaySprite(void* node);
+
 /* ADDRESS: GOLD 0x005d70f0 */
+/* ADDRESS: GOLDTL 0x005e3b70 */
+/* ADDRESS: GOLDDETL 0x005c50c0 */
 /* ADDRESS: GOLDDE 0x005d6fa0 */
 void d2_EnterMenuScreen(void)
 {

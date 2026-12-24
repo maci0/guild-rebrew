@@ -6,10 +6,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(void*, int);
-void d2_SetBackdropResource(int);
-void d2_ReleaseOverlaySprite(unsigned char*);
 /* clang-format off */
 #include <string.h>
 /* clang-format on */
@@ -27,33 +24,6 @@ void d2_ShowStatusBanner(char*);
 int cm_RequestSysMessage(int, void*);
 void cm_StepCommandQueue(void);
 void ls_CaptureSavePreview(void);
-
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x005e3b70 */
-/* ADDRESS: GOLDDETL 0x005c50c0 */
-void d2_EnterMenuScreen(void)
-{
-	int flags;
-	unsigned char* p;
-
-	flags = (main_LoopFlags & ~0x2000) | 0x100000;
-	p = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x1e, 1);
-	while (!(*p & 4)) {
-		main_RunFrameLoop(0, flags);
-	}
-	d2_DirtyMinX = 0;
-	d2_DirtyMaxX = d2_ViewportWidth;
-	d2_DirtyMaxY = 0;
-	d2_DirtyMinY = d2_ScreenHeight;
-	main_LoopFlags = 0x24087;
-	d2_MarkDialogFormControls(1);
-	d2_ClearScreen();
-	d2_SetBackdropResource(0x794);
-	d2_ReleaseOverlaySprite(p);
-	d2_UpdateHudVisibility(0);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x32, 0xa);
-}
-#endif
 
 /* ADDRESS: GOLD 0x005d7580 */
 /* ADDRESS: GOLDTL 0x005e40b0 */

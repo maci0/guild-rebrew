@@ -44,7 +44,7 @@ void anm_UpdateCat(AMBIENT_ANIMAL_SLOT* state)
 	}
 	g = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	n = gm_RandomMod(3) + 1;
-	n = ch_GenerateNearbyWalkablePoints((int*) state->pos, n, pts[0]);
+	n = ch_GenerateNearbyWalkablePoints((float*) state->pos, n, pts[0]);
 	if (n <= 0) {
 		return;
 	}
@@ -85,7 +85,7 @@ void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT* state)
 	}
 	g = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	n = gm_RandomMod(3) + 1;
-	n = ch_GenerateNearbyWalkablePoints((int*) state->pos, n, pts[0]);
+	n = ch_GenerateNearbyWalkablePoints((float*) state->pos, n, pts[0]);
 	if (n <= 0) {
 		return;
 	}
