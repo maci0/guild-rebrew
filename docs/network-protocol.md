@@ -240,7 +240,7 @@ Parent    [next = count A] [opcode-specific body]
 The declared attachment length determines the usable bytes. The client
 staging code accepts up to 1022 attachment bytes, plus the two-byte length.
 Each `07` frame has total length `0x91` and the attachment uses the
-`10..8f` body. [Staging](../src/Develop/DieGildeAddOn/command/cm_StageRawPacketPayload.c),
+`10..8f` body. [Staging](../src/Develop/DieGildeAddOn/command/command.c),
 [chunk send](../src/Develop/DieGildeAddOn/command/command.c),
 [reassembly](../src/Develop/DieGildeAddOn/command/command.c).
 
