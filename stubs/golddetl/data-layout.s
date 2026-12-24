@@ -1059,6 +1059,7 @@ VAR _main_PostInitMenuFlag, 0x71d91c
 VAR _g_6f2448, 0x71d920
 VAR _gm_AllEntitiesControllable, 0x71d920
 VAR _main_DebugHotkeysEnabled, 0x71d928
+VAR _main_MenuSaveToolMode, 0x71d934
 VAR _main_SoundEnabledInitFlag, 0x71d938
 VAR _am_MethodInitScriptBuffer, 0x71d93c
 VAR _ahm_ReloadProtoParam, 0x71d940

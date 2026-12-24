@@ -60678,7 +60678,9 @@ name = "flt_neg_50_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T12:01:54+00:00"
+storage_kind = "alias"
+backing = "d2_CannonBarrelBasePos"
 
 ["GOLDDETL.0x0061581c"]
 type = "float"
@@ -187848,7 +187850,8 @@ type = "const float[3]"
 name = "d2_CannonBarrelBasePos"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-24T10:42:20+00:00"
+updated_at = "2026-12-24T12:01:56+00:00"
+section = ".rdata"
 
 ["GOLDTL.0x0067b238"]
 type = "D3_TEXT_TOKEN[16]"
@@ -187856,7 +187859,8 @@ name = "d3_TextMaterialTokens"
 size = 192
 file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
 updated_by = "data"
-updated_at = "2026-12-24T10:42:39+00:00"
+updated_at = "2026-12-24T12:01:52+00:00"
+section = ".data"
 
 ["GOLDTL.0x0067b2f8"]
 type = "D3_TEXT_TOKEN[4]"
@@ -187864,7 +187868,8 @@ name = "d3_TextMaterialListTokens"
 size = 48
 file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
 updated_by = "data"
-updated_at = "2026-12-24T10:42:56+00:00"
+updated_at = "2026-12-24T12:01:52+00:00"
+section = ".data"
 
 ["GOLDTL.0x0067b328"]
 type = "D3_TEXT_TOKEN[6]"
@@ -187872,7 +187877,8 @@ name = "d3_TextFaceTokens"
 size = 72
 file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
 updated_by = "data"
-updated_at = "2026-12-24T10:43:10+00:00"
+updated_at = "2026-12-24T12:01:52+00:00"
+section = ".data"
 
 ["GOLDTL.0x0067b370"]
 type = "D3_TEXT_TOKEN[7]"
@@ -187880,7 +187886,8 @@ name = "d3_TextMeshTokens"
 size = 84
 file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
 updated_by = "data"
-updated_at = "2026-12-24T10:43:23+00:00"
+updated_at = "2026-12-24T12:01:52+00:00"
+section = ".data"
 
 ["GOLDTL.0x0067b3c4"]
 type = "D3_TEXT_TOKEN[5]"
@@ -187888,7 +187895,8 @@ name = "d3_TextObjectTokens"
 size = 60
 file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
 updated_by = "data"
-updated_at = "2026-12-24T10:43:31+00:00"
+updated_at = "2026-12-24T12:01:52+00:00"
+section = ".data"
 
 ["GOLDTL.0x0067b400"]
 type = "D3_TEXT_TOKEN[5]"
@@ -187896,4 +187904,5 @@ name = "d3_TextSceneTokens"
 size = 60
 file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
 updated_by = "data"
-updated_at = "2026-12-24T10:43:33+00:00"
+updated_at = "2026-12-24T12:01:52+00:00"
+section = ".data"

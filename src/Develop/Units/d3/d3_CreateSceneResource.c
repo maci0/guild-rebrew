@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_d3d.h"
+#include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/dd_vesa/dd_device.h"
 extern unsigned char g_633450;

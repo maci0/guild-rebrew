@@ -102,6 +102,7 @@ VAR _g_5eee20, 0x5eee20
 VAR _g_5eee38, 0x5eee38
 VAR _g_5eee50, 0x5eee50
 VAR _g_5eee60, 0x5eee60
+VAR _IID_IDirect3DTexture2, 0x5eeeb0
 VAR _IID_IDirect3D3, 0x5eeec0
 VAR _IID_IDirectDraw4, 0x5eeed0
 VAR _nt_BroadcastSocket, 0x5f10f8
@@ -168,7 +169,6 @@ VAR _main_IniLanguage, 0x5f8ad0
 VAR _vfs_GzipMagic1f, 0x5f9004
 VAR _vfs_GzipMagic8b, 0x5f9008
 VAR _d3_AnimCacheBudget, 0x5f927c
-VAR _d3d_BlendDisablesZWrite, 0x5f9448
 VAR _g_5f9448, 0x5f9448
 VAR _g_5fb5b0, 0x5fb5b0
 VAR _d3_DefaultRenderStateFlags, 0x5fb5b4
@@ -519,6 +519,7 @@ VAR _d3snd_AmbientLastUpdateTick, 0x6311f0
 VAR _d3snd_AmbientLastScene, 0x6311f4
 VAR _dd_DeviceCombo, 0x6311f8
 VAR _dd_DriverCombo, 0x6311fc
+VAR _dd_DDBase, 0x631200
 VAR _dd_DD, 0x631204
 VAR _g_631204, 0x631204
 VAR _dd_BackBuffer, 0x631208
@@ -637,6 +638,7 @@ VAR _vfs_StreamPool, 0x633404
 VAR _vfs_CaseSensitive, 0x633408
 VAR _vfs_OpenStreamCount, 0x63340c
 VAR _d3d_VertexBuffer, 0x633410
+VAR _d3d_D3D, 0x633414
 VAR _g_633414, 0x633414
 VAR _d3d_Device, 0x633418
 VAR _g_633418, 0x633418
@@ -649,8 +651,12 @@ VAR _g_63342c, 0x63342c
 VAR _d3_WBufferEnabled, 0x63342d
 VAR _d3d_balpha, 0x63342e
 VAR _g_63342e, 0x63342e
+VAR _d3d_AdditiveBlend, 0x63342f
+VAR _d3d_ColorKeyMode, 0x633430
+VAR _d3d_ColorKeyEnabled, 0x633431
 VAR _d3d_AlternateBlend, 0x633432
 VAR _g_633432, 0x633432
+VAR _d3d_OptionsCached, 0x633433
 VAR _d3_EditorModeEnabled, 0x633438
 VAR _d3_CurrentTick, 0x63343c
 VAR _d3_CurrentContextIndex, 0x633444
@@ -1168,6 +1174,7 @@ VAR _main_PostInitMenuFlag, 0x6f2444
 VAR _g_6f2448, 0x6f2448
 VAR _gm_AllEntitiesControllable, 0x6f2448
 VAR _main_DebugHotkeysEnabled, 0x6f2450
+VAR _main_MenuSaveToolMode, 0x6f245c
 VAR _main_SoundEnabledInitFlag, 0x6f2460
 VAR _am_MethodInitScriptBuffer, 0x6f2464
 VAR _ahm_ReloadProtoParam_2, 0x6f2468
@@ -2068,6 +2075,7 @@ VAR _d3_FloorGreenTable, 0xfbb060
 VAR _d3_FloorRedTable, 0xfbb460
 VAR _g_fbb870, 0xfbb870
 VAR _d3_FloorOutputPitch, 0xfbb874
+VAR _d3_FloorBlendWeights16, 0xfbb900
 VAR _g_fbb900, 0xfbb900
 VAR _d3_FloorSourcePitch, 0xfbbd10
 VAR _d3_FloorBlendWeights32, 0xfbbd40
@@ -2119,6 +2127,7 @@ VAR _g_fc2dec, 0xfc2dec
 VAR _d3_ViewportScreenHeight, 0xfc2df0
 VAR _d3_ViewportScreenWidth, 0xfc2df4
 VAR _d3_RasterRightXStep, 0xfc2df8
+VAR _d3_ModelListTailSentinel, 0xfc2e00
 VAR _d3_ModelListHead, 0xfc2ffc
 VAR _g_fc2ffc, 0xfc2ffc
 VAR _d3_FogStart, 0xfc300c
@@ -2189,7 +2198,11 @@ VAR _g_fe75c0, 0xfe75c0
 VAR _d3_SoftwareRasterizers, 0xfe75e0
 VAR _d3_ViewportHalfWidth, 0xfe75f8
 VAR _d3_ViewportCenterX, 0xfe75fc
+VAR _d3_ViewportHalfFovX, 0xfe7600
 VAR _d3_ViewportCenterY, 0xfe7604
+VAR _d3d_ZBufferMemoryCaps, 0xfe7608
+VAR _d3d_UsedZBufferFormat, 0xfe7620
+VAR _d3d_AppliedOptions, 0xfe7670
 VAR _g_fe7670, 0xfe7670
 VAR _g_fe7671, 0xfe7671
 VAR _d3d_UsedCard, 0xfe7680
@@ -2237,6 +2250,7 @@ VAR _g_14602e0, 0x14602e0
 VAR _evt_LoadedScriptLen, 0x14602f0
 VAR _evt_StringResult, 0x1460300
 VAR _g_1460300, 0x1460300
+VAR _evt_StringArguments, 0x1460400
 VAR _g_1460400, 0x1460400
 VAR _evt_GlobalVariables, 0x14607a0
 VAR _evt_GlobalVariableCount, 0x14607a4

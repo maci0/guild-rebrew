@@ -2,6 +2,7 @@
 
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/client_d3_dialog.h"
+#include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_texture_formats.h"
 #include "Develop/Units/dd_vesa/dd_device.h"

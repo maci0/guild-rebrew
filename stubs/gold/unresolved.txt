@@ -12666,4 +12666,3 @@ d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_BlendDisablesZWrit
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_Viewport
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_ZBuffer
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _d3d_balpha
-GOLD.d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ViewportHalfFovX

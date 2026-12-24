@@ -1123,6 +1123,7 @@ VAR _gm_AllEntitiesControllable, 0x774800
 VAR _cut_CombatCutsceneLightingActive, 0x774804
 VAR _main_DebugHotkeysEnabled, 0x774808
 VAR _gm_CachedDebugMode, 0x77480c
+VAR _main_MenuSaveToolMode, 0x774814
 VAR _main_SoundEnabledInitFlag, 0x774818
 VAR _am_MethodInitScriptBuffer, 0x77481c
 VAR _ahm_ReloadProtoParam, 0x774820

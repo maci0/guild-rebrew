@@ -174,10 +174,10 @@ void d2_FireKanone(Emitter* emitter, char* building)
 			o1,
 			o2
 		);
-		ey = 50;
-		sel = 1;
 		dy = 0;
 		dx = 0;
+		ey = 50;
+		sel = 1;
 	}
 	else if (emitter->mode == 1) {
 		Vec4 pos;

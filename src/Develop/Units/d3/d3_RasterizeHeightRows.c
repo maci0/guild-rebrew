@@ -65,6 +65,7 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 	int x;
 	int k;
 	int span;
+	int inset;
 
 	value = 0;
 	capValue = 0;
@@ -99,9 +100,10 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 					if (capTop && !capped) {
 						for (k = d3_RasterGridRadius; k > 0; k--) {
 							if (row - k + startY > 0) {
-								x = left - (d3_RasterGridRadius - k);
+								inset = d3_RasterGridRadius - k;
+								x = left - inset;
 								x = x <= 0 ? 0 : x;
-								span = d3_RasterRowWidth + (d3_RasterGridRadius - k) * 2;
+								span = d3_RasterRowWidth + inset * 2;
 								span = span < stride - left ? span : stride - left;
 								d3_FillVertexRecordValues(
 									capValue,
@@ -116,8 +118,8 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 				d3_FillVertexRecordValues(value, d3_RasterRowWidth, (int*) (GRID + left * RECORD_SIZE));
 			}
 		}
-		d3_RasterRightX += d3_RasterRightXStep;
 		d3_RasterLeftX += d3_RasterLeftXStep;
+		d3_RasterRightX += d3_RasterRightXStep;
 		d3_RasterLeftZ += d3_RasterLeftStepZ;
 		HEIGHTS += stride;
 		GRID += stride * RECORD_SIZE;
@@ -125,11 +127,15 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 	if (lastX >= 0 && mark) {
 		for (k = d3_RasterGridRadius; k > 0; k--) {
 			if (k + rows + startY <= stride) {
-				x = lastX - (d3_RasterGridRadius - k);
+				inset = d3_RasterGridRadius - k;
+				x = lastX - inset;
 				x = x <= 0 ? 0 : x;
-				span = lastWidth + (d3_RasterGridRadius - k) * 2;
-				span = span < stride - lastX ? span : stride - lastX;
-				d3_FillVertexRecordValues(capValue, span, (int*) (lastGrid + (x + k * stride) * RECORD_SIZE));
+				span = lastWidth + inset * 2;
+				d3_FillVertexRecordValues(
+					capValue,
+					span < stride - lastX ? span : stride - lastX,
+					(int*) (lastGrid + (x + k * stride) * RECORD_SIZE)
+				);
 			}
 		}
 	}

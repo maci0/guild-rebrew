@@ -381,8 +381,8 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 					d2_SetForm(fenster[0x8a + j], 2);
 					io_AppendText(str_dollar_C);
 				}
-				auswahl = i;
 				handle_a = -1;
+				auswahl = i;
 				person = meister.entity_record;
 				if (person == 0 && meister.row_state != 2) {
 					lohn = (int) gm_GetHireWage(
