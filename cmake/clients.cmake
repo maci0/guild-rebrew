@@ -110,10 +110,6 @@ if(REBREW_BUILD_GOLD)
   # Unassigned; keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowCenteredText.c
     src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
-  # d2_ShowSceneSelection merged GOLD 0x58ac10..0x58b070 from Unassigned;
-  # keep it at the former slot.
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
-    src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c)
   # Gold winsock reporter moved from nt_ReportWinsockError.c into net.c.
   rebrew_gold_source_before(src/Develop/Units/net/net.c
     src/Develop/Units/net/nt_SendBroadcast.c)
@@ -154,8 +150,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_OpenTaschendiebstahlDialog.c
     src/Develop/Units/d2.v1/d2_PopulateSaveSlotList.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c
-    src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CollectPromotionPeers.c
     src/Develop/Units/d2.v1/d2_CreateRadioGroup.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c
@@ -460,7 +454,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c
     src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ApplyGraphicsOptions.c
-    src/Develop/Units/d2.v1/d2_ShowSceneSelection.c)
+    src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_InflateObjectTree.c
     src/Develop/Units/d3/d3_InheritSceneNodeData.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c

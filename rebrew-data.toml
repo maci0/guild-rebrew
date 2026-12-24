@@ -2066,15 +2066,16 @@ built_va = "0x5b9e30"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0062aa88"]
-file = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_NetLobbyForm"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
+storage_kind = "object"
 
 ["GOLD.0x0062aa88".verification]
 status = "DISPLACED"
@@ -2973,15 +2974,15 @@ built_va = "0x61f98c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006ed938"]
-file = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_CurrentWindowId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:14+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
 
 ["GOLD.0x006ed938".verification]
 status = "DISPLACED"
@@ -6781,14 +6782,16 @@ built_va = "0x87e54a"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006a9b9c"]
-file = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_NetLobbyForm"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
 size = 4
+moved_from = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006a9b9c".verification]
 status = "DISPLACED"
@@ -27497,14 +27500,16 @@ built_va = "0x877f08"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00774a34"]
-type = "int *"
+type = "LB_LOBBY_PLAYER_ID_TABLE *"
 name = "lb_LobbyPlayerList"
 section = ".bss"
-file = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 note = "Type conflict canonicalized: majority .c declaration 'int *' (3 of 5 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
 size = 4
+moved_from = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00774a34".verification]
 status = "DISPLACED"
@@ -27515,14 +27520,16 @@ built_va = "0x880124"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00779cb8"]
-type = "char *"
+type = "LB_PLAYER_RECORD *"
 name = "d2_LobbyLocalPlayerEntry"
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (2 of 3 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
 size = 4
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00779cb8".verification]
 status = "DISPLACED"
@@ -27837,11 +27844,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int *"
 name = "tp_d3_SceneState"
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 note = "Type conflict resolved from source usage evidence: indexed g_779ce4[1]; assigned fcn_004ce1c0()."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
 size = 4
+moved_from = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00779ce4".verification]
 status = "DISPLACED"
@@ -27855,13 +27864,14 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *"
 name = "txt_MaleTitleFirst"
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 note = "Type conflict resolved from source usage evidence: passed to sprintf %s as a string. Native text-pointer table view: backing txt_TextEntries, byte offset 0x454. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
-updated_by = "data"
-updated_at = "2026-12-07T22:38:14+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:14+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
 size = 4
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
 
 ["GOLDTL.0x014a5774".verification]
 status = "DISPLACED"
@@ -27875,13 +27885,14 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *"
 name = "txt_FemaleTitleFirst"
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 note = "Type conflict resolved from source usage evidence: passed to sprintf %s as a string. Native text-pointer table view: backing txt_TextEntries, byte offset 0x47c. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
-updated_by = "data"
-updated_at = "2026-12-07T22:38:14+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:14+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
 size = 4
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
 
 ["GOLDTL.0x014a579c".verification]
 status = "DISPLACED"
@@ -32672,12 +32683,13 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f267c"]
 kind = "GLOBAL"
 name = "lb_LobbyPlayerList"
-type = "int *"
-section = ".data"
+type = "LB_LOBBY_PLAYER_ID_TABLE *"
+section = ".bss"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLD.0x006f267c".verification]
 status = "DISPLACED"
@@ -36481,16 +36493,20 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDETL.0x0071db54"]
 kind = "GLOBAL"
 name = "lb_LobbyPlayerList"
-type = "int *"
-section = ".data"
+type = "LB_LOBBY_PLAYER_ID_TABLE *"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDETL.0x0078aa88"]
 kind = "GLOBAL"
@@ -40037,7 +40053,9 @@ name = "str_s_d"
 size = 7
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_06IBEM@?$CFs?3?5?$CFd?$AA@"
 
 ["GOLDTL.0x006a9780"]
 type = "char[25]"
@@ -40459,12 +40477,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:24+00:00"
 
 ["GOLDTL.0x00779c60"]
-type = "unsigned char[87]"
+type = "LB_PLAYER_RECORD"
 name = "d2_NetLobbyPlayerProfile"
 size = 87
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDTL.0x007e246c"]
 type = "int"
@@ -42296,13 +42316,14 @@ updated_at = "2026-12-24T21:53:57+00:00"
 file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDTL.0x006a9b90"]
-type = "int"
-name = "d2_NetLobbyReadyButtonId"
-size = 4
+type = "int[2]"
+name = "d2_NetLobbyReadyEditButtonIds"
+size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:32:41+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00776700"]
 type = "int"
@@ -44161,7 +44182,9 @@ name = "str_Beruf"
 size = 6
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:29+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05BEPH@Beruf?$AA@"
 
 ["GOLDTL.0x006ac5a4"]
 type = "char[10]"
@@ -60398,7 +60421,9 @@ name = "str_s_d"
 size = 7
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_06IBEM@?$CFs?3?5?$CFd?$AA@"
 
 ["GOLDDETL.0x00653924"]
 type = "char[25]"
@@ -60820,12 +60845,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:45+00:00"
 
 ["GOLDDETL.0x00721fe0"]
-type = "unsigned char[87]"
+type = "LB_PLAYER_RECORD"
 name = "d2_NetLobbyPlayerProfile"
 size = 87
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDETL.0x0078a7ec"]
 type = "int"
@@ -62455,13 +62482,14 @@ updated_at = "2026-12-24T21:54:11+00:00"
 file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDDETL.0x00653d34"]
-type = "int"
-name = "d2_NetLobbyReadyButtonId"
-size = 4
+type = "int[2]"
+name = "d2_NetLobbyReadyEditButtonIds"
+size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:32:45+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0071f820"]
 type = "int"
@@ -64209,7 +64237,9 @@ name = "str_Beruf"
 size = 6
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:50+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05BEPH@Beruf?$AA@"
 
 ["GOLDDETL.0x00656110"]
 type = "char[10]"
@@ -77376,13 +77406,14 @@ built_va = "0x1cef45b"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0062aa7c"]
-type = "int"
-name = "d2_NetLobbyReadyButtonId"
-size = 4
+type = "int[2]"
+name = "d2_NetLobbyReadyEditButtonIds"
+size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+storage_kind = "object"
 
 ["GOLD.0x0062aa7c".verification]
 status = "DRIFT"
@@ -77395,9 +77426,10 @@ type = "int"
 name = "d2_NetLobbyEditCharBtnId"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
+storage_kind = "alias"
+backing = "d2_NetLobbyReadyEditButtonIds"
 
 ["GOLD.0x0062aa80".verification]
 status = "VERIFIED"
@@ -77411,8 +77443,9 @@ name = "d2_NetLobbyLeaveBtnId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+storage_kind = "object"
 
 ["GOLD.0x0062aa84".verification]
 status = "DRIFT"
@@ -83675,10 +83708,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "d2_NetLobbySelectedPlayerId"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLD.0x006f5e00".verification]
 status = "DISPLACED"
@@ -83689,13 +83723,14 @@ built_va = "0x61ffc4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f5e80"]
-type = "int[]"
+type = "int[8]"
 name = "d2_LobbyPlayerSlotButtons"
-size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+size = 32
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLD.0x006f5e80".verification]
 status = "VERIFIED"
@@ -83707,10 +83742,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "d2_NetLobbySelectedPlayerIdx"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLD.0x006f5ea0".verification]
 status = "VERIFIED"
@@ -94186,7 +94222,9 @@ name = "d2_NetLobbyEditCharBtnId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
+storage_kind = "alias"
+backing = "d2_NetLobbyReadyEditButtonIds"
 
 ["GOLDTL.0x006a9b98"]
 type = "int"
@@ -94194,8 +94232,9 @@ name = "d2_NetLobbyLeaveBtnId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:32:41+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006a9bf8"]
 type = "Entry[15]"
@@ -97646,17 +97685,21 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "d2_LobbyChatPrevLineCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDTL.0x00774a3c"]
 type = "int"
 name = "d2_LobbyChatLineCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDTL.0x00774a40"]
 type = "int"
@@ -98118,25 +98161,31 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "d2_NetLobbySelectedPlayerId"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDTL.0x00779cc0"]
-type = "int[]"
+type = "int[8]"
 name = "d2_LobbyPlayerSlotButtons"
-size = 4
-section = ".data"
+size = 32
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDTL.0x00779ce0"]
 type = "int"
 name = "d2_NetLobbySelectedPlayerIdx"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:41+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDTL.0x0077e020"]
 type = "int[26]"
@@ -107014,7 +107063,9 @@ name = "d2_NetLobbyEditCharBtnId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "alias"
+backing = "d2_NetLobbyReadyEditButtonIds"
 
 ["GOLDDETL.0x00653d3c"]
 type = "int"
@@ -107022,8 +107073,9 @@ name = "d2_NetLobbyLeaveBtnId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:32:45+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00653da0"]
 type = "Entry[15]"
@@ -110234,17 +110286,21 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "d2_LobbyChatPrevLineCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDETL.0x0071db5c"]
 type = "int"
 name = "d2_LobbyChatLineCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDETL.0x0071db60"]
 type = "int"
@@ -110682,25 +110738,31 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "d2_NetLobbySelectedPlayerId"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDETL.0x00722040"]
-type = "int[]"
+type = "int[8]"
 name = "d2_LobbyPlayerSlotButtons"
-size = 4
-section = ".data"
+size = 32
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDETL.0x00722060"]
 type = "int"
 name = "d2_NetLobbySelectedPlayerIdx"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:32:45+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDETL.0x007263a0"]
 type = "int[26]"
@@ -153369,13 +153431,14 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0062aa7c"]
-name = "d2_NetLobbyReadyButtonId"
-type = "int"
-size = 4
+name = "d2_NetLobbyReadyEditButtonIds"
+type = "int[2]"
+size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:32:36+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+storage_kind = "object"
 
 ["GOLDDE.0x0062aa80"]
 name = "d2_NetLobbyEditCharBtnId"
@@ -153383,7 +153446,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:32:36+00:00"
+storage_kind = "alias"
+backing = "d2_NetLobbyReadyEditButtonIds"
 
 ["GOLDDE.0x0062aa84"]
 name = "d2_NetLobbyLeaveBtnId"
@@ -153391,8 +153456,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:32:36+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+storage_kind = "object"
 
 ["GOLDDE.0x0062aa88"]
 name = "d2_NetLobbyForm"
@@ -153401,7 +153467,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:32:36+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x0062aae8"]
 name = "lc_BauplatzPrefixes"
@@ -158598,12 +158666,14 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006f267c"]
 name = "lb_LobbyPlayerList"
-type = "int *"
+type = "LB_LOBBY_PLAYER_ID_TABLE *"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:32:36+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x006f2688"]
 name = "d3_PrefixObjectCount"
@@ -159134,25 +159204,31 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "d2_NetLobbySelectedPlayerId"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:32:36+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x006f5e80"]
 name = "d2_LobbyPlayerSlotButtons"
-type = "int[]"
-size = 4
-section = ".data"
+type = "int[8]"
+size = 32
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:32:36+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x006f5ea0"]
 name = "d2_NetLobbySelectedPlayerIdx"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:32:36+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x006f5ec0"]
 name = "main_CameraBookmarks"
@@ -164053,18 +164129,24 @@ storage_kind = "alias"
 backing = "d2_WorkerOverlay"
 
 ["GOLD.0x006f5e78"]
-type = "int*"
+type = "LB_PLAYER_RECORD *"
 name = "d2_LobbyLocalPlayerEntry"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T10:13:31+00:00"
+updated_at = "2026-12-24T23:32:32+00:00"
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLD.0x006f5ea4"]
 type = "int*"
 name = "tp_d3_SceneState"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T10:13:31+00:00"
+updated_at = "2026-12-24T23:32:32+00:00"
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLD.0x0076fa84"]
 type = "char*"
@@ -164478,18 +164560,24 @@ storage_kind = "alias"
 backing = "d2_WorkerOverlay"
 
 ["GOLDDE.0x006f5e78"]
-type = "int*"
+type = "LB_PLAYER_RECORD *"
 name = "d2_LobbyLocalPlayerEntry"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T10:13:37+00:00"
+updated_at = "2026-12-24T23:32:36+00:00"
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x006f5ea4"]
 type = "int*"
 name = "tp_d3_SceneState"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T10:13:37+00:00"
+updated_at = "2026-12-24T23:32:36+00:00"
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 
 ["GOLDDE.0x0076fa84"]
 type = "char*"
@@ -165713,11 +165801,22 @@ type = "char[]"
 ["GOLD.0x0062aaac"]
 name = "g_62aaac"
 type = "char[]"
+storage_kind = "literal"
+link_symbol = "??_C@_06HNNJ@?$CFs?3?5?$CFs?$AA@"
+size = 7
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
 
 ["GOLD.0x0062aab4"]
 name = "g_62aab4"
 type = "int"
-size = 4
+size = 10
+storage_kind = "literal"
+link_symbol = "??_C@_09BCEO@?$CFs?5?$CFs?5?$CFs?5?$AA@"
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
 
 ["GOLD.0x0062beb8"]
 name = "g_62beb8"
@@ -166426,11 +166525,21 @@ size = 4
 name = "d2_LobbyChatPrevLineCount"
 type = "int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
 
 ["GOLD.0x006f2684"]
 name = "d2_LobbyChatLineCount"
 type = "int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
 
 ["GOLD.0x006f2694"]
 name = "d2_CityMapScrollY"
@@ -166753,8 +166862,13 @@ size = 64
 
 ["GOLD.0x006f5e20"]
 name = "d2_NetLobbyPlayerProfile"
-type = "unsigned char[87]"
+type = "LB_PLAYER_RECORD"
 size = 87
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:32+00:00"
 
 ["GOLD.0x006f5e2b"]
 name = "g_6f5e2b"
@@ -177057,11 +177171,22 @@ type = "char[]"
 ["GOLDDE.0x0062aaac"]
 name = "g_62aaac"
 type = "char[]"
+storage_kind = "literal"
+link_symbol = "??_C@_06HNNJ@?$CFs?3?5?$CFs?$AA@"
+size = 7
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:36+00:00"
 
 ["GOLDDE.0x0062aab4"]
 name = "g_62aab4"
 type = "int"
-size = 4
+size = 10
+storage_kind = "literal"
+link_symbol = "??_C@_09BCEO@?$CFs?5?$CFs?5?$CFs?5?$AA@"
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:36+00:00"
 
 ["GOLDDE.0x0062beb8"]
 name = "g_62beb8"
@@ -177770,11 +177895,21 @@ size = 4
 name = "d2_LobbyChatPrevLineCount"
 type = "int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:36+00:00"
 
 ["GOLDDE.0x006f2684"]
 name = "d2_LobbyChatLineCount"
 type = "int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:36+00:00"
 
 ["GOLDDE.0x006f2694"]
 name = "d2_CityMapScrollY"
@@ -178097,8 +178232,13 @@ size = 64
 
 ["GOLDDE.0x006f5e20"]
 name = "d2_NetLobbyPlayerProfile"
-type = "unsigned char[87]"
+type = "LB_PLAYER_RECORD"
 size = 87
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:36+00:00"
 
 ["GOLDDE.0x006f5e2b"]
 name = "g_6f5e2b"
@@ -183790,13 +183930,23 @@ type = "char[]"
 
 ["GOLDDETL.0x00722038"]
 name = "d2_LobbyLocalPlayerEntry"
-type = "char *"
+type = "LB_PLAYER_RECORD *"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:45+00:00"
 
 ["GOLDDETL.0x00722064"]
 name = "tp_d3_SceneState"
 type = "int *"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:32:45+00:00"
 
 ["GOLDDETL.0x00726120"]
 name = "d2_KanoneHitTable"
