@@ -208,6 +208,10 @@ void gfx_UnpackPixelRgb(int color, unsigned char* red, unsigned char* green, uns
 char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag);
 void dd_ReleaseSurface(void* surface);
 int d3_UnlockSurface(void* surface);
+
+/* GOLD and GOLDDE have 10,836 bytes of .bss at 0x6ed9f8 to 0x6f044c that no code or data in either image refers to.
+ * Inferred: that they belong to this file, the type, the name, and that they are one variable and not several. */
+char d2_UnreferencedGfxBuffer[10836] = {0};
 #else
 extern int d3_RenderPixelFormat;
 extern unsigned long d3_LastReleaseRefCount;

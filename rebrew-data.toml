@@ -190628,3 +190628,25 @@ file = "src/Develop/Units/d3/d3_event.c"
 updated_by = "data"
 updated_at = "2026-12-24T23:28:11+00:00"
 type = "SCENE_EVENT_ENTRY[8]"
+
+["GOLD.0x006ed9f8"]
+storage_kind = "object"
+type = "char[10836]"
+name = "d2_UnreferencedGfxBuffer"
+size = 10836
+section = ".bss"
+file = "src/Develop/Units/d2.v1/GFX.c"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:22+00:00"
+
+["GOLDDE.0x006ed9f8"]
+storage_kind = "object"
+type = "char[10836]"
+name = "d2_UnreferencedGfxBuffer"
+size = 10836
+section = ".bss"
+file = "src/Develop/Units/d2.v1/GFX.c"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:25+00:00"
