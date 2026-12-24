@@ -42504,3 +42504,4 @@ The maintainer asked for a cleanup, a merge of every open branch and a minor rel
 - Limitation: two callbacks in the builds without T&L are native addresses, as before the merge. Symbols there change the register choice.
 - Verification: server.dll byte identical, 314 tests passed.
 - Decision owner: user (merge PR #64).
+- 2026-12-24. Status graphs refreshed by the pre-push hook after PR 64. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
