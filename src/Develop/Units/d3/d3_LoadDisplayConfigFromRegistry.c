@@ -15,7 +15,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/client_input.h"
 /* clang-format on */
 int io_ReadRegistryString(int h, const char* name, char* out);
-int _strcmpi(const char* a, const char* b);
+int strcmpi(const char* a, const char* b);
 
 /* Reads the Direct3D display options from the registry over the defaults. */
 /* ADDRESS: GOLDTL 0x00437710 */
@@ -83,14 +83,14 @@ char d3_LoadDisplayConfigFromRegistry(D3_DISPLAY_CONFIG* cfg, const char* key, D
 				cfg->beautiful = v;
 			}
 			if (io_ReadRegistryString(h, "d3d_fillmode", mode) != 0) {
-				if (_strcmpi(mode, "D3DFILL_POINT") == 0) {
+				if (strcmpi(mode, "D3DFILL_POINT") == 0) {
 					cfg->fill = 1;
 				}
-				else if (_strcmpi(mode, "D3DFILL_WIREFRAME") == 0) {
+				else if (strcmpi(mode, "D3DFILL_WIREFRAME") == 0) {
 					cfg->fill = 2;
 				}
 				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
-				else if (_strcmpi(mode, "D3DFILL_SOLID") == 0) {
+				else if (strcmpi(mode, "D3DFILL_SOLID") == 0) {
 					cfg->fill = 3;
 				}
 				else {

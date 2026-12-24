@@ -43,7 +43,7 @@ int ls_LoadSavegameHeader(int, char*);
 void CloseVfsStream(int);
 char* d3_SpawnCityMarkerObject(char*);
 int sprintf(char*, char*, ...);
-char* _strupr(char*);
+char* strupr(char*);
 int txt_FindEntryIndex(char*);
 void RegisterStatusText(char*, char*, int);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
@@ -128,7 +128,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		if (city != 0) {
 			char keybuf[0x100];
 			sprintf(keybuf, "_STADTAUSWAHL_%s_INFO+0", hdr + 5);
-			_strupr(keybuf);
+			strupr(keybuf);
 			idx = txt_FindEntryIndex(keybuf);
 			if (idx != -1) {
 				strcpy(langName, txt_TextEntries[idx]);
@@ -210,7 +210,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 						char keybuf[0x100];
 						strcpy(d2_SelectedPlayerName, sel + 6);
 						sprintf(keybuf, "_STADTAUSWAHL_%s_BESCHR+0", d2_SelectedPlayerName);
-						_strupr(keybuf);
+						strupr(keybuf);
 						idx = txt_FindEntryIndex(keybuf);
 						if (idx != -1) {
 							d2_SetForm(win2, 1);
@@ -415,7 +415,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		if (city != 0) {
 			char keybuf[0x100];
 			sprintf(keybuf, "_STADTAUSWAHL_%s_INFO+0", hdr + 5);
-			_strupr(keybuf);
+			strupr(keybuf);
 			idx = txt_FindEntryIndex(keybuf);
 			if (idx != -1) {
 				strcpy(langName, txt_TextEntries[idx]);
@@ -496,7 +496,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 						char keybuf[0x100];
 						strcpy(d2_SelectedPlayerName, sel + 6);
 						sprintf(keybuf, (char*) CITY_INFO_KEY_FORMAT, d2_SelectedPlayerName);
-						_strupr(keybuf);
+						strupr(keybuf);
 						idx = txt_FindEntryIndex(keybuf);
 						if (idx != -1) {
 							d2_SetForm(win2, 1);

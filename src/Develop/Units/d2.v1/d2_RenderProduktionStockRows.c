@@ -168,7 +168,7 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 					);
 					D2_CTL_V05C(d2_ProductionPanels[i].ingredient_image_ids[j]) = 1;
 					d2_SetElementFont(d2_ProductionPanels[i].ingredient_image_ids[j], 0x54);
-					_itoa(PANEL_PROTO(i).ingredient_amounts[j], numbuf, 10);
+					itoa(PANEL_PROTO(i).ingredient_amounts[j], numbuf, 10);
 					d2_SetControlText(d2_ProductionPanels[i].ingredient_image_ids[j], (int) numbuf);
 					D2_CTL_V1DC(d2_ProductionPanels[i].ingredient_image_ids[j]) = -8;
 					D2_CTL_V1E0(d2_ProductionPanels[i].ingredient_image_ids[j]) = 6;

@@ -251,7 +251,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 	if (floor->waterTextureSlot == 0xff) {
 		for (i = 0; i < 8; i++) {
 			strcpy(name, floor->textureNames + i * 0x40);
-			_strupr(name);
+			strupr(name);
 			if (strstr(name, "WASSER")) {
 				floor->waterTextureSlot = i;
 				break;
@@ -756,7 +756,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 	if (floor->waterTextureSlot.u8 == 0xff) {
 		for (i = 0; i < 8; i++) {
 			strcpy(name, floor->textureNames + i * 0x40);
-			_strupr(name);
+			strupr(name);
 			if (strstr(name, "WASSER")) {
 				floor->waterTextureSlot.u8 = i;
 				break;

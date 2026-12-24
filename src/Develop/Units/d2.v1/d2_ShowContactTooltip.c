@@ -18,7 +18,7 @@ int d2_ShowContactTooltip(char* name)
 	int h;
 
 	strcpy(base, name);
-	_strupr(base);
+	strupr(base);
 	sprintf(path, "_HILFE_%s+0", base);
 	idx = txt_FindEntryIndex(path);
 	if (idx == -1) {

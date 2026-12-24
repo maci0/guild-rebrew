@@ -31,7 +31,7 @@ char* d3_SpawnCityMapMarker(char* name)
 	v.z = 0.0f;
 	v.w = 0.0f;
 	strcpy(upper, name);
-	_strupr(upper);
+	strupr(upper);
 	sprintf(dummy, "dummy_%s", upper);
 	p = d3_FindSceneObject(0, 0x140, 0, dummy);
 	if (p == 0) {

@@ -34,7 +34,7 @@ void txt_ResetHistoryTextBanks(void)
 		}
 	}
 	for (i = 0; i < 128; i++) {
-		if (_strnicmp(((TXT_BANK_HEADER*) txt_TextBanks)[i].name, "historie\\", 9) == 0) {
+		if (strnicmp(((TXT_BANK_HEADER*) txt_TextBanks)[i].name, "historie\\", 9) == 0) {
 			txt_ReleaseTextBank((int) &((TXT_BANK_HEADER*) txt_TextBanks)[i]);
 		}
 	}

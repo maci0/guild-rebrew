@@ -3,11 +3,6 @@
 #include "../../Units/Error/error.h"
 #include "bk_box.h"
 
-/* The server link requires the legacy CRT aliases for its reference layout. */
-#ifndef REBREW_SERVER
-#define strnicmp _strnicmp
-#define strcmpi _strcmpi
-#endif
 /* Plant records (TANNE, BUCHE, EICHE) and a zero-id terminator, walked by
  * plt_FindPlantInfo.  A struct object 8-aligns this TU's .data, which the
  * reference shows (four zero bytes at 0x1002d874). */
@@ -297,8 +292,7 @@ set_xy:
 
 /* Client-only building-site boxes (TL 0x4bd1e0, after plt_SetPlantMap; discarded). The
  * boxes are the 0x60-byte records ls_LoadBuildingEntityState reads into g_aux_entity_buffer, counted
- * by g_aux_entity_count: a site name and the bounding box of its 3D object. The client compares names
- * with _strnicmp and _strcmpi; strnicmp and strcmpi are their old names. */
+ * by g_aux_entity_count: a site name and the bounding box of its 3D object. */
 
 /* SIZE 0x50 */
 typedef struct BK_VERTEX {

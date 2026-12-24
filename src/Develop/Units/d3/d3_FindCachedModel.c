@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int _strnicmp(const char* a, const char* b, int n);
+int strnicmp(const char* a, const char* b, int n);
 
 /* Offset of the link to the next model */
 #ifdef REBREW_GOLD
@@ -18,7 +18,7 @@ char* d3_FindCachedModel(const char* name)
 	char* p;
 
 	for (p = d3_ModelListHead; p != d3_ModelListSentinel; p = *(char**) (p + MODEL_NEXT)) {
-		if (_strnicmp(name, p, 0x3f) == 0) {
+		if (strnicmp(name, p, 0x3f) == 0) {
 			return p;
 		}
 	}

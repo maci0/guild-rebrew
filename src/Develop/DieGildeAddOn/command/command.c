@@ -12269,7 +12269,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	}
 	strcpy(name, "gb_");
 	strcat(name, &((BUILDING_UPGRADE_PROTO*) lpGebaeudePROT)[upgradeBuilding->type.u8].name);
-	_strupr(name + 2);
+	strupr(name + 2);
 	i = 0;
 	for (;;) {
 		if (rec->kind == 0x21) {

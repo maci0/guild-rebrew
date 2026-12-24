@@ -189,7 +189,7 @@ void d2_HandleTextInput(void)
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_NUMERIC_ENTRY) {
 			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
 				g_14681f6 == 0 && io_ShiftKeyDown[0] == 0) {
-				_itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
+				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
 				goto common_tail;
@@ -420,7 +420,7 @@ void d2_HandleTextInput(void)
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_NUMERIC_ENTRY) {
 			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
 				io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
-				_itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
+				itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {
 				goto common_tail;

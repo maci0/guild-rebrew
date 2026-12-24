@@ -58,7 +58,7 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 		return;
 	}
 	o = q.list[0];
-	if (_strnicmp(name, "bk_", 3) == 0 || _strnicmp(name, "!bk_", 4) == 0) {
+	if (strnicmp(name, "bk_", 3) == 0 || strnicmp(name, "!bk_", 4) == 0) {
 		for (i = 0; i < g_aux_entity_count; i++) {
 			if (strcmpi(name, g_aux_entity_buffer[i].name) == 0) {
 				break;

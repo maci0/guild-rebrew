@@ -169,7 +169,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 
 	obj = 0;
 	strcpy(buf, name);
-	_strupr(buf);
+	strupr(buf);
 	if (strstr(buf, ".BGF") == 0) {
 		goto done;
 	}

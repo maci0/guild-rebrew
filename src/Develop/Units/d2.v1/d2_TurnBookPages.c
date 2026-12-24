@@ -78,7 +78,7 @@ int d2_TurnBookPages(Book* book, signed char dir)
 		strcpy(name, "buch\\Buch_vorblaettern.baf");
 		r = StripPathAndExt(name);
 		pg = &book->model->pages->pages[i];
-		if (pg->name != 0 && _strcmpi(pg->name, r) == 0 && dir > 0) {
+		if (pg->name != 0 && strcmpi(pg->name, r) == 0 && dir > 0) {
 			if (!(pg->flags & 0x20)) {
 				return 0;
 			}
@@ -86,7 +86,7 @@ int d2_TurnBookPages(Book* book, signed char dir)
 		}
 		strcpy(name, "buch\\Buch_zurueckblaettern.baf");
 		r = StripPathAndExt(name);
-		if (pg->name != 0 && _strcmpi(pg->name, r) == 0) {
+		if (pg->name != 0 && strcmpi(pg->name, r) == 0) {
 			if (!(pg->flags & 0x20) && dir > 0) {
 				return 0;
 			}
@@ -148,7 +148,7 @@ int d2_TurnBookPages(Book* b, signed char dir)
 		strcpy(name, "buch\\Buch_vorblaettern.baf");
 		r = StripPathAndExt(name);
 		pg = &b->model->pages->pages[i];
-		if (pg->name != 0 && _strcmpi(pg->name, r) == 0 && dir > 0) {
+		if (pg->name != 0 && strcmpi(pg->name, r) == 0 && dir > 0) {
 			if (!(pg->flags & 0x20)) {
 				return 0;
 			}
@@ -156,7 +156,7 @@ int d2_TurnBookPages(Book* b, signed char dir)
 		}
 		strcpy(name, "buch\\Buch_zurueckblaettern.baf");
 		r = StripPathAndExt(name);
-		if (pg->name != 0 && _strcmpi(pg->name, r) == 0) {
+		if (pg->name != 0 && strcmpi(pg->name, r) == 0) {
 			if (!(pg->flags & 0x20) && dir > 0) {
 				return 0;
 			}

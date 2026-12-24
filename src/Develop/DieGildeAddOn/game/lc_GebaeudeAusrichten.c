@@ -68,7 +68,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 void io_FormatTextBuffer(char*, int, ...);
 int d2_ShowModalMessageBox(char*, int);
-char* _strupr(char*);
+char* strupr(char*);
 int lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, void**);
 void* d3_FindNearestSceneObject(float*, void**);
@@ -192,7 +192,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	memset(pObjekte, 0, sizeof(pObjekte));
 	*(int*) cName = *(int*) "gb_";
 	strcat(cName, ((GebRow_5988b0*) lpGebaeudePROT)[gebaeudetyp].name);
-	_strupr(cName + 2);
+	strupr(cName + 2);
 	for (fPruef = 0.0f; fPruef < 128.0f; fPruef += 1.0f) {
 		if (fPruef != 0.0f) {
 			sprintf(cPfad, (char*) ADDR_67F0C0, d3_GroupsPath, cName, (char) (fPruef + 65.0f - 1.0f));

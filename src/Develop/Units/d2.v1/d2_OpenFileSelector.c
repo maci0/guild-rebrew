@@ -30,7 +30,7 @@ int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* out);
 int d2_GetWindowListItem(int group, int item, int index);
 void d2_SetElementValue(int id, ...);
 int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win);
-char* _itoa(int value, char* str, int radix);
+char* itoa(int value, char* str, int radix);
 void d2_SetLabelText(int index, char* text);
 void d2_SetElementFont(int id, int value);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
@@ -90,7 +90,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 		SELECT_WIDTH = SELECT_WINDOW_WIDTH;
 		SELECT_FLAGS = 3;
 	}
-	_itoa(count, buf, 10);
+	itoa(count, buf, 10);
 	d2_SetLabelText(field, buf);
 	d2_SetElementFont(field, 0x54);
 	while (main_RunFrameLoop((int) d2_OpenFileSelector, wait) != 0) {
@@ -240,7 +240,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 		SELECT_WIDTH = SELECT_WINDOW_WIDTH;
 		SELECT_FLAGS = 3;
 	}
-	_itoa(count, buf, 10);
+	itoa(count, buf, 10);
 	d2_SetLabelText(field, buf);
 	d2_SetElementFont(field, 0x54);
 	while (main_RunFrameLoop((void*) d2_OpenFileSelector, wait) != 0) {

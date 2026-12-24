@@ -2369,7 +2369,7 @@ void d3d_LoadTextureResources(
 			}
 			{
 				for (mipmap_level = 1; mipmap_level < mipmap_level_count; mipmap_level++) {
-					_itoa(mipmap_level, mip.mipmap_level_text, 10);
+					itoa(mipmap_level, mip.mipmap_level_text, 10);
 					strcpy(mipmap_surface_tag, bitmap_path);
 					strcat(mipmap_surface_tag, "_");
 					strcat(mipmap_surface_tag, mip.mipmap_level_text);

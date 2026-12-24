@@ -4,7 +4,7 @@
 extern int d3_PrefixObjectCount;
 extern char** d3_PrefixObjectList;
 
-int _strnicmp(const char*, const char*, size_t);
+int strnicmp(const char*, const char*, size_t);
 void d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
 char* gm_AddObjekt(void);
@@ -21,12 +21,12 @@ char d3_CollectPrefixSceneObjects(char* e, char* pfx)
 	char* q;
 
 	if (pfx == 0) {
-		if (_strnicmp(e, "bk_", 3) != 0 && _strnicmp(e + 1, "bk_", 3) != 0) {
+		if (strnicmp(e, "bk_", 3) != 0 && strnicmp(e + 1, "bk_", 3) != 0) {
 			return 1;
 		}
 	}
 	else {
-		if (_strnicmp(e, pfx, strlen(pfx)) != 0 && _strnicmp(e + 1, pfx, strlen(pfx)) != 0) {
+		if (strnicmp(e, pfx, strlen(pfx)) != 0 && strnicmp(e + 1, pfx, strlen(pfx)) != 0) {
 			return 1;
 		}
 	}

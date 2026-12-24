@@ -65,7 +65,7 @@ int ReportMessage(char*);
 int gm_RandomMod(int);
 int gm_PackGameTime(void*, void*);
 int gm_GetSeasonFromDate(void*);
-char* _itoa(int, char*, int);
+char* itoa(int, char*, int);
 
 /* The window selected on entry, and the one selected now. */
 #define ENTRY_WINDOW (*(TEXT_WINDOW*) ((char*) d2_Windows + window_offset))
@@ -325,7 +325,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						break;
 					}
 					if (r != -1) {
-						_itoa(r, itoa_buf, 10);
+						itoa(r, itoa_buf, 10);
 						strcpy(zahl_buf, "%0");
 						strcat(zahl_buf, itoa_buf);
 						strcat(zahl_buf, "i");

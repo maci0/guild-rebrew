@@ -20,7 +20,7 @@ typedef struct {
 
 extern float d3_ZeroVec4[4];
 
-char* _strupr(char*);
+char* strupr(char*);
 int sprintf(char*, const char*, ...);
 #if !defined(REBREW_GOLD)
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
@@ -60,7 +60,7 @@ char* d3_SpawnCityMarkerObject(char* name)
 	d = low;
 	while ((*d++ = *s++) != 0) {
 	}
-	_strupr(low);
+	strupr(low);
 	sprintf(buf, MARKER_FORMAT, low);
 	e = d3_FindSceneObject(0, 0x140, 0, buf);
 	if (e == 0) {

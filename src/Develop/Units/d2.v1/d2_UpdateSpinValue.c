@@ -38,5 +38,5 @@ void d2_UpdateSpinValue(Spin* p, int v, int a3, int a4)
 			p->value = p->min;
 		}
 	}
-	_itoa(p->value, p->text, 10);
+	itoa(p->value, p->text, 10);
 }

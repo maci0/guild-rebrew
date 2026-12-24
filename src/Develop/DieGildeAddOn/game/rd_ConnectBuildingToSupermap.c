@@ -81,7 +81,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 #else
 		strcpy(name, (char*) SUPERMAP->scene + 0x7e24 + k * 0x40);
 #endif
-		_strupr(name);
+		strupr(name);
 		if (strstr(name, "EINFACHER_WEG") != 0) {
 			SUPERMAP->nodeKindB = k;
 		}

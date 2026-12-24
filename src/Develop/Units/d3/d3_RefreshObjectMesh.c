@@ -49,7 +49,7 @@ char d3_RefreshObjectMesh(char* object, int* state)
 	len = (int) strlen(acStack_100);
 	if (len > 2) {
 		pcVar5 = acStack_100 + len - 2;
-		if (strcmp(pcVar5, "_0") == 0 || strcmp(pcVar5, "_1") == 0 || _strcmpi(pcVar5, "_S") == 0) {
+		if (strcmp(pcVar5, "_0") == 0 || strcmp(pcVar5, "_1") == 0 || strcmpi(pcVar5, "_S") == 0) {
 			*pcVar5 = '\0';
 		}
 	}

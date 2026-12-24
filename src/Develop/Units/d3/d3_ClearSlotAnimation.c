@@ -3,7 +3,7 @@ void d3_InvalidateSubTreeFlags(char*, int);
 
 #if defined(REBREW_GOLD)
 #include <string.h>
-#define strcmpi(a, b) _strcmpi((const char*) (a), (const char*) (b))
+#define strcmpi(a, b) strcmpi((const char*) (a), (const char*) (b))
 #define D3_ANIMATION_SLOT_OFFSET 0x178
 #else
 #define D3_ANIMATION_SLOT_OFFSET 0x484

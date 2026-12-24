@@ -250,7 +250,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 						if (q) {
 							if (((q->type.u16 == 0) == 0xfd) || d2_InteriorBuilding) {
 								strcpy(name, proto + 1);
-								_strupr(name);
+								strupr(name);
 								sprintf(text, "ob_%s", name);
 								d2_EnterBuildingObjekt(a0, q->entity_id.s32, text);
 							}

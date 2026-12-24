@@ -9,7 +9,7 @@ extern int vfs_RootDir;
 
 int vfs_ResolvePath(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);
-char* _strupr(char* s);
+char* strupr(char* s);
 void d3_GetObjectWorldPosition(char* a, int b);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
@@ -30,7 +30,6 @@ int gm_CalcPersonWealth(unsigned short);
 void lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, int*);
 int sprintf(char*, const char*, ...);
-char* strupr(char*);
 
 /* Stamps the message with the current game time. */
 __inline static void amt_SetMessageTime(char* event)
@@ -62,7 +61,7 @@ int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 	site_object = *(unsigned int*) (site_spec + 4);
 	strcpy(buildingName, "gb_");
 	strcat(buildingName, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1));
-	_strupr(buildingName + 2);
+	strupr(buildingName + 2);
 	group_variant = 0;
 	while (1) {
 		if (group_variant) {

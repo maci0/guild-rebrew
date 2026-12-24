@@ -14,7 +14,7 @@ int txt_FindEntryIndex(char* name)
 	i = 0;
 	e = (char*) txt_TextRecords;
 	do {
-		if (_strcmpi(name, e) == 0) {
+		if (strcmpi(name, e) == 0) {
 			return i;
 		}
 		e += 0x50;

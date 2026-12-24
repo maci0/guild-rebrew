@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-int _strcmpi(const char* a, const char* b);
+int strcmpi(const char* a, const char* b);
 
 /* ADDRESS: GOLDDETL 0x004e9940 */
 /* ADDRESS: GOLDDE 0x004fb770 */
@@ -33,7 +33,7 @@ int gm_FindHeadIconIndex(char* name)
 			if (gm_HeadIconEntries[j * 0x30] == 0) {
 				break;
 			}
-			if (_strcmpi(full, gm_HeadIconEntries + j * 0x30) == 0) {
+			if (strcmpi(full, gm_HeadIconEntries + j * 0x30) == 0) {
 				result = j;
 				break;
 			}

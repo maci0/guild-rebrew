@@ -24,7 +24,7 @@ SB_BANK_SAMPLE_SLOT* sb_FindSampleByName(SB_SAMPLE_BANK* bank, const char* name)
 	if (bank != 0) {
 		sample_count = bank->sample_count;
 		for (; sample_index < sample_count; sample_index++) {
-			if (_strnicmp(
+			if (strnicmp(
 					bank->sample_slots[sample_index].sample_name,
 					name,
 					sizeof(bank->sample_slots[sample_index].sample_name)

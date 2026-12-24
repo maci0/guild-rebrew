@@ -19,8 +19,7 @@ int d3sm_GetCellMaterial(int x, int y, int* img)
 			d3_TerrainLayerSurfaceTypes[k] = 1;
 			if (((D3_FLOOR_TL*) img)->textureNames[k * 0x40] != 0) {
 				for (i = 0; i < 15; i++) {
-					if (strstr(_strupr(((D3_FLOOR_TL*) img)->textureNames + k * 0x40), d3_TerrainSurfaceNames[i]) !=
-						0) {
+					if (strstr(strupr(((D3_FLOOR_TL*) img)->textureNames + k * 0x40), d3_TerrainSurfaceNames[i]) != 0) {
 						d3_TerrainLayerSurfaceTypes[k] = i;
 						break;
 					}
