@@ -2,94 +2,77 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3sm_map_record.h"
 /* clang-format on */
+
+/* One cell of the super map, SIZE 0x1c. */
+typedef struct SM_ENTRY {
+	int material;
+	unsigned char unbekannt_04[0x18];
+} SM_ENTRY;
+
+#define FLOOR ((D3_FLOOR_TL*) floor)
+#define MAP ((D3SM_MAP_RECORD*) map)
+#define HEIGHT(x, y) (MAP->f_28.up[(y) * count + (x)])
+#define ENTRY(x, y) (((SM_ENTRY*) MAP->f_24.vp)[(y) * count + (x)])
 
 /* ADDRESS: GOLDTL 0x0045a3a0 */
 /* ADDRESS: GOLDDETL 0x0044f460 */
-void d3sm_BuildFromTerrain(int* text, int* fmt)
+void d3sm_BuildFromTerrain(int* floor, int* map)
 {
-	int* text_local = text;
+	unsigned int hits[15];
 	unsigned int width;
 	unsigned int count;
-	unsigned int lines;
-	unsigned int q;
-	unsigned int div;
-	unsigned int rows;
-	unsigned int r;
+	unsigned int step;
+	unsigned int half;
+	unsigned int size;
+	unsigned int n;
 	unsigned int x;
 	unsigned int y;
-	unsigned int x0;
-	unsigned int y0;
 	unsigned int xx;
 	unsigned int yy;
-	unsigned int endx;
-	unsigned int endy;
-	unsigned int outrow;
-	unsigned int srcrow;
-	unsigned int recordrow;
-	unsigned int cellofs;
+	unsigned int i;
 	unsigned int sum;
 	unsigned int best;
-	unsigned int widths[15];
-	unsigned int* fill;
-	int cells;
-	int besti;
-	int i;
+	unsigned int average;
+	int material;
 	float ratio;
-	unsigned int level;
-	unsigned int half;
-	unsigned int n;
-	unsigned int row_a;
-	unsigned int row_b;
-	unsigned int right;
-	unsigned int src;
-	unsigned int dst;
-	unsigned int a;
-	unsigned int c;
-	unsigned int d;
-	int avg;
 
-	width = text_local[0];
-	count = fmt[8];
-	ratio = flt_1_0 / *(float*) (fmt + 5);
-	lines = count / width;
-	if (lines == 0) {
-		recordrow = 0;
-		outrow = 0;
-		cells = 0x3c;
-		q = width / count;
-		div = q * q;
-		fill = widths;
-		y0 = 0;
-		for (rows = 0; rows < count; rows++) {
-			endy = y0 + q;
-			x0 = 0;
-			cellofs = recordrow;
-			for (r = 0; r < count; r++) {
-				endx = x0 + q;
+	width = FLOOR->heightGridSide;
+	count = MAP->f_20;
+	ratio = flt_1_0 / MAP->f_14;
+	step = count / width;
+	if (step == 0) {
+		/* Several floor cells per entry: mean height, most frequent material. */
+		size = width / count;
+		for (y = 0; y < count; y++) {
+			for (x = 0; x < count; x++) {
 				sum = 0;
-				for (yy = y0; yy < endy; yy++) {
-					for (xx = x0; xx < endx; xx++) {
-						sum += (int) (((float) ((unsigned char*) text_local[4])[yy * width + xx] *
-										   *(float*) ((char*) text_local + 0x84) +
-									   *(float*) ((char*) text_local + 0x54) - *(float*) (fmt + 1)) *
+				for (yy = y * size; yy < y * size + size; yy++) {
+					for (xx = x * size; xx < x * size + size; xx++) {
+						sum += (int) ((FLOOR->heightMap.up[yy * width + xx] * FLOOR->cellZAxisY.f32 +
+									   FLOOR->floorOriginY.f32 - MAP->f_4) *
 									  ratio);
 					}
 				}
-				((unsigned char*) fmt[10])[outrow + r] = (sum / div);
-				/* Reviewed native histogram fill at 0x45a4de-0x45a4fe. */
-#ifdef NOASM
+				HEIGHT(x, y) = sum / (size * size);
 				{
-					char* fill_dst_ = (char*) (fill);
-					int fill_len_ = (int) (cells);
+					int block_count = sizeof(hits);
+					void* block_dst = hits;
 
-					while (fill_len_-- > 0) {
-						*fill_dst_++ = 0;
+#ifdef NOASM
+					{
+						char* fill_dst_ = (char*) (block_dst);
+						int fill_len_ = (int) (block_count);
+
+						while (fill_len_-- > 0) {
+							*fill_dst_++ = 0;
+						}
 					}
-				}
 #else
-				/* Block fill: zero (or, for the value variant, fill with the
+					/* Block fill: zero (or, for the value variant, fill with the
 				 * low byte of eax) the ebx bytes at edi: bytewise up to a
 				 * 4-byte boundary, then dwords, then the tail. Inputs: edi
 				 * destination, ebx byte count. Clobbers eax, ebx, ecx and edi;
@@ -97,10 +80,10 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 				 * the original likely used an inline asm fill macro, and no
 				 * MSVC 6 memset spelling emits this sequence
 				 * (docs/handwritten-asm.md). */
-				/* clang-format off */
+					/* clang-format off */
 				__asm {
-					mov edi, fill        ; edi = destination
-					mov ebx, cells       ; ebx = byte count
+					mov edi, block_dst   ; edi = destination
+					mov ebx, block_count ; ebx = byte count
 					xor eax, eax         ; fill value 0
 					lea ecx, [edi+edi*2] ; ecx = 3 * destination
 					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -117,69 +100,58 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 				}
 				/* clang-format on */
 #endif
-				for (yy = y0; yy < endy; yy++) {
-					for (xx = x0; xx < endx; xx++) {
-						widths[d3sm_GetCellMaterial(xx, yy, text_local)]++;
+				}
+				for (yy = y * size; yy < y * size + size; yy++) {
+					for (xx = x * size; xx < x * size + size; xx++) {
+						hits[d3sm_GetCellMaterial(xx, yy, floor)]++;
 					}
 				}
 				best = 0;
-				besti = -1;
+				material = -1;
 				for (i = 0; i < 15; i++) {
-					if (widths[i] > best) {
-						best = widths[i];
-						besti = i;
+					if (hits[i] > best) {
+						best = hits[i];
+						material = i;
 					}
 				}
-				*(int*) ((char*) fmt[9] + cellofs) = besti == -1 ? 0 : besti;
-				x0 += q;
-				cellofs += 0x1c;
+				if (material != -1) {
+					ENTRY(x, y).material = material;
+				}
+				else {
+					ENTRY(x, y).material = 0;
+				}
 			}
-			y0 = endy;
-			outrow += count;
-			recordrow += count * 0x1c;
 		}
 		return;
 	}
-	srcrow = 0;
-	outrow = 0;
+
+	/* One floor cell every step entries; the gaps are halved until filled. */
 	for (y = 0; y < width; y++) {
 		for (x = 0; x < width; x++) {
-			dst = outrow + x * lines;
-			((unsigned char*) fmt[10])[dst] =
-				(int) (((float) ((unsigned char*) text_local[4])[srcrow + x] * *(float*) ((char*) text_local + 0x84) +
-						*(float*) ((char*) text_local + 0x54) - *(float*) (fmt + 1)) *
-					   ratio);
-			*(int*) ((char*) fmt[9] + dst * 0x1c) = d3sm_GetCellMaterial(x, y, text_local);
+			HEIGHT(x * step, y * step) = (int) ((FLOOR->heightMap.up[y * width + x] * FLOOR->cellZAxisY.f32 +
+												 FLOOR->floorOriginY.f32 - MAP->f_4) *
+												ratio);
+			ENTRY(x * step, y * step).material = d3sm_GetCellMaterial(x, y, floor);
 		}
-		srcrow += width;
-		outrow += lines * count;
 	}
-	for (level = lines; level > 1; level = half) {
-		half = level >> 1;
-		n = count / level;
+	for (; step > 1; step >>= 1) {
+		half = step >> 1;
+		n = count / step;
 		for (y = 0; y < n; y++) {
-			y0 = y * level;
-			row_a = y0 * count;
-			row_b = ((y0 + level) & (count - 1)) * count;
 			for (x = 0; x < n; x++) {
-				x0 = x * level;
-				right = (x0 + level) & (count - 1);
-				src = row_a + x0;
-				d = ((unsigned char*) fmt[10])[row_b + right];
-				sum = ((unsigned char*) fmt[10])[row_a + right];
-				c = ((unsigned char*) fmt[10])[row_b + x0];
-				a = ((unsigned char*) fmt[10])[src];
-				avg = (int) (a + sum + c + d) / 4;
-				((unsigned char*) fmt[10])[src + half] = ((avg + 2U * (a + sum)) / 5U);
-				dst = (y0 + half) * count + x0;
-				((unsigned char*) fmt[10])[dst] =
-					((avg + 2U * ((unsigned int) ((unsigned char*) fmt[10])[row_b + x0] +
-								  (unsigned int) ((unsigned char*) fmt[10])[src])) /
-					 5U);
-				((unsigned char*) fmt[10])[dst + half] = avg;
-				*(int*) ((char*) fmt[9] + (src + half) * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
-				*(int*) ((char*) fmt[9] + (dst + half) * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
-				*(int*) ((char*) fmt[9] + dst * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
+#define NEXT(i) (((i) + 1) * step & (count - 1))
+				average = (int) (HEIGHT(x * step, y * step) + HEIGHT(NEXT(x), y * step) + HEIGHT(x * step, NEXT(y)) +
+								 HEIGHT(NEXT(x), NEXT(y))) /
+						  4;
+				HEIGHT(x * step + half, y * step) =
+					(average + 2 * (HEIGHT(x * step, y * step) + HEIGHT(NEXT(x), y * step))) / 5;
+				HEIGHT(x * step, y * step + half) =
+					(average + 2 * (HEIGHT(x * step, y * step) + HEIGHT(x * step, NEXT(y)))) / 5;
+				HEIGHT(x * step + half, y * step + half) = average;
+				ENTRY(x * step + half, y * step).material = ENTRY(x * step, y * step).material;
+				ENTRY(x * step, y * step + half).material = ENTRY(x * step, y * step).material;
+				ENTRY(x * step + half, y * step + half).material = ENTRY(x * step, y * step).material;
+#undef NEXT
 			}
 		}
 	}
