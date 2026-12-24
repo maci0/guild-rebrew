@@ -67,10 +67,31 @@ and file alignment 0x1000, stack and heap 0x100000 reserved and 0x1000
 committed, checksum 0, no DLL characteristics, line numbers and local symbols
 stripped. The DLLs keep relocations at base 0x10000000 and export `Exit` (1)
 and `Init` (2); the EXEs strip relocations at base 0x400000.
-`Europa1400Gold_TL.exe` alone has a debug directory: a CodeView record (age 2)
-naming `D:\develop\DieGildeAddOnVc\Release\Europa1400Exp_TL.pdb`, so that link
-wrote a PDB. The German client and Gold have none. The clients have a 0x508-byte
+`Europa1400Gold_TL.exe` alone has a debug directory. The clients have a 0x508-byte
 resource section; the T&L clients also have a `.data1` section (2,272 bytes).
+
+### CodeView record
+
+The debug directory of `Europa1400Gold_TL.exe` has one entry. It points to the last
+72 bytes of the file, which no section maps. The record identifies a PDB and holds no
+symbols, names or types.
+
+| Field | Value |
+| --- | --- |
+| Format | `NB10`, offset 0 |
+| Signature | `0x3ffd22bc`: PDB created 2004-01-08 09:28:28 UTC |
+| Age | 2 |
+| Path | `D:\develop\DieGildeAddOnVc\Release\Europa1400Exp_TL.pdb` |
+
+- The link used `/DEBUG`, which explains the unused and duplicate functions in this
+  client. [Link layout](msvc6-link-layout.md#unused-and-identical-functions)
+- LINK writes age 1 when it creates a PDB and age 2 at the next link to it. The image
+  was linked at 2004-01-09 16:09:22 UTC, so that was one relink after the PDB was
+  created.
+- LINK names a PDB after its output by default, so the program may have been built as
+  `Europa1400Exp_TL.exe` and renamed for release.
+- We have no copy of the PDB. A file with this signature and age belongs to this image
+  and would supply original symbol names.
 
 ### Rich entries
 

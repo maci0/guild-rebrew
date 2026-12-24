@@ -62,6 +62,11 @@ provenance; W031: unchecked/stale type bindings).
 4. Review unknown names and source placement as evidence becomes available.
    Check shared declarations and data bindings before renaming a file or
    symbol. [Naming conventions](naming_conventions.md) · [Source layout](source-layout.md)
+5. Link each client with its original treatment of unused functions. Try `/DEBUG` for
+   GoldTL and check that `.rdata` constants move by 32 bytes. Try `/OPT:REF` for Gold
+   and both German clients, whose links now pass `/OPT:NOREF`. Neither is tested on a
+   full client. Compare imports, sections and stored verdicts before and after.
+   [Link layout](msvc6-link-layout.md#unused-and-identical-functions)
 
 ## Matching leads
 

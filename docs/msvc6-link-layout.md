@@ -35,11 +35,27 @@ archive selection separate. A global address match does not identify its owner.
 An initialized zero is not automatically BSS. Adjacent constants need not
 share an owner.
 
-## Identical functions
+## Unused and identical functions
 
-The English T&L client was linked without identical-code folding; the other three
-clients have the result of it. Functions below 0x5e0000 with equal bytes and equal
-call targets, library rows excluded:
+GOLDTL is the only client with a debug directory
+([CodeView record](general-knowledge.md#codeview-record)), so it was linked with
+`/DEBUG`. That option changes LINK's default from `/OPT:REF` to `/OPT:NOREF`, which
+keeps unused functions and identical copies. The original command lines are lost;
+the options are inferred from the images.
+
+A control with LINK 6.00.8447 (2026-12-24) linked one `/O2` object holding an uncalled
+function and two identical called functions, with `/INCREMENTAL:NO`:
+
+| Options | Uncalled function | Identical functions |
+|---|---|---|
+| none, or `/OPT:REF` | removed | folded to one address |
+| `/DEBUG`, or `/OPT:NOREF` | kept | both kept |
+| `/DEBUG /OPT:REF` | removed | folded to one address |
+
+### Identical functions
+
+Functions below 0x5e0000 with equal bytes and equal call targets, library rows
+excluded:
 
 | Client | Groups | Extra copies |
 |---|---:|---:|
@@ -52,7 +68,50 @@ Two GOLDTL functions can therefore share one address elsewhere, for example
 `d3_RecalculateMeshNormals` and `d3_CalculateMeshNormals`. Two names at one address
 in GOLD, GOLDDE or GOLDDETL are not evidence of a duplicate name: check whether
 GOLDTL has both before merging them. `cmake/clients.cmake` still passes
-`/OPT:NOREF` to all four, so the reconstructed links keep both copies.
+`/OPT:NOREF` to all four, so the reconstructed links keep both copies. That agrees
+with GOLDTL; the other three references point to `/OPT:REF`.
+
+### Size of the T&L clients
+
+`Europa1400Gold_TL.exe` is 356,424 bytes larger than `GildeGold_TL.exe`: 315,392 in
+`.text`, 32,768 in `.rdata`, 8,192 in `.data` and 72 in the CodeView record. Without
+section padding, `.text` differs by 314,677 bytes:
+
+| Code | GOLDTL start | GOLDDETL start | Extra bytes in GOLDTL | Unreachable in GOLDTL | Unreachable in GOLDDETL |
+|---|---|---|---:|---:|---:|
+| Game | 0x401000 | 0x401000 | 128,944 | 593 functions, 118,355 bytes | none |
+| D3DX8 and import thunks | 0x5ea7b0 | 0x5cb000 | 164,944 | 574 functions, 88,858 bytes | 22 functions, 5,988 bytes |
+| LIBCMT | 0x64d1a0 | 0x6055a0 | 20,789 | 246 functions, 16,084 bytes | 46 functions, 6,090 bytes |
+
+An inventory function is unreachable when no chain of calls, jumps or address
+constants leads to it from the entry point or from a dword in a data section. An
+unused vtable still makes its methods reachable, so the counts are lower bounds.
+
+None of the 593 game functions has a German twin in the T&L maps under
+[`docs/de/`](de/README.md). Many are debug and tool code, for example `d2_DispatchDebugHotkey`,
+`d2_RunCharacterDebugDialog`, `d2_RunSceneChecker` and `shp_GrabBit24`. A GOLDTL
+function without a German twin may therefore be unused code that the German link
+removed. The German image also lacks the strings of the D3DX shader assembler and
+the `.x` skin mesh templates. `Europa1400Gold.exe` and `GildeGold.exe` have no debug
+directory and are both 2,301,952 bytes.
+
+## Debug directory of the English T&L client
+
+The 28-byte debug directory is at RVA 0x262480 in `.rdata`, after the IAT (which ends
+at 0x262478) and before the first constant, the zlib CRC table at 0x2624a0. With its
+padding it moves the constants by 32 bytes. In GOLDDETL the CRC table follows the IAT
+directly. The reconstructed GOLDTL link does not pass `/DEBUG`, so it has no debug
+directory and lacks this shift.
+
+The no-postlink rule means LINK has to write the directory and the record. Two links
+of the control object to one PDB reproduced the original link timestamp, signature
+and age:
+
+1. `/DEBUG /PDB:<path>` with `SOURCE_DATE_EPOCH=1073554108`, the PDB signature.
+2. The same options with `SOURCE_DATE_EPOCH=1073664562`, the image's link timestamp.
+
+Passing the original PDB path failed with LNK1201 because the container has no `D:` drive.
+The full client link is untested.
 
 ## Validate a layout change
 
