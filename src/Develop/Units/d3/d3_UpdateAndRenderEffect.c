@@ -110,9 +110,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 	unsigned char visible;
 	double fog;
 	float matrix[16];
-	float x;
-	float y;
-	float z;
+	D3_SCENE_VECTOR3 pos;
 	float inv_z;
 	float half;
 	float center_x;
@@ -136,11 +134,11 @@ void d3_UpdateAndRenderEffect(void* arg)
 		if ((p->flags & 1) && p->color[3] > 0) {
 			half = p->size * 0.5f;
 			v = &obj->verts[i * 4];
-			y = matrix[1] * p->x + matrix[9] * p->z + matrix[5] * p->y + matrix[13];
-			x = matrix[0] * p->x + matrix[8] * p->z + matrix[4] * p->y + matrix[12];
-			z = matrix[2] * p->x + matrix[10] * p->z + matrix[6] * p->y + matrix[14];
-			inv_z = 1.0f / z;
-			g_fc294c = z * z + y * y + x * x;
+			pos.x = matrix[0] * p->x + matrix[4] * p->y + matrix[8] * p->z + matrix[12];
+			pos.y = matrix[1] * p->x + matrix[5] * p->y + matrix[9] * p->z + matrix[13];
+			pos.z = matrix[2] * p->x + matrix[6] * p->y + matrix[10] * p->z + matrix[14];
+			inv_z = 1.0f / pos.z;
+			g_fc294c = pos.x * pos.x + pos.y * pos.y + pos.z * pos.z;
 			if (g_fc294c > d3_FogStartSquared) {
 				fog = (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange;
 				if (255.0 < fog) {
@@ -152,21 +150,22 @@ void d3_UpdateAndRenderEffect(void* arg)
 				fog = 255.0;
 			}
 			fog_level = (int) fog;
-			if (!(d3_FrameMinDepth < z)) {
-				d3_FrameMinDepth = z;
+			if (!(d3_FrameMinDepth < pos.z)) {
+				d3_FrameMinDepth = pos.z;
 			}
-			if (!(g_fc5338 > z)) {
-				g_fc5338 = z;
+			if (!(g_fc5338 > pos.z)) {
+				g_fc5338 = pos.z;
 			}
 			visible = 1;
-			center_x = x * (d3_ProjectionDist * inv_z) + d3_ViewportCenterX;
-			center_y = y * (d3_ProjectionScaleY * inv_z) + d3_ViewportCenterY;
+			center_x = pos.x * (d3_ProjectionDist * inv_z) + d3_ViewportCenterX;
+			center_y = pos.y * (d3_ProjectionScaleY * inv_z) + d3_ViewportCenterY;
 			half_width = d3_ProjectionDist * inv_z * half;
 			half_height = -(d3_ProjectionScaleY * inv_z * half);
-			if ((float) d3_ViewportRect[2] <= center_x - half_width ||
-				(float) d3_ViewportRect[0] > half_width + center_x ||
-				(float) d3_ViewportRect[3] <= center_y - half_height ||
-				(float) d3_ViewportRect[1] > half_height + center_y || z >= d3_ViewportZFar || z < d3_ViewportZNear) {
+			if (center_x - half_width >= (float) d3_ViewportRect[2] ||
+				center_x + half_width < (float) d3_ViewportRect[0] ||
+				center_y - half_height >= (float) d3_ViewportRect[3] ||
+				center_y + half_height < (float) d3_ViewportRect[1] || pos.z >= d3_ViewportZFar ||
+				pos.z < d3_ViewportZNear) {
 				visible = 0;
 			}
 		}
@@ -209,38 +208,38 @@ void d3_UpdateAndRenderEffect(void* arg)
 			v->sx = center_x - half_width;
 			v->sy = center_y - half_height;
 			v->inv_z = inv_z;
-			v->z = z;
-			v->x = x - half;
-			v->y = y + half;
+			v->z = pos.z;
+			v->x = pos.x - half;
+			v->y = pos.y + half;
 			v->left = v2->left = (float) d3_ViewportRect[0] > v->sx;
 			v->right = v2->right = (float) d3_ViewportRect[2] <= v->sx;
 			v->top = v3->top = (float) d3_ViewportRect[1] > v->sy;
 			v->bottom = v3->bottom = (float) d3_ViewportRect[3] <= v->sy;
 
-			v1->sx = half_width + center_x;
-			v1->sy = half_height + center_y;
+			v1->sx = center_x + half_width;
+			v1->sy = center_y + half_height;
 			v1->inv_z = inv_z;
-			v1->z = z;
-			v1->x = x + half;
-			v1->y = y - half;
+			v1->z = pos.z;
+			v1->x = pos.x + half;
+			v1->y = pos.y - half;
 			v1->left = v3->left = v1->sx < (float) d3_ViewportRect[0];
 			v1->right = v3->right = (float) d3_ViewportRect[2] <= v1->sx;
 			v1->top = v2->top = (float) d3_ViewportRect[1] > v1->sy;
 			v1->bottom = v2->bottom = (float) d3_ViewportRect[3] <= v1->sy;
 
-			v2->sx = v->sx;
-			v2->sy = v1->sy;
+			v2->sx = center_x - half_width;
+			v2->sy = center_y + half_height;
 			v2->inv_z = inv_z;
-			v2->z = z;
-			v2->x = v->x;
-			v2->y = v1->y;
+			v2->z = pos.z;
+			v2->x = pos.x - half;
+			v2->y = pos.y - half;
 
-			v3->sx = v1->sx;
-			v3->sy = v->sy;
+			v3->sx = center_x + half_width;
+			v3->sy = center_y - half_height;
 			v3->inv_z = inv_z;
-			v3->z = z;
-			v3->x = v1->x;
-			v3->y = v->y;
+			v3->z = pos.z;
+			v3->x = pos.x + half;
+			v3->y = pos.y + half;
 		}
 	}
 	count = g_fe73f8 - g_fc2dcc;
@@ -251,10 +250,11 @@ void d3_UpdateAndRenderEffect(void* arg)
 		face = obj->faces;
 		for (i = 0; i < count; i++, face++) {
 			if (face->visible) {
+				texture = face->texture;
 				g_fc2dc8->face = face;
-				if (face->texture != 0) {
-					g_fc2dc8->key = ((face->texture - d3_TextureBank) >> 7) + 0x8000;
-					*(int*) (face->texture + 0x54) = d3_CurrentTick;
+				if (texture != 0) {
+					g_fc2dc8->key = ((texture - d3_TextureBank) >> 7) + 0x8000;
+					*(int*) (texture + 0x54) = d3_CurrentTick;
 				}
 				else {
 					g_fc2dc8->key = 0;

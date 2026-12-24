@@ -141,7 +141,7 @@ void cm_RequestClearLagerslot(int entity_id, int item_id);
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 void cm_SendCopyEntityData(int a1);
 char* gm_FindCityItemHolder(int who);
-double gm_RandomFloat01(void);
+float gm_RandomFloat01(void);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -166,20 +166,16 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 	int n;
 	int anzahl;
 	int anzahl_einheiten;
-	int kapazitaet;
 	int menge;
 	int gesendet;
 	int gefunden;
-	int preis;
 	unsigned char type;
 	float preis_faktor;
-	struct {
-		Msg m;
-		Stock s1;
-		Stock s2;
-		Stock s3;
-		char line[0x400];
-	} v;
+	Msg m;
+	Stock s1;
+	Stock s2;
+	Stock s3;
+	char line[0x400];
 
 	/* 0x0000: general trade for special request type 0x116 */
 	if (anfrage->type.u16 == 0x116) {
@@ -216,7 +212,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 						TOWN_STOCK[i].sell_quantity = TOWN_STOCK[i].available_quantity;
 						if ((char*) besitzer == ai_CurrentMeisterBuilding) {
 							sprintf(
-								v.line,
+								line,
 								"Verkauf von %li Einheiten %s, weil der Preis f\374r den Boss ok ist",
 								TOWN_STOCK[i].sell_quantity,
 								OBJECT_NAME(TOWN_STOCK[i].object_id)
@@ -231,7 +227,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 						TOWN_STOCK[i].sell_quantity = TOWN_STOCK[i].available_quantity;
 						if ((char*) besitzer == ai_CurrentMeisterBuilding) {
 							sprintf(
-								v.line,
+								line,
 								"Verkauf wegen guter Gewinnspanne von %li Einheiten %s",
 								TOWN_STOCK[i].sell_quantity,
 								OBJECT_NAME(TOWN_STOCK[i].object_id)
@@ -247,13 +243,15 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 					MIN(besitzer->ai_spending_budget, gm_AccumulateTyped2(&ENTITIES[HOME->slot_index.u16]));
 				for (i = 0; anzahl_einheiten < 0x7d00 && i < ai_ProductionGoodsCount; i++) {
 					if (!(TOWN_STOCK[i].flags54 & 6)) {
+						int preis;
+
 						preis = (int) gm_GetSeasonPrice(TOWN_STOCK[i].object_id, gm_ActiveTownIndex);
 						j = MAX(0x7d00 / preis, 1);
 						TOWN_STOCK[i].sell_quantity = MIN(j, TOWN_STOCK[i].available_quantity);
 						anzahl_einheiten += j * preis;
 						if ((char*) besitzer == ai_CurrentMeisterBuilding) {
 							sprintf(
-								v.line,
+								line,
 								"Notverkauf von %li Einheiten %s",
 								TOWN_STOCK[i].sell_quantity,
 								OBJECT_NAME(TOWN_STOCK[i].object_id)
@@ -273,7 +271,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 							MIN(TOWN_STOCK[i].sell_quantity, TOWN_STOCK[i].available_quantity);
 						if ((char*) besitzer == ai_CurrentMeisterBuilding) {
 							sprintf(
-								v.line,
+								line,
 								"Notverkauf von %li Einheiten %s wegen \374berf\374lltem Lager",
 								TOWN_STOCK[i].sell_quantity,
 								OBJECT_NAME(TOWN_STOCK[i].object_id)
@@ -290,8 +288,8 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 	}
 
 	/* 0x0450: collect the own stock lanes */
-	gm_CollectBuildingStock((char*) HOME, &v.s1, 1);
-	gm_CollectBuildingStock((char*) HOME, &v.s3, 0);
+	gm_CollectBuildingStock((char*) HOME, &s1, 1);
+	gm_CollectBuildingStock((char*) HOME, &s3, 0);
 
 	/* 0x0498-0x0503: mark the store slots of requested goods */
 	for (i = 0; i < ai_ResourceRequestCount; i++) {
@@ -342,21 +340,21 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 		if (objekt_b->f_1c.s32 == HOME->entity_id.s32) {
 			if (objekt_b->f_12.u8 < 0x21) {
 				/* 0x0602-0x06b5: repair the cart */
-				memset(&v.m, 0, sizeof(v.m));
-				v.m.type = 0x10;
-				v.m.state = ENTITIES[HOME->slot_index.u16].entity_id.s32;
-				v.m.f0c = HOME->entity_id.s32;
-				v.m.flag2 = 1;
-				v.m.p28 = gm_GameTime;
-				v.m.p2c = gm_GameTimeHour;
-				v.m.p30 = gm_GameTimeSliceDword;
-				v.m.p34 = gm_GameTimeTailWord;
-				gm_AddTime(&v.m.p28, 0, 0, 0xa);
-				v.m.f58 = objekt_b->entity_id.s32;
-				v.m.slots[0] = 5;
-				*(int*) ((char*) &v.m + 0x84) = 0;
-				v.m.f5c = 0x64 - objekt_b->f_12.u8;
-				cm_SendCopyEntityData((int) &v.m);
+				memset(&m, 0, sizeof(m));
+				m.type = 0x10;
+				m.state = ENTITIES[HOME->slot_index.u16].entity_id.s32;
+				m.f0c = HOME->entity_id.s32;
+				m.flag2 = 1;
+				m.p28 = gm_GameTime;
+				m.p2c = gm_GameTimeHour;
+				m.p30 = gm_GameTimeSliceDword;
+				m.p34 = gm_GameTimeTailWord;
+				gm_AddTime(&m.p28, 0, 0, 0xa);
+				m.f58 = objekt_b->entity_id.s32;
+				m.slots[0] = 5;
+				*(int*) ((char*) &m + 0x84) = 0;
+				m.f5c = 0x64 - objekt_b->f_12.u8;
+				cm_SendCopyEntityData((int) &m);
 				continue;
 			}
 
@@ -369,17 +367,17 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				/* 0x06e4-0x0780: prepare the cart stock and message */
 				anzahl = 0;
 				n = 0;
-				memset(&v.m, 0, sizeof(v.m));
+				memset(&m, 0, sizeof(m));
 				if (he_CountActiveTradeActions() > ai_GetMaxActiveTradeActions()) {
-					*(unsigned char*) ((char*) &v.m + 0x9d) = 1;
+					*(unsigned char*) ((char*) &m + 0x9d) = 1;
 				}
 				for (i = 0; i < 3; i++) {
-					v.m.ids[i] = 0;
-					v.m.slots[i] = -1;
-					v.m.ids[3 + i] = 0;
-					v.m.slots[3 + i] = -1;
+					m.ids[i] = 0;
+					m.slots[i] = -1;
+					m.ids[3 + i] = 0;
+					m.slots[3 + i] = -1;
 				}
-				gm_CalcEntityInventoryStats((char*) objekt_b, &v.s2);
+				gm_CalcEntityInventoryStats((char*) objekt_b, &s2);
 				objekt_a = gm_QueryEntities(objekt_b->children, 1, 0, 0x1dd);
 				if (!objekt_a) {
 					objekt_a = gm_QueryEntities(objekt_b->children, 1, 0, 0x1dd);
@@ -387,39 +385,39 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 
 				/* 0x0780-0x0dcf: unload every cart position */
 				gesendet = 0;
-				for (i = 0; i < v.s2.cap; i++) {
-					if (v.s2.ids[i]) {
+				for (i = 0; i < s2.cap; i++) {
+					if (s2.ids[i]) {
 						sprintf(
-							v.line,
+							line,
 							"ai_MeisterTrade(): Von Auto in \"%s\" %li Einheiten %s entladen",
 							&HOME->name_first_byte,
-							v.s2.vals[i],
-							OBJECT_NAME(v.s2.ids[i])
+							s2.vals[i],
+							OBJECT_NAME(s2.ids[i])
 						);
 						produzent = 0;
 						for (j = 0; !produzent && j < 128; j++) {
-							if (PRODUCERS[j].object_id == v.s2.ids[i]) {
+							if (PRODUCERS[j].object_id == s2.ids[i]) {
 								produzent = &PRODUCERS[j];
 							}
 						}
 						if (produzent && (produzent->flags & 2)) {
 							gefunden = 0;
-							for (j = 0; !gefunden && j < v.s1.cap; j++) {
-								if (v.s1.ids[j] == v.s2.ids[i]) {
+							for (j = 0; !gefunden && j < s1.cap; j++) {
+								if (s1.ids[j] == s2.ids[i]) {
 									sprintf(
-										v.line,
+										line,
 										"ai_MeisterTrade(): %s ist in \"%s\" schon vorhanden",
-										OBJECT_NAME(v.s2.ids[i]),
+										OBJECT_NAME(s2.ids[i]),
 										&HOME->name_first_byte
 									);
-									menge = MIN(v.s2.vals[i], v.s1.caps[j] - v.s1.vals[j]);
+									menge = MIN(s2.vals[i], s1.caps[j] - s1.vals[j]);
 									if (menge) {
 										sprintf(
-											v.line,
+											line,
 											"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 											anfrage->entity_id.s32,
 											objekt_a->entity_id.s32,
-											v.s2.ids[i],
+											s2.ids[i],
 											menge,
 											gm_ActiveTownIndex,
 											0
@@ -427,36 +425,36 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 										cm_SendSellObjekt(
 											anfrage->entity_id.s32,
 											objekt_a->entity_id.s32,
-											v.s2.ids[i],
+											s2.ids[i],
 											menge,
 											gm_ActiveTownIndex,
 											0
 										);
 									}
-									v.s2.vals[i] -= menge;
-									if (!v.s2.vals[i]) {
-										v.s2.ids[i] = 0;
+									s2.vals[i] -= menge;
+									if (!s2.vals[i]) {
+										s2.ids[i] = 0;
 									}
-									v.s1.vals[j] += menge;
+									s1.vals[j] += menge;
 									gefunden = 1;
 								}
 							}
-							for (j = 0; !gefunden && j < v.s1.cap; j++) {
-								if (!v.s1.ids[j]) {
+							for (j = 0; !gefunden && j < s1.cap; j++) {
+								if (!s1.ids[j]) {
 									sprintf(
-										v.line,
+										line,
 										"ai_MeisterTrade(): \"%s\" hat leeren Slot f\374r %s",
 										&HOME->name_first_byte,
-										OBJECT_NAME(v.s2.ids[i])
+										OBJECT_NAME(s2.ids[i])
 									);
-									menge = gm_GetStorageSlotCapacity((char*) anfrage, v.s2.ids[i]);
-									menge = MIN(v.s2.vals[i], menge);
+									menge = gm_GetStorageSlotCapacity((char*) anfrage, s2.ids[i]);
+									menge = MIN(s2.vals[i], menge);
 									sprintf(
-										v.line,
+										line,
 										"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 										anfrage->entity_id.s32,
 										objekt_a->entity_id.s32,
-										v.s2.ids[i],
+										s2.ids[i],
 										menge,
 										gm_ActiveTownIndex,
 										0
@@ -464,64 +462,66 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 									cm_SendSellObjekt(
 										anfrage->entity_id.s32,
 										objekt_a->entity_id.s32,
-										v.s2.ids[i],
+										s2.ids[i],
 										menge,
 										gm_ActiveTownIndex,
 										0
 									);
-									v.s2.vals[i] -= menge;
-									if (!v.s2.vals[i]) {
-										v.s2.ids[i] = 0;
+									s2.vals[i] -= menge;
+									if (!s2.vals[i]) {
+										s2.ids[i] = 0;
 									}
-									v.s1.ids[j] = v.s2.ids[i];
-									v.s1.vals[j] += menge;
+									s1.ids[j] = s2.ids[i];
+									s1.vals[j] += menge;
 									gefunden = 1;
 								}
 							}
 							/* 0x0a61-0x0cab: free a slot with a fake sale out of the store */
-							for (j = 0; !gefunden && j < v.s1.cap; j++) {
+							for (j = 0; !gefunden && j < s1.cap; j++) {
 								for (k = 0; !gefunden && k < 128; k++) {
-									if (PRODUCERS[k].object_id == v.s1.ids[j]) {
+									if (PRODUCERS[k].object_id == s1.ids[j]) {
 										if (!(PRODUCERS[k].flags & 2) || PRODUCERS[k].f30 > produzent->f30) {
+											int preis;
+
 											sprintf(
-												v.line,
+												line,
 												"ai_MeisterTrade(): Fake-Verkauf aus Lager in \"%s\" von %li Einheiten "
 												"%s",
 												&HOME->name_first_byte,
-												v.s1.vals[j],
-												OBJECT_NAME(v.s1.ids[j])
+												s1.vals[j],
+												OBJECT_NAME(s1.ids[j])
 											);
-											preis = (int) gm_GetSeasonPrice(v.s1.ids[j], gm_ActiveTownIndex);
+											preis = (int) gm_GetSeasonPrice(s1.ids[j], gm_ActiveTownIndex);
 											sprintf(
-												v.line,
+												line,
 												"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 												-1,
 												anfrage->entity_id.s32,
-												v.s1.ids[j],
-												v.s1.vals[j],
+												s1.ids[j],
+												s1.vals[j],
 												gm_ActiveTownIndex,
 												(double) preis
 											);
 											cm_SendSellObjekt(
 												-1,
 												anfrage->entity_id.s32,
-												v.s1.ids[j],
-												v.s1.vals[j],
+												s1.ids[j],
+												s1.vals[j],
 												gm_ActiveTownIndex,
-												(int) gm_GetSeasonPrice(v.s1.ids[j], gm_ActiveTownIndex)
+												(int) gm_GetSeasonPrice(s1.ids[j], gm_ActiveTownIndex)
 											);
 											besitzer->ai_spending_budget +=
-												gm_GetSeasonPrice(v.s1.ids[j], gm_ActiveTownIndex);
-											v.s1.ids[j] = 0;
-											v.s1.vals[j] = 0;
-											menge = gm_GetStorageSlotCapacity((char*) anfrage, v.s2.ids[i]);
-											menge = MIN(v.s2.vals[i], menge);
+												gm_GetSeasonPrice(s1.ids[j], gm_ActiveTownIndex);
+											s1.ids[j] = 0;
+											s1.vals[j] = 0;
+											menge = gm_GetStorageSlotCapacity((char*) anfrage, s2.ids[i]);
+											menge = MIN(s2.vals[i], menge);
 											sprintf(
-												v.line,
+												line,
 												"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 												anfrage->entity_id.s32,
 												objekt_a->entity_id.s32,
-												v.s2.ids[i],
+												s2.ids[i],
 												menge,
 												gm_ActiveTownIndex,
 												0
@@ -529,17 +529,17 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 											cm_SendSellObjekt(
 												anfrage->entity_id.s32,
 												objekt_a->entity_id.s32,
-												v.s2.ids[i],
+												s2.ids[i],
 												menge,
 												gm_ActiveTownIndex,
 												0
 											);
-											v.s2.vals[i] -= menge;
-											if (!v.s2.vals[i]) {
-												v.s2.ids[i] = 0;
+											s2.vals[i] -= menge;
+											if (!s2.vals[i]) {
+												s2.ids[i] = 0;
 											}
-											v.s1.ids[j] = v.s2.ids[i];
-											v.s1.vals[j] += menge;
+											s1.ids[j] = s2.ids[i];
+											s1.vals[j] += menge;
 											gefunden = 1;
 										}
 									}
@@ -547,65 +547,67 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 							}
 						}
 						/* 0x0cab-0x0dcf: fake sale of what is left on the cart */
-						if (v.s2.vals[i]) {
+						if (s2.vals[i]) {
+							int preis;
+
 							sprintf(
-								v.line,
+								line,
 								"ai_MeisterTrade(): Fake-Verkauf aus Auto in \"%s\" von %li Einheiten %s",
 								&HOME->name_first_byte,
-								v.s2.vals[i],
-								OBJECT_NAME(v.s2.ids[i])
+								s2.vals[i],
+								OBJECT_NAME(s2.ids[i])
 							);
-							preis = (int) gm_GetSeasonPrice(v.s2.ids[i], gm_ActiveTownIndex);
+							preis = (int) gm_GetSeasonPrice(s2.ids[i], gm_ActiveTownIndex);
 							sprintf(
-								v.line,
+								line,
 								"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 								-1,
 								objekt_a->entity_id.s32,
-								v.s2.ids[i],
-								v.s2.vals[i],
+								s2.ids[i],
+								s2.vals[i],
 								gm_ActiveTownIndex,
 								(double) preis
 							);
 							cm_SendSellObjekt(
 								-1,
 								objekt_a->entity_id.s32,
-								v.s2.ids[i],
-								v.s2.vals[i],
+								s2.ids[i],
+								s2.vals[i],
 								gm_ActiveTownIndex,
-								(int) gm_GetSeasonPrice(v.s2.ids[i], gm_ActiveTownIndex)
+								(int) gm_GetSeasonPrice(s2.ids[i], gm_ActiveTownIndex)
 							);
-							besitzer->ai_spending_budget += gm_GetSeasonPrice(v.s2.ids[i], gm_ActiveTownIndex);
-							v.s2.ids[i] = 0;
-							v.s2.vals[i] = 0;
+							besitzer->ai_spending_budget += gm_GetSeasonPrice(s2.ids[i], gm_ActiveTownIndex);
+							s2.ids[i] = 0;
+							s2.vals[i] = 0;
 						}
 					}
 				}
 
 				/* 0x0dcf-0x0ffe: load stored goods the building neither makes nor needs */
-				for (i = 0; anzahl < 3 && i < v.s1.cap; i++) {
-					if (v.s1.ids[i]) {
+				for (i = 0; anzahl < 3 && i < s1.cap; i++) {
+					if (s1.ids[i]) {
 						gefunden = 0;
 						for (j = 0; !gefunden && j < ai_ProductionGoodsCount; j++) {
-							if (v.s1.ids[i] == TOWN_STOCK[j].object_id) {
+							if (s1.ids[i] == TOWN_STOCK[j].object_id) {
 								gefunden = 1;
 							}
 						}
 						for (j = 0; !gefunden && j < ai_ResourceRequestCount; j++) {
-							if (v.s1.ids[i] == PRODUCERS[j].object_id) {
+							if (s1.ids[i] == PRODUCERS[j].object_id) {
 								gefunden = 1;
 							}
 						}
 						if (!gefunden) {
-							kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, v.s1.ids[i]);
-							for (j = 0; v.s1.vals[i] && j < v.s2.cap; j++) {
-								if (!v.s2.ids[j] || v.s2.ids[j] == v.s1.ids[i]) {
-									anzahl_einheiten = MIN(kapazitaet, v.s1.vals[i]);
+							int kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, s1.ids[i]);
+							for (j = 0; s1.vals[i] && j < s2.cap; j++) {
+								if (!s2.ids[j] || s2.ids[j] == s1.ids[i]) {
+									anzahl_einheiten = MIN(kapazitaet, s1.vals[i]);
 									sprintf(
-										v.line,
+										line,
 										"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 										objekt_a->entity_id.s32,
 										anfrage->entity_id.s32,
-										v.s1.ids[i],
+										s1.ids[i],
 										anzahl_einheiten,
 										gm_ActiveTownIndex,
 										0
@@ -613,51 +615,51 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 									cm_SendSellObjekt(
 										objekt_a->entity_id.s32,
 										anfrage->entity_id.s32,
-										v.s1.ids[i],
+										s1.ids[i],
 										anzahl_einheiten,
 										gm_ActiveTownIndex,
 										0
 									);
-									v.m.ids[anzahl] = v.s1.ids[i];
-									v.m.slots[anzahl] = *(int*) (gm_MarketEntity + 1);
+									m.ids[anzahl] = s1.ids[i];
+									m.slots[anzahl] = *(int*) (gm_MarketEntity + 1);
 									anzahl++;
-									v.s1.vals[i] -= anzahl_einheiten;
+									s1.vals[i] -= anzahl_einheiten;
 									gesendet = 1;
-									v.s2.ids[j] = v.s1.ids[i];
+									s2.ids[j] = s1.ids[i];
 								}
 							}
-							if (!v.s1.vals[i]) {
-								cm_RequestClearLagerslot(anfrage->entity_id.s32, v.s1.ids[i]);
-								v.s1.ids[i] = 0;
+							if (!s1.vals[i]) {
+								cm_RequestClearLagerslot(anfrage->entity_id.s32, s1.ids[i]);
+								s1.ids[i] = 0;
 							}
 						}
 					}
 				}
 				/* 0x0ffe-0x1229: the same for the second stock */
-				for (i = 0; anzahl < 3 && i < v.s3.cap; i++) {
-					if (v.s3.ids[i]) {
+				for (i = 0; anzahl < 3 && i < s3.cap; i++) {
+					if (s3.ids[i]) {
 						gefunden = 0;
 						for (j = 0; !gefunden && j < ai_ProductionGoodsCount; j++) {
-							if (v.s3.ids[i] == TOWN_STOCK[j].object_id) {
+							if (s3.ids[i] == TOWN_STOCK[j].object_id) {
 								gefunden = 1;
 							}
 						}
 						for (j = 0; !gefunden && j < ai_ResourceRequestCount; j++) {
-							if (v.s3.ids[i] == PRODUCERS[j].object_id) {
+							if (s3.ids[i] == PRODUCERS[j].object_id) {
 								gefunden = 1;
 							}
 						}
 						if (!gefunden) {
-							kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, v.s3.ids[i]);
-							for (j = 0; v.s3.vals[i] && j < v.s2.cap; j++) {
-								if (!v.s2.ids[j] || v.s2.ids[j] == v.s3.ids[i]) {
-									anzahl_einheiten = MIN(kapazitaet, v.s3.vals[i]);
+							int kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, s3.ids[i]);
+							for (j = 0; s3.vals[i] && j < s2.cap; j++) {
+								if (!s2.ids[j] || s2.ids[j] == s3.ids[i]) {
+									anzahl_einheiten = MIN(kapazitaet, s3.vals[i]);
 									sprintf(
-										v.line,
+										line,
 										"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 										objekt_a->entity_id.s32,
 										anfrage->entity_id.s32,
-										v.s3.ids[i],
+										s3.ids[i],
 										anzahl_einheiten,
 										gm_ActiveTownIndex,
 										0
@@ -665,22 +667,22 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 									cm_SendSellObjekt(
 										objekt_a->entity_id.s32,
 										anfrage->entity_id.s32,
-										v.s3.ids[i],
+										s3.ids[i],
 										anzahl_einheiten,
 										gm_ActiveTownIndex,
 										0
 									);
-									v.m.ids[anzahl] = v.s3.ids[i];
-									v.m.slots[anzahl] = *(int*) (gm_MarketEntity + 1);
+									m.ids[anzahl] = s3.ids[i];
+									m.slots[anzahl] = *(int*) (gm_MarketEntity + 1);
 									anzahl++;
-									v.s3.vals[i] -= anzahl_einheiten;
+									s3.vals[i] -= anzahl_einheiten;
 									gesendet = 1;
-									v.s2.ids[j] = v.s3.ids[i];
+									s2.ids[j] = s3.ids[i];
 								}
 							}
-							if (!v.s3.vals[i]) {
-								cm_RequestClearLagerslot(anfrage->entity_id.s32, v.s3.ids[i]);
-								v.s3.ids[i] = 0;
+							if (!s3.vals[i]) {
+								cm_RequestClearLagerslot(anfrage->entity_id.s32, s3.ids[i]);
+								s3.ids[i] = 0;
 							}
 						}
 					}
@@ -689,12 +691,12 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				/* 0x1229-0x1377: load the produced goods chosen above */
 				for (i = 0; anzahl < 3 && i < ai_ProductionGoodsCount; i++) {
 					if (TOWN_STOCK[i].sell_quantity) {
-						kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, TOWN_STOCK[i].object_id);
-						for (j = 0; TOWN_STOCK[i].sell_quantity && j < v.s2.cap; j++) {
-							if (!v.s2.ids[j] || v.s2.ids[j] == TOWN_STOCK[i].object_id) {
+						int kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, TOWN_STOCK[i].object_id);
+						for (j = 0; TOWN_STOCK[i].sell_quantity && j < s2.cap; j++) {
+							if (!s2.ids[j] || s2.ids[j] == TOWN_STOCK[i].object_id) {
 								anzahl_einheiten = MIN(kapazitaet, TOWN_STOCK[i].sell_quantity);
 								sprintf(
-									v.line,
+									line,
 									"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 									objekt_a->entity_id.s32,
 									anfrage->entity_id.s32,
@@ -711,12 +713,12 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 									gm_ActiveTownIndex,
 									0
 								);
-								v.m.ids[anzahl] = TOWN_STOCK[i].object_id;
-								v.m.slots[anzahl] = *(int*) (gm_MarketEntity + 1);
+								m.ids[anzahl] = TOWN_STOCK[i].object_id;
+								m.slots[anzahl] = *(int*) (gm_MarketEntity + 1);
 								anzahl++;
 								TOWN_STOCK[i].sell_quantity -= anzahl_einheiten;
 								gesendet = 1;
-								v.s2.ids[j] = TOWN_STOCK[i].object_id;
+								s2.ids[j] = TOWN_STOCK[i].object_id;
 							}
 						}
 					}
@@ -726,14 +728,14 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 					if (PRODUCERS[i].sell_quantity) {
 						if (!gm_FindCityItemHolder(PRODUCERS[i].object_id)) {
 							sprintf(
-								v.line,
+								line,
 								"ai_MeisterTrade(): Fake-Verkauf in \"%s\" von %li Einheiten %s, weil kein Marktlager",
 								&HOME->name_first_byte,
 								PRODUCERS[i].sell_quantity,
 								OBJECT_NAME(PRODUCERS[i].object_id)
 							);
 							sprintf(
-								v.line,
+								line,
 								"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 								-1,
 								anfrage->entity_id.s32,
@@ -753,12 +755,12 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 							PRODUCERS[i].sell_quantity = 0;
 						}
 						else {
-							kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, PRODUCERS[i].object_id);
-							for (j = 0; PRODUCERS[i].sell_quantity && j < v.s2.cap; j++) {
-								if (!v.s2.ids[j] || v.s2.ids[j] == PRODUCERS[i].object_id) {
+							int kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, PRODUCERS[i].object_id);
+							for (j = 0; PRODUCERS[i].sell_quantity && j < s2.cap; j++) {
+								if (!s2.ids[j] || s2.ids[j] == PRODUCERS[i].object_id) {
 									anzahl_einheiten = MIN(kapazitaet, PRODUCERS[i].sell_quantity);
 									sprintf(
-										v.line,
+										line,
 										"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 										objekt_a->entity_id.s32,
 										anfrage->entity_id.s32,
@@ -775,12 +777,12 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 										gm_ActiveTownIndex,
 										0
 									);
-									v.m.ids[anzahl] = PRODUCERS[i].object_id;
-									v.m.slots[anzahl] = *(int*) (gm_MarketEntity + 1);
+									m.ids[anzahl] = PRODUCERS[i].object_id;
+									m.slots[anzahl] = *(int*) (gm_MarketEntity + 1);
 									anzahl++;
 									PRODUCERS[i].sell_quantity -= anzahl_einheiten;
 									gesendet = 1;
-									v.s2.ids[j] = PRODUCERS[i].object_id;
+									s2.ids[j] = PRODUCERS[i].object_id;
 								}
 							}
 						}
@@ -790,11 +792,11 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				/* 0x1590-0x15fd: order the missing goods */
 				for (i = 0; n < 3 && i < ai_ResourceRequestCount; i++) {
 					if (PRODUCERS[i].f14) {
-						kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, PRODUCERS[i].object_id);
+						int kapazitaet = gm_GetStorageSlotCapacity((char*) objekt_a, PRODUCERS[i].object_id);
 						if (PRODUCERS[i].f08) {
-							v.m.ids[3 + n] = PRODUCERS[i].object_id;
-							v.m.slots[3 + n] = *(int*) (PRODUCERS[i].f08 + 1);
-							v.m.f88[n] = MIN(kapazitaet, PRODUCERS[i].f14);
+							m.ids[3 + n] = PRODUCERS[i].object_id;
+							m.slots[3 + n] = *(int*) (PRODUCERS[i].f08 + 1);
+							m.f88[n] = MIN(kapazitaet, PRODUCERS[i].f14);
 							n++;
 							PRODUCERS[i].f14 = 0;
 							gesendet = 1;
@@ -806,38 +808,33 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				if (gesendet) {
 					if ((char*) besitzer == ai_CurrentMeisterBuilding) {
 						for (i = 0; i < 3; i++) {
-							if (v.m.ids[i]) {
-								sprintf(v.line, "Verkauf von %s", OBJECT_NAME(v.m.ids[i]));
+							if (m.ids[i]) {
+								sprintf(line, "Verkauf von %s", OBJECT_NAME(m.ids[i]));
 							}
 						}
 						for (i = 0; i < 3; i++) {
-							if (v.m.ids[3 + i]) {
-								sprintf(
-									v.line,
-									"Einkauf von %li Einheiten %s",
-									v.m.f88[i],
-									OBJECT_NAME(v.m.ids[3 + i])
-								);
+							if (m.ids[3 + i]) {
+								sprintf(line, "Einkauf von %li Einheiten %s", m.f88[i], OBJECT_NAME(m.ids[3 + i]));
 							}
 						}
 					}
-					n = v.m.slots[0];
+					n = m.slots[0];
 					if (n == -1) {
-						n = v.m.slots[3];
+						n = m.slots[3];
 					}
-					v.m.type = 0xb;
-					v.m.state = ENTITIES[HOME->slot_index.u16].entity_id.s32;
-					v.m.f0c = HOME->entity_id.s32;
-					v.m.p28 = gm_GameTime;
-					v.m.p2c = gm_GameTimeHour;
-					v.m.p30 = gm_GameTimeSliceDword;
-					v.m.p34 = gm_GameTimeTailWord;
-					v.m.flag2 = 1;
-					v.m.f58 = objekt_b->entity_id.s32;
-					v.m.f5c = n;
-					v.m.f60 = besitzer->entity_id.s32;
+					m.type = 0xb;
+					m.state = ENTITIES[HOME->slot_index.u16].entity_id.s32;
+					m.f0c = HOME->entity_id.s32;
+					m.p28 = gm_GameTime;
+					m.p2c = gm_GameTimeHour;
+					m.p30 = gm_GameTimeSliceDword;
+					m.p34 = gm_GameTimeTailWord;
+					m.flag2 = 1;
+					m.f58 = objekt_b->entity_id.s32;
+					m.f5c = n;
+					m.f60 = besitzer->entity_id.s32;
 					if (!ai_MeisterTradeAbortFlag) {
-						cm_SendCopyEntityData((int) &v.m);
+						cm_SendCopyEntityData((int) &m);
 						ai_DispatchedTradeCount++;
 					}
 				}
