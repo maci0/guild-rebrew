@@ -48,10 +48,10 @@ typedef struct {
 	int f54;
 	int f58;
 	int f5c;
-} D3_GOLD_INIT_CONFIG;
+} D3_INIT_CONFIG;
 /* SIZE 0x60 */
 
-extern D3_GOLD_INIT_CONFIG d3_InitConfig;
+extern D3_INIT_CONFIG d3_InitConfig;
 extern char d3_Universes[64][992];
 extern unsigned char d3_HardwareAvailable;
 #define GOLD_SHADOW_OBJECT (*(char**) &d3_FrameVertexCount)
@@ -79,6 +79,55 @@ extern char d3_AnimListSentinel[];
 extern char d3_ModelListSentinel[];
 extern char d3_ModelListTailSentinel[];
 extern int d3_ObjectBasePathDir;
+#else
+#include "Develop/Units/m_alloc/m_alloc.h"
+double atan2(double, double);
+#pragma intrinsic(atan2)
+
+typedef struct {
+	unsigned int w;
+	unsigned int h;
+	char pad8[0x18 - 8];
+	int a18;
+	int a1c;
+	char pad20[0x28 - 0x20];
+	unsigned char b28;
+	char pad29[0x30 - 0x29];
+	unsigned char b30;
+	char pad31[3];
+	unsigned char b34;
+	char pad35[3];
+	int bpp;
+	float x;
+	float y;
+	float cw;
+	float ch;
+	int f4c;
+	int f50;
+	int f54;
+} D3_INIT_CONFIG;
+/* SIZE 0x58 */
+
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_object.h"
+extern D3_INIT_CONFIG d3_InitConfig;
+extern char g_1042fc4;
+extern char g_1042fc5;
+extern unsigned char g_1043277;
+extern int g_1042ef8;
+extern int g_1042c3c;
+extern char* d3_ModelListTail;
+extern char g_1042a40[];
+extern int g_1052ba0;
+extern int g_1042324;
+extern char g_10421c0[];
+extern char d3_Universes[];
+
+void d3_SetFogEnabled(char on);
+void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
+#endif
+
 /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
  * destination boundary, then dwords, then the tail. Inputs: edi destination,
  * esi source, ebx byte count. Clobbers ebx, ecx, esi and edi; the compiler
@@ -87,8 +136,11 @@ extern int d3_ObjectBasePathDir;
  * sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLD 0x0043bc20 */
 /* ADDRESS: GOLDDE 0x0043bc20 */
-char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
+/* ADDRESS: GOLDTL 0x00439020 */
+/* ADDRESS: GOLDDETL 0x00432100 */
+char d3_Init(D3_INIT_CONFIG* cfg, int window, int instance)
 {
+#ifdef REBREW_GOLD
 	unsigned char* p;
 	int row;
 	int i;
@@ -105,7 +157,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 #ifdef NOASM
 		{
 			char* copy_dst_ = (char*) &d3_InitConfig;
-			const char* copy_src_ = (const char*) (cfg_local);
+			const char* copy_src_ = (const char*) (cfg);
 			int copy_len_ = (int) (len);
 
 			while (copy_len_-- > 0) {
@@ -123,7 +175,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 		/* clang-format off */
 		__asm {
 			mov edi, offset d3_InitConfig    ; edi = destination
-			mov esi, cfg_local         ; esi = source
+			mov esi, cfg               ; esi = source
 			mov ebx, len         ; ebx = byte count
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -151,11 +203,11 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 		d3_InitConfig.useD3D = 0;
 	}
 	if (d3_InitConfig.mode != 0) {
-		if (!dd_SelectDirectDrawDriver(d3_InitConfig.mode, d3_InitConfig.driver, a2, a3)) {
+		if (!dd_SelectDirectDrawDriver(d3_InitConfig.mode, d3_InitConfig.driver, window, instance)) {
 			return 0;
 		}
 		if (!(!d3_InitConfig.useD3D)) {
-			d3_HardwareAvailable = d3d_SelectRenderDevice(d3_InitConfig.driver, a2, a3);
+			d3_HardwareAvailable = d3d_SelectRenderDevice(d3_InitConfig.driver, window, instance);
 		}
 		else {
 			d3_HardwareAvailable = 0;
@@ -166,8 +218,8 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 			d3_InitConfig.h,
 			d3_InitConfig.driver,
 			d3_InitConfig.mode,
-			a2,
-			a3,
+			window,
+			instance,
 			d3_InitConfig.b14
 		)) {
 		return 0;
@@ -316,60 +368,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 	}
 	d3_ResetRenderGeometryScratch();
 	return 1;
-}
 #else
-#include "Develop/Units/m_alloc/m_alloc.h"
-double atan2(double, double);
-#pragma intrinsic(atan2)
-
-typedef struct {
-	unsigned int w;
-	unsigned int h;
-	char pad8[0x18 - 8];
-	int a18;
-	int a1c;
-	char pad20[0x28 - 0x20];
-	unsigned char b28;
-	char pad29[0x30 - 0x29];
-	unsigned char b30;
-	char pad31[3];
-	unsigned char b34;
-	char pad35[3];
-	int bpp;
-	float x;
-	float y;
-	float cw;
-	float ch;
-	int f4c;
-	int f50;
-	int f54;
-} D3_INIT_CONFIG;
-/* SIZE 0x58 */
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_camera.h"
-#include "Develop/Units/d3/d3_object.h"
-extern D3_INIT_CONFIG d3_InitConfig;
-extern char g_1042fc4;
-extern char g_1042fc5;
-extern unsigned char g_1043277;
-extern int g_1042ef8;
-extern int g_1042c3c;
-extern char* d3_ModelListTail;
-extern char g_1042a40[];
-extern int g_1052ba0;
-extern int g_1042324;
-extern char g_10421c0[];
-extern char d3_Universes[];
-
-#if !defined(REBREW_GOLD)
-void d3_SetFogEnabled(char on);
-void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
-
-/* ADDRESS: GOLDTL 0x00439020 */
-/* ADDRESS: GOLDDETL 0x00432100 */
-char d3_Init(D3_INIT_CONFIG* cfg)
-{
 	unsigned int n;
 
 	d3_EditorModeEnabled = 0;
@@ -515,6 +514,5 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 	}
 	d3_InitRenderVertexBuffer();
 	return 1;
+#endif
 }
-#endif
-#endif
