@@ -63,7 +63,7 @@ int cm_GetCommandStatus(int command_handle);
 void cm_InitCommandQueue(void);
 void cm_InitCommandQueuePool(void);
 void cm_InitCrimeRecords(void);
-extern char cm_LastBuildingId[];
+extern int cm_LastBuildingId;
 extern int cm_LastCrimeId;
 extern int cm_LastEntityId;
 extern char cm_LastObjectId[];

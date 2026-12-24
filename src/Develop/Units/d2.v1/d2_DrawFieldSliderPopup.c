@@ -126,7 +126,7 @@ void d2_DrawFieldSliderPopup(char* f, int surf)
 	d2_SliderCaptureX = x;
 	d2_SliderCaptureY = y;
 	if (*(int*) (f + 0x12c) < 100000 && *(int*) (f + 0x12c) > -100000) {
-		d2_SelectFont(d2_DefaultFont + 1);
+		d2_SelectFont(d2_DefaultFontId + 1);
 		_itoa(*(int*) (f + 0x12c), buf, 10);
 		d2_DrawWordWrappedText(x, y, g3->w, g3->h, surf, buf, 8);
 	}

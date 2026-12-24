@@ -1,5 +1,5 @@
-extern int g_5fed5c;
-extern int g_5fed60;
+extern int d2_ClipRight;
+extern int d2_ClipBottom;
 extern int g_6f045c;
 extern int g_6f0458;
 extern void* d2_DirtyRects;
@@ -12,18 +12,18 @@ void d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 	if (*(int*) (obj + 0x190) == 0 || *(int*) (obj + 0x1a8) == 0) {
 		return;
 	}
-	if (x > g_5fed5c) {
-		x = g_5fed5c;
+	if (x > d2_ClipRight) {
+		x = d2_ClipRight;
 	}
 	if (x & 1) {
 		x--;
 		w = (w + 2) & ~1;
 	}
-	if (y + h > g_5fed60) {
-		h = g_5fed60 - y;
+	if (y + h > d2_ClipBottom) {
+		h = d2_ClipBottom - y;
 	}
-	if (x + w > g_5fed5c) {
-		w = g_5fed5c - x;
+	if (x + w > d2_ClipRight) {
+		w = d2_ClipRight - x;
 	}
 	if (y < g_6f045c) {
 		y = g_6f045c;

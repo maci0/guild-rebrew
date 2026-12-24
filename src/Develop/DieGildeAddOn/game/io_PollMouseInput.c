@@ -48,12 +48,12 @@ extern int g_1467414;
 extern int g_146741c;
 extern int g_1467420;
 extern int g_1467424;
-extern int g_5f3234;
-extern int g_5f3238;
-extern int g_5f323c;
-extern int g_5f3240;
-extern int g_6310b0;
-extern int g_6310b4;
+extern int io_MouseSensitivityLevel;
+extern int io_MouseRightBound;
+extern int io_MouseBottomBound;
+extern int CursorOsBypass;
+extern int io_MouseLeftBound;
+extern int io_MouseTopBound;
 extern int g_6310b8;
 
 __declspec(dllimport) int __stdcall GetCursorPos(Pt410F20*);
@@ -96,17 +96,17 @@ void io_PollMouseInput(void)
 		}
 		switch (ev.dwOfs) {
 		case 0:
-			v = (int) (((float) g_5f3234 / 256.0f) * ev.dwData);
+			v = (int) (((float) io_MouseSensitivityLevel / 256.0f) * ev.dwData);
 			g_14673e0 += (short) v;
 			g_14673e6 = (short) v;
 			break;
 		case 4:
-			v = (int) (((float) g_5f3234 / 256.0f) * ev.dwData);
+			v = (int) (((float) io_MouseSensitivityLevel / 256.0f) * ev.dwData);
 			g_14673e2 += (short) v;
 			g_14673e8 = (short) v;
 			break;
 		case 8:
-			v = (g_5f3234 * ev.dwData) >> 8;
+			v = (io_MouseSensitivityLevel * ev.dwData) >> 8;
 			if (v > 0) {
 				g_1467424 = 1;
 			}
@@ -169,24 +169,24 @@ void io_PollMouseInput(void)
 			break;
 		}
 	}
-	if ((int) g_14673e0 < g_6310b0) {
-		g_14673e0 = (short) g_6310b0;
+	if ((int) g_14673e0 < io_MouseLeftBound) {
+		g_14673e0 = (short) io_MouseLeftBound;
 	}
-	if ((int) g_14673e0 > g_5f3238) {
-		g_14673e0 = (short) g_5f3238;
+	if ((int) g_14673e0 > io_MouseRightBound) {
+		g_14673e0 = (short) io_MouseRightBound;
 	}
-	if ((int) g_14673e2 < g_6310b4) {
-		g_14673e2 = (short) g_6310b4;
+	if ((int) g_14673e2 < io_MouseTopBound) {
+		g_14673e2 = (short) io_MouseTopBound;
 	}
-	if ((int) g_14673e2 > g_5f323c) {
-		g_14673e2 = (short) g_5f323c;
+	if ((int) g_14673e2 > io_MouseBottomBound) {
+		g_14673e2 = (short) io_MouseBottomBound;
 	}
 	if (g_6310b8 & 4) {
 		Pt410F20 pt;
 
 		GetCursorPos(&pt);
 		ScreenToClient((void*) g_146735c, &pt);
-		if (g_5f3240 == 0) {
+		if (CursorOsBypass == 0) {
 			g_14673e0 = (short) (g_14673e0 + pt.x - *(int*) &g_1467380);
 			g_14673e2 = (short) (g_14673e2 + (short) pt.y - g_1467382);
 			pt.x = (short) *(int*) &g_1467380;
@@ -196,8 +196,8 @@ void io_PollMouseInput(void)
 			io_UpdateMouseClickState();
 			return;
 		}
-		g_14673e0 = (short) MAX410F20(g_6310b0, MIN410F20(pt.x, g_5f3238));
-		g_14673e2 = (short) MAX410F20(g_6310b4, MIN410F20(pt.y, g_5f323c));
+		g_14673e0 = (short) MAX410F20(io_MouseLeftBound, MIN410F20(pt.x, io_MouseRightBound));
+		g_14673e2 = (short) MAX410F20(io_MouseTopBound, MIN410F20(pt.y, io_MouseBottomBound));
 	}
 	io_UpdateMouseClickState();
 }
@@ -331,14 +331,14 @@ void io_PollMouseInput(void)
 	if ((int) *(short*) io_ActiveInputState < io_MouseLeftBound) {
 		*(short*) io_ActiveInputState = (short) io_MouseLeftBound;
 	}
-	if ((int) *(short*) io_ActiveInputState > d2_MouseRightBoundary) {
-		*(short*) io_ActiveInputState = (short) d2_MouseRightBoundary;
+	if ((int) *(short*) io_ActiveInputState > io_MouseRightBound) {
+		*(short*) io_ActiveInputState = (short) io_MouseRightBound;
 	}
-	if ((int) io_MouseY < d2_MouseTopBoundary) {
-		io_MouseY = (short) d2_MouseTopBoundary;
+	if ((int) io_MouseY < io_MouseTopBound) {
+		io_MouseY = (short) io_MouseTopBound;
 	}
-	if ((int) io_MouseY > d2_MouseBottomBoundary) {
-		io_MouseY = (short) d2_MouseBottomBoundary;
+	if ((int) io_MouseY > io_MouseBottomBound) {
+		io_MouseY = (short) io_MouseBottomBound;
 	}
 	if (io_MouseAcquireFlags & 4) {
 		POINT pt;
@@ -354,8 +354,8 @@ void io_PollMouseInput(void)
 			io_UpdateMouseClickState();
 			return;
 		}
-		*(short*) io_ActiveInputState = (short) MAX411FE0(io_MouseLeftBound, MIN411FE0(pt.x, d2_MouseRightBoundary));
-		io_MouseY = (short) MAX411FE0(d2_MouseTopBoundary, MIN411FE0(pt.y, d2_MouseBottomBoundary));
+		*(short*) io_ActiveInputState = (short) MAX411FE0(io_MouseLeftBound, MIN411FE0(pt.x, io_MouseRightBound));
+		io_MouseY = (short) MAX411FE0(io_MouseTopBound, MIN411FE0(pt.y, io_MouseBottomBound));
 	}
 	io_UpdateMouseClickState();
 }

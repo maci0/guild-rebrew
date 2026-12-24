@@ -6,7 +6,7 @@ extern unsigned char d3_FloorBlendWeights16[1024];
 extern unsigned char d3_FloorBlendWeights32[4096];
 extern unsigned char d3_FloorBlendWeights64[16384];
 extern unsigned int g_fbb870, d3_FloorTexelBytes, d3_FloorWeightPitch, d3_FloorSourcePitch, d3_FloorOutputPitch;
-extern BLIT_FN g_5fb970;
+extern BLIT_FN d3_BlitWeightedFloorRowsProc;
 extern unsigned char g_631220;
 /* ADDRESS: GOLD 0x0043eef0 */
 /* ADDRESS: GOLDDE 0x0043eef0 */
@@ -50,7 +50,12 @@ void d3_BlitFloorTileCells(char* buffer, char* desc)
 			corners[2] = (int*) (lut[m[x + 4]] + off);
 			corners[3] = (int*) (lut[m[x + 5]] + off);
 			off = g_fbb870;
-			g_5fb970((short*) buffer + (*(unsigned int*) (desc + 12) * y + x) * off, src, corners, off);
+			d3_BlitWeightedFloorRowsProc(
+				(short*) buffer + (*(unsigned int*) (desc + 12) * y + x) * off,
+				src,
+				corners,
+				off
+			);
 		}
 	}
 	if (g_631220) {

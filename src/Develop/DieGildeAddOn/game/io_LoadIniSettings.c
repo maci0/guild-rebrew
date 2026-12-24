@@ -20,7 +20,6 @@ extern unsigned char msx_AudioVolumeSettings[4]; /* master, effects, music, spee
 extern unsigned char msx_AudioExtraSettings[4];
 extern char io_OptCityName[64];
 extern int d2_HistorySpeedMode;
-extern int d2_HistoryMenuSelection;
 extern int d2_HistorySelectedMission;
 extern int cm_StartingBonusChoices[7]; /* one per opponent */
 

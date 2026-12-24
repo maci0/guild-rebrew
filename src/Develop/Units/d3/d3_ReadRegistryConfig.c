@@ -33,6 +33,8 @@ int strcmpi(const char* a, const char* b);
 
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+extern unsigned int d3_ModelDetailMode;
 /* clang-format on */
 
 /* Reads the Direct3D screen and window options from the registry over the
@@ -112,13 +114,13 @@ char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c
 			io_TryReadRegistryDword(h, "d3d_static_texture_fourcc", &cfg->static_tex_fourcc);
 			if (io_ReadRegistryString(h, "d3io_LODMode", mode) != 0) {
 				if (strcmpi(mode, "d3io_LOD_SWITCH") == 0) {
-					d3_LODMode = 1;
+					d3_ModelDetailMode = 1;
 				}
 				else if (strcmpi(mode, "d3io_LOD_LOW") == 0) {
-					d3_LODMode = 2;
+					d3_ModelDetailMode = 2;
 				}
 				else if (strcmpi(mode, "d3io_LOD_HIGH") == 0) {
-					d3_LODMode = 4;
+					d3_ModelDetailMode = 4;
 				}
 			}
 			io_TryReadRegistryFloat(h, "d3_window_width", &cfg->window_width);

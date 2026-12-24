@@ -2,9 +2,9 @@
  * combination returns NULL without the LogMessageInternal call. */
 
 extern char* lpObjektePROT;
-extern int gm_QueryFilterMaxId;
-extern unsigned int gm_QueryFilterOwner;
-extern unsigned short gm_QueryFilterType;
+extern int gm_ObjectQueryIdFilter;
+extern unsigned int gm_ObjectQueryOwnerFilter;
+extern unsigned short gm_ObjectQueryTypeFilter;
 extern unsigned char gm_QueryFilterState;
 extern unsigned char gm_QueryFilterFlag3;
 extern unsigned char gm_QueryFilterFlag1;
@@ -30,9 +30,9 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 		return (unsigned short*) 0;
 	}
 
-	gm_QueryFilterMaxId = 0x7fff;
-	gm_QueryFilterOwner = 0xffffffff;
-	gm_QueryFilterType = 0xffff;
+	gm_ObjectQueryIdFilter = 0x7fff;
+	gm_ObjectQueryOwnerFilter = 0xffffffff;
+	gm_ObjectQueryTypeFilter = 0xffff;
 	gm_QueryFilterState = 0xff;
 	gm_QueryFilterFlag3 = 0;
 
@@ -53,16 +53,16 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 			switch (*(unsigned char*) arg_ptr) {
 			case 0:
 				arg_ptr++;
-				gm_QueryFilterMaxId = *(unsigned short*) arg_ptr;
+				gm_ObjectQueryIdFilter = *(unsigned short*) arg_ptr;
 				break;
 			case 1:
-				gm_QueryFilterOwner = *(arg_ptr + 1);
+				gm_ObjectQueryOwnerFilter = *(arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 2:
 				break;
 			case 3:
-				gm_QueryFilterType = *(short*) (arg_ptr + 1);
+				gm_ObjectQueryTypeFilter = *(short*) (arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 4:

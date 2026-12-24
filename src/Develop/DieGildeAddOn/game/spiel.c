@@ -906,7 +906,7 @@ int gm_Open(char* map_id)
 		header_tail[-2] = 1000;
 		header_tail[-1] = city_seed_word;
 		first_slot[-1] = 1000;
-		memcpy((void*) first_slot, (void*) &gm_MarketDefaults, 0x2a80);
+		memcpy((void*) first_slot, (void*) &gm_ProducerInitDataTable, 0x2a80);
 #else
 		unsigned int* first_slot;
 		unsigned int* header_tail;
@@ -917,7 +917,7 @@ int gm_Open(char* map_id)
 		header_tail[-2] = 1000;
 		header_tail[-1] = city_seed_word;
 		first_slot[-1] = 1000;
-		memcpy((void*) first_slot, (void*) &gm_MarketDefaults, 0x2a80);
+		memcpy((void*) first_slot, (void*) &gm_ProducerInitDataTable, 0x2a80);
 #endif
 		city_seed = city_seed + 0xbd;
 		market_seed = market_seed + 0xaa4;
@@ -1427,7 +1427,7 @@ int gm_GetSlotBase(int season, int slot)
 	return (int) (*(int*) ((char*) &gm_MarketSlots - 0x10 + season * 0x2a90) * *(float*) (cell + 8) * 0.0005);
 }
 
-/* Client-only (TL 0x5016f0, discarded): refreshes season's 0x55 slots from gm_MarketDefaults (fields
+/* Client-only (TL 0x5016f0, discarded): refreshes season's 0x55 slots from gm_ProducerInitDataTable (fields
  * +0xc and +0x30), their base (gm_GetSlotBase, or gm_GetSlotProduction for kinds 0x17 and 0x25) and
  * their production value. */
 void gm_RefreshSeasonSlots(int season)
@@ -1441,8 +1441,8 @@ void gm_RefreshSeasonSlots(int season)
 	for (slot = 0; slot < 0x55; slot++) {
 		cell = (char*) &gm_MarketSlots + season * 0x2a90 + slot * 0x80;
 		def = g_item_def_table + *(unsigned short*) cell * 0x40 + *(unsigned short*) cell;
-		*(int*) (cell + 0xc) = *(int*) ((char*) &gm_MarketDefaults + 0xc + slot * 0x80);
-		*(int*) (cell + 0x30) = *(int*) ((char*) &gm_MarketDefaults + 0x30 + slot * 0x80);
+		*(int*) (cell + 0xc) = *(int*) ((char*) &gm_ProducerInitDataTable + 0xc + slot * 0x80);
+		*(int*) (cell + 0x30) = *(int*) ((char*) &gm_ProducerInitDataTable + 0x30 + slot * 0x80);
 		if (*def == 0x17 || *def == 0x25) {
 			*(int*) (cell + 0x34) = gm_GetSlotProduction(season, slot);
 		}
@@ -2154,7 +2154,7 @@ char* d3_CreateSceneModelObject(char*, float*, float*, char*);
 	((D3_OBJECT*) d3_CreateSceneModelObject((char*) (parent), pos, rot, name))
 #define OBJ_BIND_SCENE ((void (*)(char*, unsigned char*, int)) d3_BindEntitySceneObject)
 #else
-#define OBJ_NEXT_ID gm_NextObjectId
+#define OBJ_NEXT_ID gm_NextEntityId
 #define OBJ_ENTITY_ID_FIELD g_entity_id_field
 #define OBJ_FIND_SCENE d3_FindSceneObject
 #define OBJ_CREATE_MODEL d3_CreateSceneModelObject
@@ -3137,13 +3137,13 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		 * `lea r,[ebp-0x410]`, the counter loads) lands on the reference's.
 		 * The `geb + 1` store keeps the literal: the symbol there swaps the
 		 * base/index operands of the 0x600 table fill. */
-		nid = gm_NextObjectId;
+		nid = gm_NextEntityId;
 		s.record = rec;
 		sprintf(s.msg, "----->GebID= %i GebProt= %i", nid, s.type_id);
 	}
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x10d8, s.msg, 8);
-	*(int*) (geb + 1) = gm_NextObjectId;
-	gm_NextObjectId = gm_NextObjectId + 1;
+	*(int*) (geb + 1) = gm_NextEntityId;
+	gm_NextEntityId = gm_NextEntityId + 1;
 	*(unsigned short*) (geb + 0x25) = (unsigned short) owner;
 	*(unsigned short*) (geb + 0x27) = (unsigned short) owner;
 	*(int*) (geb + 0x3d) = 0x64;
@@ -3939,7 +3939,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 
 		sub = (char*) gm_AllocObjekt(*(int*) (obj + 2), 0xff, 1);
 		alloc_count = 0;
-		prod = (char*) &gm_MarketDefaults;
+		prod = (char*) &gm_ProducerInitDataTable;
 		slot += 4;
 		/* Signed bound: the reference ends the walk with `jl`, so the
 		 * limit compare must be on int, not on the pointer (which would
@@ -3964,7 +3964,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 			}
 			prod += 0x80;
 			slot += 0x80;
-		} while ((int) prod < (int) ((char*) &gm_MarketDefaults + 0x2a80));
+		} while ((int) prod < (int) ((char*) &gm_ProducerInitDataTable + 0x2a80));
 	}
 
 	return obj;
@@ -5937,10 +5937,10 @@ unsigned short gm_AllocSpieler(
 	slot[0x216] = 0;
 	slot[0x217] = 0;
 	slot[ENTITY_METHOD_ELIGIBILITY_OFFSET] = 1;
-	sprintf(work, "----->SpID= %i playermode= %i", gm_NextObjectId, type);
+	sprintf(work, "----->SpID= %i playermode= %i", gm_NextEntityId, type);
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x2637, work, 8);
-	*(int*) (slot + 4) = gm_NextObjectId;
-	gm_NextObjectId++;
+	*(int*) (slot + 4) = gm_NextEntityId;
+	gm_NextEntityId++;
 #if defined(REBREW_SERVERDE)
 	*(int*) (slot + 0x1e4) = 0x3f800000; /* 1.0f */
 	slot[8] = 0x64;
@@ -6453,7 +6453,7 @@ draw_tail:
 	if (idx == 0xffff) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x286c, "gm_AllocSpieler: bug", 1);
 	}
-	sprintf(work, "----->PlayerID= %i PlayerName= %s", gm_NextObjectId, slot + 0x30);
+	sprintf(work, "----->PlayerID= %i PlayerName= %s", gm_NextEntityId, slot + 0x30);
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x2888, work, 8);
 	return idx;
 }

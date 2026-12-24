@@ -9,7 +9,7 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern int gm_RandomSearchSteps[];
+extern int ai_SlotSearchStepTable[];
 extern char* cm_PacketDeltaBase;
 extern char str_empty[];
 typedef struct BuildingRow557460 {
@@ -214,7 +214,7 @@ void he_RunDunkleEcke(char* dlg)
 				found[1] = -1;
 				found[2] = -1;
 				idx = (unsigned short) gm_RandomMod(0x200);
-				step = gm_RandomSearchSteps[gm_RandomMod(8) & 0xffff];
+				step = ai_SlotSearchStepTable[gm_RandomMod(8) & 0xffff];
 				tries = 0x200;
 				i = 0;
 				do {
@@ -314,7 +314,7 @@ void he_RunDunkleEcke(char* dlg)
 				found[1] = -1;
 				found[2] = -1;
 				idx = (unsigned short) gm_RandomMod(0x200);
-				step = gm_RandomSearchSteps[gm_RandomMod(8) & 0xffff];
+				step = ai_SlotSearchStepTable[gm_RandomMod(8) & 0xffff];
 				tries = 0x200;
 				i = 0;
 				do {

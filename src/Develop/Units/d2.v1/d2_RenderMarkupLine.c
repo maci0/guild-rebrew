@@ -258,7 +258,8 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 				tex = MARKUP_FONT_BANK;
 				special = 0;
 #else
-				tex = (char*) d2_GetResourceData(d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFont) * 2);
+				tex =
+					(char*) d2_GetResourceData(d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFontId) * 2);
 				special = 0;
 #endif
 				break;
@@ -267,7 +268,8 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 				tex = MARKUP_FONT_BANK;
 				special = 0;
 #else
-				tex = (char*) d2_GetResourceData(d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFont) * 2);
+				tex =
+					(char*) d2_GetResourceData(d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFontId) * 2);
 				special = 1;
 #endif
 				break;

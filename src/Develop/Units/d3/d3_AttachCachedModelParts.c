@@ -25,7 +25,6 @@ void d3_AddObjectDrawData(char* o);
 void d3_AttachModelPart();
 
 #ifdef REBREW_GOLD
-#define d3_LODMode d3_ModelDetailMode
 #endif
 
 /* ADDRESS: GOLDTL 0x00449f90 */
@@ -59,7 +58,7 @@ void d3_AttachCachedModelParts(char* o, void* part, char* name)
 	if (d3_FormatModelVariantName(name, 0, -1, buf, 0) && d3_FindCachedModel(buf) != 0) {
 		d3_AttachModelPart(o, &(*(D3_MODEL_MESH**) (o + 0x1ec))->extra, buf);
 	}
-	if ((d3_LODMode & 0x7f) == 1) {
+	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		n = 1;
 		for (i = 1; i < 3; i++) {
 			if (n >= 3) {

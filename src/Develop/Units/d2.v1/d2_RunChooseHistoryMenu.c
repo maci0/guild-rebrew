@@ -3,7 +3,6 @@ extern char d2_MenuPlayerSetup[];
 extern char d2_PlayerProfession;
 extern char* txt_TextEntries[];
 extern int d2_DialogCloseRequested;
-extern int d2_HistoryMenuSelection;
 extern int d2_HistoryMessageBoxForm;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 

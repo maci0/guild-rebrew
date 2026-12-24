@@ -46,7 +46,7 @@ unsigned int gm_FindSimilarEntities(
 	unsigned char t;
 	unsigned char job;
 
-	step = gm_RandomSearchSteps[gm_RandomMod(0x10)];
+	step = ai_SlotSearchStepTable[gm_RandomMod(0x10)];
 	ranged = 0;
 	memset(&q, 0, sizeof(q));
 	memset(q.name, 0xff, sizeof(q.name));

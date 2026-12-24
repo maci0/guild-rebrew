@@ -8,7 +8,7 @@
 
 #include "Develop/Units/d3/d3_building_anim_slot.h"
 /* clang-format on */
-extern int ch_AttachAniFrameValue;
+extern int ch_AttachFrameValue;
 #if !defined(REBREW_GOLD)
 int d3_GetContextIndex(int object);
 #endif
@@ -17,7 +17,6 @@ int d3_GetContextIndex(int object);
 /* Gold4045f9 calls the scene-context helper;40460e loads this frame. */
 int d3_GetContextIndex(char*);
 #define d3_GetContextIndex(object) d3_GetContextIndex((char*) (object))
-#define ch_AttachAniFrameValue ch_AttachFrameValue
 #endif
 
 /* ADDRESS: GOLDTL 0x00404dc0 */
@@ -64,7 +63,7 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 #if defined(REBREW_GOLDDETL)
 			int frame = ch_AttachFrameValue;
 #else
-			int frame = ch_AttachAniFrameValue;
+			int frame = ch_AttachFrameValue;
 #endif
 			((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = frame;
 		}

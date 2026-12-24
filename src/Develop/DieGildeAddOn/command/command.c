@@ -7,7 +7,7 @@
 #include "client_packet_queue.h"
 #endif
 extern const float g_const_0_0;
-extern int gm_NextObjectId;
+extern int gm_NextEntityId;
 extern int cut_ServerNextCutsceneId;
 
 unsigned short* gm_QueryEntities(int, int, int, ...);
@@ -3491,7 +3491,7 @@ int cm_ExAllocRaum(int cmd, char* result)
 	int resolved_entity_id;
 	int i;
 
-	*(int*) (cmd + 0x10) = gm_NextObjectId;
+	*(int*) (cmd + 0x10) = gm_NextEntityId;
 	if (*(int*) (cmd + 0x16) == -1) {
 		i = 0xffff;
 	}
@@ -3546,7 +3546,7 @@ int cm_ExAllocSpieler(int cmd, char* result)
 	int resolved_entity_id;
 	char* entity_ptr;
 
-	*(int*) (cmd + 0x10) = gm_NextObjectId;
+	*(int*) (cmd + 0x10) = gm_NextEntityId;
 	seed = rand();
 	*(int*) (cmd + 0x26) = seed;
 	srv_SeedRandom(seed);
@@ -3612,7 +3612,7 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	{
 		char* c = (char*) cmd;
 		unsigned int kind;
-		*(int*) (c + 0x10) = gm_NextObjectId;
+		*(int*) (c + 0x10) = gm_NextEntityId;
 		*(int*) (c + 0x45) = rand();
 		srv_SeedRandom(*(int*) (c + 0x22));
 		if (result) {
@@ -3794,7 +3794,7 @@ int cm_ExMoveCredits(int cmd, char* result)
 	void* entity_ptr;
 	int field_result;
 
-	*(int*) (cmd + 0x18) = gm_NextObjectId;
+	*(int*) (cmd + 0x18) = gm_NextEntityId;
 
 	if (*(int*) (cmd + 0x14) != -1) {
 		entity_ptr = (void*) cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
@@ -3835,7 +3835,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 {
 	int field_result;
 
-	*(int*) (cmd + 0x18) = gm_NextObjectId;
+	*(int*) (cmd + 0x18) = gm_NextEntityId;
 	if (*(int*) (cmd + 0x14) != -1) {
 		field_result = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = field_result;
@@ -3947,7 +3947,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	char obj_category;
 
 	source_owner_entity = (short*) 0;
-	*(int*) (cmd + 0x1a) = gm_NextObjectId;
+	*(int*) (cmd + 0x1a) = gm_NextEntityId;
 	dest_owner_entity = (short*) 0;
 	resolved_dynamic = (short*) 0;
 	dest_game_object = (ushort*) 0;
@@ -4742,7 +4742,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	char* recipe_shift;
 	uint recipe_idx;
 
-	*(int*) (msg + 0x1a) = gm_NextObjectId;
+	*(int*) (msg + 0x1a) = gm_NextEntityId;
 	quantity = cm_ResolveSpecialEntityId((char*) msg, *(int*) (msg + 0x10));
 	*(int*) (msg + 0x10) = quantity;
 	quantity = gm_ResolveEntityById((void**) 0, (void**) &lager, (void**) 0, quantity);
@@ -5053,7 +5053,7 @@ int cm_ExAllocObjekt(int cmd, char* result)
 	char* entity;
 	unsigned int slot_idx;
 
-	*(int*) (cmd + 0x35) = gm_NextObjectId;
+	*(int*) (cmd + 0x35) = gm_NextEntityId;
 	resolved_entity_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = resolved_entity_id;
 	game_obj = gm_AllocObjekt(resolved_entity_id, (unsigned int) *(unsigned short*) (cmd + 0x14), 1);
@@ -6597,7 +6597,7 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 	char* dst;
 	uint f;
 
-	*(int*) (cmd + 0x10) = gm_NextObjectId;
+	*(int*) (cmd + 0x10) = gm_NextEntityId;
 	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
 	*(int*) (cmd + 0x14) = field;
 	obj = gm_AllocObjekt(field, 0x1b5, 1);
@@ -6833,7 +6833,7 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
 	uint type_id;
 	char* entry;
 
-	*(int*) (cmd + 0x14) = gm_NextObjectId;
+	*(int*) (cmd + 0x14) = gm_NextEntityId;
 	building = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x10));
 	if (building == (ushort*) 0) {
 		LogMessageInternal(
@@ -6980,7 +6980,7 @@ int cm_ExEmployWorker(int cmd, char* result)
 	char worker_role_id;
 
 	workplace_entity = (ushort*) 0;
-	*(int*) (cmd + 0x1f) = gm_NextObjectId;
+	*(int*) (cmd + 0x1f) = gm_NextEntityId;
 	random_seed = rand();
 	*(int*) (cmd + 0x23) = random_seed;
 	srv_SeedRandom(random_seed);
@@ -7124,7 +7124,7 @@ int cm_ExAllocCharacter(int cmd, char* result)
 	unsigned int entity;
 	unsigned int idx;
 
-	*(int*) (cmd + 0x10) = gm_NextObjectId;
+	*(int*) (cmd + 0x10) = gm_NextEntityId;
 	*(int*) (cmd + 0x22) = rand();
 	if (result) {
 		result[0] = 2;
@@ -7268,7 +7268,7 @@ int cm_ExCreateGeb(int cmd, char* result)
 		return 1;
 	}
 
-	*(int*) (cmd + 0x14) = gm_NextObjectId;
+	*(int*) (cmd + 0x14) = gm_NextEntityId;
 	building = gm_AllocGebaeude(*(unsigned char*) (cmd + 0x18), *owner_record);
 	if (building == (char*) 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x539e, "cm_ExCreateGeb(): failed", 1);
@@ -7298,9 +7298,8 @@ void ReportMessage(const char* msg);
 void d3_CreateEntityFlagPennant(void* p);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern int g_60bd6c;
+extern int cm_LastBuildingId;
 extern char g_75dca0[];
-extern int g_68a9d4;
 extern char g_7e1ae0[];
 
 /* ADDRESS: GOLDTL 0x004cc820 */
@@ -7310,13 +7309,10 @@ extern char g_7e1ae0[];
 int cm_ExCreateGeb(char* request, char* out)
 {
 #if defined(REBREW_GOLDDETL)
-#define CREATE_GEB_ID_SLOT (*(int*) cm_LastBuildingId)
 #define CREATE_GEB_DATA_ROOT ((int) d3_GroupsPath)
 #elif defined(REBREW_GOLD)
-#define CREATE_GEB_ID_SLOT g_60bd6c
 #define CREATE_GEB_DATA_ROOT g_75dca0
 #else
-#define CREATE_GEB_ID_SLOT g_68a9d4
 #define CREATE_GEB_DATA_ROOT g_7e1ae0
 #endif
 	char name[260];
@@ -7348,7 +7344,7 @@ int cm_ExCreateGeb(char* request, char* out)
 	if (geb == 0) {
 		return 1;
 	}
-	CREATE_GEB_ID_SLOT = *(int*) (geb + 1);
+	cm_LastBuildingId = *(int*) (geb + 1);
 	kind = *geb;
 #if defined(REBREW_GOLD)
 	strcpy(name, "gb_");
@@ -7428,7 +7424,6 @@ done:
 		*(void**) (out + 6) = geb;
 	}
 	return 0;
-#undef CREATE_GEB_ID_SLOT
 #undef CREATE_GEB_DATA_ROOT
 }
 
@@ -7934,7 +7929,7 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 
 	(void) result;
 
-	*(int*) (cmd + 0x10) = gm_NextObjectId;
+	*(int*) (cmd + 0x10) = gm_NextEntityId;
 	attacker = gm_SearchTable67(*(int*) (cmd + 0x26));
 	if (attacker == 0) {
 		return 1;
@@ -7994,7 +7989,7 @@ int cm_DispatchProduction(int cmd, char* result)
 
 	(void) result;
 
-	*(int*) (cmd + 0x27) = gm_NextObjectId;
+	*(int*) (cmd + 0x27) = gm_NextEntityId;
 	rc = rand();
 	*(int*) (cmd + 0x2b) = rc;
 	data_ptr = (uint32_t*) (cmd + 0x10);
@@ -8048,7 +8043,7 @@ int cm_ExAllocGraveyardWorker(int cmd, char* result)
 
 	(void) result;
 
-	*(int*) (cmd + 0x14) = gm_NextObjectId;
+	*(int*) (cmd + 0x14) = gm_NextEntityId;
 	val = rand();
 	*(int*) (cmd + 0x10) = val;
 	srv_SeedRandom(val);
@@ -8101,7 +8096,7 @@ int cm_ExAllocAlchemist(int cmd, char* result)
 
 	(void) result;
 
-	*(int*) (cmd + 0x14) = gm_NextObjectId;
+	*(int*) (cmd + 0x14) = gm_NextEntityId;
 	val = rand();
 	*(int*) (cmd + 0x10) = val;
 	srv_SeedRandom(val);

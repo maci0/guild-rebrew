@@ -3,8 +3,8 @@ int d2_GetResourceData(int index);
 
 extern char* d2_FileObjTable;
 extern char* d2_CurrentFontBank;
-extern int g_5fe718;
-extern int g_5fe73c;
+extern int d2_CurrentFont;
+extern int d2_DefaultFontId;
 extern int d2_DefaultFontSpaceWidth;
 extern int d2_DefaultFontSpacing;
 extern int g_f8f084;
@@ -20,9 +20,9 @@ int d2_SelectFont(int index)
 	}
 
 	rec = d2_GetResourceData(index);
-	slot = g_5fe73c;
+	slot = d2_DefaultFontId;
 	d2_CurrentFontBank = (char*) rec;
-	g_5fe718 = index;
+	d2_CurrentFont = index;
 	g_f8f084 = (unsigned short) *(unsigned short*) ((char*) rec + 0x2e);
 
 	if (index != slot) {
@@ -69,12 +69,12 @@ char* d2_SelectFont(int idx)
 	d2_CurrentFontBank = d2_GetResourceData(idx);
 	d2_CurrentFont = idx;
 	d2_FontHeight = *(unsigned short*) (d2_CurrentFontBank + 8);
-	if (idx == d2_DefaultFont) {
+	if (idx == d2_DefaultFontId) {
 		d2_DefaultFontSpaceWidth = 8;
 	}
 	else {
 		d2_DefaultFontSpaceWidth = 4;
-		if (idx == d2_DefaultFont + 2) {
+		if (idx == d2_DefaultFontId + 2) {
 			d2_DefaultFontSpaceWidth = 8;
 		}
 	}

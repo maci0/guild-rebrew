@@ -22,7 +22,7 @@
 #else
 #define MARKUP_BLUE {0x60, 0x60, 0xdc}
 #define MARKUP_FONT_HEIGHT(bank) (*(unsigned short*) ((bank) + 8))
-#define MARKUP_DEFAULT_FONT d2_DefaultFont
+#define MARKUP_DEFAULT_FONT d2_DefaultFontId
 #define MARKUP_SPECIAL_ICON 2
 #define MARKUP_EQUALIZE_BUTTONS d2_NormalizeWindowButtonWidths
 #define MARKUP_ADD_TEXT d2_AddWindowText
@@ -658,7 +658,7 @@ void d2_RenderMarkupText(int surface, int window)
 				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
 #else
 				MARKUP_TOKENS[d2_MarkupRunCount].width =
-					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFont) * 2].breite;
+					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFontId) * 2].breite;
 #endif
 				d2_MarkupRunCount++;
 				pos++;
@@ -669,7 +669,7 @@ void d2_RenderMarkupText(int surface, int window)
 				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
 #else
 				MARKUP_TOKENS[d2_MarkupRunCount].width =
-					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFont) * 2].breite;
+					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFontId) * 2].breite;
 #endif
 				d2_MarkupRunCount++;
 				pos++;

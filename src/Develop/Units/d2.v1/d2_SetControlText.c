@@ -76,7 +76,7 @@ void d2_SetControlText(int idx, char* text)
 		c = *(int*) &((D2_CONTROL_TL*) e)->data;
 		p0 = d2_GetBankEntry(c, 0);
 		p1 = d2_GetBankEntry(c, 1);
-		w = d2_MeasureTextWidth(text, d2_DefaultFont) + p1->f_2.u16 + p0->f_2.u16 + 4;
+		w = d2_MeasureTextWidth(text, d2_DefaultFontId) + p1->f_2.u16 + p0->f_2.u16 + 4;
 		strncpy((char*) e + 0x8c, text, 0x3f);
 		((D2_CONTROL_TL*) d2_Controls)[idx].width = w;
 		return;

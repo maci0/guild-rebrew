@@ -14,7 +14,7 @@ extern int d2_SliderCaptureY;
 extern short d2_ViewportWidth;
 extern short g_f8a674;
 extern short g_f8a676;
-extern int g_5fe718;
+extern int d2_CurrentFont;
 #endif
 
 /* clang-format on */
@@ -358,7 +358,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			}
 			sprintf(num, "%i", min);
 			n = (d2_FontHeight - cap->f_a.u16) / 2 - 1;
-			d2_DrawDefaultFontText(e->x - d2_MeasureTextWidth(num, g_5fe718) - 4, e->y - n, surface, num, 0);
+			d2_DrawDefaultFontText(e->x - d2_MeasureTextWidth(num, d2_CurrentFont) - 4, e->y - n, surface, num, 0);
 			d2_AddDirtyRect(e->x - 0x16, e->y + n, d2_LastTextWidth, d2_LastTextHeight);
 			sprintf(num, "%i", max);
 			d2_DrawDefaultFontText(e->x + e->width + 4, e->y - n, surface, num, 0);
@@ -512,12 +512,11 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	}
 
 	e->f_64 = 0;
-#undef SURF
 }
 #else
 extern float flt_0_0;         /* 0x006628a8 */
 extern int d2_CurrentFont;    /* 0x0067d378 */
-extern int d2_DefaultFont;    /* 0x0067d398 */
+extern int d2_DefaultFontId;  /* 0x0067d398 */
 extern int d2_SharedTempX;    /* 0x0102d020 */
 extern int d2_SharedTempY;    /* 0x0102d024 */
 extern int d2_SliderCaptureX; /* 0x0102d028 */
@@ -557,7 +556,6 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 #if defined(REBREW_GOLDDETL)
 /* German operands paired with the native TL body; raw ones have no GOLDDETL
  * owner yet. */
-#define d2_DefaultFont d2_DefaultFontId
 #endif
 #define SURF ((int*) surface)
 	typedef struct {
@@ -863,7 +861,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					d2_SelectFont(e->font);
 				}
 				else {
-					d2_SelectFont(d2_DefaultFont + 1);
+					d2_SelectFont(d2_DefaultFontId + 1);
 				}
 				d2_DrawWordWrappedText(
 					e->x + (cap->w - knob->w / 2 + pos),
@@ -880,7 +878,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					d2_SelectFont(e->font);
 				}
 				else {
-					d2_SelectFont(d2_DefaultFont + 1);
+					d2_SelectFont(d2_DefaultFontId + 1);
 				}
 				tx = e->x + (cap->w - knob->w / 2 + pos);
 				ty = e->y + knob->h / 2 - d2_FontHeight / 2 + 2;
@@ -907,7 +905,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				d2_SelectFont(FLD(e->parent, 0x28c));
 			}
 			else {
-				d2_SelectFont(d2_DefaultFont + 1);
+				d2_SelectFont(d2_DefaultFontId + 1);
 			}
 			if (e->value_074) {
 				itoa(value, num, 10);
@@ -930,13 +928,13 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				d2_SelectFont(e->font);
 			}
 			else {
-				d2_SelectFont(d2_DefaultFont + 1);
+				d2_SelectFont(d2_DefaultFontId + 1);
 			}
 			tx = e->x;
 			ty = e->y - 0xd;
 			width = e->width;
 			if (flags & 0x80) {
-				width = d2_MeasureTextWidth(text, d2_DefaultFont);
+				width = d2_MeasureTextWidth(text, d2_DefaultFontId);
 				tx = e->x - width - 0x18;
 				ty = e->y;
 				align = 0x10;
@@ -991,11 +989,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	}
 
 	e->value_074 = 0;
-#undef SURF
 #if defined(REBREW_GOLDDETL)
-#undef d2_Controls
-#undef d2_CurrentElementId
-#undef d2_DefaultFont
 #endif
 }
 #endif

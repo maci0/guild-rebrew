@@ -128,7 +128,7 @@ void d2_DrawElementTooltip(char* e)
 		else {
 			y -= 0x10;
 		}
-		d2_SelectFont(*(int*) (e + 0x1cc) != 0 ? *(int*) (e + 0x1cc) : d2_DefaultFont + 1);
+		d2_SelectFont(*(int*) (e + 0x1cc) != 0 ? *(int*) (e + 0x1cc) : d2_DefaultFontId + 1);
 		if (*(int*) (e + 0x1d0) & 0x20) {
 			d2_FlushQueuedQuads(0, 0, 0);
 			d2_DrawTexturedQuad(

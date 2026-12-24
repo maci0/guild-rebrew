@@ -26,7 +26,7 @@
 extern char* g_item_def_table;
 
 extern int gm_ActiveObjectCount;          /* 0x10035450, src/bss_layout/bss_head2.c */
-extern int gm_NextObjectId;               /* 0x10030b6c, spiel_data.c */
+extern int gm_NextEntityId;               /* 0x10030b6c, spiel_data.c */
 extern int gm_ItemAmountPerTradeUnit[16]; /* 0x10030eac, spiel_data.c */
 extern int gm_CurrentYear;                /* 0x10035880, src/bss_layout/bss_late.c */
 extern int gm_ActiveCharacterCount;       /* 0x10035434, src/bss_layout/bss_head2.c */
@@ -224,7 +224,7 @@ extern float flt_25_0;
 extern float flt_0_3;
 extern float flt_32_0;
 extern float flt_inv_42;
-extern float d2_UiScale;
+extern float d2_UiCenterScale;
 extern float d3_CameraMinHeight;
 extern float d3_CameraMaxHeight;
 extern float gm_CityPopulation;
@@ -274,20 +274,20 @@ extern int io_LeftButtonPressed;
 extern int io_RightButtonReleased;
 extern int io_RightButtonHeld;
 extern int io_MiddleButtonHeld;
-extern int gm_RandomSearchSteps[];
+extern int ai_SlotSearchStepTable[];
 extern int ai_SmallCellSearchSteps[];
 extern int gm_TargetPersonFilter;
 extern int ch_RenderSceneId;
 extern int ch_RenderSectorId;
-extern int d2_MouseRightBoundary;
-extern int d2_MouseBottomBoundary;
+extern int io_MouseRightBound;
+extern int io_MouseBottomBound;
 extern int CursorOsBypass;
 extern int str_gb_prefix;
-extern int d3_LODMode;
+extern int d2_HistoryMenuSelection;
 extern int d2_CurrentElementId;
 extern int d2_CurrentFont;
 extern int d2_DefaultFontSpaceWidth;
-extern int d2_DefaultFont;
+extern int d2_DefaultFontId;
 extern int sv_ActiveSceneDialogId;
 extern int d2_ClipRight;
 extern int d2_ClipBottom;
@@ -297,7 +297,7 @@ extern int hst_DueEventStartOffset;
 extern int hst_DueEventReadOffset;
 extern int cut_CombatActive;
 extern int cut_EventLoopFlags;
-extern int gm_NextEntityId;
+extern int gm_DynastySequenceCounter;
 extern int ls_FileVersion;
 extern int d3_CameraAnimDuration;
 extern int d2_HudFamilyTreeButtonId;
@@ -321,7 +321,7 @@ extern int d3_ViewportBottom_2;
 extern int ch_UpdateTime;
 extern int ch_LowPolyMode;
 extern int io_MouseLeftBound;
-extern int d2_MouseTopBoundary;
+extern int io_MouseTopBound;
 extern int d3_CameraAnimating;
 extern int sbs_BankCount;
 extern int MemUsed;
@@ -1347,7 +1347,7 @@ int ai_ScoreUseTrank(
 	int* firstResult,
 	int* secondResult
 );
-extern char ai_SlotSearchStepTable[];
+extern int ai_MeisterTradeAbortFlag;
 extern int ai_SmallPrimeSteps[];
 extern int ai_SysMessageRoundFlag;
 extern int ai_TickEnabled;
@@ -1576,13 +1576,13 @@ extern unsigned short io_KeyTranslateTable[];
 extern int io_LeftButtonDragLock;
 extern int io_MessageBoxClickPending;
 extern int io_MouseAcquireFlags;
-extern int io_MouseBottomBound;
-extern int io_MouseRightBound;
 extern int io_MouseSensitivityLevel;
-extern int io_MouseTopBound;
 extern short io_MouseWheelDelta;
 extern int io_MouseWheelDown;
 extern int io_MouseWheelUp;
+extern int io_PolledLeftButtonClicked;
+extern int io_PolledLeftButtonHeld;
+extern int io_PolledRightButtonHeld;
 extern char io_NetSyncMouseState0[];
 extern char io_NetSyncMouseState1[];
 extern char io_NetSyncMouseState2[];

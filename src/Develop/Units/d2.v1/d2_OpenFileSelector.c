@@ -16,7 +16,7 @@ extern char* d2_CurrentWindow;
 extern int g_14673a0;
 extern int io_LeftButtonPressed;
 extern int d2_DialogCloseRequested;
-extern int g_5fe710;
+extern int d2_CurrentElementId;
 extern int d2_DialogButtonAction;
 
 int d2_LoadForm(short x, short y, char* name);
@@ -99,7 +99,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 		}
 		if (io_LeftButtonPressed != 0) {
 			for (i = 0; i < count; i++) {
-				if (g_5fe710 == recs[i].id) {
+				if (d2_CurrentElementId == recs[i].id) {
 					if (flag) {
 						sprintf(out, "%s\\%s%s", a4, recs[i].name, a5);
 						d2_DialogCloseRequested = 1;
@@ -112,7 +112,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 				}
 			}
 		}
-		if (d2_DialogButtonAction != -1 && g_5fe710 == ok) {
+		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == ok) {
 			if (!flag) {
 				sprintf(out, "%s\\%s%s", a4, d2_GetControlValue(list), a5);
 			}

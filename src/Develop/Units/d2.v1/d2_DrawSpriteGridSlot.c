@@ -6,16 +6,16 @@ typedef struct {
 
 extern int g_6ed9d4;
 extern int g_6f045c;
-extern int g_5fed5c;
+extern int d2_ClipRight;
 extern int g_6f0458;
-extern int g_5fed60;
-extern int g_5feba8;
+extern int d2_ClipBottom;
+extern int d2_OverlayAnimSlotId;
 extern char* g_6ed9cc;
 extern unsigned char g_6ed9d0;
-extern int g_5fe73c;
-extern int g_5fe718;
+extern int d2_DefaultFontId;
+extern int d2_CurrentFont;
 extern DISPLAY_COUNTER d2_DisplayCounters[];
-extern int g_5fe750;
+extern int d2_MouseCursorResourceId;
 extern char* g_6ed918;
 extern int g_f8f084;
 extern unsigned char g_6ed98c;
@@ -61,25 +61,25 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	}
 	old_x = g_6f0458;
 	old_y = g_6f045c;
-	old_width = g_5fed5c;
-	old_height = g_5fed60;
+	old_width = d2_ClipRight;
+	old_height = d2_ClipBottom;
 	d2_SetClipRect(0, 0, *(int*) (obj + 4), *(int*) (obj + 8));
-	if (g_5feba8 == -1) {
+	if (d2_OverlayAnimSlotId == -1) {
 		d2_DrawSpriteFromSet(x, y, (int) obj, g_6ed9cc, g_6ed9d0);
 	}
 	else {
-		d2_AnimationSlots[g_5feba8].x = x;
-		d2_AnimationSlots[g_5feba8].y = y;
-		d2_DrawAnimSlotFrame(g_5feba8, (int) obj);
+		d2_AnimationSlots[d2_OverlayAnimSlotId].x = x;
+		d2_AnimationSlots[d2_OverlayAnimSlotId].y = y;
+		d2_DrawAnimSlotFrame(d2_OverlayAnimSlotId, (int) obj);
 	}
-	old_font = g_5fe718;
-	d2_SelectFont(g_5fe73c + 1);
+	old_font = d2_CurrentFont;
+	d2_SelectFont(d2_DefaultFontId + 1);
 	index = 0;
 	cur = (char*) d2_DisplayCounters;
 	for (;;) {
 		entry = (int*) cur;
 		if (*entry != -1) {
-			px = x + *(short*) (g_6ed918 + g_5fe750 * 84 + 80) + index % 3 * 26;
+			px = x + *(short*) (g_6ed918 + d2_MouseCursorResourceId * 84 + 80) + index % 3 * 26;
 			py = (g_f8f084 + 26) * (index / 3) + y;
 			resource = (char*) d2_GetResourceData(*entry);
 			if (d2_DrawOrMeasureSpriteFrame(px, py, obj, resource, g_6ed98c, -2, 0)) {

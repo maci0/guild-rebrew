@@ -23,7 +23,7 @@ int d2_FindResourceByName(char* name);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-extern short g_5fe73c;
+extern int d2_DefaultFontId;
 #endif
 
 /* ADDRESS: GOLDTL 0x00466cb0 */
@@ -97,7 +97,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	*(short*) ((char*) &d2_Controls[id] + 0x1e) = 0;
 	*(short*) ((char*) &d2_Controls[id] + 0x20) = d2_ViewportWidth;
 	*(int*) ((char*) &d2_Controls[id] + 0x0c) = (int) f;
-	*(short*) ((char*) &d2_Controls[id] + 0x74) = g_5fe73c;
+	*(short*) ((char*) &d2_Controls[id] + 0x74) = (short) d2_DefaultFontId;
 	f->ent = id;
 	return id;
 #else
@@ -163,7 +163,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	(*&((D2_CONTROL_TL*) d2_Controls)[id].clip_left) = 0;
 	(*&((D2_CONTROL_TL*) d2_Controls)[id].clip_right) = d2_ViewportWidth;
 	(*(int*) &((D2_CONTROL_TL*) d2_Controls)[id].data) = (int) f;
-	(*&((D2_CONTROL_TL*) d2_Controls)[id].font) = d2_DefaultFont;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].font) = d2_DefaultFontId;
 	f->ent = id;
 	return id;
 #endif

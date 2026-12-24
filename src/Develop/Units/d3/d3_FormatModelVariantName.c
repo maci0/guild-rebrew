@@ -3,6 +3,8 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+extern unsigned int d3_ModelDetailMode;
 /* clang-format on */
 
 int d3_AppendVfsAssetPath(char*, char*);
@@ -15,7 +17,7 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 	int i;
 
 	if (mode < 0) {
-		if ((*(unsigned char*) &d3_LODMode & 0x80) != 0) {
+		if ((*(unsigned char*) &d3_ModelDetailMode & 0x80) != 0) {
 			strcpy(key, baseName);
 			strcat(key, "_s");
 			if (altName != 0 && val != 0) {
@@ -27,7 +29,7 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 		return 0;
 	}
 	if (mode == 0) {
-		if ((d3_LODMode & 0x7f) == 2) {
+		if ((d3_ModelDetailMode & 0x7f) == 2) {
 			i = 2;
 			do {
 				if (i > 0) {
@@ -54,7 +56,7 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 		}
 	}
 	else {
-		if ((d3_LODMode & 0x7f) == 2) {
+		if ((d3_ModelDetailMode & 0x7f) == 2) {
 			i = 2 - mode;
 		}
 		else {

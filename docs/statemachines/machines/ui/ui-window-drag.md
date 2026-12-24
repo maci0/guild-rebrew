@@ -65,10 +65,10 @@ stateDiagram-v2
 | `offX` | output | int | 0 |  | Window field +0x268 (horizontal scroll offset). |
 | `offY` | output | int | 0 |  | Window field +0x258 (vertical scroll offset). |
 | `boundLeft` | output | int | 0 |  | io_MouseLeftBound (g_6b5c80). |
-| `boundRight` | output | int | 799 |  | io_MouseRightBound (g_6772bc). |
+| `boundRight` | output | int | 799 |  | io_MouseRightBound. |
 | `boundTop` | output | int | 0 |  | io_MouseTopBound (g_6b5c84). |
-| `boundBottom` | output | int | 599 |  | io_MouseBottomBound (g_6772c0). |
-| `osBypass` | output | bool | 1 |  | CursorOsBypass (g_6772c4). 0 during the drag, 1 after it. |
+| `boundBottom` | output | int | 599 |  | io_MouseBottomBound. |
+| `osBypass` | output | bool | 1 |  | CursorOsBypass. 0 during the drag, 1 after it. |
 | `ret` | output | bool | 0 |  | Return value. 1 when this call changed an offset. |
 
 ## Sources

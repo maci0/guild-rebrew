@@ -81,7 +81,7 @@ void d2_InsertControlAfterWindow(int slot, D2_TEXT_WINDOW* parent);
 #define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) d2_Windows)
 #define d2_TEXT_ENTRIES ((D2_TEXT_ENTRY*) d2_Controls)
 #define d2_TEXT_ERROR "Too many objects on window!"
-#define d2_TEXT_DEFAULT_FONT d2_DefaultFont
+#define d2_TEXT_DEFAULT_FONT d2_DefaultFontId
 #define d2_TEXT_TAG "d2:ShowTxt"
 #define d2_TEXT_ALLOCATE_INDEX d2_AllocateElement
 #define d2_TEXT_MEASURE d2_MeasureTextWidth

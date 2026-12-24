@@ -56,7 +56,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free | alloc | `!parent_found` | Free | Also when the parent id is -1 or lpObjektePROT is null. Servers log the reason. | `ret = 0` |  | `spiel.c:2225` |
 | 1 | Free | alloc | `!slot_free` | Free | Servers log 'Kein Platz mehr'. | `ret = 0` |  | `spiel.c:2251` |
-| 2 | Free | alloc |  | Type specific init | List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextObjectId, which is then incremented. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_ResolveEntityById` `gm_AllocateObjectSlot` | `spiel.c:2282` |
+| 2 | Free | alloc |  | Type specific init | List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_ResolveEntityById` `gm_AllocateObjectSlot` | `spiel.c:2282` |
 | 3 | Free | add | `parent_found && slot_free` | Linked | No entry of this type in the parent list: gm_AddObjekt falls through to gm_AllocObjekt. Type 0 is rejected. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `spiel.c:2532` |
 | 4 | Free | sub-no-kill | `parent_found && slot_free && req != 0` | Linked | A missing entry is created with amount 0 and then lowered, so the amount goes negative. | `amount = 0 - req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `spiel.c:2680` |
 | 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `spiel.c:2489` |

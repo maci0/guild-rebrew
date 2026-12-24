@@ -29,7 +29,7 @@ unsigned int gm_FindEntityCandidatesInRange(
 	float favor;
 	int hasFavorRange;
 
-	step = gm_RandomSearchSteps[gm_RandomMod(0x10) & 0xffff];
+	step = ai_SlotSearchStepTable[gm_RandomMod(0x10) & 0xffff];
 	idx = 0;
 	memset(query, 0, 0x50);
 	memset((char*) query + 0x1c, 0xff, 0x20);
@@ -109,7 +109,7 @@ unsigned int gm_FindEntityCandidatesInRange(
 	float favor;
 	int hasFavorRange;
 
-	step = gm_RandomSearchSteps[gm_RandomMod(0x10) & 0xffff];
+	step = ai_SlotSearchStepTable[gm_RandomMod(0x10) & 0xffff];
 	idx = 0;
 	memset(query, 0, 0x50);
 	memset((char*) query + 0x1c, 0xff, 0x20);

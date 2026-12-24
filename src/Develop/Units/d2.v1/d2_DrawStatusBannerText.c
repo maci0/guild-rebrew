@@ -23,11 +23,11 @@ void d2_DrawStatusBannerText(void)
 		d2_SelectFont(0x53);
 		if (main_LoopFlags & 0x8000) {
 			x = d2_CenterX - 0x12c;
-			y = (d2_UiScale * 505.0f);
+			y = (d2_UiCenterScale * 505.0f);
 		}
 		else {
 			x = d2_CenterX - 0x12c;
-			y = (d2_UiScale * 575.0f);
+			y = (d2_UiCenterScale * 575.0f);
 		}
 		d2_DrawWordWrappedText(x, y, 0x258, 0x18, d2_ScreenSurface, d2_StatusBannerText, 0x28);
 #ifdef REBREW_GOLD

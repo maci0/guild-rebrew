@@ -1,5 +1,5 @@
 extern int d2_ClipTop;
-extern int g_5fed60;
+extern int d2_ClipBottom;
 extern unsigned short* g_6f0460;
 
 /* ADDRESS: GOLD 0x0047b630 */
@@ -28,8 +28,8 @@ int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int
 		return 0;
 	}
 	divisor = factor & 0xff;
-	if (height / divisor + y > g_5fed60) {
-		limit = (g_5fed60 - y) * divisor;
+	if (height / divisor + y > d2_ClipBottom) {
+		limit = (d2_ClipBottom - y) * divisor;
 	}
 	else {
 		limit = height;

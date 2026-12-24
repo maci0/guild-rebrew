@@ -68,8 +68,8 @@ int d3_PanCameraFromInput(void)
 	pos = io_ActiveCursorX;
 	d3_CameraPanLastTick = gm_GameTicks;
 	step = 5.0 * f;
-	if ((io_ActiveCursorY == d2_MouseTopBoundary && pos < io_MouseLeftBound + 0x40) ||
-		(io_ActiveCursorY < d2_MouseTopBoundary + 0x40 && pos == io_MouseLeftBound)) {
+	if ((io_ActiveCursorY == io_MouseTopBound && pos < io_MouseLeftBound + 0x40) ||
+		(io_ActiveCursorY < io_MouseTopBound + 0x40 && pos == io_MouseLeftBound)) {
 		if (d3_CameraPanVelY == 0.0f) {
 			d3_CameraPanVelY = 10.0f;
 		}
@@ -85,8 +85,8 @@ int d3_PanCameraFromInput(void)
 		d2_CursorStateId = 5;
 		goto done;
 	}
-	if ((io_ActiveCursorY == d2_MouseTopBoundary && pos > d2_MouseRightBoundary - 0x40) ||
-		(io_ActiveCursorY < d2_MouseTopBoundary + 0x40 && pos == d2_MouseRightBoundary)) {
+	if ((io_ActiveCursorY == io_MouseTopBound && pos > io_MouseRightBound - 0x40) ||
+		(io_ActiveCursorY < io_MouseTopBound + 0x40 && pos == io_MouseRightBound)) {
 		if (d3_CameraPanVelY == 0.0f) {
 			d3_CameraPanVelY = 10.0f;
 		}
@@ -102,8 +102,8 @@ int d3_PanCameraFromInput(void)
 		d2_CursorStateId = 6;
 		goto done;
 	}
-	if ((io_ActiveCursorY == d2_MouseBottomBoundary && pos > d2_MouseRightBoundary - 0x40) ||
-		(io_ActiveCursorY > d2_MouseBottomBoundary - 0x40 && pos == d2_MouseRightBoundary)) {
+	if ((io_ActiveCursorY == io_MouseBottomBound && pos > io_MouseRightBound - 0x40) ||
+		(io_ActiveCursorY > io_MouseBottomBound - 0x40 && pos == io_MouseRightBound)) {
 		if (d3_CameraPanVelY == 0.0f) {
 			d3_CameraPanVelY = -10.0f;
 		}
@@ -119,8 +119,8 @@ int d3_PanCameraFromInput(void)
 		d2_CursorStateId = 8;
 		goto done;
 	}
-	if ((io_ActiveCursorY == d2_MouseBottomBoundary && pos < io_MouseLeftBound + 0x40) ||
-		(io_ActiveCursorY > d2_MouseBottomBoundary - 0x40 && pos == io_MouseLeftBound)) {
+	if ((io_ActiveCursorY == io_MouseBottomBound && pos < io_MouseLeftBound + 0x40) ||
+		(io_ActiveCursorY > io_MouseBottomBound - 0x40 && pos == io_MouseLeftBound)) {
 		if (d3_CameraPanVelY == 0.0f) {
 			d3_CameraPanVelY = -10.0f;
 		}
@@ -137,9 +137,9 @@ int d3_PanCameraFromInput(void)
 		goto done;
 	}
 	if (pos != io_MouseLeftBound && !io_LeftKeyDown) {
-		if (pos != d2_MouseRightBoundary && !io_RightKeyDown) {
-			if (io_ActiveCursorY != d2_MouseBottomBoundary && !io_DownKeyDown) {
-				if (io_ActiveCursorY == d2_MouseTopBoundary || io_UpKeyDown) {
+		if (pos != io_MouseRightBound && !io_RightKeyDown) {
+			if (io_ActiveCursorY != io_MouseBottomBound && !io_DownKeyDown) {
+				if (io_ActiveCursorY == io_MouseTopBound || io_UpKeyDown) {
 					if (d3_CameraPanVelY == 0.0f) {
 						d3_CameraPanVelY = 10.0f;
 					}

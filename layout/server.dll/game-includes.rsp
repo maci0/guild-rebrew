@@ -282,5 +282,5 @@
 /INCLUDE:_gv_GravePlotProgressDecayByType
 /INCLUDE:_gv_GraveOwnerShare
 /INCLUDE:_gm_InitialTraitRanges
-/INCLUDE:_gv_GraveWorkerEntryCapacityByType
+/INCLUDE:_gm_PowerOfTwoMasks
 /INCLUDE:_mark

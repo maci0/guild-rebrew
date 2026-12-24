@@ -124,6 +124,6 @@ stateDiagram-v2
 ## Notes
 
 - The server names for sub commands 0 and 1 (AssignProductionSlot, gv_HireProductionWorker) and the function name cm_DispatchProduction are inherited labels for the same slots.
-- Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_graveyard_war_commands.c:85-90). Server: writes gm_NextObjectId to +0x27 and rand() to +0x2b (command.c:8001-8003).
+- Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_graveyard_war_commands.c:85-90). Server: writes gm_NextEntityId to +0x27 and rand() to +0x2b (command.c:8001-8003).
 - cm_DispatchGraveyardCommand does not exist in GOLD (cm_graveyard_war_commands.c:70). GOLD slot 0x60 points at a function without an inventory name.
 - The graveyard callees themselves belong to another slice.

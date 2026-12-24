@@ -14,8 +14,8 @@ void d2_ClearSelectedControl(void)
 		(*(char**) &tp_d2_SelectedControl) = 0;
 		if (g_67d8e8 != -1) {
 			g_67d8e8 = -1;
-			d2_MouseBottomBoundary = d2_SavedMouseBottomBound;
-			d2_MouseTopBoundary = d2_SavedMouseTopBound;
+			io_MouseBottomBound = d2_SavedMouseBottomBound;
+			io_MouseTopBound = d2_SavedMouseTopBound;
 		}
 	}
 }

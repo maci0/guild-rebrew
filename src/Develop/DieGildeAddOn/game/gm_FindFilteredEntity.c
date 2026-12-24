@@ -44,7 +44,7 @@ unsigned int gm_FindFilteredEntity(
 	unsigned int len;
 	int flag;
 
-	step = gm_RandomSearchSteps[gm_RandomMod(0x10)];
+	step = ai_SlotSearchStepTable[gm_RandomMod(0x10)];
 	memset(&q, 0, sizeof(q));
 	flag = 0;
 	{

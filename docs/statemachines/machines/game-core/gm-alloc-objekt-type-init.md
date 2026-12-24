@@ -61,8 +61,8 @@ stateDiagram-v2
 | 0x12d | `0x12d` | normal | Object 0x12d: four empty selections (-1). What the object is cannot be told from this file. |  |
 | 0xb8 | `0xb8` | normal | Object 0xb8 starts with the value 6 in its first data byte. The meaning of the 6 is unknown here. |  |
 | 0x134..0x136 Karren (cart) | `0x134` | normal | Small, medium and large cart. | [Karren (cart) object setup](gm-alloc-karren-spawn.md) |
-| 0x15e, 0x160 | `0x15e` | normal | Objects 0x15e and 0x160 start with 15 in their second data field. Both are market products in gm_MarketDefaults, the meaning of the 15 is unknown here. |  |
-| 0x174, 0x176 | `0x174` | normal | Objects 0x174 and 0x176 start with 6 in their second data field. Both are market products in gm_MarketDefaults, the meaning of the 6 is unknown here. |  |
+| 0x15e, 0x160 | `0x15e` | normal | Objects 0x15e and 0x160 start with 15 in their second data field. Both are market products in gm_ProducerInitDataTable, the meaning of the 15 is unknown here. |  |
+| 0x174, 0x176 | `0x174` | normal | Objects 0x174 and 0x176 start with 6 in their second data field. Both are market products in gm_ProducerInitDataTable, the meaning of the 6 is unknown here. |  |
 | 0x24b, 0x256, 0x266 | `0x24b` | normal | Objects 0x24b, 0x256 and 0x266 have their first two data fields cleared explicitly. |  |
 | default |  | normal | All other objects keep zeroed type data. |  |
 | Kind fix-up |  | choice | A last rule that depends on the prototype kind, not the type id. |  |

@@ -9,9 +9,6 @@ extern int io_ClickOriginY;
 extern int io_LeftDoubleClickTick;
 extern int io_RightClickDownTick;
 extern int io_MiddleClickDownTick;
-extern int io_PolledLeftButtonClicked;
-extern int io_PolledLeftButtonHeld;
-extern int io_PolledRightButtonHeld;
 extern int g_6b7fb8;
 typedef struct {
 	int v[19];

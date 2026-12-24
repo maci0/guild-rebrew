@@ -1,10 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int io_PolledLeftButtonClicked;
-extern int io_PolledLeftButtonHeld;
 extern int io_PolledLeftButtonPressed;
-extern int io_PolledRightButtonHeld;
 extern int io_PolledRightButtonPressed;
 /* ADDRESS: GOLD 0x004115b0 */
 /* ADDRESS: GOLDTL 0x00412830 */

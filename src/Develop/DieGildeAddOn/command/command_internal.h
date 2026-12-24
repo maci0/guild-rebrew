@@ -57,7 +57,7 @@ extern void* gm_FindRecordById(int);
 
 /* CRT / thread */
 
-/* Common globals: gm_NextObjectId and gm_EntitySlotTable are declared in
+/* Common globals: gm_NextEntityId and gm_EntitySlotTable are declared in
  * game/game_data.h; g_slot_table remains the entity.h view of the same
  * 0x21c-stride table. */
 

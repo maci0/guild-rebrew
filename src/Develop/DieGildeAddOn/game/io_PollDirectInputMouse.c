@@ -25,7 +25,7 @@ extern INPUT_DEVICE* g_14ce8a0;
 extern void* g_14ce89c;
 extern int g_14ce8d0;
 extern int g_14ce8d8;
-extern int g_6772c4;
+extern int CursorOsBypass;
 extern int g_14ce920;
 extern short g_14ce922;
 extern short g_14ce8c0;
@@ -73,7 +73,7 @@ void io_PollDirectInputMouse(void)
 	}
 	dx = (short) (g_14ce920 + state.lX);
 	dy = (short) (g_14ce922 + state.lY);
-	g_6772c4 = 1;
+	CursorOsBypass = 1;
 	g_14ce8c0 = dx;
 	g_14cf900 = dx;
 	g_14ce8c2 = dy;

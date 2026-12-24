@@ -365,7 +365,7 @@ void d2_DrawField(int idx, int surf)
 					2
 				);
 			}
-			d2_SelectFont(d2_DefaultFont);
+			d2_SelectFont(d2_DefaultFontId);
 			d2_DrawWordWrappedText(
 				((D2_CONTROL_TL*) e)->x,
 				((D2_CONTROL_TL*) e)->y + 1,
@@ -402,7 +402,7 @@ void d2_DrawField(int idx, int surf)
 							  : ((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real) *
 						 100.0);
 					sprintf(buf3, "%i%%", width);
-					d2_SelectFont(d2_DefaultFont + 1);
+					d2_SelectFont(d2_DefaultFontId + 1);
 					d2_DrawWordWrappedText(
 						f->x,
 						((D2_CONTROL_TL*) e)->y + ((D2_CONTROL_TL*) e)->height - 0xf,

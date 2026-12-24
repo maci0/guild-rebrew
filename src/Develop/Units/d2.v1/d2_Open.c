@@ -412,7 +412,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 			d2_Show(i, 0);
 		}
 	}
-	d2_UiScale = (float) screenWidth * 0.00125f;
+	d2_UiCenterScale = (float) screenWidth * 0.00125f;
 	if (screenWidth == 0x320) {
 		d2_ResourceResolutionTier = 0;
 	}
@@ -473,7 +473,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	}
 	d2_WinIconsResourceId = d2_FindResourceByName("_WIN_ICONS");
 	d2_SliderInputResourceId = d2_FindResourceByName("_SLIDER_INPUT");
-	d2_DefaultFont = d2_FindResourceByName("_FONT");
+	d2_DefaultFontId = d2_FindResourceByName("_FONT");
 	d2_ButtonPulldownResourceId = d2_FindResourceByName("_BUTTON_PULLDOWN");
 	d2_WinBorderResourceId = d2_FindResourceByName("_WIN_BORDER");
 	d2_WinBorderPergaResourceId = d2_FindResourceByName("_WIN_BORDER_PERGA");

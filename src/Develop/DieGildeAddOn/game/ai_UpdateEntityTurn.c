@@ -14,8 +14,8 @@ typedef struct AI_TURN_PROTO {
 
 extern char* g_889f74;
 extern char* g_7e3f30;
-extern unsigned int g_5eed78;
-extern unsigned int g_5eed7c;
+extern unsigned int gm_ResidenceBuildingMaskLo;
+extern unsigned int gm_ResidenceBuildingMaskHi;
 extern char g_770b82[];
 extern char g_7d5f82[];
 extern int g_770ae4;
@@ -69,7 +69,8 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 				lo = 1 << *(unsigned char*) proto;
 			}
 			if (*(unsigned short*) ((char*) building + 0x27) == *(unsigned short*) ((char*) entity) &&
-				!(*(unsigned char*) ((char*) building + 0x5a) & 1) && ((g_5eed78 & lo) || (g_5eed7c & hi))) {
+				!(*(unsigned char*) ((char*) building + 0x5a) & 1) &&
+				((gm_ResidenceBuildingMaskLo & lo) || (gm_ResidenceBuildingMaskHi & hi))) {
 				found = 0;
 				candidate = g_770b82;
 				do {

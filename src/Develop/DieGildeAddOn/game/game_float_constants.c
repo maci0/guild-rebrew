@@ -35,7 +35,7 @@ const float gv_GraveOwnerShare[4] = {0.800000011920929f, 0.699999988079071f, 0.6
 
 __declspec(selectany) const float gv_GravePlotProgressDecayByType[4] = {15.0f, 12.5f, 10.0f, 7.5f};
 
-__declspec(selectany) const int gv_GraveWorkerEntryCapacityByType[4] = {1, 2, 4, 8};
+__declspec(selectany) const int gm_PowerOfTwoMasks[4] = {1, 2, 4, 8};
 
 __declspec(selectany) const int gv_FieldWorkerCapacity[4] = {0, 12, 20, 30};
 

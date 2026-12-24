@@ -19,13 +19,13 @@ int d2_ScrollMapViewport(char* w)
 	if (io_ActiveCursorX <= io_MouseLeftBound) {
 		x -= 10;
 	}
-	else if (io_ActiveCursorX >= d2_MouseRightBoundary) {
+	else if (io_ActiveCursorX >= io_MouseRightBound) {
 		x += 10;
 	}
-	if (io_ActiveCursorY <= d2_MouseTopBoundary) {
+	if (io_ActiveCursorY <= io_MouseTopBound) {
 		y -= 10;
 	}
-	else if (io_ActiveCursorY >= d2_MouseBottomBoundary) {
+	else if (io_ActiveCursorY >= io_MouseBottomBound) {
 		y += 10;
 	}
 	if (io_UpKeyDown != 0) {

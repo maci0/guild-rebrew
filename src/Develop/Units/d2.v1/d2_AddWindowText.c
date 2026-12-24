@@ -47,7 +47,7 @@ int d2_AddWindowText(int x, int y, char* text, int win)
 		(*&((D2_CONTROL_TL*) d2_Controls)[id].font) = (*(int*) &w->pad280[12]);
 	}
 	else {
-		(*&((D2_CONTROL_TL*) d2_Controls)[id].font) = d2_DefaultFont;
+		(*&((D2_CONTROL_TL*) d2_Controls)[id].font) = d2_DefaultFontId;
 	}
 	(*&((D2_CONTROL_TL*) d2_Controls)[id].kind) = 0x46;
 	(*&((D2_CONTROL_TL*) d2_Controls)[id].x) = w->left + x;

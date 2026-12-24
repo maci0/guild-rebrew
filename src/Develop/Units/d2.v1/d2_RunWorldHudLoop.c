@@ -80,10 +80,10 @@ void d2_RunWorldHudLoop(void)
 		d3_BuildFloorGeometry((int*) d3_CurrentFloor);
 		d3_FloorGeometryDirty = 0;
 	}
-	savedRight = d2_MouseRightBoundary;
-	savedBottom = d2_MouseBottomBoundary;
+	savedRight = io_MouseRightBound;
+	savedBottom = io_MouseBottomBound;
 	savedLeft = io_MouseLeftBound;
-	savedTop = d2_MouseTopBoundary;
+	savedTop = io_MouseTopBound;
 	d3snd_AmbientEnabled = 1;
 	gm_InWorldHud = 1;
 	if (gm_ClientModeFlags & 4) {
@@ -244,9 +244,9 @@ void d2_RunWorldHudLoop(void)
 #else
 	io_SetMouseCursorPos(d2_MouseX, d2_MouseY);
 #endif
-	d2_MouseRightBoundary = savedRight;
-	d2_MouseBottomBoundary = savedBottom;
+	io_MouseRightBound = savedRight;
+	io_MouseBottomBound = savedBottom;
 	io_MouseLeftBound = savedLeft;
-	d2_MouseTopBoundary = savedTop;
+	io_MouseTopBound = savedTop;
 	main_RunFrameLoop(0, 0x67fff);
 }

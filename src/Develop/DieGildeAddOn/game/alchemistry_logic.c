@@ -429,16 +429,16 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 		gm_ActiveCharacterCount = live;
 		*(int*) (slot + 0x170) = (int) dynamic;
 		*(int*) (slot + 0x16c) = (int) dynamic;
-		seq = gm_NextObjectId;
+		seq = gm_NextEntityId;
 		*(char*) (slot + 2) = 0;
 		*(int*) (slot + 4) = seq;
-		gm_NextObjectId = seq + 1;
+		gm_NextEntityId = seq + 1;
 #else
 		*(int*) (slot + 0x170) = (int) dynamic;
 		*(int*) (slot + 0x16c) = (int) dynamic;
 		gm_ActiveCharacterCount++;
 		*(unsigned short*) slot = (unsigned short) slot_index;
-		*(int*) (slot + 4) = gm_NextObjectId;
+		*(int*) (slot + 4) = gm_NextEntityId;
 		*(char*) (slot + 2) = 0;
 #endif
 	}
@@ -450,7 +450,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	*(char*) (slot + 0x217) = 0;
 	*(char*) (slot + ENTITY_METHOD_ELIGIBILITY_OFFSET) = (char) one;
 #if !defined(REBREW_SERVER)
-	gm_NextObjectId++;
+	gm_NextEntityId++;
 #endif
 	*(int*) (slot + 0x1e4) = 0x3f800000;
 	/* The +8 store goes before the cmd_payload read: that read may alias the
@@ -677,7 +677,7 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 	for (i = 0; i < 6; i++) {
 		if (*(int*) (tgt + 0xc + i * 8) == 0) {
 			query = gm_QueryEntities(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
-			*(int*) (obj + 0x14) = gm_NextObjectId;
+			*(int*) (obj + 0x14) = gm_NextEntityId;
 			*(int*) (tgt + 0xc + i * 8) = *(int*) (obj + 8);
 			*(int*) (tgt + 0x10 + i * 8) = *(int*) (obj + 0x10);
 			if (query != 0) {

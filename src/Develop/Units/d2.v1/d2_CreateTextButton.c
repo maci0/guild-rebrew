@@ -86,7 +86,7 @@ int d2_CreateTextButton(int x, int y, int resourceId, int text)
 	((D2_TEXT_BTN_ENT*) d2_Controls)[idx].i[0x34 / 4] = d2_ScreenHeight;
 	((D2_TEXT_BTN_ENT*) d2_Controls)[idx].i[0x28 / 4] = 0;
 	((D2_TEXT_BTN_ENT*) d2_Controls)[idx].i[0x2c / 4] = d2_ViewportWidth;
-	((D2_TEXT_BTN_ENT*) d2_Controls)[idx].i[0x84 / 4] = d2_DefaultFont;
+	((D2_TEXT_BTN_ENT*) d2_Controls)[idx].i[0x84 / 4] = d2_DefaultFontId;
 	((D2_TEXT_BTN_ENT*) d2_Controls)[idx].i[0xc / 4] = d2_GetResourceData(resourceId);
 	d2_SetControlText(idx, text);
 	d2_AddRefcount(resourceId);

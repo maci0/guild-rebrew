@@ -27,8 +27,6 @@ void d2_UpdateRadioGroup(int);
 char gm_GetRangeStatId(int, int);
 void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_win.h"
-
-extern int d2_NetLobbyForm;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_LobbyChatLineCount;

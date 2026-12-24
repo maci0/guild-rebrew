@@ -20,7 +20,6 @@ typedef struct {
 /* SIZE 0x2f4 */
 
 extern int* lb_LobbyPlayerList;
-extern int d2_NetLobbyForm;
 #include "Develop/Units/vfs/txt_text_ids.h"
 extern int d2_LobbyPlayerSlotButtons[];
 extern char* d2_LobbyLocalPlayerEntry;

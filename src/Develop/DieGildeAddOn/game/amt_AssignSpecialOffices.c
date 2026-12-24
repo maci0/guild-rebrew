@@ -31,7 +31,7 @@ typedef struct Msg4ad6a0 {
 } Msg4ad6a0;
 
 extern int amt_SelectedSpecialOfficeIdx;
-extern int g_664e10[];
+extern int gm_SpecialOfficeIds[];
 extern const int amt_SpecialOfficeFlagMasks[3];
 extern char gm_EntitySlotTable[];
 extern int gm_GameTime;
@@ -62,16 +62,12 @@ void amt_SendSpecialOfficeSlot(int slot);
  * scoring owner to the office and notifies the other guild masters. */
 #if defined(REBREW_GOLD)
 extern int g_6f0720;
-extern int g_5edb78[];
-extern int g_5edb9c[];
 extern unsigned char g_770b80[];
 extern int g_770ae0;
 extern int g_770ae4;
 extern int g_770ae8;
 extern short g_770aec;
 #define amt_SelectedSpecialOfficeIdx g_6f0720
-#define g_664e10 g_5edb78
-#define amt_SpecialOfficeFlagMasks g_5edb9c
 #define gm_EntitySlotTable ((char*) g_770b80)
 #define gm_GameTime g_770ae0
 #define gm_GameTimeHour g_770ae4
@@ -102,7 +98,7 @@ void amt_AssignSpecialOffices(void)
 	if ((unsigned int) amt_SelectedSpecialOfficeIdx >= 3) {
 		return;
 	}
-	id = g_664e10[amt_SelectedSpecialOfficeIdx];
+	id = gm_SpecialOfficeIds[amt_SelectedSpecialOfficeIdx];
 	mask = amt_SpecialOfficeFlagMasks[amt_SelectedSpecialOfficeIdx];
 	if (amt_FindOfficeSlotByType(id, info) == 0) {
 		return;

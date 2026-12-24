@@ -47,7 +47,7 @@ gm_InitialPietyMinimum
 cm_GameSpeedTickMs
 gv_GraveOwnerShare
 gv_GravePlotProgressDecayByType
-gv_GraveWorkerEntryCapacityByType
+gm_PowerOfTwoMasks
 gv_FieldWorkerCapacity
 gv_FieldEntryCapacity
 g_field_worker_count_wt0

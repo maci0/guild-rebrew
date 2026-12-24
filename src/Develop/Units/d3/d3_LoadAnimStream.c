@@ -5,7 +5,7 @@ extern char g_1052a40[];
 #include <string.h>
 /* clang-format on */
 
-extern char g_67ac98[];
+extern char d3_AnimationBaseDir[];
 extern char* g_1052ba4;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -21,7 +21,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	char buf[0x100];
 	char* o;
 
-	strcpy(buf, g_67ac98);
+	strcpy(buf, d3_AnimationBaseDir);
 	strcat(buf, name);
 	o = d3_FindAnimByName(a);
 	if (o != 0) {
@@ -46,7 +46,7 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	char buf[0x100];
 	char* o;
 
-	strcpy(buf, g_67ac98);
+	strcpy(buf, d3_AnimationBaseDir);
 	strcat(buf, name);
 	o = d3_FindAnimByName(a);
 	if (o != 0) {

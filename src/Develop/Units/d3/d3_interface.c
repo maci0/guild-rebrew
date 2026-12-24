@@ -64,7 +64,7 @@ extern int g_633b24;
 extern int g_6334a0;
 int g_5fb5c0 = 4;
 int g_5fb5c4 = 15;
-extern float g_5fcc74;
+extern float d3_SceneFogDistance;
 extern int g_633df8;
 extern int g_fc2de0;
 extern int g_fc2dc8;
@@ -230,7 +230,8 @@ char d3_SelectSceneContext(int index, char force)
 		d3_ActiveCamera = 0;
 		g_633b20 = I32(d3_Universes + index * 0x3e0 + 0xcc);
 		g_633b24 = I32(d3_Universes + index * 0x3e0 + 0xd0);
-		g_5fcc74 = d3_SceneAmbientColor.x * 0.3f + d3_SceneAmbientColor.y * 0.59f + d3_SceneAmbientColor.z * 0.11f;
+		d3_SceneFogDistance =
+			d3_SceneAmbientColor.x * 0.3f + d3_SceneAmbientColor.y * 0.59f + d3_SceneAmbientColor.z * 0.11f;
 		{
 			int copyBytes = 0x48;
 			char* copyPtr = d3_Universes + index * 0x3e0 + 0xe0;

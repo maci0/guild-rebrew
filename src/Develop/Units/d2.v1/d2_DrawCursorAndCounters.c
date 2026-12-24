@@ -90,7 +90,7 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 		d2_DrawAnimationSlot(d2_OverlayAnimSlotId, c);
 	}
 	old = d2_CurrentFont;
-	d2_SelectFont(d2_DefaultFont + 1);
+	d2_SelectFont(d2_DefaultFontId + 1);
 	k = 0;
 	for (i = 0; i < 6; i++) {
 		p = &((Item*) d2_DisplayCounters)[i];

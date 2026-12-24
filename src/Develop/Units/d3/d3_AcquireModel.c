@@ -80,7 +80,7 @@ char* d3_AcquireModel(int baseName, int altName)
 			(*(int*) (t + 0x1e0))++;
 		}
 	}
-	if ((d3_LODMode & 0x7f) == 1) {
+	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		for (i = 1; i < 3; i++) {
 			if (d3_FormatModelVariantName(baseName, altName, i, key, val)) {
 				t = d3_LoadCachedModel(key, val);

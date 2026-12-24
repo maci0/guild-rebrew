@@ -39,11 +39,11 @@ extern int g_6333d0;
 extern int d2_HoverPendingFlag;
 extern short d2_HoverPreviousX;
 extern short d2_HoverPreviousY;
-extern int g_5fe718;
+extern int d2_CurrentFont;
 extern int d2_HoveredWindow;
 extern int tp_d2_GoldSelectedControl;
-extern int g_5fe710;
-extern int g_5fe730;
+extern int d2_CurrentElementId;
+extern int d2_HoverWheelWindow;
 extern int io_MouseWheelDown;
 extern int io_MouseWheelUp;
 extern Control* d2_GoldControlTable;
@@ -101,8 +101,8 @@ done:
 	d2_HoverPreviousControlId = d2_HoveredControlId;
 	d2_HoverPreviousX = g_f8a674;
 	d2_HoverPreviousY = g_f8a676;
-	if (g_5fe718 != -1) {
-		sel = g_5fe718;
+	if (d2_CurrentFont != -1) {
+		sel = d2_CurrentFont;
 	}
 	for (i = 0; i < 0x60; i++) {
 		if ((d2_Windows[i].window_flags & 0x200) != 0 && d2_Windows[i].active == 1 && d2_Windows[i].font != 0) {
@@ -111,14 +111,14 @@ done:
 	}
 	if (d2_HoveredWindow != -1 && (w = &d2_Windows[d2_HoveredWindow]) != 0 && io_LeftButtonHeld != 0 &&
 		w->up_btn != -1 && w->down_btn != -1 && tp_d2_GoldSelectedControl == 0) {
-		if (g_5fe710 == w->up_btn) {
+		if (d2_CurrentElementId == w->up_btn) {
 			w = &d2_Windows[d2_GoldControlTable[w->up_btn].value_1e0];
 			if (w->scroll == w->scroll_limit || w->scroll == 0) {
 				d = w->step;
 				d2_ScrollWindow(0, d, w->id);
 			}
 		}
-		else if (g_5fe710 == w->down_btn) {
+		else if (d2_CurrentElementId == w->down_btn) {
 			w = &d2_Windows[d2_GoldControlTable[w->down_btn].value_1e0];
 			if (w->scroll == w->scroll_limit || w->scroll == 0) {
 				d = -w->step;
@@ -126,8 +126,8 @@ done:
 			}
 		}
 	}
-	if (g_5fe730 != -1 && (w = &d2_Windows[g_5fe730]) != 0 && io_MouseWheelDown - io_MouseWheelUp != 0 &&
-		(d = w->step) != 0 && tp_d2_GoldSelectedControl == 0) {
+	if (d2_HoverWheelWindow != -1 && (w = &d2_Windows[d2_HoverWheelWindow]) != 0 &&
+		io_MouseWheelDown - io_MouseWheelUp != 0 && (d = w->step) != 0 && tp_d2_GoldSelectedControl == 0) {
 		if (io_MouseWheelDown != 0) {
 			d2_ScrollWindow(0, -d, w->id);
 		}

@@ -1,5 +1,4 @@
 #include "Develop/Units/d2.v1/d2_win.h"
-extern char d2_UiCenterScale[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
@@ -9,7 +8,6 @@ extern GuiObj d2_Forms[];
 
 typedef GOLD_GUI_WINDOW CenterWindow;
 extern char d2_ScreenHalfWidth[];
-extern char d2_UiCenterScale[];
 void d2_PositionControl(short x, short y, int slot);
 
 #define CENTER_WINDOW(idx) (&((CenterWindow*) d2_Windows)[idx])
@@ -19,13 +17,11 @@ void d2_PositionControl(short x, short y, int slot);
 #define CENTER_H(w) ((w)->height)
 #define CENTER_ID(w) ((w)->id)
 #define CENTER_ORIGIN (*(int*) &d2_ScreenHalfWidth)
-#define CENTER_SCALE (*(float*) d2_UiCenterScale)
 #define CENTER_SCREEN_WIDTH (*(short*) &d2_ViewportWidth)
 #define CENTER_SCREEN_HEIGHT (*(short*) &d2_ScreenHeight)
 #define CENTER_MOVE d2_PositionControl
 #else
 extern char d2_ScreenHalfWidth[];
-extern char d2_UiCenterScale[];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 void d2_PositionControl(int, int, int);
 #include "Develop/client_types.h"
@@ -70,7 +66,6 @@ typedef int CenterWindow;
 #define CENTER_H(w) ((w)[4])
 #define CENTER_ID(w) (*(int*) ((char*) (w) + 0x27c))
 #define CENTER_ORIGIN (*(int*) &d2_ScreenHalfWidth)
-#define CENTER_SCALE (*(float*) &d2_UiCenterScale)
 #define CENTER_SCREEN_WIDTH (*(int*) &d2_ViewportWidth)
 #define CENTER_SCREEN_HEIGHT (*(int*) &d2_ScreenHeight)
 #define CENTER_MOVE d2_PositionControl
@@ -90,13 +85,14 @@ void d2_CenterWindow(int idx, int flags)
 	p = CENTER_WINDOW(idx);
 	if (flags & 1) {
 		t = CENTER_W(p) / 2;
-		value = (float) (CENTER_X(p) + t) - (float) CENTER_ORIGIN / CENTER_SCALE + (float) CENTER_ORIGIN - (float) t;
+		value =
+			(float) (CENTER_X(p) + t) - (float) CENTER_ORIGIN / d2_UiCenterScale + (float) CENTER_ORIGIN - (float) t;
 	}
 	else {
 		value = (float) CENTER_X(p);
 	}
 	if (flags & 2) {
-		bound = (float) (CENTER_Y(p) + CENTER_H(p) / 2) * CENTER_SCALE - (float) (CENTER_H(p) / 2);
+		bound = (float) (CENTER_Y(p) + CENTER_H(p) / 2) * d2_UiCenterScale - (float) (CENTER_H(p) / 2);
 	}
 	else {
 		bound = (float) CENTER_Y(p);

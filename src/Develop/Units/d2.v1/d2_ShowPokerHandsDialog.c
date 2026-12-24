@@ -27,7 +27,7 @@ extern D2CONTROL* d2_GoldControlTable;
 extern int d2_DialogButtonAction;
 extern int g_14673a0;
 extern int d2_DialogCloseRequested;
-extern int g_5fe710;
+extern int d2_CurrentElementId;
 
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -183,7 +183,7 @@ void d2_ShowPokerHandsDialog(void)
 		if (g_14673a0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if ((d2_DialogButtonAction != -1) && (g_5fe710 == close_button_id)) {
+		if ((d2_DialogButtonAction != -1) && (d2_CurrentElementId == close_button_id)) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_ShowPokerHandsDialog, 0x777c7));

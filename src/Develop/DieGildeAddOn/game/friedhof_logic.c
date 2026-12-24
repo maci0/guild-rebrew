@@ -11,8 +11,6 @@
 #define g_const_42_0 42.0f
 #endif
 
-extern const int g_field_worker_count_wt0[4];
-
 extern const int g_field_worker_count_wt1[4];
 
 extern const int g_field_worker_count_wt2[4];
@@ -149,19 +147,19 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004f1790 */
 /* ADDRESS: GOLDDETL 0x004dd880 */
-int gm_GetEntitySlotIndex(char* owner, SLOT_ENTRY* entry)
+int gm_GetEntitySlotIndex(int owner, void* item)
 {
-	if (entry->kind == 0) {
-		return entry - *(SLOT_ENTRY**) (owner + 8);
+	if (((SLOT_ENTRY*) item)->kind == 0) {
+		return (SLOT_ENTRY*) item - *(SLOT_ENTRY**) (owner + 8);
 	}
-	if (entry->kind == 1) {
-		return entry - *(SLOT_ENTRY**) (owner + 0xc);
+	if (((SLOT_ENTRY*) item)->kind == 1) {
+		return (SLOT_ENTRY*) item - *(SLOT_ENTRY**) (owner + 0xc);
 	}
-	if (entry->kind == 2) {
-		return entry - *(SLOT_ENTRY**) (owner + 0x10);
+	if (((SLOT_ENTRY*) item)->kind == 2) {
+		return (SLOT_ENTRY*) item - *(SLOT_ENTRY**) (owner + 0x10);
 	}
-	if (entry->kind == 3) {
-		return entry - *(SLOT_ENTRY**) (owner + 0x14);
+	if (((SLOT_ENTRY*) item)->kind == 3) {
+		return (SLOT_ENTRY*) item - *(SLOT_ENTRY**) (owner + 0x14);
 	}
 	return -1;
 }
@@ -231,7 +229,7 @@ int gv_eval_HasWorker(void* unused, int* slot)
 	int* worker;
 
 	(void) unused;
-	worker_count = gv_GraveWorkerEntryCapacityByType[slot[0]];
+	worker_count = gm_PowerOfTwoMasks[slot[0]];
 	worker = (int*) slot[4];
 	for (worker_index = 0; worker_index < worker_count; worker_index++, worker += 0x11) {
 		if (*worker != -1) {
@@ -247,7 +245,7 @@ int gv_eval_HasWorkerId(int* worker_id, int* slot)
 	int worker_index;
 
 	worker_index = 0;
-	worker_count = gv_GraveWorkerEntryCapacityByType[*slot];
+	worker_count = gm_PowerOfTwoMasks[*slot];
 	for (; worker_index < worker_count; worker_index++) {
 		if (*(int*) ((char*) slot[4] + worker_index * 0x44) == *worker_id) {
 			return 1;
@@ -489,8 +487,8 @@ int gv_SpawnEntities(void* entity, int count)
 			if (slot == 0) {
 				break;
 			}
-			*(int*) *(int*) ((char*) slot + 0x10) = gm_NextObjectId;
-			gm_NextObjectId++;
+			*(int*) *(int*) ((char*) slot + 0x10) = gm_NextEntityId;
+			gm_NextEntityId++;
 			*(int*) ((char*) slot + 4) = *(int*) *(int*) ((char*) slot + 0x10);
 			*(unsigned short*) ((char*) slot + 8) = 0x7fff;
 			*(unsigned short*) ((char*) slot + 0xa) = (unsigned short) (gm_CurrentYear + 5);
@@ -1173,7 +1171,7 @@ int AssignProductionSlot(void* req)
 	i = 0;
 	entries = *(int**) ((char*) slot + 0x10);
 	selected = entries;
-	count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) req + 0xc)];
+	count = gm_PowerOfTwoMasks[*(int*) ((char*) req + 0xc)];
 	for (; i < count; i++) {
 		walk = (int*) ((char*) entries + i * 0x44);
 		if (*selected == -1) {
@@ -1251,7 +1249,7 @@ int gv_HireProductionWorker(void* req)
 	*(unsigned short*) ((char*) slot + 0xa) =
 		*(unsigned short*) ((char*) req + 0x11) + *(unsigned short*) ((char*) &gm_CurrentYear);
 	*(unsigned char*) ((char*) slot + 0xc) = 0xff;
-	for (j = 0; j < gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) req + 0xc)]; j++) {
+	for (j = 0; j < gm_PowerOfTwoMasks[*(int*) ((char*) req + 0xc)]; j++) {
 		*(int*) ((char*) *(void**) ((char*) slot + 0x10) + j * 0x44) = -1;
 	}
 	if (*(int*) ((char*) req + 0x13) > 0) {
@@ -1782,13 +1780,13 @@ int gv_MoveSlotEntry(void* a)
 	src_entry = *(int**) ((char*) found + 0x10);
 	/* The source bound is computed before the call (0x10011a4d) and spilled
 	 * to [esp+0x10]. */
-	src_count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) cmd + 8)];
+	src_count = gm_PowerOfTwoMasks[*(int*) ((char*) cmd + 8)];
 	found2 = gv_FindSlotEntryFiltered(a, rec2, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) cmd + 0xd));
 	if (found2 == 0) {
 		goto fail7;
 	}
 	dst_entry = *(int**) ((char*) found2 + 0x10);
-	dst_end = dst_entry + gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) cmd + 0xd)] * 17;
+	dst_end = dst_entry + gm_PowerOfTwoMasks[*(int*) ((char*) cmd + 0xd)] * 17;
 	src_end = src_entry + src_count * 17;
 
 	if (dst_entry < dst_end) {
@@ -1833,7 +1831,7 @@ done:
 	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (gm_CurrentYear + 0xa);
 	*(unsigned char*) ((char*) found2 + 0xc) = (unsigned char) clear;
 	*(unsigned short*) ((char*) found + 0xa) = (unsigned short) clear;
-	*(int*) ((char*) cmd + 0x15) = gm_NextObjectId;
+	*(int*) ((char*) cmd + 0x15) = gm_NextEntityId;
 
 	count = *(int*) ((char*) cmd + 0x11);
 	if (count > 0) {
@@ -1902,13 +1900,13 @@ fail1:
 	}
 
 	src_entry = *(int**) ((char*) found + 0x10);
-	src_count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) a + 8)];
+	src_count = gm_PowerOfTwoMasks[*(int*) ((char*) a + 8)];
 	found2 = gv_FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) a + 0xd));
 	if (found2 == 0) {
 		goto fail7;
 	}
 	dst_entry = *(int**) ((char*) found2 + 0x10);
-	dst_end = dst_entry + gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) a + 0xd)] * 17;
+	dst_end = dst_entry + gm_PowerOfTwoMasks[*(int*) ((char*) a + 0xd)] * 17;
 	src_end = src_entry + src_count * 17;
 
 	if (dst_entry < dst_end) {
@@ -1944,7 +1942,7 @@ done:
 	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (gm_CurrentYear + 0xa);
 	*(unsigned char*) ((char*) found2 + 0xc) = (unsigned char) clear;
 	*(unsigned short*) ((char*) found + 0xa) = (unsigned short) clear;
-	*(int*) ((char*) a + 0x15) = gm_NextObjectId;
+	*(int*) ((char*) a + 0x15) = gm_NextEntityId;
 
 	count = *(int*) ((char*) a + 0x11);
 	if (count > 0) {
@@ -2010,13 +2008,13 @@ fail1:
 	}
 
 	src_entry = *(int**) ((char*) found + 0x10);
-	src_count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) cmd + 8)];
+	src_count = gm_PowerOfTwoMasks[*(int*) ((char*) cmd + 8)];
 	found2 = gv_FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) cmd + 0xd));
 	if (found2 == 0) {
 		goto fail7;
 	}
 	dst_entry = *(int**) ((char*) found2 + 0x10);
-	dst_end = dst_entry + gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) cmd + 0xd)] * 17;
+	dst_end = dst_entry + gm_PowerOfTwoMasks[*(int*) ((char*) cmd + 0xd)] * 17;
 	src_end = src_entry + src_count * 17;
 
 	if (dst_entry < dst_end) {
@@ -2143,7 +2141,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 	}
 	slot_ptr = *(void**) ((char*) slot + 0x10);
 	worker_entry_index = 0;
-	count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) req + 0xc)];
+	count = gm_PowerOfTwoMasks[*(int*) ((char*) req + 0xc)];
 	if (worker_entry_index >= count) {
 		goto fail_ffff;
 	}
@@ -2248,7 +2246,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 
 #if defined(REBREW_SERVERDE)
 		gm_ActiveCharacterCount++;
-		*(int*) (grave + 4) = gm_NextObjectId;
+		*(int*) (grave + 4) = gm_NextEntityId;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
 		*(unsigned char*) (grave + 2) = 0x14;
 		*(int*) (grave + 0x170) = (int) entity;
@@ -2259,7 +2257,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		*(unsigned char*) (grave + 0x216) = 0;
 		*(unsigned char*) (grave + 0x217) = 0;
 		*(unsigned char*) (grave + 0x218) = 1;
-		gm_NextObjectId++;
+		gm_NextEntityId++;
 #else
 #if GV_ADDON_CLIENT
 		int live;
@@ -2267,9 +2265,9 @@ uint gv_ExAllocGraveyardWorker(void* req)
 
 		live = gm_ActiveCharacterCount + 1;
 		gm_ActiveCharacterCount = live;
-		seq = gm_NextObjectId;
+		seq = gm_NextEntityId;
 		*(int*) (grave + 4) = seq;
-		gm_NextObjectId = seq + 1;
+		gm_NextEntityId = seq + 1;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
 		*(unsigned char*) (grave + 2) = 0x14;
 		*(int*) (grave + 0x170) = (int) entity;
@@ -2278,7 +2276,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		*(int*) (grave + 0x170) = (int) entity;
 		*(int*) (grave + 0x16c) = (int) entity;
 		gm_ActiveCharacterCount++;
-		*(int*) (grave + 4) = gm_NextObjectId++;
+		*(int*) (grave + 4) = gm_NextEntityId++;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
 		*(unsigned char*) (grave + 2) = 0x14;
 #endif
@@ -2357,7 +2355,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 #if defined(REBREW_SERVERDE) || GV_ADDON_CLIENT
 		n = 0;
 #endif
-		count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) req + 0xc)];
+		count = gm_PowerOfTwoMasks[*(int*) ((char*) req + 0xc)];
 		if (count > 0) {
 			slot_ptr = *(void**) ((char*) slot + 0x10);
 #if GV_ADDON_CLIENT || defined(REBREW_SERVERDE)

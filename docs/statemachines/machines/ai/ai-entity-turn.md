@@ -88,7 +88,7 @@ stateDiagram-v2
 | `npc_kind` | input | bool | 1 |  | gm_IsNpcEntityState: entity kind is 2, 3, 4 or 5. |
 | `my_shard` | input | bool | 1 |  | Single player (gm_PlayerCount == 0), or entity id % gm_PlayerCount equals this machine's shard or turn index. |
 | `flags_3000` | input | bool | 0 |  | Bits 0x3000 of entity+0x1cc. |
-| `unmanned` | input | int | 0 | 0.. | Number of own workshops (category in the mask g_5eed78/g_5eed7c, flag 1 at +0x5a clear, building category group not 6) without an employee of role 1 or 2. |
+| `unmanned` | input | int | 0 | 0.. | Number of own workshops (category in the mask gm_ResidenceBuildingMaskLo/gm_ResidenceBuildingMaskHi, flag 1 at +0x5a clear, building category group not 6) without an employee of role 1 or 2. |
 | `health` | input | int | 50 | 0..100 | Entity byte +8. |
 | `busy` | input | int | 0 |  | Entity byte +0x1b1. Nonzero blocks method selection. |
 | `picked` | input | int | 1 |  | ai_SelectEntityMethod returns nonzero (saved_method). |

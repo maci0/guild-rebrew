@@ -42,7 +42,7 @@ typedef struct {
 #define g_67a37c g_5fb5c0
 #define g_67a380 g_5fb5c4
 #define d3_ReleaseRenderDeviceContext d3_DestroyFloor
-extern float g_5fcc74;
+extern float d3_SceneFogDistance;
 extern VECTOR3 d3_SceneAmbientColor;
 #else
 VECTOR3 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f};
@@ -100,7 +100,7 @@ void d3_ClearSceneState(void)
 	d3_SceneLightingVec.y = 0.0f;
 	d3_SceneLightingVec.z = 0.0f;
 #if defined(REBREW_GOLD)
-	g_5fcc74 = 200.0f;
+	d3_SceneFogDistance = 200.0f;
 #endif
 	d3_SceneAmbientColor.x = 200.0f;
 	d3_SceneAmbientColor.y = 200.0f;

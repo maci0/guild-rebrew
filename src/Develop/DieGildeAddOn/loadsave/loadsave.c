@@ -1,6 +1,6 @@
 extern char ls_SaveSessionState[];
 extern char g_saved_dynasty_field[];
-extern int gm_NextObjectId;
+extern int gm_NextEntityId;
 extern char s_gzip_mode_rb[];
 extern char gm_DynastyInitialAttributeBase[];
 #include "loadsave.h"
@@ -2875,7 +2875,7 @@ int srv_RecvGame(void)
 		return 0;
 	}
 	*(int*) &gm_CityEntity = 0;
-	if (ls_ReadVfsDataChecked((void*) &gm_NextObjectId, 4, 1, file_handle) == 0 ||
+	if (ls_ReadVfsDataChecked((void*) &gm_NextEntityId, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &cm_NextActionChainId, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_CurrentYear, 0xe, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_ActiveTownIndex, 1, 1, file_handle) == 0 ||

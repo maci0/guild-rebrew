@@ -72,7 +72,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `opt_shadow` | input | int | 2 | 0..2 | d3_OptShadowDetail. |
 | `opt_lod` | input | int | 1 | 0..2 | d3_OptLodHandling. |
-| `lod_mode` | internal | int | 2 | 0 = none, 2 = low, 4 = high | d3_LODMode, the engine's model detail mode before and after the call. |
+| `lod_mode` | internal | int | 2 | 0 = none, 2 = low, 4 = high | d3_ModelDetailMode, the engine's model detail mode before and after the call. |
 | `in_building` | input | bool | 0 |  | d2_VisitedBuilding or d2_InteriorBuilding is set. |
 | `in_world_hud` | input | bool | 1 |  | gm_InWorldHud. |
 | `gfx_details` | input | bool | 1 |  | Low byte of d3_GfxDetails is nonzero. |
@@ -92,7 +92,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Low poly character mode](ch-low-poly-mode.md): ch_SetLowPolyMode applies the character detail option to every character slot and stores ch_LowPolyMode = 2 - option. Characters either get a low poly stand-in model for distant views or lose it. A cutscene forces 0 while it runs and puts the previous value back afterwards.
-- [Model LOD mode](d3-lod-mode.md): d3_LODMode selects which model variants the loaders use. It is set from the registry string 'd3io_LODMode' when the engine config is read and from the LOD option when graphics options are applied.
+- [Model LOD mode](d3-lod-mode.md): d3_ModelDetailMode selects which model variants the loaders use. It is set from the registry string 'd3io_LODMode' when the engine config is read and from the LOD option when graphics options are applied.
 
 ## Notes
 

@@ -44,15 +44,15 @@ int d2_UpdateSelectedControlDrag(void)
 	if (d2_ActiveDragState == 0) {
 		step = d2_GetValueStep((char*) (*(Spin**) &tp_d2_SelectedControl));
 		d2_ActiveDragState = 1;
-		d2_SavedMouseBottomBound = d2_MouseBottomBoundary;
-		d2_SavedMouseTopBound = d2_MouseTopBoundary;
+		d2_SavedMouseBottomBound = io_MouseBottomBound;
+		d2_SavedMouseTopBound = io_MouseTopBound;
 		p = (*(Spin**) &tp_d2_SelectedControl);
 		d2_SliderDragStartValue = p->value;
 		d2_SliderDragStartMouseX = io_ActiveCursorX;
 		d2_SliderDragStartMouseY = io_ActiveCursorY;
 		if (p->flags & 0x80) {
-			d2_MouseBottomBoundary = (d2_SliderDragStartValue - p->min) * 4 / step + d2_SliderDragStartMouseY;
-			d2_MouseTopBoundary = (d2_SliderDragStartValue - p->max) * 4 / step + d2_SliderDragStartMouseY;
+			io_MouseBottomBound = (d2_SliderDragStartValue - p->min) * 4 / step + d2_SliderDragStartMouseY;
+			io_MouseTopBound = (d2_SliderDragStartValue - p->max) * 4 / step + d2_SliderDragStartMouseY;
 		}
 		p->pos = (d2_SliderDragStartValue - p->min) * 4 / step + d2_SliderDragStartMouseY;
 	}

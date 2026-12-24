@@ -23,7 +23,7 @@ extern int d2_MousePreviousButton;
 extern int d2_MousePressedChildId;
 extern int tp_d2_HoveredControl;
 extern int d2_MousePressedRectId;
-extern int d2_MouseHoveredRectId;
+extern int sv_ActiveSceneDialogId;
 extern int d2_ActiveFormId;
 void d2_NoOp(int);
 int d2_HitTestGui(short x, short y);
@@ -63,7 +63,7 @@ extern short g_f8a676;
 #define MOUSE_PRESSED_CHILD d2_MousePressedChildId
 #define MOUSE_HOVERED_CONTROL tp_d2_HoveredControl
 #define MOUSE_PRESSED_RECT d2_MousePressedRectId
-#define MOUSE_HOVERED_RECT d2_MouseHoveredRectId
+#define MOUSE_HOVERED_RECT sv_ActiveSceneDialogId
 #define MOUSE_FONT_HEIGHT d2_FontHeight
 #else
 #include "Develop/DieGildeAddOn/game/client_data.h"

@@ -3,8 +3,8 @@
 extern int d3_SineTableReady;
 /* clang-format on */
 
-extern int g_5fcc70;
-extern int g_5fcc6c;
+extern int d3_MaxLightingUpdateVerts;
+extern int d3_MaxGeometryUpdateVerts;
 extern int g_633b0c;
 extern int g_633b08;
 extern int g_633b10;
@@ -21,8 +21,8 @@ void d3_InitSineTable(int param_1, int param_2)
 		g_fb993c[i + 1] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
 	}
 
-	g_5fcc70 = param_1;
-	g_5fcc6c = param_2;
+	d3_MaxLightingUpdateVerts = param_1;
+	d3_MaxGeometryUpdateVerts = param_2;
 	g_633b0c = 0;
 	g_633b08 = 0;
 	g_633b10 = 0;

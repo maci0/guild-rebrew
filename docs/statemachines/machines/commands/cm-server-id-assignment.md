@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Request queued, id field unset | server-exec |  | Server wrote the id into the packet | The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:5882), cutscene id with timeGetTime stamp (command.c:6374), object ids from gm_NextObjectId (for example command.c:3498, 3553, 5060, 6604). | `packet_id = server_next`<br>`server_next++` |  | `command.c:6225` |
+| 0 | Request queued, id field unset | server-exec |  | Server wrote the id into the packet | The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:5882), cutscene id with timeGetTime stamp (command.c:6374), object ids from gm_NextEntityId (for example command.c:3498, 3553, 5060, 6604). | `packet_id = server_next`<br>`server_next++` |  | `command.c:6225` |
 | 1 | Server wrote the id into the packet | client-exec | `online` | Client took the server's id | The command arrives at a client that is connected to a server. Also command.c:6404 (cutscene), command.c:6654 (sermon topic object), command.c:7349 (building). | `used_id = packet_id`<br>`local_next = packet_id` |  | `command.c:6282` |
 | 2 | Request queued, id field unset | client-exec | `!online` | Client used its own counter | There is no server, so the client is its own authority. | `local_next++`<br>`used_id = local_next` |  | `command.c:6285` |
 | 3 | Client took the server's id | again |  | Request queued, id field unset | The next creation request starts the same exchange. |  |  | `command.c:6282` |

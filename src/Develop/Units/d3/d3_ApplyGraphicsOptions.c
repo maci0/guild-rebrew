@@ -181,6 +181,7 @@ extern int rd_SupermapSceneSource;
 extern float d3_FogDistanceScale;
 extern char d3_Universes[];
 extern float d3_CameraPitchFraction;
+extern unsigned int d3_ModelDetailMode;
 extern unsigned char d3_FloorMipmapEnabled;
 
 void d3_UpdateSceneDetailLevel(int, int);
@@ -230,9 +231,9 @@ void d3_ApplyGraphicsOptions(void)
 	else if (d3_OptLodHandling == 1) {
 		depth = 4;
 	}
-	if (depth != d3_LODMode) {
+	if (depth != d3_ModelDetailMode) {
 		saved = d3_CurrentContextIndex;
-		d3_LODMode = depth;
+		d3_ModelDetailMode = depth;
 		d3_SelectSceneContext(0, 0);
 		d3_ReloadSceneResources(0x40, 3, 0);
 		d3_SelectSceneContext(saved, 0);

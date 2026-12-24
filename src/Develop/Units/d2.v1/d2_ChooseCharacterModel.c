@@ -28,7 +28,6 @@ int main_RunFrameLoop(int handler_fn, int flags);
 extern float d2_UiCenterScale;
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define evt_CallScriptFunction ((void (*)(void*, int, ...)) evt_CallScriptFunction)
-#define d2_UiScale d2_UiCenterScale
 #define d2_PlayerHeadIcon (*(int*) ((char*) d2_MenuPlayerSetup + 0x88))
 #define d2_PlayerGender (*(char*) ((char*) d2_MenuPlayerSetup + 0x8))
 #define str_empty ""
@@ -114,24 +113,24 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	}
 
 	next_btn = d2_CreateElement(
-		(int) ((*(volatile float*) &d2_UiScale * 150.0f) + *(volatile float*) &d2_UiScale * 330.0f),
-		(int) (*(volatile float*) &d2_UiScale * 370.0f),
+		(int) ((*(volatile float*) &d2_UiCenterScale * 150.0f) + *(volatile float*) &d2_UiCenterScale * 330.0f),
+		(int) (*(volatile float*) &d2_UiCenterScale * 370.0f),
 		0x1a
 	);
 	MODEL_CONTROL_VALUE(next_btn) = 1;
 	MODEL_CONTROL_FLAGS(next_btn) = 3;
 
 	prev_btn = d2_CreateElement(
-		(int) (*(volatile float*) &d2_UiScale * 330.0f),
-		(int) (*(volatile float*) &d2_UiScale * 370.0f),
+		(int) (*(volatile float*) &d2_UiCenterScale * 330.0f),
+		(int) (*(volatile float*) &d2_UiCenterScale * 370.0f),
 		0x1b
 	);
 	MODEL_CONTROL_VALUE(prev_btn) = 1;
 	MODEL_CONTROL_FLAGS(prev_btn) = 3;
 
 	confirm_btn = d2_CreateElement(
-		(int) ((*(volatile float*) &d2_UiScale * 70.0f) + *(volatile float*) &d2_UiScale * 330.0f),
-		(int) ((*(volatile float*) &d2_UiScale * 45.0f) + *(volatile float*) &d2_UiScale * 370.0f),
+		(int) ((*(volatile float*) &d2_UiCenterScale * 70.0f) + *(volatile float*) &d2_UiCenterScale * 330.0f),
+		(int) ((*(volatile float*) &d2_UiCenterScale * 45.0f) + *(volatile float*) &d2_UiCenterScale * 370.0f),
 		0x51b
 	);
 	MODEL_CONTROL_VALUE(confirm_btn) = 1;

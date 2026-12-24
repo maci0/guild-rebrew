@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_773d8c, gm_QueryResultCount, gm_QueryMatchCount, gm_QueryFilterMaxId;
-extern unsigned int gm_QueryFilterOwner;
-extern unsigned short gm_QueryFilterType;
+extern int g_773d8c, gm_QueryResultCount, gm_QueryMatchCount;
 extern char gm_QueryActive;
 extern unsigned char gm_QueryFilterFlag1, gm_QueryFilterFlag2, gm_QueryFilterFlag3;
 extern unsigned short* gm_QueryCursor;
@@ -80,20 +78,20 @@ match:
 		if (gm_QueryFilterFlag3) {
 			hit = 1;
 		}
-		if (gm_QueryFilterMaxId != 0x7fff) {
-			if (*gm_QueryCursor != gm_QueryFilterMaxId) {
+		if (gm_ObjectQueryIdFilter != 0x7fff) {
+			if (*gm_QueryCursor != gm_ObjectQueryIdFilter) {
 				goto fail;
 			}
 			hit = 1;
 		}
-		if (gm_QueryFilterOwner != -1) {
-			if (*(int*) ((char*) gm_QueryCursor + 2) != gm_QueryFilterOwner) {
+		if (gm_ObjectQueryOwnerFilter != -1) {
+			if (*(int*) ((char*) gm_QueryCursor + 2) != gm_ObjectQueryOwnerFilter) {
 				goto fail;
 			}
 			hit = 1;
 		}
-		if (gm_QueryFilterType != 0xffff) {
-			if (gm_GetEntityType((short*) gm_QueryCursor) != gm_QueryFilterType) {
+		if (gm_ObjectQueryTypeFilter != 0xffff) {
+			if (gm_GetEntityType((short*) gm_QueryCursor) != gm_ObjectQueryTypeFilter) {
 				goto fail;
 			}
 			hit = 1;

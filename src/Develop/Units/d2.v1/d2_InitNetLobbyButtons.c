@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int d2_NetLobbyForm;
 extern int d2_NetLobbyEditCharBtnId;
 #include "Develop/Units/vfs/txt_text_ids.h"
 extern int g_9baadc;

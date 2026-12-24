@@ -69,6 +69,6 @@ stateDiagram-v2
 
 - gv_UpgradeField runs only when the type's class byte is 0x1d (command.c:6865).
 - On success the result record gets status 2, byte 1 cleared and result 0 (command.c:6872). cm_ExecCommand already presets these values before every dispatch, and handlers such as cm_ExJoinLeaveElection write 1 on success, so a caller polling the status sees an upgrade as not accepted. The server passes no result record, so this only matters for a caller with one.
-- Before the lookup, on every path, the server writes gm_NextObjectId into command field +0x14 (command.c:6840). The client handler copies it into gm_NextEntityId when online.
+- Before the lookup, on every path, the server writes gm_NextEntityId into command field +0x14 (command.c:6840). The client handler copies it into gm_NextEntityId when online.
 - The condition byte is read through a 16 bit pointer at index 0x2e, byte offset 0x5c.
 - Client handler: cm_ExGebUpgrade.c (GOLDTL 0x004cb7f0), not a candidate of this slice.

@@ -24,8 +24,8 @@ void d2_UpdateViewportCenter(int flags)
 {
 	if (flags & 0x40) {
 		if (flags & 0x100) {
-			d2_CenterX = (d3_ViewportWidthF * 0.5f + d3_ViewportX - d2_UiScale * 6.0f);
-			d2_DialogCenterY = (d3_ViewportHeightF * 0.5f + d2_UiScale * 10.0f + d3_ViewportY);
+			d2_CenterX = (d3_ViewportWidthF * 0.5f + d3_ViewportX - d2_UiCenterScale * 6.0f);
+			d2_DialogCenterY = (d3_ViewportHeightF * 0.5f + d2_UiCenterScale * 10.0f + d3_ViewportY);
 		}
 		else {
 			d2_CenterX = (d3_ViewportWidthF * 0.5f + d3_ViewportX);

@@ -43,10 +43,10 @@ extern char s_ahm_AllocAhmInfo[]; /* 0x1002A0F8 */
 extern int cm_GameSpeedIndex; /* 0x1002C3F4 */
 extern int ls_FileVersion;    /* 0x1002D4EC */
 /* ADDRESS: SERVER 0x1002d4f0 */
-extern char ls_LegacyTitle[];             /* 0x1002D4F0 */
-extern int gm_MarketDefaults[2720];       /* 0x1002DDE0 */
-extern unsigned char gm_QueryFilterState; /* 0x10030B9E */
-extern void* _FPinit;                     /* 0x100317D8, first init fnptr */
+extern char ls_LegacyTitle[];                       /* 0x1002D4F0 */
+extern unsigned int gm_ProducerInitDataTable[2720]; /* 0x1002DDE0 */
+extern unsigned char gm_QueryFilterState;           /* 0x10030B9E */
+extern void* _FPinit;                               /* 0x100317D8, first init fnptr */
 /* No g_lock_stream_table here: 0x100317F8 is _iob FILE[20] (stock LIBCMT
  * _file.obj, 640 B, SERVER.0x100317f8 object). The former char decl was an
  * unused one-byte view of _iob[0], not a separate allocation. */

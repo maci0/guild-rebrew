@@ -757,7 +757,7 @@ void d2_RenderAllElements(int clearAll)
 							char buf[64];
 
 							sprintf(buf, "%i%%", (int) ((e->value_1f4.real > 1.0 ? 1.0 : e->value_1f4.real) * 100.0));
-							d2_SelectFont(d2_DefaultFont + 1);
+							d2_SelectFont(d2_DefaultFontId + 1);
 							d2_DrawWordWrappedText(
 								e->x,
 								e->y + e->height - 0xf,

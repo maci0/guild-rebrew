@@ -15,14 +15,12 @@ extern int tp_d2_SelectedControl;
 extern unsigned* lb_LobbyPlayerList;
 extern int d2_NetLobbySelectedPlayerId;
 extern char* d2_LobbyLocalPlayerEntry;
-extern void* d2_NetLobbyForm;
 
-extern void* d2_LoadForm(int, int, char*);
-extern void d2_CenterDialogWindows(void*);
+int d2_LoadForm(int x, int y, char* name);
 int io_AppendText(char*, ...);
-extern int d2_GetControlValue(void*);
-extern int d2_GetWindowListItem(void*, int, int);
-extern int d2_SetForm(void*, int);
+int d2_GetControlValue(int slot);
+int d2_GetWindowListItem(int k, int i, int j);
+int d2_SetForm(int k, int i);
 extern void d2_SetBackdropResource(int);
 extern int d2_ClearBackdropResource(void);
 extern int d2_ResetTextLog(void);
@@ -100,7 +98,7 @@ int d2_RunNetLobbySetup(void)
 	int ret = 0;
 	int n;
 	int flag;
-	void* h;
+	int h;
 	int d;
 
 	d2_ResetTextLog();
@@ -248,14 +246,14 @@ int d2_RunNetLobbySetup(void)
 	d2_DrawNetLobbyPlayerInfo();
 	d2_PopulateNetLobbyPlayerList();
 	d2_SetForm(d2_NetLobbyForm, 1);
-	h = (void*) d2_GetWindowListItem(d2_NetLobbyForm, 0, 0);
+	h = d2_GetWindowListItem(d2_NetLobbyForm, 0, 0);
 	d2_SetBildArgument(h, 0x40);
 	flag = 0;
-	d2_SetElementValue((int) h, str_empty);
-	((D2_GUI_CONTROL*) d2_Controls)[(int) h].width = 0x26c;
-	*(int*) (g_102d168 + ((D2_GUI_CONTROL*) d2_Controls)[(int) h].value_088 * 0x160) |= 0x200;
-	*(int*) (g_102d150 + ((D2_GUI_CONTROL*) d2_Controls)[(int) h].value_088 * 0x160) = 0x26c;
-	*(int*) (g_102d29c + ((D2_GUI_CONTROL*) d2_Controls)[(int) h].value_088 * 0x160) = 0x26c;
+	d2_SetElementValue(h, str_empty);
+	((D2_GUI_CONTROL*) d2_Controls)[h].width = 0x26c;
+	*(int*) (g_102d168 + ((D2_GUI_CONTROL*) d2_Controls)[h].value_088 * 0x160) |= 0x200;
+	*(int*) (g_102d150 + ((D2_GUI_CONTROL*) d2_Controls)[h].value_088 * 0x160) = 0x26c;
+	*(int*) (g_102d29c + ((D2_GUI_CONTROL*) d2_Controls)[h].value_088 * 0x160) = 0x26c;
 	d2_DialogButtonAction = -1;
 
 	do {
@@ -272,7 +270,7 @@ int d2_RunNetLobbySetup(void)
 			if (tp_d2_SelectedControl == 0 || io_LastKeyScancode == 0x1c) {
 				flag = 0;
 				strcpy(inputText, (char*) d2_GetControlValue(h));
-				d2_SetElementValue((int) h, str_empty);
+				d2_SetElementValue(h, str_empty);
 				if (strlen(inputText) != 0) {
 					if (d2_NetLobbySelectedPlayerId != -1) {
 						cm_SendChatMessage(d2_NetLobbySelectedPlayerId, inputText);

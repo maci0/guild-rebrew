@@ -4,13 +4,13 @@ Generated from [`data/engine3d/d3-lod-mode.json`](../../data/engine3d/d3-lod-mod
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Display device and options](map-engine3d-device.md) / [Apply graphics options to the engine](d3-graphics-options-apply.md)
 
-d3_LODMode selects which model variants the loaders use. It is set from the registry string 'd3io_LODMode' when the engine config is read and from the LOD option when graphics options are applied.
+d3_ModelDetailMode selects which model variants the loaders use. It is set from the registry string 'd3io_LODMode' when the engine config is read and from the LOD option when graphics options are applied.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-lod-mode)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 4 | 6 | `d3_LODMode` |
+| fsm | 3 (Component) | 4 | 6 | `d3_ModelDetailMode` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `reg_mode` | input | int | 0 | 0 = missing or unknown, 1 = d3io_LOD_SWITCH, 2 = d3io_LOD_LOW, 4 = d3io_LOD_HIGH | Registry string d3io_LODMode. |
 | `opt_lod` | input | int | 1 | 0..2 | d3_OptLodHandling. |
-| `mode` | internal | int | 2 |  | Current d3_LODMode value. |
+| `mode` | internal | int | 2 |  | Current d3_ModelDetailMode value. |
 | `reloads` | output | int | 0 |  | Number of scene reloads caused by option changes. |
 
 ## Sources

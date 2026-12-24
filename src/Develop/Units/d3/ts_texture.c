@@ -163,7 +163,6 @@ extern unsigned int d3_PaletteCapacity;
 extern unsigned int d3_PaletteCount;
 extern int g_fb91b4;
 extern int g_fb91b8;
-extern int g_5fd0b0;
 extern int g_fb91a8;
 extern int g_fb91a0;
 extern int g_fb90a0[32];
@@ -463,7 +462,7 @@ void d3_InitTextureStorage(int textures, int hicol, int flags, int mode)
 	zero = 0;
 	g_fb91b8 = zero;
 	d3_HiColorTextureCapacity = hicol;
-	g_5fd0b0 = flags;
+	d3_DefaultMipLevels = flags;
 	d3_HiColorTextureCount = zero;
 	g_fb91a8 = zero;
 	d3_TextureBank = m_alloc(textures * sizeof(D3_TEXTURE), "d3_ts:InitTextures(tex)");

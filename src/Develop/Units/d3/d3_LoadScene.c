@@ -9,7 +9,7 @@ extern unsigned char g_6339e4;
 extern int d3_ActiveScene;
 extern char* d3_MegaCamera;
 extern int d3_CurrentFloor;
-extern float g_5fcc74;
+extern float d3_SceneFogDistance;
 extern float g_633b1c;
 extern float g_633b20;
 extern float g_633b24;
@@ -83,7 +83,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		vfs_ReadCString(s, name);
 		vfs_ReadDword(s, &discarded);
 		vfs_ReadVec3(s, &vec);
-		g_5fcc74 = discarded;
+		d3_SceneFogDistance = discarded;
 		d3_SceneAmbientColor.x = vec.x;
 		d3_SceneAmbientColor.y = vec.y;
 		d3_SceneAmbientColor.z = vec.z;

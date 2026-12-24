@@ -1,6 +1,6 @@
 #if defined(REBREW_GOLD)
-extern int g_5fed5c;
-extern int g_5fed60;
+extern int d2_ClipRight;
+extern int d2_ClipBottom;
 extern int g_63120c;
 extern int g_6ed9a4[];
 extern int g_6f0458;
@@ -29,23 +29,23 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 	idx = g_63120c;
 	i = g_6ed9a4[idx];
 	if (i < 0x300) {
-		if (x > g_5fed5c) {
-			x = g_5fed5c;
+		if (x > d2_ClipRight) {
+			x = d2_ClipRight;
 		}
 		if (x & 1) {
 			x--;
 			w = (w + 2) & ~1;
 		}
 		bottom = y + h;
-		if (bottom > g_5fed60) {
-			hh = g_5fed60 - y;
+		if (bottom > d2_ClipBottom) {
+			hh = d2_ClipBottom - y;
 		}
 		else {
 			hh = h;
 		}
 		right = x + w;
-		if (right > g_5fed5c) {
-			w = g_5fed5c - x;
+		if (right > d2_ClipRight) {
+			w = d2_ClipRight - x;
 		}
 		if (y < g_6f045c) {
 			y = g_6f045c;

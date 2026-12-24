@@ -19,7 +19,6 @@ struct NT_PUBLISHED_SESSION_SLOT {
 	int slot_state;
 };
 
-extern int d2_NetLobbyForm;
 extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 
 void d2_SetForm(int, int);

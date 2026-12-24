@@ -22,7 +22,7 @@ extern unsigned short g_6f25b8;
 extern int d2_DialogButtonAction;
 extern int g_14673a0;
 extern int d2_DialogCloseRequested;
-extern int g_5fe710;
+extern int d2_CurrentElementId;
 
 extern char* gm_LookupEntityRecordById(int);
 extern int gs_CollectEvidenceIndicesForTarget(int, int*, short);
@@ -171,7 +171,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 		else if (d2_DialogButtonAction != -1) {
 			sel = -1;
 			for (i = 0; i < count; i++) {
-				if (g_5fe710 == rows[i].id) {
+				if (d2_CurrentElementId == rows[i].id) {
 					sel = i;
 					break;
 				}

@@ -82,17 +82,17 @@ int d3_UpdateCameraController(void)
 		r = d2_GoldViewportWidth;
 		b = d2_GoldScreenHeight;
 		io_MouseLeftBound = 0;
-		d2_MouseTopBoundary = 0;
-		d2_MouseRightBoundary = r - 8;
-		d2_MouseBottomBoundary = b;
+		io_MouseTopBound = 0;
+		io_MouseRightBound = r - 8;
+		io_MouseBottomBound = b;
 		CursorOsBypass = 1;
 		cx = io_CursorXGold;
 		io_SetMouseCursorPos(cx, cx);
 #else
 		io_MouseLeftBound = 0;
-		d2_MouseTopBoundary = 0;
-		d2_MouseRightBoundary = d2_ViewportWidth - 8;
-		d2_MouseBottomBoundary = d2_ScreenHeight;
+		io_MouseTopBound = 0;
+		io_MouseRightBound = d2_ViewportWidth - 8;
+		io_MouseBottomBound = d2_ScreenHeight;
 		CursorOsBypass = 1;
 		io_SetMouseCursorPos(io_ActiveCursorX, io_ActiveCursorX);
 #endif

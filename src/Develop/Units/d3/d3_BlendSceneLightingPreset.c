@@ -6,7 +6,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
 /* Luminance of d3_SceneAmbientColor. */
-extern float g_5fcc74;
+extern float d3_SceneFogDistance;
 /* Scene lighting vector. */
 extern VECTOR3 g_633b1c;
 /* Lighting slot last blended. */
@@ -77,7 +77,8 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 	d3_SceneAmbientColor.x *= scale;
 	d3_SceneAmbientColor.y *= scale;
 	d3_SceneAmbientColor.z *= scale;
-	g_5fcc74 = d3_SceneAmbientColor.x * 0.3f + d3_SceneAmbientColor.y * 0.59f + d3_SceneAmbientColor.z * 0.11f;
+	d3_SceneFogDistance =
+		d3_SceneAmbientColor.x * 0.3f + d3_SceneAmbientColor.y * 0.59f + d3_SceneAmbientColor.z * 0.11f;
 	c[0] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.x - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.x;
 	c[1] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.y - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.y;
 	c[2] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.z - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.z;

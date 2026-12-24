@@ -46,7 +46,7 @@ typedef struct WindowEnable {
 extern void** d2_ZOrderStack;
 extern char* d2_Controls;
 extern int g_f8f384[];
-extern int g_5fe730, g_5fe714, g_5fe710, g_5fe72c;
+extern int d2_HoverWheelWindow, d2_HitControlId, d2_CurrentElementId, d2_HitWindowResult;
 
 extern int d2_HitTestWindow(int x, int y);
 extern int d2_HitTestRenderableForm(int x, int y);
@@ -102,9 +102,9 @@ typedef struct Slot {
 /* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 extern void** d2_ZOrderStack;
-extern int g_67d38c;
-extern int g_67d388;
-extern int g_67d374;
+extern int d2_HoverWheelWindow;
+extern int d2_HitWindowResult;
+extern int d2_HitControlId;
 #define HIT_FIELD(s, gold, tl) ((s)->tl)
 #define HIT_POS(v) (v)
 #define HIT_OWNER(s) ((s)->owner)
@@ -120,9 +120,9 @@ extern int g_67d374;
 #define HIT_CAPACITY d2_ELEMENT_CAPACITY
 #define HIT_ITEMS ((Slot*) d2_Controls)
 #define HIT_WINDOW_ENABLED(id) (*(int*) &((D2_WIN*) d2_Windows)[id].pad3c[0x238])
-#define HIT_WINDOW g_67d38c
-#define HIT_CONTROL g_67d374
-#define HIT_RESULT g_67d388
+#define HIT_WINDOW d2_HoverWheelWindow
+#define HIT_CONTROL d2_HitControlId
+#define HIT_RESULT d2_HitWindowResult
 #define HIT_INPUT_RESULT(s) (((s)->flags1d0 & 0x10) ? 1 : 2)
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -143,8 +143,8 @@ int d2_HitTestGui(int x, int y)
 	Parent* p;
 
 	d2_HitTestWindow(x, y);
-	g_5fe730 = -1;
-	g_5fe714 = -1;
+	d2_HoverWheelWindow = -1;
+	d2_HitControlId = -1;
 	for (i = 0x2ff; i >= 0; i--) {
 		hidden = 0;
 		s = ((Slot**) d2_ZOrderStack)[i];
@@ -156,7 +156,7 @@ int d2_HitTestGui(int x, int y)
 				(short) y <= s->y + s->height && !hidden && (short) y >= s->top && (short) y <= s->bottom &&
 				!s->hidden && !s->inactive && ((Slot*) d2_Controls)[s->id].kind == 0x40 &&
 				((WindowEnable*) g_f8f384)[s->window].enabled) {
-				g_5fe730 = s->window;
+				d2_HoverWheelWindow = s->window;
 				break;
 			}
 		}
@@ -187,9 +187,9 @@ int d2_HitTestGui(int x, int y)
 				if ((short) y >= top && (short) y <= bottom && (short) x >= left && (short) x <= right &&
 					!s->inactive && (s->action2 || s->action1 || s->kind == 0x41 || s->action3)) {
 					if (!s->hidden) {
-						g_5fe714 = g_5fe710 = s->id;
+						d2_HitControlId = d2_CurrentElementId = s->id;
 						if (s->parent) {
-							g_5fe72c = s->parent->result;
+							d2_HitWindowResult = s->parent->result;
 						}
 						if (s->kind == 9) {
 							int flags;
@@ -205,17 +205,17 @@ int d2_HitTestGui(int x, int y)
 						}
 						return s->resource;
 					}
-					if (g_5fe714 == -1) {
-						g_5fe714 = s->id;
+					if (d2_HitControlId == -1) {
+						d2_HitControlId = s->id;
 					}
-					g_5fe710 = -1;
+					d2_CurrentElementId = -1;
 				}
 			}
 		}
 	}
 	r = d2_HitTestRenderableForm((short) x, (short) y);
 	if (r == -1) {
-		g_5fe710 = -1;
+		d2_CurrentElementId = -1;
 		r = -1;
 	}
 	return r;

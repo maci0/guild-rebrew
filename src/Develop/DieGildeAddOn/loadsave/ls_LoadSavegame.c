@@ -2,7 +2,7 @@
 
 #include <string.h>
 extern void* g_6333fc;
-extern int g_61a634;
+extern int gm_NextEntityId;
 extern int g_6f2618;
 extern int g_770ae0;
 extern int g_770ae4;
@@ -97,10 +97,11 @@ int ls_LoadSavegame(char* savegamePath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&g_61a634, 4, 1, stream) == 0 || ls_ReadVfsDataChecked(&g_6f2618, 4, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&g_770ae0, 0xe, 1, stream) == 0 || ls_ReadVfsDataChecked(&g_6f1bc5, 1, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&g_6f1bf8, 4, 1, stream) == 0 || ls_ReadVfsDataChecked(&g_6f1bb8, 4, 1, stream) == 0 ||
-		ls_ReadVfsDataChecked(&g_6f1bbc, 4, 1, stream) == 0 || ls_ReadVfsDataChecked(&g_6f1bc0, 4, 1, stream) == 0) {
+	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&g_6f2618, 4, 1, stream) == 0 || ls_ReadVfsDataChecked(&g_770ae0, 0xe, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&g_6f1bc5, 1, 1, stream) == 0 || ls_ReadVfsDataChecked(&g_6f1bf8, 4, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&g_6f1bb8, 4, 1, stream) == 0 || ls_ReadVfsDataChecked(&g_6f1bbc, 4, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&g_6f1bc0, 4, 1, stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}

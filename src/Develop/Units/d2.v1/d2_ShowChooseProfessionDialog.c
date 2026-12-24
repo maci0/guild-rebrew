@@ -57,7 +57,7 @@ struct control {
 	char tail[0x128];
 };
 
-extern int g_5fe710;
+extern int d2_CurrentElementId;
 extern unsigned char g_75e5a3;
 
 #endif
@@ -125,7 +125,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 		if (d2_DialogButtonAction != -1) {
 			i = 0;
 			do {
-				if (g_5fe710 == entries[i + 11]) {
+				if (d2_CurrentElementId == entries[i + 11]) {
 					g_75e5a3 = gm_GetRangeStatId(entries[i], 1);
 					d2_DialogCloseRequested = 1;
 					result = 1;

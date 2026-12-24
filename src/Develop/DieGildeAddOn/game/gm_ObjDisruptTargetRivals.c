@@ -66,7 +66,7 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 		}
 	}
 	start = gm_RandomMod(0x300);
-	step = gm_RandomSearchSteps[gm_RandomMod(0x10)];
+	step = ai_SlotSearchStepTable[gm_RandomMod(0x10)];
 	n = 3;
 	do {
 		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[start].entity_index != 0xffff &&

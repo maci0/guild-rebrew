@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Seed town markets |  | initial | Log lines 'gm_Open(): enter' and 'gm_Open(): Staedte'. For each of the 5 town market tables (0x2a90 bytes each): copy two header words from the town seed block, set two counters to 1000 and copy gm_MarketDefaults (0x2a80 bytes, 85 slots of 0x80). |  |
+| Seed town markets |  | initial | Log lines 'gm_Open(): enter' and 'gm_Open(): Staedte'. For each of the 5 town market tables (0x2a90 bytes each): copy two header words from the town seed block, set two counters to 1000 and copy gm_ProducerInitDataTable (0x2a80 bytes, 85 slots of 0x80). |  |
 | Alloc lpGebaeudePROT |  | normal | Makes room for the 88 building kinds the game knows. lpGebaeudePROT = m_alloc(0xca78): 0x58 prototypes of 0x24d bytes. |  |
 | Alloc lpGebaeudeINST |  | normal | Makes room for the buildings of the world, 256 at most. lpGebaeudeINST = m_alloc(0xa900): 0x100 instances of 0xa9 bytes, zero filled. The memset runs before the null test. |  |
 | Read A_Geb.dat |  | normal | The building prototypes of the chosen map are read from disk: what each building type contains and how many workers it holds. |  |

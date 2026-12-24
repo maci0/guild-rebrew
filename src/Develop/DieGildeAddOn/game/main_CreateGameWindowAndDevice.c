@@ -165,7 +165,7 @@ int main_CreateGameWindowAndDevice(int mode)
 		g.f_20 = 0;
 		g.near_plane = 4.0f;
 		g.far_plane = 12000.0f;
-		d3_LODMode = 2;
+		d3_ModelDetailMode = 2;
 		g.focal_length = 512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth);
 		((unsigned char*) &d3_DefaultRenderStateFlags)[1] =
 			(((unsigned char*) &d3_DefaultRenderStateFlags)[1] & 0xf9) | 1;
@@ -314,7 +314,7 @@ int main_CreateGameWindowAndDevice(int topmost)
 	g.refresh = 0x20;
 	g.f74 = 4.0f;
 	g.f78 = 12000.0f;
-	d3_LODMode = 2;
+	d3_ModelDetailMode = 2;
 	g.f7c = (512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth));
 	d3_EnumerateDisplayAdapters(main_ScreenWidth, main_ScreenHeight, topmost == 1);
 	if (!d3_CreateGraphicsDevice((HWND) main_GameWindow, (void*) d3_SelectDisplayMode, topmost == 1, 1)) {
@@ -357,8 +357,8 @@ int main_CreateGameWindowAndDevice(int topmost)
 		return 0;
 	}
 	d2_MainHwnd = (int) main_GameWindow;
-	d2_MouseRightBoundary = d2_ViewportWidth - 8;
-	d2_MouseBottomBoundary = d2_ScreenHeight;
+	io_MouseRightBound = d2_ViewportWidth - 8;
+	io_MouseBottomBound = d2_ScreenHeight;
 	d2_InitOverlayState();
 	main_PumpWindowMessages();
 	return 1;

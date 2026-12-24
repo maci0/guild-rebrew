@@ -56,7 +56,7 @@ extern int d2_CurrentWindowId;
 extern unsigned char g_f8f128[];
 extern D2_CONTROL* d2_Controls;
 extern int d2_DialogButtonAction;
-extern int g_5fe710;
+extern int d2_CurrentElementId;
 extern unsigned char g_770b84[];
 extern POS14 g_770ae0;
 extern int g_14673a0;
@@ -188,7 +188,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		}
 		if (d2_DialogButtonAction != -1) {
 			for (sel = 0; sel < 3; sel++) {
-				if (handles[sel] == g_5fe710) {
+				if (handles[sel] == d2_CurrentElementId) {
 					goto found;
 				}
 			}

@@ -16,7 +16,7 @@ int cm_ResolveSpecialEntityId(char* unused_packet, int value)
 		return cm_LastEntityId;
 	}
 	if (value == -3) {
-		return *(int*) cm_LastBuildingId;
+		return cm_LastBuildingId;
 	}
 	if (value == -4) {
 		return *(int*) cm_LastObjectId;

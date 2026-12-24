@@ -41,7 +41,7 @@ int d2_MeasureTextWidth(char*, int);
 #define SHOWTXT_TEXT(i) SHOWTXT_FIELD(i, value_088)
 #define SHOWTXT_ALLOCATE d2_AllocateElement
 #define SHOWTXT_TAG "d2:ShowTxt"
-#define SHOWTXT_FONT d2_DefaultFont
+#define SHOWTXT_FONT d2_DefaultFontId
 #define SHOWTXT_HEIGHT d2_FontHeight
 #define SHOWTXT_SCREEN_HEIGHT d2_ScreenHeight
 #define SHOWTXT_SCREEN_WIDTH d2_ViewportWidth

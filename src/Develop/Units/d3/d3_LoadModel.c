@@ -29,7 +29,7 @@ int d3_LoadModel(int baseName, int altName)
 	if (d3_FormatModelVariantName(baseName, altName, -1, key, val)) {
 		d3_LoadCachedModel(key, val);
 	}
-	if ((d3_LODMode & 0x7f) == 1) {
+	if ((d3_ModelDetailMode & 0x7f) == 1) {
 		for (i = 1; i < 3; i++) {
 			if (d3_FormatModelVariantName(baseName, altName, i, key, val)) {
 				d3_LoadCachedModel(key, val);

@@ -17,7 +17,7 @@ extern int vfs_OpenStreamCount;
 extern char g_relationship_matrix_primary[];
 extern char g_relationship_matrix_secondary[];
 extern float gv_GraveOwnerShare[];
-extern int gv_GraveWorkerEntryCapacityByType[];
+extern const int g_field_worker_count_wt0[4];
 extern const float g_const_1_0f;
 extern float g_const_neg_1_0;
 extern int gm_NextNonHumanFamilyId;

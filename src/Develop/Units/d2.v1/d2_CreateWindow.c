@@ -343,7 +343,7 @@ found:
 	rec->x27c = ei;
 	rec->x280 = 1;
 	rec->refcountResourceId = -1;
-	rec->defaultFontId = d2_DefaultFont;
+	rec->defaultFontId = d2_DefaultFontId;
 	rec->x284 = -1;
 	rec->used = 1;
 	rec->scrollDownButtonId = -1;

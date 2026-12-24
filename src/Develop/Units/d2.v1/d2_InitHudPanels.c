@@ -1,14 +1,14 @@
 #ifdef REBREW_GOLD
 extern short d2_GoldScreenHeight;
 extern short d2_GoldViewportWidth;
-extern int d2_GoldHudClockRectSlot;
+extern int d2_HudClockRectSlot;
 extern int d2_HudTopBarWindowId;
 extern void* d2_GoldHudRightBarShape;
 extern char* d2_GoldUiDrawingSurface;
 extern int d3_GoldViewportLeft;
 extern int d3_GoldViewportTop;
-extern int d3_GoldViewportRight;
-extern int d3_GoldViewportBottom;
+extern int d3_ViewportRight_2;
+extern int d3_ViewportBottom_2;
 extern int d2_GoldDirtyMaxX;
 extern int d2_GoldDirtyMaxY;
 extern int d2_GoldDirtyMinX;
@@ -17,8 +17,8 @@ extern unsigned char shp_GoldKeyColorRed;
 extern unsigned char shp_GoldKeyColorGreen;
 extern unsigned char shp_GoldKeyColorBlue;
 extern int d2_GoldGroundplanElements[15];
-extern int d2_GoldHudThemeResourceId;
-extern int d2_GoldEventBarToggleButtonId;
+extern int d2_HudThemeResourceId;
+extern int d2_EventBarToggleButtonId;
 extern int* d2_GoldControlTable;
 extern char* d2_GoldHudAuxSurface;
 
@@ -45,7 +45,7 @@ void d2_InitHudPanels(int resource_id)
 	char* shape;
 
 	d2_SetClipRect(0, 0, d2_GoldViewportWidth, d2_GoldScreenHeight);
-	d2_GoldHudClockRectSlot = d2_AllocHudRectSlot(d2_GoldViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
+	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_GoldViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	d2_HudTopBarWindowId = d2_CreateWindow(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_HudTopBarWindowId, 1);
 
@@ -64,8 +64,8 @@ void d2_InitHudPanels(int resource_id)
 		d2_GoldHudRightBarShape = shp_CreateShapeFromSurface(
 			d3_GoldViewportLeft,
 			d3_GoldViewportTop,
-			d3_GoldViewportRight - d3_GoldViewportLeft + 1,
-			d3_GoldViewportBottom - d3_GoldViewportTop,
+			d3_ViewportRight_2 - d3_GoldViewportLeft + 1,
+			d3_ViewportBottom_2 - d3_GoldViewportTop,
 			d2_GoldUiDrawingSurface,
 			0,
 			1
@@ -78,7 +78,7 @@ void d2_InitHudPanels(int resource_id)
 		d2_GoldGroundplanElements[i] = -1;
 	}
 
-	d2_GoldDirtyMinX = d3_GoldViewportRight;
+	d2_GoldDirtyMinX = d3_ViewportRight_2;
 	d2_GoldDirtyMaxX = d3_GoldViewportLeft;
 	d2_GoldDirtyMaxY = d3_GoldViewportTop;
 
@@ -86,17 +86,17 @@ void d2_InitHudPanels(int resource_id)
 		surface_description[i] = 0;
 	}
 
-	d2_GoldHudThemeResourceId = resource_id;
-	d2_GoldDirtyMinY = d3_GoldViewportBottom;
+	d2_HudThemeResourceId = resource_id;
+	d2_GoldDirtyMinY = d3_ViewportBottom_2;
 	surface_description[1] = 0x68;
 	surface_description[2] = 0x6e;
 
 	d2_GoldHudAuxSurface = d2_CreateSurface(surface_description, 3);
 	d2_ClearSurface(d2_GoldHudAuxSurface);
 
-	d2_GoldEventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
-	*(int*) ((char*) (d2_GoldControlTable + d2_GoldEventBarToggleButtonId * 187) + 0x4c) = 1;
-	d2_SetSlotVisibility(d2_GoldEventBarToggleButtonId, 0);
+	d2_EventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
+	*(int*) ((char*) (d2_GoldControlTable + d2_EventBarToggleButtonId * 187) + 0x4c) = 1;
+	d2_SetSlotVisibility(d2_EventBarToggleButtonId, 0);
 }
 #else
 #include <string.h>

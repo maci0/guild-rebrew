@@ -11,7 +11,7 @@ extern unsigned char g_entity_base[];
 
 extern int dword_100f1dc;
 extern int dword_14ce8e0;
-extern int dword_67d370;
+extern int d2_CurrentElementId;
 extern unsigned short word_774970;
 extern unsigned char byte_7f4e28[];
 #include "Develop/Units/vfs/txt_text_ids.h"
@@ -130,7 +130,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 			dword_774654 = 1;
 		}
 		else if (dword_100f1dc != -1) {
-			if (dword_67d370 == ok) {
+			if (d2_CurrentElementId == ok) {
 				denied = 0;
 				found = 0;
 				r = d2_CheckActionBlocker((int) gm_EntitySlotTable + word_774970 * 0x21c, 4);
@@ -195,7 +195,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 					}
 				}
 			}
-			else if (dword_67d370 == cancel) {
+			else if (d2_CurrentElementId == cancel) {
 				dword_774654 = 1;
 			}
 		}

@@ -94,7 +94,6 @@ typedef struct {
 #define CHARACTER_ENTITIES gm_EntitySlotTable
 #define CHARACTER_RELATIONS gm_EntityRelationMatrix
 extern int gm_CurrentHumanFamilyCount;
-extern int gm_DynastySequenceCounter;
 #define CHARACTER_RELATION_FLAGS gm_RelationDeltaMatrix
 #define CHARACTER_MALE_NAMES ((char**) ((char*) txt_TextEntries + 0xa9c))
 #define CHARACTER_FEMALE_NAMES ((char**) ((char*) txt_TextEntries + 0xdb0))

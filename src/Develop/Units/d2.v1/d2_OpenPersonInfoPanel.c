@@ -63,7 +63,7 @@ typedef struct {
 } D2_INFOPANEL_CTL_GOLD;
 
 extern D2_INFOPANEL_WIN_GOLD g_f8f128[];
-extern int g_623870; /* GOLD 0x00623870: the panel's value gauge */
+extern int d2_CurrentValueBar; /* GOLD 0x00623870: the panel's value gauge */
 #endif
 
 /* ADDRESS: GOLDDETL 0x00517140 */
@@ -95,8 +95,8 @@ void d2_OpenPersonInfoPanel(char* e)
 		io_AppendText("%s %i%%", buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		x = (g_f8f128[d2_CurrentWindowId].width - 0x30) >> 1;
-		g_623870 = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
-		d2_SetElementValue(g_623870, -0x7f, 0x7f, rel);
+		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
+		d2_SetElementValue(d2_CurrentValueBar, -0x7f, 0x7f, rel);
 		if (e[2] == 5 || e[2] == 6 || e[2] == 7) {
 			d2_AddElementToWindow(x - 8, 0x30, *(int*) (e + 0x54), d2_CurrentWindowId);
 		}

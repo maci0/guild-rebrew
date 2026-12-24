@@ -364,7 +364,7 @@ void d2_HandleTextInput(void)
 					controls = (D2_CTRL_VIEW*) d2_Controls;
 					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
 					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
-					d2_ActiveSliderOffsetY = d2_MouseBottomBoundary - saved;
+					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					d2_ActiveControlIdleState = 0;
 					break;
@@ -383,7 +383,7 @@ void d2_HandleTextInput(void)
 					controls = (D2_CTRL_VIEW*) d2_Controls;
 					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
 					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
-					d2_ActiveSliderOffsetY = d2_MouseBottomBoundary - saved;
+					d2_ActiveSliderOffsetY = io_MouseBottomBound - saved;
 					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 					d2_ActiveControlIdleState = 0;
 					break;
