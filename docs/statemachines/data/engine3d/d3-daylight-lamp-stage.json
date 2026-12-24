@@ -131,7 +131,7 @@
       "to": "stage0",
       "event": "reset",
       "doc": "The weather setup starts a new cycle, so both lamp changes can happen again.",
-      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:226"
+      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:224"
     }
   ],
   "notes": [

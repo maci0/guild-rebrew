@@ -67,7 +67,7 @@
     {
       "id": "close",
       "label": "nt_CloseBroadcastSocket()",
-      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:147)."
+      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:146)."
     }
   ],
   "initial": "closed",

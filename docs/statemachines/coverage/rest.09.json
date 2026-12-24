@@ -78,21 +78,6 @@
     "reason": "Empty callback for a window scroll change."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_WriteBmpFile.c",
-    "verdict": "stateless",
-    "reason": "Writes an 8 bit palettized top-down BMP file from a pixel buffer and palette."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_WritePixel16.c",
-    "verdict": "stateless",
-    "reason": "Stores one 16 bit pixel into a surface at x, y."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_WritePixelRgb.c",
-    "verdict": "stateless",
-    "reason": "Stores three color bytes into a pixel."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_WaitHistoryMissionDialog.c",
     "verdict": "machine",
     "machine": "ui-d2-mission-turn-end-dialogs"
@@ -106,11 +91,6 @@
     "file": "src/Develop/Units/d2.v1/d2_SubDisplayCounter.c",
     "verdict": "machine",
     "machine": "ui-d2-display-counter-slots"
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_bmp24_loader.c",
-    "verdict": "stateless",
-    "reason": "Reads the size of an uncompressed 24 bit BMP and loads it into a new locked surface, choosing the large surface flag when it exceeds d2_MaxBmpTextureSize."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_camera_bookmarks.c",
@@ -319,11 +299,6 @@
     "reason": "Returns the window handle of a video list node found by id, or 0."
   },
   {
-    "file": "src/Develop/Units/d3/InitColorTable.c",
-    "verdict": "stateless",
-    "reason": "Fills the six d3_SceneLightingColors entries with fixed ARGB values."
-  },
-  {
     "file": "src/Develop/Units/d3/LightCalc.c",
     "verdict": "stateless",
     "reason": "Scene script command wrapper that calls UpdateSceneLighting with its byte argument."
@@ -432,12 +407,6 @@
     "reason": "Allocates and initialises an object's draw data block (four animation contexts, light scale 1.0, flag 0x40) when the object has none yet."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AddRefTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "Raises a texture's reference count, or for the first frame of an animated texture the count of every referenced frame of its group in d3_TextureBank; GOLD also holds a palette BMP loader."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_AlignObjectToTerrain.c",
     "verdict": "stateless",
     "reason": "Measures a building's footprint against the floor and the meshes of its siblings, moves it vertically onto the low or high bound and sets alignment flag 0x04; each call recomputes from geometry and returns 1 on any rejection."
@@ -466,12 +435,6 @@
     "file": "src/Develop/Units/d3/d3_AllocShadowTextures.c",
     "verdict": "stateless",
     "reason": "Creates up to three render-to-surface objects for shadow sizes doubling from d3_ShadowTextureSize to the maximum and clears the unused entries."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_AllocTextureSlot.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "Picks a texture bank slot with reference count 0, from the front for opaque styles and from the back otherwise, returning none when d3_TextureCount equals the bank size."
   },
   {
     "file": "src/Develop/Units/d3/d3_AnimateCameraToNode.c",
@@ -604,12 +567,6 @@
     "verdict": "part-of",
     "machine": "d3-bind-entity-scene-object",
     "reason": "Scene visitor that binds an object to every used building record whose entity id matches the object's +0x204 id."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_BlendLightSet.c",
-    "verdict": "part-of",
-    "machine": "d3-gold-scene-lighting-update",
-    "reason": "The C body is a stub; native GOLD 0x00449de0 takes a preset index below 7 and a fraction in 0..1, blends lighting preset i with (i+1) mod 7 into the ambient color at 0x5fcc78, stores a value at 0x5fbcfc, calls UpdateSceneLighting and returns 1 (0 on bad input)."
   },
   {
     "file": "src/Develop/Units/d3/d3_BlendObjectMorphVertices.c",
@@ -817,18 +774,6 @@
     "file": "src/Develop/Units/d3/d3_CloneObject.c",
     "verdict": "stateless",
     "reason": "Allocates a copy of a scene object named with a trailing underscore, copying transform, light info, body and flags, adding draw data and model parts, and placing it at the source pose."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CloneTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "Copies a texture record into a free bank slot with reference count 1, the new style key and the source alias, raises d3_TextureCount, and clones every frame of an animated texture under a new group id."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c",
-    "verdict": "part-of",
-    "machine": "d3-object-transparency-mode",
-    "reason": "Clones an opaque texture with a new color style when the requested style is not opaque, used when an object becomes transparent."
   },
   {
     "file": "src/Develop/Units/d3/d3_CollectAffectingLights.c",
@@ -1047,12 +992,6 @@
     "reason": "Finds the he_<serial> construction object of a Hausbau (house building) action and returns the highest build stage number in its child mesh names, resetting their pick masks."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateConfiguredParticleEmitter.c",
-    "verdict": "part-of",
-    "machine": "d3-particle-emitter-lifecycle",
-    "reason": "GOLD factory that creates a particle system with the update callback for configuration kind 0, 1 or 2, copies the 0xa4 byte configuration into it and sets position and direction."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_CreateDeviceTexture.c",
     "verdict": "stateless",
     "reason": "Releases the previous texture in the output slot and creates a square Direct3D texture with the given mip levels."
@@ -1068,12 +1007,6 @@
     "verdict": "part-of",
     "machine": "d3-explosion-particles",
     "reason": "Creates an \"Explosion\" particle system at a position and gives each particle an outward start velocity on a sphere shell, every sixth one slower."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateHardwareTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "GOLD: claims a free texture bank slot for a render texture of a given size with reference count 1, mip and color key flags, and counts it."
   },
   {
     "file": "src/Develop/Units/d3_tools/d3_CreateLensFlareEmitter.c",
@@ -1125,50 +1058,16 @@
     "reason": "Unless cut_SkipMode is set, creates the cutscene rain effect and stores it in d3_ActiveRain."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateSceneResource.c",
-    "verdict": "part-of",
-    "machine": "d3-scene-render-lock",
-    "reason": "Loads a texture resource when the device allows it, and draws a rotated screen space texture quad that refuses while d3_SceneRenderLock is held and holds it while drawing."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateSceneTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-shadow-texture-cache-slot",
-    "reason": "GOLD texture slot constructor: allocates a texture slot, fills name, size, color key, mip and frame delay flags and bit depth, then builds the surface or allocates a size*size pixel buffer with a palette."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateSkyDomeBuffers.c",
-    "verdict": "stateless",
-    "reason": "Releases and recreates the sky dome vertex and index buffers on the device and resets the dome's cached index to -1."
-  },
-  {
     "file": "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c",
     "verdict": "part-of",
     "machine": "d3-mine-explosion",
     "reason": "Creates a \"Rauch\" particle system and seeds each particle with a jittered direction, rise factors, a randomised color and a staggered start tick."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-shadow-texture-cache-slot",
-    "reason": "Allocates a texture slot, sets name, size, color key, format, frame delay and mip flags with reference count 1, counts it and creates its device surface."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateTextureSurface.c",
-    "verdict": "stateless",
-    "reason": "Stores the format on a texture record and creates its device texture with the default mip levels unless the no-mipmap flag is set."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_DeactivateObjectAnimation.c",
     "verdict": "part-of",
     "machine": "ch-animation-pause",
     "reason": "Clears the active bit of every one of the object's three animation slots whose name matches the given animation."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_DestroyActiveSky.c",
-    "verdict": "part-of",
-    "machine": "d3-weather-sky-blend",
-    "reason": "GOLD shutdown helper that destroys the active sky at 0x633dd4 and clears the pointer."
   },
   {
     "file": "src/Develop/Units/d3/d3_DestroyAllEffects.c",
@@ -1207,22 +1106,10 @@
     "reason": "Unless cut_SkipMode is set, removes the cutscene sky layer, frees the cutscene sky dome and clears d3_ActiveSky."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroySkySystem.c",
-    "verdict": "part-of",
-    "machine": "d3-weather-sky-blend",
-    "reason": "Frees the sky dome held in d3_ActiveSky and clears it at engine shutdown."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_DestroySunRayObject.c",
     "verdict": "part-of",
     "machine": "d3-sun-rays-fade",
     "reason": "Destroys the sun ray object in its own scene context, clears SonnenstrahlenAktiv and restores the previous context."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-object-transparency-mode",
-    "reason": "Returns a texture's original source texture, releasing the color-keyed copy and, if asked, the copies of its other animation frames."
   },
   {
     "file": "src/Develop/Units/d3/d3_DetachEntitySceneSubtree.c",

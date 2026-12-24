@@ -1,11 +1,6 @@
 [
   {
-    "file": "src/Develop/Units/d3/d3_ReloadAllTextures.c",
-    "verdict": "machine",
-    "machine": "d3-texture-bank-reload"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c",
+    "file": "src/Develop/Units/d3/ts_texture.c",
     "verdict": "machine",
     "machine": "d3-texture-bank-reload"
   },
@@ -27,15 +22,9 @@
     "machine": "d3-render-scene-cameras"
   },
   {
-    "file": "src/Develop/Units/d3/d3_RenderSky.c",
+    "file": "src/Develop/Units/d3/d3_sky.c",
     "verdict": "machine",
     "machine": "d3-sky-dome-update"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_RenderSkyLayer.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-dome-update",
-    "reason": "Draws one sky layer in the draw stage; skips layers with alpha 0."
   },
   {
     "file": "src/Develop/Units/d3/d3_ResampleHeightMapRegion.c",
@@ -86,11 +75,6 @@
     "file": "src/Develop/Units/d3/d3_SetupLeftEdgeStep.c",
     "verdict": "stateless",
     "reason": "Rasteriser helper: computes the left edge slope and start x for one triangle edge into the global scan conversion registers, recomputed for every edge. Native GOLDTL 0x00456400 checked: it writes only those registers."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ShutdownTextures.c",
-    "verdict": "machine",
-    "machine": "d3-texture-bank-reload"
   },
   {
     "file": "src/Develop/Units/d3/d3_SpawnObject.c",
@@ -172,20 +156,10 @@
     "machine": "d3-particle-effect-lifecycle"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateAndRenderSky.c",
-    "verdict": "machine",
-    "machine": "d3-sky-dome-update"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpdateAnimatedFloorMaterials.c",
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
     "reason": "Advances floor texture frames, scroll and wave phases inside the water stage; phases are derived from elapsed ticks."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c",
-    "verdict": "stateless",
-    "reason": "Picks the texture animation frame from the game clock and a per object hash and writes it into the material slots; the frame is recomputed every call, nothing is stepped."
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateBloodParticles.c",
@@ -436,11 +410,5 @@
     "verdict": "part-of",
     "machine": "d3-render-material-state",
     "reason": "Source of the reset event."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SetSkyLayerTransition.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-layer-alpha-fade",
-    "reason": "Source of the start and snap events."
   }
 ]

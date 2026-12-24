@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "function": "d3_DetachAndReleaseTexture",
       "module": "GOLDTL",
       "va": "0x0045d320",

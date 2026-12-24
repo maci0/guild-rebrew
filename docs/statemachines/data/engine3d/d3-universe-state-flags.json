@@ -49,7 +49,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_DisposeSceneContext.c",
+      "file": "src/Develop/Units/d3/d3_interface.c",
       "function": "d3_DisposeSceneContext",
       "module": "GOLDTL",
       "va": "0x004437a0",
@@ -171,8 +171,8 @@
       "actions": [
         "f = 0"
       ],
-      "doc": "Also d3_DisposeSceneContext.c:75.",
-      "src": "d3_ClearSceneState.c:171"
+      "doc": "Also d3_interface.c:760.",
+      "src": "d3_ClearSceneState.c:169"
     },
     {
       "from": "route",
@@ -204,7 +204,7 @@
     }
   ],
   "notes": [
-    "The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (GOLDTL.d3_SelectSceneContext.c:97 and :213).",
+    "The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_interface.c:463 and :579).",
     "Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.",
     "d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence."
   ]

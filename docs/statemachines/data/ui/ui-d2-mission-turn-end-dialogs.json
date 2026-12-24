@@ -185,7 +185,7 @@
         "io_AppendText"
       ],
       "src": "d2_mission_dialogs.c:46",
-      "doc": "Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog.c:39-49)."
+      "doc": "Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog.c:37-47)."
     },
     {
       "from": "route",
@@ -204,7 +204,7 @@
       "actions": [
         "r = 3"
       ],
-      "src": "d2_WaitHistoryMissionDialog.c:53",
+      "src": "d2_WaitHistoryMissionDialog.c:51",
       "doc": "The holder finished and the game is being left, so the follow up is the exit to the game loop."
     },
     {
@@ -215,14 +215,14 @@
       "actions": [
         "r = (mission != 5) + 1"
       ],
-      "src": "d2_WaitHistoryMissionDialog.c:56",
+      "src": "d2_WaitHistoryMissionDialog.c:54",
       "doc": "The holder finished. If the history mission is still selected the follow up is the mission spec dialog, otherwise the holder picked another mission and the special mission dialog follows. The close request is set at line 57."
     },
     {
       "from": "waiting",
       "to": "waiting",
       "event": "frame",
-      "src": "d2_WaitHistoryMissionDialog.c:60",
+      "src": "d2_WaitHistoryMissionDialog.c:58",
       "doc": "The holder is still deciding; the frame loop keeps running the form."
     },
     {
@@ -232,7 +232,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_WaitHistoryMissionDialog.c:64",
+      "src": "d2_WaitHistoryMissionDialog.c:62",
       "doc": "The form was closed before the mission ended, so r is 0 and no follow up dialog opens."
     },
     {
@@ -244,7 +244,7 @@
         "d2_DestroyForm",
         "d2_ShowMissionSpecDialog"
       ],
-      "src": "d2_WaitHistoryMissionDialog.c:66",
+      "src": "d2_WaitHistoryMissionDialog.c:64",
       "doc": "Shows the spec of the mission in gm_MissionJobs."
     },
     {
@@ -256,7 +256,7 @@
         "d2_DestroyForm",
         "d2_RunSpecialMissionDialog"
       ],
-      "src": "d2_WaitHistoryMissionDialog.c:70",
+      "src": "d2_WaitHistoryMissionDialog.c:68",
       "doc": "Opens the special mission dialog."
     },
     {
@@ -267,14 +267,14 @@
         "d2_DestroyForm",
         "main_ExitToGameLoop"
       ],
-      "src": "d2_WaitHistoryMissionDialog.c:74",
+      "src": "d2_WaitHistoryMissionDialog.c:72",
       "doc": "Leaves to the game loop."
     },
     {
       "from": "closing",
       "to": "closing",
       "event": "frame",
-      "src": "d2_WaitHistoryMissionDialog.c:60",
+      "src": "d2_WaitHistoryMissionDialog.c:58",
       "doc": "The close request is processed by the next frame."
     },
     {

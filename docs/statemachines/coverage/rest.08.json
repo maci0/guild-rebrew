@@ -30,11 +30,6 @@
     "reason": "Rolls a random 0..2 for each pair of seance lines and fills the voice clip ids and line ids for both lines of the pair, advancing the base by 6 per pair."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SaveBMP24.c",
-    "verdict": "stateless",
-    "reason": "Writes w by h RGB pixels to a top-down 24-bit BMP file, swapping red and blue per row, and returns 1 on success or 0 when the file cannot be opened."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c",
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
@@ -290,11 +285,6 @@
     "reason": "Copies the text into d2_HoverTextBuffer, the text the hover tooltip draws."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetPixel16.c",
-    "verdict": "stateless",
-    "reason": "Writes one 16-bit pixel when (x, y) lies inside both the surface and its clip rectangle, returning 1, else 0."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_SetProgressPercent.c",
     "verdict": "machine",
     "machine": "ui-d2-loading-screen"
@@ -314,11 +304,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-render-element-kinds",
     "reason": "GOLD: writes control +0x38 = (flag == 0) on a control and, for a window, on all its children and its three scroll controls; +0x38 is the GOLD slot that d2_AddWindowChild copies from the window like the TL hidden flag +0x48 the renderer skips on."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c",
-    "verdict": "stateless",
-    "reason": "Stores the clip rectangle x, y, x+w, y+h in a surface record when the surface is not null."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_SetTextColor.c",
@@ -357,11 +342,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-alchemist-menu",
     "reason": "Alchemy formula book (form Alchemistry2): lists up to six formulas as a radio group with progress bars, shows the running research with a gauge, rebuilds when the action changes or 0x32 ticks pass, and sends a recipe or research request on the two buttons; native 0x00585030 has the same calls."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ShowAlignedText.c",
-    "verdict": "stateless",
-    "reason": "GOLD: three helpers that add a centered (with optional paintbox render), right aligned or left aligned text control of the given width and font to the current window."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c",

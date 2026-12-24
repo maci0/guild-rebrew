@@ -37,7 +37,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_GetBMPData.c",
+      "file": "src/Develop/Units/d2.v1/GFX.c",
       "function": "d2_GetBMPData",
       "module": "GOLDTL",
       "va": "0x004754b0",
@@ -115,14 +115,14 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/gfx_CreateSurface.c",
+      "file": "src/Develop/Units/d2.v1/GFX.c",
       "function": "d2_CreateSurface",
       "module": "GOLD",
       "va": "0x00478cb0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c",
+      "file": "src/Develop/Units/d2.v1/GFX.c",
       "function": "d2_WriteSurfacePixel",
       "module": "GOLDTL",
       "va": "0x00476b10",
@@ -138,7 +138,7 @@
     },
     {
       "function": "d2_LockSurface",
-      "file": "src/Develop/Units/d2.v1/d2_LockSurface.c",
+      "file": "src/Develop/Units/d2.v1/GFX.c",
       "module": "GOLDTL",
       "va": "0x00475fd0",
       "status": "EXACT",

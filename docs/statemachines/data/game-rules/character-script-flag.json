@@ -296,7 +296,7 @@
         "d2_InitProdSettingControls"
       ],
       "doc": "The player lets the master run the business. The word is sent as an attribute change for master+0x1b4 and again for building+0x99.",
-      "src": "d2_RunProdSettingsDialog.c:275"
+      "src": "d2_RunProdSettingsDialog.c:274"
     },
     {
       "from": "*",
@@ -312,7 +312,7 @@
         "d2_InitProdSettingControls"
       ],
       "doc": "The player takes the business back from the master.",
-      "src": "d2_RunProdSettingsDialog.c:291"
+      "src": "d2_RunProdSettingsDialog.c:290"
     },
     {
       "from": "clear",

@@ -125,7 +125,7 @@
         "sb_PlayVoice"
       ],
       "doc": "Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it.",
-      "src": "d3_UpdateLightningAndThunder.c:32"
+      "src": "d3_UpdateLightningAndThunder.c:31"
     },
     {
       "from": "flash",
@@ -160,14 +160,14 @@
       "to": "dark",
       "event": "frame",
       "doc": "Calm hour or no luck on the roll: no strike this frame.",
-      "src": "d3_UpdateLightningAndThunder.c:29"
+      "src": "d3_UpdateLightningAndThunder.c:28"
     },
     {
       "from": "flash",
       "to": "flash",
       "event": "frame",
       "doc": "No new strike; the running flash continues.",
-      "src": "d3_UpdateLightningAndThunder.c:29"
+      "src": "d3_UpdateLightningAndThunder.c:28"
     },
     {
       "from": "*",
@@ -177,7 +177,7 @@
         "length = 0"
       ],
       "doc": "New weather is set up and any flash is cancelled.",
-      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:134"
+      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:132"
     }
   ],
   "notes": [

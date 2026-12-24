@@ -128,7 +128,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_ff_Objekt"
       ],
-      "src": "command.c:7534",
+      "src": "command.c:7529",
       "doc": "A clear is requested and more than one game year has passed since the last one."
     },
     {
@@ -139,7 +139,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:7540",
+      "src": "command.c:7535",
       "doc": "A clear is requested too early, or the object is missing."
     },
     {
@@ -155,7 +155,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_ff_Objekt"
       ],
-      "src": "command.c:7566",
+      "src": "command.c:7561",
       "doc": "A buy is requested for an id that is listed."
     },
     {
@@ -166,7 +166,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:7564",
+      "src": "command.c:7559",
       "doc": "A buy is requested but the buyer, the object or the entry is missing."
     },
     {
@@ -176,40 +176,40 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:7569",
+      "src": "command.c:7564",
       "doc": "The code is neither clear nor buy."
     },
     {
       "from": "cleared",
       "to": "idle",
       "event": "return",
-      "src": "command.c:7572",
+      "src": "command.c:7567",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "bought",
       "to": "idle",
       "event": "return",
-      "src": "command.c:7572",
+      "src": "command.c:7567",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "passed",
       "to": "idle",
       "event": "return",
-      "src": "command.c:7572",
+      "src": "command.c:7567",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "rejected",
       "to": "idle",
       "event": "return",
-      "src": "command.c:7540",
+      "src": "command.c:7535",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
-    "The group check cm_ChkElectionOrTrade (command.c:3145) rejects 'cler' when years <= 1, rejects 'buy ' when no slot matches, and rejects every other code. It reads the year as ushort pointer + 0x14 (command.c:3155) and the handler as byte offset 0x28 (command.c:7533); both are the same field.",
+    "The group check cm_ChkElectionOrTrade (command.c:3145) rejects 'cler' when years <= 1, rejects 'buy ' when no slot matches, and rejects every other code. It reads the year as ushort pointer + 0x14 (command.c:3155) and the handler as byte offset 0x28 (command.c:7528); both are the same field.",
     "The check queries prototype 300 and the handler 0x12c, the same number.",
     "The names 'election' and 'trade' are inherited and do not fit. Object 0x12c is the evidence offer of a Dunkle Ecke: he_ClearDunkleEcke (GOLDTL 0x005475c0, RELOC) walks the buildings of type 0x16, finds object 0x120 and its child 0x12c and sends 'cler' (log text clear dunkle ecke); d2_ShowDunkleEcke (0x005a2970, RELOC, log text buy dunkle ecke) and ai_RequestBuyGood (0x004ab3e0, RELOC) send 'buy ' together with cm_RequestLinkEvidence and the payment to the owner.",
     "Client handler cm_ClientExElectionOrTrade (cm_election_trade_commands.c:39, GOLDTL 0x004ccf10, RELOC) has the same tests and writes, with two differences: it measures the year with the first word of gm_GameTime instead of gm_CurrentYear, and after a 'buy ' on the machine of the dark corner's owner it posts message 0x20bc (buyer, building, price) through he_NotifyPlotSlotPurchase."

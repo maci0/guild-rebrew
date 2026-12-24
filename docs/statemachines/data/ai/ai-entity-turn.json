@@ -217,14 +217,14 @@
         "cm_RequestAssignWorker"
       ],
       "doc": "For each unmanned workshop a Meister is requested with the two prototype values at +0x230 and +0x223. The log line '%s stellt Meister fuer '%s' ein' (hires a Meister for) is formatted but not shown.",
-      "src": "ai_UpdateEntityTurn.c:90"
+      "src": "ai_UpdateEntityTurn.c:91"
     },
     {
       "from": "c-alive",
       "to": "idle",
       "guard": "health <= 0",
       "doc": "The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before this test.",
-      "src": "ai_UpdateEntityTurn.c:106"
+      "src": "ai_UpdateEntityTurn.c:107"
     },
     {
       "from": "c-alive",
@@ -233,7 +233,7 @@
         "ai_UpdateEntityFeud"
       ],
       "doc": "The entity lives and reviews its feud.",
-      "src": "ai_UpdateEntityTurn.c:108"
+      "src": "ai_UpdateEntityTurn.c:109"
     },
     {
       "from": "c-feud",
@@ -242,14 +242,14 @@
         "ai_BuildActionCandidates"
       ],
       "doc": "With the feud target known the action candidates are rebuilt.",
-      "src": "ai_UpdateEntityTurn.c:109"
+      "src": "ai_UpdateEntityTurn.c:110"
     },
     {
       "from": "c-select",
       "to": "idle",
       "guard": "busy != 0",
       "doc": "The entity is busy with something, so no method is scored at all. The feud global is cleared.",
-      "src": "ai_UpdateEntityTurn.c:111"
+      "src": "ai_UpdateEntityTurn.c:112"
     },
     {
       "from": "c-select",
@@ -259,7 +259,7 @@
         "ai_SelectEntityMethod"
       ],
       "doc": "No method is worth doing. The feud global is cleared.",
-      "src": "ai_UpdateEntityTurn.c:111"
+      "src": "ai_UpdateEntityTurn.c:112"
     },
     {
       "from": "c-select",
@@ -268,7 +268,7 @@
         "ai_SelectEntityMethod"
       ],
       "doc": "The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before.",
-      "src": "ai_UpdateEntityTurn.c:112"
+      "src": "ai_UpdateEntityTurn.c:113"
     },
     {
       "from": "c-run",
@@ -281,13 +281,13 @@
         "ai_RunSelectedMethod"
       ],
       "doc": "The method is executed and its desire effects are applied. The feud global is cleared afterwards.",
-      "src": "ai_UpdateEntityTurn.c:114"
+      "src": "ai_UpdateEntityTurn.c:115"
     },
     {
       "from": "c-run",
       "to": "idle",
       "doc": "The same method as last turn and not repeatable: nothing runs. The feud global is cleared.",
-      "src": "ai_UpdateEntityTurn.c:117"
+      "src": "ai_UpdateEntityTurn.c:118"
     }
   ],
   "notes": [

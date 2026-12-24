@@ -118,21 +118,21 @@
       "to": "roll",
       "event": "new-day",
       "doc": "A new day begins after a day without snow, and its weather is rolled.",
-      "src": "gm_UpdateWeatherAndSky.c:82"
+      "src": "gm_UpdateWeatherAndSky.c:80"
     },
     {
       "from": "snow",
       "to": "roll",
       "event": "new-day",
       "doc": "A new day begins after a day of snow, and its weather is rolled.",
-      "src": "gm_UpdateWeatherAndSky.c:82"
+      "src": "gm_UpdateWeatherAndSky.c:80"
     },
     {
       "from": "snow-rain",
       "to": "roll",
       "event": "new-day",
       "doc": "A new day begins after a day of snow mixed with rain, and its weather is rolled.",
-      "src": "gm_UpdateWeatherAndSky.c:82"
+      "src": "gm_UpdateWeatherAndSky.c:80"
     },
     {
       "from": "roll",
@@ -148,7 +148,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Winter, and the roll falls under half the weather chance of the town: snow mixed with rain.",
-      "src": "gm_UpdateWeatherAndSky.c:84"
+      "src": "gm_UpdateWeatherAndSky.c:82"
     },
     {
       "from": "roll",
@@ -164,7 +164,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Winter otherwise: plain snow.",
-      "src": "gm_UpdateWeatherAndSky.c:144"
+      "src": "gm_UpdateWeatherAndSky.c:142"
     },
     {
       "from": "roll",
@@ -179,7 +179,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths.",
-      "src": "gm_UpdateWeatherAndSky.c:87"
+      "src": "gm_UpdateWeatherAndSky.c:85"
     },
     {
       "from": "rain-weather",
@@ -195,7 +195,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored day is applied again: effects, the three sky layers and the lighting of every loaded scene are rebuilt.",
-      "src": "gm_UpdateWeatherAndSky.c:159"
+      "src": "gm_UpdateWeatherAndSky.c:157"
     },
     {
       "from": "snow",
@@ -211,7 +211,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored snow day is applied again.",
-      "src": "gm_UpdateWeatherAndSky.c:144"
+      "src": "gm_UpdateWeatherAndSky.c:142"
     },
     {
       "from": "snow-rain",
@@ -228,7 +228,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored mixed day is applied again.",
-      "src": "gm_UpdateWeatherAndSky.c:150"
+      "src": "gm_UpdateWeatherAndSky.c:148"
     }
   ],
   "notes": [

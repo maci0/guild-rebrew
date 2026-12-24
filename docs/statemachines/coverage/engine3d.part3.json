@@ -66,11 +66,6 @@
     "machine": "d3-terrain-season-textures"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c",
-    "verdict": "machine",
-    "machine": "d3-texture-scroll-offsets"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c",
     "verdict": "machine",
     "machine": "d3-weather-sky-blend"

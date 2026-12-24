@@ -9,21 +9,21 @@
   "sources": [
     {
       "function": "d3_UpdateAndRenderSky",
-      "file": "src/Develop/Units/d3/d3_UpdateAndRenderSky.c",
+      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"
     },
     {
       "function": "d3_RenderSky",
-      "file": "src/Develop/Units/d3/d3_RenderSky.c",
+      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLD",
       "va": "0x0045d4f0",
       "basis": "source"
     },
     {
       "function": "d3_SetSkyLayerTransition",
-      "file": "src/Develop/Units/d3/d3_SetSkyLayerTransition.c",
+      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLDTL",
       "va": "0x00459980",
       "basis": "source"

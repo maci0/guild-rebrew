@@ -9,7 +9,7 @@
   "stateVar": "d3_InteriorSupermap",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c",
+      "file": "src/Develop/Units/d3/d3_interface.c",
       "function": "d3_SelectSceneContext",
       "module": "GOLDTL",
       "va": "0x004432d0",
@@ -111,7 +111,7 @@
       "to": "absent",
       "event": "context-switch",
       "doc": "The new scene has terrain and there was no interior shadow map, so nothing is needed.",
-      "src": "GOLDTL.d3_SelectSceneContext.c:326"
+      "src": "d3_interface.c:692"
     },
     {
       "from": "present",
@@ -122,7 +122,7 @@
         "d3sm_Rebuild"
       ],
       "doc": "Another indoor scene became visible; the existing shadow map is rebuilt for its objects.",
-      "src": "GOLDTL.d3_SelectSceneContext.c:319"
+      "src": "d3_interface.c:685"
     },
     {
       "from": "present",
@@ -132,7 +132,7 @@
         "gv_Free3Fields"
       ],
       "doc": "The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed.",
-      "src": "GOLDTL.d3_SelectSceneContext.c:327"
+      "src": "d3_interface.c:693"
     },
     {
       "from": "present",

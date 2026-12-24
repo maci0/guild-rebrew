@@ -75,7 +75,7 @@
     {
       "id": "reset",
       "label": "d2_ResetTextLog()",
-      "doc": "Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:106)."
+      "doc": "Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:104)."
     },
     {
       "id": "append",

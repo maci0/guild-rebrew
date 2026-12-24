@@ -139,7 +139,7 @@
         "ret = -1"
       ],
       "doc": "Example: msx_StartStream. All handle wrappers share this test.",
-      "src": "msx_StartStream.c:22"
+      "src": "msx_StartStream.c:24"
     },
     {
       "from": "up",
@@ -149,7 +149,7 @@
         "ret = 0"
       ],
       "doc": "The game uses one of the sound functions while the library is running, and the call is passed on. Returns -1 instead when the handle is not in the game's handle tables.",
-      "src": "msx_StartStream.c:15"
+      "src": "msx_StartStream.c:17"
     }
   ],
   "notes": [

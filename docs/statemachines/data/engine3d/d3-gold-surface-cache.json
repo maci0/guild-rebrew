@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "d3_InitSurfaceCache",
-      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f600",
       "status": "RELOC",
@@ -18,7 +18,7 @@
     },
     {
       "function": "d3_ShutdownSurfaceCache",
-      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f640",
       "status": "RELOC",
@@ -26,7 +26,7 @@
     },
     {
       "function": "d3_StoreSurfaceCacheSlot",
-      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f6c0",
       "status": "RELOC",
@@ -34,7 +34,7 @@
     },
     {
       "function": "d3_EvictOrCacheSurface",
-      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f780",
       "status": "RELOC",
@@ -42,7 +42,7 @@
     },
     {
       "function": "d3_AcquireCachedSurface",
-      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f8c0",
       "status": "RELOC",
@@ -50,14 +50,14 @@
     },
     {
       "function": "d3_ReleaseSceneResourceData",
-      "file": "src/Develop/Units/d3/d3_ReleaseSceneResourceData.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045fb40",
       "basis": "source"
     },
     {
       "function": "d3_EnsureTextureSurface",
-      "file": "src/Develop/Units/d3/d3_EnsureTextureSurface.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "basis": "source"
     }
@@ -253,13 +253,13 @@
       "to": "full",
       "guard": "used == capacity",
       "doc": "The last empty slot was filled.",
-      "src": "d3_InitSurfaceCache.c:129"
+      "src": "ts_texture.c:296"
     },
     {
       "from": "after-change",
       "to": "open",
       "doc": "Empty slots remain.",
-      "src": "d3_InitSurfaceCache.c:129"
+      "src": "ts_texture.c:296"
     },
     {
       "from": "open",

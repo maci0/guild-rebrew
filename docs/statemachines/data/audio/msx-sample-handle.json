@@ -183,7 +183,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_EndSample.c:22",
+      "src": "msx_EndSample.c:24",
       "doc": "With the sound library down, ending fails with -1."
     },
     {
@@ -302,7 +302,7 @@
       "calls": [
         "AIL_end_sample"
       ],
-      "src": "msx_EndSample.c:15",
+      "src": "msx_EndSample.c:17",
       "doc": "The sample is cut off. The handle stays reserved for the next sound."
     },
     {
@@ -316,7 +316,7 @@
       "calls": [
         "AIL_end_sample"
       ],
-      "src": "msx_EndSample.c:15",
+      "src": "msx_EndSample.c:17",
       "doc": "A paused sample is discarded. The handle stays reserved."
     },
     {
@@ -385,7 +385,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_EndSample.c:18",
+      "src": "msx_EndSample.c:20",
       "doc": "Ending a handle the game does not know fails with -1."
     }
   ],

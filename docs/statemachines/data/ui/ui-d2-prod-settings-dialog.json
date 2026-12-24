@@ -184,7 +184,7 @@
         "budget_sent = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunProdSettingsDialog.c:85",
+      "src": "d2_RunProdSettingsDialog.c:84",
       "calls": [
         "hp_FindProdSetting",
         "hp_AddProdSetting",
@@ -200,7 +200,7 @@
       "actions": [
         "mode = 0"
       ],
-      "src": "d2_RunProdSettingsDialog.c:91",
+      "src": "d2_RunProdSettingsDialog.c:90",
       "calls": [
         "d2_InitProdSettingControls"
       ],
@@ -210,7 +210,7 @@
       "from": "setup",
       "to": "general",
       "guard": "mode == 0",
-      "src": "d2_RunProdSettingsDialog.c:106",
+      "src": "d2_RunProdSettingsDialog.c:105",
       "calls": [
         "d2_InitProdSettingControls",
         "d2_CreateButtonRow"
@@ -220,7 +220,7 @@
     {
       "from": "setup",
       "to": "shares",
-      "src": "d2_RunProdSettingsDialog.c:119",
+      "src": "d2_RunProdSettingsDialog.c:118",
       "calls": [
         "d2_PopulateProdSettingBars",
         "d2_CreateButtonRow"
@@ -234,7 +234,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:137",
+      "src": "d2_RunProdSettingsDialog.c:136",
       "doc": "The player backs out with the right mouse button. The budget is still saved when the dialog closes."
     },
     {
@@ -244,14 +244,14 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:137",
+      "src": "d2_RunProdSettingsDialog.c:136",
       "doc": "The player backs out with the right mouse button. The budget is still saved when the dialog closes."
     },
     {
       "from": "general",
       "to": "general",
       "event": "drag-scale",
-      "src": "d2_RunProdSettingsDialog.c:172",
+      "src": "d2_RunProdSettingsDialog.c:171",
       "calls": [
         "d2_GetControlValue",
         "hp_SetProdSettingScale"
@@ -262,7 +262,7 @@
       "from": "shares",
       "to": "shares",
       "event": "drag-share",
-      "src": "d2_RunProdSettingsDialog.c:146",
+      "src": "d2_RunProdSettingsDialog.c:145",
       "calls": [
         "d2_GetControlValue",
         "gm_AdjustProductionShare",
@@ -277,7 +277,7 @@
       "actions": [
         "locks ^= 1 << share_index"
       ],
-      "src": "d2_RunProdSettingsDialog.c:184",
+      "src": "d2_RunProdSettingsDialog.c:183",
       "calls": [
         "d2_SetElementEnabled"
       ],
@@ -291,7 +291,7 @@
       "actions": [
         "mode = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:259",
+      "src": "d2_RunProdSettingsDialog.c:258",
       "calls": [
         "d2_GetControlValue",
         "d2_PopulateProdSettingBars"
@@ -305,7 +305,7 @@
       "actions": [
         "mode = 0"
       ],
-      "src": "d2_RunProdSettingsDialog.c:215",
+      "src": "d2_RunProdSettingsDialog.c:214",
       "calls": [
         "d2_InitProdSettingControls"
       ],
@@ -319,7 +319,7 @@
       "actions": [
         "flags |= 1 << flag_index"
       ],
-      "src": "d2_RunProdSettingsDialog.c:275",
+      "src": "d2_RunProdSettingsDialog.c:274",
       "calls": [
         "d2_GetControlValue",
         "cm_BeginPacketFieldDelta",
@@ -336,7 +336,7 @@
       "actions": [
         "flags &= ~(1 << flag_index)"
       ],
-      "src": "d2_RunProdSettingsDialog.c:291",
+      "src": "d2_RunProdSettingsDialog.c:290",
       "calls": [
         "d2_GetControlValue",
         "cm_BeginPacketFieldDelta",
@@ -354,7 +354,7 @@
       "actions": [
         "budget_sent = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:339",
+      "src": "d2_RunProdSettingsDialog.c:338",
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
@@ -374,7 +374,7 @@
       "actions": [
         "budget_sent = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:339",
+      "src": "d2_RunProdSettingsDialog.c:338",
       "calls": [
         "gm_ConvertUnitsToAmount",
         "cm_BeginPacketFieldDelta",
@@ -389,14 +389,14 @@
       "from": "general",
       "to": "general",
       "event": "frame",
-      "src": "d2_RunProdSettingsDialog.c:339",
+      "src": "d2_RunProdSettingsDialog.c:338",
       "doc": "Nothing closed the dialog this frame. The general page stays up."
     },
     {
       "from": "shares",
       "to": "shares",
       "event": "frame",
-      "src": "d2_RunProdSettingsDialog.c:339",
+      "src": "d2_RunProdSettingsDialog.c:338",
       "doc": "Nothing closed the dialog this frame. The share page stays up."
     }
   ],

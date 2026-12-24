@@ -9,28 +9,28 @@
   "sources": [
     {
       "function": "d3_UpdateAndRenderSky",
-      "file": "src/Develop/Units/d3/d3_UpdateAndRenderSky.c",
+      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"
     },
     {
       "function": "d3_RenderSky",
-      "file": "src/Develop/Units/d3/d3_RenderSky.c",
+      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLD",
       "va": "0x0045d4f0",
       "basis": "source"
     },
     {
       "function": "d3_RenderSkyLayer",
-      "file": "src/Develop/Units/d3/d3_RenderSkyLayer.c",
+      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLDTL",
       "va": "0x00458e00",
       "basis": "native"
     },
     {
       "function": "d3_ResetSkyDomeVertices",
-      "file": "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c",
+      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLD",
       "va": "0x0045d680",
       "basis": "native"
@@ -144,7 +144,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_UpdateAndRenderSky.c:126",
+      "src": "d3_sky.c:652",
       "doc": "No sky dome was passed, as in interiors: nothing is drawn."
     },
     {
@@ -159,7 +159,7 @@
       "calls": [
         "d3_RebuildSkyDomeMesh"
       ],
-      "src": "d3_UpdateAndRenderSky.c:74",
+      "src": "d3_sky.c:601",
       "doc": "The dome was invalidated: rebuild its mesh for the current camera, then advance the cloud and weather layers."
     },
     {
@@ -185,7 +185,7 @@
         "d3_RebuildSkyDomeMesh"
       ],
       "doc": "No layers: only the rebuild (when the dome was invalidated) and the tick bookkeeping run.",
-      "src": "d3_UpdateAndRenderSky.c:79"
+      "src": "d3_sky.c:606"
     },
     {
       "from": "layers",

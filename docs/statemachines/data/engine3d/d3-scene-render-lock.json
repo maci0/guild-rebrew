@@ -23,14 +23,14 @@
     },
     {
       "function": "d3_RenderSky",
-      "file": "src/Develop/Units/d3/d3_RenderSky.c",
+      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLD",
       "va": "0x0045d4f0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateAndRenderSky",
-      "file": "src/Develop/Units/d3/d3_UpdateAndRenderSky.c",
+      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"
@@ -143,7 +143,7 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "doc": "GOLD d3_RenderSky additionally increments the lock around its layers and decrements it after (d3_RenderSky.c:83, :90).",
+      "doc": "GOLD d3_RenderSky additionally increments the lock around its layers and decrements it after (d3_sky.c:529, :536).",
       "src": "d3_UpdateAndRenderSky.c:103"
     },
     {
@@ -163,7 +163,7 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "src": "d3_RenderSky.c:82",
+      "src": "d3_sky.c:528",
       "doc": "GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself."
     },
     {

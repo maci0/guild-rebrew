@@ -253,7 +253,7 @@
         "amt_SendSpecialOfficeSlot"
       ],
       "doc": "No ruler: the nomination bit is cleared on every nominee and index -1 is sent.",
-      "src": "amt_AssignSpecialOffices.c:129"
+      "src": "amt_AssignSpecialOffices.c:125"
     },
     {
       "from": "vacated",
@@ -272,7 +272,7 @@
         "amt_SendSpecialOfficeSlot"
       ],
       "doc": "The nominee with the highest score gets the title by a status 1 system command. If he has type 5, 6 or 7, message 0xa5 goes to him and to every player. The apply step clears the nomination bit on all characters.",
-      "src": "amt_AssignSpecialOffices.c:146"
+      "src": "amt_AssignSpecialOffices.c:142"
     },
     {
       "from": "vacated",
@@ -285,14 +285,14 @@
         "amt_SendSpecialOfficeSlot"
       ],
       "doc": "Nobody was nominated, so the title stays vacant and the selection is reset.",
-      "src": "amt_AssignSpecialOffices.c:175"
+      "src": "amt_AssignSpecialOffices.c:171"
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "assign",
       "doc": "Index 3 or above, read as unsigned, returns at once. This covers -1.",
-      "src": "amt_AssignSpecialOffices.c:102"
+      "src": "amt_AssignSpecialOffices.c:98"
     },
     {
       "from": "idle",

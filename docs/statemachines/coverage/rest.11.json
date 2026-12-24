@@ -109,21 +109,10 @@
     "reason": "GoldTL and GoldDETL builds clear the lobby player id table, the scene entry table, the local client id and two lobby counters; the Gold build under this name instead advances d3_CurrentTick when asked and clears five render scratch fields."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-dome-update",
-    "reason": "Invalidates the sky dome by writing -1 to its vertex count at +0xc and, when the flag is set, recomputes the yaw angle of each of the 6 by 8 screen grid directions from the frustum corner rays."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ResolveSceneObjectProtoId.c",
     "verdict": "part-of",
     "machine": "d3-bind-entity-scene-object",
     "reason": "Splits a scene object name into prefix and type, drops an _A.._H suffix, looks the type up in the Objekt or Gebaeude prototype tables (KONTOR maps to building 0x47) and stores the tagged prototype id at +0x48."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ResolveTexturePath.c",
-    "verdict": "stateless",
-    "reason": "Builds \"*<name>.BMP\" and resolves it in the texture root directory into a shared path buffer."
   },
   {
     "file": "src/Develop/Units/d3/d3_RestoreDeviceResources.c",
@@ -146,11 +135,6 @@
     "file": "src/Develop/Units/d3/d3_SampleAverageTerrainHeight.c",
     "verdict": "stateless",
     "reason": "Looks up the supermap cell under a point and returns the scaled sum of the 8 by 8 surrounding height samples (edge cells use the point's own height), or a fixed empty height without a map."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SampleHeightmap.c",
-    "verdict": "stateless",
-    "reason": "Gold heightmap probe that converts a point to a cell and returns a bilinear height, plus d3sm_RaycastScreenPoint, which marches a screen ray through the height grid until it falls below the terrain; both only compute from their inputs."
   },
   {
     "file": "src/Develop/Units/d3/d3_SaveObjectKeyframe.c",
@@ -208,12 +192,6 @@
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Scene visit callback that calls SelectTextureSet with the visitor's LOD byte and refresh set when the object has a texture set list and its name contains the visitor's name."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SelectSceneContext.c",
-    "verdict": "part-of",
-    "machine": "d3-scene-context",
-    "reason": "Gold build of the scene context switch: saves the current context's lists, floor, camera, lighting and fog into its d3_Universes slot, initialises an unused target slot, loads the target's values, switches d3_CurrentContextIndex and the active camera, and builds or destroys the interior supermap."
   },
   {
     "file": "src/Develop/Units/d3/d3_SelectShadowTextureFormat.c",
@@ -420,17 +398,6 @@
     "reason": "Stores the scene ambient colour and relights the scene."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-layer-alpha-fade",
-    "reason": "Stores a sky layer's scroll speed (value times -0.000001, or 0); the Gold build of the file also holds d3_SetSkyLayerTransition, which starts the layer alpha fade towards a target over a duration or jumps to it at once."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SetSkyLayerTexture.c",
-    "verdict": "stateless",
-    "reason": "Releases a sky layer's texture and loads the named one in its place."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_SetSubObjectVisibleCallback.c",
     "verdict": "part-of",
     "machine": "d3-object-kind-toggle",
@@ -448,30 +415,10 @@
     "reason": "Hides or shows every object of a subtree through d3_SetSubObjectVisibleCallback."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetTextureColorKey.c",
-    "verdict": "stateless",
-    "reason": "Gold function that, with hardware rendering and a colour key capable format, stores the colour key bit of a texture (or its alias) and reloads its surfaces when the bit changes."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SetTextureDir.c",
-    "verdict": "stateless",
-    "reason": "Stores the VFS directory node for the texture path."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SetTextureFormatAndReload.c",
-    "verdict": "stateless",
-    "reason": "Stores a new pixel format on a texture (or the texture it aliases) and reloads it when the format changed."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_SetTextureQuality.c",
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "Gold function that applies the texture filter and detail options: clears overlay coordinates when either changed, sets the floor texture mode and resolution, and on a detail change resets the floor tile cache and reloads all textures."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SetTextureRootPath.c",
-    "verdict": "stateless",
-    "reason": "Stores the VFS directory node for the texture root path."
   },
   {
     "file": "src/Develop/Units/d3/d3_SetViewport.c",
@@ -593,11 +540,6 @@
     "reason": "Computes the shadow patch colour from its light entity and the alpha capability, then refills the patch's vertex and index buffers (recreating them when too small) either by walking the terrain under the patch rectangle or as one flat quad; returns whether triangles were written."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SyncClonedTextureHandles.c",
-    "verdict": "stateless",
-    "reason": "Copies a texture's device handle and widths into every referenced alias texture record that points at it."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_TestCooperativeLevel.c",
     "verdict": "part-of",
     "machine": "app-window-activation",
@@ -613,11 +555,6 @@
     "file": "src/Develop/Units/d3/d3_TestTriangleBoxOverlap.c",
     "verdict": "stateless",
     "reason": "Returns whether a triangle's bounding box overlaps an axis aligned box."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_TransferObjectSceneCallback.c",
-    "verdict": "stateless",
-    "reason": "Scene visit callback that stores a new owner at +0x20c and frees the render list meshes of the old scene that belong to the node."
   },
   {
     "file": "src/Develop/Units/d3/d3_TransformBoundsCorners.c",
@@ -718,12 +655,6 @@
     "reason": "Removes a mesh node from its scene's render list and refreshes the active list head and tail, called from d3_FreeMeshObject."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UnlinkSkyLayer.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-layer-alpha-fade",
-    "reason": "Removes a layer from the Gold sky layer list and frees it; d3_CreateSkyLayer (init stores checked in native 0x0045d870) creates a layer with both alpha bytes at the start style, fade position 1.0 and rate 0, loads its texture and appends or prepends it."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpsampleSurface16.c",
     "verdict": "stateless",
     "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so it keeps no state."
@@ -744,7 +675,7 @@
     "reason": "Visits all mesh nodes of the active scene with an empty callback."
   },
   {
-    "file": "src/Develop/Units/d3/d3_VisitSceneNodes.c",
+    "file": "src/Develop/Units/d3/d3_ProjectObjectVertices.c",
     "verdict": "stateless",
     "reason": "Gold scene walker that calls a callback for each node whose kind matches the mask; the file also holds d3_ProjectObjectVertices, which projects the visible vertices of an object to the screen with optional per-vertex fog and marks back-facing faces for the current frame."
   },
@@ -798,10 +729,16 @@
     "reason": "Every flicker period draws a new random intensity target for each kind 6 light and interpolates the light value between the previous and next target over the period."
   },
   {
-    "file": "src/Develop/Units/d3/d3_model_lifecycle.c",
+    "file": "src/Develop/Units/d3/d3_FindCachedModel.c",
     "verdict": "part-of",
     "machine": "d3-spawn-model-object",
-    "reason": "Gold model helpers: d3_FindCachedModel searches the model list, d3_AttachCachedModelParts attaches the base, alternative and LOD texture sets of a model to an object, and d3_ReleaseStockModel drops a model reference and frees the model with its textures when the count reaches zero."
+    "reason": "Gold model helpers: d3_FindCachedModel searches the model list, d3_AttachCachedModelParts attaches the base, alternative and LOD texture sets of a model to an object."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReleaseStockModel.c",
+    "verdict": "part-of",
+    "machine": "d3-spawn-model-object",
+    "reason": "Gold: drops one reference of a stock model; at zero it unlinks the model from the list, releases its textures and frees its geometry."
   },
   {
     "file": "src/Develop/Units/d3/d3_physics_particle.c",
@@ -856,12 +793,6 @@
     "file": "src/Develop/Units/d3/d3sm_AccumulateObjectBounds.c",
     "verdict": "stateless",
     "reason": "Scene visit callback that widens a bounding box by the eight transformed bound corners of every drawable object not excluded by its flags."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3sm_Build.c",
-    "verdict": "part-of",
-    "machine": "d3-interior-supermap",
-    "reason": "Gold supermap build (read from native 0x0045e610): moves the helper camera over the map, updates object LODs, collects and sorts the scene's render entries, rasterises their triangles into the height and cell grid, relabels matching cells and restores the camera; the Gold counterpart of d3sm_Rebuild."
   },
   {
     "file": "src/Develop/Units/d3/d3sm_BuildFromTerrain.c",

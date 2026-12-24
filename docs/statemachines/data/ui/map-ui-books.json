@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d2_OpenJournalBook",
-      "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
+      "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
       "module": "GOLD",
       "va": "0x0052f390",
       "status": "RELOC",

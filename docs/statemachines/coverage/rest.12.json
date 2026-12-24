@@ -53,16 +53,6 @@
     "reason": "Allocates the closing lesson node of kind 7 that shows TUTORIAL_MAIN_OUTRO."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LoadBitmap8.c",
-    "verdict": "stateless",
-    "reason": "Reads the bitmap size, allocates a pixel buffer and fills it through d2_GetBMPData."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_LoadBmpToSurface.c",
-    "verdict": "stateless",
-    "reason": "Reads an uncompressed 24-bit BMP file and copies it into a 32-bit surface, making black pixels transparent."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_LoadCityMapImage.c",
     "verdict": "part-of",
     "machine": "app-game-session",
@@ -78,11 +68,6 @@
     "file": "src/Develop/Units/d2.v1/d2_LoadShapeBank.c",
     "verdict": "stateless",
     "reason": "Reads a whole shape bank file into a zeroed buffer and returns it."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c",
-    "verdict": "stateless",
-    "reason": "Reads the rows of an uncompressed 24-bit BMP into a caller buffer and swaps red and blue."
   },
   {
     "file": "src/Develop/Units/d3/d3_AttachCachedModelParts.c",
@@ -128,18 +113,6 @@
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Allocates the rain record with current, target and capacity counts, camera snapshot and randomly seeded drops; the daily weather rebuild calls it."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateSky.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-dome-update",
-    "reason": "Allocates the sky record, sets the invalid index -1 at +0x8 and the start tick, then builds the dome buffers and normals that the per-frame sky update uses."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateSkyLayer.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-dome-update",
-    "reason": "Allocates a sky layer with its texture and alpha start values and links it at the head or tail of the sky's layer list that the per-frame update walks."
   },
   {
     "file": "src/Develop/Units/d3_tools/d3_DestroyRain.c",
@@ -219,18 +192,6 @@
     "verdict": "part-of",
     "machine": "d3-display-adapter-enumeration",
     "reason": "Frees one adapter's mode data, decrements d3_DisplayAdapterCount and closes the gap in the table, freeing the whole table when the last adapter goes; the enumeration uses it to drop adapters without usable modes."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_RemoveSkyLayer.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-dome-update",
-    "reason": "Unlinks one layer from the sky's layer list (head or inside), releases its texture and frees it, so the per-frame sky walk no longer draws it."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_FreeSkyDome.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-dome-update",
-    "reason": "Removes every layer of a sky through d3_RemoveSkyLayer, releases the dome buffers and frees the sky record."
   },
   {
     "file": "src/Develop/Units/d3/d3_ResetLightBuffers.c",

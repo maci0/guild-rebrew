@@ -152,7 +152,7 @@
       "actions": [
         "last_objekt = new_id"
       ],
-      "doc": "A new object was created. Later commands can call it -4. Also command.c:4280 (object created at the destination by cm_ExSellObjekt), command.c:6617 (sermon topic object) and command.c:7959 (war event object).",
+      "doc": "A new object was created. Later commands can call it -4. Also command.c:4280 (object created at the destination by cm_ExSellObjekt), command.c:6617 (sermon topic object) and command.c:7954 (war event object).",
       "src": "command.c:5064"
     },
     {

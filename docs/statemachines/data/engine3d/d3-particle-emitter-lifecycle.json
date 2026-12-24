@@ -169,7 +169,7 @@
       "from": "absent",
       "to": "select",
       "event": "create",
-      "src": "d3_CreateParticleEmitter.c:36",
+      "src": "d3_CreateParticleEmitter.c:45",
       "doc": "Game code asks for a new particle effect at a position."
     },
     {
@@ -177,7 +177,7 @@
       "to": "absent",
       "guard": "mode > 2 || !alloc_ok",
       "doc": "The behaviour number is unknown or memory ran out, so no effect appears. Returns 0.",
-      "src": "d3_CreateParticleEmitter.c:67"
+      "src": "d3_CreateParticleEmitter.c:76"
     },
     {
       "from": "select",
@@ -194,7 +194,7 @@
         "d3_SetEffectDirection"
       ],
       "doc": "A one-time effect is created and primed for a single burst. 0xa4 bytes of settings are copied to system+0x34 first.",
-      "src": "d3_CreateParticleEmitter.c:110"
+      "src": "d3_CreateParticleEmitter.c:119"
     },
     {
       "from": "select",
@@ -207,7 +207,7 @@
         "d3_SetEffectPosition",
         "d3_SetEffectDirection"
       ],
-      "src": "d3_CreateParticleEmitter.c:68",
+      "src": "d3_CreateParticleEmitter.c:77",
       "doc": "A lasting effect starts and will run until something else removes it."
     },
     {

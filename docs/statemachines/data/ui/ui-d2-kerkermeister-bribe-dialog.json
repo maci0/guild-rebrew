@@ -128,14 +128,14 @@
         "msgbox = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunKerkermeisterBribeDialog.c:70",
+      "src": "d2_RunKerkermeisterBribeDialog.c:68",
       "doc": "The player chose to bribe the jailer."
     },
     {
       "from": "precheck",
       "to": "rejected",
       "guard": "!office_found",
-      "src": "d2_RunKerkermeisterBribeDialog.c:71",
+      "src": "d2_RunKerkermeisterBribeDialog.c:69",
       "doc": "The town has no jailer office (type 0x11), so there is nobody to bribe and nothing is shown."
     },
     {
@@ -145,7 +145,7 @@
       "actions": [
         "msgbox = 1"
       ],
-      "src": "d2_RunKerkermeisterBribeDialog.c:75",
+      "src": "d2_RunKerkermeisterBribeDialog.c:73",
       "calls": [
         "d2_ShowModalMessageBox",
         "d3_EndCameraAndUiMode"
@@ -159,7 +159,7 @@
       "actions": [
         "msgbox = 2"
       ],
-      "src": "d2_RunKerkermeisterBribeDialog.c:81",
+      "src": "d2_RunKerkermeisterBribeDialog.c:79",
       "calls": [
         "d2_ShowModalMessageBox",
         "d3_EndCameraAndUiMode"
@@ -169,7 +169,7 @@
     {
       "from": "precheck",
       "to": "open",
-      "src": "d2_RunKerkermeisterBribeDialog.c:85",
+      "src": "d2_RunKerkermeisterBribeDialog.c:83",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -186,7 +186,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKerkermeisterBribeDialog.c:96",
+      "src": "d2_RunKerkermeisterBribeDialog.c:94",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -197,7 +197,7 @@
         "sent = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunKerkermeisterBribeDialog.c:99",
+      "src": "d2_RunKerkermeisterBribeDialog.c:97",
       "calls": [
         "cm_SendLogAction",
         "cm_RequestMoveCredits",
@@ -211,7 +211,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunKerkermeisterBribeDialog.c:118",
+      "src": "d2_RunKerkermeisterBribeDialog.c:116",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -222,7 +222,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunKerkermeisterBribeDialog.c:118",
+      "src": "d2_RunKerkermeisterBribeDialog.c:116",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ]

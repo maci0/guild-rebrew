@@ -464,11 +464,6 @@
     "reason": "While the tutorial runs, stores the given lesson in d2_TutorialState+0x1c and clears the cue element +0x20; returns -4 when the tutorial is off."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_BlitBufferToSurface.c",
-    "verdict": "stateless",
-    "reason": "Clips a rectangle, wraps a raw pixel buffer in a temporary surface and copies it into a target texture through d2_BlitSurfaceCore, caching the target's level 0 surface handle."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_BlitClippedRegion.c",
     "verdict": "stateless",
     "reason": "GOLD: clips a rectangle vertically to the clip rows and darkens it in a 16-bit surface with d2_DarkenRect16."
@@ -487,28 +482,6 @@
     "file": "src/Develop/Units/d2.v1/d2_BlitRleSprite.c",
     "verdict": "stateless",
     "reason": "Hand-written assembly blitter for a run-length 16-bit sprite with opaque, 50 percent blend and shadow modes and vertical clipping."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_BlitSurface.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-surface-lock",
-    "reason": "Clips and copies a rectangle between surfaces by hardware blit or by locking both and copying rows, then restores each surface's previous lock state; GOLD also latches flag 1 on both surfaces when DirectDraw Blt is unsupported."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_BlitSurfaceCore.c",
-    "verdict": "stateless",
-    "reason": "Copies a rectangle between texture surfaces: as a textured quad through ID3DXRenderToSurface for a render target, otherwise with CopyRects, caching each texture's level 0 surface."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c",
-    "verdict": "stateless",
-    "reason": "Wrapper that calls d2_BlitSurface with flags 0."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-surface-lock",
-    "reason": "Clips and copies a raw image into a texture through a temporary surface (GOLD: DirectDraw Blt), then restores the target's previous lock state."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_BringFormToFront.c",
@@ -809,16 +782,6 @@
     "reason": "Clears the Direct3D target to black and drops the backdrop resource when one is loaded."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ClearSurface.c",
-    "verdict": "stateless",
-    "reason": "Fills a surface's pixels with zero (memset or Blt colour fill in GOLD) and restores its previous lock state."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ClearSurfaceRect.c",
-    "verdict": "stateless",
-    "reason": "Zeroes one rectangle of a locked 16, 24 or 32 bit surface and restores its previous lock state."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ClearTabGroups.c",
     "verdict": "part-of",
     "machine": "ui-d2-tabbed-selection-dialog",
@@ -835,11 +798,6 @@
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
     "reason": "Destroys the children of an active window (nested windows only when keep is set), clears its three scroll button ids, empties its text and resets its scroll fields."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_CloneSurface.c",
-    "verdict": "stateless",
-    "reason": "Creates a new surface with the same format as the source and blits the whole source into it."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CollectAction2cCandidates.c",
@@ -885,11 +843,6 @@
     "file": "src/Develop/Units/d2.v1/d2_CompareRenderQuadTex.c",
     "verdict": "stateless",
     "reason": "qsort comparator that orders queued quads by their texture key at +0xa8, descending."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_CompareRgb.c",
-    "verdict": "stateless",
-    "reason": "Returns 0 when two RGB triples are equal and 1 otherwise."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ComputeSliderThumbPos.c",
@@ -961,11 +914,6 @@
     "reason": "Builds a copy of a shape bank with every shape converted to 16-bit and optionally frees the original; returns the bank unchanged when no conversion is needed."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c",
-    "verdict": "stateless",
-    "reason": "Converts 24-bit RGB pixels into a 16-bit surface; the file also holds the reverse copy d2_CopySurface16ToRgb24 (GOLD)."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_CountActiveListRows.c",
     "verdict": "stateless",
     "reason": "Counts the entries of a 16-row list whose first word is not -1."
@@ -1025,12 +973,6 @@
     "reason": "Builds the tooltip form for a building prototype with its name, level, picture, description, cost and upkeep."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateGuiWindow.c",
-    "verdict": "part-of",
-    "machine": "ui-window-lifecycle",
-    "reason": "GOLD: claims a free one of the 0x60 window records, creates its optional surfaces, element, object list and text buffer and makes it the current window."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_CreateItemRowControls.c",
     "verdict": "stateless",
     "reason": "Adds one item row (frame, icon button and text child window) at row * 120 in a layer window and returns the frame id."
@@ -1080,11 +1022,6 @@
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
     "reason": "Allocates a 0x43 text element with its own copy of the string, default font and full-screen clip."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_CreateSurface.c",
-    "verdict": "stateless",
-    "reason": "Allocates a surface record, derives its pixel format, rounds the size to the power of two the device needs and creates the Direct3D texture."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CreateTextButton.c",

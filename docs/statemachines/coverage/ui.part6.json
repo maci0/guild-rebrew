@@ -399,11 +399,6 @@
     "reason": "Turns the drag distance into the field value and clamps it."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_UpdateTextureBytes.c",
-    "verdict": "stateless",
-    "reason": "Stores the memory size of a texture (surface size plus 0x5c) in its record after creation. No state is compared and nothing is dispatched."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c",
     "verdict": "machine",
     "machine": "ui-d2-training-row",
@@ -499,7 +494,7 @@
     "reason": "Pending scroll distance per axis stepped per call, read from GOLDTL bytes."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c",
+    "file": "src/Develop/Units/d2.v1/GFX.c",
     "verdict": "machine",
     "machine": "ui-surface-pixel-write",
     "reason": "Switch on surface bit depth selects the pixel storage path."
@@ -521,12 +516,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "Advances and draws the fades."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/gfx_CreateSurface.c",
-    "verdict": "machine",
-    "machine": "ui-gfx-create-surface",
-    "reason": "Storage and pixel format dispatch read from GOLD bytes."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c",
@@ -590,12 +579,6 @@
     "verdict": "machine",
     "machine": "runtime-d2-debug-hotkey-dispatch",
     "reason": "Jump table on scancode, read from GOLDTL bytes."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_GetBMPData.c",
-    "verdict": "machine",
-    "machine": "ui-bmp-rle8-decode",
-    "reason": "RLE8 escape code dispatch with row and column counters."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",

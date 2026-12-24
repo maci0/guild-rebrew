@@ -184,7 +184,7 @@
         "io_AppendText"
       ],
       "doc": "The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear.",
-      "src": "d2_ChoosePlayerCount.c:48"
+      "src": "d2_ChoosePlayerCount.c:46"
     },
     {
       "from": "form-loaded",
@@ -274,7 +274,7 @@
         "close_requested = 1"
       ],
       "doc": "The dialog decides to close, for example after a right click, Escape or a pressed button. The close takes effect at the next frame call.",
-      "src": "d2_ChoosePlayerCount.c:64"
+      "src": "d2_ChoosePlayerCount.c:62"
     },
     {
       "from": "idle",
@@ -319,7 +319,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog removes its windows from the screen and returns.",
-      "src": "d2_ChoosePlayerCount.c:77"
+      "src": "d2_ChoosePlayerCount.c:75"
     }
   ],
   "notes": [

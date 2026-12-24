@@ -124,7 +124,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_StartStream.c:22",
+      "src": "msx_StartStream.c:24",
       "doc": "With the sound library down, starting fails with -1 and the stream stays as it is."
     },
     {
@@ -189,7 +189,7 @@
       "calls": [
         "AIL_start_stream"
       ],
-      "src": "msx_StartStream.c:15",
+      "src": "msx_StartStream.c:17",
       "doc": "Playback of the stream begins."
     },
     {
@@ -203,7 +203,7 @@
       "calls": [
         "AIL_start_stream"
       ],
-      "src": "msx_StartStream.c:15",
+      "src": "msx_StartStream.c:17",
       "doc": "Starting a running stream restarts it."
     },
     {
@@ -213,7 +213,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_StartStream.c:18",
+      "src": "msx_StartStream.c:20",
       "doc": "Starting a handle the game does not know fails with -1."
     },
     {

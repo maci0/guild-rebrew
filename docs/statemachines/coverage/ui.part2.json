@@ -215,17 +215,6 @@
     "machine": "ui-d2-open-init"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LockSurface.c",
-    "verdict": "machine",
-    "machine": "ui-d2-surface-lock"
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_UnlockSurface.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-surface-lock",
-    "reason": "Clears the ready flag that d2_LockSurface sets."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_OpenBuildingInfoPanel.c",
     "verdict": "machine",
     "machine": "ui-d2-info-panel-open"
@@ -247,11 +236,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-info-panel-open",
     "reason": "Empties the info panel slot."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
-    "verdict": "machine",
-    "machine": "ui-d2-book-lifecycle"
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_OpenPokerDialog.c",
@@ -377,11 +361,6 @@
     "file": "src/Develop/Units/d2.v1/d2_OpenMessageBox.c",
     "verdict": "lookup",
     "reason": "Maps flag bit 0x10 or 0x20 to one of three message box form names and loads that form. No state is kept."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c",
-    "verdict": "lookup",
-    "reason": "Switch on the surface bit depth. Native GOLDTL 0x00476a50 checked: 24 bpp copies three bytes, 32 bpp copies them reversed (b[2], b[1], b[0]), 15, 16 and other depths write the low byte of y to all three outputs. GOLD decodes 16 bpp with gfx_UnpackPixelRgb. No state."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_LayoutScrolledItemDialog.c",

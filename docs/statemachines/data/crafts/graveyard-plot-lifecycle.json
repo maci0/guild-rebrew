@@ -170,7 +170,7 @@
       "event": "set-holder",
       "guard": "valid",
       "doc": "The plot gets a holder. The holder's id and a word copied from the holder's record (+0x50) are stored in the plot.",
-      "src": "friedhof_logic.c:1470"
+      "src": "friedhof_logic.c:1468"
     },
     {
       "from": "held",
@@ -178,7 +178,7 @@
       "event": "set-holder",
       "guard": "valid",
       "doc": "The plot passes to another holder.",
-      "src": "friedhof_logic.c:1470"
+      "src": "friedhof_logic.c:1468"
     },
     {
       "from": "held",
@@ -186,7 +186,7 @@
       "event": "clear-holder",
       "guard": "valid",
       "doc": "The plot is released: holder id -1 and holder word 0xffff. The upkeep pass does this for abandoned empty plots and for holders who cannot pay.",
-      "src": "friedhof_logic.c:1470"
+      "src": "friedhof_logic.c:1468"
     },
     {
       "from": "free",
@@ -194,7 +194,7 @@
       "event": "clear-holder",
       "guard": "valid",
       "doc": "Releasing a free plot changes nothing.",
-      "src": "friedhof_logic.c:1470"
+      "src": "friedhof_logic.c:1468"
     },
     {
       "from": "held",
@@ -210,7 +210,7 @@
         "gm_AddObjekt"
       ],
       "doc": "The paid-until time moves forward. When the command carries a price, the character named in the command (not necessarily the holder) pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type] of it.",
-      "src": "friedhof_logic.c:1330"
+      "src": "friedhof_logic.c:1328"
     },
     {
       "from": "free",
@@ -222,7 +222,7 @@
         "paid = cost"
       ],
       "doc": "The handler does not test for a holder; it needs the paying entity named in the command to exist.",
-      "src": "friedhof_logic.c:1330"
+      "src": "friedhof_logic.c:1328"
     },
     {
       "from": "held",
@@ -233,7 +233,7 @@
         "condition = min(255, max(0, condition + delta))"
       ],
       "doc": "The condition changes by the signed amount and is kept within 0 and 255. Negative amounts are the decay from the upkeep pass.",
-      "src": "friedhof_logic.c:1654"
+      "src": "friedhof_logic.c:1652"
     },
     {
       "from": "free",
@@ -244,7 +244,7 @@
         "condition = min(255, max(0, condition + delta))"
       ],
       "doc": "An unrented plot also decays or is cared for.",
-      "src": "friedhof_logic.c:1654"
+      "src": "friedhof_logic.c:1652"
     },
     {
       "from": "free",
@@ -271,14 +271,14 @@
       "event": "bury",
       "guard": "valid && same_family",
       "doc": "The dead person goes into the first empty burial record of the plot, or replaces the record with the oldest burial year (+0x40) when all are used. The record takes the id, both names, the 5 talent bytes, bytes +0x167, +0xd, +0x164, +9, the field +0x18c and the current year.",
-      "src": "friedhof_logic.c:1088"
+      "src": "friedhof_logic.c:1086"
     },
     {
       "from": "held",
       "to": "held",
       "event": "bury",
       "doc": "The checks fail or the plot belongs to another family (-7): nothing is stored.",
-      "src": "friedhof_logic.c:1066"
+      "src": "friedhof_logic.c:1064"
     }
   ],
   "notes": [

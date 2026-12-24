@@ -9,21 +9,21 @@
   "sources": [
     {
       "function": "d3_ReloadSceneTextureSurfaces",
-      "file": "src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLDTL",
       "va": "0x0045cfa0",
       "basis": "source"
     },
     {
       "function": "d3_ReloadAllTextures",
-      "file": "src/Develop/Units/d3/d3_ReloadAllTextures.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x00461080",
       "basis": "source"
     },
     {
       "function": "d3_ShutdownTextures",
-      "file": "src/Develop/Units/d3/d3_ShutdownTextures.c",
+      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLDTL",
       "va": "0x0045c110",
       "basis": "source"
@@ -113,7 +113,7 @@
         "done = 0",
         "total = has_callback ? slots : 0"
       ],
-      "src": "d3_ReloadSceneTextureSurfaces.c:39",
+      "src": "ts_texture.c:1913",
       "doc": "There are textures in use: start reloading them one by one, with the total reported so the loading bar can be scaled."
     },
     {
@@ -123,7 +123,7 @@
       "actions": [
         "reset_state = 0"
       ],
-      "src": "d3_ReloadSceneTextureSurfaces.c:50",
+      "src": "ts_texture.c:1924",
       "doc": "No texture qualifies for a reload: the call ends at once."
     },
     {
@@ -136,7 +136,7 @@
         "total = has_callback ? slots : 0"
       ],
       "doc": "Textures were registered again after the wipe (by scene loading, outside this machine), so their surfaces are reloaded one by one.",
-      "src": "d3_ReloadSceneTextureSurfaces.c:39"
+      "src": "ts_texture.c:1913"
     },
     {
       "from": "empty",
@@ -146,7 +146,7 @@
         "reset_state = 0"
       ],
       "doc": "No slot qualifies in a cleared bank.",
-      "src": "d3_ReloadSceneTextureSurfaces.c:50"
+      "src": "ts_texture.c:1924"
     },
     {
       "from": "reloading",
@@ -173,7 +173,7 @@
       "calls": [
         "d3_LoadTextureSurfaceTl"
       ],
-      "src": "d3_ReloadSceneTextureSurfaces.c:50",
+      "src": "ts_texture.c:1924",
       "doc": "The last slot is reloaded: the bank is usable again."
     },
     {

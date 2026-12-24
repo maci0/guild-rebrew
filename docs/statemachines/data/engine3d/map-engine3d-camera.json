@@ -39,7 +39,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c",
+      "file": "src/Develop/Units/d3/d3_interface.c",
       "function": "d3_SelectSceneContext",
       "module": "GOLDTL",
       "va": "0x004432d0",

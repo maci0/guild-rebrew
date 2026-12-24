@@ -1,10 +1,5 @@
 [
   {
-    "file": "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c",
-    "verdict": "machine",
-    "machine": "d3-scene-context"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_RestoreItemStates.c",
     "verdict": "stateless",
     "reason": "GOLD helper that walks a list and writes saved item words back into their items; it keeps no state between calls and branches only on list bounds."
@@ -106,16 +101,6 @@
     "machine": "d3-gold-floor-tile-texture-build"
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c",
-    "verdict": "stateless",
-    "reason": "Computes interpolation weights between morph frames from a time value; pure calculation."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ClearObjectDrawRecord.c",
-    "verdict": "part-of",
-    "machine": "d3-object-dispose"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ClearSceneState.c",
     "verdict": "part-of",
     "machine": "d3-scene-context"
@@ -168,7 +153,7 @@
     "machine": "d3-object-dispose"
   },
   {
-    "file": "src/Develop/Units/d3/d3_DisposeSceneContext.c",
+    "file": "src/Develop/Units/d3/d3_interface.c",
     "verdict": "part-of",
     "machine": "d3-scene-context"
   },
@@ -268,11 +253,6 @@
     "file": "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c",
     "verdict": "machine",
     "machine": "d3-load-scene-and-terrain"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_MapImageToOctreePalette.c",
-    "verdict": "stateless",
-    "reason": "Maps image pixels to palette indices through an octree, with optional serpentine dithering whose direction toggle is local to one call. Native GOLD 0x00420e70 checked: no global writes."
   },
   {
     "file": "src/Develop/Units/d3/d3_MatchObjectTypeMask.c",

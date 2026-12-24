@@ -168,20 +168,10 @@
     "reason": "GOLD cursor draw: blits the cursor frame from the cached cursor shape bank (or the cursor animation slot when one is set) and the 3 by N grid of carried item icons with their counts, saving and restoring font and clip."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawSurfaceLine.c",
-    "verdict": "stateless",
-    "reason": "Writes a colored line into a given surface pixel by pixel, straight for axis parallel lines and by Bresenham otherwise."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_DrawSurfaceQuad.c",
     "verdict": "part-of",
     "machine": "ui-d2-quad-queue",
     "reason": "Draws a texture as one alpha blended screen quad at the depth taken from d2_DrawDepthIndex and advances that counter by one."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c",
-    "verdict": "stateless",
-    "reason": "Draws the one pixel outline of a rectangle into a surface when the blue component and the height are at least 1."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_DrawTextButton.c",
@@ -205,11 +195,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-slider-input",
     "reason": "Draws a slider or gauge (frame, fill, mark, ticks, label) and in the same pass stores which arrow end is under the mouse in +0x2ec/+0x2ed and clears the show-value flag +0x74, both read and set by d2_HandleSliderInput."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_DrawVerticalLine.c",
-    "verdict": "stateless",
-    "reason": "Writes height pixels of one color in a vertical column of a surface."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_DrawWindowBackground.c",
@@ -253,11 +238,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
     "reason": "When all popup slots are taken, closes and frees the action of the occupied popup slot with the oldest time stamp and returns 0xf."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_FillSurfaceConst.c",
-    "verdict": "stateless",
-    "reason": "Fills a w by h block at the top left of a 16 bit image with the value 0xff; the position and source arguments are ignored (EXACT)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_FinalizeAnimationSlotsNoop.c",
@@ -433,11 +413,6 @@
     "reason": "Maps a bard event and a poem variant (capped at 9) to text id 0x1e2b or 0x1e35 plus the variant, depending on the event's flag +8."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_GetBmpBitDepth.c",
-    "verdict": "stateless",
-    "reason": "Opens a BMP file and returns the bits per pixel field of its info header, or -1 when the file cannot be opened."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_GetControlValue.c",
     "verdict": "stateless",
     "reason": "Getter for a control's value by kind: field text, number or pointer for kind 0x41 by its edit flags, the toggle value for toggles, the position for sliders (kind 0x45), else -1."
@@ -482,11 +457,6 @@
     "file": "src/Develop/Units/d2.v1/d2_GetShapeListEntry.c",
     "verdict": "lookup",
     "reason": "Returns the address of entry i of a shape list from its offset table at +0x45, or 0 for a null list."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_GetSurfaceDesc.c",
-    "verdict": "stateless",
-    "reason": "Asks a surface's texture object for its level 0 description and returns 1 on success, 0 when there is no texture or the call fails."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_GetTutCh3SubStep.c",
@@ -846,11 +816,6 @@
     "reason": "GOLD: returns the size of a picture control's resource, or of its current frame for animation kinds 5 and 8."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_QuerySurfaceDesc.c",
-    "verdict": "stateless",
-    "reason": "GOLD: fills a surface description from the surface object's GetSurfaceDesc method and returns 1 on success, 0 without a surface."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_QueueDirtyRect.c",
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
@@ -871,7 +836,7 @@
     "file": "src/Develop/Units/d2.v1/d2_RebuildQuadVertexBuffer.c",
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Recreates the quad vertex buffer through d2_CreateQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:564)."
+    "reason": "Recreates the quad vertex buffer through d2_CreateQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:569)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c",
@@ -889,18 +854,12 @@
     "file": "src/Develop/Units/d2.v1/d2_ReleaseQuadVertexBufferThunk.c",
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Forwards to d2_ReleaseQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:564)."
+    "reason": "Forwards to d2_ReleaseQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:569)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ReleaseRenderToSurface.c",
     "verdict": "stateless",
     "reason": "Releases the d2_RenderToSurface COM object at resource shutdown (vfs_ShutdownResources.c:317), stores the returned reference count in d3_LastReleaseRefCount and clears the pointer."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ReleaseSurface.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-texture-surface-refcount",
-    "reason": "Unlocks a locked surface record (+0x3c), releases its two COM surfaces unless +0x40 marks them borrowed and frees the record; called when the surface count drops to zero."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_RemoveElement.c",
@@ -998,7 +957,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ResetRenderToSurface.c",
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Calls the reset method (vtable +0x20) of d2_RenderToSurface on the reset-device to foreground transition (main_WindowProc.c:564)."
+    "reason": "Calls the reset method (vtable +0x20) of d2_RenderToSurface on the reset-device to foreground transition (main_WindowProc.c:569)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c",

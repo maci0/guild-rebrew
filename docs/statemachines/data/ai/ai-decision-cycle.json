@@ -119,7 +119,7 @@
         "ai_BuildActionCandidates"
       ],
       "doc": "The character's turn reaches the decision part; the list of possible target persons is rebuilt.",
-      "src": "ai_UpdateEntityTurn.c:109"
+      "src": "ai_UpdateEntityTurn.c:110"
     },
     {
       "from": "candidates",
@@ -127,7 +127,7 @@
       "event": "step",
       "guard": "busy",
       "doc": "A busy or jailed character cannot start anything this turn.",
-      "src": "ai_UpdateEntityTurn.c:111"
+      "src": "ai_UpdateEntityTurn.c:112"
     },
     {
       "from": "candidates",
@@ -137,7 +137,7 @@
         "ai_SelectEntityMethod"
       ],
       "doc": "The character is free and looks for the most rewarding action.",
-      "src": "ai_UpdateEntityTurn.c:111"
+      "src": "ai_UpdateEntityTurn.c:112"
     },
     {
       "from": "selecting",
@@ -145,7 +145,7 @@
       "event": "step",
       "guard": "pick == 0",
       "doc": "No method could produce a plan; the turn ends without an action.",
-      "src": "ai_UpdateEntityTurn.c:111"
+      "src": "ai_UpdateEntityTurn.c:112"
     },
     {
       "from": "selecting",
@@ -153,7 +153,7 @@
       "event": "step",
       "guard": "!changed",
       "doc": "The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed a second time.",
-      "src": "ai_UpdateEntityTurn.c:112"
+      "src": "ai_UpdateEntityTurn.c:113"
     },
     {
       "from": "selecting",
@@ -163,7 +163,7 @@
         "ai_RunSelectedMethod"
       ],
       "doc": "A new plan exists and is carried out now.",
-      "src": "ai_UpdateEntityTurn.c:114"
+      "src": "ai_UpdateEntityTurn.c:115"
     },
     {
       "from": "running",

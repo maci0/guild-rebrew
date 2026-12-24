@@ -1,16 +1,5 @@
 [
   {
-    "file": "src/Develop/Units/d3/d3_EncodeTextureFlags.c",
-    "verdict": "stateless",
-    "reason": "Packs texture bits from +0x68, +0x69, +0x6a and +0x72 into two output bytes, and d3_FindTextureFrame scans the texture bank for the entry with a given animation group and frame index; no state is kept."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_EnsureTextureSurface.c",
-    "verdict": "part-of",
-    "machine": "d3-gold-surface-cache",
-    "reason": "GOLD helper called by d3_BuildFloorTileTextures: in hardware mode (byte 0x633450) and for a texture with bit 4 of +0x68 it takes a surface from the surface cache through d3_AcquireCachedSurface."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_EvalAnimSlotPosition.c",
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
@@ -66,11 +55,6 @@
     "file": "src/Develop/Units/d3/d3_FindAnimTrackIndex.c",
     "verdict": "lookup",
     "reason": "Returns the index of the named track among an animation's 0x40-byte track names, or -1."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_FindCachedModel.c",
-    "verdict": "lookup",
-    "reason": "Walks the loaded model list for the first entry whose name matches in the first 63 characters."
   },
   {
     "file": "src/Develop/Units/d3/d3_FindEventName.c",
@@ -145,21 +129,6 @@
     "file": "src/Develop/Units/d3/d3_FindSceneObjectByName.c",
     "verdict": "stateless",
     "reason": "Clears d3_FoundSceneObject and visits the active scene with d3_MatchObjectNameCallback (wider flag mask when flags bit 2 is set), returning the match."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_FindSceneObjectGold.c",
-    "verdict": "stateless",
-    "reason": "GOLD search for a child of an object by name or pointer: detaches the object's sibling link for the visit with d3_MatchSceneObjectCallback and restores it afterwards."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_FindTextureByName.c",
-    "verdict": "lookup",
-    "reason": "Returns the first texture bank entry with a positive reference count whose name matches case-insensitively."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_FindTextureVariant.c",
-    "verdict": "lookup",
-    "reason": "GOLDTL/GOLDDETL counterpart of d3_FindTextureFrame: finds the bank entry of the same animation group with the requested frame index, scanning backward or forward by the style bits."
   },
   {
     "file": "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c",
@@ -531,23 +500,6 @@
     "reason": "GOLD: builds the 8, 16 and 32-bit snow mip chains from snow_256_ns (or a blank source) and smoothed random dither maps; a one-time asset build."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
-    "verdict": "machine",
-    "machine": "d3-gold-surface-cache"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_InitTextureStorage.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-scroll-offsets",
-    "reason": "GOLD texture setup: allocates the texture and hi-color banks, clears both 32-entry scroll offset tables, stores the current tick as the scroll base and creates the surface cache."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_InitTextures.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-scroll-offsets",
-    "reason": "GOLDDETL texture setup: allocates the bank, clears the U and V scroll offsets and sets d3_TextureScrollLastTick to the game tick."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_InitializeFloorGrid.c",
     "verdict": "part-of",
     "machine": "d3-floor-chunk-lod",
@@ -624,11 +576,6 @@
     "reason": "d3_IsFloorBlockUniform tests whether a terrain block uses one texture layer; d3_BuildFloorGeometry in the same file computes diagonal split and uniform bits, water, per-chunk height bounds and then sets the floor dirty bit 0 of renderFlags."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LerpRangeInt.c",
-    "verdict": "machine",
-    "machine": "d3-gold-hicolor-palette-pool"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_LerpVec3.c",
     "verdict": "stateless",
     "reason": "Linear interpolation of two 3D points."
@@ -644,11 +591,6 @@
     "verdict": "part-of",
     "machine": "d3-anim-stream-preload",
     "reason": "Returns a cached animation of that name if d3_FindAnimByName finds one, otherwise loads the .baf stream from the animations folder and appends it to the cache list."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c",
-    "verdict": "stateless",
-    "reason": "Load-time helper for textures named ..._A<n>: stamps the current d3_NextTextureId as animation group and frame index, loads the next numbered frame if its file exists, otherwise writes the frame count into all frames of the group and advances d3_NextTextureId (a plain id allocator)."
   },
   {
     "file": "src/Develop/Units/d3/d3_LoadBinaryAnimStream.c",
@@ -700,39 +642,15 @@
     "reason": "Opens an object file (or uses the given stream), reads one object or a counted list with rd_object, links siblings and attaches them under the parent; it clears d3_MissingLodFlag, which rd_object only ever sets and nothing reads."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadOrReuseTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "Creates the referenced texture slots that the bank reload walks: an identical existing entry gets another reference, a same-name entry with other style gets a new alias slot, otherwise a new slot is filled from the bitmap header; new slots start with reference count 1 and raise d3_TextureCount."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_LoadScene.c",
     "verdict": "part-of",
     "machine": "d3-interior-supermap",
     "reason": "Reads a scene file under the scene render lock (lighting presets, fog, objects, floor, camera, events) and then creates, rebuilds or frees d3_InteriorSupermap depending on whether the scene has a floor, before reloading texture surfaces."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "GOLD texture loader, a stub in C; native GOLD 0x004605b0 was read: it finds the name (d3_FindTextureByName), adds a reference to an identical entry or allocates an alias or new slot with reference count 1, raises the texture count at 0xfb91a8 and calls d3_LoadAnimatedTextureFrames, like d3_LoadOrReuseTexture."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_LoadTextureFromFile.c",
     "verdict": "stateless",
     "reason": "Releases the old texture, reads the file into a buffer and creates a managed Direct3D texture scaled down by d3_TextureMipSkip."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_LoadTextureSurface.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "GOLD surface loader, a stub in C; native GOLD 0x00460e40 was read: for a referenced slot (+0x40 above 0) it follows an alias (bit 2 of +0x68), releases old interfaces, resolves the path, loads the resources (hardware or palette path by byte 0x633450), propagates alias state and recurses into the animation frames."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_LoadTextureSurfaceTl.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "Loads the Direct3D texture of a referenced slot (following an alias) when it has none yet, honoring the no-mip-skip bit, syncs cloned handles and recurses into the other frames of an animation group."
   },
   {
     "file": "src/Develop/Units/d3/d3_LoadTextureWithDefaultTint.c",
@@ -788,12 +706,6 @@
     "reason": "Returns 1; an empty visitor."
   },
   {
-    "file": "src/Develop/Units/d3/d3_MoveObjectToScene.c",
-    "verdict": "part-of",
-    "machine": "d3-scene-context",
-    "reason": "Unlinks an object from one universe's object list and appends it to another's, initializing the target level when it is empty and keeping the active context's list globals in sync."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_MultiplyAffineMatrices.c",
     "verdict": "stateless",
     "reason": "Multiplies two affine 4x4 matrices."
@@ -807,11 +719,6 @@
     "file": "src/Develop/Units/d3/d3_NormalizeVector.c",
     "verdict": "stateless",
     "reason": "Normalizes a 3D vector (zero for zero length); d3_ExtractBoxCenterAndAngles in the same file derives the center and Euler angles of a box from its eight corners."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_PackTextureFlags.c",
-    "verdict": "stateless",
-    "reason": "GOLDTL/GOLDDETL twin of d3_EncodeTextureFlags: packs texture flag bits and control nibbles into two bytes."
   },
   {
     "file": "src/Develop/Units/d3/d3_ParseDisplayMode.c",
@@ -1043,12 +950,6 @@
     "reason": "Clears the node's shadow-visible bit (+0x216 bit 0x80, GOLD +0x213 bit 2), projects its box onto the ground for each shadow light and, when the result is in the frustum, sets the bit and updates the node's shadow map."
   },
   {
-    "file": "src/Develop/Units/d3/d3_PropagateTextureAliasState.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "GOLD: after a slot's surface is loaded, copies its interfaces and size fields to every referenced alias slot that points at it."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_QuantizeImageOctree.c",
     "verdict": "machine",
     "machine": "d3-octree-color-quantize"
@@ -1235,12 +1136,6 @@
     "reason": "Reparents Fackel lights, frees and rebuilds the scene quad tree the visibility walk uses, then relights the scene."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-dome-update",
-    "reason": "Rebuilds the sky dome from the camera: heading angle, 6x8 direction grid with visible and alpha bytes, and the index list of quads that are visible and not fully transparent."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_RebuildWorldScene.c",
     "verdict": "part-of",
     "machine": "d3sm-mesh-draw-gate",
@@ -1279,12 +1174,6 @@
     "reason": "GOLD wrapper that reloads the floor texture mipmaps when a floor is given."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RefreshObjectEffects.c",
-    "verdict": "part-of",
-    "machine": "d3-scene-context",
-    "reason": "GOLD move callback: frees the object's light nodes, stores the target universe at +0x208 and destroys the effects attached to the object."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_RegisterFackelSlot.c",
     "verdict": "stateless",
     "reason": "Visit callback that appends ub_FACKEL_ node names to a 32-entry global list; no reader of the list exists in the source."
@@ -1299,12 +1188,6 @@
     "file": "src/Develop/Units/d3/d3_RelabelMatchingCells.c",
     "verdict": "stateless",
     "reason": "Supermap rebuild pass that relabels inner grid cells from one value to another when all four neighbours already hold either value."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "Releases every texture reference, frees the texture bank, resets the texture counters and on GOLD also frees the hicolor palette pool and shuts down the surface cache."
   },
   {
     "file": "src/Develop/Units/d3/d3_ReleaseAnim.c",
@@ -1354,33 +1237,10 @@
     "reason": "Releases the rain and snow vertex buffers during the device lost teardown."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ReleaseResourceSlot.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "GOLD: clears an auxiliary texture holder, drops its texture bank reference and empties the holder."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReleaseSceneResource.c",
-    "verdict": "stateless",
-    "reason": "GOLD null check wrapper around d3_ReleaseTexture."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReleaseSceneResourceData.c",
-    "verdict": "part-of",
-    "machine": "d3-gold-surface-cache",
-    "reason": "GOLD: hands a released * render texture to the surface cache when caching is on, else releases both texture interfaces, then frees the pixel data."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ReleaseSceneSlotById.c",
     "verdict": "part-of",
     "machine": "action-event-gfx-marker",
     "reason": "Frees every one of the 64 event marker slots whose key matches the id."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReleaseSkyDomeBuffers.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-dome-update",
-    "reason": "Releases the sky dome index and vertex buffers and sets +0xc to -1 on device reset."
   },
   {
     "file": "src/Develop/Units/d3/d3_ReleaseSlot170.c",
@@ -1393,18 +1253,6 @@
     "verdict": "part-of",
     "machine": "d3-universe-state-flags",
     "reason": "TL: releases the chunk and sub-chunk vertex and index buffers of all 64 floor chunks."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReleaseTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "TL: drops one reference of a texture slot (and of its animation frames), and at zero promotes an alias to owner or releases the texture interface."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReleaseTextureInterface.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "Releases the Direct3D texture interface of a texture slot and clears its handle."
   },
   {
     "file": "src/Develop/Units/d3/d3_ReleaseUnusedAnimations.c",
@@ -1452,18 +1300,6 @@
     "verdict": "part-of",
     "machine": "d3-lod-mode",
     "reason": "Runs the object reload callback twice over the active scene (count, then reload), reloads the texture surfaces and relights the scene."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReloadTexture.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "TL: releases the texture interface of a non-alias slot and reloads its surface when the slot is in use and not a * render texture."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReloadTextureSurfaces.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "GOLD: when surfaces are enabled, releases both interfaces of a non-alias slot and reloads its surface when the slot is in use and not a * render texture."
   },
   {
     "file": "src/Develop/Units/d3/d3_RemoveAnimationIfNameContains.c",

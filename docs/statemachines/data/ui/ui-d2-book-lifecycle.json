@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d2_OpenJournalBook",
-      "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
+      "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
       "module": "GOLD",
       "va": "0x0052f390",
       "status": "RELOC",
@@ -17,7 +17,7 @@
     },
     {
       "function": "d3_CloseBookPagerDialog",
-      "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
+      "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
       "module": "GOLD",
       "va": "0x0052f560",
       "status": "RELOC",
@@ -102,14 +102,14 @@
         "d3_FindSceneObjectByName"
       ],
       "doc": "The game reserves the book record and looks for the book model by name.",
-      "src": "d2_OpenBook.c:33"
+      "src": "d2_OpenJournalBook.c:34"
     },
     {
       "from": "building",
       "to": "closed",
       "guard": "!alloc_ok",
       "doc": "No memory for the book record. The caller gets no book.",
-      "src": "d2_OpenBook.c:35"
+      "src": "d2_OpenJournalBook.c:36"
     },
     {
       "from": "building",
@@ -119,7 +119,7 @@
         "m_FreeTracked"
       ],
       "doc": "The room has no model with that name. The record is freed and the caller gets no book.",
-      "src": "d2_OpenBook.c:41"
+      "src": "d2_OpenJournalBook.c:42"
     },
     {
       "from": "building",
@@ -129,7 +129,7 @@
         "m_FreeTracked"
       ],
       "doc": "A page form cannot be created. The record is freed and the caller gets no book.",
-      "src": "d2_OpenBook.c:70"
+      "src": "d2_OpenJournalBook.c:71"
     },
     {
       "from": "building",
@@ -149,7 +149,7 @@
         "sb_PlayVoice"
       ],
       "doc": "Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays.",
-      "src": "d2_OpenBook.c:91"
+      "src": "d2_OpenJournalBook.c:92"
     },
     {
       "from": "open",
@@ -167,7 +167,7 @@
         "sb_PlayVoice"
       ],
       "doc": "The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays.",
-      "src": "d2_OpenBook.c:128"
+      "src": "d3_CloseBookPagerDialog.c:57"
     }
   ],
   "notes": [

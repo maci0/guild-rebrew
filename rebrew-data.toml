@@ -344,15 +344,14 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005eb360"]
 file = "src/Develop/Units/Msx/msx_SetSampleData.c"
-name = "msx_SetNamedSampleFileFn"
+name = "imp_AIL_set_named_sample_file"
 kind = "GLOBAL"
 type = "MSX_SET_NAMED_SAMPLE_FILE_FN"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T19:56:11+00:00"
 storage_kind = "import"
 size = 4
-status = "DISPLACED"
 
 ["GOLD.0x005eb360".verification]
 status = "DISPLACED"
@@ -1464,14 +1463,14 @@ built_va = "0x6062f0"
 placement_method = "link-symbol"
 measured_at = "2026-12-21T08:14:45+00:00"
 ["GOLD.0x005fcc78"]
-file = "src/Develop/client_types.h"
+file = "src/Develop/Units/d3/d3_ClearSceneState.c"
 name = "d3_SceneAmbientColor"
 kind = "GLOBAL"
 type = "VECTOR3"
 section = ".data"
 note = "Accessed three-float view (12 bytes). Complete backing allocation extent and storage owner unresolved; extern declaration only."
 updated_by = "data"
-updated_at = "2026-12-19T03:15:09+00:00"
+updated_at = "2026-12-24T19:58:32+00:00"
 size = 12
 storage_kind = "object"
 
@@ -5149,12 +5148,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00662398"]
 file = "src/Develop/Units/Msx/msx_SetSampleData.c"
-name = "msx_SetNamedSampleFileFn"
+name = "imp_AIL_set_named_sample_file"
 kind = "GLOBAL"
 type = "MSX_SET_NAMED_SAMPLE_FILE_FN"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-11T18:12:38+00:00"
+updated_at = "2026-12-24T19:56:21+00:00"
 storage_kind = "import"
 size = 4
 
@@ -11931,14 +11930,13 @@ writer = "verify"
 
 ["SERVER.0x1002574c"]
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
-name = "gv_GraveWorkerEntryCapacityByType"
+name = "gm_PowerOfTwoMasks"
 kind = "GLOBAL"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-15T08:14:47+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-24T19:55:40+00:00"
 
 ["SERVER.0x1002574c".verification]
 status = "EXACT"
@@ -16998,15 +16996,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002dde0"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "gm_MarketDefaults"
+name = "gm_ProducerInitDataTable"
 kind = "DATA"
 type = "int[2720]"
 size = 10880
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-15T08:33:12+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T19:55:40+00:00"
 note = "Template for 85 market slots of 128 bytes. gm_Open copies it at header +0x10 in every market table. Source operand at 0x100159b5."
-status = "EXACT"
 
 ["SERVER.0x1002dde0".verification]
 status = "EXACT"
@@ -17058,14 +17055,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10030b6c"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "gm_NextObjectId"
+name = "gm_NextEntityId"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-24T19:55:40+00:00"
 
 ["SERVER.0x10030b6c".verification]
 status = "EXACT"
@@ -24465,14 +24461,14 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 
 ["GOLDTL.0x00675318"]
-name = "ch_AttachAniFrameValue"
+name = "ch_AttachFrameValue"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/ch_AttachAni.c"
 note = "Inferred address-only identity: .data dword read by 0x404dc0 at 0x404f2e; adjacent bytes look like an option-descriptor array (2,1,0x100,0x100) followed by the string ch_SetVisible(): so the full allocation/extent is not proven; only this dword is claimed. Inferred frame value; ch_AttachAni native load at 0x404f2e supplies the attached animation slot at offset 0x3c. Name follows the German counterpart. Only this dword is claimed; backing allocation and extent are unresolved. The GoldTL map supplies the existing comparison symbol."
 updated_by = "data"
-updated_at = "2026-12-08T03:46:57+00:00"
-link_symbol = "_ch_AttachAniFrameValue"
+updated_at = "2026-12-24T19:55:42+00:00"
+link_symbol = "_ch_AttachFrameValue"
 
 ["GOLDTL.0x00675318".verification]
 status = "DISPLACED"
@@ -28580,10 +28576,10 @@ kind = "GLOBAL"
 name = "gm_PlayerCount"
 type = "unsigned char"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T19:58:32+00:00"
 size = 1
-status = "DISPLACED"
+file = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
 
 ["GOLD.0x006248a4".verification]
 status = "DISPLACED"
@@ -31580,9 +31576,9 @@ name = "gm_SelectedMissionIndex"
 type = "signed char"
 section = ".data"
 size = 1
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T19:58:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunChooseMissionDialogGold.c"
 
 ["GOLD.0x00624588".verification]
 status = "DISPLACED"
@@ -32356,9 +32352,9 @@ name = "d2_ScrollPergaForm"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T19:58:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
 ["GOLD.0x00623ea8".verification]
 status = "DISPLACED"
@@ -33875,11 +33871,11 @@ updated_at = "2026-12-08T14:46:46+00:00"
 
 ["GOLDDETL.0x0061532c"]
 kind = "GLOBAL"
-name = "msx_SetNamedSampleFileFn"
+name = "imp_AIL_set_named_sample_file"
 type = "MSX_SET_NAMED_SAMPLE_FILE_FN"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-11T18:14:21+00:00"
+updated_at = "2026-12-24T19:56:27+00:00"
 storage_kind = "import"
 size = 4
 
@@ -52069,9 +52065,9 @@ type = "int"
 name = "d2_QuickChatLastTick"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T19:58:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c"
 
 ["GOLD.0x00623ecc".verification]
 status = "DISPLACED"
@@ -71501,12 +71497,11 @@ definition_hash = "f78999c037520e393a6e871908e099f06f1ceb9a598e2b3f3eb1ad73e4dd3
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0061a65c"]
 type = "int"
-name = "gm_QueryFilterMaxId"
+name = "gm_ObjectQueryIdFilter"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T19:55:47+00:00"
 
 ["GOLD.0x0061a65c".verification]
 status = "DISPLACED"
@@ -71518,12 +71513,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0061a660"]
 type = "unsigned int"
-name = "gm_QueryFilterOwner"
+name = "gm_ObjectQueryOwnerFilter"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T19:55:47+00:00"
 
 ["GOLD.0x0061a660".verification]
 status = "DISPLACED"
@@ -71535,12 +71529,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0061a664"]
 type = "unsigned short"
-name = "gm_QueryFilterType"
+name = "gm_ObjectQueryTypeFilter"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T19:55:47+00:00"
 
 ["GOLD.0x0061a664".verification]
 status = "DISPLACED"
@@ -90546,27 +90539,27 @@ updated_at = "2026-12-04T15:19:51+00:00"
 
 ["GOLDTL.0x0069938c"]
 type = "int"
-name = "gm_QueryFilterMaxId"
+name = "gm_ObjectQueryIdFilter"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:51+00:00"
+updated_at = "2026-12-24T19:55:42+00:00"
 
 ["GOLDTL.0x00699390"]
 type = "unsigned int"
-name = "gm_QueryFilterOwner"
+name = "gm_ObjectQueryOwnerFilter"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:51+00:00"
+updated_at = "2026-12-24T19:55:42+00:00"
 
 ["GOLDTL.0x00699394"]
 type = "unsigned short"
-name = "gm_QueryFilterType"
+name = "gm_ObjectQueryTypeFilter"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:51+00:00"
+updated_at = "2026-12-24T19:55:42+00:00"
 
 ["GOLDTL.0x00699396"]
 type = "unsigned char"
@@ -103141,27 +103134,27 @@ updated_at = "2026-12-04T15:20:13+00:00"
 
 ["GOLDDETL.0x0064390c"]
 type = "int"
-name = "gm_QueryFilterMaxId"
+name = "gm_ObjectQueryIdFilter"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:13+00:00"
+updated_at = "2026-12-24T19:55:53+00:00"
 
 ["GOLDDETL.0x00643910"]
 type = "unsigned int"
-name = "gm_QueryFilterOwner"
+name = "gm_ObjectQueryOwnerFilter"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:13+00:00"
+updated_at = "2026-12-24T19:55:53+00:00"
 
 ["GOLDDETL.0x00643914"]
 type = "unsigned short"
-name = "gm_QueryFilterType"
+name = "gm_ObjectQueryTypeFilter"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:13+00:00"
+updated_at = "2026-12-24T19:55:53+00:00"
 
 ["GOLDDETL.0x00643916"]
 type = "unsigned char"
@@ -112134,17 +112127,16 @@ placement_method = "link-symbol"
 writer = "verify"
 ["SERVERDE.0x1002476c"]
 type = "const int[4]"
-name = "gv_GraveWorkerEntryCapacityByType"
+name = "gm_PowerOfTwoMasks"
 size = 16
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-15T08:14:47+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T19:55:57+00:00"
 storage_kind = "object"
-link_symbol = "_gv_GraveWorkerEntryCapacityByType"
+link_symbol = "_gm_PowerOfTwoMasks"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
 note = "Four grave-slot worker capacities. Shared owner in game_float_constants.c. Seven German relocations, first at 0x1000fea2."
-status = "EXACT"
 
 ["SERVERDE.0x1002476c".verification]
 status = "EXACT"
@@ -113477,17 +113469,16 @@ measured_at = "2026-12-15T17:07:13+00:00"
 
 ["SERVERDE.0x1002af38"]
 storage_kind = "object"
-link_symbol = "_gm_MarketDefaults"
+link_symbol = "_gm_ProducerInitDataTable"
 type = "int[2720]"
-name = "gm_MarketDefaults"
+name = "gm_ProducerInitDataTable"
 size = 10880
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
 note = "Template for 85 market slots of 128 bytes. gm_Open copies it at header +0x10 in every market table. Two native references, the first operand at 0x10014327."
-updated_by = "verify"
-updated_at = "2026-12-15T08:33:12+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-24T19:55:57+00:00"
 
 ["SERVERDE.0x1002af38".verification]
 status = "EXACT"
@@ -138857,7 +138848,8 @@ size = 25
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-19T06:36:32+00:00"
+updated_at = "2026-12-24T19:58:32+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CheckDuelKnockout.c"
 
 ["GOLDDETL.0x00637188"]
 type = "char[25]"
@@ -138866,7 +138858,8 @@ size = 25
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-19T06:36:47+00:00"
+updated_at = "2026-12-24T19:58:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CheckDuelKnockout.c"
 
 ["GOLDTL.0x00678150"]
 type = "float"
@@ -141216,14 +141209,14 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:13+00:00"
 
 ["GOLDDE.0x005eb360"]
-name = "msx_SetNamedSampleFileFn"
+name = "imp_AIL_set_named_sample_file"
 type = "MSX_SET_NAMED_SAMPLE_FILE_FN"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
 storage_kind = "import"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T19:56:16+00:00"
 
 ["GOLDDE.0x005eb368"]
 name = "imp_CoCreateInstance"
@@ -145334,7 +145327,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d3/d3_ClearSceneState.c"
 
 ["GOLDDE.0x005fcc7c"]
 name = "d3_SceneAmbientColorG"
@@ -146815,7 +146809,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDE.0x00602a94"]
 name = "str_rt_point"
@@ -147524,7 +147519,8 @@ size = 25
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CheckDuelKnockout.c"
 
 ["GOLDDE.0x0060dfd4"]
 name = "str_kampf_schiessen_pistole"
@@ -148234,28 +148230,28 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0061a67c"]
-name = "gm_QueryFilterMaxId"
+name = "gm_ObjectQueryIdFilter"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:56:02+00:00"
 
 ["GOLDDE.0x0061a680"]
-name = "gm_QueryFilterOwner"
+name = "gm_ObjectQueryOwnerFilter"
 type = "unsigned int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:56:02+00:00"
 
 ["GOLDDE.0x0061a684"]
-name = "gm_QueryFilterType"
+name = "gm_ObjectQueryTypeFilter"
 type = "unsigned short"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:56:02+00:00"
 
 ["GOLDDE.0x0061a686"]
 name = "gm_QueryFilterState"
@@ -149092,7 +149088,8 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
 ["GOLDDE.0x00623ea4"]
 name = "d2_ScrollPergaTopElem"
@@ -149118,7 +149115,8 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c"
 
 ["GOLDDE.0x00623ec8"]
 name = "d2_QuickChatFormId"
@@ -149463,7 +149461,8 @@ size = 1
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunChooseMissionDialogGold.c"
 
 ["GOLDDE.0x00624588"]
 name = "main_GfxPath"
@@ -149496,7 +149495,8 @@ size = 1
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c"
 
 ["GOLDDE.0x006248a0"]
 name = "gm_ActiveMissionEntityId"
@@ -152343,7 +152343,8 @@ section = ".data"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
 
 ["GOLDDE.0x0062cb58"]
 name = "gm_SpecialObjectOfferCount"
@@ -152353,7 +152354,8 @@ section = ".data"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
 
 ["GOLDDE.0x0062cce8"]
 name = "str_fmt_s_bmp_maps_s_bmp"
@@ -154906,7 +154908,8 @@ size = 4
 section = ".bss"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDE.0x006f0754"]
 name = "d2_SelectedRoutePointObj"
@@ -154923,7 +154926,8 @@ size = 4
 section = ".bss"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDE.0x006f0760"]
 name = "msx_OutdoorTrackLogBuf"
@@ -159250,7 +159254,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_radio_slots.c"
 
 ["GOLDDE.0x00f812e0"]
 name = "g_aux_entity_count"
@@ -163852,7 +163857,8 @@ type = "float[56]"
 size = 224
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T19:58:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
 ["GOLD.0x00623d38"]
 name = "d3_NightLightVectors"
@@ -163860,7 +163866,8 @@ type = "float[56]"
 size = 224
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T19:58:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
 ["GOLD.0x00623eb4"]
 name = "ch_UpdateCharactersEnabled"
@@ -163950,11 +163957,13 @@ type = "float"
 size = 4
 
 ["GOLD.0x0062de6c"]
-name = "g_0062de6c"
+name = "g_6ad634"
 storage_kind = "alias"
 backing = "d3_DefaultParticleColor"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T19:55:47+00:00"
 
 ["GOLD.0x00631064"]
 name = "ch_LowPolyMode"
@@ -174930,11 +174939,13 @@ type = "float"
 size = 4
 
 ["GOLDDE.0x0062de6c"]
-name = "g_0062de6c"
+name = "g_6ad634"
 storage_kind = "alias"
 backing = "d3_DefaultParticleColor"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T19:56:02+00:00"
 
 ["GOLDDE.0x00631064"]
 name = "ch_LowPolyMode"
@@ -186395,11 +186406,11 @@ updated_at = "2026-12-23T22:52:44+00:00"
 
 ["GOLD.0x006ed97c"]
 type = "unsigned int"
-name = "d2_PlotStyle"
+name = "d2_PlotRadius"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:44+00:00"
+updated_at = "2026-12-24T19:58:32+00:00"
 
 ["GOLD.0x006f074c"]
 type = "int*"
@@ -187139,7 +187150,8 @@ name = "d3_DayLightVectors"
 size = 224
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
 ["GOLDDE.0x00623d30"]
 type = "float[56]"
@@ -187147,7 +187159,8 @@ name = "d3_NightLightVectors"
 size = 224
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
+file = "src/Develop/Units/d2.v1/d2_scroll_perga.c"
 
 ["GOLDDE.0x00631148"]
 type = "char[52]"
@@ -187311,11 +187324,11 @@ updated_at = "2026-12-23T22:53:48+00:00"
 
 ["GOLDDE.0x006ed97c"]
 type = "unsigned int"
-name = "d2_PlotStyle"
+name = "d2_PlotRadius"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:48+00:00"
+updated_at = "2026-12-24T19:58:30+00:00"
 
 ["GOLDDE.0x006f074c"]
 type = "int*"

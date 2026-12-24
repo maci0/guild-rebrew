@@ -100,7 +100,7 @@
       "to": "none",
       "event": "call",
       "guard": "!haveSlot",
-      "src": "d2_ShowCombatSlotStatus.c:29",
+      "src": "d2_ShowCombatSlotStatus.c:28",
       "doc": "No combat slot could be found or created for this fighter, so there is nothing to report."
     },
     {
@@ -114,7 +114,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "d2_ShowCombatSlotStatus.c:33",
+      "src": "d2_ShowCombatSlotStatus.c:32",
       "doc": "The fighter is in slot state 1 and the matching one line status is shown."
     },
     {
@@ -131,7 +131,7 @@
         "d3_SetObjectColorRgb",
         "d2_ShowStatusBanner"
       ],
-      "src": "d2_ShowCombatSlotStatus.c:37",
+      "src": "d2_ShowCombatSlotStatus.c:36",
       "doc": "The fighter is engaged with an opponent; the banner names both and the opponent is highlighted in red."
     },
     {
@@ -145,7 +145,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "d2_ShowCombatSlotStatus.c:56",
+      "src": "d2_ShowCombatSlotStatus.c:55",
       "doc": "The fighter is in slot state 3 and the matching status line is shown."
     },
     {
@@ -159,14 +159,14 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "d2_ShowCombatSlotStatus.c:60",
+      "src": "d2_ShowCombatSlotStatus.c:59",
       "doc": "The fighter is in slot state 4 and the matching status line is shown."
     },
     {
       "from": "entry",
       "to": "none",
       "event": "call",
-      "src": "d2_ShowCombatSlotStatus.c:32",
+      "src": "d2_ShowCombatSlotStatus.c:31",
       "doc": "The slot is in a state that has no banner text (0 or above 4)."
     }
   ],

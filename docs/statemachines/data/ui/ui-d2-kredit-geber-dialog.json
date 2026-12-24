@@ -118,7 +118,7 @@
         "opened = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunKreditGeberDialog.c:81",
+      "src": "d2_RunKreditGeberDialog.c:77",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -134,7 +134,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditGeberDialog.c:106",
+      "src": "d2_RunKreditGeberDialog.c:102",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -142,7 +142,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunKreditGeberDialog.c:105",
+      "src": "d2_RunKreditGeberDialog.c:101",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -156,7 +156,7 @@
       "actions": [
         "rows = borrowers"
       ],
-      "src": "d2_RunKreditGeberDialog.c:109",
+      "src": "d2_RunKreditGeberDialog.c:105",
       "calls": [
         "he_GetActiveKrediteByLender",
         "gm_LookupEntityRecordById",
@@ -172,7 +172,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditGeberDialog.c:106",
+      "src": "d2_RunKreditGeberDialog.c:102",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -182,7 +182,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKreditGeberDialog.c:162",
+      "src": "d2_RunKreditGeberDialog.c:158",
       "calls": [
         "d2_RunKreditFreigabeDialog"
       ],
@@ -196,7 +196,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKreditGeberDialog.c:167",
+      "src": "d2_RunKreditGeberDialog.c:163",
       "calls": [
         "d2_RunBorrowerKrediteDialog"
       ],
@@ -207,7 +207,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunKreditGeberDialog.c:105",
+      "src": "d2_RunKreditGeberDialog.c:101",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -218,7 +218,7 @@
       "from": "listed",
       "to": "listed",
       "event": "frame",
-      "src": "d2_RunKreditGeberDialog.c:105",
+      "src": "d2_RunKreditGeberDialog.c:101",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

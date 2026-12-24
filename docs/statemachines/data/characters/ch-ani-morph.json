@@ -329,14 +329,14 @@
         "d3_LoadAnimStream",
         "d3_AttachAnimationToContext"
       ],
-      "src": "ch_AttachAni.c:72",
+      "src": "ch_AttachAni.c:71",
       "doc": "Game code attaches a clip directly and the character starts playing it."
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "attach",
-      "src": "ch_AttachAni.c:58",
+      "src": "ch_AttachAni.c:57",
       "doc": "The clip could not be loaded or attached, so the character stays without animation."
     },
     {

@@ -53,7 +53,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1). The cost uses the slider level read before it is clamped to f_e0 (d2_UpdateKanoneDialog.c:188), while gm_CanFireCannonShot gets the clamped level."
+      "doc": "Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1). The cost uses the slider level read before it is clamped to f_e0 (d2_UpdateKanoneDialog.c:187), while gm_CanFireCannonShot gets the clamped level."
     },
     {
       "name": "busy",
@@ -131,7 +131,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "All four fire conditions hold: enable the fire button.",
-      "src": "d2_UpdateKanoneDialog.c:211"
+      "src": "d2_UpdateKanoneDialog.c:210"
     },
     {
       "from": "fire-disabled",
@@ -147,7 +147,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "A fire condition fails: the button stays disabled. Radio and abort flags are refreshed.",
-      "src": "d2_UpdateKanoneDialog.c:213"
+      "src": "d2_UpdateKanoneDialog.c:212"
     },
     {
       "from": "fire-enabled",
@@ -164,7 +164,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "A fire condition no longer holds: disable the fire button.",
-      "src": "d2_UpdateKanoneDialog.c:211"
+      "src": "d2_UpdateKanoneDialog.c:210"
     },
     {
       "from": "fire-enabled",
@@ -180,7 +180,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The conditions still hold: the button stays enabled. Radio and abort flags are refreshed.",
-      "src": "d2_UpdateKanoneDialog.c:213"
+      "src": "d2_UpdateKanoneDialog.c:212"
     }
   ],
   "notes": [

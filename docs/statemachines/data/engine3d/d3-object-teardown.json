@@ -123,7 +123,7 @@
       "to": "detached",
       "event": "unlink",
       "doc": "The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling.",
-      "src": "d3_object.c:247"
+      "src": "d3_object.c:306"
     },
     {
       "from": "linked",
@@ -147,7 +147,7 @@
         "m_FreeTracked"
       ],
       "doc": "The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw.",
-      "src": "d3_object.c:229"
+      "src": "d3_object.c:288"
     },
     {
       "from": "detached",
@@ -161,7 +161,7 @@
         "m_FreeTracked"
       ],
       "doc": "The draw data of an already detached object is released.",
-      "src": "d3_object.c:229"
+      "src": "d3_object.c:288"
     },
     {
       "from": "linked",
@@ -172,7 +172,7 @@
         "d3_DisposeObject"
       ],
       "doc": "The object is unlinked and disposed in one call, which returns 1.",
-      "src": "d3_object.c:277"
+      "src": "d3_object.c:336"
     },
     {
       "from": "detached",
@@ -183,7 +183,7 @@
         "d3_DisposeObject"
       ],
       "doc": "A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again.",
-      "src": "d3_object.c:277"
+      "src": "d3_object.c:336"
     }
   ],
   "notes": [

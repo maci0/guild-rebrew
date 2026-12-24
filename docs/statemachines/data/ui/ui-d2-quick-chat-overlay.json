@@ -65,7 +65,7 @@
         "io_AppendText"
       ],
       "doc": "A fresh chat line exists: the box is loaded and filled.",
-      "src": "d2_UpdateQuickChatOverlay.c:45"
+      "src": "d2_UpdateQuickChatOverlay.c:43"
     },
     {
       "from": "shown",
@@ -77,7 +77,7 @@
         "io_AppendText"
       ],
       "doc": "The box is refilled with the current buffer.",
-      "src": "d2_UpdateQuickChatOverlay.c:51"
+      "src": "d2_UpdateQuickChatOverlay.c:49"
     },
     {
       "from": "shown",
@@ -87,14 +87,14 @@
         "d2_DestroyForm"
       ],
       "doc": "The line is old or the console was opened: the box is destroyed.",
-      "src": "d2_UpdateQuickChatOverlay.c:59"
+      "src": "d2_UpdateQuickChatOverlay.c:57"
     },
     {
       "from": "none",
       "to": "none",
       "event": "update",
       "doc": "No chat line arrived in the last moments or the full chat console is open, so no box appears.",
-      "src": "d2_UpdateQuickChatOverlay.c:56"
+      "src": "d2_UpdateQuickChatOverlay.c:54"
     }
   ],
   "notes": [
