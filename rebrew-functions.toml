@@ -65470,13 +65470,14 @@ updated_by = "test"
 ["GOLD.0x0043a7d0"]
 size = 2211
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T18:44:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-24T19:03:50+00:00"
 file = "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c"
 name = "d3_RenderSortedTrianglesHW"
 symbol = "_d3_RenderSortedTrianglesHW"
 kind = "FUNCTION"
 similarity = 100.0
+blocker = "Original assembly: the macro D3_EMIT_CLIPPED_VERTEX reproduces the three clipped vertex blocks at 0x43ae05, 0x43aebf and 0x43af2b (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
 
 ["GOLD.0x0043a7d0".verification]
 source_hash = "3a824b852a8119630deb3257d095973c6b1b0a736f7d771beb7351476b66e892"
@@ -398699,13 +398700,14 @@ measured_at = "2026-12-24T10:37:17+00:00"
 ["GOLDDE.0x0043a7d0"]
 size = 2211
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T18:44:32+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-24T19:04:01+00:00"
 file = "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c"
 name = "d3_RenderSortedTrianglesHW"
 kind = "FUNCTION"
 symbol = "_d3_RenderSortedTrianglesHW"
 similarity = 100.0
+blocker = "Original assembly: the macro D3_EMIT_CLIPPED_VERTEX reproduces the three clipped vertex blocks at 0x43ae05, 0x43aebf and 0x43af2b (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
 
 ["GOLDDE.0x0043a7d0".verification]
 source_hash = "3a824b852a8119630deb3257d095973c6b1b0a736f7d771beb7351476b66e892"
@@ -1374029,6 +1374031,13 @@ evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2];
 source_hash = "5414c9a9985462feace0fa400a48d6c20a233933df44eb43ed7babf22241fe02"
 evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43ae81, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
+[source.definitions."src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c".d3_EmitVertex.GOLD]
+source_hash = "e0e7d30d5f8bf611857bbad7f806db940809bb2cf2b17e2362ff1b6e181611fc"
+evidence = "The native body has six equal copies of the plain vertex output, the first at 0x43aa6b: each reloads its pointers from the stack into edi, esi and edx and moves the fields through eax. The compiler emits no such reload in inlined C (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
+
+[source.definitions."src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c".d3_EmitVertex.GOLDDE]
+source_hash = "e0e7d30d5f8bf611857bbad7f806db940809bb2cf2b17e2362ff1b6e181611fc"
+evidence = "The native body has six equal copies of the plain vertex output, the first at 0x43aa6b: each reloads its pointers from the stack into edi, esi and edx and moves the fields through eax. The compiler emits no such reload in inlined C (docs/handwritten-asm.md, d3_RenderSortedTrianglesHW)."
 [source.definitions."src/Develop/Units/d2.v1/d2_RenderMarkupText.c".d2_RenderMarkupText.GOLD]
 source_hash = "e4632b6bd452e36cdd63951666771db8619980d35ec57db69cf48cdf032b963e"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x470098, 0x470240, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
