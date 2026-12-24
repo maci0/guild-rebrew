@@ -151,8 +151,8 @@ void he_RunEinbruch(char* aktions_rec)
 			aktion->action_state = -1;
 			return;
 		}
-		charakter_id_cursor = &aktion->first_actor_entity_id;
-		for (anzahl = 0; anzahl < 8; anzahl++, charakter_id_cursor++) {
+		for (anzahl = 0, charakter_id_cursor = &aktion->first_actor_entity_id; anzahl < 8;
+			 anzahl++, charakter_id_cursor++) {
 			if (*charakter_id_cursor != -1) {
 				einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
 				if (einbrecher != 0 && einbrecher->character_instance.s32 != 0) {
@@ -355,11 +355,11 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 			if (loot_container != 0) {
 				chance = loot_container->f_37 * 0.01;
-				if (0.001f > chance) {
-					chance = 0.001f;
-				}
 			}
 			else {
+				chance = 0.0f;
+			}
+			if (0.001f > chance) {
 				chance = 0.001f;
 			}
 			{
