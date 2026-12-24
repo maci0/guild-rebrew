@@ -41389,12 +41389,13 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:25+00:00"
 
 ["GOLDTL.0x00680738"]
-type = "char[5]"
-name = "str_NEW"
-size = 5
+type = "char[3][5]"
+name = "hst_ContextSelectors"
+size = 15
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-24T21:30:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDTL.0x00681140"]
 type = "char[10]"
@@ -61567,12 +61568,13 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:47+00:00"
 
 ["GOLDDETL.0x0062ad88"]
-type = "char[5]"
-name = "str_NEW"
-size = 5
+type = "char[3][5]"
+name = "hst_ContextSelectors"
+size = 15
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:47+00:00"
+updated_at = "2026-12-24T21:30:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDETL.0x0062b790"]
 type = "char[10]"
@@ -162070,13 +162072,14 @@ updated_by = "data"
 updated_at = "2026-12-23T08:10:46+00:00"
 
 ["GOLD.0x00601ad0"]
-type = "char[5]"
-name = "str_NEW"
-size = 5
+type = "char[3][5]"
+name = "hst_ContextSelectors"
+size = 15
 section = ".data"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-23T08:10:46+00:00"
+updated_at = "2026-12-24T21:30:38+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLD.0x005fb5b4"]
 type = "int"
@@ -162196,13 +162199,14 @@ updated_by = "data"
 updated_at = "2026-12-23T08:10:47+00:00"
 
 ["GOLDDE.0x00601af0"]
-type = "char[5]"
-name = "str_NEW"
-size = 5
+type = "char[3][5]"
+name = "hst_ContextSelectors"
+size = 15
 section = ".data"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-23T08:10:47+00:00"
+updated_at = "2026-12-24T21:30:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDE.0x005fb5b4"]
 type = "int"
@@ -188382,3 +188386,39 @@ file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
 updated_at = "2026-12-24T21:24:48+00:00"
 section = ".data"
+
+["GOLDTL.0x00680758"]
+type = "HST_HANDLER[15]"
+name = "hst_ContextHandlers"
+size = 60
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:30:34+00:00"
+
+["GOLDDETL.0x0062ada8"]
+type = "HST_HANDLER[15]"
+name = "hst_ContextHandlers"
+size = 60
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:30:36+00:00"
+
+["GOLD.0x00601af0"]
+type = "HST_HANDLER[15]"
+name = "hst_ContextHandlers"
+size = 60
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:30:38+00:00"
+
+["GOLDDE.0x00601b10"]
+type = "HST_HANDLER[15]"
+name = "hst_ContextHandlers"
+size = 60
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:30:40+00:00"
