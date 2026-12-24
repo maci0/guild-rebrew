@@ -206,7 +206,7 @@ export function moveLine(hunks: Hunk[], line: number): Moved {
   return { line: line + offset, edited: false };
 }
 
-const REF = /(?<![\w.])((?:[A-Z]+\.)?\w+\.c):(\d+(?:(?:-|\.\.|, ?:?| and :?)\d+(?![\w%]|\.\w))*)/g;
+const REF = /(?<![\w.])((?:[A-Z]+\.)?\w+\.c):(\d+(?:(?:-|\.\.|, ?:?| and :?| to :?)\d+(?![\w%]|\.\w))*)/g;
 
 // Moves references to `changes`' new names and lines. A reference into a deleted
 // file is kept unchanged and reported.

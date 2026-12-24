@@ -316,7 +316,7 @@
     }
   ],
   "notes": [
-    "The chance to hit is 80 percent of skill 3. Special object 0x16f multiplies it by 1.5 and a taunt by 0.66. Special object 0x2b5 cuts the damage by a quarter (cut_ResolveDuelShot.c:34 to 67).",
+    "The chance to hit is 80 percent of skill 3. Special object 0x16f multiplies it by 1.5 and a taunt by 0.66. Special object 0x2b5 cuts the damage by a quarter (cut_ResolveDuelShot.c:34 to 52).",
     "A dodge reduces the random damage to 5 to 19 instead of 15 to 44; the model halves the roll to show this."
   ]
 }

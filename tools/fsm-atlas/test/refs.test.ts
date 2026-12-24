@@ -53,6 +53,7 @@ test("ranges and lists move, other editions and addresses do not", () => {
   expect(moveRefs("foo.c:6-9, 13 (0x00401234)", changes)).toBe("foo.c:8-11, 13 (0x00401234)");
   expect(moveRefs("GOLD.foo.c:6", changes)).toBe("GOLD.foo.c:6");
   expect(moveRefs("see foo.c:6..9. Then foo.c:6, 13.5 s", changes)).toBe("see foo.c:8..11. Then foo.c:8, 13.5 s");
+  expect(moveRefs("foo.c:6 to 9 and 13 match", changes)).toBe("foo.c:8 to 11 and 13 match");
 });
 
 test("a reference into a deleted file is kept and reported", () => {
