@@ -310,7 +310,7 @@
   }
  ],
  "notes": [
-  "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+  "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
   "Storage objects of type 0x116 have a single slot axis and use texts 0x104 to 0x107 and the plain production slot grid; type 0x2a has two axes (limits at prototype bytes +0x240 and +0x241, single axis limit at +0x242).",
   "When capacity is at level 3 and both axes are full, both buttons are removed and text 0x112 is shown instead.",
   "Each payment waits in a cm_StepCommandQueue loop for the command status; the paid amount is also added to player table entry field +0x50.",

@@ -366,7 +366,7 @@
     }
   ],
   "notes": [
-    "SIZE_MISMATCH in GOLDTL. Every branch above was read from native code at 0x004868d0 and agrees with the C source.",
+    "Every branch above was read from native code at 0x004868d0 and agrees with the C source.",
     "The supplier loop does not stop at the first usable supplier. Each one overwrites the request's supplier pointer (0x00486b5b), so the last usable supplier in ai_SupplyCandidates stays recorded.",
     "The special branch reads the plan row through the request's parent_index without testing for -1 (0x0048698b). It relies on ai_CollectBuildingGoodsPlan having appended a plan row for special goods.",
     "The needed quantity for a foreign supplier uses the product's capacity field (+0x40) halved, with a minimum of 1, as the multiplier of the recipe amount (0x00486b85).",

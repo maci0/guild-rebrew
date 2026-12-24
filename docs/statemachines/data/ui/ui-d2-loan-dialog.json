@@ -262,7 +262,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL native code (function status NEAR_MATCHING); the C body in the repository agrees with the native control flow where it was compared.",
+    "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
     "A radio group is created only for 1, 2 or 3 rows. With 3 or more credits only the second button is created.",
     "Each row shows text 0x18d6 with the credit fields +0xb4, +0xc0 and the string at +0xc4.",
     "Despite its name d2_AcceptLoanOffer repays the selected credit: after a yes or no question (text 0x18d5) the amount at +0xb4 moves from the borrower to the lender and the credit record is freed. The button text is the global g_14ab65c.",

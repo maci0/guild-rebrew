@@ -379,7 +379,7 @@
     }
   ],
   "notes": [
-    "Read from GOLDTL 0x004f3ef0 (NEAR_MATCHING C). The native branch order equals the C body.",
+    "Read from GOLDTL 0x004f3ef0. The native branch order equals the C body.",
     "The unit of the paid-until word and of the duration 10 is the unit of gm_GameTime (game rounds, inferred).",
     "gv_SendExtendProductionTime and gv_RequestUpdateProductionProgress have production names, but here they act on grave plots: the handlers are gv_ExtendProductionTime and gv_UpdateGraveCondition in friedhof_logic.c."
   ]

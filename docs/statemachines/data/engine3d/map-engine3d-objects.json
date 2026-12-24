@@ -69,7 +69,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/anm_animal_queue.c",
+      "file": "src/Develop/DieGildeAddOn/game/anm_animal_queue.c",
       "function": "anm_QueueAnimalModel",
       "module": "GOLDTL",
       "va": "0x004bcab0",

@@ -36,7 +36,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00415d70",
   "function": "d3_RenderRainLines",
-  "file": "src/Develop/Units/d3/d3_RenderRainLines.c",
+  "file": "src/Develop/Units/d3_tools/d3_RenderRainLines.c",
   "reason": "Read in full: same count, wind and size ramps, same time step and draw loop. GOLD hands batches of 128 vertices straight to Direct3D, GOLDTL uses a vertex buffer."
  },
  {
@@ -46,7 +46,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00416060",
   "function": "d3_CreateSnowEffect",
-  "file": "src/Develop/Units/d3/d3_CreateSnowEffect.c",
+  "file": "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -56,7 +56,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00416a20",
   "function": "d3_RenderSnowLines",
-  "file": "src/Develop/Units/d3/d3_RenderSnowLines.c",
+  "file": "src/Develop/Units/d3_tools/d3_RenderSnowLines.c",
   "reason": "Read in full: same count, wind and size ramps, same time step and draw loop. GOLD hands batches of 192 vertices straight to Direct3D, GOLDTL uses a vertex buffer."
  },
  {
@@ -76,7 +76,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00417870",
   "function": "d3_UpdateBloodSprayParticles",
-  "file": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
+  "file": "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c",
   "reason": "Same instructions. GOLD reads the particle count at +0xd0 of the effect, GOLDTL at +0xd8; the effect record is laid out differently."
  },
  {
@@ -602,7 +602,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004a4d90",
   "function": "amt_ExecGebaeudeBauen",
-  "file": "src/Develop/DieGildeAddOn/game/aemter_c/amt_ExecGebaeudeBauen.c",
+  "file": "src/Develop/DieGildeAddOn/game/amt_ExecGebaeudeBauen.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -822,7 +822,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004c35f0",
   "function": "d3snd_PlayWorkerOrderVoice",
-  "file": "src/Develop/Units/d3/d3snd_PlayWorkerOrderVoice.c",
+  "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayWorkerOrderVoice.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -832,7 +832,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004c3800",
   "function": "d3snd_PlayShopFavorGreeting",
-  "file": "src/Develop/Units/d3/d3snd_PlayShopFavorGreeting.c",
+  "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c",
   "reason": "Same instructions. GOLD reads +0x200 of the shop record where GOLDTL reads +0x204; otherwise only the addresses of globals differ."
  },
  {
@@ -2801,7 +2801,7 @@
   "verdict": "twin",
   "twin": "GOLD 0x00415bb0",
   "function": "d3_UpdateBloodSprayParticles",
-  "file": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
+  "file": "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -3187,7 +3187,7 @@
   "verdict": "twin",
   "twin": "GOLD 0x004c2f30",
   "function": "d3snd_PlayShopFavorGreeting",
-  "file": "src/Develop/Units/d3/d3snd_PlayShopFavorGreeting.c",
+  "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {

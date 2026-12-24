@@ -8,7 +8,7 @@
   "summary": "msx_SelectOutdoorTrack starts the outdoor music. It resumes the remembered outdoor track when the outdoor group (id 0x2694) still has a name. Otherwise it draws a track for the current season and repeats the draw while the result equals the last outdoor track.",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx_SelectOutdoorTrack.c",
+      "file": "src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c",
       "function": "msx_SelectOutdoorTrack",
       "module": "GOLDTL",
       "va": "0x004c2430",

@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "d3snd_UpdateVoiceQueue",
-      "file": "src/Develop/Units/d3/d3snd_UpdateVoiceQueue.c",
+      "file": "src/Develop/DieGildeAddOn/game/d3snd_UpdateVoiceQueue.c",
       "module": "GOLDTL",
       "va": "0x004c0b40",
       "basis": "source"

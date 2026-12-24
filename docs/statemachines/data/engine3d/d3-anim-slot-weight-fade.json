@@ -13,7 +13,7 @@
       "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00432480",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -119,7 +119,7 @@
         "weight = 1000",
         "stop = 0"
       ],
-      "src": "d3_anim_frames.c:1184",
+      "src": "d3_anim_frames.c:1199",
       "doc": "A newly attached animation has full influence and no fade is running."
     },
     {

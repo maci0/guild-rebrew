@@ -146,6 +146,6 @@
     "The table index is gm_RandomMod(n). If the picked name equals the layer's current texture name the index is incremented without a range check, so the last entry can step one record past its table.",
     "Table bases (0x4c byte records): GoldTL 0x6a2600, 0x6a2730, 0x6a2818. Gold 0x6238b0, 0x6239e0, 0x623ac8. GOLDDETL 0x64cb38, 0x64cc68, 0x64cd50.",
     "The alpha byte offset is 0x2a in GoldTL and GOLDDETL and 0x26 in Gold.",
-    "Same evidence limits as d3-weather-sky-blend: RELOC for Gold, NEAR_MATCHING for the add-on builds."
+    "Same evidence as d3-weather-sky-blend."
   ]
 }

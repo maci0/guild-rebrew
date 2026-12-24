@@ -31,7 +31,7 @@
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadRenderSlots.c",
     "verdict": "part-of",
     "machine": "ls-load-savegame",
-    "reason": "Flat block reader for the cannon tower slots, reached through ls_LoadTabAndWeatherState in the weather step. Status SIZE_MISMATCH; only its call site is used as evidence."
+    "reason": "Flat block reader for the cannon tower slots, reached through ls_LoadTabAndWeatherState in the weather step. Only its call site is used as evidence."
   },
   {
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c",
@@ -45,7 +45,7 @@
     "machine": "ls-load-savegame"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_SendGame.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SendGame.c",
     "verdict": "machine",
     "machine": "ls-send-game"
   },

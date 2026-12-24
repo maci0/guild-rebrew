@@ -470,13 +470,10 @@
   "notes": [
     "Sleep(100) and cm_StepCommandQueue run between the host passes so queued commands reach the clients in order.",
     "gm_UpdateOwnerBuildings runs for every character slot with a valid id and a nonzero alive byte. Its body was checked against native code; see owner-building-round-pass.",
-    "gm_UpdateActiveEntities (NEAR_MATCHING, GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.",
-    "gm_UpdateEconomyStats (NEAR_MATCHING, GoldTL 0x004fb390) was checked against native code; see city-population.",
+    "gm_UpdateActiveEntities (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.",
+    "gm_UpdateEconomyStats (GoldTL 0x004fb390) was checked against native code; see city-population.",
     "gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.",
     "The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.",
     "gm_RunRoundPostActionsNoop is an empty function called after he_RunDailyActionMaintenance."
-  ],
-  "findings": [
-    "ai_SpawnRoundImmigrants.c:579 narrows the eligibility mask to one bit in the nonempty, no-vacancy path of the modulo-five case. GoldTL 0x00548589 exits the search without changing the mask, and 0x005485b6 tests the full mask for each class."
   ]
 }

@@ -210,22 +210,22 @@
     "machine": "ch-action-entry-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/character_c/ch_CreateMesh.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_CreateMesh.c",
     "verdict": "part-of",
     "machine": "ch-character-flags"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/character_c/ch_UpdateAttachedModelPosition.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_UpdateAttachedModelPosition.c",
     "verdict": "machine",
     "machine": "ch-attached-model-follow"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/character_c/ch_UpdatePendingPositions.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_UpdatePendingPositions.c",
     "verdict": "machine",
     "machine": "ch-pending-position"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/character_c/ch_Updatelowpoly.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_Updatelowpoly.c",
     "verdict": "machine",
     "machine": "ch-lowpoly-switch"
   },

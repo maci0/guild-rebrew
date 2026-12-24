@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d3_UpdateExplosionParticles",
-      "file": "src/Develop/Units/d3/d3_UpdateExplosionParticles.c",
+      "file": "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c",
       "module": "GOLDTL",
       "va": "0x00417bf0",
       "basis": "source"

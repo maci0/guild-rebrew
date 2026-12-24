@@ -1039,7 +1039,7 @@
     "reason": "Sends the move-slot request with payer, building, source and destination work types and cost."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gv_SpawnIfPending.c",
+    "file": "src/Develop/Units/d3/gv_SpawnIfPending.c",
     "verdict": "part-of",
     "machine": "anm-queued-animal-models",
     "reason": "GoldTL and GoldDETL only, no GOLD build: calls gv_SpawnEntities for a building whose pending spawn count at +0x1e0 is positive."

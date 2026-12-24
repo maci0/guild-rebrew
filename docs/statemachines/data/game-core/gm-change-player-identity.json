@@ -16,7 +16,7 @@
     },
     {
       "function": "gm_ChangePlayerIdentityImpl",
-      "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c",
       "basis": "source"
     }
   ],

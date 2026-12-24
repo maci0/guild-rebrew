@@ -9,7 +9,7 @@
   "stateVar": "bytes_queued (local), cm_ClientPacketQueueHead",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_SendGame.c",
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_SendGame.c",
       "function": "ls_SendGame",
       "module": "GOLDTL",
       "va": "0x005259f0",

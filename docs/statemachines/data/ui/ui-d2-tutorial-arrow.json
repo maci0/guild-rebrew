@@ -187,6 +187,6 @@
   "notes": [
     "State word is d2_TutorialState +0x58, path index +0x54, phase start tick +0x5c, element handle +0x60, owning frame loop depth +0x64.",
     "The function does nothing when d2_TutorialActive is 0 or the lesson has no path table (lesson +0x64 is 0 or lesson +0x5c is below 1).",
-    "GOLD 0x0057bb60 is SIZE_MISMATCH against this C. The GOLDTL and GOLDDETL bodies match."
+    "GOLD is at 0x0057bb60. The GOLDTL and GOLDDETL bodies match."
   ]
 }

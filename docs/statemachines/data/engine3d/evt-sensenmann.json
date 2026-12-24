@@ -9,7 +9,7 @@
   "stateVar": "HE_ACTION_RECORD.action_state",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/EvtSensenmann.c",
+      "file": "src/Develop/DieGildeAddOn/game/EvtSensenmann.c",
       "function": "EvtSensenmann",
       "module": "GOLDTL",
       "va": "0x00558e80",

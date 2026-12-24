@@ -137,7 +137,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c",
     "verdict": "machine",
     "machine": "action-slot-assignment",
-    "reason": "Native basis (SIZE_MISMATCH). Also feeds two cancel transitions of action-record-lifecycle."
+    "reason": "Read from native code. Also feeds two cancel transitions of action-record-lifecycle."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_BroadcastLeaderboard.c",
@@ -542,7 +542,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_RunAngriff.c",
     "verdict": "machine",
     "machine": "action-angriff",
-    "reason": "Dispatch handler of kind 0x49; read from native GoldTL 0x0056bfd0 because the C is SIZE_MISMATCH."
+    "reason": "Dispatch handler of kind 0x49; read from native GoldTL 0x0056bfd0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c",
@@ -598,7 +598,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c",
     "verdict": "machine",
     "machine": "action-child-birth",
-    "reason": "Dispatch handler of kind 0x5d; read from native GoldTL 0x005513d0 because the C is SIZE_MISMATCH."
+    "reason": "Dispatch handler of kind 0x5d; read from native GoldTL 0x005513d0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c",

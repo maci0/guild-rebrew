@@ -9,7 +9,7 @@
   "stateVar": "((HE_ACTION_RECORD*) e)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/command/command_c/cm_RequestSellObjekt.c",
+      "file": "src/Develop/DieGildeAddOn/command/cm_RequestSellObjekt.c",
       "function": "cm_RequestSellObjekt",
       "module": "GOLDTL",
       "va": "0x00550de0",
@@ -144,7 +144,7 @@
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "cm_RequestSellObjekt.c:49",
+      "src": "cm_RequestSellObjekt.c:51",
       "doc": "The framework cancels the plunder. The run handler tests for -2 before anything else."
     },
     {
@@ -154,7 +154,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "cm_RequestSellObjekt.c:119",
+      "src": "cm_RequestSellObjekt.c:120",
       "doc": "A cancelled plunder is freed without taking any wares."
     },
     {
@@ -170,7 +170,7 @@
         "gm_QueryEntities",
         "he_FreeAction"
       ],
-      "src": "cm_RequestSellObjekt.c:53",
+      "src": "cm_RequestSellObjekt.c:55",
       "doc": "The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown."
     },
     {
@@ -195,7 +195,7 @@
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
-      "src": "cm_RequestSellObjekt.c:89",
+      "src": "cm_RequestSellObjekt.c:91",
       "doc": "Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost."
     },
     {
@@ -214,13 +214,13 @@
         "gm_GetSeasonPrice",
         "he_FreeAction"
       ],
-      "src": "cm_RequestSellObjekt.c:89",
+      "src": "cm_RequestSellObjekt.c:91",
       "doc": "Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown."
     }
   ],
   "notes": [
     "The C name cm_RequestSellObjekt is misleading: the function is the run handler registered for kind 87 (0x57) in he_RegisterEventHandlers.c:221, and it removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).",
-    "Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt.c:50). No code path that sets such a state for kind 0x57 was found, so it is not modeled.",
+    "Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt.c:52). No code path that sets such a state for kind 0x57 was found, so it is not modeled.",
     "value_lost is the season price sum used only for the message text; no money is moved.",
     "The building filter mixes gm_GetBuildingTypeCategory(type) == 1, the workshop group (classes 0x08, 0x0E, 0x12 smiths, 0x14 masons, 0x15 carpenters, 0x16 taverns, 0x1D, 0x1F, 0x20; spiel.c:3411), with the prototype's own class byte == 9, the long-distance trader's warehouse (building types 0x1A..0x1C).",
     "The run handler does not test the replica flag or pending_command_id. Whether every peer or only the driving peer runs it is decided by he_RunDueActions and was not checked here.",

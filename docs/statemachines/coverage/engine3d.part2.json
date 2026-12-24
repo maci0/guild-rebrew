@@ -13,7 +13,7 @@
     "file": "src/Develop/Units/d3/d3_RenderFloor.c",
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
-    "reason": "GOLD floor draw stage of the scene pass. STUB in C; only the entry guards were read, see the machine notes."
+    "reason": "GOLD floor draw stage of the scene pass. Only the entry guards were read, see the machine notes."
   },
   {
     "file": "src/Develop/Units/d3/d3_RenderScene.c",
@@ -109,7 +109,7 @@
     "machine": "d3-object-spawn"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c",
+    "file": "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c",
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Creation path of the effect lifecycle: creates the Erdbrocken_an0 system and sets its burst request."
@@ -143,7 +143,7 @@
     "file": "src/Develop/Units/d3/d3_StepObjectBasisTransform.c",
     "verdict": "part-of",
     "machine": "d3-free-camera-input",
-    "reason": "One rotation or translation step along the node basis for the editor drag; keeps no state. SIZE_MISMATCH, bytes not read."
+    "reason": "One rotation or translation step along the node basis for the editor drag; keeps no state. Bytes not read."
   },
   {
     "file": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
@@ -204,7 +204,7 @@
     "reason": "Moves each blood drip along its velocity and wraps it back to height 100 when it passes below 0; a continuous loop without modes and it always returns the same value."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
+    "file": "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c",
     "verdict": "machine",
     "machine": "d3-blood-spray-particles"
   },
@@ -307,7 +307,7 @@
     "reason": "Maps the entity id to a texture variant index (modulo the variant count) and applies it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateExplosionParticles.c",
+    "file": "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c",
     "verdict": "machine",
     "machine": "d3-explosion-particles"
   },
@@ -403,7 +403,7 @@
     "reason": "GOLD caller that fires the slot update for every active light."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateParticleEmitter.c",
+    "file": "src/Develop/Units/d3_tools/d3_UpdateParticleEmitter.c",
     "verdict": "machine",
     "machine": "d3-spark-particle-respawn"
   },

@@ -154,7 +154,7 @@
     }
   ],
   "notes": [
-    "GOLDTL 0x005279f0 and GOLDDETL 0x00510c00 are SIZE_MISMATCH, GOLD 0x005229f0 is a STUB. Verified from the GOLDTL native body: the three cache compares and the dirty flag (0x00527a16 to 0x00527a26), the 15 element loop, the mask lookup against 15 RGB triples (table end 0x6a2519), the room object kinds 2 and 6, the excluded object type 0xfd, tutorial event 0x19, the 0x4000 flag test and both room change calls.",
+    "GOLDTL 0x005279f0, GOLDDETL 0x00510c00, GOLD 0x005229f0. Verified from the GOLDTL native body: the three cache compares and the dirty flag (0x00527a16 to 0x00527a26), the 15 element loop, the mask lookup against 15 RGB triples (table end 0x6a2519), the room object kinds 2 and 6, the excluded object type 0xfd, tutorial event 0x19, the 0x4000 flag test and both room change calls.",
     "For buildings of prototype category 2 the room list comes from an entity query instead of the prototype's component list.",
     "The dirty flag d2_GroundplanDirtyFlag is cleared at the end of every call (0x00527ef7)."
   ]

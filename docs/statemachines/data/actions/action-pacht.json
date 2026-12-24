@@ -212,7 +212,7 @@
   ],
   "notes": [
     "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).",
-    "he_RunPacht is SIZE_MISMATCH in all three editions (826 bytes each); states, guards and state writes were read from GOLDTL 0x00554b90. The C body agrees with the native control flow.",
+    "he_RunPacht has 826 bytes in all three editions; states, guards and state writes were read from GOLDTL 0x00554b90. The C body agrees with the native control flow.",
     "The function does not test pending_command_id, although it stores the command id of cm_SendSetHE there.",
     "The function writes -1 itself; the cancel event stands for an outside writer of -1. -2 is not handled.",
     "The staged packet's receiver (the lease bidding itself) is outside this file."

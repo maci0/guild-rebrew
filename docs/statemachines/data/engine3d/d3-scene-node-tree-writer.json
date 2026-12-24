@@ -17,7 +17,7 @@
     },
     {
       "function": "wr_object",
-      "file": "src/Develop/Unassigned/wr_object.c",
+      "file": "src/Develop/Units/d3/wr_object.c",
       "module": "GOLD",
       "va": "0x0044a2c0",
       "basis": "source"

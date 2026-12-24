@@ -9,21 +9,21 @@
   "stateVar": "msx_MusicOverrideActive",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx_OverrideMusicTrack.c",
+      "file": "src/Develop/DieGildeAddOn/game/msx_OverrideMusicTrack.c",
       "function": "msx_OverrideMusicTrack",
       "module": "GOLDTL",
       "va": "0x004c2c50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_RestoreMusicVolume.c",
+      "file": "src/Develop/DieGildeAddOn/game/msx_RestoreMusicVolume.c",
       "function": "msx_RestoreMusicVolume",
       "module": "GOLDTL",
       "va": "0x004c2d50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_PlayOrFadeTrack.c",
+      "file": "src/Develop/DieGildeAddOn/game/msx_PlayOrFadeTrack.c",
       "function": "msx_PlayOrFadeTrack",
       "module": "GOLDTL",
       "va": "0x004c2ce0",

@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "d3_UpdateRockDebrisParticles",
-      "file": "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c",
+      "file": "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c",
       "module": "GOLDTL",
       "va": "0x00418210",
       "basis": "source"

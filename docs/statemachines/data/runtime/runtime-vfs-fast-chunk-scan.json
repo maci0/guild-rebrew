@@ -9,21 +9,21 @@
   "sources": [
     {
       "function": "vfs_OpenFastChunk",
-      "file": "src/Develop/Units/vfs/vfs_OpenFastChunk.c",
+      "file": "src/Develop/Units/d3/vfs_OpenFastChunk.c",
       "module": "GOLDTL",
       "va": "0x0044f190",
       "basis": "source"
     },
     {
       "function": "vfs_SeekFastChunkOffset",
-      "file": "src/Develop/Units/vfs/vfs_SeekFastChunkOffset.c",
+      "file": "src/Develop/Units/d3/vfs_SeekFastChunkOffset.c",
       "module": "GOLDTL",
       "va": "0x0044f010",
       "basis": "source"
     },
     {
       "function": "vfs_ReadStreamToken",
-      "file": "src/Develop/Units/vfs/vfs_ReadStreamToken.c",
+      "file": "src/Develop/Units/d3/vfs_ReadStreamToken.c",
       "module": "GOLDTL",
       "va": "0x0044d770",
       "basis": "source"

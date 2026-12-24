@@ -203,7 +203,7 @@
     }
   ],
   "notes": [
-    "All three editions are SIZE_MISMATCH. The GOLDTL listing of 0x005d42e0 was read in full; its control flow agrees with the C body.",
+    "The GOLDTL listing of 0x005d42e0 was read in full; its control flow agrees with the C body.",
     "A mask of 0 is allowed while the dialog is open (all boxes off). It is only replaced by 1 at the next call.",
     "The loop never resets d2_DialogButtonAction itself, so the rebuild and redraw repeat every frame while the frame loop keeps the value. The toggle event models one user click.",
     "Editions: GOLDDETL 0x005b5b40 has the same instruction sequence as GOLDTL apart from absolute addresses. GOLD 0x005c8050 has the same calls and branches; it uses control record size 0x2ec (checkbox flags at +0x4c and +0x48 instead of +0x5c and +0x58) and a summary buffer 8 bytes lower on the stack. Text 0x1f22 uses the same summary float (index 3) in all editions."

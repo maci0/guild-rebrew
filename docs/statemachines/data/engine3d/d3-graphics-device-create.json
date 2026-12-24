@@ -453,7 +453,7 @@
     }
   ],
   "notes": [
-    "Read from GOLDTL 0x0041a970 (SIZE_MISMATCH in GOLDTL and GOLDDETL). CreateDevice is vtable slot 0x3c, device type 1 (HAL). The flag names (0x10 pure device, 0x40 hardware and 0x20 software vertex processing) are the Direct3D 8 D3DCREATE values.",
+    "Read from GOLDTL 0x0041a970. CreateDevice is vtable slot 0x3c, device type 1 (HAL). The flag names (0x10 pure device, 0x40 hardware and 0x20 software vertex processing) are the Direct3D 8 D3DCREATE values.",
     "The return value is 'device pointer != 0', so the early exits return 1 if a device already existed. The windowed callback failure returns 0 directly.",
     "The mode distance is |format difference| + 4 * (|height difference| + |width difference|); an exact match stops the search.",
     "The retry calls pass the same arguments; nothing in this function changes the present parameters between the first call and its repeat.",

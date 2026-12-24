@@ -273,7 +273,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "Raiders of another house (an ambush action, kind 0x48) lie in wait at the same point and a coin toss comes up fight: a fight cutscene is requested. Stages a kind 3 cutscene packet (sub type 0xa2, mode 2, flag byte 4) with both houses and both member lists, start now + 30 minutes (native gm_AddTime(time, 0, 0x1e, 0) at 0x00554558; see findings). Packet id to +0xd8, action_state = 3 written directly, due = now + 10 minutes, cm_SendSetHE(3).",
+      "doc": "Raiders of another house (an ambush action, kind 0x48) lie in wait at the same point and a coin toss comes up fight: a fight cutscene is requested. Stages a kind 3 cutscene packet (sub type 0xa2, mode 2, flag byte 4) with both houses and both member lists, start now + 30 minutes (native gm_AddTime(time, 0, 0x1e, 0) at 0x00554558). Packet id to +0xd8, action_state = 3 written directly, due = now + 10 minutes, cm_SendSetHE(3).",
       "src": "0x0055459e"
     },
     {
@@ -376,7 +376,7 @@
     }
   ],
   "notes": [
-    "SIZE_MISMATCH in GOLDTL 0x00554170 and GOLDDETL 0x0053a520; no GOLD address is recorded. All transitions were read from GOLDTL native code (jump table 0x0055474c).",
+    "GOLDTL 0x00554170, GOLDDETL 0x0053a520; no GOLD address is recorded. All transitions were read from GOLDTL native code (jump table 0x0055474c).",
     "The rival search (he_StartHandlungSearch(1, 0, 0x48) at 0x005543a1) looks for ambush actions. he_RegisterActionHandlers.c:257 (kind 0x48, he_RunUeberfall) and he_RegisterEventHandlers.c:266 (kind 101, this handler) both go through he_RegisterHandler (GOLDTL 0x00545580), which fills the single he_EventCreateHandlers/he_EventDispatchHandlers pair indexed by kind, so the kinds share one number space. 0x005543c9-0x00554409 then requires the same point name at +0xac and a different house at +8, so the patrol fights a raiding band (HE_UEBERFALL) of another house that lies in wait at its point.",
     "Every state body first copies gm_GameTime to +0x52, so each gm_AddTime delay is relative to the current time.",
     "The record is allocated by he_AllocMultiActorAction, which belongs to another part of the slice."

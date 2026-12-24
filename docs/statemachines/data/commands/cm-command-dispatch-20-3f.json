@@ -201,7 +201,7 @@
       "id": "c35",
       "label": "0x35 cm_ExChrGotoBuilding",
       "value": "0x35",
-      "doc": "Sends a character to a building. (Meaning taken from the handler name; the native body, SIZE_MISMATCH in C, was read only for its result: status 1 with kind 7 and the character, 0x004cb434.) Client handler: cm_ExChrGotoBuilding. Server handler: cm_ChainNoop."
+      "doc": "Sends a character to a building. (Meaning taken from the handler name; the native body was read only for its result: status 1 with kind 7 and the character, 0x004cb434.) Client handler: cm_ExChrGotoBuilding. Server handler: cm_ChainNoop."
     },
     {
       "id": "c36",

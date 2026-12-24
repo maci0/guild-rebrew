@@ -406,7 +406,7 @@
     }
   ],
   "notes": [
-    "The C body has status SIZE_MISMATCH in GOLDTL, GOLDDETL and GOLD. All transitions were read from the GOLDTL bytes at 0x00469630 and agree with the C text.",
+    "All transitions were read from the GOLDTL bytes at 0x00469630 and agree with the C text.",
     "d2_RadioGroupCursorInit (0x67d3d0, .data) holds 1 in the GOLDTL image, so the first call after start runs the hover scan. The model starts in mouse with mouseFlag 1.",
     "The flag and the saved cursor position are single globals shared by all radio groups, not per group fields.",
     "GOLD (0x0046c6b0): the Enter branch is reversed for kind 9. It writes d2_DialogButtonAction = (flags byte +0x1c0 & 0x10) >> 4 for kind 9 and the +0x08 value for every other kind. Checked in the GOLD listing at 0x0046c93d to 0x0046c9af: Enter (scancode 0x1c) sets the click flag 0x1467398, clears the key byte, stores the selected id in 0x5fe710, then tests kind +0x18 == 9 and writes the masked +0x1c0 bit or +0x08 to 0xf8a668.",

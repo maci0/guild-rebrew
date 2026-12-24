@@ -176,7 +176,7 @@
     }
   ],
   "notes": [
-    "The C body has status SIZE_MISMATCH, so the transitions were read from GOLDTL 0x004bcf20. The native control flow agrees with the C body.",
+    "The transitions were read from GOLDTL 0x004bcf20. The native control flow agrees with the C body.",
     "GOLDDETL 0x004aada0 is the German twin. It reads the floor pointer from 0x661620.",
     "The function does not check the PlantInfo pointer before reading +0x43."
   ]

@@ -9,21 +9,21 @@
   "stateVar": "tp_msx_CurrentTrack, msx_PauseStartTime",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c",
+      "file": "src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c",
       "function": "msx_StopOutdoorTrackOnSeason",
       "module": "GOLDTL",
       "va": "0x004c2860",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_SelectOutdoorTrack.c",
+      "file": "src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c",
       "function": "msx_SelectOutdoorTrack",
       "module": "GOLDTL",
       "va": "0x004c2430",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_StartLocationTrack.c",
+      "file": "src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c",
       "function": "msx_StartLocationTrack",
       "module": "GOLDTL",
       "va": "0x004c2100",

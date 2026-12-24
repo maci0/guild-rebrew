@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d3_UpdateBloodSprayParticles",
-      "file": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
+      "file": "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c",
       "module": "GOLDTL",
       "va": "0x00417870",
       "basis": "source"

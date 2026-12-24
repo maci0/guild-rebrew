@@ -44,13 +44,13 @@
     },
     {
       "function": "d3_UpdateRockDebrisParticles",
-      "file": "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c",
+      "file": "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c",
       "module": "GOLDTL",
       "va": "0x00418210",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/EvtSensenmann.c",
+      "file": "src/Develop/DieGildeAddOn/game/EvtSensenmann.c",
       "function": "EvtSensenmann",
       "module": "GOLDTL",
       "va": "0x00558e80",
@@ -59,14 +59,14 @@
     },
     {
       "function": "d3_UpdateSmokeParticles",
-      "file": "src/Develop/Units/d3/d3_UpdateSmokeParticles.c",
+      "file": "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c",
       "module": "GOLDTL",
       "va": "0x00417f00",
       "basis": "source"
     },
     {
       "function": "d3_CreateSnowEffect",
-      "file": "src/Develop/Units/d3/d3_CreateSnowEffect.c",
+      "file": "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c",
       "module": "GOLDTL",
       "va": "0x00416060",
       "basis": "source"

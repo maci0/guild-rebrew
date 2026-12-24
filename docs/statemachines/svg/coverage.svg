@@ -2901,7 +2901,7 @@
 <rect x="150" y="732" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/sim.c</title></rect>
 <rect x="161" y="732" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/spiel.c</title></rect>
 <rect x="172" y="732" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c</title></rect>
-<rect x="183" y="732" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c</title></rect>
+<rect x="183" y="732" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c</title></rect>
 <rect x="194" y="732" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/spiel_client_004ac.c</title></rect>
 <rect x="205" y="732" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/spiel_client_004b.c</title></rect>
 <rect x="216" y="732" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/spiel_client_004bc.c</title></rect>

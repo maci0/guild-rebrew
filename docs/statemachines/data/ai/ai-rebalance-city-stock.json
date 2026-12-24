@@ -376,8 +376,5 @@
     "The debug format strings used here are the ones naming ai_MeisterTradeFernEinkauf (0x67e918 and 0x67e8c0); the function has no strings of its own.",
     "Every cart that passes the byte +0x12 test gets a kind 0x0b message unless the abort flag is set. There is no sent flag.",
     "GOLD holds the function at 0x0048d800 and GOLDDETL at 0x0047bc80. Only the GOLDTL body was read."
-  ],
-  "findings": [
-    "ai_RebalanceCityStock.c:90 declares the function void and returns nothing (lines 115, 118, 379); native GOLDTL returns 1 after the cart loop (0x0048d5ee) and 0 when the entry test fails (0x0048d5fc). The callers in ai_CalcMeisterLager.c (lines 145 and 153) ignore the value, so game behaviour is the same."
   ]
 }

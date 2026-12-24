@@ -5,7 +5,7 @@
   "parent": "ch-action-queue",
   "subsystem": "characters",
   "kind": "fsm",
-  "summary": "Handler of action kind 58 (0x3a). It allocates a zero filled buffer of 256 waypoints instead of searching a path, attaches the walk animation and then steps through the non-zero waypoints with its own inlined turn, footstep and speed code. Read from the native body because the C body is SIZE_MISMATCH in every edition.",
+  "summary": "Handler of action kind 58 (0x3a). It allocates a zero filled buffer of 256 waypoints instead of searching a path, attaches the walk animation and then steps through the non-zero waypoints with its own inlined turn, footstep and speed code. Read from the native body.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",

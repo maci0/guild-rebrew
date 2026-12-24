@@ -196,7 +196,7 @@
     }
   ],
   "notes": [
-    "Native check of evt_CallScriptFunction (GOLDTL 0x00428340, SIZE_MISMATCH in C): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.",
+    "Native check of evt_CallScriptFunction (GOLDTL 0x00428340): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.",
     "evt_RunScript (no arguments) does not compare a parameter count; the guard argc > 0 on the rejected branch reflects that. evt_RunScript also resets the step mode at +0xc84 to 0, evt_CallScriptFunction does not.",
     "The script log is a ring of 31 entries (evt_ScriptErrorCount wraps to 0 above 0x1e).",
     "GOLD uses the twins evt_RunScriptLine (same body) and ecmd_RunScriptInt (same body as ecmd_RunScriptInt). They were compared in C only.",

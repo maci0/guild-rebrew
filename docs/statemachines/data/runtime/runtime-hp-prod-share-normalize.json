@@ -9,14 +9,14 @@
   "sources": [
     {
       "function": "hp_UpdateProdSetting",
-      "file": "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c",
+      "file": "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c",
       "module": "GOLDTL",
       "va": "0x005b1980",
       "basis": "source"
     },
     {
       "function": "hp_LookupProdEntry",
-      "file": "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c",
+      "file": "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c",
       "module": "GOLDTL",
       "va": "0x005b1aa0",
       "basis": "source"

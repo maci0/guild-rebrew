@@ -8,7 +8,7 @@
   "summary": "Music tracks, the music scheduler, the master fade, the sample voices and the start and stop of the Miles Sound System.",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c",
+      "file": "src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c",
       "function": "msx_StopOutdoorTrackOnSeason",
       "module": "GOLDTL",
       "va": "0x004c2860",

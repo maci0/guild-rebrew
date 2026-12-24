@@ -348,7 +348,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL native code (function status NEAR_MATCHING); the C body in the repository agrees with the native control flow where it was compared.",
+    "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
     "The limit counter starts as kind 2 plus kind 3 trainings. For rows 0 and 1 a selected worker who is already in action 0x16 lowers the counter by one before the limit test; the guards here ignore that correction.",
     "The message g_14abc44 is shown only when the counter is 0 after the assignment loop.",
     "A disabled row has its control disabled by d2_SetElementEnabled; the click guards model that.",

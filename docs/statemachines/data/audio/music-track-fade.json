@@ -390,7 +390,7 @@
     }
   ],
   "notes": [
-    "Read from GOLDTL 0x00420210 (msx_UpdateTracks is SIZE_MISMATCH). The native code uses unsigned division.",
+    "Read from GOLDTL 0x00420210 (msx_UpdateTracks). The native code uses unsigned division.",
     "A fade in that starts from a nonzero volume shortens the duration to start_vol * D / target, but the ramp still computes elapsed * target / dur, so the volume restarts from 0.",
     "A fade out from volume 0 has dur 0 and closes the stream on the first update.",
     "When a fade out ends (0x004203fa, 0x0042044b) the queued next track is unpaused without checking its handle; the stream-end path (0x004202d3) and the no-handle path (0x0042024c) check it.",

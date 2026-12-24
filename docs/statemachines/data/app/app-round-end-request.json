@@ -214,7 +214,7 @@
     }
   ],
   "notes": [
-    "The reset is read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH). The setters are in main_RunFrameLoop, which is RELOC.",
+    "The reset is read from the GoldTL bytes of main_RunGameLoop. The setters are in main_RunFrameLoop, which is RELOC.",
     "One more writer: d2_ShowEndRoundDialog (GOLDTL 0x538480, RELOC) runs form \"Runde beenden\" and, when the player picks button 2, sets main_RoundEndRequested to 1 and unwinds to main_RunGameLoop (d2_ShowEndRoundDialog.c:30). Its write is at 0x005384e5. No caller of it was found in the source tree, and a byte scan of GoldTL finds no call, jump or pointer to 0x00538480 outside the function itself, so this writer is probably never reached.",
     "The clock is resumed by main_RunGameLoop in its round end (tb_SetCallbackPaused(gm_AdvanceGameClock, 0) at 0x5445b1), only on the offline path.",
     "Direct writes in GoldTL: set to 1 at 0x00537c0f and 0x00537e2a (main_RunFrameLoop) and 0x005384e5 (d2_ShowEndRoundDialog), cleared at 0x00544403 (main_RunGameLoop)."

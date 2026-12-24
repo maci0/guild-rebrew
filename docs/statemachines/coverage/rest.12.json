@@ -130,7 +130,7 @@
     "reason": "Allocates a particle effect with its texture and particle arrays, marks every particle slot dead, stores the update callback at +0x310 and appends the effect to the active scene's render list."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateRain.c",
+    "file": "src/Develop/Units/d3_tools/d3_CreateRain.c",
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Allocates the rain record with current, target and capacity counts, camera snapshot and randomly seeded drops; the daily weather rebuild calls it."
@@ -148,13 +148,13 @@
     "reason": "Allocates a sky layer with its texture and alpha start values and links it at the head or tail of the sky's layer list that the per-frame update walks."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroyRain.c",
+    "file": "src/Develop/Units/d3_tools/d3_DestroyRain.c",
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Frees the rain drop list and the rain record when the daily weather rebuild drops the rain effect."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroySnowEffect.c",
+    "file": "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c",
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Releases the snowflake texture and frees the flake list and snow record when the weather rebuild replaces snow."
@@ -259,12 +259,12 @@
     "file": "src/Develop/Units/d3/d3_floor_grid.c",
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
-    "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0 since the C body is SIZE_MISMATCH."
+    "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0."
   },
   {
     "file": "src/Develop/Units/d3/d3_int_io_LoadFloor.c",
     "verdict": "stateless",
-    "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's STUB body was checked at 0x0044b920 and branches on the same version constants."
+    "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's body was checked at 0x0044b920 and branches on the same version constants."
   },
   {
     "file": "src/Develop/Units/d3/d3_quadtree.c",
@@ -308,7 +308,7 @@
     "reason": "Allocates and zeroes tp_SoundSources (0x54 bytes per source, count remembered in d3snd_SourceCount); returns -1 when the array already exists or allocation fails."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_RemoveActiveVoice.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_RemoveActiveVoice.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Unlinks one voice from the tracked voice list, clears its flag 0x10 and frees the node."
@@ -320,7 +320,7 @@
     "reason": "Releases all sample banks, frees the sb_Voices pool and releases the wave driver through msx_ReleaseWaveDriver, clearing sb_WaveDriver."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_StopTrackedVoices.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_StopTrackedVoices.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Ends an active fanfare (restoring the master volume over 2000 ms) and empties the tracked voice list, clearing flag 0x10 on each voice."
@@ -387,30 +387,30 @@
     "reason": "Frees the ambient animal slot table and clears gm_AmbientAnimals."
   },
   {
-    "file": "src/Develop/Units/m_alloc/hmt_CreateBinaryFile.c",
+    "file": "src/Develop/DieGildeAddOn/game/hmt_CreateBinaryFile.c",
     "verdict": "part-of",
     "machine": "app-engine-open",
     "reason": "Reads the k_ and p_ sections of historical.ini into person records and writes them through hmt_WriteHistoricalDfn; engine open runs it when ahm_ReloadProtoFlag is set."
   },
   {
-    "file": "src/Develop/Units/m_alloc/hp_GetProdSettingFloat38.c",
+    "file": "src/Develop/DieGildeAddOn/game/hp_GetProdSellPriceFactor.c",
     "verdict": "stateless",
     "reason": "GOLD getter that returns the float at +0x38 of the building's production setting, or 1.0 without one."
   },
   {
-    "file": "src/Develop/Units/m_alloc/hp_SetProdSettingScale.c",
+    "file": "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c",
     "verdict": "part-of",
     "machine": "ui-d2-prod-settings-dialog",
     "reason": "Stores the scale gauge value as the sell price factor of the building's production setting node."
   },
   {
-    "file": "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c",
+    "file": "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c",
     "verdict": "part-of",
     "machine": "runtime-hp-prod-share-normalize",
     "reason": "Finds and removes production plan nodes, re-normalizes a plan through hp_UpdateProdSetting and picks a product weighted by the plan's seven shares."
   },
   {
-    "file": "src/Develop/Units/m_alloc/hp_prod_settings.c",
+    "file": "src/Develop/DieGildeAddOn/game/hp_prod_settings.c",
     "verdict": "part-of",
     "machine": "runtime-hp-prod-share-normalize",
     "reason": "hp_AddProdSetting creates a building's production plan on first use (random seed, factor 1.0) and normalizes it with hp_UpdateProdSetting; hp_FindProdSetting looks it up."
@@ -428,7 +428,7 @@
     "reason": "Unlinks a route point from its prev/next chain at +0x38/+0x3c and frees it when the route editor deletes a point."
   },
   {
-    "file": "src/Develop/Unassigned/rt_AllocRoutePoint.c",
+    "file": "src/Develop/DieGildeAddOn/game/rt_AllocRoutePoint.c",
     "verdict": "part-of",
     "machine": "ui-d2-trade-route-editor",
     "reason": "Appends a zeroed route point with target -1 to a route, refusing when the route already has 8 points."
@@ -507,7 +507,7 @@
     "reason": "Returns the pixel-weighted average palette color of an 8-bit bitmap."
   },
   {
-    "file": "src/Develop/Units/sound/sound_control.c",
+    "file": "src/Develop/DieGildeAddOn/game/sound_control.c",
     "verdict": "part-of",
     "machine": "ui-d2-world-hud-loop",
     "reason": "snd_PlayMarketAmbient attaches the market place ambience to the market entity once (snd_MarketAmbientVoice 0 to handle) and snd_StopMarketAmbient stops and clears it; the world HUD loop calls both."
@@ -528,7 +528,7 @@
     "reason": "Writes an 8-bit BMP file with a given or grey ramp palette."
   },
   {
-    "file": "src/Develop/Units/vfs/SetSoundControlValue.c",
+    "file": "src/Develop/Units/d3/SetSoundControlValue.c",
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Stores the voice retention value (keepVoice, +0x50) of a positional sound source, restarting the source first when the value is nonzero."
@@ -589,7 +589,7 @@
     "reason": "Writes a graveyard or field building's slot: type, four work flags, the entry table and the worker table."
   },
   {
-    "file": "src/Develop/Units/vfs/hmt_WriteHistoricalDfn.c",
+    "file": "src/Develop/DieGildeAddOn/game/hmt_WriteHistoricalDfn.c",
     "verdict": "part-of",
     "machine": "app-engine-open",
     "reason": "Writes the historical persons table to /gamedata/ai/historical.dfn (magic 0x68466153) for hmt_CreateBinaryFile."
@@ -715,7 +715,7 @@
     "reason": "Writes the count and every used object instance record."
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_WriteFigure.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/vfs_WriteFigure.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes one figure (name, scene ids, flags, resource names, position or zeros when hidden, state, title, work place) for ls_SaveFiguresAndAnimQueue."
@@ -732,7 +732,7 @@
     "reason": "Maps a text label to its entry index by a linear case-insensitive search of the text records, -1 when absent."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_GetCitySelectInfo.c",
+    "file": "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c",
     "verdict": "lookup",
     "reason": "Maps a city key to its _STADTAUSWAHL_<key>_INFO+0 text, or to the key itself when that label is missing."
   },
@@ -796,22 +796,22 @@
     "reason": "Case-insensitive comparator of a key with a directory entry name for sorted lookups; native GOLD 0x0042ee50 is a bare thunk without the C body's null and empty checks."
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_ListFilesByExtension.c",
+    "file": "src/Develop/DieGildeAddOn/game/vfs_ListFilesByExtension.c",
     "verdict": "stateless",
     "reason": "Lists the files of a directory node whose extension matches, returning names without extension and full paths."
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_SkipCString.c",
+    "file": "src/Develop/Units/d3/vfs_SkipCString.c",
     "verdict": "stateless",
     "reason": "Reads and discards one C string from a stream."
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_SkipDword.c",
+    "file": "src/Develop/Units/d3/vfs_SkipDword.c",
     "verdict": "stateless",
     "reason": "Reads and discards one dword from a stream."
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_SkipInt.c",
+    "file": "src/Develop/Units/d3/vfs_SkipInt.c",
     "verdict": "stateless",
     "reason": "Reads and discards one int from a stream."
   },
@@ -918,7 +918,7 @@
     "reason": "Frees the buffer of every text bank slot that has one and clears those slots; slots already released keep their names."
   },
   {
-    "file": "src/Develop/Units/vfs/txt_ResetHistoryTextBanks.c",
+    "file": "src/Develop/DieGildeAddOn/game/txt_ResetHistoryTextBanks.c",
     "verdict": "part-of",
     "machine": "runtime-txt-text-bank-slot",
     "reason": "Re-enables the history groups and releases every text bank whose name starts with the historie prefix at engine start."

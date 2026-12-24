@@ -282,7 +282,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_RunProduktion.c",
     "verdict": "machine",
     "machine": "action-produktion",
-    "reason": "Run handler of action kind 4. Also the source of action-produktion-work-cycle and action-produktion-efficiency-refresh. Read from GOLDTL native code (NEAR_MATCHING)."
+    "reason": "Run handler of action kind 4. Also the source of action-produktion-work-cycle and action-produktion-efficiency-refresh. Read from GOLDTL native code."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunPruegel.c",
@@ -300,7 +300,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_RunRaubzug.c",
     "verdict": "machine",
     "machine": "action-raubzug",
-    "reason": "Run handler of action kind 0x75. Read from GOLDTL native code (SIZE_MISMATCH)."
+    "reason": "Run handler of action kind 0x75. Read from GOLDTL native code."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunRazzia.c",
@@ -318,19 +318,19 @@
     "file": "src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c",
     "verdict": "machine",
     "machine": "action-rohstoffsuchen",
-    "reason": "State machine over action_state for action kind 0x8c; read from native code (SIZE_MISMATCH)."
+    "reason": "State machine over action_state for action kind 0x8c; read from native code."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunSabotage.c",
     "verdict": "machine",
     "machine": "action-sabotage",
-    "reason": "State machine over action_state for action kind 0x19; read from native code (NEAR_MATCHING). Also source of action-sabotage-effect-counter."
+    "reason": "State machine over action_state for action kind 0x19; read from native code. Also source of action-sabotage-effect-counter."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c",
     "verdict": "machine",
     "machine": "action-schutzgeld",
-    "reason": "State machine over action_state for action kind 98; read from native code (NEAR_MATCHING). Also source of action-schutzgeld-answer."
+    "reason": "State machine over action_state for action kind 98; read from native code. Also source of action-schutzgeld-answer."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x3d.c",

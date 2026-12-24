@@ -10,14 +10,14 @@
   "sources": [
     {
       "function": "d3snd_PlayAmbientVoice",
-      "file": "src/Develop/Units/d3/d3snd_PlayAmbientVoice.c",
+      "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayAmbientVoice.c",
       "module": "GOLDDETL",
       "va": "0x005009d0",
       "basis": "source"
     },
     {
       "function": "d3snd_StopAllAmbientVoices",
-      "file": "src/Develop/Units/d3/d3snd_StopAllAmbientVoices.c",
+      "file": "src/Develop/DieGildeAddOn/game/d3snd_StopAllAmbientVoices.c",
       "module": "GOLDDETL",
       "va": "0x00500a70",
       "basis": "source"

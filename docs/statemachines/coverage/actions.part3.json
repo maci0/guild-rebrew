@@ -626,7 +626,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StepCourtshipAction.c",
     "verdict": "part-of",
     "machine": "action-courtship",
-    "reason": "GOLD edition (0x00544a90, status STUB) of he_RunCourtship, the run handler of kind 65. Same states 0, 1, 4, 5 and the same cm_SendSetHE targets as he_RunCourtship.c; the machine belongs to the part that owns he_RunCourtship.c."
+    "reason": "GOLD edition (0x00544a90) of he_RunCourtship, the run handler of kind 65. Same states 0, 1, 4, 5 and the same cm_SendSetHE targets as he_RunCourtship.c; the machine belongs to the part that owns he_RunCourtship.c."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c",
@@ -737,6 +737,6 @@
     "file": "src/Develop/DieGildeAddOn/game/he_fn_Handlung.c",
     "verdict": "part-of",
     "machine": "he-start-handlung-search",
-    "reason": "Step function of the iterator (not a candidate file); read from GOLDTL 0x005462a0 because the C body is SIZE_MISMATCH."
+    "reason": "Step function of the iterator (not a candidate file); read from GOLDTL 0x005462a0."
   }
 ]

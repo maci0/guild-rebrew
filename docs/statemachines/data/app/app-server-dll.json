@@ -209,7 +209,7 @@
     }
   ],
   "notes": [
-    "Read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH).",
+    "Read from the GoldTL bytes of main_RunGameLoop.",
     "No FreeLibrary call for a running server exists in main_RunGameLoop after the lobby. Where the handle is released at session end is outside this function."
   ]
 }

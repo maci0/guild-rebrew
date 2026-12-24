@@ -370,7 +370,7 @@
     "file": "src/Develop/Units/d3/d3_GetObjectMesh.c",
     "verdict": "part-of",
     "machine": "d3-blended-mesh-lifecycle",
-    "reason": "Returns the mesh to draw for an object: for an animated object (+0x4a0) whose model has an original mesh and flag 2 it creates the blended mesh once at model+0x268, refills its vertices with d3_BlendMeshVertices and returns it; otherwise the original mesh. Checked against GOLDTL 0x00436930 (SIZE_MISMATCH), same control flow."
+    "reason": "Returns the mesh to draw for an object: for an animated object (+0x4a0) whose model has an original mesh and flag 2 it creates the blended mesh once at model+0x268, refills its vertices with d3_BlendMeshVertices and returns it; otherwise the original mesh. Checked against GOLDTL 0x00436930, same control flow."
   },
   {
     "file": "src/Develop/Units/d3/d3_GetObjectScreenRect.c",
@@ -497,7 +497,7 @@
     "reason": "Visitor that d3_UpdateBuildingView runs over the scene: a node named with \"gate\" becomes pickable (pick_mask 1, bit 0x40 of +0x214 cleared), every other node gets pick_mask 0."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InitLensFlareParticles.c",
+    "file": "src/Develop/Units/d3_tools/d3_InitLensFlareParticles.c",
     "verdict": "part-of",
     "machine": "d3-lens-flare-particles",
     "reason": "Stores gravity, alpha decay and floor height in the lens flare system and marks every particle dead (bit 0 of +0x51 cleared) with a random warm color."
@@ -561,7 +561,7 @@
     "file": "src/Develop/Units/d3/d3_InitializeFloorGrid.c",
     "verdict": "part-of",
     "machine": "d3-floor-chunk-lod",
-    "reason": "GOLD floor setup: allocates the subdivision, light and offset maps, zeroes all 64 chunk records (so no chunk has a previous LOD step) before initializing their geometry, rebuilds geometry and light mask and sets dirty bit 0 of renderFlags. Native GOLD 0x00441f50 (SIZE_MISMATCH) has the same calls and writes."
+    "reason": "GOLD floor setup: allocates the subdivision, light and offset maps, zeroes all 64 chunk records (so no chunk has a previous LOD step) before initializing their geometry, rebuilds geometry and light mask and sets dirty bit 0 of renderFlags. Native GOLD 0x00441f50 has the same calls and writes."
   },
   {
     "file": "src/Develop/Units/d3/d3_InitializeGridCell.c",
@@ -1615,7 +1615,7 @@
     "reason": "Projects the object's bounds along the light onto the ground, stores the covered floor or supermap rectangle in the shadow record, and renders the object into the matching shadow render texture."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RenderRainLines.c",
+    "file": "src/Develop/Units/d3_tools/d3_RenderRainLines.c",
     "verdict": "part-of",
     "machine": "d3-rain-effect-options",
     "reason": "Advances the drop count and wind transitions started by the rain options, updates the drops and draws them as line lists."

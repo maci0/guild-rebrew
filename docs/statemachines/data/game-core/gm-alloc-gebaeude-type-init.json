@@ -16,7 +16,7 @@
     },
     {
       "function": "gm_AllocGebaeude",
-      "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c",
+      "file": "src/Develop/DieGildeAddOn/game/gm_AllocGebaeude.c",
       "module": "GOLDTL",
       "va": "0x005043d0",
       "status": "RELOC",

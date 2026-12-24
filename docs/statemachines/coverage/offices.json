@@ -20,12 +20,12 @@
     "machine": "amt-office-slot-status"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/aemter_c/amt_ExecGebaeudeBauen.c",
+    "file": "src/Develop/DieGildeAddOn/game/amt_ExecGebaeudeBauen.c",
     "verdict": "stateless",
     "reason": "AI build order helper called by ai_RunBetriebBauen, ai_RunWohnsitzBauen, ai_RunBaumeister, RunBuergermeister and other AI run functions: resolves the building's group file and sends HE message 13 (build) with cost, site position and yaw through cm_SendCopyEntityData. Despite the amt_ prefix it holds no office state and keeps nothing between calls."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/aemter_c/amt_GetDesireByName.c",
+    "file": "src/Develop/DieGildeAddOn/game/amt_GetDesireByName.c",
     "verdict": "lookup",
     "reason": "Maps a name string to a desire index by comparing against a fixed list. Pure lookup."
   },

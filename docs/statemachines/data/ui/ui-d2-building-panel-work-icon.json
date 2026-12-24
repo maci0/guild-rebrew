@@ -191,7 +191,7 @@
     }
   ],
   "notes": [
-    "Read from the GOLDTL bytes (0x0052eb5e to 0x0052eeb6); the C body is SIZE_MISMATCH.",
+    "Read from the GOLDTL bytes (0x0052eb5e to 0x0052eeb6).",
     "A set flag without a record leaves the marker as it is. For masks 4, 0x40 and 0x80 the function returns before touching the progress field. For mask 1 the progress field is written 0.05 without a record and with a record in phase (+0x70) below 4; from phase 4 on it is +0xc8 / +0xc4, never below 0.01 (floats 0x662b10 and 0x6640e8 read from the binary).",
     "For the renovation (0x1c) and the upgrades (0x1e, 0x1f) the progress is elapsed minutes from +0x44 to now over the minutes from +0x44 to +0xb8 (kind 0x1c) or +0x52 (kinds 0x1e and 0x1f).",
     "The meaning of the four bits of building+0x5a follows from the Handlung kind searched for each bit and its name in he_ActionNames.",

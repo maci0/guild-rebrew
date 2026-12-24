@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "d3snd_UpdateRainSoundTier",
-      "file": "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c",
+      "file": "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c",
       "module": "GOLDTL",
       "va": "0x004c0cd0",
       "basis": "source"

@@ -560,7 +560,7 @@
     }
   ],
   "notes": [
-    "GOLDTL 0x005926f0 is SIZE_MISMATCH. Every transition was read from the GOLDTL listing.",
+    "d2_RunNetLobbySetup: GOLDTL 0x005926f0. Every transition was read from the GOLDTL listing.",
     "Within one frame the order is: chat input, connection-lost test, ready poll, button dispatch, reset of d2_DialogButtonAction, scene-changed check. A lost connection or an all ready poll skips the button dispatch.",
     "The host handler lb_ExPlayerReadyStatus (SERVER 0x100146c0, EXACT; lobby command 0x5f subcommand 1 through lb_ExLobbyServerCommand) stores the requested value and sets or clears connection bit 0x800, then forwards the message to every lobby connection. It refuses with status 2 and changes nothing when the connection state has bit 0x2000 or 0x4000, when the client id does not match, or when the value is above 1. The client copies entry field +4 after the command finished without checking the status, so ready = !ready holds for an accepted request; after a refusal the field and the button keep the old value.",
     "The edit button toggles ready off first when ready is set (0x00592cf5), then tests the field again before opening the editor.",

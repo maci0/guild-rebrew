@@ -323,7 +323,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+    "Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.",
     "The C body uses confirm code 0 for GOLD and 2 for the other editions; only the GOLDTL value 2 was verified natively.",
     "When the action blocker refuses, button 2 does nothing and the form stays open."
   ]

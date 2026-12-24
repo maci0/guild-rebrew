@@ -516,7 +516,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketAndPrices.c",
     "verdict": "part-of",
     "machine": "town-season-price-update",
-    "reason": "Gold twin of gm_UpdateTownSeasonPrices; its difference from native is in the findings."
+    "reason": "Gold twin of gm_UpdateTownSeasonPrices."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c",

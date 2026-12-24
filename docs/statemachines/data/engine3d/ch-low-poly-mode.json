@@ -68,7 +68,7 @@
       "id": "v2",
       "label": "2 Stand-ins on (option 0)",
       "value": "2",
-      "doc": "Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:280); the exact visual difference was not read."
+      "doc": "Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:278); the exact visual difference was not read."
     },
     {
       "id": "v1",

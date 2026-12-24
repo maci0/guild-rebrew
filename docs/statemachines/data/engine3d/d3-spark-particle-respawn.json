@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d3_UpdateParticleEmitter",
-      "file": "src/Develop/Units/d3/d3_UpdateParticleEmitter.c",
+      "file": "src/Develop/Units/d3_tools/d3_UpdateParticleEmitter.c",
       "module": "GOLDTL",
       "va": "0x00417570",
       "basis": "source"

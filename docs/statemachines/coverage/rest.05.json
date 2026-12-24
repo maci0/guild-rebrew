@@ -872,12 +872,12 @@
     "reason": "Transforms a world point into the object's space and scales it to supermap cell coordinates using the context's origin and cell size."
   },
   {
-    "file": "src/Develop/Unassigned/rt_CloneRoutePoints.c",
+    "file": "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c",
     "verdict": "stateless",
     "reason": "Allocates a copy of a route point list, copying ware slots, target id and owner of each point, and returns the new head."
   },
   {
-    "file": "src/Develop/Unassigned/rt_FreeRoutePoints.c",
+    "file": "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c",
     "verdict": "stateless",
     "reason": "Frees every point of a route point list with m_FreeTracked."
   },
@@ -927,38 +927,32 @@
     "reason": "Random number wrappers over rand (modulo, range, unit float, signed quadratic, squared) and two srand seeding helpers; the only state is the C runtime seed."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/character_c/TakeObjectScript.c",
+    "file": "src/Develop/DieGildeAddOn/game/TakeObjectScript.c",
     "verdict": "part-of",
     "machine": "script-command-call",
     "reason": "Script command that queues a take-object character task (kind 0x31) with clip, dummy part name and callback and, in blocking mode, stores itself in the script wait field +0xc60 until the task ends."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/character_c/ch_MoveCharacter2Universe.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_MoveCharacter2Universe.c",
     "verdict": "part-of",
     "machine": "ch-update-frame",
     "reason": "Moves the character model, its attached model and low poly model into another scene, stores the scene at +0x88 (which ch_Update compares with the active scene), sets the mirror flag for context 0 and re-inflates the meshes when it enters the active scene."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/character_c/ch_SetPosition.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_SetPosition.c",
     "verdict": "stateless",
     "reason": "Sets the character node position, places it on the ground and moves its attached and low poly models along (Gold also refreshes lighting)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/character_c/client_scene_transform.c",
+    "file": "src/Develop/DieGildeAddOn/game/client_scene_transform.c",
     "verdict": "lookup",
     "reason": "ch_FindCharacterByName and ch_FindCharacterByKey return the first of the 768 character slots whose model name (case-insensitive) or key at +0x34 matches."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/friedhof_logic_c/gv_FreeFieldAllocs.c",
+    "file": "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c",
     "verdict": "part-of",
     "machine": "graveyard-plot-lifecycle",
     "reason": "Frees a graveyard field slot's worker table (+0x1c) and entry table (+0x20), clearing both pointers, and then the slot itself; called when a graveyard is upgraded or freed."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/gold_client.c",
-    "verdict": "part-of",
-    "machine": "ls-save-game",
-    "reason": "Gold-only helpers around the scene snapshot: gm_SaveSceneSnapshot writes building ids into the scene objects' back pointers (+0x200) while the scene file is written and restores the pointers afterwards; ls_RebindSavedSceneRefs turns the 0x8000 saved references back into entity, record, building or cutscene pointers by kind 1, 3, 2 or 9."
   },
   {
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c",
@@ -1131,7 +1125,7 @@
     "reason": "Sets the given backdrop, captures the 160x120 preview and writes it as raw RGB to the named file."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadCharacter.c",
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads person and object character records, re-creates their meshes in the right scene context with attachments, looping clips and carts, then reloads the 0x300 to 0x7d0 character action queue entries and relinks them to characters and their queues."
@@ -1214,7 +1208,7 @@
     "reason": "Gold-only scene visitor callback: for objects of the requested scene kind it reports progress, strips a 3D/LW suffix from the model name, reloads the model and reassigns the mesh, or only counts objects in counting mode."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ReleaseSceneTexturesAndFree.c",
+    "file": "src/Develop/Units/d3_tools/d3_ReleaseSceneTexturesAndFree.c",
     "verdict": "part-of",
     "machine": "d3-texture-bank-reload",
     "reason": "Gold-only: releases a scene's resource reference and buffer, resets the colour key of the referenced texture slots whose name matches the prefix (reloading surfaces on failure), reloads the floor mipmaps of the other scene contexts and the current floor, then frees the scene."
@@ -1297,7 +1291,7 @@
     "reason": "Looks up a music track by name under msx_TrackLock and stops it with the given fade through msx_StopTrack, when the track driver is open."
   },
   {
-    "file": "src/Develop/Units/Msx/msx_ApplyAudioSettings.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_ApplyAudioSettings.c",
     "verdict": "part-of",
     "machine": "ui-d2-sound-options-dialog",
     "reason": "Applies the stored volume bytes: master scale for effect, music and ambient volume, voice scale for d3snd_VoiceVolumeScale and the music frequency from the extra settings byte."
@@ -1328,7 +1322,7 @@
     "reason": "Returns the first empty entry of the 16-slot msx_WaveDrivers table, or -1."
   },
   {
-    "file": "src/Develop/Units/Msx/msx_FindGroupByKey.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_FindGroupByKey.c",
     "verdict": "lookup",
     "reason": "Maps a location key to the index of the msx_LocationTrackGroups entry whose id list contains it, or -1."
   },
@@ -1450,7 +1444,7 @@
     "reason": "Releases every allocated sample handle of one registered wave driver through msx_ReleaseSampleHandle, returning -1 on failure or an unknown driver."
   },
   {
-    "file": "src/Develop/Units/Msx/msx_RestoreMusicIfAllowed.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_RestoreMusicIfAllowed.c",
     "verdict": "part-of",
     "machine": "music-override",
     "reason": "Calls msx_RestoreMusicVolume unless cutscene skip mode is active."
@@ -1603,19 +1597,19 @@
     "reason": "Reports whether a named sample is a variation group (type 2); returns 1 without a wave driver."
   },
   {
-    "file": "src/Develop/Units/Msx/sb_LoadBuildingVoiceBanks.c",
+    "file": "src/Develop/DieGildeAddOn/game/sb_LoadBuildingVoiceBanks.c",
     "verdict": "part-of",
     "machine": "sb-sample-bank",
     "reason": "Chooses worker order, worker click and shop greeting bank files by building category and loads each localized bank into the d3snd bank globals, plus the generic click noise bank except for categories 0x1d and 0x1e."
   },
   {
-    "file": "src/Develop/Units/Msx/sb_LoadLocalizedSampleBank.c",
+    "file": "src/Develop/DieGildeAddOn/game/sb_LoadLocalizedSampleBank.c",
     "verdict": "part-of",
     "machine": "sb-sample-bank",
     "reason": "Loads a bank from the language subfolder named by main_IniLanguage and falls back to the plain sprache path when that fails."
   },
   {
-    "file": "src/Develop/Units/Msx/sb_LoadLocalizedSampleBankIfAllowed.c",
+    "file": "src/Develop/DieGildeAddOn/game/sb_LoadLocalizedSampleBankIfAllowed.c",
     "verdict": "part-of",
     "machine": "sb-sample-bank",
     "reason": "Loads a localized sample bank unless cutscene skip mode is active, returning 0 then."
@@ -1626,7 +1620,7 @@
     "machine": "sb-sample-bank"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_LoadSampleBankIfAllowed.c",
+    "file": "src/Develop/DieGildeAddOn/game/sb_LoadSampleBankIfAllowed.c",
     "verdict": "part-of",
     "machine": "sb-sample-bank",
     "reason": "Loads a sample bank unless cutscene skip mode is active, returning 0 then."

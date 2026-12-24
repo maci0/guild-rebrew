@@ -141,7 +141,7 @@
     "reason": "Looks up a movie by id, releases its interfaces and unlinks and frees its node."
   },
   {
-    "file": "src/Develop/Units/d2.v1/ConfirmProductionSelection.c",
+    "file": "src/Develop/DieGildeAddOn/game/ConfirmProductionSelection.c",
     "verdict": "part-of",
     "machine": "ui-dialog-loop",
     "reason": "Modal yes/no dialog that, on yes, sends command 0x43 with up to four selected worker ids and the visited building to set production, then clears the selection."
@@ -246,7 +246,7 @@
     "reason": "Calls IMediaControl::Stop on the movie's graph."
   },
   {
-    "file": "src/Develop/Units/d2.v1/RegisterStatusText.c",
+    "file": "src/Develop/DieGildeAddOn/game/RegisterStatusText.c",
     "verdict": "machine",
     "machine": "ui-d2-status-text-hotspot-cache"
   },
@@ -726,7 +726,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c",
     "verdict": "part-of",
     "machine": "ui-d2-parent-profession-selection",
-    "reason": "Modal 3D picker (C is SIZE_MISMATCH): N/J or the arrow buttons cycle through 16 male or female models for the profession, rebuilding the preview character and head icon; Enter or OK returns 1, right click 0."
+    "reason": "Modal 3D picker: N/J or the arrow buttons cycle through 16 male or female models for the profession, rebuilding the preview character and head icon; Enter or OK returns 1, right click 0."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ChooseHistory.c",
@@ -833,7 +833,7 @@
     "reason": "Closes each open window of the 32 HUD window ids at 0x935d20 and marks the slot -1; no recovered C caller."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ClearInteractionScratchTable.c",
+    "file": "src/Develop/DieGildeAddOn/game/d2_ClearInteractionScratchTable.c",
     "verdict": "stateless",
     "reason": "GOLD only: zeroes the 0x4000-byte table at 0x6f5f60, called once from main_OpenEngine (GOLD 0x005322cd). A scan of every GOLD function for addresses 0x6f5f60 to 0x6f9f5c finds only this memset, so nothing reads the table."
   },

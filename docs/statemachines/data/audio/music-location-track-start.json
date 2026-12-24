@@ -8,7 +8,7 @@
   "summary": "msx_StartLocationTrack starts the music of the building the player visits. It settles the score of the previously active track group, finds the group for the building category, and either resumes the group's remembered track or draws a new one from msx_LocationTrackTable by category, owner and season.",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx_StartLocationTrack.c",
+      "file": "src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c",
       "function": "msx_StartLocationTrack",
       "module": "GOLDTL",
       "va": "0x004c2100",

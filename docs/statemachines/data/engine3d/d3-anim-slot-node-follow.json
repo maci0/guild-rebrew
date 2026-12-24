@@ -13,7 +13,7 @@
       "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00432480",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -117,7 +117,7 @@
         "node = 0",
         "moved = 0"
       ],
-      "src": "d3_anim_frames.c:1181",
+      "src": "d3_anim_frames.c:1196",
       "doc": "A newly attached animation has no follow window."
     },
     {

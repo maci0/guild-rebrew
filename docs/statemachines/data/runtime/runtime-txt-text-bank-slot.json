@@ -44,7 +44,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/vfs/txt_ResetHistoryTextBanks.c",
+      "file": "src/Develop/DieGildeAddOn/game/txt_ResetHistoryTextBanks.c",
       "function": "txt_ResetHistoryTextBanks",
       "module": "GOLDTL",
       "va": "0x004b2070",

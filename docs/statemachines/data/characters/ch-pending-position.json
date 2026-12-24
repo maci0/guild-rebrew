@@ -15,7 +15,7 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/character_c/ch_UpdatePendingPositions.c",
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdatePendingPositions.c",
       "function": "ch_UpdatePendingPositions",
       "module": "GOLDTL",
       "va": "0x00403040",
@@ -156,7 +156,7 @@
       "calls": [
         "ch_SetPosition"
       ],
-      "src": "character_c/ch_UpdatePendingPositions.c:96",
+      "src": "character_c/ch_UpdatePendingPositions.c:94",
       "doc": "The standing character is moved by the stored push."
     },
     {
@@ -168,20 +168,20 @@
         "applied = 0"
       ],
       "doc": "A walking character drops the offset.",
-      "src": "character_c/ch_UpdatePendingPositions.c:98"
+      "src": "character_c/ch_UpdatePendingPositions.c:97"
     },
     {
       "from": "pending",
       "to": "pending",
       "event": "apply",
-      "src": "character_c/ch_UpdatePendingPositions.c:82",
+      "src": "character_c/ch_UpdatePendingPositions.c:80",
       "doc": "The character is not in the visible scene, so the push keeps waiting."
     },
     {
       "from": "clear",
       "to": "clear",
       "event": "apply",
-      "src": "character_c/ch_UpdatePendingPositions.c:82",
+      "src": "character_c/ch_UpdatePendingPositions.c:80",
       "doc": "No push is stored, so the character stays where it is."
     },
     {
@@ -211,7 +211,7 @@
     }
   ],
   "notes": [
-    "ch_ApplyCharacterSeparation (GOLDTL 0x00402d00, 744 bytes) is SIZE_MISMATCH. Only its flag writes and the three early exits were checked against the disassembly: flag test 0x18 at 0x00402d17 and 0x00402d8c, set at 0x00402f62, clear at 0x00402fcd. The offset computation was later compared with the disassembly (0x00402e06 to 0x00402f79) and matches the C body.",
+    "ch_ApplyCharacterSeparation: GOLDTL 0x00402d00, 744 bytes. Only its flag writes and the three early exits were checked against the disassembly: flag test 0x18 at 0x00402d17 and 0x00402d8c, set at 0x00402f62, clear at 0x00402fcd. The offset computation was later compared with the disassembly (0x00402e06 to 0x00402f79) and matches the C body.",
     "Offset per neighbor: direction away from it, length 3 * (limit - 2 * distance) / limit, y = 0. The last neighbor in the list wins.",
     "ch_UpdatePendingPositions and ch_UpdateCharacterObjectPositions visit all 768 character slots. ch_ApplyCharacterSeparation stops collecting neighbors after 15.",
     "ch_ApplyCharacterSeparation raises the limit to 100 only when the head task byte +9 is '-', but the same test returns early just before (C lines 38 and 41, native 0x00402d45 and 0x00402d51), so the limit is always 50.",

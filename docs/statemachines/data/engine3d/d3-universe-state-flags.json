@@ -206,6 +206,6 @@
   "notes": [
     "The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (GOLDTL.d3_SelectSceneContext.c:97 and :213).",
     "Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.",
-    "d3_InflateObject (GOLD 0x0043dbc0, NEAR_MATCHING) is only referenced as a callee. Its body was not used as evidence."
+    "d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence."
   ]
 }

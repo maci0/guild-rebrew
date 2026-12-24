@@ -119,13 +119,13 @@
     "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
     "verdict": "machine",
     "machine": "ai-plan-good-ingredients",
-    "reason": "Routes each ingredient by kind and writes request and plan flags. Native basis (SIZE_MISMATCH)."
+    "reason": "Routes each ingredient by kind and writes request and plan flags. Read from native code."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
     "verdict": "machine",
     "machine": "ai-plan-master-production",
-    "reason": "Graveyard Meister pass. Native basis (SIZE_MISMATCH). Also source of ai-plan-master-hour-latch and the flag and count micro machines."
+    "reason": "Graveyard Meister pass. Read from native code. Also source of ai-plan-master-hour-latch and the flag and count micro machines."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ai_PlayCardGameTurn.c",
@@ -332,7 +332,7 @@
     "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
     "verdict": "machine",
     "machine": "ai-run-resource-master",
-    "reason": "Raw material Meister pass. Native basis (SIZE_MISMATCH). Also source of the setup latch, plant latch and flag 0x10 micro machines."
+    "reason": "Raw material Meister pass. Read from native code. Also source of the setup latch, plant latch and flag 0x10 micro machines."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ai_RunSabotieren.c",
@@ -510,10 +510,5 @@
     "verdict": "part-of",
     "machine": "ai-collect-goods-resources",
     "reason": "Caller. Only the call site 0x00482407 was read natively. The rest of the function is not covered by this machine."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_FindEntityInFavorRange.c",
-    "verdict": "part-of",
-    "machine": "ai-building-filter"
   }
 ]

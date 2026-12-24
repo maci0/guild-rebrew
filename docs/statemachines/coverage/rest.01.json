@@ -966,67 +966,67 @@
     "reason": "Returns the address of lb_LobbyPlayerIdTable."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/CountMatchingStraftatEntries.c",
+    "file": "src/Develop/DieGildeAddOn/game/CountMatchingStraftatEntries.c",
     "verdict": "part-of",
     "machine": "gs-evidence-link-slot",
     "reason": "Counts, up to 0x21, the evidence links of the player's key whose crime record names the given entity as perpetrator."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ChkCutsceneReady.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_ChkCutsceneReady.c",
     "verdict": "machine",
     "machine": "cm-cutscene-entity-lock",
     "reason": "Group check of 0x59 that fails when the cutscene id is -1 or a listed kind 6 or 7 character is already reserved for another cutscene."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExAddCutsceneParticipant.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExAddCutsceneParticipant.c",
     "verdict": "part-of",
     "machine": "cut-cutscene-ready",
     "reason": "Client handler of 0x29 that adds a participant to an existing cutscene through cut_AddParticipant."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExChrGotoBuilding.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExChrGotoBuilding.c",
     "verdict": "part-of",
     "machine": "ch-action-queue",
-    "reason": "Client handler of 0x35 that queues stand-up, gate, walk (0x2d), fade (0x38), scene change (0x33) and enter (0x39) actions to bring a character into a building; native GOLDTL 0x004ca970 (SIZE_MISMATCH) shows the same action calls. Error messages and branch order also match native; the C call sites that differ in count are merged in native."
+    "reason": "Client handler of 0x35 that queues stand-up, gate, walk (0x2d), fade (0x38), scene change (0x33) and enter (0x39) actions to bring a character into a building; native GOLDTL 0x004ca970 shows the same action calls. Error messages and branch order also match native; the C call sites that differ in count are merged in native."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExChrWalkToDummy.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExChrWalkToDummy.c",
     "verdict": "part-of",
     "machine": "ch-action-queue",
     "reason": "Client handler of 0x2f that resolves the scene, refuses with 3 while ch_SceneBusyTable marks it busy, then queues stand-up and a walk to the named dummy or the enter action 0x39."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExCreateCutsceneEntry.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExCreateCutsceneEntry.c",
     "verdict": "part-of",
     "machine": "cut-cutscene-scheduler",
     "reason": "Client handler of 0x28 that allocates a cutscene queue entry from the staged payload, reports a full queue, and sets flag 0x80 at +0x26 in client mode 4."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExCutsceneReady.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExCutsceneReady.c",
     "verdict": "machine",
     "machine": "cm-cutscene-entity-lock",
     "reason": "Client handler of 0x59 that marks the cutscene ready (+0x28 = 1) and writes its id into the cutscene field of up to 16 characters after the same check."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExSendCutInfo.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExSendCutInfo.c",
     "verdict": "part-of",
     "machine": "cut-combat-turn-round",
     "reason": "Client handler of 0x26 that copies the incoming 0x35c-byte participant record into the matching slot of the active cutscene and clears its field +0xc."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExSetLaw.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExSetLaw.c",
     "verdict": "part-of",
     "machine": "cm-command-dispatch-40-5f",
     "reason": "Client handler of 0x46 that applies the law change with gm_ApplyLawChange and reports 1 on success, 2 otherwise."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_RequestSellObjekt.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSellObjekt.c",
     "verdict": "machine",
     "machine": "action-0x57-soeldner-pluendern",
     "reason": "Run handler of action kind 0x57: frees a cancelled record, else removes a quarter of every ware from a random building's storage, tells a player owner the value and frees the record."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_TestCommandResult.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_TestCommandResult.c",
     "verdict": "stateless",
     "reason": "Method start callback that returns 0 for a nonzero first argument, else 1 when no result buffer is given."
   },
@@ -1103,7 +1103,7 @@
     "file": "src/Develop/DieGildeAddOn/game/ExpandPathNode.c",
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 (SIZE_MISMATCH) computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (ExpandPathNode.c:60-69) does the same, so the machine needs no finding."
+    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (ExpandPathNode.c:60-69) does the same, so the machine needs no finding."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/FindPath.c",
@@ -1212,7 +1212,7 @@
     "file": "src/Develop/DieGildeAddOn/game/ReversePathLinks.c",
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Rebuilds the prev links along the found path from the meet node and then reverses its next links; native GOLDTL 0x00421f10 (SIZE_MISMATCH) does the same walk."
+    "reason": "Rebuilds the prev links along the found path from the meet node and then reverses its next links; native GOLDTL 0x00421f10 does the same walk."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/RunBuergermeister.c",
@@ -2065,11 +2065,5 @@
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score callback of bribery: during a running trial (action 0x2c) against the actor picks the judge or witness it likes least as target and scores the effects, else the law 0x10 weighted or base score."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_LoadHistoricalDfn.c",
-    "verdict": "part-of",
-    "machine": "historical-entry-cursor",
-    "reason": "Loads /gamedata/ai/historical.dfn into the two historical lists that the cursors walk, freeing old lists, and fails on a bad magic or empty count."
   }
 ]

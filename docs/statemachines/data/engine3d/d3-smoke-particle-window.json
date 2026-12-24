@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "d3_UpdateSmokeParticles",
-      "file": "src/Develop/Units/d3/d3_UpdateSmokeParticles.c",
+      "file": "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c",
       "module": "GOLDTL",
       "va": "0x00417f00",
       "basis": "source"

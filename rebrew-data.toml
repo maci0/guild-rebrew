@@ -40493,7 +40493,12 @@ name = "dbl_0_59"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T18:52:16+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3fe2e147ae147ae1"
+file = "src/Develop/Units/d2.v1/d2_DrawGrayscaleRleSprite.c"
+kind = "GLOBAL"
+note = "Compiler double literal 0.59 (e17a14ae47e1e23f), not a C global. Its only reference in the image is fmul qword ptr at 0x478e1a in d2_DrawGrayscaleRleSprite (0x478d50), where the source has the constant 0.59."
 
 ["GOLDTL.0x00664128"]
 type = "double"

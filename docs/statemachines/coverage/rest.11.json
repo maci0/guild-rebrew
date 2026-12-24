@@ -5,7 +5,7 @@
     "reason": "Sets the camera-relative world transform and stencil blend states, then draws the shadow patches of every visible and culled object whose flag byte +0x216 has bit 0x80, keeping nothing after the call."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RenderSnowLines.c",
+    "file": "src/Develop/Units/d3_tools/d3_RenderSnowLines.c",
     "verdict": "part-of",
     "machine": "d3-snow-effect-options",
     "reason": "Applies the flake count and wind/size transitions started by d3_SetSnowEffectOptions (interpolating between the stored start and end ticks), stores the last update tick, then moves the flakes and draws them as triangles in batches of 64."
@@ -79,7 +79,7 @@
     "reason": "Gold build of the animation context reset: marks the current animation 0xff, zeroes the clock fields, stores the argument at +0x18 and stops the three animation slots by clearing bit 0x02 and their frame fields."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ResetParticleEmitter.c",
+    "file": "src/Develop/Units/d3_tools/d3_ResetParticleEmitter.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
     "reason": "Stores a new start value and parameter in the emitter header and marks every particle slot dead by clearing bit 0x01 of particle +0x51."
@@ -175,7 +175,7 @@
   {
     "file": "src/Develop/Units/d3/d3_ScaleSurface.c",
     "verdict": "stateless",
-    "reason": "Gold surface resize that picks the copy, downsample, upsample or 8-bit scatter routine from the bit depth and the size relation of the two surfaces (native 0x00420140 shows the same routing despite the STUB status), plus two pixel format converters to 16 bit."
+    "reason": "Gold surface resize that picks the copy, downsample, upsample or 8-bit scatter routine from the bit depth and the size relation of the two surfaces (native 0x00420140 shows the same routing), plus two pixel format converters to 16 bit."
   },
   {
     "file": "src/Develop/Units/d3/d3_ScaleSurface8.c",
@@ -218,7 +218,7 @@
     "file": "src/Develop/Units/d3/d3_SelectSceneContext.c",
     "verdict": "part-of",
     "machine": "d3-scene-context",
-    "reason": "Gold build (STUB status) of the scene context switch: saves the current context's lists, floor, camera, lighting and fog into its d3_Universes slot, initialises an unused target slot, loads the target's values, switches d3_CurrentContextIndex and the active camera, and builds or destroys the interior supermap."
+    "reason": "Gold build of the scene context switch: saves the current context's lists, floor, camera, lighting and fog into its d3_Universes slot, initialises an unused target slot, loads the target's values, switches d3_CurrentContextIndex and the active camera, and builds or destroys the interior supermap."
   },
   {
     "file": "src/Develop/Units/d3/d3_SelectShadowTextureFormat.c",
@@ -574,7 +574,7 @@
     "reason": "Stops any running camera animation (clearing d3_ActiveCameraAnimation and d3_CameraAnimating), places the camera at the current height fraction looking at the entity's object, stores that view in the saved camera target and the local player's record, and makes the entity the selected building and focused object."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SpawnBlutEffect.c",
+    "file": "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c",
     "verdict": "part-of",
     "machine": "d3-blood-spray-particles",
     "reason": "Creates a 200 particle \"Blut\" system driven by d3_UpdateBloodSprayParticles, stores mode and velocity parameters and marks every particle dead so the spray starts empty."
@@ -667,7 +667,7 @@
   {
     "file": "src/Develop/Units/d3/d3_TransformMorphBoundsCorners.c",
     "verdict": "stateless",
-    "reason": "Gold function (NEAR_MATCHING) that appends eight bounding box corners after the mesh vertices in view space, the box taken from the current frames of the three animation slots when the part is animated, otherwise from the stored corner sources."
+    "reason": "Gold function that appends eight bounding box corners after the mesh vertices in view space, the box taken from the current frames of the three animation slots when the part is animated, otherwise from the stored corner sources."
   },
   {
     "file": "src/Develop/Units/d3/d3_TransformPoint.c",
@@ -746,7 +746,7 @@
     "file": "src/Develop/Units/d3/d3_UnlinkSkyLayer.c",
     "verdict": "part-of",
     "machine": "d3-sky-layer-alpha-fade",
-    "reason": "Removes a layer from the Gold sky layer list and frees it; d3_CreateSkyLayer (NEAR_MATCHING, init stores checked in native 0x0045d870) creates a layer with both alpha bytes at the start style, fade position 1.0 and rate 0, loads its texture and appends or prepends it."
+    "reason": "Removes a layer from the Gold sky layer list and frees it; d3_CreateSkyLayer (init stores checked in native 0x0045d870) creates a layer with both alpha bytes at the start style, fade position 1.0 and rate 0, loads its texture and appends or prepends it."
   },
   {
     "file": "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c",
@@ -757,7 +757,7 @@
   {
     "file": "src/Develop/Units/d3/d3_UpsampleSurface16.c",
     "verdict": "stateless",
-    "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so the STUB status hides no state."
+    "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so it keeps no state."
   },
   {
     "file": "src/Develop/Units/d3/d3_VisitObjectAttachments.c",
@@ -777,7 +777,7 @@
   {
     "file": "src/Develop/Units/d3/d3_VisitSceneNodes.c",
     "verdict": "stateless",
-    "reason": "Gold scene walker that calls a callback for each node whose kind matches the mask; the file also holds d3_ProjectObjectVertices (STUB), which projects the visible vertices of an object to the screen with optional per-vertex fog and marks back-facing faces for the current frame."
+    "reason": "Gold scene walker that calls a callback for each node whose kind matches the mask; the file also holds d3_ProjectObjectVertices, which projects the visible vertices of an object to the screen with optional per-vertex fog and marks back-facing faces for the current frame."
   },
   {
     "file": "src/Develop/Units/d3/d3_VisitSceneObjects.c",
@@ -897,7 +897,7 @@
     "file": "src/Develop/Units/d3/d3sm_Build.c",
     "verdict": "part-of",
     "machine": "d3-interior-supermap",
-    "reason": "Gold supermap build (C body is an empty STUB; read from native 0x0045e610): moves the helper camera over the map, updates object LODs, collects and sorts the scene's render entries, rasterises their triangles into the height and cell grid, relabels matching cells and restores the camera; the Gold counterpart of d3sm_Rebuild."
+    "reason": "Gold supermap build (read from native 0x0045e610): moves the helper camera over the map, updates object LODs, collects and sorts the scene's render entries, rasterises their triangles into the height and cell grid, relabels matching cells and restores the camera; the Gold counterpart of d3sm_Rebuild."
   },
   {
     "file": "src/Develop/Units/d3/d3sm_BuildFromTerrain.c",
@@ -957,13 +957,13 @@
     "reason": "Finds a scene object by name, prepares a voice for the named sample and attaches it as a positional sound source with the given volume and range; returns the source."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_FreeObjectSoundBanks.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_FreeObjectSoundBanks.c",
     "verdict": "part-of",
     "machine": "ui-d2-enter-gebaeude-interior",
     "reason": "Releases the worker order, object click, worker click noise and shop greeting sample banks loaded for the building interior and clears their handles when the player leaves."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_GetLastTrackedVoice.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_GetLastTrackedVoice.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Returns the last node of the queued voice list, or 0 when the queue is empty."
@@ -981,24 +981,24 @@
     "reason": "Gold function that allocates and zeroes the sound source table once (optionally with a new source count); returns -1 when it already exists or allocation fails."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PlayAmbientVoice.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayAmbientVoice.c",
     "verdict": "machine",
     "machine": "d3snd-interior-ambient-voices",
     "reason": "Starts an interior ambient voice and records its handle while fewer than 16 are recorded, so d3snd_StopAllAmbientVoices can stop it."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PlayBuildingAmbient.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayBuildingAmbient.c",
     "verdict": "stateless",
     "reason": "Plays the crackling branches ambience (AesteKnacken_s) when the entered building is entity type 0x1e owned by 0xfd."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PlayNamedSceneSound.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayNamedSceneSound.c",
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Scene visit callback for objects named sfx...: picks loop or repeat mode from the _l and _r markers, attaches the sample as a positional source with range from the object and starts it, and clears the object's pick mask."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PlayObjectClickSound.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayObjectClickSound.c",
     "verdict": "stateless",
     "reason": "Plays a random worker comment or worker click noise for a clicked character from the building's sample banks (always the comment for type 0x14)."
   },
@@ -1008,17 +1008,17 @@
     "reason": "Plays a voice once with volume and pan computed from an object's position, without keeping a sound source."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PlaySelectedObjectClickSound.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlaySelectedObjectClickSound.c",
     "verdict": "stateless",
     "reason": "Plays the click sound for the first selected entity in the entity table."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PlayShopFavorGreeting.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c",
     "verdict": "stateless",
     "reason": "Plays the shop greeting matching the player's favor with the shopkeeper (bad, middle, good) and a fixed variant when the shop has no stock entries."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PlaySoundEffect.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffect.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Prepares and starts a voice sample at the voice volume unless sound is off or the head of the voice queue is already playing."
@@ -1030,7 +1030,7 @@
     "reason": "Starts or resumes a sound source's voice with the given loop count and repeat interval and resets its idle counter."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PlayWorkerOrderVoice.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayWorkerOrderVoice.c",
     "verdict": "part-of",
     "machine": "ui-d2-enter-gebaeude-interior",
     "reason": "With a 40 percent chance loads the worker order bank if missing and plays a worker reply from the larger gender group of the selected context characters, the sample picked by their average favor with the player."
@@ -1041,19 +1041,19 @@
     "reason": "Builds a sample name from the base name, a voice suffix chosen by speaker code (fixed suffixes for negative codes, gender and id for entities) and an optional variation number, and prepares that voice."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_QueueSound.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_QueueSound.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Prepares a voice sample, sets its volume and appends it with a delay to the voice queue."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_QueueSoundIfAllowed.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_QueueSoundIfAllowed.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Queues a sound unless the cutscene is being skipped."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_SelectVoiceCode.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_SelectVoiceCode.c",
     "verdict": "lookup",
     "reason": "Maps a value to a speaker code: -2 or -1 for mode 1 (female voices), -5..-3 otherwise (male voices)."
   },
@@ -1069,13 +1069,13 @@
     "reason": "Sets or clears bit 0x10 of a voice's flag word, which marks the voice as held by the voice queue."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_SetVoiceQueuePaused.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_SetVoiceQueuePaused.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Stores d3snd_VoiceQueuePaused, which makes the voice queue update return at once."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_StopAllAmbientVoices.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_StopAllAmbientVoices.c",
     "verdict": "part-of",
     "machine": "d3snd-interior-ambient-voices",
     "reason": "Stops every recorded interior ambient voice and empties the list."
@@ -1087,7 +1087,7 @@
     "reason": "Stops the voice of every sound source that is attached to an object."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_StopNamedNodeVoice.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_StopNamedNodeVoice.c",
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Gold scene visit callback that stops the sound source attached to an sfx node."
@@ -1099,7 +1099,7 @@
     "reason": "Stops a sound source's voice without detaching it."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_StopSceneObjectSfxVoice.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_StopSceneObjectSfxVoice.c",
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Scene visit callback that stops the sound source attached to an sfx object."
@@ -1117,7 +1117,7 @@
     "reason": "Null-checked call of d3snd_StopSourceVoice."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_TrackQueuedVoice.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_TrackQueuedVoice.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Appends a voice with a start delay to the end of the voice queue and marks it with bit 0x10."

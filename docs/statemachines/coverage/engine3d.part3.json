@@ -1,6 +1,6 @@
 [
   {
-    "file": "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c",
+    "file": "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c",
     "verdict": "machine",
     "machine": "d3-rock-debris-particles"
   },
@@ -35,12 +35,12 @@
     "machine": "d3-selection-box-character-flag"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateSmokeParticles.c",
+    "file": "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c",
     "verdict": "machine",
     "machine": "d3-smoke-particle-window"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateSnowFlakes.c",
+    "file": "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c",
     "verdict": "part-of",
     "machine": "d3-snow-effect"
   },
@@ -115,7 +115,7 @@
   {
     "file": "src/Develop/Units/d3/d3d_LogResultError.c",
     "verdict": "lookup",
-    "reason": "C body is a STUB. Native GOLD 0x00418e90 read: a switch on the last HRESULT at 0x14661a4; each arm copies the error name and message into a 1024-byte stack buffer and returns, with no call and no global write, so the text is never used in this build. Pure value to string table."
+    "reason": "Native GOLD 0x00418e90 read: a switch on the last HRESULT at 0x14661a4; each arm copies the error name and message into a 1024-byte stack buffer and returns, with no call and no global write, so the text is never used in this build. Pure value to string table."
   },
   {
     "file": "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c",
@@ -128,7 +128,7 @@
     "machine": "d3snd-ambient-water-sources"
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c",
     "verdict": "machine",
     "machine": "d3snd-rain-sound-tier"
   },
@@ -138,12 +138,12 @@
     "machine": "d3snd-positional-source-voice"
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_UpdateVoiceQueue.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_UpdateVoiceQueue.c",
     "verdict": "machine",
     "machine": "d3snd-voice-queue"
   },
   {
-    "file": "src/Develop/Unassigned/wr_object.c",
+    "file": "src/Develop/Units/d3/wr_object.c",
     "verdict": "part-of",
     "machine": "d3-scene-node-tree-writer"
   },
@@ -153,7 +153,7 @@
     "machine": "d3-particle-emitter-lifecycle"
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateSnowEffect.c",
+    "file": "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c",
     "verdict": "machine",
     "machine": "d3-snow-effect"
   },
@@ -163,12 +163,12 @@
     "machine": "d3-display-adapter-enumeration"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetRainEffectOptions.c",
+    "file": "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c",
     "verdict": "machine",
     "machine": "d3-rain-effect-options"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetSnowEffectOptions.c",
+    "file": "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c",
     "verdict": "machine",
     "machine": "d3-snow-effect-options"
   },

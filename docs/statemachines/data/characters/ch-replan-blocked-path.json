@@ -5,7 +5,7 @@
   "parent": "ch-walk-waypoint-advance",
   "subsystem": "characters",
   "kind": "sequence",
-  "summary": "ch_ReplanBlockedPath checks the walkers near a walking character, records them in the blocker cache (+0x90), marks their cells in the shared path grid and searches a new path for the next 16 waypoints. The return value tells ch_UpdateWalkOnPath to continue, wait or give up. Read from the native body (SIZE_MISMATCH in every edition).",
+  "summary": "ch_ReplanBlockedPath checks the walkers near a walking character, records them in the blocker cache (+0x90), marks their cells in the shared path grid and searches a new path for the next 16 waypoints. The return value tells ch_UpdateWalkOnPath to continue, wait or give up. Read from the native body.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c",

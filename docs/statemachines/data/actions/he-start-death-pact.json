@@ -126,6 +126,6 @@
   ],
   "notes": [
     "Create handler registered for action kind 0x8a; the per-step handler is he_RunDeathPact, which owns the states after this decision.",
-    "The C body is SIZE_MISMATCH in GOLDTL and GOLDDETL, so the transitions were read from GOLDTL 0x00578e10 (181 bytes, fully read). The C body shows the same control flow."
+    "The transitions were read from GOLDTL 0x00578e10 (181 bytes, fully read). The C body shows the same control flow."
   ]
 }

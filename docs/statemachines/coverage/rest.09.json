@@ -196,7 +196,7 @@
     "reason": "Tutorial helpers: hide the hint form, destroy the progress dialog, reset the step fields +0x1c and +0x20, test d2_TutorialActive, and start the tutorial with a five page argument."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PlaySoundEffectIfAllowed.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffectIfAllowed.c",
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
     "reason": "Plays a sound effect unless cut_SkipMode is set, so skipped cutscenes stay silent."
@@ -973,7 +973,7 @@
     "reason": "GOLD scene visitor that lists up to 32 ub_FACKEL_ (torch) objects."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectTransporterDummies.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3_CollectTransporterDummies.c",
     "verdict": "stateless",
     "reason": "GOLD scene visitor that lists up to 32 dummy_TRANSPORTER nodes."
   },
@@ -1081,7 +1081,7 @@
   {
     "file": "src/Develop/Units/d3/d3_ConvertSurfaceFormat.c",
     "verdict": "stateless",
-    "reason": "GOLD (status STUB; native 0x004205c0 has the same two converter calls and copy loop): copies rows between equal size surfaces or converts indexed or 24 bit pixels to 16 bit."
+    "reason": "GOLD (native 0x004205c0 has the same two converter calls and copy loop): copies rows between equal size surfaces or converts indexed or 24 bit pixels to 16 bit."
   },
   {
     "file": "src/Develop/Units/d3/d3_CopyActiveCameraFields.c",
@@ -1117,7 +1117,7 @@
     "reason": "Creates the owner's pennants on the flag dummies of a building whose owner is of kind 5, 6 or 7."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateExplosionEmitter.c",
+    "file": "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c",
     "verdict": "part-of",
     "machine": "d3-explosion-particles",
     "reason": "Creates an \"Explosion\" particle system at a position and gives each particle an outward start velocity on a sphere shell, every sixth one slower."
@@ -1129,7 +1129,7 @@
     "reason": "GOLD: claims a free texture bank slot for a render texture of a given size with reference count 1, mip and color key flags, and counts it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateLensFlareEmitter.c",
+    "file": "src/Develop/Units/d3_tools/d3_CreateLensFlareEmitter.c",
     "verdict": "part-of",
     "machine": "d3-lens-flare-particles",
     "reason": "Creates the \"Ref-Map-Linse\" lens flare particle system with its update callback, initialises its particles and places it at a fixed offset."
@@ -1202,7 +1202,7 @@
     "reason": "Releases and recreates the sky dome vertex and index buffers on the device and resets the dome's cached index to -1."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateSmokeEmitter.c",
+    "file": "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c",
     "verdict": "part-of",
     "machine": "d3-mine-explosion",
     "reason": "Creates a \"Rauch\" particle system and seeds each particle with a jittered direction, rise factors, a randomised color and a staggered start tick."

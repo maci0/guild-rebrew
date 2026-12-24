@@ -14,7 +14,7 @@
       "module": "GOLD",
       "va": "0x0043a7d0",
       "basis": "source",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/Units/d3/d3_FlushRenderQueues.c",

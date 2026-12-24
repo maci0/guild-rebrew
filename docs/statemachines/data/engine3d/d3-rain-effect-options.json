@@ -9,14 +9,14 @@
   "sources": [
     {
       "function": "d3_SetRainEffectOptions",
-      "file": "src/Develop/Units/d3/d3_SetRainEffectOptions.c",
+      "file": "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c",
       "module": "GOLDTL",
       "va": "0x00415510",
       "basis": "source"
     },
     {
       "function": "d3_SetRainEffectOptions",
-      "file": "src/Develop/Units/d3/d3_SetRainEffectOptions.c",
+      "file": "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c",
       "module": "GOLD",
       "va": "0x00413d30",
       "basis": "source"

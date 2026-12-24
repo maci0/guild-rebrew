@@ -20,7 +20,7 @@
     "machine": "d3-universe-state-flags"
   },
   {
-    "file": "src/Develop/Units/d3/EvtSensenmann.c",
+    "file": "src/Develop/DieGildeAddOn/game/EvtSensenmann.c",
     "verdict": "machine",
     "machine": "evt-sensenmann"
   },
@@ -30,7 +30,7 @@
     "machine": "d3-anim-stream-preload"
   },
   {
-    "file": "src/Develop/Units/d3/anm_animal_queue.c",
+    "file": "src/Develop/DieGildeAddOn/game/anm_animal_queue.c",
     "verdict": "machine",
     "machine": "anm-queued-animal-models"
   },
@@ -145,7 +145,7 @@
     "file": "src/Develop/Units/d3/d3_CreateFlightAnimation.c",
     "verdict": "part-of",
     "machine": "d3-path-anim-playback",
-    "reason": "Creates the keyframe path that d3-path-anim-playback plays. Read natively at GoldTL 0x00414fb0 (SIZE_MISMATCH): option byte 1 gets 0x1c (spline, keep at end, last pass) and byte 8 bit 2 (running), so a flight is one spline pass that is kept when it ends. Duration is split evenly over the waypoints."
+    "reason": "Creates the keyframe path that d3-path-anim-playback plays. Read natively at GoldTL 0x00414fb0: option byte 1 gets 0x1c (spline, keep at end, last pass) and byte 8 bit 2 (running), so a flight is one spline pass that is kept when it ends. Duration is split evenly over the waypoints."
   },
   {
     "file": "src/Develop/Units/d3/d3_CreateGraphicsDevice.c",
@@ -236,7 +236,7 @@
     "file": "src/Develop/Units/d3/d3_InflateObject.c",
     "verdict": "part-of",
     "machine": "d3-universe-state-flags",
-    "reason": "GOLD: builds the vertex and face banks of an object from its model data and sets bit 4 of +0x210. These are the banks that bit 1 of d3_UniverseStateFlags records as released. NEAR_MATCHING, read in C only."
+    "reason": "GOLD: builds the vertex and face banks of an object from its model data and sets bit 4 of +0x210. These are the banks that bit 1 of d3_UniverseStateFlags records as released. Read in C only."
   },
   {
     "file": "src/Develop/Units/d3/d3_Init.c",

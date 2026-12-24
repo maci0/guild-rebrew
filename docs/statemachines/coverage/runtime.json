@@ -30,7 +30,7 @@
     "machine": "runtime-d3sndw-tables"
   },
   {
-    "file": "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c",
+    "file": "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c",
     "verdict": "machine",
     "machine": "runtime-hp-prod-share-normalize"
   },
@@ -80,7 +80,7 @@
     "machine": "runtime-vfs-stream-lifecycle"
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_OpenFastChunk.c",
+    "file": "src/Develop/Units/d3/vfs_OpenFastChunk.c",
     "verdict": "machine",
     "machine": "runtime-vfs-fast-chunk-scan"
   },
@@ -150,12 +150,12 @@
     "machine": "runtime-tb-callback-slots"
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_SeekFastChunkOffset.c",
+    "file": "src/Develop/Units/d3/vfs_SeekFastChunkOffset.c",
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan"
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_ReadStreamToken.c",
+    "file": "src/Develop/Units/d3/vfs_ReadStreamToken.c",
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan"
   },

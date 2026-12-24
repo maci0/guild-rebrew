@@ -13,7 +13,7 @@
       "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00432480",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -258,26 +258,26 @@
         "d3_UpdateObjectAnimPose"
       ],
       "doc": "A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count. Otherwise the call returns 0 and nothing changes.",
-      "src": "d3_anim_frames.c:1158"
+      "src": "d3_anim_frames.c:1173"
     },
     {
       "from": "attach-mode",
       "to": "paused",
       "guard": "!opt_play",
-      "src": "d3_anim_frames.c:1177",
+      "src": "d3_anim_frames.c:1192",
       "doc": "The animation is bound but its play flag is off, so the model shows the first frame and waits."
     },
     {
       "from": "attach-mode",
       "to": "reverse",
       "guard": "opt_reverse",
-      "src": "d3_anim_frames.c:1197",
+      "src": "d3_anim_frames.c:1212",
       "doc": "The animation was requested backward, so it starts at its last frame."
     },
     {
       "from": "attach-mode",
       "to": "forward",
-      "src": "d3_anim_frames.c:1208",
+      "src": "d3_anim_frames.c:1223",
       "doc": "Normal case: the animation starts at frame 0 and plays forward."
     },
     {
@@ -447,7 +447,7 @@
         "d3_InvalidateSubTreeFlags"
       ],
       "doc": "Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame.",
-      "src": "d3_anim_frames.c:1260"
+      "src": "d3_anim_frames.c:1275"
     },
     {
       "from": "held",
@@ -457,7 +457,7 @@
         "d3_StepAnimFrame",
         "d3_InvalidateSubTreeFlags"
       ],
-      "src": "d3_anim_frames.c:1260",
+      "src": "d3_anim_frames.c:1275",
       "doc": "Code pins a finished animation to a chosen frame, for example to show a specific pose."
     },
     {
@@ -546,12 +546,12 @@
     }
   ],
   "notes": [
-    "The callback transitions were read from GoldTL 0x00432480 (4850 bytes, C status SIZE_MISMATCH). The slot half (0x00432517 to 0x00432cba) was checked branch by branch against the C text and agrees with it.",
+    "The callback transitions were read from GoldTL 0x00432480 (4850 bytes). The slot half (0x00432517 to 0x00432cba) was checked branch by branch against the C text and agrees with it.",
     "Reverse play in a slot has no stop test for bit 0x10: at the lower bound it either turns around (ping-pong) or wraps to the upper bound. The path playback half of the same function does test it.",
     "The upper bound is chosen once per update from bit 0x10 as it was on entry. A loop counter that reaches 1 during the update sets bit 0x10 but the new bound applies from the next update.",
     "When the loop counter byte at slot+0x6c reaches 1 the slot gets bit 0x10, so the following pass is the last one.",
     "Bit 0x20 of slot+0x6d is cleared at the start of every processed update (0x004325b6) and at attach.",
-    "Restart of a held or paused slot: ch_WalkOnPath58 (GOLDTL 0x0040aa00, C status SIZE_MISMATCH) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3_UpdateSceneObjectAnimCallback and d3_anim_frames.c. d3_ApplyAnimDelta (0x004311a0) and d3_AccumulateAnimDelta (0x00431330) are RELOC, so their C float math is the program's. d3_EvalAnimSlotPosition (0x00431dd0, SIZE_MISMATCH) only feeds the target-reached test; its float math was not read natively.",
+    "Restart of a held or paused slot: ch_WalkOnPath58 (GOLDTL 0x0040aa00) sets bit 0x02 of slot+0x74 at 0x0040ad32 and 0x0040b227 and clears bit 0x20 of slot+0x6d at 0x0040ad56 and 0x0040b239; it stops the slot at 0x0040b0eb (bit 0x02 cleared, bit 0x08 and bit 0x20 of slot+0x6d set). A grep of src/Develop for writes to +0x74 of an animation slot found no other writer outside the callback, d3_UpdateSceneObjectAnimCallback and d3_anim_frames.c. d3_ApplyAnimDelta (0x004311a0) and d3_AccumulateAnimDelta (0x00431330) are RELOC, so their C float math is the program's. d3_EvalAnimSlotPosition (0x00431dd0) only feeds the target-reached test; its float math was not read natively.",
     "Gold stores the slots at context+0x1c instead of context+0x328 and has no blended mesh step in d3_AttachAnimationToContext. GOLDDETL matches GoldTL."
   ]
 }

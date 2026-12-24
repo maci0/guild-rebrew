@@ -35,17 +35,17 @@
     "machine": "msx-stream-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_OverrideMusicTrack.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_OverrideMusicTrack.c",
     "verdict": "machine",
     "machine": "music-override"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_SelectOutdoorTrack.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c",
     "verdict": "machine",
     "machine": "music-outdoor-track-select"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_StartLocationTrack.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c",
     "verdict": "machine",
     "machine": "music-location-track-start"
   },
@@ -130,17 +130,17 @@
     "reason": "Read in full. One pass over the root samples and every set that stores each sample's file size and the byte totals, replacing %lang in the path. It returns -1 on the first missing file. No value is compared across calls and nothing is dispatched."
   },
   {
-    "file": "src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c",
     "verdict": "machine",
     "machine": "music-scheduler"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_RestoreMusicVolume.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_RestoreMusicVolume.c",
     "verdict": "part-of",
     "machine": "music-override"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_PlayOrFadeTrack.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_PlayOrFadeTrack.c",
     "verdict": "part-of",
     "machine": "music-override"
   },
@@ -155,7 +155,7 @@
     "machine": "music-master-fade"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_FadeMasterVolumeIfTrackActive.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_FadeMasterVolumeIfTrackActive.c",
     "verdict": "part-of",
     "machine": "music-master-fade"
   },
@@ -165,7 +165,7 @@
     "machine": "music-track-fade"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_FindActiveGroup.c",
+    "file": "src/Develop/DieGildeAddOn/game/msx_FindActiveGroup.c",
     "verdict": "part-of",
     "machine": "music-group-score"
   },
