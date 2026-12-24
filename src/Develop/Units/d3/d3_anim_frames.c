@@ -332,9 +332,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 							else if (slot->time >= FRAMES(anim)[slot->frame].duration) {
 								if (slot->frame + 1 >= hi) {
 									if (slot->options.layer & OPT_STOP) {
-										slot->time = FRAMES(anim)[slot->frame].duration - 1;
 										completed = 1;
 										last = hi;
+										slot->time = FRAMES(anim)[slot->frame].duration - 1;
 									}
 									else if (slot->options.layer & OPT_PINGPONG) {
 										slot->options.layer |= OPT_REVERSE;
