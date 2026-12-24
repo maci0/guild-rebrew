@@ -136,14 +136,14 @@
       "event": "tick",
       "guard": "clicked == 0",
       "doc": "Nothing was clicked. Only the hover names are refreshed.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:47"
     },
     {
       "from": "idle",
       "to": "route",
       "event": "tick",
       "doc": "The player clicked a scene object.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:50"
     },
     {
       "from": "route",
@@ -153,7 +153,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for joiner and smith goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:51"
     },
     {
       "from": "s92",
@@ -170,7 +170,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for stonemason and innkeeper goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:54"
     },
     {
       "from": "s93",
@@ -187,7 +187,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for perfume and herbs.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:57"
     },
     {
       "from": "s94",
@@ -204,7 +204,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for raw materials.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:60"
     },
     {
       "from": "s95",
@@ -221,7 +221,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for imported goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:63"
     },
     {
       "from": "s96",
@@ -238,7 +238,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for church goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:66"
     },
     {
       "from": "s97",
@@ -255,7 +255,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for occult goods.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:69"
     },
     {
       "from": "s2db",
@@ -272,7 +272,7 @@
         "d2_RunSchwarzesBrettDialog"
       ],
       "doc": "The notice board or its contact spot was clicked.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:75"
     },
     {
       "from": "brett",
@@ -289,7 +289,7 @@
         "d2_ShowBardPoemDialog"
       ],
       "doc": "The player clicked the Tribuene (stage), so the bard recites a poem.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:78"
     },
     {
       "from": "poem",
@@ -306,7 +306,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "A Nuernberg contact spot with a stored entity was clicked.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects.c:83"
     },
     {
       "from": "contact",

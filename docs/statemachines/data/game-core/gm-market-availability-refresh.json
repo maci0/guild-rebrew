@@ -104,7 +104,7 @@
       "event": "step",
       "guard": "!market_found",
       "doc": "Servers log 'gm_ObjectsAvailble(): Kein Markt'.",
-      "src": "spiel.c:1707"
+      "src": "spiel.c:1964"
     },
     {
       "from": "find-market",
@@ -114,7 +114,7 @@
         "gm_StartFilteredEntitySearch"
       ],
       "doc": "The town's market building was found.",
-      "src": "spiel.c:1706"
+      "src": "spiel.c:1963"
     },
     {
       "from": "check-town",
@@ -122,21 +122,21 @@
       "event": "step",
       "guard": "!is_active_town",
       "doc": "The request is for another town, so nothing happens.",
-      "src": "spiel.c:1715"
+      "src": "spiel.c:1972"
     },
     {
       "from": "check-town",
       "to": "clear-flags",
       "event": "step",
       "doc": "The request is for the active town.",
-      "src": "spiel.c:1780"
+      "src": "spiel.c:1975"
     },
     {
       "from": "clear-flags",
       "to": "mark-from-buildings",
       "event": "step",
       "doc": "Every product starts as unavailable.",
-      "src": "spiel.c:1782"
+      "src": "spiel.c:1979"
     },
     {
       "from": "mark-from-buildings",

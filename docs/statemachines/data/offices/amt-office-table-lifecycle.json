@@ -163,7 +163,7 @@
         "srv_InitBuildingTypeTable"
       ],
       "doc": "Town setup or savegame loading wipes the office table so that every office is empty and unassigned.",
-      "src": "server.c:1999"
+      "src": "aemter.c:350"
     },
     {
       "from": "reset",

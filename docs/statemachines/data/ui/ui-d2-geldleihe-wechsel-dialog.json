@@ -224,7 +224,7 @@
         "d2_RunWechselGebuehrenDialog"
       ],
       "doc": "The owner opens the fee settings.",
-      "src": "d2_RunGeldleiheWechselDialog.c:272"
+      "src": "d2_RunGeldleiheWechselDialog.c:284"
     },
     {
       "from": "item",
@@ -234,7 +234,7 @@
         "d2_RunWechselGebuehrenDialog"
       ],
       "doc": "The owner opens the fee settings.",
-      "src": "d2_RunGeldleiheWechselDialog.c:272"
+      "src": "d2_RunGeldleiheWechselDialog.c:284"
     },
     {
       "from": "busy",
@@ -244,7 +244,7 @@
         "d2_RunWechselGebuehrenDialog"
       ],
       "doc": "The owner opens the fee settings.",
-      "src": "d2_RunGeldleiheWechselDialog.c:272"
+      "src": "d2_RunGeldleiheWechselDialog.c:284"
     },
     {
       "from": "no-item",
@@ -254,7 +254,7 @@
         "d2_ShowMoneyExchangeDialog"
       ],
       "doc": "The player opens the money exchange from the desk before picking any money to send.",
-      "src": "d2_RunGeldleiheWechselDialog.c:275"
+      "src": "d2_RunGeldleiheWechselDialog.c:287"
     },
     {
       "from": "item",
@@ -264,7 +264,7 @@
         "d2_ShowMoneyExchangeDialog"
       ],
       "doc": "The player opens the money exchange while money to send is picked.",
-      "src": "d2_RunGeldleiheWechselDialog.c:275"
+      "src": "d2_RunGeldleiheWechselDialog.c:287"
     },
     {
       "from": "busy",
@@ -274,7 +274,7 @@
         "d2_ShowMoneyExchangeDialog"
       ],
       "doc": "The player opens the money exchange while a transfer is still under way.",
-      "src": "d2_RunGeldleiheWechselDialog.c:275"
+      "src": "d2_RunGeldleiheWechselDialog.c:287"
     },
     {
       "from": "in-fees",

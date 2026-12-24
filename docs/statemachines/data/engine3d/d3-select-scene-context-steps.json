@@ -211,7 +211,7 @@
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch without a main camera goes straight to the shadow map handling.",
-      "src": "d3_interface.c:681"
+      "src": "d3_interface.c:432"
     },
     {
       "from": "camera",
@@ -229,7 +229,7 @@
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch continues with the shadow map handling.",
-      "src": "d3_interface.c:681"
+      "src": "d3_interface.c:432"
     },
     {
       "from": "supermap",

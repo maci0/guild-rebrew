@@ -133,7 +133,7 @@
       "from": "*",
       "to": "route",
       "event": "option",
-      "src": "d3_tools.c:958",
+      "src": "d3_tools.c:960",
       "doc": "The next change to the snow is read from the option list."
     },
     {
@@ -164,13 +164,13 @@
       "from": "route",
       "to": "idle",
       "doc": "Unknown opcodes are ignored. Any other opcode consumes no operand.",
-      "src": "d3_tools.c:1010"
+      "src": "d3_tools.c:1012"
     },
     {
       "from": "grow",
       "to": "aborted",
       "guard": "value >= cap && !alloc_ok",
-      "src": "d3_tools.c:965",
+      "src": "d3_tools.c:967",
       "doc": "More flakes are wanted than fit and no memory is available, so the whole call gives up."
     },
     {
@@ -186,12 +186,12 @@
         "rand"
       ],
       "doc": "More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes.",
-      "src": "d3_tools.c:963"
+      "src": "d3_tools.c:965"
     },
     {
       "from": "grow",
       "to": "apply-count",
-      "src": "d3_tools.c:987",
+      "src": "d3_tools.c:989",
       "doc": "The requested number fits into the existing list."
     },
     {
@@ -201,7 +201,7 @@
       "actions": [
         "count = value"
       ],
-      "src": "d3_tools.c:988",
+      "src": "d3_tools.c:990",
       "doc": "The snowfall switches to the new number of flakes immediately."
     },
     {

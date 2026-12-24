@@ -88,7 +88,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:13467",
+      "src": "command.c:12475",
       "doc": "The building to upgrade does not exist."
     },
     {
@@ -107,7 +107,7 @@
         "gv_UpgradeField",
         "gm_ObjectsAvailble"
       ],
-      "src": "command.c:13477",
+      "src": "command.c:12485",
       "doc": "The owner extends the building to its final level. Half of the damage is repaired on the way."
     },
     {
@@ -125,7 +125,7 @@
         "gv_UpgradeField",
         "gm_ObjectsAvailble"
       ],
-      "src": "command.c:13477",
+      "src": "command.c:12485",
       "doc": "The owner extends the building by one level. Half of the damage is repaired on the way."
     },
     {
@@ -136,13 +136,13 @@
         "ret = 1"
       ],
       "doc": "No further upgrade exists for this building. Reports 'cm_ExSetGebUpgrade(): already highest level'.",
-      "src": "command.c:13474"
+      "src": "command.c:12482"
     }
   ],
   "notes": [
-    "gv_UpgradeField runs only when the type's class byte is 0x1d (command.c:13477).",
-    "On success the result record gets status 2, byte 1 cleared and result 0 (command.c:13479). cm_ExecCommand already presets these values before every dispatch, and handlers such as cm_ExJoinLeaveElection write 1 on success, so a caller polling the status sees an upgrade as not accepted. The server passes no result record, so this only matters for a caller with one.",
-    "Before the lookup, on every path, the server writes gm_NextEntityId into command field +0x14 (command.c:13459). The client handler copies it into its own gm_NextEntityId when online.",
+    "gv_UpgradeField runs only when the type's class byte is 0x1d (command.c:12491).",
+    "On success the result record gets status 2, byte 1 cleared and result 0 (command.c:12498). cm_ExecCommand already presets these values before every dispatch, and handlers such as cm_ExJoinLeaveElection write 1 on success, so a caller polling the status sees an upgrade as not accepted. The server passes no result record, so this only matters for a caller with one.",
+    "Before the lookup, on every path, the server writes gm_NextEntityId into command field +0x14 (command.c:12466). The client handler copies it into its own gm_NextEntityId when online.",
     "The condition byte is read through a 16 bit pointer at index 0x2e, byte offset 0x5c.",
     "Client handler: cm_ExGebUpgrade.c (GOLDTL 0x004cb7f0), not a candidate of this slice."
   ]

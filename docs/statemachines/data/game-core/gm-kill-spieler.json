@@ -208,7 +208,7 @@
     }
   ],
   "notes": [
-    "Server body: spiel.c:6868..4011. Client body: spiel.c:6942..4144. GOLD compiles the server shaped body and has no row in functions.tsv.",
+    "Server body: spiel.c:6868..6926. Client body: spiel.c:6942..7050. GOLD compiles the server shaped body and has no row in functions.tsv.",
     "The 'permanently' and 'holding data' messages are formatted into a local buffer and never output."
   ]
 }
