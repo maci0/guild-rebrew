@@ -97030,13 +97030,14 @@ updated_by = "test"
 size = 60
 status = "RELOC"
 source = "naked"
-updated_by = "test"
-updated_at = "2026-12-08T20:15:22+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_InitSurfaceCache"
 symbol = "_d3_InitSurfaceCache"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLD.0x0045f600".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -97153,13 +97154,14 @@ kind = "FUNCTION"
 ["GOLD.0x0045f640"]
 size = 124
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-10T11:05:04+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ShutdownSurfaceCache"
 symbol = "_d3_ShutdownSurfaceCache"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLD.0x0045f640".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -97258,13 +97260,14 @@ updated_by = "test"
 ["GOLD.0x0045f6c0"]
 size = 185
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T23:48:02+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_StoreSurfaceCacheSlot"
 symbol = "_d3_StoreSurfaceCacheSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLD.0x0045f6c0".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -97374,13 +97377,14 @@ kind = "FUNCTION"
 ["GOLD.0x0045f780"]
 size = 193
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T22:19:44+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_EvictOrCacheSurface"
 symbol = "_d3_EvictOrCacheSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLD.0x0045f780".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -97485,13 +97489,14 @@ updated_by = "test"
 ["GOLD.0x0045f850"]
 size = 108
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T07:02:06+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AllocTextureSurface"
 symbol = "_d3_AllocTextureSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLD.0x0045f850".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -97590,13 +97595,14 @@ updated_by = "test"
 ["GOLD.0x0045f8c0"]
 size = 173
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:25:15+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AcquireCachedSurface"
 symbol = "_d3_AcquireCachedSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLD.0x0045f8c0".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -97701,13 +97707,14 @@ updated_by = "test"
 ["GOLD.0x0045f970"]
 size = 99
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:18:18+00:00"
-file = "src/Develop/Units/d3/d3_FindTextureByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_FindTextureByName"
 symbol = "_d3_FindTextureByName"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindTextureByName.c"
 
 ["GOLD.0x0045f970".verification]
 source_hash = "67247ed5a9b2ae0cb776d3d1555ec9863268781447861a42ab974ee00a60ab22"
@@ -97800,12 +97807,13 @@ kind = "FUNCTION"
 size = 135
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ResolveTexturePath.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_ResolveTexturePath"
 kind = "FUNCTION"
 name = "d3_ResolveTexturePath"
 similarity = 95.74468
+moved_from = "src/Develop/Units/d3/d3_ResolveTexturePath.c"
 
 ["GOLD.0x0045f9e0".verification]
 source_hash = "ccb67e0a70a1b64f53f06ac271be04184b4e22d8cecbf043664c52604e76ebf1"
@@ -97832,13 +97840,14 @@ measured_at = "2026-12-12T00:56:28+00:00"
 ["GOLD.0x0045fa70"]
 size = 175
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T09:07:14+00:00"
-file = "src/Develop/Units/d3/d3_InitTextureStorage.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_InitTextureStorage"
 name = "d3_InitTextureStorage"
 kind = "FUNCTION"
 similarity = 92.0
+moved_from = "src/Develop/Units/d3/d3_InitTextureStorage.c"
 
 ["GOLD.0x0045fa70".verification]
 source_hash = "8cd56c03a28e7cbea9b883f1517ad2904013d1f4c3ce1f1ed50c7ec38e3ce161"
@@ -97884,12 +97893,13 @@ updated_by = "test"
 size = 25
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_SetTextureDir.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_SetTextureDir"
 kind = "FUNCTION"
 name = "d3_SetTextureDir"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetTextureDir.c"
 
 ["GOLD.0x0045fb20".verification]
 source_hash = "913b808a742ea2c4245bee771d2b41d8f2f609ce4885c1ebd8700e2a684a487f"
@@ -97916,13 +97926,14 @@ measured_at = "2026-12-19T09:14:07+00:00"
 ["GOLD.0x0045fb40"]
 size = 110
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T11:53:03+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseSceneResourceData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReleaseSceneResourceData"
 symbol = "_d3_ReleaseSceneResourceData"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResourceData.c"
 
 ["GOLD.0x0045fb40".verification]
 source_hash = "6d5d7d770057a33c938d2b917c167e74c339bb93b1385783c477b1b9ce6ab54d"
@@ -98040,13 +98051,13 @@ size = 318
 status = "RELOC"
 note = "Goal83 canonical native resource destructor contract is void(SCENE_RESOURCE*); native318-byte body remains unimplemented. Definition is an argument-aware void placeholder, not matched C. Inferred resource type/fields have stride0x80; no storage owner established. .scratch/goal83-resource-thunk/REPORT.md and Goal73 native evidence."
 updated_by = "rehome"
-updated_at = "2026-12-24T18:27:37+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseTexture.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReleaseTexture"
 symbol = "_d3_ReleaseTexture"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResourceRef.c"
+moved_from = "src/Develop/Units/d3/d3_ReleaseTexture.c"
 
 ["GOLD.0x0045fbb0".verification]
 source_hash = "96977c3939d352cf132dce199bb7e27ffe188a4099c4de0504edef520f2c5456"
@@ -98145,13 +98156,14 @@ updated_by = "test"
 ["GOLD.0x0045fcf0"]
 size = 196
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T15:36:30+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReleaseAllRenderTextures"
 symbol = "_d3_ReleaseAllRenderTextures"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c"
 
 ["GOLD.0x0045fcf0".verification]
 source_hash = "355dc693eac5f3f0839250bda33b65082970bbd7e4fb0b6f8978c77e05037e21"
@@ -98250,13 +98262,14 @@ updated_by = "test"
 ["GOLD.0x0045fdc0"]
 size = 64
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:30:51+00:00"
-file = "src/Develop/Units/d3/d3_LerpRangeInt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LerpRangeInt"
 symbol = "_d3_LerpRangeInt"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LerpRangeInt.c"
 
 ["GOLD.0x0045fdc0".verification]
 source_hash = "9045c4ae589f1004f2eb1e3cd91dc356e4ce13baccb156b453fb2177a72fcf91"
@@ -98348,13 +98361,14 @@ kind = "FUNCTION"
 ["GOLD.0x0045fe00"]
 size = 342
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T03:03:51+00:00"
-file = "src/Develop/Units/d3/d3_LerpRangeInt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AddPaletteColor"
 symbol = "_d3_AddPaletteColor"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LerpRangeInt.c"
 
 ["GOLD.0x0045fe00".verification]
 source_hash = "9045c4ae589f1004f2eb1e3cd91dc356e4ce13baccb156b453fb2177a72fcf91"
@@ -98459,13 +98473,14 @@ updated_by = "test"
 ["GOLD.0x0045ff60"]
 size = 436
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:00:32+00:00"
-file = "src/Develop/Units/d3/d3_LerpRangeInt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AllocateTexturePalette"
 symbol = "_d3_AllocateTexturePalette"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LerpRangeInt.c"
 
 ["GOLD.0x0045ff60".verification]
 source_hash = "9045c4ae589f1004f2eb1e3cd91dc356e4ce13baccb156b453fb2177a72fcf91"
@@ -98564,12 +98579,13 @@ updated_by = "test"
 size = 125
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_AllocTextureSlot.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_AllocTextureSlot"
 kind = "FUNCTION"
 name = "d3_AllocTextureSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AllocTextureSlot.c"
 
 ["GOLD.0x00460120".verification]
 source_hash = "2e1acfc4480afde4b1a1a39c138152f8fd3502daabeca061882d8b3fb472c491"
@@ -98596,13 +98612,14 @@ measured_at = "2026-12-12T00:56:28+00:00"
 ["GOLD.0x004601a0"]
 size = 103
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T23:57:23+00:00"
-file = "src/Develop/Units/d3/d3_AddRefTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AddRefTexture"
 symbol = "_d3_AddRefTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AddRefTexture.c"
 
 ["GOLD.0x004601a0".verification]
 source_hash = "beb465743376ac60481435b499a3bd447d4a0d8d30351d1f5af85f273393f155"
@@ -98707,13 +98724,14 @@ kind = "FUNCTION"
 size = 338
 status = "RELOC"
 note = "Native resource helper is void(char* name,SCENE_RESOURCE* resource); incoming argument2 is the resource. Canonical header and sole worker caller corrected. Definition remains1-byte void placeholder with blocker; no body/semantic match claim. .scratch/goal83-finalizer-integration/REPORT.md"
-updated_by = "test"
-updated_at = "2026-12-16T08:58:28+00:00"
-file = "src/Develop/Units/d3/d3_AddRefTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadTexturePaletteBmp"
 symbol = "_d3_LoadTexturePaletteBmp"
 kind = "FUNCTION"
 similarity = 98.305084
+moved_from = "src/Develop/Units/d3/d3_AddRefTexture.c"
 
 ["GOLD.0x00460210".verification]
 source_hash = "23a76a17ec842566248b274272c26fa2f04763c66fdd36428cadea8003fbe5ba"
@@ -98812,13 +98830,14 @@ updated_by = "test"
 ["GOLD.0x00460370"]
 size = 563
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-12T16:02:20+00:00"
-file = "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadAnimatedTextureFrames"
 symbol = "_d3_LoadAnimatedTextureFrames"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c"
 
 ["GOLD.0x00460370".verification]
 source_hash = "30c572b79c15befb9c499372676aa1d208efc56030e732e880e3de85f5a0ec59"
@@ -98919,13 +98938,13 @@ size = 1246
 status = "RELOC"
 note = "Goal73 native resource lookup/cache role, with Gold differences; Goal83 canonical four arguments: name pointer, full four-byte style, low-byte flags/control; SCENE_RESOURCE* or NULL result. Actual native1246-byte body remains unimplemented; registered source/symbol is an argument-aware NULL placeholder. Original identifier, TU and selected provider unknown. .scratch/goal73/terrain-services/ and .scratch/goal83-resource-thunk/REPORT.md."
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:09+00:00"
-file = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadOrReuseTexture"
 symbol = "_d3_LoadOrReuseTexture"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_LoadTexture.c"
+moved_from = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
 
 ["GOLD.0x004605b0".verification]
 source_hash = "048c7ffe309dca11853b95b7908716ccc8f089b366118e63614081eb26d70541"
@@ -99031,12 +99050,13 @@ updated_by = "test"
 size = 83
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_EncodeTextureFlags"
 name = "d3_EncodeTextureFlags"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
 
 ["GOLD.0x00460a90".verification]
 source_hash = "e689b62d8f4154a92c7db4224d81d8b7cb79d4f79126ba323cce02480d222492"
@@ -99064,13 +99084,13 @@ measured_at = "2026-12-22T19:58:16+00:00"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:51:19+00:00"
-file = "src/Develop/Units/d3/d3_FindTextureVariant.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_FindTextureVariant"
 symbol = "_d3_FindTextureVariant"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
+moved_from = "src/Develop/Units/d3/d3_FindTextureVariant.c"
 
 ["GOLD.0x00460af0".verification]
 source_hash = "e689b62d8f4154a92c7db4224d81d8b7cb79d4f79126ba323cce02480d222492"
@@ -99169,13 +99189,14 @@ updated_by = "test"
 ["GOLD.0x00460b80"]
 size = 281
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T05:56:07+00:00"
-file = "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_UpdateAnimatedTextures"
 symbol = "_d3_UpdateAnimatedTextures"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c"
 
 ["GOLD.0x00460b80".verification]
 source_hash = "6746a1f2a7bc4dd73e010788480cdec1a95ead476c7b01a31feb4a73871f66fa"
@@ -99274,13 +99295,14 @@ updated_by = "test"
 ["GOLD.0x00460ca0"]
 size = 291
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:31:59+00:00"
-file = "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_UpdateTextureScrollOffsets"
 symbol = "_d3_UpdateTextureScrollOffsets"
 kind = "FUNCTION"
 similarity = 80.28169
+moved_from = "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c"
 
 ["GOLD.0x00460ca0".verification]
 source_hash = "2eb3ba833f9c0fdf6d42b986cae7399cf9573bb4c0bc191d140112ce5ca2f359"
@@ -99373,12 +99395,13 @@ kind = "FUNCTION"
 size = 110
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-05T17:23:40+00:00"
-file = "src/Develop/Units/d3/d3_PropagateTextureAliasState.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_PropagateTextureAliasState"
 symbol = "_d3_PropagateTextureAliasState"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PropagateTextureAliasState.c"
 
 ["GOLD.0x00460dd0".verification]
 source_hash = "6c0e8c3a09efc187ca9d323e77600cc518fc077b30b3e719d1b6f7821e710279"
@@ -99477,13 +99500,14 @@ updated_by = "test"
 size = 563
 status = "RELOC"
 note = "Complete C resource worker549/native563, SIZE_MISMATCH. Corrected callee contract fcn_00460210(name,resource), both pointer values; full int selector preserved through recursion. Fifteen bounded variants did not improve it. Missing native compare/mask/branch shapes remain; moved relocations are not native operand proof. .scratch/goal83-gold-finalizers/matching-followup/worker-round.md"
-updated_by = "test"
-updated_at = "2026-12-23T17:08:52+00:00"
-file = "src/Develop/Units/d3/d3_LoadTextureSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadTextureSurface"
 symbol = "_d3_LoadTextureSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTextureSurface.c"
 
 ["GOLD.0x00460e40".verification]
 source_hash = "6b88880378bc4bf9a86c597c6a2815cdb29811ab0473f6690b4f197045d0cba8"
@@ -99589,12 +99613,13 @@ size = 166
 status = "RELOC"
 note = "Complete C finalizer RELOC166, all166 applied bytes and6 COFF operand slots match native. Full int selector and cdecl void three-int callback;0x80 resource stride. Native ret0x461125 excludes10 following alignment NOPs. Three named Gold data views add no C storage or owner. .scratch/goal83-finalizer-globals/native-proof.json"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ReloadAllTextures.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReloadAllTextures"
 symbol = "_d3_ReloadAllTextures"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReloadAllTextures.c"
 
 ["GOLD.0x00461080".verification]
 source_hash = "1702c7618fb2454710de2e1fb5ca7579f558172efb159b7999a040515657cdb2"
@@ -99693,12 +99718,13 @@ kind = "FUNCTION"
 size = 101
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T14:56:39+00:00"
-file = "src/Develop/Units/d3/d3_ReloadTextureSurfaces.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReloadTextureSurfaces"
 symbol = "_d3_ReloadTextureSurfaces"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReloadTextureSurfaces.c"
 
 ["GOLD.0x00461130".verification]
 source_hash = "71076191220a7b8b9976532a57cf9c626dca3f91c6eb74719ba6061fdbe5373a"
@@ -99790,13 +99816,14 @@ kind = "FUNCTION"
 ["GOLD.0x004611a0"]
 size = 127
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T19:39:32+00:00"
-file = "src/Develop/Units/d3/d3_SetTextureColorKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_SetTextureColorKey"
 symbol = "_d3_SetTextureColorKey"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetTextureColorKey.c"
 
 ["GOLD.0x004611a0".verification]
 source_hash = "c3073591c8791eed1419de5a366cc01ad53949134bb7397b1d474d1c718fd435"
@@ -99896,13 +99923,14 @@ updated_by = "test"
 size = 377
 status = "RELOC"
 blocker = "The body falls short of the native texture setup; graded similarity 85%, the candidate matches fewer than 3/5 of the bytes in place."
-updated_by = "test"
-updated_at = "2026-12-24T11:46:28+00:00"
-file = "src/Develop/Units/d3/d3_CreateSceneTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CreateSceneTexture"
 symbol = "_d3_CreateSceneTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateSceneTexture.c"
 
 ["GOLD.0x00461220".verification]
 source_hash = "3fada51007a327f61f617f78473431dd2d6fe87c2de3acb5f7c38ec653ee18cb"
@@ -100018,13 +100046,14 @@ updated_by = "test"
 ["GOLD.0x004613a0"]
 size = 258
 status = "SIZE_MISMATCH"
-updated_by = "verify"
-updated_at = "2026-12-02T18:50:28+00:00"
-file = "src/Develop/Units/d3/d3_CreateHardwareTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CreateHardwareTexture"
 symbol = "_d3_CreateHardwareTexture"
 kind = "FUNCTION"
 similarity = 79.187817
+moved_from = "src/Develop/Units/d3/d3_CreateHardwareTexture.c"
 
 ["GOLD.0x004613a0".verification]
 source_hash = "fb89d483722df3e76e93793041bce0f2a67212ab82c22e44d1185b44d4711714"
@@ -100117,13 +100146,14 @@ kind = "FUNCTION"
 ["GOLD.0x004614b0"]
 size = 43
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T13:21:10+00:00"
-file = "src/Develop/Units/d3/d3_EnsureTextureSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_EnsureTextureSurface"
 symbol = "_d3_EnsureTextureSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EnsureTextureSurface.c"
 
 ["GOLD.0x004614b0".verification]
 source_hash = "4efe1bbbac74a59b186cfff3394994e39f6e681a0adb60fd3fd80fbce292d95a"
@@ -100221,13 +100251,14 @@ updated_by = "test"
 ["GOLD.0x004614e0"]
 size = 278
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T15:37:19+00:00"
-file = "src/Develop/Units/d3/d3_CloneTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CloneTexture"
 symbol = "_d3_CloneTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CloneTexture.c"
 
 ["GOLD.0x004614e0".verification]
 source_hash = "e16f6780a272f873ac4616f0f99d26463cbb47eec67082c2bf6eead7e4941cac"
@@ -100338,13 +100369,14 @@ updated_by = "test"
 ["GOLD.0x00461600"]
 size = 140
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:21:14+00:00"
-file = "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_DetachAndReleaseTexture"
 symbol = "_d3_DetachAndReleaseTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c"
 
 ["GOLD.0x00461600".verification]
 source_hash = "20afb18cc5f41d25d4ed4e0a542c8ef853525d3cd0c71b519aa4f831f28a9f40"
@@ -100438,14 +100470,14 @@ kind = "FUNCTION"
 size = 47
 status = "RELOC"
 source = "naked"
-updated_by = "test"
-updated_at = "2026-12-19T03:27:37+00:00"
-file = "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CloneTextureWithColorKey"
 symbol = "_d3_CloneTextureWithColorKey"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/GOLD.fcn_00461690.c"
+moved_from = "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c"
 
 ["GOLD.0x00461690".verification]
 source_hash = "6f9d8b31450ae19c0be48f5f9b642546a6410a4f3b8134f09d3feccb208f7709"
@@ -411524,13 +411556,14 @@ updated_by = "test"
 ["GOLDDE.0x0045f610"]
 size = 60
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_InitSurfaceCache"
 kind = "FUNCTION"
 symbol = "_d3_InitSurfaceCache"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLDDE.0x0045f610".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -411557,13 +411590,14 @@ measured_at = "2026-12-24T10:35:52+00:00"
 ["GOLDDE.0x0045f650"]
 size = 124
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ShutdownSurfaceCache"
 kind = "FUNCTION"
 symbol = "_d3_ShutdownSurfaceCache"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLDDE.0x0045f650".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -411590,13 +411624,14 @@ measured_at = "2026-12-24T10:35:52+00:00"
 ["GOLDDE.0x0045f6d0"]
 size = 185
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_StoreSurfaceCacheSlot"
 kind = "FUNCTION"
 symbol = "_d3_StoreSurfaceCacheSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLDDE.0x0045f6d0".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -411623,13 +411658,14 @@ measured_at = "2026-12-24T10:35:52+00:00"
 ["GOLDDE.0x0045f790"]
 size = 193
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T22:19:55+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_EvictOrCacheSurface"
 kind = "FUNCTION"
 symbol = "_d3_EvictOrCacheSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLDDE.0x0045f790".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -411662,13 +411698,14 @@ updated_by = "test"
 ["GOLDDE.0x0045f860"]
 size = 108
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AllocTextureSurface"
 kind = "FUNCTION"
 symbol = "_d3_AllocTextureSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLDDE.0x0045f860".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -411695,13 +411732,14 @@ measured_at = "2026-12-24T10:35:52+00:00"
 ["GOLDDE.0x0045f8d0"]
 size = 173
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:16:35+00:00"
-file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AcquireCachedSurface"
 kind = "FUNCTION"
 symbol = "_d3_AcquireCachedSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 
 ["GOLDDE.0x0045f8d0".verification]
 source_hash = "a1888b8c1a8d8250aff55fc847a17a9ce56381f64ea5a29b63915fa47de2b61e"
@@ -411734,13 +411772,14 @@ updated_by = "test"
 ["GOLDDE.0x0045f980"]
 size = 99
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_FindTextureByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_FindTextureByName"
 kind = "FUNCTION"
 symbol = "_d3_FindTextureByName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindTextureByName.c"
 
 ["GOLDDE.0x0045f980".verification]
 source_hash = "f16d21a773edcb5f5a238d00161ec6bb32a1657ad45e41701a393165497aa7ed"
@@ -411767,13 +411806,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0045f9f0"]
 size = 135
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ResolveTexturePath.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ResolveTexturePath"
 kind = "FUNCTION"
 symbol = "_d3_ResolveTexturePath"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResolveTexturePath.c"
 
 ["GOLDDE.0x0045f9f0".verification]
 source_hash = "59519fd9d66560b92b99e0b7d2143a23521aa3ee3f8172a80a3f4fd49c4c63d4"
@@ -411800,13 +411840,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0045fa80"]
 size = 175
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_InitTextureStorage.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_InitTextureStorage"
 kind = "FUNCTION"
 symbol = "_d3_InitTextureStorage"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitTextureStorage.c"
 
 ["GOLDDE.0x0045fa80".verification]
 source_hash = "74145e8127a7c95f72ab7c356fb579f1d3ba0d7a1b52f17edffc4b8bf06c06e5"
@@ -411833,13 +411874,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0045fb30"]
 size = 25
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_SetTextureDir.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_SetTextureDir"
 kind = "FUNCTION"
 symbol = "_d3_SetTextureDir"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetTextureDir.c"
 
 ["GOLDDE.0x0045fb30".verification]
 source_hash = "8331056fde46eb354e8b82bcf10d2b35426007995a8ecdc61f40562f29e9441c"
@@ -411866,13 +411908,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0045fb50"]
 size = 110
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseSceneResourceData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReleaseSceneResourceData"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseSceneResourceData"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResourceData.c"
 
 ["GOLDDE.0x0045fb50".verification]
 source_hash = "6d5d7d770057a33c938d2b917c167e74c339bb93b1385783c477b1b9ce6ab54d"
@@ -411900,13 +411943,13 @@ measured_at = "2026-12-22T22:05:58+00:00"
 size = 318
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:27:37+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseTexture.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReleaseTexture"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseTexture"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResourceRef.c"
+moved_from = "src/Develop/Units/d3/d3_ReleaseTexture.c"
 
 ["GOLDDE.0x0045fbc0".verification]
 source_hash = "96977c3939d352cf132dce199bb7e27ffe188a4099c4de0504edef520f2c5456"
@@ -411933,13 +411976,14 @@ measured_at = "2026-12-22T17:23:45+00:00"
 ["GOLDDE.0x0045fd00"]
 size = 196
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReleaseAllRenderTextures"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseAllRenderTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c"
 
 ["GOLDDE.0x0045fd00".verification]
 source_hash = "355dc693eac5f3f0839250bda33b65082970bbd7e4fb0b6f8978c77e05037e21"
@@ -411966,13 +412010,14 @@ measured_at = "2026-12-22T22:07:18+00:00"
 ["GOLDDE.0x0045fdd0"]
 size = 64
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_LerpRangeInt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LerpRangeInt"
 kind = "FUNCTION"
 symbol = "_d3_LerpRangeInt"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LerpRangeInt.c"
 
 ["GOLDDE.0x0045fdd0".verification]
 source_hash = "9045c4ae589f1004f2eb1e3cd91dc356e4ce13baccb156b453fb2177a72fcf91"
@@ -411999,13 +412044,14 @@ measured_at = "2026-12-24T10:00:36+00:00"
 ["GOLDDE.0x0045fe10"]
 size = 342
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T03:06:50+00:00"
-file = "src/Develop/Units/d3/d3_LerpRangeInt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AddPaletteColor"
 kind = "FUNCTION"
 symbol = "_d3_AddPaletteColor"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LerpRangeInt.c"
 
 ["GOLDDE.0x0045fe10".verification]
 source_hash = "9045c4ae589f1004f2eb1e3cd91dc356e4ce13baccb156b453fb2177a72fcf91"
@@ -412044,13 +412090,14 @@ updated_by = "test"
 ["GOLDDE.0x0045ff70"]
 size = 436
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:00:36+00:00"
-file = "src/Develop/Units/d3/d3_LerpRangeInt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AllocateTexturePalette"
 kind = "FUNCTION"
 symbol = "_d3_AllocateTexturePalette"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LerpRangeInt.c"
 
 ["GOLDDE.0x0045ff70".verification]
 source_hash = "9045c4ae589f1004f2eb1e3cd91dc356e4ce13baccb156b453fb2177a72fcf91"
@@ -412082,13 +412129,14 @@ updated_by = "test"
 ["GOLDDE.0x00460130"]
 size = 125
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_AllocTextureSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AllocTextureSlot"
 kind = "FUNCTION"
 symbol = "_d3_AllocTextureSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AllocTextureSlot.c"
 
 ["GOLDDE.0x00460130".verification]
 source_hash = "fc9c2ff9c2c481dca57cbf36493c5bf26287e91f71e81cba0a9285e0386917e0"
@@ -412115,13 +412163,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004601b0"]
 size = 103
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_AddRefTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AddRefTexture"
 kind = "FUNCTION"
 symbol = "_d3_AddRefTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AddRefTexture.c"
 
 ["GOLDDE.0x004601b0".verification]
 source_hash = "b16b1ee024811be5b872aef0c68d98a324500ae0e7a649cc920c0c3a91585654"
@@ -412148,13 +412197,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00460220"]
 size = 338
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_AddRefTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadTexturePaletteBmp"
 kind = "FUNCTION"
 symbol = "_d3_LoadTexturePaletteBmp"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AddRefTexture.c"
 
 ["GOLDDE.0x00460220".verification]
 source_hash = "b16b1ee024811be5b872aef0c68d98a324500ae0e7a649cc920c0c3a91585654"
@@ -412181,13 +412231,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00460380"]
 size = 563
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadAnimatedTextureFrames"
 kind = "FUNCTION"
 symbol = "_d3_LoadAnimatedTextureFrames"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c"
 
 ["GOLDDE.0x00460380".verification]
 source_hash = "30c572b79c15befb9c499372676aa1d208efc56030e732e880e3de85f5a0ec59"
@@ -412215,13 +412266,13 @@ measured_at = "2026-12-22T17:23:57+00:00"
 size = 1246
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:09+00:00"
-file = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadOrReuseTexture"
 kind = "FUNCTION"
 symbol = "_d3_LoadOrReuseTexture"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_LoadTexture.c"
+moved_from = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
 
 ["GOLDDE.0x004605c0".verification]
 source_hash = "048c7ffe309dca11853b95b7908716ccc8f089b366118e63614081eb26d70541"
@@ -412260,13 +412311,14 @@ updated_by = "test"
 ["GOLDDE.0x00460aa0"]
 size = 83
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_EncodeTextureFlags"
 kind = "FUNCTION"
 symbol = "_d3_EncodeTextureFlags"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
 
 ["GOLDDE.0x00460aa0".verification]
 source_hash = "e689b62d8f4154a92c7db4224d81d8b7cb79d4f79126ba323cce02480d222492"
@@ -412294,13 +412346,13 @@ measured_at = "2026-12-22T19:58:36+00:00"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:51:19+00:00"
-file = "src/Develop/Units/d3/d3_FindTextureVariant.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_FindTextureVariant"
 kind = "FUNCTION"
 symbol = "_d3_FindTextureVariant"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
+moved_from = "src/Develop/Units/d3/d3_FindTextureVariant.c"
 
 ["GOLDDE.0x00460b00".verification]
 source_hash = "e689b62d8f4154a92c7db4224d81d8b7cb79d4f79126ba323cce02480d222492"
@@ -412327,13 +412379,14 @@ measured_at = "2026-12-22T19:58:36+00:00"
 ["GOLDDE.0x00460b90"]
 size = 281
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_UpdateAnimatedTextures"
 kind = "FUNCTION"
 symbol = "_d3_UpdateAnimatedTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c"
 
 ["GOLDDE.0x00460b90".verification]
 source_hash = "6746a1f2a7bc4dd73e010788480cdec1a95ead476c7b01a31feb4a73871f66fa"
@@ -412360,13 +412413,14 @@ measured_at = "2026-12-22T15:49:01+00:00"
 ["GOLDDE.0x00460cb0"]
 size = 291
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_UpdateTextureScrollOffsets"
 kind = "FUNCTION"
 symbol = "_d3_UpdateTextureScrollOffsets"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c"
 
 ["GOLDDE.0x00460cb0".verification]
 source_hash = "e2810ed8e08626eee034294b5d8f8b27e6303ac85fc24116d1aaa12735036e0c"
@@ -412393,13 +412447,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00460de0"]
 size = 110
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_PropagateTextureAliasState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_PropagateTextureAliasState"
 kind = "FUNCTION"
 symbol = "_d3_PropagateTextureAliasState"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PropagateTextureAliasState.c"
 
 ["GOLDDE.0x00460de0".verification]
 source_hash = "e05dd6d5da4a3b600382fe9821634ea1723c5d370c61c007a1d034e1091b7570"
@@ -412426,13 +412481,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00460e50"]
 size = 563
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T17:09:12+00:00"
-file = "src/Develop/Units/d3/d3_LoadTextureSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadTextureSurface"
 kind = "FUNCTION"
 symbol = "_d3_LoadTextureSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTextureSurface.c"
 
 ["GOLDDE.0x00460e50".verification]
 source_hash = "6b88880378bc4bf9a86c597c6a2815cdb29811ab0473f6690b4f197045d0cba8"
@@ -412471,13 +412527,14 @@ updated_by = "test"
 ["GOLDDE.0x00461090"]
 size = 166
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ReloadAllTextures.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReloadAllTextures"
 kind = "FUNCTION"
 symbol = "_d3_ReloadAllTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReloadAllTextures.c"
 
 ["GOLDDE.0x00461090".verification]
 source_hash = "1702c7618fb2454710de2e1fb5ca7579f558172efb159b7999a040515657cdb2"
@@ -412504,13 +412561,14 @@ measured_at = "2026-12-22T23:57:46+00:00"
 ["GOLDDE.0x00461140"]
 size = 101
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ReloadTextureSurfaces.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReloadTextureSurfaces"
 kind = "FUNCTION"
 symbol = "_d3_ReloadTextureSurfaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReloadTextureSurfaces.c"
 
 ["GOLDDE.0x00461140".verification]
 source_hash = "5d2bf94eb10098b0440bb648bd7015e8bdf1dd26e561266fdd797cb28cbb4e1c"
@@ -412537,13 +412595,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004611b0"]
 size = 127
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_SetTextureColorKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_SetTextureColorKey"
 kind = "FUNCTION"
 symbol = "_d3_SetTextureColorKey"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetTextureColorKey.c"
 
 ["GOLDDE.0x004611b0".verification]
 source_hash = "c3073591c8791eed1419de5a366cc01ad53949134bb7397b1d474d1c718fd435"
@@ -412571,13 +412630,14 @@ measured_at = "2026-12-24T10:36:51+00:00"
 size = 377
 status = "RELOC"
 blocker = "The body falls short of the native texture setup; graded similarity 85%, the candidate matches fewer than 3/5 of the bytes in place."
-updated_by = "test"
-updated_at = "2026-12-24T11:46:32+00:00"
-file = "src/Develop/Units/d3/d3_CreateSceneTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CreateSceneTexture"
 kind = "FUNCTION"
 symbol = "_d3_CreateSceneTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateSceneTexture.c"
 
 ["GOLDDE.0x00461230".verification]
 source_hash = "3fada51007a327f61f617f78473431dd2d6fe87c2de3acb5f7c38ec653ee18cb"
@@ -412627,13 +412687,14 @@ updated_by = "test"
 ["GOLDDE.0x004613b0"]
 size = 258
 status = "SIZE_MISMATCH"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_CreateHardwareTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CreateHardwareTexture"
 kind = "FUNCTION"
 symbol = "_d3_CreateHardwareTexture"
 similarity = 79.187817
+moved_from = "src/Develop/Units/d3/d3_CreateHardwareTexture.c"
 
 ["GOLDDE.0x004613b0".verification]
 source_hash = "fb89d483722df3e76e93793041bce0f2a67212ab82c22e44d1185b44d4711714"
@@ -412660,13 +412721,14 @@ measured_at = "2026-12-24T10:34:10+00:00"
 ["GOLDDE.0x004614c0"]
 size = 43
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_EnsureTextureSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_EnsureTextureSurface"
 kind = "FUNCTION"
 symbol = "_d3_EnsureTextureSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EnsureTextureSurface.c"
 
 ["GOLDDE.0x004614c0".verification]
 source_hash = "82f89154c957a983c76a41f00185fd915c34438a4c8165757d0d5e683de82bad"
@@ -412693,13 +412755,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004614f0"]
 size = 278
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_CloneTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CloneTexture"
 kind = "FUNCTION"
 symbol = "_d3_CloneTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CloneTexture.c"
 
 ["GOLDDE.0x004614f0".verification]
 source_hash = "80d55fcb8a81f00d8dc3f9ca1664688a3b34868bea2fad84d5c6a11429db5b31"
@@ -412726,13 +412789,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00461610"]
 size = 140
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_DetachAndReleaseTexture"
 kind = "FUNCTION"
 symbol = "_d3_DetachAndReleaseTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c"
 
 ["GOLDDE.0x00461610".verification]
 source_hash = "da6a620a46cb15aff5d6fee4b0cefe10daadba89c66d51abbf2ad800e9e6f990"
@@ -412759,13 +412823,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004616a0"]
 size = 47
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CloneTextureWithColorKey"
 kind = "FUNCTION"
 symbol = "_d3_CloneTextureWithColorKey"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c"
 
 ["GOLDDE.0x004616a0".verification]
 source_hash = "400e908e429606c8c7bcdc0470675cf2148af9ad41bcc71e27ee7e6ba4698ea3"
@@ -570873,13 +570938,14 @@ updated_by = "test"
 ["GOLDDETL.0x00450e60"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_CreateTextureSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CreateTextureSurface"
 kind = "FUNCTION"
 symbol = "_d3_CreateTextureSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateTextureSurface.c"
 
 ["GOLDDETL.0x00450e60".verification]
 source_hash = "1badea022c53e32d09cc4f621c959d98f2cb1e6cfc4fd3f7e222cc9f1f771316"
@@ -570906,13 +570972,14 @@ measured_at = "2026-12-19T07:54:11+00:00"
 ["GOLDDETL.0x00450ea0"]
 size = 96
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_FindTextureByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_FindTextureByName"
 kind = "FUNCTION"
 symbol = "_d3_FindTextureByName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindTextureByName.c"
 
 ["GOLDDETL.0x00450ea0".verification]
 source_hash = "67247ed5a9b2ae0cb776d3d1555ec9863268781447861a42ab974ee00a60ab22"
@@ -570939,13 +571006,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00450f00"]
 size = 135
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_ResolveTexturePath.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ResolveTexturePath"
 kind = "FUNCTION"
 symbol = "_d3_ResolveTexturePath"
 similarity = 95.74468
+moved_from = "src/Develop/Units/d3/d3_ResolveTexturePath.c"
 
 ["GOLDDETL.0x00450f00".verification]
 source_hash = "ccb67e0a70a1b64f53f06ac271be04184b4e22d8cecbf043664c52604e76ebf1"
@@ -570973,12 +571041,13 @@ measured_at = "2026-12-12T00:57:37+00:00"
 size = 114
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:50:22+00:00"
-file = "src/Develop/Units/d3/d3_InitTextures.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_InitTextures"
 kind = "FUNCTION"
 symbol = "_d3_InitTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitTextures.c"
 
 ["GOLDDETL.0x00450f90".verification]
 source_hash = "806fe36e4b0007acbe32417aa604043519715acfcd9cb5aa25f88914b743db2d"
@@ -571005,13 +571074,14 @@ measured_at = "2026-12-19T03:40:26+00:00"
 ["GOLDDETL.0x00451010"]
 size = 25
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_SetTextureRootPath.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_SetTextureRootPath"
 kind = "FUNCTION"
 symbol = "_d3_SetTextureRootPath"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetTextureRootPath.c"
 
 ["GOLDDETL.0x00451010".verification]
 source_hash = "37c3f6858c2880dabf94e980f9674d67ffdd52536f389a5f7be8b0a2ed82d159"
@@ -571038,13 +571108,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00451030"]
 size = 62
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:40:13+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseTextureInterface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReleaseTextureInterface"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseTextureInterface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseTextureInterface.c"
 
 ["GOLDDETL.0x00451030".verification]
 source_hash = "65b306c433a107ed8883a05456e4d96bdb7b552065d4648ceda2ad213dabfddb"
@@ -571083,13 +571154,14 @@ updated_by = "test"
 ["GOLDDETL.0x00451070"]
 size = 337
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReleaseTexture"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseTexture.c"
 
 ["GOLDDETL.0x00451070".verification]
 source_hash = "28fe598a3b38f016f937ec640ea898e7c849f99300c5667221cd1080eee0ca0c"
@@ -571117,12 +571189,13 @@ measured_at = "2026-12-12T00:57:37+00:00"
 size = 98
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:56+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReleaseAllRenderTextures"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseAllRenderTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c"
 
 ["GOLDDETL.0x004511d0".verification]
 source_hash = "355dc693eac5f3f0839250bda33b65082970bbd7e4fb0b6f8978c77e05037e21"
@@ -571149,13 +571222,14 @@ measured_at = "2026-12-22T22:07:32+00:00"
 ["GOLDDETL.0x00451240"]
 size = 128
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_AllocTextureSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AllocTextureSlot"
 kind = "FUNCTION"
 symbol = "_d3_AllocTextureSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AllocTextureSlot.c"
 
 ["GOLDDETL.0x00451240".verification]
 source_hash = "2e1acfc4480afde4b1a1a39c138152f8fd3502daabeca061882d8b3fb472c491"
@@ -571182,13 +571256,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x004512c0"]
 size = 101
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_AddRefTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_AddRefTexture"
 kind = "FUNCTION"
 symbol = "_d3_AddRefTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AddRefTexture.c"
 
 ["GOLDDETL.0x004512c0".verification]
 source_hash = "beb465743376ac60481435b499a3bd447d4a0d8d30351d1f5af85f273393f155"
@@ -571215,13 +571290,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00451330"]
 size = 560
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadAnimatedTextureFrames"
 kind = "FUNCTION"
 symbol = "_d3_LoadAnimatedTextureFrames"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c"
 
 ["GOLDDETL.0x00451330".verification]
 source_hash = "30c572b79c15befb9c499372676aa1d208efc56030e732e880e3de85f5a0ec59"
@@ -571249,13 +571325,14 @@ measured_at = "2026-12-22T17:24:12+00:00"
 size = 1276
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
-updated_by = "test"
-updated_at = "2026-12-22T22:16:41+00:00"
-file = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadOrReuseTexture"
 kind = "FUNCTION"
 symbol = "_d3_LoadOrReuseTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
 
 ["GOLDDETL.0x00451560".verification]
 source_hash = "6dbf74b31cce9aa9afbf0ffd02e46e5470b7dbfca4f2ff7212e911944aa9f9f1"
@@ -571294,13 +571371,14 @@ updated_by = "test"
 ["GOLDDETL.0x00451a60"]
 size = 82
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_PackTextureFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_PackTextureFlags"
 kind = "FUNCTION"
 symbol = "_d3_PackTextureFlags"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PackTextureFlags.c"
 
 ["GOLDDETL.0x00451a60".verification]
 source_hash = "4751c11a1e227d39080201faed624a7db2f9eb3e36b8002771406fc47063164a"
@@ -571327,13 +571405,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00451ac0"]
 size = 194
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_FindTextureVariant.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_FindTextureVariant"
 kind = "FUNCTION"
 symbol = "_d3_FindTextureVariant"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindTextureVariant.c"
 
 ["GOLDDETL.0x00451ac0".verification]
 source_hash = "860673e0933cfe5d305fc331cca7bf537ba6f95d085376a41dc22ab02998a3e4"
@@ -571360,13 +571439,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00451b90"]
 size = 260
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_UpdateAnimatedTextures"
 kind = "FUNCTION"
 symbol = "_d3_UpdateAnimatedTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c"
 
 ["GOLDDETL.0x00451b90".verification]
 source_hash = "6746a1f2a7bc4dd73e010788480cdec1a95ead476c7b01a31feb4a73871f66fa"
@@ -571393,13 +571473,14 @@ measured_at = "2026-12-22T15:49:15+00:00"
 ["GOLDDETL.0x00451ca0"]
 size = 291
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_UpdateTextureScrollOffsets"
 kind = "FUNCTION"
 symbol = "_d3_UpdateTextureScrollOffsets"
 similarity = 80.28169
+moved_from = "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c"
 
 ["GOLDDETL.0x00451ca0".verification]
 source_hash = "2eb3ba833f9c0fdf6d42b986cae7399cf9573bb4c0bc191d140112ce5ca2f359"
@@ -571426,13 +571507,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00451dd0"]
 size = 112
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_SyncClonedTextureHandles.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_SyncClonedTextureHandles"
 kind = "FUNCTION"
 symbol = "_d3_SyncClonedTextureHandles"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SyncClonedTextureHandles.c"
 
 ["GOLDDETL.0x00451dd0".verification]
 source_hash = "d2b6bfb8b96e9eca500d54060315302f4212234bf105e8056139b070d1b177cc"
@@ -571460,12 +571542,13 @@ measured_at = "2026-12-12T00:57:37+00:00"
 size = 264
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:33+00:00"
-file = "src/Develop/Units/d3/d3_LoadTextureSurfaceTl.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_LoadTextureSurfaceTl"
 kind = "FUNCTION"
 symbol = "_d3_LoadTextureSurfaceTl"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTextureSurfaceTl.c"
 
 ["GOLDDETL.0x00451e40".verification]
 source_hash = "14452893e200059bd1c07db6e7464e8421ec6652c6a4d93a61366d8a1149ae43"
@@ -571492,13 +571575,14 @@ measured_at = "2026-12-22T22:08:20+00:00"
 ["GOLDDETL.0x00451f50"]
 size = 156
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReloadSceneTextureSurfaces"
 kind = "FUNCTION"
 symbol = "_d3_ReloadSceneTextureSurfaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c"
 
 ["GOLDDETL.0x00451f50".verification]
 source_hash = "40e352fb1125be8567e08164ba0748cff0b2d2a3898bcf44644a85acfe7d61a8"
@@ -571525,13 +571609,14 @@ measured_at = "2026-12-22T23:58:00+00:00"
 ["GOLDDETL.0x00451ff0"]
 size = 65
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_ReloadTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_ReloadTexture"
 kind = "FUNCTION"
 symbol = "_d3_ReloadTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReloadTexture.c"
 
 ["GOLDDETL.0x00451ff0".verification]
 source_hash = "18cf74ac052977ed7fe5231e9827f2cc9e3ca110e02369f124e4905788f669ad"
@@ -571558,13 +571643,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00452040"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_SetTextureFormatAndReload.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_SetTextureFormatAndReload"
 kind = "FUNCTION"
 symbol = "_d3_SetTextureFormatAndReload"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetTextureFormatAndReload.c"
 
 ["GOLDDETL.0x00452040".verification]
 source_hash = "72950b8e665610020d484dbe69d06573d91f555930c3c6e48ee563e149103007"
@@ -571592,13 +571678,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 size = 257
 status = "RELOC"
 blocker = "NEAR 206/257 (2026-12-21 slice18); shares the GOLDTL definition, see GOLDTL 0x0045d0d0 blocker."
-updated_by = "test"
-updated_at = "2026-12-23T22:18:59+00:00"
-file = "src/Develop/Units/d3/d3_CreateTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CreateTexture"
 kind = "FUNCTION"
 symbol = "_d3_CreateTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateTexture.c"
 
 ["GOLDDETL.0x00452080".verification]
 source_hash = "3756340dfc0c5ad2739fe2508fae7f8a29df1b4546467ae8222071121840edd4"
@@ -571632,13 +571719,14 @@ updated_by = "test"
 size = 320
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_CloneTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CloneTexture"
 kind = "FUNCTION"
 symbol = "_d3_CloneTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CloneTexture.c"
 
 ["GOLDDETL.0x00452190".verification]
 source_hash = "e16f6780a272f873ac4616f0f99d26463cbb47eec67082c2bf6eead7e4941cac"
@@ -571665,13 +571753,14 @@ measured_at = "2026-12-17T15:37:38+00:00"
 ["GOLDDETL.0x004522d0"]
 size = 137
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_DetachAndReleaseTexture"
 kind = "FUNCTION"
 symbol = "_d3_DetachAndReleaseTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c"
 
 ["GOLDDETL.0x004522d0".verification]
 source_hash = "20afb18cc5f41d25d4ed4e0a542c8ef853525d3cd0c71b519aa4f831f28a9f40"
@@ -571698,13 +571787,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00452360"]
 size = 60
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 name = "d3_CloneTextureWithColorKey"
 kind = "FUNCTION"
 symbol = "_d3_CloneTextureWithColorKey"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c"
 
 ["GOLDDETL.0x00452360".verification]
 source_hash = "6f9d8b31450ae19c0be48f5f9b642546a6410a4f3b8134f09d3feccb208f7709"
@@ -783340,12 +783430,13 @@ updated_by = "test"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CreateTextureSurface.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_CreateTextureSurface"
 kind = "FUNCTION"
 name = "d3_CreateTextureSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateTextureSurface.c"
 
 ["GOLDTL.0x0045bda0".verification]
 source_hash = "1badea022c53e32d09cc4f621c959d98f2cb1e6cfc4fd3f7e222cc9f1f771316"
@@ -783373,12 +783464,13 @@ measured_at = "2026-12-19T07:53:53+00:00"
 size = 96
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_FindTextureByName.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_FindTextureByName"
 kind = "FUNCTION"
 name = "d3_FindTextureByName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindTextureByName.c"
 
 ["GOLDTL.0x0045bde0".verification]
 source_hash = "67247ed5a9b2ae0cb776d3d1555ec9863268781447861a42ab974ee00a60ab22"
@@ -783406,12 +783498,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 135
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ResolveTexturePath.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_ResolveTexturePath"
 kind = "FUNCTION"
 name = "d3_ResolveTexturePath"
 similarity = 95.74468
+moved_from = "src/Develop/Units/d3/d3_ResolveTexturePath.c"
 
 ["GOLDTL.0x0045be40".verification]
 source_hash = "ccb67e0a70a1b64f53f06ac271be04184b4e22d8cecbf043664c52604e76ebf1"
@@ -783439,12 +783532,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 114
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:50:22+00:00"
-file = "src/Develop/Units/d3/d3_InitTextures.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_InitTextures"
 kind = "FUNCTION"
 name = "d3_InitTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InitTextures.c"
 
 ["GOLDTL.0x0045bed0".verification]
 source_hash = "806fe36e4b0007acbe32417aa604043519715acfcd9cb5aa25f88914b743db2d"
@@ -783472,12 +783566,13 @@ measured_at = "2026-12-19T03:40:20+00:00"
 size = 25
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_SetTextureRootPath.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_SetTextureRootPath"
 kind = "FUNCTION"
 name = "d3_SetTextureRootPath"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetTextureRootPath.c"
 
 ["GOLDTL.0x0045bf50".verification]
 source_hash = "37c3f6858c2880dabf94e980f9674d67ffdd52536f389a5f7be8b0a2ed82d159"
@@ -783504,13 +783599,14 @@ measured_at = "2026-12-12T00:55:24+00:00"
 ["GOLDTL.0x0045bf70"]
 size = 62
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:40:02+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseTextureInterface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_ReleaseTextureInterface"
 kind = "FUNCTION"
 name = "d3_ReleaseTextureInterface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseTextureInterface.c"
 
 ["GOLDTL.0x0045bf70".verification]
 source_hash = "65b306c433a107ed8883a05456e4d96bdb7b552065d4648ceda2ad213dabfddb"
@@ -783544,12 +783640,13 @@ updated_by = "test"
 size = 337
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseTexture.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_ReleaseTexture"
 name = "d3_ReleaseTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseTexture.c"
 
 ["GOLDTL.0x0045bfb0".verification]
 source_hash = "28fe598a3b38f016f937ec640ea898e7c849f99300c5667221cd1080eee0ca0c"
@@ -783612,13 +783709,14 @@ updated_by = "test"
 ["GOLDTL.0x0045c110"]
 size = 199
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T04:36:12+00:00"
-file = "src/Develop/Units/d3/d3_ShutdownTextures.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_ShutdownTextures"
 name = "d3_ShutdownTextures"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ShutdownTextures.c"
 
 ["GOLDTL.0x0045c110".verification]
 source_hash = "439f368d7817208bba2720f8af69ede7420aeddf827b1f9986b23a47e82b460f"
@@ -783658,12 +783756,13 @@ updated_by = "test"
 size = 98
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:56+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_ReleaseAllRenderTextures"
 kind = "FUNCTION"
 name = "d3_ReleaseAllRenderTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c"
 
 ["GOLDTL.0x0045c1e0".verification]
 source_hash = "355dc693eac5f3f0839250bda33b65082970bbd7e4fb0b6f8978c77e05037e21"
@@ -783691,12 +783790,13 @@ measured_at = "2026-12-22T22:06:43+00:00"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_LerpRangeInt.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_LerpRangeInt"
 kind = "FUNCTION"
 name = "d3_LerpRangeInt"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LerpRangeInt.c"
 
 ["GOLDTL.0x0045c250".verification]
 source_hash = "9045c4ae589f1004f2eb1e3cd91dc356e4ce13baccb156b453fb2177a72fcf91"
@@ -783724,12 +783824,13 @@ measured_at = "2026-12-24T10:00:29+00:00"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_AllocTextureSlot.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_AllocTextureSlot"
 kind = "FUNCTION"
 name = "d3_AllocTextureSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AllocTextureSlot.c"
 
 ["GOLDTL.0x0045c290".verification]
 source_hash = "2e1acfc4480afde4b1a1a39c138152f8fd3502daabeca061882d8b3fb472c491"
@@ -783757,12 +783858,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 101
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_AddRefTexture.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_AddRefTexture"
 kind = "FUNCTION"
 name = "d3_AddRefTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AddRefTexture.c"
 
 ["GOLDTL.0x0045c310".verification]
 source_hash = "beb465743376ac60481435b499a3bd447d4a0d8d30351d1f5af85f273393f155"
@@ -783790,12 +783892,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 560
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_LoadAnimatedTextureFrames"
 name = "d3_LoadAnimatedTextureFrames"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadAnimatedTextureFrames.c"
 
 ["GOLDTL.0x0045c380".verification]
 source_hash = "30c572b79c15befb9c499372676aa1d208efc56030e732e880e3de85f5a0ec59"
@@ -783848,13 +783951,14 @@ size = 1276
 status = "RELOC"
 blocker = "Stack slot layout: same size, locals at different frame offsets. Native homes: existing_texture -0x14, texture_index and the first fill byte count share -0x1c, fill destination -0x20, height -0x10; ours: existing_texture -0x1c, texture_index and new_texture share -0x14, clear_size -0x20. rebrew-sr unblock (default, --reg-wall --nudges, --source-fixes, --source-targets) found nothing that keeps every target's status. 2026-12-21 p2-09: texture_index/candidate scoped to the if block: no change; clear_size per fill block: 96.69; block-local fill_dst/fill_size at the first site only puts both fill homes on native slots but moves height/existing_texture (97.10); both sites block-local: 96.89. Base 97.72 kept."
 note = "Goal73 native-only role: Resource lookup/cache entry: four arguments (name pointer, full four-byte style, low-byte flags/control), resource-pointer/NULL result. Original names unknown. Complete native frame, branches, calls, ownership and narrow flag/control forwarding review in .scratch/goal73/terrain-services/manifest.json, interfaces.json and REPORT.md. Seven existing source files retain incompatible declarations; no canonical cutover is claimed. Original identifier and TU unknown; keep address label. No source, symbol, status, verification, selected provider or storage owner is registered. Library misses remain inconclusive; no new matched bytes."
-updated_by = "test"
-updated_at = "2026-12-22T20:34:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
 name = "d3_LoadOrReuseTexture"
-file = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_LoadOrReuseTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
 
 ["GOLDTL.0x0045c5b0".verification]
 source_hash = "6dbf74b31cce9aa9afbf0ffd02e46e5470b7dbfca4f2ff7212e911944aa9f9f1"
@@ -783906,12 +784010,13 @@ updated_by = "test"
 size = 82
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_PackTextureFlags.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_PackTextureFlags"
 kind = "FUNCTION"
 name = "d3_PackTextureFlags"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PackTextureFlags.c"
 
 ["GOLDTL.0x0045cab0".verification]
 source_hash = "4751c11a1e227d39080201faed624a7db2f9eb3e36b8002771406fc47063164a"
@@ -783939,12 +784044,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 194
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_FindTextureVariant.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_FindTextureVariant"
 kind = "FUNCTION"
 name = "d3_FindTextureVariant"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindTextureVariant.c"
 
 ["GOLDTL.0x0045cb10".verification]
 source_hash = "860673e0933cfe5d305fc331cca7bf537ba6f95d085376a41dc22ab02998a3e4"
@@ -783972,12 +784078,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 260
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_UpdateAnimatedTextures"
 kind = "FUNCTION"
 name = "d3_UpdateAnimatedTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c"
 
 ["GOLDTL.0x0045cbe0".verification]
 source_hash = "6746a1f2a7bc4dd73e010788480cdec1a95ead476c7b01a31feb4a73871f66fa"
@@ -784005,12 +784112,13 @@ measured_at = "2026-12-22T15:48:33+00:00"
 size = 291
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_UpdateTextureScrollOffsets"
 kind = "FUNCTION"
 name = "d3_UpdateTextureScrollOffsets"
 similarity = 80.28169
+moved_from = "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c"
 
 ["GOLDTL.0x0045ccf0".verification]
 source_hash = "2eb3ba833f9c0fdf6d42b986cae7399cf9573bb4c0bc191d140112ce5ca2f359"
@@ -784038,12 +784146,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 112
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_SyncClonedTextureHandles.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_SyncClonedTextureHandles"
 kind = "FUNCTION"
 name = "d3_SyncClonedTextureHandles"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SyncClonedTextureHandles.c"
 
 ["GOLDTL.0x0045ce20".verification]
 source_hash = "d2b6bfb8b96e9eca500d54060315302f4212234bf105e8056139b070d1b177cc"
@@ -784072,12 +784181,13 @@ size = 264
 status = "RELOC"
 note = "Goal73 native-only role: Resource preparation worker; one resource-pointer argument. No deliberate consumed return established; void is an inferred source interface. Complete native frame, branches, calls, ownership and narrow flag/control forwarding review in .scratch/goal73/terrain-services/manifest.json, interfaces.json and REPORT.md. Seven existing source files retain incompatible declarations; no canonical cutover is claimed. Original identifier and TU unknown; keep address label. No source, symbol, status, verification, selected provider or storage owner is registered. Library misses remain inconclusive; no new matched bytes."
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:33+00:00"
+updated_at = "2026-12-24T19:28:37+00:00"
 name = "d3_LoadTextureSurfaceTl"
-file = "src/Develop/Units/d3/d3_LoadTextureSurfaceTl.c"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_LoadTextureSurfaceTl"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTextureSurfaceTl.c"
 
 ["GOLDTL.0x0045ce90".verification]
 source_hash = "14452893e200059bd1c07db6e7464e8421ec6652c6a4d93a61366d8a1149ae43"
@@ -784117,12 +784227,13 @@ updated_by = "test"
 size = 156
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_ReloadSceneTextureSurfaces"
 kind = "FUNCTION"
 name = "d3_ReloadSceneTextureSurfaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c"
 
 ["GOLDTL.0x0045cfa0".verification]
 source_hash = "40e352fb1125be8567e08164ba0748cff0b2d2a3898bcf44644a85acfe7d61a8"
@@ -784162,12 +784273,13 @@ updated_by = "verify"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ReloadTexture.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_ReloadTexture"
 kind = "FUNCTION"
 name = "d3_ReloadTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReloadTexture.c"
 
 ["GOLDTL.0x0045d040".verification]
 source_hash = "18cf74ac052977ed7fe5231e9827f2cc9e3ca110e02369f124e4905788f669ad"
@@ -784195,12 +784307,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_SetTextureFormatAndReload.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_SetTextureFormatAndReload"
 kind = "FUNCTION"
 name = "d3_SetTextureFormatAndReload"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetTextureFormatAndReload.c"
 
 ["GOLDTL.0x0045d090".verification]
 source_hash = "72950b8e665610020d484dbe69d06573d91f555930c3c6e48ee563e149103007"
@@ -784228,13 +784341,14 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 257
 status = "RELOC"
 blocker = "NEAR 216/257 (2026-12-21 slice18). Solved: out index is the fill-destination slot (fd), bitfield stores at +0x54/+0x56, store order. Left: (1) frame slots of fd/fn swapped (native fd=-8, fn=-4; renames, decl order, char*/int types did not flip it); (2) tail: native pushes mipFlag/format/p before the +0x54 store and increments the counter after the pushes; moving the counter anywhere earlier breaks size."
-updated_by = "test"
-updated_at = "2026-12-23T22:19:10+00:00"
-file = "src/Develop/Units/d3/d3_CreateTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_CreateTexture"
 name = "d3_CreateTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateTexture.c"
 
 ["GOLDTL.0x0045d0d0".verification]
 source_hash = "3756340dfc0c5ad2739fe2508fae7f8a29df1b4546467ae8222071121840edd4"
@@ -784287,12 +784401,13 @@ size = 320
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CloneTexture.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_CloneTexture"
 kind = "FUNCTION"
 name = "d3_CloneTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CloneTexture.c"
 
 ["GOLDTL.0x0045d1e0".verification]
 source_hash = "e16f6780a272f873ac4616f0f99d26463cbb47eec67082c2bf6eead7e4941cac"
@@ -784320,12 +784435,13 @@ measured_at = "2026-12-17T15:37:32+00:00"
 size = 137
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_DetachAndReleaseTexture"
 kind = "FUNCTION"
 name = "d3_DetachAndReleaseTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DetachAndReleaseTexture.c"
 
 ["GOLDTL.0x0045d320".verification]
 source_hash = "20afb18cc5f41d25d4ed4e0a542c8ef853525d3cd0c71b519aa4f831f28a9f40"
@@ -784353,12 +784469,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 60
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c"
+updated_at = "2026-12-24T19:28:37+00:00"
+file = "src/Develop/Units/d3/ts_texture.c"
 symbol = "_d3_CloneTextureWithColorKey"
 kind = "FUNCTION"
 name = "d3_CloneTextureWithColorKey"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c"
 
 ["GOLDTL.0x0045d3b0".verification]
 source_hash = "6f9d8b31450ae19c0be48f5f9b642546a6410a4f3b8134f09d3feccb208f7709"
@@ -1372822,14 +1372939,6 @@ evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC
 source_hash = "9225c790bfcba2d1ddd61e8cb98db5a40ce4e7ec9a8f7c1c3e4740021407f5f1"
 evidence = "The German GildeGold.exe body at 0x00401ea0 equals Gold 0x00401ea0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x401ee2. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/Units/d3/d3_CloneTexture.c".d3_CloneTexture.GOLD]
-source_hash = "5119a181998df20ca0bb1b3bbea8157dceebbb73b289c2597173d0714e6165b3"
-evidence = "Reviewed original fixed-EBX 0x80-byte rep movsd/movsb copy core at Gold native 0x00461516..0x00461538 matching GOLDTL/GOLDDETL twin"
-
-[source.definitions."src/Develop/Units/d3/d3_CloneTexture.c".d3_CloneTexture.GOLDDE]
-source_hash = "5119a181998df20ca0bb1b3bbea8157dceebbb73b289c2597173d0714e6165b3"
-evidence = "The German GildeGold.exe body at 0x004614f0 equals Gold 0x004614e0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x46152f. The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_HandleBuergermeister.GOLD]
 source_hash = "fc518a76b0783ffb733cd9397481d1108b79010a42ab1969b55ee86dbf47072d"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4ae21a. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
@@ -1372953,14 +1373062,6 @@ evidence = "Compiled only for the T&L clients (#else of REBREW_GOLD); the native
 [source.definitions."src/Develop/Units/d3/d3_AttachModelPart.c".copy0.GOLDDE]
 source_hash = "f6d59fa6513e2e10ebdf8b6404752d29550f89e4390669a36de7ded7cf6bdc52"
 evidence = "Compiled only for the T&L clients (#else of REBREW_GOLD); the native GOLDTL and GOLDDETL bodies of d3_AttachModelPart carry the block-copy prelude (docs/handwritten-asm.md). The Gold body has no assembly."
-
-[source.definitions."src/Develop/Units/d3/d3_CreateTexture.c".d3_CreateTexture.GOLDTL]
-source_hash = "8c4ac9c569a39ef93f587fcfd3da52163a1c8f4c80f903261771eb8c2f2862c0"
-evidence = "Reviewed fixed-EBX inline fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at native 0x45d106 (Europa1400Gold_TL.exe, rebrew binary asm show), the documented original-assembly family (725 native sites in the TL client; see vfs_AddFile and d3_LoadFloorPatch). GOLDTL 0x0045d0d0 and GOLDDETL 0x00452080 share this definition (German anchor added 2026-12-01 by lane 180; German core 0x4520b6..0x4520ce matches TL 0x45d106..0x45d11e). Only this block is assembly; the rest of the definition is C. The C changes reorder texture initialization and revise the flag expression. The original fill block is unchanged. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed. Rechecked 2026-12-21 (slice18): only the operand locals changed (mov edi,p / mov ebx,n became mov edi,fd / mov ebx,fn; native homes EDI from [ebp-8] and EBX from [ebp-4]); no __asm instruction changed. Rechecked 2026-12-22 after sweep round 7 (the texture count macro now names d3_TextureCount in the C statement after the asm block): no __asm instruction changed."
-
-[source.definitions."src/Develop/Units/d3/d3_CreateTexture.c".d3_CreateTexture.GOLDDETL]
-source_hash = "8c4ac9c569a39ef93f587fcfd3da52163a1c8f4c80f903261771eb8c2f2862c0"
-evidence = "Reviewed fixed-EBX inline fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at native 0x4520b6 (GildeGold_TL.exe, rebrew binary asm show), the documented original-assembly family (725 native sites in the TL client; see vfs_AddFile and d3_LoadFloorPatch). GOLDTL 0x0045d0d0 and GOLDDETL 0x00452080 share this definition (German anchor added 2026-12-01 by lane 180; German core 0x4520b6..0x4520ce matches TL 0x45d106..0x45d11e). Only this block is assembly; the rest of the definition is C. The C changes reorder texture initialization and revise the flag expression. The original fill block is unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed. Rechecked 2026-12-21 (slice18): only the operand locals changed (mov edi,p / mov ebx,n became mov edi,fd / mov ebx,fn; native homes EDI from [ebp-8] and EBX from [ebp-4]); no __asm instruction changed. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c".cut_ExecuteCutscene.GOLDDETL]
 source_hash = "77c8d3da1e29f322bb9dcbc62329f54b85ff89c83ce6a8d880e4b6de0d1da934"
@@ -1373469,22 +1373570,6 @@ evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+
 source_hash = "be8e2e66c9fe073147f005b986829d766430167a13711bc5e1ee86299aff2aec"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x533a31, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_CreateHardwareTexture.c".d3_CreateHardwareTexture.GOLD]
-source_hash = "981c7422ec5ff20c71c5198c1df93fc8ee36f06ac2df2bc9ab48088fbdee2c50"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4613e2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_CreateHardwareTexture.c".d3_CreateHardwareTexture.GOLDDE]
-source_hash = "981c7422ec5ff20c71c5198c1df93fc8ee36f06ac2df2bc9ab48088fbdee2c50"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4613f2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_CreateSceneTexture.c".d3_CreateSceneTexture.GOLD]
-source_hash = "0bd9f3352c181da239e0ba132f351b4ef67779a79ea92586115d15d147883c65"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x461259, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_CreateSceneTexture.c".d3_CreateSceneTexture.GOLDDE]
-source_hash = "0bd9f3352c181da239e0ba132f351b4ef67779a79ea92586115d15d147883c65"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x461269, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_FindAnimByName.c".d3_CreateMorphAnimation.GOLD]
 source_hash = "8dbdf0fc9e45adae228334aa4d9e79cddeb27604e322d50cc3de3c0c1e05282a"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4340ed, 0x43419a, 0x434972, 0x4349d0, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1373714,10 +1373799,6 @@ evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[ed
 [source.definitions."src/Develop/Units/d3/d3_StartCameraFlight.c".d3_StartCameraFlight.GOLDTL]
 source_hash = "cb4101bd03cbf4797e412db6bfbebcedb68bccab07605fc8b9ed9d0e449500f1"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414d93, 0x414dc2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_ShutdownTextures.c".d3_ShutdownTextures.GOLDTL]
-source_hash = "5929808926804ff4e7d3d396cbc07ccee064677c46329b446fbac6d232dcbba0"
-evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45c165, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c".d3_InitSnowMipMaps.GOLD]
 source_hash = "9b04ccb6d4014d6b4875754bb1a0b6ff052d016f4c7710fd620b5969fc3dfc13"
@@ -1374171,14 +1374252,6 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 source_hash = "d171a66b4c8eef03b91a4ce88ef0ec2ae181d25a0830bf905d77638f942d5ebe"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45e729, 0x45ea92, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_LoadOrReuseTexture.c".d3_LoadOrReuseTexture.GOLD]
-source_hash = "300c881f4badb40c073b291446ea338e776c72a9bddb86ee599ab727252581b8"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46072a, 0x460918, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_LoadOrReuseTexture.c".d3_LoadOrReuseTexture.GOLDDE]
-source_hash = "300c881f4badb40c073b291446ea338e776c72a9bddb86ee599ab727252581b8"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46073a, 0x460928, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectSceneContext.GOLD]
 source_hash = "6e8ce74aaef23d57a6612c6fc0e1deef1e1131b9d26861ee1562a5af9f5acb5f"
 evidence = "Previously reviewed original fixed-EBX inline copy provenance retained after binding the scene-render-list head to its canonical name. The four assembly blocks are unchanged. Native cores 0x447a3c..0x447a5f, 0x447aa5..0x447ac8, 0x447c6d..0x447c90 and 0x447ca5..0x447cc8 retain LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVSB/MOVSD/MOVSB with C-local operands and the same fixed source or destination constants. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols."
@@ -1374194,6 +1374267,50 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_DrawRotatedTextureQuad.GOLDDE]
 source_hash = "58d52095804e51c1946f0ed8b753f0c7e4be7c43f14d7554ff0bcfbd393b36d3"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_LoadOrReuseTexture.GOLD]
+source_hash = "300c881f4badb40c073b291446ea338e776c72a9bddb86ee599ab727252581b8"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46072a, 0x460918, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_LoadOrReuseTexture.GOLDDE]
+source_hash = "300c881f4badb40c073b291446ea338e776c72a9bddb86ee599ab727252581b8"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46073a, 0x460928, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CreateSceneTexture.GOLD]
+source_hash = "0bd9f3352c181da239e0ba132f351b4ef67779a79ea92586115d15d147883c65"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x461259, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CreateSceneTexture.GOLDDE]
+source_hash = "0bd9f3352c181da239e0ba132f351b4ef67779a79ea92586115d15d147883c65"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x461269, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CreateHardwareTexture.GOLD]
+source_hash = "981c7422ec5ff20c71c5198c1df93fc8ee36f06ac2df2bc9ab48088fbdee2c50"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4613e2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CreateHardwareTexture.GOLDDE]
+source_hash = "981c7422ec5ff20c71c5198c1df93fc8ee36f06ac2df2bc9ab48088fbdee2c50"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4613f2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CloneTexture.GOLD]
+source_hash = "5119a181998df20ca0bb1b3bbea8157dceebbb73b289c2597173d0714e6165b3"
+evidence = "Reviewed original fixed-EBX 0x80-byte rep movsd/movsb copy core at Gold native 0x00461516..0x00461538 matching GOLDTL/GOLDDETL twin"
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CloneTexture.GOLDDE]
+source_hash = "5119a181998df20ca0bb1b3bbea8157dceebbb73b289c2597173d0714e6165b3"
+evidence = "The German GildeGold.exe body at 0x004614f0 equals Gold 0x004614e0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x46152f. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CreateTexture.GOLDDETL]
+source_hash = "8c4ac9c569a39ef93f587fcfd3da52163a1c8f4c80f903261771eb8c2f2862c0"
+evidence = "Reviewed fixed-EBX inline fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at native 0x4520b6 (GildeGold_TL.exe, rebrew binary asm show), the documented original-assembly family (725 native sites in the TL client; see vfs_AddFile and d3_LoadFloorPatch). GOLDTL 0x0045d0d0 and GOLDDETL 0x00452080 share this definition (German anchor added 2026-12-01 by lane 180; German core 0x4520b6..0x4520ce matches TL 0x45d106..0x45d11e). Only this block is assembly; the rest of the definition is C. The C changes reorder texture initialization and revise the flag expression. The original fill block is unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed. Rechecked 2026-12-21 (slice18): only the operand locals changed (mov edi,p / mov ebx,n became mov edi,fd / mov ebx,fn; native homes EDI from [ebp-8] and EBX from [ebp-4]); no __asm instruction changed. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CreateTexture.GOLDTL]
+source_hash = "8c4ac9c569a39ef93f587fcfd3da52163a1c8f4c80f903261771eb8c2f2862c0"
+evidence = "Reviewed fixed-EBX inline fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at native 0x45d106 (Europa1400Gold_TL.exe, rebrew binary asm show), the documented original-assembly family (725 native sites in the TL client; see vfs_AddFile and d3_LoadFloorPatch). GOLDTL 0x0045d0d0 and GOLDDETL 0x00452080 share this definition (German anchor added 2026-12-01 by lane 180; German core 0x4520b6..0x4520ce matches TL 0x45d106..0x45d11e). Only this block is assembly; the rest of the definition is C. The C changes reorder texture initialization and revise the flag expression. The original fill block is unchanged. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed. Rechecked 2026-12-21 (slice18): only the operand locals changed (mov edi,p / mov ebx,n became mov edi,fd / mov ebx,fn; native homes EDI from [ebp-8] and EBX from [ebp-4]); no __asm instruction changed. Rechecked 2026-12-22 after sweep round 7 (the texture count macro now names d3_TextureCount in the C statement after the asm block): no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d3/ts_texture.c".d3_ShutdownTextures.GOLDTL]
+source_hash = "5929808926804ff4e7d3d396cbc07ccee064677c46329b446fbac6d232dcbba0"
+evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45c165, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."

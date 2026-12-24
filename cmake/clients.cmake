@@ -102,8 +102,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
     src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
-    src/Develop/Units/d3/d3_ReloadTextureSurfaces.c)
   # Keep the shared scene reader before the shadow map builder in Gold.
   rebrew_gold_source_before(src/Develop/Units/d3/d3e_ReadSceneEvents.c
     src/Develop/Units/d3/d3sm_Rebuild.c)
@@ -252,7 +250,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_DetachEntitySceneSubtree.c
     src/Develop/Units/d3/d3_ReleaseAnim.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadCityScene.c
-    src/Develop/Units/d3/d3_LoadOrReuseTexture.c)
+    src/Develop/Units/d3/d3_LookupSceneEntry.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSceneRain.c
     src/Develop/Units/d3/d3_CreateSceneCameras.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CollectFackelObjects.c
@@ -287,8 +285,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_SpawnObject.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_SetObjectColorRgb.c
     src/Develop/Units/d3/d3_SetObjectColorBytes.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_ReleaseTexture.c
-    src/Develop/Units/d3/d3_ReleaseSceneSlotById.c)
   rebrew_gold_source_before(src/Develop/Units/d3/gv_SpawnIfPending.c
     src/Develop/Units/d3/d3_RegisterSceneObject.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadFlInfoChunks.c
@@ -464,15 +460,13 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ClearSelectionBox.c
     src/Develop/Units/d3/d3_ResetSelectionBox.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_texture_release.c
-    src/Develop/Units/d3/d3_ReleaseSceneResourceData.c)
+    src/Develop/Units/d3/d3_ReleaseSceneSlotById.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CalculateAnimNormals.c
     src/Develop/Units/d3/d3_GetModelRadius.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_AttachCachedModelParts.c
     src/Develop/Units/d3/d3_ReleaseStockModel.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_FindCachedModel.c
     src/Develop/Units/d3/d3_AttachCachedModelParts.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_FindTextureVariant.c
-    src/Develop/Units/d3/d3_EndCameraAndUiMode.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c
     src/Develop/Units/d2.v1/d2_ShowAnschwaerzenDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CloseBookPagerDialog.c
@@ -485,8 +479,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3sm_CreateMap.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_QuantizeImagePixels.c
     src/Develop/Units/d3/d3_InitGateNodeFlags.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadOrReuseTexture.c
-    src/Develop/Units/d3/d3_LoadTextureSurface.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateParticleEmitter.c
     src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BlendSceneLightingPreset.c
