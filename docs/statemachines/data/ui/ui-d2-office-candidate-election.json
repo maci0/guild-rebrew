@@ -136,7 +136,7 @@
         "close_requested = 0"
       ],
       "doc": "A council session asks the local player to vote for an office candidate.",
-      "src": "d2_RunOfficeCandidateElection.c:54"
+      "src": "cut_ShowSessionDialog.c:44"
     },
     {
       "from": "check",
@@ -146,7 +146,7 @@
         "chosen = -1"
       ],
       "doc": "The office slot for the given key does not exist, so there is nothing to vote on.",
-      "src": "d2_RunOfficeCandidateElection.c:55"
+      "src": "cut_ShowSessionDialog.c:45"
     },
     {
       "from": "check",
@@ -156,7 +156,7 @@
         "chosen = -1"
       ],
       "doc": "The role of the office has no template entry, so the vote cannot be described.",
-      "src": "d2_RunOfficeCandidateElection.c:58"
+      "src": "cut_ShowSessionDialog.c:48"
     },
     {
       "from": "check",
@@ -166,7 +166,7 @@
         "chosen = -1"
       ],
       "doc": "None of the four candidate ids belongs to a living entity.",
-      "src": "d2_RunOfficeCandidateElection.c:74"
+      "src": "cut_ShowSessionDialog.c:63"
     },
     {
       "from": "check",
@@ -186,7 +186,7 @@
         "d2_UpdateProgressBar"
       ],
       "doc": "Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1.",
-      "src": "d2_RunOfficeCandidateElection.c:78"
+      "src": "cut_ShowSessionDialog.c:66"
     },
     {
       "from": "voting",
@@ -196,7 +196,7 @@
         "close_requested = 1"
       ],
       "doc": "The countdown ran out before the player clicked. The vote the AI computed for the player is used.",
-      "src": "d2_RunOfficeCandidateElection.c:112"
+      "src": "cut_ShowSessionDialog.c:87"
     },
     {
       "from": "voting",
@@ -208,7 +208,7 @@
         "close_requested = 1"
       ],
       "doc": "The result becomes the entity id of the clicked candidate (record +4).",
-      "src": "d2_RunOfficeCandidateElection.c:117"
+      "src": "cut_ShowSessionDialog.c:92"
     },
     {
       "from": "voting",
@@ -219,7 +219,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The prompt window is removed and the session continues.",
-      "src": "d2_RunOfficeCandidateElection.c:126"
+      "src": "cut_ShowSessionDialog.c:100"
     }
   ],
   "notes": [

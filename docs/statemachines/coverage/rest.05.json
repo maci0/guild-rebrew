@@ -553,8 +553,8 @@
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c",
-    "verdict": "stateless",
-    "reason": "Walks a run of NUL separated strings to entry count-1; mode 4 falls back to the first entry and mode 8 to the fourth or sixth when the chosen one is empty."
+    "verdict": "lookup",
+    "reason": "Returns the index-th string of a packed string list, with fallbacks to the first entry (mode 4) or to entry 4 or 6 (mode 8)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/io_SetMessageFilterMask.c",

@@ -143,8 +143,9 @@
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CloseDependencyDiagram.c",
-    "verdict": "stateless",
-    "reason": "Destroys the dependency diagram form with one call."
+    "verdict": "part-of",
+    "machine": "ui-d2-dependency-diagram-open",
+    "reason": "Frees the window of the dependency diagram form."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CloseExpelWorkersWindow.c",
@@ -399,8 +400,9 @@
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c",
-    "verdict": "lookup",
-    "reason": "Switch that maps message ids 0x605 to 0x60d to a privilege test result."
+    "verdict": "part-of",
+    "machine": "ui-d2-message-filter-mask",
+    "reason": "GOLD reader of the same nine bits."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_LayoutAlternatePersonCandidates.c",

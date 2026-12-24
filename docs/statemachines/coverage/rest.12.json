@@ -286,8 +286,9 @@
   },
   {
     "file": "src/Develop/Units/d3/d3sm_CreateMap.c",
-    "verdict": "stateless",
-    "reason": "Allocates a 0x34 byte map record with its height grid and optional entry grid for a floor and fills it through d3sm_Rebuild."
+    "verdict": "part-of",
+    "machine": "d3-interior-supermap",
+    "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Rebuild."
   },
   {
     "file": "src/Develop/Units/d3/d3snd_FreeSoundSources.c",

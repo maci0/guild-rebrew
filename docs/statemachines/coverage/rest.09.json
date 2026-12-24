@@ -740,8 +740,9 @@
   },
   {
     "file": "src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c",
-    "verdict": "stateless",
-    "reason": "Scene visitor that marks gb_ building objects with flag bits at +0x216 (bit 1, plus bit 2 for category 0x1f prototypes or gate pieces)."
+    "verdict": "part-of",
+    "machine": "d3sm-mesh-draw-gate",
+    "reason": "GOLD twin of d3_ClassifyBuildingSceneObject: for gb_ scene objects sets bit 2 of +0x212, or bits 2 and 3 for gates (_TOR_ name or category 0x1f), the pass exclusion bits the supermap projection tests."
   },
   {
     "file": "src/Develop/Units/d3/d3_ClassifyMeshClipFlags.c",
@@ -1114,9 +1115,8 @@
   },
   {
     "file": "src/Develop/Units/d3/d3_CreateSceneModelObject.c",
-    "verdict": "part-of",
-    "machine": "d3-spawn-model-object",
-    "reason": "Spawns a mesh object for a model id, loads the model and its texture surfaces if needed, places it and registers it as a root, or disposes it when the model has no parts."
+    "verdict": "machine",
+    "machine": "d3-spawn-model-object"
   },
   {
     "file": "src/Develop/Units/d3/d3_CreateSceneRain.c",

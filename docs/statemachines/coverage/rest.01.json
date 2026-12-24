@@ -1343,8 +1343,8 @@
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/StopScript.c",
-    "verdict": "stateless",
-    "reason": "Script command wrapper around evt_RequestScriptExit."
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/TakeObject.c",

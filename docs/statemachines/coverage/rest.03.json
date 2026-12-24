@@ -534,8 +534,9 @@
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c",
-    "verdict": "stateless",
-    "reason": "Returns the distance in the ground plane between a character's scene object and a target position."
+    "verdict": "part-of",
+    "machine": "ch-context-stealth-visibility",
+    "reason": "Returns the horizontal distance between a point and the scene position of the character's model."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcEntityInventoryStats.c",

@@ -361,8 +361,9 @@
   },
   {
     "file": "src/Develop/Units/d3/d3_SetObjectColorRgb.c",
-    "verdict": "stateless",
-    "reason": "Stores an opaque RGB colour at +0x324 of the object's mesh, which the renderer ORs into the material colour."
+    "verdict": "part-of",
+    "machine": "d3-object-lighting-update",
+    "reason": "Gold tint setter: a black colour clears the relight exclusion bit 0x02 of +0x212 and relights the object, any other colour is written into every face vertex and sets that bit; both mark the object dirty."
   },
   {
     "file": "src/Develop/Units/d3/d3_SetObjectEulerRotation.c",
@@ -474,8 +475,9 @@
   },
   {
     "file": "src/Develop/Units/d3/d3_SetViewport.c",
-    "verdict": "stateless",
-    "reason": "Stores a new viewport size, origin, depth range, projection distance and screen mode when any of them changed, then rebuilds the frustum and projection and invalidates the render cache."
+    "verdict": "part-of",
+    "machine": "map-engine3d-frame",
+    "reason": "Gold-only: when any viewport or projection parameter changed it stores them, recomputes centres and inverse far plane, and on a new viewport rectangle clears the two viewport-cleared flags that d3_ClearViewport tests, then updates the frustum and invalidates the render cache."
   },
   {
     "file": "src/Develop/Units/d3/d3_SetupD3DLight.c",

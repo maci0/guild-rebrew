@@ -64,7 +64,7 @@ first `0x2a` announcement bytes for type 1 and all `0x6a` for type 4.
 The browser uses the datagram's source IP as the host. The game loop passes
 the configured client port to the TCP connector.
 
-Sources: [new game writer](../src/Develop/Units/d2.v1/d2_HostNetworkGame.c),
+Sources: [new game writer](../src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c),
 [saved game writer](../src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c),
 [browser](../src/Develop/Units/d2.v1/d2_ShowServerBrowser.c),
 [listener](../src/Develop/Units/net/nt_ListenForServerAnnouncements.c).
