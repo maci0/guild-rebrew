@@ -331724,12 +331724,13 @@ updated_by = "test"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearGauge.c"
+updated_at = "2026-12-24T16:58:08+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 symbol = "_d2_ClearGauge"
 kind = "FUNCTION"
 name = "d2_ClearGauge"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearGauge.c"
 
 ["GOLD.0x005aa600".verification]
 source_hash = "a18bcb98c519ec06d3789468cbb255f281462aa695e192e65d849ac02148ebef"
@@ -331756,13 +331757,14 @@ measured_at = "2026-12-22T17:21:25+00:00"
 ["GOLD.0x005aa670"]
 size = 469
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T09:41:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_PopulateBookActionGauge"
 symbol = "_d2_PopulateBookActionGauge"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c"
 
 ["GOLD.0x005aa670".verification]
 source_hash = "393d467f86d152bfef093744c7c3a72025c61aeb06a2eaf005b4448ffd07b545"
@@ -331855,13 +331857,14 @@ kind = "FUNCTION"
 ["GOLD.0x005aa850"]
 size = 657
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-15T13:57:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_InitWorkerOverlaySlots"
 symbol = "_d2_InitWorkerOverlaySlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c"
 
 ["GOLD.0x005aa850".verification]
 source_hash = "0ada23d616951e5d9d4829fab43ce23a7e52aeca278899ef7132420a723aa1d7"
@@ -331960,13 +331963,14 @@ updated_by = "test"
 ["GOLD.0x005aaaf0"]
 size = 476
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T22:23:53+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_UpdateWorkerOverlaySlots"
 symbol = "_d2_UpdateWorkerOverlaySlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
 
 ["GOLD.0x005aaaf0".verification]
 source_hash = "0fa74d636c095c3786c85a2db2771754d845383d31300459af8ee77f1878eff2"
@@ -332208,13 +332212,13 @@ status = "SIZE_MISMATCH"
 blocker = "Partial body, 564 object bytes: opening frame setup and the first screen of calls are transcribed, 132 bytes agree with the reference, and the body ends after 0x5aaf02. First divergence is object offset 10 (GOLD 0x5aacda): the reference saves ebx,ebp,esi,edi, keeps the row record in esi and caches the -1 constant in ebx, while this truncated body saves ebp,esi,edi and uses ebp for the record, so instruction 2 onward differ structurally (diff: 5 exact, 1 reloc, 1570 structural). Remaining work is blocks B005-B094 through the tail jmp at 0x5ac252. Native extent 5520; the prior SIZE 9680 covered three functions."
 note = "Goal63 native role counterpart of GOLDTL.0x005b6300. Personnel/mercenary book controller. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.93022 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
 updated_by = "rehome"
-updated_at = "2026-12-23T22:39:46+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
+updated_at = "2026-12-24T16:58:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_ShowPersonalbuch"
 symbol = "_d2_ShowPersonalbuch"
 kind = "FUNCTION"
 similarity = 60.02522
-moved_from = "src/Develop/Units/d2.v1/d2_OpenWorkerRosterBook.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
 
 ["GOLD.0x005aacd0".verification]
 source_hash = "f889c2705edd1334fd8e01310d3d323114a84a0b5cf68a351e1d1de0a4ba9d67"
@@ -332307,13 +332311,14 @@ kind = "FUNCTION"
 ["GOLD.0x005ac260"]
 size = 3819
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T08:45:46+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_RunSoeldnerbuchDialog"
 symbol = "_d2_RunSoeldnerbuchDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
 
 [["GOLD.0x005ac260".binding_history]]
 action = "retire"
@@ -332452,13 +332457,14 @@ updated_by = "test"
 ["GOLD.0x005ad150"]
 size = 323
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T13:21:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunBonusAmountDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_RunBonusAmountDialog"
 symbol = "_d2_RunBonusAmountDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunBonusAmountDialog.c"
 
 [["GOLD.0x005ad150".binding_history]]
 action = "retire"
@@ -332521,13 +332527,14 @@ updated_by = "test"
 ["GOLD.0x005ad2a0"]
 size = 4322
 status = "SIZE_MISMATCH"
-updated_by = "test"
-updated_at = "2026-12-23T07:46:52+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:50+00:00"
 symbol = "_d2_RunPersonalbuchDialog"
 name = "d2_RunPersonalbuchDialog"
 kind = "FUNCTION"
-file = "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 similarity = 96.438804
+moved_from = "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c"
 
 ["GOLD.0x005ad2a0".verification]
 source_hash = "f88b39fa4abd228300eabb5a087cc776907e4230f2150863d90f9aa8afd9b425"
@@ -521210,13 +521217,14 @@ measured_at = "2026-12-23T12:25:24+00:00"
 ["GOLDDE.0x005aa4b0"]
 size = 102
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearGauge.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:08+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_ClearGauge"
 kind = "FUNCTION"
 symbol = "_d2_ClearGauge"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearGauge.c"
 
 ["GOLDDE.0x005aa4b0".verification]
 source_hash = "a18bcb98c519ec06d3789468cbb255f281462aa695e192e65d849ac02148ebef"
@@ -521243,13 +521251,14 @@ measured_at = "2026-12-22T17:21:46+00:00"
 ["GOLDDE.0x005aa520"]
 size = 469
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_PopulateBookActionGauge"
 kind = "FUNCTION"
 symbol = "_d2_PopulateBookActionGauge"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c"
 
 ["GOLDDE.0x005aa520".verification]
 source_hash = "393d467f86d152bfef093744c7c3a72025c61aeb06a2eaf005b4448ffd07b545"
@@ -521276,13 +521285,14 @@ measured_at = "2026-12-23T12:27:20+00:00"
 ["GOLDDE.0x005aa700"]
 size = 657
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_InitWorkerOverlaySlots"
 kind = "FUNCTION"
 symbol = "_d2_InitWorkerOverlaySlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c"
 
 ["GOLDDE.0x005aa700".verification]
 source_hash = "0ada23d616951e5d9d4829fab43ce23a7e52aeca278899ef7132420a723aa1d7"
@@ -521309,13 +521319,14 @@ measured_at = "2026-12-23T12:24:26+00:00"
 ["GOLDDE.0x005aa9a0"]
 size = 476
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T22:23:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_UpdateWorkerOverlaySlots"
 kind = "FUNCTION"
 symbol = "_d2_UpdateWorkerOverlaySlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
 
 ["GOLDDE.0x005aa9a0".verification]
 source_hash = "0fa74d636c095c3786c85a2db2771754d845383d31300459af8ee77f1878eff2"
@@ -521349,13 +521360,13 @@ updated_by = "test"
 size = 5511
 status = "SIZE_MISMATCH"
 updated_by = "rehome"
-updated_at = "2026-12-23T22:39:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
+updated_at = "2026-12-24T16:58:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_ShowPersonalbuch"
 kind = "FUNCTION"
 symbol = "_d2_ShowPersonalbuch"
 similarity = 60.02522
-moved_from = "src/Develop/Units/d2.v1/d2_OpenWorkerRosterBook.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
 
 ["GOLDDE.0x005aab80".verification]
 source_hash = "f889c2705edd1334fd8e01310d3d323114a84a0b5cf68a351e1d1de0a4ba9d67"
@@ -521382,13 +521393,14 @@ measured_at = "2026-12-24T13:16:03+00:00"
 ["GOLDDE.0x005ac110"]
 size = 3819
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T08:46:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_RunSoeldnerbuchDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunSoeldnerbuchDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
 
 ["GOLDDE.0x005ac110".verification]
 source_hash = "ab6cd0be03e9c0035c06ec9f75ce7c79c63d04167a6cf3e239c7b75fefc31db4"
@@ -521421,13 +521433,14 @@ updated_by = "test"
 ["GOLDDE.0x005ad000"]
 size = 323
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunBonusAmountDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_RunBonusAmountDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunBonusAmountDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunBonusAmountDialog.c"
 
 ["GOLDDE.0x005ad000".verification]
 source_hash = "1d48d8811e782e1bf3cc7da99ad9fbe6dad06f738af9b0aab5b11cf82bf6dc25"
@@ -521454,13 +521467,14 @@ measured_at = "2026-12-23T12:28:10+00:00"
 ["GOLDDE.0x005ad150"]
 size = 4322
 status = "SIZE_MISMATCH"
-updated_by = "test"
-updated_at = "2026-12-23T07:47:12+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_RunPersonalbuchDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunPersonalbuchDialog"
 similarity = 96.438804
+moved_from = "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c"
 
 [["GOLDDE.0x005ad150".status_history]]
 old_status = "NEAR_MATCHING"
@@ -684438,13 +684452,14 @@ measured_at = "2026-12-23T12:25:44+00:00"
 ["GOLDDETL.0x00598470"]
 size = 102
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearGauge.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:08+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_ClearGauge"
 kind = "FUNCTION"
 symbol = "_d2_ClearGauge"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearGauge.c"
 
 ["GOLDDETL.0x00598470".verification]
 source_hash = "a18bcb98c519ec06d3789468cbb255f281462aa695e192e65d849ac02148ebef"
@@ -684471,13 +684486,14 @@ measured_at = "2026-12-22T17:22:05+00:00"
 ["GOLDDETL.0x005984e0"]
 size = 453
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_PopulateBookActionGauge"
 kind = "FUNCTION"
 symbol = "_d2_PopulateBookActionGauge"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c"
 
 ["GOLDDETL.0x005984e0".verification]
 source_hash = "393d467f86d152bfef093744c7c3a72025c61aeb06a2eaf005b4448ffd07b545"
@@ -684504,13 +684520,14 @@ measured_at = "2026-12-23T12:27:40+00:00"
 ["GOLDDETL.0x005986b0"]
 size = 640
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T10:37:46+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_InitWorkerOverlaySlots"
 kind = "FUNCTION"
 symbol = "_d2_InitWorkerOverlaySlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c"
 
 ["GOLDDETL.0x005986b0".verification]
 source_hash = "0ada23d616951e5d9d4829fab43ce23a7e52aeca278899ef7132420a723aa1d7"
@@ -684549,13 +684566,14 @@ updated_by = "test"
 ["GOLDDETL.0x00598930"]
 size = 459
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T00:56:53+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_UpdateWorkerOverlaySlots"
 kind = "FUNCTION"
 symbol = "_d2_UpdateWorkerOverlaySlots"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
 
 ["GOLDDETL.0x00598930".verification]
 source_hash = "0fa74d636c095c3786c85a2db2771754d845383d31300459af8ee77f1878eff2"
@@ -684594,13 +684612,14 @@ updated_by = "test"
 ["GOLDDETL.0x00598b00"]
 size = 5499
 status = "SIZE_MISMATCH"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_ShowPersonalbuch"
 kind = "FUNCTION"
 symbol = "_d2_ShowPersonalbuch"
 similarity = 59.746835
+moved_from = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
 
 ["GOLDDETL.0x00598b00".verification]
 source_hash = "f889c2705edd1334fd8e01310d3d323114a84a0b5cf68a351e1d1de0a4ba9d67"
@@ -684627,13 +684646,14 @@ measured_at = "2026-12-24T13:16:07+00:00"
 ["GOLDDETL.0x0059a080"]
 size = 3794
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:16:40+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_RunSoeldnerbuchDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunSoeldnerbuchDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
 
 ["GOLDDETL.0x0059a080".verification]
 source_hash = "ab6cd0be03e9c0035c06ec9f75ce7c79c63d04167a6cf3e239c7b75fefc31db4"
@@ -684666,13 +684686,14 @@ updated_by = "test"
 ["GOLDDETL.0x0059af60"]
 size = 324
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T13:19:40+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunBonusAmountDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_RunBonusAmountDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunBonusAmountDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunBonusAmountDialog.c"
 
 ["GOLDDETL.0x0059af60".verification]
 source_hash = "1d48d8811e782e1bf3cc7da99ad9fbe6dad06f738af9b0aab5b11cf82bf6dc25"
@@ -684711,13 +684732,14 @@ updated_by = "test"
 ["GOLDDETL.0x0059b0b0"]
 size = 4297
 status = "SIZE_MISMATCH"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 name = "d2_RunPersonalbuchDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunPersonalbuchDialog"
 similarity = 96.415327
+moved_from = "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c"
 
 ["GOLDDETL.0x0059b0b0".verification]
 source_hash = "f88b39fa4abd228300eabb5a087cc776907e4230f2150863d90f9aa8afd9b425"
@@ -940602,12 +940624,13 @@ measured_at = "2026-12-23T12:24:42+00:00"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearGauge.c"
+updated_at = "2026-12-24T16:58:08+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 symbol = "_d2_ClearGauge"
 kind = "FUNCTION"
 name = "d2_ClearGauge"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearGauge.c"
 
 ["GOLDTL.0x005b5c70".verification]
 source_hash = "a18bcb98c519ec06d3789468cbb255f281462aa695e192e65d849ac02148ebef"
@@ -940635,12 +940658,13 @@ measured_at = "2026-12-22T17:21:10+00:00"
 size = 453
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c"
+updated_at = "2026-12-24T16:58:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 symbol = "_d2_PopulateBookActionGauge"
 kind = "FUNCTION"
 name = "d2_PopulateBookActionGauge"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c"
 
 ["GOLDTL.0x005b5ce0".verification]
 source_hash = "393d467f86d152bfef093744c7c3a72025c61aeb06a2eaf005b4448ffd07b545"
@@ -940679,13 +940703,14 @@ updated_by = "verify"
 ["GOLDTL.0x005b5eb0"]
 size = 640
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T10:37:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 symbol = "_d2_InitWorkerOverlaySlots"
 name = "d2_InitWorkerOverlaySlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c"
 
 ["GOLDTL.0x005b5eb0".verification]
 source_hash = "0ada23d616951e5d9d4829fab43ce23a7e52aeca278899ef7132420a723aa1d7"
@@ -940730,13 +940755,14 @@ updated_by = "test"
 ["GOLDTL.0x005b6130"]
 size = 459
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-13T12:37:24+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 symbol = "_d2_UpdateWorkerOverlaySlots"
 name = "d2_UpdateWorkerOverlaySlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
 
 ["GOLDTL.0x005b6130".verification]
 source_hash = "0fa74d636c095c3786c85a2db2771754d845383d31300459af8ee77f1878eff2"
@@ -940784,13 +940810,14 @@ status = "SIZE_MISMATCH"
 blocker = "SIZE 481/5643: prologue wants entity in esi before push edi/stos (native mov esi,[esp+arg] then stos); rebuilt rematerializes into edi after stos. Null-check probe dropped to 296. *entity-after-clear reorder inert. Do not climb. p2-00 (2026-12-21): Native zero-extends f.row[0x223] and compares f.row[0x230] as bytes; casting both to unsigned char is locally right but lowers matches 488 to 473-476 and aligned similarity 63.1 to 62.9 because register choice shifts elsewhere in the 5.5 KB body. Size residue +144 is elsewhere."
 blocker_delta = 144
 note = "Goal63 native mapping. Personnel/mercenary book controller. Selects Personalbuch or Soeldnerbuch templates, creates and updates per-entity personnel rows, processes pay_meister/pay_worker controls, then destroys temporary GUI state. Evidence: 0x5b63c1 -> Buch\\Personalbuch_1_Diebesgilde. retain fcn_005b6300; role mapping only. Gold counterpart GOLD.0x005aacd0, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.93022 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "blocker"
-updated_at = "2026-12-21T12:13:43+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:33+00:00"
 name = "d2_ShowPersonalbuch"
-file = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 symbol = "_d2_ShowPersonalbuch"
 kind = "FUNCTION"
 similarity = 59.746835
+moved_from = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
 
 ["GOLDTL.0x005b6300".verification]
 source_hash = "f889c2705edd1334fd8e01310d3d323114a84a0b5cf68a351e1d1de0a4ba9d67"
@@ -940835,13 +940862,14 @@ updated_by = "test"
 ["GOLDTL.0x005b7880"]
 size = 3794
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:40:07+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:39+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 symbol = "_d2_RunSoeldnerbuchDialog"
 name = "d2_RunSoeldnerbuchDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
 
 ["GOLDTL.0x005b7880".verification]
 source_hash = "ab6cd0be03e9c0035c06ec9f75ce7c79c63d04167a6cf3e239c7b75fefc31db4"
@@ -940875,12 +940903,13 @@ updated_by = "test"
 size = 324
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunBonusAmountDialog.c"
+updated_at = "2026-12-24T16:58:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 symbol = "_d2_RunBonusAmountDialog"
 name = "d2_RunBonusAmountDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunBonusAmountDialog.c"
 
 ["GOLDTL.0x005b8760".verification]
 source_hash = "1d48d8811e782e1bf3cc7da99ad9fbe6dad06f738af9b0aab5b11cf82bf6dc25"
@@ -940922,13 +940951,14 @@ status = "SIZE_MISMATCH"
 blocker = "prologue register cascade unreachable from C: native is ent->eax, -1->ebx, 0->ebp, base->edx, and every source form makes MSVC hoist the constant and take eax; volatile forces the stores but emits 8-byte immediates. Best measured 428 match at object 4300 with volatile hD, nSlots=0 and pkt 0xfc p2-00 (2026-12-21): Native re-indexes ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) gebaeude].worker_kind[0] for the hire message (line 451) instead of the cached entity_zeiger: 4264 -> 4283 of 4297, aligned 77.5% -> 78.7%, but positional matches 997 -> 993, so not applied; doing the same at line 403 drops to 419 matches. Remaining: native holds -1 in esi for the DialogButtonAction tests and packet stores, loads gebaeude into ebx at packet2, and duplicates that block tail (jmp 0x96a); frame offsets differ by 4 from 0x34 up."
 blocker_delta = 33
 note = "Goal70 native-only role mapping: Building personnel / worker-slot book controller. Original identifier and source-unit placement remain unresolved; retain the address placeholder. Builds the Personalbuch_2/3/4 or Soeldnerbuch_1 book view for a supplied entity, creates up to12 worker-slot rows in0x5c-byte local records, refreshes assignments and worker controls, and sends packet-builder operations after selections. Calls the shared UI loop and restores UI state through an external tail service. Complete executable extent 4297 bytes; inventory span 4304 bytes, with alignment kept separate. Related Gold native body 0x5ad2a0 (4322 executable bytes) is supported by complete native/Kuna role comparison and paired resources; its source, full operands and selected provider remain unverified. Kuna follows the532ef0 shared tail and loses the alloca-probe stack frame, presenting18 apparent arguments; this is not an established native prototype. The catalog dossier also contains the next809-byte transport-cart dialog and its resource string; that next entry is excluded from this role. Stock LIBCMT miss is inconclusive for other libraries; partial FLIRT failure-helper collisions are rejected using the complete game/UI body. No C source, comparison verdict, storage owner or raw-link provider is registered. Evidence .scratch/goal70/no-source-large/manifest.json and REPORT.md; reviewed boundary repair is recorded separately."
-updated_by = "blocker"
-updated_at = "2026-12-21T12:13:46+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:58:50+00:00"
 name = "d2_RunPersonalbuchDialog"
-file = "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c"
+file = "src/Develop/Units/d2.v1/d2_gauge_controls.c"
 symbol = "_d2_RunPersonalbuchDialog"
 kind = "FUNCTION"
 similarity = 96.415327
+moved_from = "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c"
 
 ["GOLDTL.0x005b88b0".verification]
 source_hash = "f88b39fa4abd228300eabb5a087cc776907e4230f2150863d90f9aa8afd9b425"
