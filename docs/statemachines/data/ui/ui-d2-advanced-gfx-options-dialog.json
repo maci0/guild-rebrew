@@ -190,7 +190,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes without OK. The stored graphics options are applied again, which undoes the preview.",
-      "src": "d2_RunAdvancedGfxOptionsDialog.c:109"
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:115"
     }
   ],
   "notes": [

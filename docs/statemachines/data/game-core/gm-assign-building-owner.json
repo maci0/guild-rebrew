@@ -244,6 +244,6 @@
     }
   ],
   "notes": [
-    "Server body: spiel.c:5868..3571. Client body: spiel.c:6071..3772. The server has no production setting, texture or pennant step."
+    "Server body: spiel.c:5868..5918. Client body: spiel.c:6071..6160. The server has no production setting, texture or pennant step."
   ]
 }

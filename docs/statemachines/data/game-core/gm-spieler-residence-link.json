@@ -174,7 +174,7 @@
       "event": "set-wohnsitz",
       "guard": "is_house && !has_room",
       "doc": "The house is full, so the command is refused with the log line \"Residence is full\" and nothing changes.",
-      "src": "command.c:13398"
+      "src": "command.c:12425"
     },
     {
       "from": "housed",
@@ -182,7 +182,7 @@
       "event": "set-wohnsitz",
       "guard": "is_house && !has_room",
       "doc": "The new house is full, so the command is refused and the character keeps his home.",
-      "src": "command.c:13398"
+      "src": "command.c:12425"
     },
     {
       "from": "homeless",
@@ -192,14 +192,14 @@
         "residents = residents + (is_house ? 1 : 0)"
       ],
       "doc": "The character gets the building as home. A house counts one more resident; any other building is linked without a count.",
-      "src": "command.c:13426"
+      "src": "command.c:12443"
     },
     {
       "from": "housed",
       "to": "housed",
       "event": "set-wohnsitz",
       "doc": "The character moves. The new house gains a resident and the old one, if it is a house with residents, loses one.",
-      "src": "command.c:13426"
+      "src": "command.c:12443"
     },
     {
       "from": "homeless",

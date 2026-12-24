@@ -473,7 +473,7 @@
       "actions": [
         "flags |= 0x20"
       ],
-      "src": "command.c:12194",
+      "src": "command.c:10301",
       "doc": "The client reports that it finished its round start work and is ready for the clock."
     },
     {
@@ -484,7 +484,7 @@
         "flags |= 0x40"
       ],
       "doc": "The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (server.c:1680).",
-      "src": "command.c:12198"
+      "src": "command.c:10305"
     },
     {
       "from": "playing",

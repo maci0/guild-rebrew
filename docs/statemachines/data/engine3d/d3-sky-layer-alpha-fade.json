@@ -138,7 +138,7 @@
         "progress = 100"
       ],
       "doc": "The target argument is ignored; both ends are set to the current alpha.",
-      "src": "d3_sky.c:802"
+      "src": "d3_sky.c:811"
     },
     {
       "from": "fading",

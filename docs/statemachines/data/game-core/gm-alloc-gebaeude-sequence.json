@@ -196,7 +196,7 @@
         "gm_RandomMod"
       ],
       "doc": "The building has its display name, a random unused one from the prototype's list when there is one.",
-      "src": "spiel.c:4863"
+      "src": "spiel.c:4866"
     },
     {
       "from": "components",

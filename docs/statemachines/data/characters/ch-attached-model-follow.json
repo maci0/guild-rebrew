@@ -87,14 +87,14 @@
       "from": "synced",
       "to": "stale",
       "event": "owner-moved",
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:93",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:94",
       "doc": "The character moved away from the position the model was last placed for."
     },
     {
       "from": "stale",
       "to": "stale",
       "event": "owner-moved",
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:93",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:94",
       "doc": "The character moved again before the model caught up."
     },
     {
@@ -105,7 +105,7 @@
       "actions": [
         "height_mode = 0"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:95",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:96",
       "doc": "The character did not move and no forced update was asked for, so the model stays."
     },
     {
@@ -116,7 +116,7 @@
       "actions": [
         "height_mode = 0"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:90",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:91",
       "doc": "The character pulls nothing, so there is no model to move."
     },
     {
@@ -133,7 +133,7 @@
         "d3_SetObjectRotation",
         "d3sm_3D2SuperMap"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:133",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:134",
       "doc": "The model is placed behind the character on flat ground and keeps its height."
     },
     {
@@ -151,7 +151,7 @@
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:152",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:153",
       "doc": "A forced update places the model and snaps it to the floor height at once."
     },
     {
@@ -169,7 +169,7 @@
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:155",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:156",
       "doc": "The model is placed behind the character and its height eases toward the floor."
     },
     {
