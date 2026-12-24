@@ -69,14 +69,18 @@ typedef struct DialogState {
 	int row;                 /* 0x19c */
 } DialogState;               /* SIZE 0x1a0 */
 
+/* A chosen object with its id. */
 typedef struct {
-	char* item;         /* 0x00 */
-	int value;          /* 0x04 */
-	unsigned char kind; /* 0x08 */
+	char* item;
+	int id;
+} PickRef;
+
+typedef struct {
+	PickRef first;      /* 0x00 building slot */
+	unsigned char kind; /* 0x08 slot index of the first object */
 	char pad09[3];
-	char* item2; /* 0x0c */
-	int value2;  /* 0x10 */
-} PickResult;    /* SIZE 0x14 */
+	PickRef second; /* 0x0c hire candidate, or none with id -1 */
+} PickResult;       /* SIZE 0x14 */
 
 extern char* lpObjektePROT;
 extern int d2_GraveSlotIconIds[4];
@@ -496,6 +500,17 @@ void d2_PopulateHireCandidateRows(
 
 #define GRAVEYARD_PICKER_CALLBACK ((int) d2_RunGraveyardPickerDialog)
 
+/* Stores an object and its id in the first (place 0) or second place of the
+ * result. Inferred: the clients hold no separate copy, but choosing the place by
+ * an inline argument gives the native code of both result blocks. */
+__inline static void d2_SetPick(PickResult* result, int place, char* item)
+{
+	PickRef* ref = place ? &result->second : &result->first;
+
+	ref->item = item;
+	ref->id = *(int*) item;
+}
+
 /* ADDRESS: GOLDTL 0x0058bb10 */
 /* ADDRESS: GOLD 0x00583500 */
 /* ADDRESS: GOLDDETL 0x005717d0 */
@@ -522,8 +537,8 @@ void d2_RunGraveyardPickerDialog(
 	int* ip;
 	start = gm_GameTicks;
 	if (result != 0) {
-		result->item = 0;
-		result->item2 = 0;
+		result->first.item = 0;
+		result->second.item = 0;
 	}
 	dlg = d2_LoadForm(0, 0, "Locations\\Friedhof\\Graves");
 	st.handle = dlg;
@@ -588,20 +603,14 @@ void d2_RunGraveyardPickerDialog(
 						st.row = i;
 						found = 1;
 						if (result != 0) {
-							int* value = &result->value;
-
-							result->item = (char*) st.entries[st.selected].item;
-							*value = st.entries[st.selected].item->id;
-							result->kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), result->item);
-							result->item2 = st.rows[i].item;
-							result->value2 = *(int*) result->item2;
+							d2_SetPick(result, 0, (char*) st.entries[st.selected].item);
+							result->kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), result->first.item);
+							d2_SetPick(result, 1, st.rows[i].item);
 						}
 						if (callback != 0) {
-							rec.item = (char*) st.entries[st.selected].item;
-							rec.value = *(int*) rec.item;
-							rec.kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), rec.item);
-							rec.item2 = st.rows[i].item;
-							rec.value2 = *(int*) rec.item2;
+							d2_SetPick(&rec, 0, (char*) st.entries[st.selected].item);
+							rec.kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), rec.first.item);
+							d2_SetPick(&rec, 1, st.rows[i].item);
 							d2_SetFormVisibility(st.handle, 0);
 							callback(graveyard, &rec);
 							d2_SetFormVisibility(st.handle, 1);
@@ -614,20 +623,16 @@ void d2_RunGraveyardPickerDialog(
 			}
 			else if (mode == 1 && d2_CurrentElementId == st.button) {
 				if (result != 0) {
-					int* value = &result->value;
-
-					result->item = (char*) st.entries[st.selected].item;
-					*value = st.entries[st.selected].item->id;
-					result->kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), result->item);
-					result->item2 = 0;
-					result->value2 = -1;
+					d2_SetPick(result, 0, (char*) st.entries[st.selected].item);
+					result->kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), result->first.item);
+					result->second.item = 0;
+					result->second.id = -1;
 				}
 				if (callback != 0) {
-					rec1.item = (char*) st.entries[st.selected].item;
-					rec1.value = *(int*) rec1.item;
-					rec1.kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), rec1.item);
-					rec1.item2 = 0;
-					rec1.value2 = -1;
+					d2_SetPick(&rec1, 0, (char*) st.entries[st.selected].item);
+					rec1.kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), rec1.first.item);
+					rec1.second.item = 0;
+					rec1.second.id = -1;
 					d2_SetFormVisibility(st.handle, 0);
 					callback(graveyard, &rec1);
 					d2_SetFormVisibility(st.handle, 1);
