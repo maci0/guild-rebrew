@@ -291,7 +291,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 					if (MARKUP_SKIP(tile) == 0) {
 						tval = MARKUP_TOKEN(i)->x_position;
 						lim = MARKUP_X(tile);
-						while (1) {
+						do {
 							if (tval + x <= lim) {
 								break;
 							}
@@ -309,7 +309,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 								break;
 							}
 							x = base;
-						}
+						} while (1);
 					}
 					kp++;
 					nrem--;

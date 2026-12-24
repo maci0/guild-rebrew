@@ -123,9 +123,12 @@ D3_BOUNDS_VERTEX* d3_ComputeNodeBoundsBox(char* object, D3_BOUNDS_MESH* n, float
 		vertex = n->vertices + n->vertex_count;
 		for (i = 0; i < 8; i++, vertex++) {
 			point = vertex->point;
-			vertex->x = point->x * matrix[0] + point->y * matrix[4] + point->z * matrix[8] + matrix[12];
-			vertex->y = point->x * matrix[1] + point->y * matrix[5] + point->z * matrix[9] + matrix[13];
-			vertex->z = point->x * matrix[2] + point->y * matrix[6] + point->z * matrix[10] + matrix[14];
+			vertex->x =
+				vertex->point->x * matrix[0] + vertex->point->y * matrix[4] + vertex->point->z * matrix[8] + matrix[12];
+			vertex->y = matrix[13] +
+						(vertex->point->x * matrix[1] + (vertex->point->y * matrix[5] + vertex->point->z * matrix[9]));
+			vertex->z = vertex->point->x * matrix[2] + vertex->point->y * matrix[6] + vertex->point->z * matrix[10] +
+						matrix[14];
 		}
 	}
 	return n->vertices + n->vertex_count;

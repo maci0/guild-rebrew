@@ -169,8 +169,8 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 		}
 	}
 	while (scale > 1) {
-		blocks = dstW / scale;
 		half = scale >> 1;
+		blocks = dstW / scale;
 		for (y = 0; y < blocks; y++) {
 			for (x = 0; x < blocks; x++) {
 				mid = (dst->heights[(y * scale) * dstW + x * scale] +

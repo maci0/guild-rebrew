@@ -136,6 +136,7 @@ typedef struct Master47de Master47de;
 /* ADDRESS: GOLDDE 0x004801f0 */
 void ai_RunResourceMaster(Master47de* master)
 {
+	int k;
 	register char* prod_slot;
 	register char* craft_slot;
 	register ENTITY_SLOT* meister;
@@ -428,8 +429,8 @@ planned:
 
 		v = meister->home_building.s32;
 		n = 0;
-		worker_entity = gm_EntitySlotTable;
-		for (; worker_entity < &gm_EntitySlotTable[0x300]; worker_entity++) {
+		for (k = 0; k < 768; k++) {
+			worker_entity = &gm_EntitySlotTable[k];
 			if (worker_entity->f8 > 0 && worker_entity->id != 0xffff && worker_entity->f2 != 0xa &&
 				worker_entity->f16c == v && worker_entity->worker_role_id != 0 && worker_entity->f184 != 0 &&
 				*(int*) (worker_entity->f184 + 0x2c) == *(int*) ((char*) v + 1) &&
@@ -441,7 +442,7 @@ planned:
 		}
 	}
 	st.avail = n;
-	if ((char*) meister->home_building.s32 == ai_MeisterDebugState.owner) {
+	if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32) {
 		ai_MeisterHelperCount = st.avail;
 	}
 	st.want = 0;

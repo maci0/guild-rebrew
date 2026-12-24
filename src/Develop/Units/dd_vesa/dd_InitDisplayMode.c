@@ -600,8 +600,8 @@ char dd_InitDisplayMode(
 			dd_BlueMask = 0xff;
 			break;
 		case 16:
-			g_1463578 = 5;
 			g_1463579 = 10;
+			g_1463578 = 5;
 			g_1464fbc = 0;
 			g_14650e4 = 3;
 			g_1463581 = 3;
