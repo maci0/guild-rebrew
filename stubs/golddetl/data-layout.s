@@ -2047,6 +2047,7 @@ VAR _io_RightButtonReleased, 0x14737e0
 VAR _io_RightButtonHeld, 0x14737e4
 VAR _g_14ce8e8, 0x14737e8
 VAR _io_MiddleButtonHeld, 0x14737e8
+VAR _io_RightButtonPressed, 0x14737ec
 VAR _io_MouseWheelUp, 0x1473800
 VAR _io_MouseWheelDown, 0x1473804
 VAR _io_KeyboardDevice, 0x147380c
