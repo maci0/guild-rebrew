@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 784" width="970" height="784" role="img" aria-labelledby="t d" data-machine="action-death-pact-collection" data-body="0 74 970 710">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 784" width="970" height="784" role="img" aria-labelledby="t d" data-machine="action-death-pact-collection" data-key="65e1c1532c28" data-body="0 74 970 710">
 <title id="t">Pakt mit dem Tod (death pact) debt collection, action 0x8e</title><desc id="d">Collects the death pact debt from the owner when the record comes due. The request comes from the third seance (d2_RunSeanceTreasureDialog, GOLDTL 0x0058e790): the player receives a quarter of his wealth (0.25 at 0x006628bc), held to 160000..800000, and this action collects the same amount 72 hours later. On the first dispatch the owner either pays the amount at +0xac from the treasury of the active town, or his living children (up to five ids at owner +0x68) take a health delta of -1001; without any children he takes it himself. The record is freed in the same call.</desc>
 <style>
 .fa-bg{fill:#0a1130}

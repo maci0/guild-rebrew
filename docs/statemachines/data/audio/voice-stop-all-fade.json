@@ -9,14 +9,12 @@
   "stateVar": "sb_VoicesFadingOut",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/sb_StopAllVoices.c",
       "function": "sb_StopAllVoices",
       "module": "GOLDTL",
       "va": "0x00423010",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sb_UpdateVoices.c",
       "function": "sb_UpdateVoices",
       "module": "GOLDTL",
       "va": "0x00422150",
@@ -104,7 +102,7 @@
         "sb_StopVoice"
       ],
       "doc": "Every playing voice is ended at once.",
-      "src": "sb_StopAllVoices.c:24"
+      "src": "sb_StopAllVoices:14"
     },
     {
       "from": "fading",
@@ -118,7 +116,7 @@
         "sb_StopVoice"
       ],
       "doc": "The fading flag is not cleared here.",
-      "src": "sb_StopAllVoices.c:24"
+      "src": "sb_StopAllVoices:14"
     },
     {
       "from": "*",
@@ -129,7 +127,7 @@
         "stopped = 0"
       ],
       "doc": "The game wants silence, so all sounds begin to fade together. fade_start_tick of every playing voice is set to now.",
-      "src": "sb_StopAllVoices.c:31"
+      "src": "sb_StopAllVoices:21"
     },
     {
       "from": "fading",
@@ -139,7 +137,7 @@
       "actions": [
         "stopped = 0"
       ],
-      "src": "sb_UpdateVoices.c:127",
+      "src": "sb_UpdateVoices:111",
       "doc": "No sound is playing any more. Normal per voice handling resumes."
     },
     {
@@ -153,7 +151,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:114",
+      "src": "sb_UpdateVoices:98",
       "doc": "The stop time is not over. Each playing sound keeps playing with its loudness recomputed from the elapsed time."
     },
     {
@@ -167,12 +165,12 @@
         "sb_StopVoice"
       ],
       "doc": "The flag stays 1 for this update because a voice was still playing when the loop saw it.",
-      "src": "sb_UpdateVoices.c:121"
+      "src": "sb_UpdateVoices:105"
     }
   ],
   "notes": [
     "During the fade the code sets the volume to elapsed / sb_StopAllFadeDuration * vol, which rises from 0 to vol. The body is RELOC matched, so this is what the game does.",
-    "Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its own older fade_start_tick, so it is usually past the duration and is ended on the next update (sb_UpdateVoices.c:112-121).",
+    "Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its own older fade_start_tick, so it is usually past the duration and is ended on the next update (sb_UpdateVoices:96-105).",
     "sb_UpdateVoices checks sb_VoicesFadingOut before sb_SampleFadeDuration, so this mode also runs when the normal fade duration is 0."
   ]
 }

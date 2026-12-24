@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 881 544" width="881" height="544" role="img" aria-labelledby="t d" data-machine="ui-d2-talent-level-dialog" data-body="0 74 881 470">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 881 544" width="881" height="544" role="img" aria-labelledby="t d" data-machine="ui-d2-talent-level-dialog" data-key="feee96b68ef5" data-body="0 74 881 470">
 <title id="t">Talent level popup</title><desc id="d">Action handler that tells the local player about a new talent level (form SPECIAL\TALENT_STUFE). It creates an action popup with a fanfare and spoken lines, waits until the player opens and dismisses it, then frees the action.</desc>
 <style>
 .fa-bg{fill:#0a1130}

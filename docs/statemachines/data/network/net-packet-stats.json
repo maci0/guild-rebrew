@@ -9,21 +9,18 @@
   "stateVar": "nt_PacketStats[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount",
   "sources": [
     {
-      "file": "src/Develop/Units/net/net.c",
       "function": "nt_ResetPacketStats",
       "module": "GOLDTL",
       "va": "0x00420b70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/net.c",
       "function": "nt_RecordPacketStats",
       "module": "GOLDTL",
       "va": "0x00420ba0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/net.c",
       "function": "nt_FormatPacketStats",
       "module": "GOLDTL",
       "va": "0x00420bf0",
@@ -82,7 +79,7 @@
     {
       "id": "reset",
       "label": "nt_ResetPacketStats()",
-      "doc": "First call in nt_ConnectTcp (nt_ConnectTcp in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn.c:52-53)."
+      "doc": "First call in nt_ConnectTcp (nt_ConnectTcp in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn:25-26)."
     },
     {
       "id": "record-recv",
@@ -119,7 +116,7 @@
         "recv_bytes += length"
       ],
       "doc": "A command from the server is added to its type's receive columns.",
-      "src": "net.c:617"
+      "src": "nt_RecordPacketStats:5"
     },
     {
       "from": "cleared",
@@ -131,7 +128,7 @@
         "sent_bytes += length"
       ],
       "doc": "A command to the server is added to its type's send columns.",
-      "src": "net.c:617"
+      "src": "nt_RecordPacketStats:5"
     },
     {
       "from": "counting",
@@ -143,7 +140,7 @@
         "recv_bytes += length"
       ],
       "doc": "A command from the server is added to its type's receive columns.",
-      "src": "net.c:617"
+      "src": "nt_RecordPacketStats:5"
     },
     {
       "from": "counting",
@@ -155,7 +152,7 @@
         "sent_bytes += length"
       ],
       "doc": "A command to the server is added to its type's send columns.",
-      "src": "net.c:617"
+      "src": "nt_RecordPacketStats:5"
     },
     {
       "from": "counting",
@@ -168,20 +165,20 @@
         "sent_bytes = 0"
       ],
       "doc": "A new connection attempt or the start of a new round wipes the table and the four totals.",
-      "src": "net.c:604"
+      "src": "nt_ResetPacketStats:3"
     },
     {
       "from": "cleared",
       "to": "cleared",
       "event": "reset",
       "doc": "The statistics are already empty, so nothing changes.",
-      "src": "net.c:604"
+      "src": "nt_ResetPacketStats:3"
     }
   ],
   "notes": [
-    "The guard compares the length with the type byte (packetLength > *packetData). Byte 0 of a command is its type and the word at +1 its total length including the 3 byte header: nt_Recv reads those 3 bytes first (net.c:833-834) and nt_FlushSend counts a send as complete when the offset equals the word at +1 (net.c:938). The guard therefore skips every command whose total length is not above its type number. Why it compares with the type is not visible in the code.",
+    "The guard compares the length with the type byte (packetLength > *packetData). Byte 0 of a command is its type and the word at +1 its total length including the 3 byte header: nt_Recv reads those 3 bytes first (nt_Recv:16-17) and nt_FlushSend counts a send as complete when the offset equals the word at +1 (nt_FlushSend:25). The guard therefore skips every command whose total length is not above its type number. Why it compares with the type is not visible in the code.",
     "The model shows one row. The real table has 106 rows, one per command type.",
-    "nt_ReceivedPacketCount and nt_SentPacketCount are cleared and printed but no reviewed function increments them, so nt_FormatPacketStats divides by them as they are (net.c:647).",
+    "nt_ReceivedPacketCount and nt_SentPacketCount are cleared and printed but no reviewed function increments them, so nt_FormatPacketStats divides by them as they are (nt_FormatPacketStats:20).",
     "nt_FormatPacketStats builds its lines with sprintf into a local buffer and does not pass them on in the client."
   ]
 }

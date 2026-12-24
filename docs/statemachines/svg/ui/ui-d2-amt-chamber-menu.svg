@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 576" width="540" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-amt-chamber-menu" data-body="0 74 540 502">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 576" width="540" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-amt-chamber-menu" data-key="583c19bcd9e2" data-body="0 74 540 502">
 <title id="t">Amt (office) chamber overview menu</title><desc id="d">Modal overview with seven office building buttons (form of d2_OpenTargetPicker without the first and last building). A click hides the overview, calls the caller's callback with the office group number and shows the overview again.</desc>
 <style>
 .fa-bg{fill:#0a1130}

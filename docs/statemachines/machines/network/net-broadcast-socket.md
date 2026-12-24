@@ -41,21 +41,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No socket | init | `socket_ok` | Socket open | The hosting client prepares to announce game data on the local network. |  | `WSAStartup` `socket` `setsockopt` `bind` | `nt_InitBroadcastSocket.c:43` |
-| 1 | No socket | init |  | No socket | No socket could be created. The system error text is fetched and dropped. |  | `GetLastError` `FormatMessageA` | `nt_InitBroadcastSocket.c:44` |
-| 2 | Socket open | init |  | Socket open | The socket already exists, so a second call changes nothing. |  |  | `nt_InitBroadcastSocket.c:39` |
-| 3 | Socket open | send |  | Socket open | One record goes out to every machine on the local network. | `datagrams++` |  | `nt_SendBroadcast.c:28` |
-| 4 | No socket | send |  | No socket | Without a socket the record is silently dropped. |  |  | `nt_SendBroadcast.c:17` |
-| 5 | Socket open | close |  | No socket | The game shuts down and releases the socket. |  |  | `nt_CloseBroadcastSocket.c:13` |
-| 6 | No socket | close |  | No socket | Nothing is open, so nothing is closed. |  |  | `nt_CloseBroadcastSocket.c:12` |
+| 0 | No socket | init | `socket_ok` | Socket open | The hosting client prepares to announce game data on the local network. |  | `WSAStartup` `socket` `setsockopt` `bind` | `nt_InitBroadcastSocket:12` |
+| 1 | No socket | init |  | No socket | No socket could be created. The system error text is fetched and dropped. |  | `GetLastError` `FormatMessageA` | `nt_InitBroadcastSocket:13` |
+| 2 | Socket open | init |  | Socket open | The socket already exists, so a second call changes nothing. |  |  | `nt_InitBroadcastSocket:8` |
+| 3 | Socket open | send |  | Socket open | One record goes out to every machine on the local network. | `datagrams++` |  | `nt_SendBroadcast:17` |
+| 4 | No socket | send |  | No socket | Without a socket the record is silently dropped. |  |  | `nt_SendBroadcast:6` |
+| 5 | Socket open | close |  | No socket | The game shuts down and releases the socket. |  |  | `nt_CloseBroadcastSocket:7` |
+| 6 | No socket | close |  | No socket | Nothing is open, so nothing is closed. |  |  | `nt_CloseBroadcastSocket:6` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | nt_InitBroadcastSocket(0x3039) | Called when the client started the local server (main_RunGameLoop.c:271). |
-| `send` | nt_SendBroadcast(buf, len) | he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard.c:64). |
-| `close` | nt_CloseBroadcastSocket() | Called at game shutdown (gm_ShutdownGameRuntime.c:146). |
+| `init` | nt_InitBroadcastSocket(0x3039) | Called when the client started the local server (main_RunGameLoop:86). |
+| `send` | nt_SendBroadcast(buf, len) | he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard:33). |
+| `close` | nt_CloseBroadcastSocket() | Called at game shutdown (gm_ShutdownGameRuntime:80). |
 
 ## Variables
 
@@ -75,6 +75,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The server does not keep a socket. SendBroadcastPacket (broadcast.c:13) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. broadcast.c also defines CloseBroadcastSocket for the same global, which is the server build's copy of nt_CloseBroadcastSocket.
+- The server does not keep a socket. SendBroadcastPacket (SendBroadcastPacket:1) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. Beside it stands CloseBroadcastSocket for the same global, the server build's copy of nt_CloseBroadcastSocket.
 - nt_InitBroadcastSocket does not check setsockopt or bind.
 - he_BroadcastLeaderboard (0x00559200) sends by UDP first a header record with column titles (one is "Gewinnpunkte", victory points), then eight ranking rows. Not every field has been worked out.

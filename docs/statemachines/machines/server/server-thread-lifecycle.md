@@ -51,14 +51,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No thread | init | `create_ok` | Thread running | The host game starts the server and the thread begins to run. | `ret = 1` | `CreateThread` `ServerMainThread` | `server.c:185` |
-| 1 | No thread | init |  | No thread | CreateThread failed. The handle stays 0. | `ret = 0` |  | `server.c:186` |
-| 2 | No thread | exit |  | No thread | Exit returns at once when the handle is 0. |  |  | `server.c:198` |
-| 3 | Thread running | exit |  | Exit waits | The host game asks the server to stop and waits for it. | `shutdown_requested = 1` |  | `server.c:201` |
-| 4 | Thread running | thread-aborts |  | Thread ended on its own | The server stopped by itself after an error or because the host left the lobby. |  | `srv_CleanupSockets` | `server.c:802` |
-| 5 | Exit waits | thread-sees-flag |  | Thread terminated | The thread clears the flag and returns (server.c:641). Exit leaves its wait loop (server.c:204) and terminates the thread handle (server.c:206). | `shutdown_requested = 0` | `TerminateThread` `CloseHandle` | `server.c:640` |
-| 6 | Exit waits | thread-aborts |  | Exit waits without a thread | The server thread ends because of an error while the host waits for it to stop. cleanup_and_exit does not clear the flag, so the wait never ends. |  |  | `server.c:802` |
-| 7 | Thread ended on its own | exit |  | Exit waits without a thread | The host game asks an already ended server to stop and waits for an answer that cannot come. | `shutdown_requested = 1` |  | `server.c:201` |
+| 0 | No thread | init | `create_ok` | Thread running | The host game starts the server and the thread begins to run. | `ret = 1` | `CreateThread` `ServerMainThread` | `Init:8` |
+| 1 | No thread | init |  | No thread | CreateThread failed. The handle stays 0. | `ret = 0` |  | `Init:9` |
+| 2 | No thread | exit |  | No thread | Exit returns at once when the handle is 0. |  |  | `Exit:3` |
+| 3 | Thread running | exit |  | Exit waits | The host game asks the server to stop and waits for it. | `shutdown_requested = 1` |  | `Exit:6` |
+| 4 | Thread running | thread-aborts |  | Thread ended on its own | The server stopped by itself after an error or because the host left the lobby. |  | `srv_CleanupSockets` | `ServerMainThread:585` |
+| 5 | Exit waits | thread-sees-flag |  | Thread terminated | The thread clears the flag and returns (ServerMainThread:424). Exit leaves its wait loop (Exit:9) and terminates the thread handle (Exit:11). | `shutdown_requested = 0` | `TerminateThread` `CloseHandle` | `ServerMainThread:423` |
+| 6 | Exit waits | thread-aborts |  | Exit waits without a thread | The server thread ends because of an error while the host waits for it to stop. cleanup_and_exit does not clear the flag, so the wait never ends. |  |  | `ServerMainThread:585` |
+| 7 | Thread ended on its own | exit |  | Exit waits without a thread | The host game asks an already ended server to stop and waits for an answer that cannot come. | `shutdown_requested = 1` |  | `Exit:6` |
 
 ## Events
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The flag is cleared only at server.c:641, inside the game loop. The lobby loop and the receive loop leave their loop when the flag is set (server.c:290, server.c:423) and continue with the next phase, so the flag is cleared only once the thread reaches the game loop.
-- The send loop (server.c:476) and the player allocation loop (server.c:585) do not test the flag.
+- The flag is cleared only at ServerMainThread:424, inside the game loop. The lobby loop and the receive loop leave their loop when the flag is set (ServerMainThread:73, ServerMainThread:206) and continue with the next phase, so the flag is cleared only once the thread reaches the game loop.
+- The send loop (ServerMainThread:259) and the player allocation loop (ServerMainThread:368) do not test the flag.
 - exit-blocked follows from the code paths above. It was not observed at run time.
-- SERVERDE: Init uses _beginthread and treats -1 as failure. Exit does not call TerminateThread or CloseHandle (server.c:205).
+- SERVERDE: Init uses _beginthread and treats -1 as failure. Exit does not call TerminateThread or CloseHandle (Exit:10).

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1284 1292" width="1284" height="1292" role="img" aria-labelledby="t d" data-machine="ai-method-zunft-preismanipulation" data-body="0 74 1284 1218">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1284 1292" width="1284" height="1292" role="img" aria-labelledby="t d" data-machine="ai-method-zunft-preismanipulation" data-key="1c7986bf0bed" data-body="0 74 1284 1218">
 <title id="t">AI method 0x36 Zunft Preismanipulation</title><desc id="d">Computer player method 0x36: a guild master manipulates prices (Preismanipulation). The pick callback rates up to seven trades by workshop levels in town and by the price ratio of their goods, takes the trade with the lowest score as target and decides the direction (-1 or +1). The run callback forwards the order to gm_ExecZunftPreismanipulation.</desc>
 <style>
 .fa-bg{fill:#0a1130}

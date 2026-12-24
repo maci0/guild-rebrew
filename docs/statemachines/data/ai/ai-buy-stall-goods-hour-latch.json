@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_BuyStallGoods",
-      "file": "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c",
       "module": "GOLDTL",
       "va": "0x00487470",
       "status": "RELOC",
@@ -73,7 +72,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods.c:66",
+      "src": "ai_BuyStallGoods:24",
       "doc": "The master is done for this round; the latch is not touched."
     },
     {
@@ -84,7 +83,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods.c:66",
+      "src": "ai_BuyStallGoods:24",
       "doc": "The master is done for this round; the latch is not touched."
     },
     {
@@ -95,7 +94,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods.c:70",
+      "src": "ai_BuyStallGoods:28",
       "doc": "Outside 07:00, 12:00 and 18:00 the latch is released."
     },
     {
@@ -105,7 +104,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods.c:73",
+      "src": "ai_BuyStallGoods:31",
       "doc": "The check already ran in this hour."
     },
     {
@@ -115,11 +114,11 @@
       "actions": [
         "ran = 1"
       ],
-      "src": "ai_BuyStallGoods.c:77",
+      "src": "ai_BuyStallGoods:35",
       "doc": "The first call in a purchase hour runs the check and sets the latch."
     }
   ],
   "notes": [
-    "The bit is set before the owner state and bit 8 checks at lines 80 and 83, so a call that fails those checks still uses up the hour."
+    "The bit is set before the owner state and bit 8 checks at ai_BuyStallGoods:37,40, so a call that fails those checks still uses up the hour."
   ]
 }

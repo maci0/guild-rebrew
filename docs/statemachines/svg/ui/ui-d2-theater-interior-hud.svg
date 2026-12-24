@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 913 337" width="913" height="337" role="img" aria-labelledby="t d" data-machine="ui-d2-theater-interior-hud" data-body="0 74 913 263">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 913 337" width="913" height="337" role="img" aria-labelledby="t d" data-machine="ui-d2-theater-interior-hud" data-key="da5de3843e58" data-body="0 74 913 263">
 <title id="t">Theater interior HUD</title><desc id="d">Frame loop of the theatre interior. The play hotspot needs UI flag 0x200, the card game hotspot is always registered.</desc>
 <style>
 .fa-bg{fill:#0a1130}

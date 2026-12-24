@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594 368" width="594" height="368" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-camera-drag" data-body="0 74 594 294">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594 368" width="594" height="368" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-camera-drag" data-key="3ef2d9c04756" data-body="0 74 594 294">
 <title id="t">Kanone camera mouse drag latch</title><desc id="d">Mouse drag latch of the Kanone (cannon) aiming camera. Holding the left button inside the play area latches an anchor and then turns the camera by the cursor delta. Without a drag the camera is steered by the arrow keys and the screen edges.</desc>
 <style>
 .fa-bg{fill:#0a1130}

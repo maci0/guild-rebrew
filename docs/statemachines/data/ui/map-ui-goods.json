@@ -8,14 +8,12 @@
   "summary": "Trade and inventory dialogs: the 2 machines of this part of the game and what activates them. The player opens a dialog about goods, money or staff, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_AddDisplayCounter.c",
       "function": "d2_AddDisplayCounter",
       "module": "GOLDTL",
       "va": "0x00473690",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_PopulateInventoryGrid.c",
       "function": "d2_PopulateInventoryGrid",
       "module": "GOLDTL",
       "va": "0x005a5440",

@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x88.c",
       "function": "he_StartAction0x88",
       "module": "GOLDTL",
       "va": "0x00578380",
@@ -51,7 +50,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69)."
     }
   ],
   "initial": "created",
@@ -89,7 +88,7 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
-      "src": "he_StartAction0x88.c:23",
+      "src": "he_StartAction0x88:6",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -108,7 +107,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "The house is already haunting this target, so the second cast is refused and the house is told (text 0x4096). Text 0x4096 goes to the acting house.",
-      "src": "he_StartAction0x88.c:27"
+      "src": "he_StartAction0x88:10"
     },
     {
       "from": "created",
@@ -124,7 +123,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x88.c:44",
+      "src": "he_StartAction0x88:27",
       "doc": "The request carries no f_b4 reference (what it identifies is unknown), so the cast is cancelled."
     },
     {
@@ -141,7 +140,7 @@
         "cm_SendSetHE",
         "gm_ModifyHealth"
       ],
-      "src": "he_StartAction0x88.c:48",
+      "src": "he_StartAction0x88:31",
       "doc": "The haunting begins: the caster pays f_b8 action points and the first step is due in a minute."
     }
   ],

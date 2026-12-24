@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3_InvalidateFloorChunks",
-      "file": "src/Develop/Units/d3/d3_InvalidateFloorChunks.c",
       "module": "GOLDTL",
       "va": "0x0043bf20",
       "status": "EXACT",
@@ -18,7 +17,6 @@
     },
     {
       "function": "d3_RenderFloor",
-      "file": "src/Develop/Units/d3/d3_RenderFloor.c",
       "module": "GOLD",
       "va": "0x004439e0",
       "status": "RELOC",
@@ -26,7 +24,6 @@
     },
     {
       "function": "d3_BuildFloorGeometry",
-      "file": "src/Develop/Units/d3/d3_IsFloorBlockUniform.c",
       "module": "GOLDTL",
       "va": "0x0043c2c0",
       "status": "RELOC",
@@ -34,7 +31,6 @@
     },
     {
       "function": "d3_MarkFloorUniformBlocks",
-      "file": "src/Develop/Units/d3/d3_MarkFloorUniformBlocks.c",
       "module": "GOLDTL",
       "va": "0x0043c1d0",
       "status": "RELOC",
@@ -42,14 +38,12 @@
     },
     {
       "function": "d3_InitializeFloorGrid",
-      "file": "src/Develop/Units/d3/d3_InitializeFloorGrid.c",
       "module": "GOLD",
       "va": "0x00441f50",
       "basis": "source"
     },
     {
       "function": "d3_InitFloorGeometryBuffers",
-      "file": "src/Develop/Units/d3/d3_InitFloorGeometryBuffers.c",
       "module": "GOLD",
       "va": "0x00441ea0",
       "status": "RELOC",
@@ -57,7 +51,6 @@
     },
     {
       "function": "d3_InvalidateSceneRenderCache",
-      "file": "src/Develop/Units/d3/d3_InvalidateSceneRenderCache.c",
       "module": "GOLDTL",
       "va": "0x00438af0",
       "status": "RELOC",
@@ -65,14 +58,12 @@
     },
     {
       "function": "PrepareFloorWater",
-      "file": "src/Develop/Units/d3/PrepareFloorWater.c",
       "module": "GOLD",
       "va": "0x00440360",
       "basis": "source"
     },
     {
       "function": "d3_ReloadFloorTextureSlot",
-      "file": "src/Develop/Units/d3/d3_ReloadFloorTextureSlot.c",
       "module": "GOLDDETL",
       "va": "0x00438540",
       "basis": "source"
@@ -134,7 +125,7 @@
         "lod_reset = 1"
       ],
       "doc": "Sets the bit and the previous LOD step of all 64 chunks to 0xff (TL floor+0x28f, GOLD floor+0x13f).",
-      "src": "d3_InvalidateFloorChunks.c:31"
+      "src": "d3_InvalidateFloorChunks:7"
     },
     {
       "from": "*",
@@ -144,7 +135,7 @@
         "lod_reset = 0"
       ],
       "doc": "The floor data changed, so the bit is set and the chunk LOD steps are kept.",
-      "src": "d3_IsFloorBlockUniform.c:152"
+      "src": "d3_BuildFloorGeometry:78"
     },
     {
       "from": "dirty",
@@ -176,8 +167,8 @@
     }
   ],
   "notes": [
-    "Setters: d3_InvalidateFloorChunks.c:13 and :31, d3_IsFloorBlockUniform.c:152 and :155 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks.c:30, d3_InitializeFloorGrid.c:82, d3_InitFloorGeometryBuffers.c:38, d3_InvalidateSceneRenderCache.c:26 and :52, PrepareFloorWater.c:685. d3_CreateFloor.c:71 and d3_floor_grid.c:309 mask renderFlags with 0xe1, which keeps bit 0.",
-    "The consumer, d3_RenderFloor, was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor.c:248 and :745 show the same.",
+    "Setters: GOLD.d3_InvalidateFloorChunks:7, d3_InvalidateFloorChunks:7, d3_BuildFloorGeometry:78,81 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks:27, d3_InitializeFloorGrid:71, d3_InitFloorGeometryBuffers:29, GOLD.d3_InvalidateSceneRenderCache:14, d3_InvalidateSceneRenderCache:8, PrepareFloorWater:485. d3_CreateFloor:57 and d3_LoadFloorPatch:139 mask renderFlags with 0xe1, which keeps bit 0.",
+    "The consumer, d3_RenderFloor, was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor:105,602 show the same.",
     "GOLDTL keeps renderFlags at floor+0x8036. A scan of every GOLDTL function for that displacement finds only setters (or 1 in d3_InvalidateSceneRenderCache 0x00438b32, d3_InvalidateFloorChunks 0x0043bf32, d3_MarkFloorUniformBlocks 0x0043c2af, d3_BuildFloorGeometry 0x0043c62c, PrepareFloorWater 0x0043ecfa, d3_InitFloorGrid 0x0043f7cc), masks that keep bit 0 (and 0xe1 in d3_LoadFloorPatch 0x0043ffe0 and d3_CreateFloor; and 0xeb or 0xe7 in the cutscene, interior and profession-selection code), and readers of bits 1 to 4 only (d3_SelectFloorChunkLod 0x0043bc3a reads bits 2 to 4, d3_UpdateFloorLighting 0x0043ef2a tests bit 1). No GOLDTL instruction tests or clears bit 0, so in the TL builds the bit is set and never consumed; the render and clean transitions hold for GOLD only. GOLDDETL shows the same set of accessing functions."
   ]
 }

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "vfs_fwrite",
-      "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x00430910",
       "basis": "source"
@@ -120,7 +119,7 @@
         "backend = 0"
       ],
       "doc": "A null stream is rejected. SERVER builds log \"vfs_fwrite(): stream == NULL\".",
-      "src": "vfs.c:2501"
+      "src": "vfs_fwrite:10"
     },
     {
       "from": "idle",
@@ -132,7 +131,7 @@
         "backend = 0"
       ],
       "doc": "The stream was opened for reading. SERVER builds log \"vfs_fwrite(): stream is read-only\".",
-      "src": "vfs.c:2507"
+      "src": "vfs_fwrite:16"
     },
     {
       "from": "idle",
@@ -144,7 +143,7 @@
         "backend = 0"
       ],
       "doc": "A file stream without a handle is rejected.",
-      "src": "vfs.c:2513"
+      "src": "vfs_fwrite:22"
     },
     {
       "from": "idle",
@@ -156,7 +155,7 @@
         "backend = 0"
       ],
       "doc": "Nothing to write, or the raw memory buffer is full.",
-      "src": "vfs.c:2523"
+      "src": "vfs_fwrite:32"
     },
     {
       "from": "idle",
@@ -168,14 +167,14 @@
         "backend = 0"
       ],
       "doc": "No data was given, so nothing is written (null source).",
-      "src": "vfs.c:2527"
+      "src": "vfs_fwrite:36"
     },
     {
       "from": "idle",
       "to": "select",
       "event": "write",
       "doc": "The request is in order; next the kind of file decides how it is written.",
-      "src": "vfs.c:2532"
+      "src": "vfs_fwrite:41"
     },
     {
       "from": "select",
@@ -190,7 +189,7 @@
         "crc32"
       ],
       "doc": "Compressed memory stream: the data is deflated into the buffer and added to the running CRC that the close call stores in the gzip trailer.",
-      "src": "vfs.c:2536"
+      "src": "vfs_fwrite:45"
     },
     {
       "from": "select",
@@ -201,7 +200,7 @@
         "ret = min(total, room)"
       ],
       "doc": "Raw memory stream: bytes are copied into the buffer, at most as many as fit.",
-      "src": "vfs.c:2542"
+      "src": "vfs_fwrite:51"
     },
     {
       "from": "select",
@@ -215,7 +214,7 @@
         "gzwrite"
       ],
       "doc": "The data is compressed by the gzip layer and written to a file on disk.",
-      "src": "vfs.c:2592"
+      "src": "vfs_fwrite:101"
     },
     {
       "from": "select",
@@ -228,7 +227,7 @@
         "fwrite"
       ],
       "doc": "Plain C file. The result is the item count returned by fwrite.",
-      "src": "vfs.c:2595"
+      "src": "vfs_fwrite:104"
     }
   ],
   "notes": [

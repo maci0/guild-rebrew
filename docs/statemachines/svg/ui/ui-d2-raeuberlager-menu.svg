@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1299 667" width="1299" height="667" role="img" aria-labelledby="t d" data-machine="ui-d2-raeuberlager-menu" data-body="0 74 1299 593">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1299 667" width="1299" height="667" role="img" aria-labelledby="t d" data-machine="ui-d2-raeuberlager-menu" data-key="2378b95a806a" data-body="0 74 1299 593">
 <title id="t">Raeuberlager menu loop</title><desc id="d">Modal click menu in the Raeuberlager (robber camp, also used for the thieves guild room). On entry it shows or hides the scene object ub_GROSSSCHWERT by building level, then each frame registers the status texts allowed by d2_SelectedEntityUiFlags and routes a click to one of seven dialogs.</desc>
 <style>
 .fa-bg{fill:#0a1130}

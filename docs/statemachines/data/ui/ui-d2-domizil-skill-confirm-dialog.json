@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunDomizilSkillConfirmDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunDomizilSkillConfirmDialog.c",
       "module": "GOLDTL",
       "va": "0x005865f0",
       "status": "RELOC",
@@ -96,7 +95,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The player picked a skill action in the residence.",
-      "src": "d2_RunDomizilSkillConfirmDialog.c:63"
+      "src": "d2_RunDomizilSkillConfirmDialog:12"
     },
     {
       "from": "ask",
@@ -111,26 +110,26 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player starts the action. The request asks for 1000 to 2439 minutes of work: the value becomes the countdown of action 0x97 (+0xbc, copied to +0xb8 by he_StartAhmBoostEssence), not a delay before the start. ahm_ConsumeEssenceCapacity can lower it to the remaining essence capacity first.",
-      "src": "d2_RunDomizilSkillConfirmDialog.c:92"
+      "src": "d2_RunDomizilSkillConfirmDialog:41"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "click-no",
       "doc": "The player declines, so the action is not started.",
-      "src": "d2_RunDomizilSkillConfirmDialog.c:104"
+      "src": "d2_RunDomizilSkillConfirmDialog:53"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunDomizilSkillConfirmDialog.c:87"
+      "src": "d2_RunDomizilSkillConfirmDialog:36"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "The guard on yes models the disabled button (line 83); the click handler itself does not test it.",
+    "The guard on yes models the disabled button (d2_RunDomizilSkillConfirmDialog:33); the click handler itself does not test it.",
     "Why kind 3 can never be confirmed is not visible here. Loop flags 0x677c7."
   ]
 }

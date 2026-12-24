@@ -9,21 +9,18 @@
   "stateVar": "((HE_ACTION_RECORD*) action_record)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunCourtship.c",
       "function": "he_RunCourtship",
       "module": "GOLDTL",
       "va": "0x0054ca10",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartCourtship.c",
       "function": "he_StartCourtship",
       "module": "GOLDTL",
       "va": "0x0054c800",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c",
       "function": "gm_CanCourtEntity",
       "module": "GOLDTL",
       "va": "0x005d2950",
@@ -50,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9830-9833 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9821) the bit stays as requested. he_StartCourtship only sets the action up when it is set."
+      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. he_StartCourtship only sets the action up when it is set."
     },
     {
       "name": "actors_ok",
@@ -255,7 +252,7 @@
       "event": "create",
       "guard": "!creator",
       "doc": "This peer did not create the courtship, so it does not set it up. action_state = 0, nothing else.",
-      "src": "he_StartCourtship.c:27"
+      "src": "he_StartCourtship:8"
     },
     {
       "from": "created",
@@ -266,7 +263,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Due in 2 minutes, cm_SendSetHE(-1).",
-      "src": "he_StartCourtship.c:35"
+      "src": "he_StartCourtship:16"
     },
     {
       "from": "created",
@@ -277,8 +274,8 @@
         "he_StartHandlungSearch",
         "cm_SendSetHE"
       ],
-      "doc": "Existing spouse entries of both entities are cleared first (lines 36-49).",
-      "src": "he_StartCourtship.c:57"
+      "doc": "Existing spouse entries of both entities are cleared first (he_StartCourtship:19-32).",
+      "src": "he_StartCourtship:38"
     },
     {
       "from": "created",
@@ -298,15 +295,15 @@
         "he_RollTripletEventScores",
         "cm_SendSetHE"
       ],
-      "doc": "The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_StartCourtship.c:38-51). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0.",
-      "src": "he_StartCourtship.c:72"
+      "doc": "The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_StartCourtship:19-32). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0.",
+      "src": "he_StartCourtship:53"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
       "doc": "Kind 0x41 is in the list of kinds cancelled when the owner is dead.",
-      "src": "he_CancelInvalidBuildingAction.c:75"
+      "src": "he_CancelInvalidBuildingAction:41"
     },
     {
       "from": "sm1",
@@ -574,11 +571,11 @@
       "to": "s2",
       "event": "set-he",
       "doc": "Only reachable if another function sends mode 2 or 3 through cm_ExSetHE. No such sender was found.",
-      "src": "command.c:10219"
+      "src": "cm_ExSetHE:18"
     }
   ],
   "notes": [
-    "The entry checks, the jump table at 0x0054d790, every cm_SendSetHE mode and the writes to +0xb8..+0xbb were checked against the GOLDTL disassembly at 0x0054ca10. They agree with the C body in he_RunCourtship.c.",
+    "The entry checks, the jump table at 0x0054d790, every cm_SendSetHE mode and the writes to +0xb8..+0xbb were checked against the GOLDTL disassembly at 0x0054ca10. They agree with the C body in he_RunCourtship.",
     "States 2 and 3 are jump table entries that return (after pending_command_id was reset to -1). No writer of 2 or 3 was found in he_RunCourtship or he_StartCourtship.",
     "GOLD (0x00544a90) and GOLDTL (0x0054ca10) have the same instructions and the same jump table targets, compared one by one without absolute addresses, and one source file serves all clients. The machine therefore holds for GOLD as well.",
     "gm_CanCourtEntity returns -0x400 (an entity is missing), -0x401 (suitor dead), -0x402 (target dead), -0x403 (target has another spouse entry), -0x404 (suitor has another spouse entry), -0x405 or -0x406 (suitor or target field +0x1b1 above 0), else 1 when the effective role levels differ by less than 6 and 0 otherwise. -0x404 is not tested by the handler and takes the same path as any other unlisted value: the step counter is compared without being advanced.",

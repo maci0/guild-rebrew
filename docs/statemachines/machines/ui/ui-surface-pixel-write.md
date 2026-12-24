@@ -42,13 +42,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Ready | write | `!hasSurface \|\| !inClip` | Ready | Null surface or outside the clip rectangle. | `ret = 0`<br>`bytesWritten = 0` |  | `GFX.c:1896` |
-| 1 | Ready | write |  | switch (bpp) | The 16 bit color is packed before the switch for every depth. | `ret = 1` | `d2_PackColorForPixelFormat` | `GFX.c:1899` |
-| 2 | switch (bpp) | automatic | `bpp == 8` | Ready | Gray value (r + g + b) / 3 at bits[pitch * y + x]. | `bytesWritten = 1` |  | `GFX.c:1901` |
-| 3 | switch (bpp) | automatic | `bpp == 15 \|\| bpp == 16` | Ready | Packed 16 bit color at word index pitch * y + x. | `bytesWritten = 2` |  | `GFX.c:1904` |
-| 4 | switch (bpp) | automatic | `bpp == 24` | Ready | One pixel of a 24 bit picture gets its colour. The bytes r, g, b go to (pitch * y + x) * 3. | `bytesWritten = 3` |  | `GFX.c:1908` |
-| 5 | switch (bpp) | automatic | `bpp == 32` | Ready | One pixel of a 32 bit picture gets its colour and is opaque. The bytes b, g, r, 0xff go to (pitch * y + x) * 4. | `bytesWritten = 4` |  | `GFX.c:1914` |
-| 6 | switch (bpp) | automatic |  | Ready | Any other depth: nothing is written and the call still returns 1. | `bytesWritten = 0` |  | `GFX.c:1922` |
+| 0 | Ready | write | `!hasSurface \|\| !inClip` | Ready | Null surface or outside the clip rectangle. | `ret = 0`<br>`bytesWritten = 0` |  | `d2_WriteSurfacePixel:6` |
+| 1 | Ready | write |  | switch (bpp) | The 16 bit color is packed before the switch for every depth. | `ret = 1` | `d2_PackColorForPixelFormat` | `d2_WriteSurfacePixel:9` |
+| 2 | switch (bpp) | automatic | `bpp == 8` | Ready | Gray value (r + g + b) / 3 at bits[pitch * y + x]. | `bytesWritten = 1` |  | `d2_WriteSurfacePixel:11` |
+| 3 | switch (bpp) | automatic | `bpp == 15 \|\| bpp == 16` | Ready | Packed 16 bit color at word index pitch * y + x. | `bytesWritten = 2` |  | `d2_WriteSurfacePixel:14` |
+| 4 | switch (bpp) | automatic | `bpp == 24` | Ready | One pixel of a 24 bit picture gets its colour. The bytes r, g, b go to (pitch * y + x) * 3. | `bytesWritten = 3` |  | `d2_WriteSurfacePixel:18` |
+| 5 | switch (bpp) | automatic | `bpp == 32` | Ready | One pixel of a 32 bit picture gets its colour and is opaque. The bytes b, g, r, 0xff go to (pitch * y + x) * 4. | `bytesWritten = 4` |  | `d2_WriteSurfacePixel:24` |
+| 6 | switch (bpp) | automatic |  | Ready | Any other depth: nothing is written and the call still returns 1. | `bytesWritten = 0` |  | `d2_WriteSurfacePixel:32` |
 
 ## Events
 

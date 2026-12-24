@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 400" width="428" height="400" role="img" aria-labelledby="t d" data-machine="d3-lens-flare-particles" data-body="0 74 428 326">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 400" width="428" height="400" role="img" aria-labelledby="t d" data-machine="d3-lens-flare-particles" data-key="28d830f29a05" data-body="0 74 428 326">
 <title id="t">Spark burst particles</title><desc id="d">d3_UpdateLensFlareParticles (reconstruction name) updates a burst of bright particles. A pending spawn request at +0x20 seeds every dead particle with a random velocity; live particles fall, bounce at the stored floor height, lose alpha and die at alpha 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1841 462" width="1841" height="462" role="img" aria-labelledby="t d" data-machine="card-game-ai-fold" data-body="0 74 1841 388">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1841 462" width="1841" height="462" role="img" aria-labelledby="t d" data-machine="card-game-ai-fold" data-key="515b673b65b8" data-body="0 74 1841 388">
 <title id="t">Card game AI fold decision</title><desc id="d">ai_EvaluateCardGameFold decides for each AI player (index 1 and 2) whether it leaves the round. Folding stores the current round state in the player's fold marker, which is negative while the player is in.</desc>
 <style>
 .fa-bg{fill:#0a1130}

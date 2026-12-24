@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 562" width="714" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-office-feud-dialog" data-body="0 74 714 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 562" width="714" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-office-feud-dialog" data-key="cc446b89068c" data-body="0 74 714 488">
 <title id="t">Office feud dialog</title><desc id="d">Modal confirmation for winning the favour of an office group (Amt). The function name says feud, but the action it sends raises the relation between the player and the holders of the group. Accept sends office action 4 with the argument and closes with code 2. Cancel or a right click closes with code 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

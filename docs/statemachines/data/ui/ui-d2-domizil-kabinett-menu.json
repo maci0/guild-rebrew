@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RunDomizilKabinettMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunDomizilKabinettMenu.c",
       "module": "GOLDTL",
       "va": "0x0058af00",
       "status": "RELOC",
@@ -134,7 +133,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunDomizilKabinettMenu.c:29"
+      "src": "d2_RunDomizilKabinettMenu:13"
     },
     {
       "from": "menu",
@@ -145,7 +144,7 @@
         "d2_RunSpyCabinetDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunDomizilKabinettMenu.c:44"
+      "src": "d2_RunDomizilKabinettMenu:28"
     },
     {
       "from": "menu",
@@ -156,7 +155,7 @@
         "d2_ShowCabinetSpyDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunDomizilKabinettMenu.c:47"
+      "src": "d2_RunDomizilKabinettMenu:31"
     },
     {
       "from": "menu",
@@ -167,7 +166,7 @@
         "d2_RunSchleichendeLaehmungDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunDomizilKabinettMenu.c:50"
+      "src": "d2_RunDomizilKabinettMenu:34"
     },
     {
       "from": "menu",
@@ -178,7 +177,7 @@
         "d2_RunBeweiseFaelschenDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunDomizilKabinettMenu.c:53"
+      "src": "d2_RunDomizilKabinettMenu:37"
     },
     {
       "from": "menu",
@@ -189,56 +188,56 @@
         "d2_RunDomizilKabinettDialog"
       ],
       "doc": "The cabinet is busy, so the click leads to the busy dialog whatever was clicked.",
-      "src": "d2_RunDomizilKabinettMenu.c:40"
+      "src": "d2_RunDomizilKabinettMenu:24"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "right-click",
       "doc": "The player right clicks to leave the cabinet.",
-      "src": "d2_RunDomizilKabinettMenu.c:36"
+      "src": "d2_RunDomizilKabinettMenu:20"
     },
     {
       "from": "in-vergiften",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunDomizilKabinettMenu.c:29"
+      "src": "d2_RunDomizilKabinettMenu:13"
     },
     {
       "from": "in-spione",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunDomizilKabinettMenu.c:29"
+      "src": "d2_RunDomizilKabinettMenu:13"
     },
     {
       "from": "in-laehmung",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunDomizilKabinettMenu.c:29"
+      "src": "d2_RunDomizilKabinettMenu:13"
     },
     {
       "from": "in-beweise",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunDomizilKabinettMenu.c:29"
+      "src": "d2_RunDomizilKabinettMenu:13"
     },
     {
       "from": "in-busy",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunDomizilKabinettMenu.c:29"
+      "src": "d2_RunDomizilKabinettMenu:13"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunDomizilKabinettMenu.c:29"
+      "src": "d2_RunDomizilKabinettMenu:13"
     }
   ],
   "notes": [

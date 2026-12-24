@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1148 1528" width="1148" height="1528" role="img" aria-labelledby="t d" data-machine="action-heimsuchung" data-body="0 74 1148 1454">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1148 1528" width="1148" height="1528" role="img" aria-labelledby="t d" data-machine="action-heimsuchung" data-key="039fbcb8e7dc" data-body="0 74 1148 1454">
 <title id="t">Heimsuchung (haunting) action</title><desc id="d">Runs action kind 0x88, Heimsuchung (a Friedhof character haunts a building). State changes go through cm_SendSetHE and each call first waits for the pending command. The haunter walks to the target building (0 to 2), the haunting is announced and a wait is scheduled (2 to 3), the haunter walks home (3 to 4), is released (4 to 5) and the action ends (5 to -1).</desc>
 <style>
 .fa-bg{fill:#0a1130}

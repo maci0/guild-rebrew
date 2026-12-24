@@ -9,28 +9,24 @@
   "stateVar": "msx_MasterFadeTarget",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx.c",
       "function": "FadeMasterVolume",
       "module": "GOLDTL",
       "va": "0x00420530",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx.c",
       "function": "msx_UpdateTracks",
       "module": "GOLDTL",
       "va": "0x00420210",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/Msx/msx.c",
       "function": "SetMasterVolume",
       "module": "GOLDTL",
       "va": "0x0041fc80",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/msx_FadeMasterVolumeIfTrackActive.c",
       "function": "msx_FadeMasterVolumeIfTrackActive",
       "module": "GOLDTL",
       "va": "0x004c2d90",
@@ -133,14 +129,14 @@
       "event": "fade",
       "guard": "!driver",
       "doc": "Ignored without a track driver. A target outside 0.0 to 1.0 is ignored the same way.",
-      "src": "msx.c:491"
+      "src": "FadeMasterVolume:4"
     },
     {
       "from": "fading",
       "to": "fading",
       "event": "fade",
       "guard": "!driver",
-      "src": "msx.c:491",
+      "src": "FadeMasterVolume:4",
       "doc": "A fade request without an open music driver is ignored while an earlier fade keeps running."
     },
     {
@@ -154,7 +150,7 @@
       "calls": [
         "SetMasterVolume"
       ],
-      "src": "msx.c:495",
+      "src": "FadeMasterVolume:8",
       "doc": "A request with duration 0 changes the overall music loudness at once, with no ramp."
     },
     {
@@ -169,7 +165,7 @@
         "SetMasterVolume"
       ],
       "doc": "The scale jumps, but the armed ramp is not cancelled and overwrites it on the next update.",
-      "src": "msx.c:495"
+      "src": "FadeMasterVolume:8"
     },
     {
       "from": "*",
@@ -180,7 +176,7 @@
         "start = scale",
         "dur = duration"
       ],
-      "src": "msx.c:501",
+      "src": "FadeMasterVolume:14",
       "doc": "A ramp toward the requested loudness is armed. It starts from the current loudness so the change is smooth."
     },
     {

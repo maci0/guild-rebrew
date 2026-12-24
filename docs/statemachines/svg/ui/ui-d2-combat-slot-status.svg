@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 655 462" width="655" height="462" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-slot-status" data-body="0 74 655 388">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 655 462" width="655" height="462" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-slot-status" data-key="33385e358907" data-body="0 74 655 388">
 <title id="t">Combat slot status banner</title><desc id="d">Formats the status banner for one fighter from the state field +4 of its combat entity slot. State 2 also tints the opponent red when it maps onto the super map.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1158 256" width="1158" height="256" role="img" aria-labelledby="t d" data-machine="ui-d2-wachhof-regen-menu" data-body="0 74 1158 182">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1158 256" width="1158" height="256" role="img" aria-labelledby="t d" data-machine="ui-d2-wachhof-regen-menu" data-key="d39dbabc33c0" data-body="0 74 1158 182">
 <title id="t">Wachhof (guard yard) regeneration menu</title><desc id="d">Frame loop of the guard yard. Three hotspots (target, night, regeneration) all open the worker training dialog. Registration and the click test both need UI flag 0x200.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No book | open |  | Build the book | The game reserves the book record and looks for the book model by name. |  | `m_alloc` `d3_FindSceneObjectByName` | `d2_OpenJournalBook.c:34` |
-| 1 | Build the book | automatic | `!alloc_ok` | No book | No memory for the book record. The caller gets no book. |  |  | `d2_OpenJournalBook.c:36` |
-| 2 | Build the book | automatic | `!model_found` | No book | The room has no model with that name. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenJournalBook.c:42` |
-| 3 | Build the book | automatic | `!pages_ok` | No book | A page form cannot be created. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenJournalBook.c:71` |
-| 4 | Build the book | automatic |  | Book open | Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays. | `result = 1` | `d3_SetObjectVisible` `d3_CreateSceneModelObject` `d3_UpdateObjectLighting` `d2_CreateRenderableForm` `d2_CaptureFormPageTextures` `d2_RenderFormToTextures` `d2_SetGroupVisibility` `d3_SetZEnable` `sb_PlayVoice` | `d2_OpenJournalBook.c:92` |
-| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3_RemoveObjectAnim` `d3_SetObjectVisible` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_DestroyForm` `d2_DestroyElement` `d3_SetZEnable` `m_FreeTracked` `sb_PlayVoice` | `d3_CloseBookPagerDialog.c:57` |
+| 0 | No book | open |  | Build the book | The game reserves the book record and looks for the book model by name. |  | `m_alloc` `d3_FindSceneObjectByName` | `GOLD.d2_OpenJournalBook:11` |
+| 1 | Build the book | automatic | `!alloc_ok` | No book | No memory for the book record. The caller gets no book. |  |  | `GOLD.d2_OpenJournalBook:13` |
+| 2 | Build the book | automatic | `!model_found` | No book | The room has no model with that name. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `GOLD.d2_OpenJournalBook:19` |
+| 3 | Build the book | automatic | `!pages_ok` | No book | A page form cannot be created. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `GOLD.d2_OpenJournalBook:48` |
+| 4 | Build the book | automatic |  | Book open | Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays. | `result = 1` | `d3_SetObjectVisible` `d3_CreateSceneModelObject` `d3_UpdateObjectLighting` `d2_CreateRenderableForm` `d2_CaptureFormPageTextures` `d2_RenderFormToTextures` `d2_SetGroupVisibility` `d3_SetZEnable` `sb_PlayVoice` | `GOLD.d2_OpenJournalBook:69` |
+| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3_RemoveObjectAnim` `d3_SetObjectVisible` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_DestroyForm` `d2_DestroyElement` `d3_SetZEnable` `m_FreeTracked` `sb_PlayVoice` | `GOLD.d3_CloseBookPagerDialog:24` |
 
 ## Events
 
@@ -76,5 +76,5 @@ stateDiagram-v2
 ## Notes
 
 - This machine follows the body that GOLD and GOLDDE compile: d2_OpenJournalBook (0x0052f390 and 0x0052f360, 452 bytes) and d3_CloseBookPagerDialog (0x0052f560 and 0x0052f530, 208 bytes). GOLDTL and GOLDDETL compile a longer body of both functions; ui-journal-book-open models their d2_OpenJournalBook.
-- When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (lines 77-81 and 117-119).
-- A failed page leaves the page forms created so far allocated (line 62 frees only the record). With a parent the room's own book was already hidden and a copy spawned (lines 40-45); a failed page leaves the room book hidden and the copy in the scene.
+- When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (d2_OpenJournalBook:89-92, d3_CloseBookPagerDialog:35-37).
+- A failed page leaves the page forms created so far allocated (GOLD.d2_OpenJournalBook:47 frees only the record). With a parent the room's own book was already hidden and a copy spawned (GOLD.d2_OpenJournalBook:21-31); a failed page leaves the room book hidden and the copy in the scene.

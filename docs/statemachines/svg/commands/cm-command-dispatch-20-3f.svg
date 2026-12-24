@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1379 4364" width="1379" height="4364" role="img" aria-labelledby="t d" data-machine="cm-command-dispatch-20-3f" data-body="0 74 1379 4290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1379 4364" width="1379" height="4364" role="img" aria-labelledby="t d" data-machine="cm-command-dispatch-20-3f" data-key="3ad03f4e1d6d" data-body="0 74 1379 4290">
 <title id="t">Command ids 0x20 to 0x3f</title><desc id="d">Handler routing for command ids 0x20 to 0x3f: system, crime, cutscene, movement and building commands. Each id has one client handler and one server handler.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_UpdateBuildingInteriorState",
-      "file": "src/Develop/Units/d3/d3_UpdateBuildingInteriorState.c",
       "module": "GOLDTL",
       "va": "0x0059a0e0",
       "basis": "source"
@@ -79,7 +78,7 @@
       "to": "check",
       "event": "update",
       "doc": "A new frame of the interior UI looks for room change requests.",
-      "src": "d3_UpdateBuildingInteriorState.c:34"
+      "src": "d3_UpdateBuildingInteriorState:7"
     },
     {
       "from": "check",
@@ -96,7 +95,7 @@
         "d2_OpenContactEinkaufPanel"
       ],
       "doc": "The player clicked a door or room object that may be entered: the view moves into that room and the frame loop depth is recorded as the new base.",
-      "src": "d3_UpdateBuildingInteriorState.c:39"
+      "src": "d3_UpdateBuildingInteriorState:12"
     },
     {
       "from": "check",
@@ -113,14 +112,14 @@
         "d2_OpenContactEinkaufPanel"
       ],
       "doc": "An entry was requested earlier, for example by a script or by entering from the map, and the room is not the current one yet: switch to it.",
-      "src": "d3_UpdateBuildingInteriorState.c:49"
+      "src": "d3_UpdateBuildingInteriorState:22"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "pending",
       "doc": "The requested room is already on screen, so the pending entry is cleared.",
-      "src": "d3_UpdateBuildingInteriorState.c:54"
+      "src": "d3_UpdateBuildingInteriorState:27"
     },
     {
       "from": "check",
@@ -137,7 +136,7 @@
         "d2_OpenContactEinkaufPanel"
       ],
       "doc": "An interior item was selected without a person: the view goes to the room that holds it.",
-      "src": "d3_UpdateBuildingInteriorState.c:61"
+      "src": "d3_UpdateBuildingInteriorState:34"
     },
     {
       "from": "check",
@@ -146,12 +145,12 @@
         "d2_OpenContactEinkaufPanel"
       ],
       "doc": "The player asked for no other room, so the same room stays on screen.",
-      "src": "d3_UpdateBuildingInteriorState.c:65"
+      "src": "d3_UpdateBuildingInteriorState:38"
     }
   ],
   "notes": [
     "The three checks are separate if statements, so more than one can run in the same call; the simulator takes the first.",
-    "d2_OpenContactEinkaufPanel runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (line 70).",
+    "d2_OpenContactEinkaufPanel runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (d3_UpdateBuildingInteriorState:40).",
     "GOLD 0x005913a0 and GOLDDETL 0x0057f400 are RELOC twins."
   ]
 }

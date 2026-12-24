@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 587 354" width="587" height="354" role="img" aria-labelledby="t d" data-machine="runtime-tb-timer-lifecycle" data-body="0 74 587 280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 587 354" width="587" height="354" role="img" aria-labelledby="t d" data-machine="runtime-tb-timer-lifecycle" data-key="2f61ea83f5c2" data-body="0 74 587 280">
 <title id="t">Time base timer lifecycle</title><desc id="d">The time base is a Windows multimedia timer. tb_StartTimer raises the timer resolution, arms a periodic or one-shot event that calls tb_TimerCallback and seeds the random generator. tb_ShutdownTimer kills the event and restores the resolution.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 442" width="675" height="442" role="img" aria-labelledby="t d" data-machine="cm-last-created-id-slots" data-body="0 74 675 368">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 442" width="675" height="442" role="img" aria-labelledby="t d" data-machine="cm-last-created-id-slots" data-key="2567602d2aa1" data-body="0 74 675 368">
 <title id="t">Placeholder ids for records created in the same batch</title><desc id="d">Three remembered ids let a later command refer to a record that an earlier command just created. A packet field of -2, -3 or -4 is replaced by the last created Spieler, Gebaeude or Objekt id before the handler uses it. The server keeps the three ids per connection slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}

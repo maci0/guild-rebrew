@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 332" width="790" height="332" role="img" aria-labelledby="t d" data-machine="d3snd-wind-gust-timer" data-body="0 74 790 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 332" width="790" height="332" role="img" aria-labelledby="t d" data-machine="d3snd-wind-gust-timer" data-key="01c33fd9714f" data-body="0 74 790 258">
 <title id="t">Wind gust timer</title><desc id="d">A timer inside the rain sound update that plays a single wind gust (Boehe) now and then. The waiting time comes from a per-season table and shrinks while it rains. When the timer runs out a random roll against a per-season probability decides whether a gust is heard, and heavier rain allows the stronger gust samples.</desc>
 <style>
 .fa-bg{fill:#0a1130}

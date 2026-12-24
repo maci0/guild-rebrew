@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 332" width="420" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-progress-gauge" data-body="0 74 420 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 332" width="420" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-progress-gauge" data-key="80d395cb3e6f" data-body="0 74 420 258">
 <title id="t">Tutorial completion countdown gauge</title><desc id="d">Shows a shrinking gauge while a finished lesson counts down before the next one starts. It exists only in lesson state 10.</desc>
 <style>
 .fa-bg{fill:#0a1130}

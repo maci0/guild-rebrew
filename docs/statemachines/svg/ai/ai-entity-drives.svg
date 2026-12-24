@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 434 498" width="434" height="498" role="img" aria-labelledby="t d" data-machine="ai-entity-drives" data-body="0 74 434 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 434 498" width="434" height="498" role="img" aria-labelledby="t d" data-machine="ai-entity-drives" data-key="28a1573ff58e" data-body="0 74 434 424">
 <title id="t">AI entity drive selection</title><desc id="d">Each entity has 13 drives (desires) with a score that grows by its increment and decays by its damping every tick, limited to 0..1000. The current drive keeps the focus until another drive scores at least as high as the current one weighted by a factor that falls from 2.0 towards 0 while the focus lasts.</desc>
 <style>
 .fa-bg{fill:#0a1130}

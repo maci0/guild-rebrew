@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 609 738" width="609" height="738" role="img" aria-labelledby="t d" data-machine="action-0x0c-objekt-bauen" data-body="0 74 609 664">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 609 738" width="609" height="738" role="img" aria-labelledby="t d" data-machine="action-0x0c-objekt-bauen" data-key="decd77b68a17" data-body="0 74 609 664">
 <title id="t">Action 0x0c (HE_OBJEKT_BAUEN) object creation</title><desc id="d">Runs kind 0x0c, named HE_OBJEKT_BAUEN (build object) in he_ActionNames. It requests one object with cm_SendSellObjekt, waits for the command result to learn the new object id, then polls once per minute until the progress counter at +0xc4 passes the limit at +0xc0 and binds the scene object.</desc>
 <style>
 .fa-bg{fill:#0a1130}

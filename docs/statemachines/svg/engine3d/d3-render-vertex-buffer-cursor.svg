@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 551 488" width="551" height="488" role="img" aria-labelledby="t d" data-machine="d3-render-vertex-buffer-cursor" data-body="0 74 551 414">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 551 488" width="551" height="488" role="img" aria-labelledby="t d" data-machine="d3-render-vertex-buffer-cursor" data-key="49e1231f61d5" data-body="0 74 551 414">
 <title id="t">Particle vertex buffer write cursor</title><desc id="d">Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertexBuffer that d3_UpdateAndRenderEffect fills with particle point sprites. Each texture group of an effect is locked from the cursor and drawn as a point list; when the remaining particles do not fit, the cursor wraps to 0 and the lock discards the old contents, otherwise it appends without overwriting data the GPU may still read.</desc>
 <style>
 .fa-bg{fill:#0a1130}

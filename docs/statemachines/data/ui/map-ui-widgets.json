@@ -8,14 +8,12 @@
   "summary": "Windows and controls: the 25 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateAnimations.c",
       "function": "d2_UpdateAnimations",
       "module": "GOLDTL",
       "va": "0x0047a090",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetControlAnimationState.c",
       "function": "d2_SetControlAnimationState",
       "module": "GOLDTL",
       "va": "0x00473030",
@@ -23,28 +21,24 @@
     },
     {
       "function": "d2_PositionControl",
-      "file": "src/Develop/Units/d2.v1/d2_PositionControl.c",
       "module": "GOLDTL",
       "va": "0x00469c40",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_group.c",
       "function": "d2_UpdateProgressBar",
       "module": "GOLDTL",
       "va": "0x004e6e20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_LoadForm.c",
       "function": "d2_LoadForm",
       "module": "GOLDTL",
       "va": "0x00470820",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_DestroyElement.c",
       "function": "d2_DestroyElement",
       "module": "GOLDTL",
       "va": "0x0046b2b0",
@@ -52,20 +46,17 @@
     },
     {
       "function": "d2_CreateWindow",
-      "file": "src/Develop/Units/d2.v1/d2_CreateWindow.c",
       "module": "GOLDTL",
       "va": "0x0046e940",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateMouseHoverAndScroll.c",
       "function": "d2_UpdateMouseHoverAndScroll",
       "module": "GOLDTL",
       "va": "0x00473b10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_MarkDialogFormControls.c",
       "function": "d2_MarkDialogFormControls",
       "module": "GOLDTL",
       "va": "0x00533cf0",
@@ -73,14 +64,12 @@
     },
     {
       "function": "d2_OpenInputIcon",
-      "file": "src/Develop/Units/d2.v1/d2_OpenInputIcon.c",
       "module": "GOLDTL",
       "va": "0x00467240",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ToggleMessageFilterFlag.c",
       "function": "d2_ToggleMessageFilterFlag",
       "module": "GOLDTL",
       "va": "0x0057df50",
@@ -88,13 +77,11 @@
     },
     {
       "function": "main_RunFrameLoop",
-      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetOverlayAnimation.c",
       "function": "d2_SetOverlayAnimation",
       "module": "GOLDTL",
       "va": "0x00473a90",
@@ -102,42 +89,36 @@
     },
     {
       "function": "d2_ProcessMouseInput",
-      "file": "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c",
       "module": "GOLDTL",
       "va": "0x00474e80",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
       "function": "d2_CreateGauge",
       "module": "GOLDTL",
       "va": "0x005b58a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c",
       "function": "d2_UpdateRadioGroup",
       "module": "GOLDTL",
       "va": "0x00469630",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c",
       "function": "d2_UpdateSelectedControl",
       "module": "GOLDTL",
       "va": "0x004748b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetElementValue.c",
       "function": "d2_SetElementValue",
       "module": "GOLDTL",
       "va": "0x00472380",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_AppendShapeNode.c",
       "function": "d2_AppendShapeNode",
       "module": "GOLDTL",
       "va": "0x0047ac20",
@@ -145,14 +126,12 @@
     },
     {
       "function": "d2_HandleSliderInput",
-      "file": "src/Develop/Units/d2.v1/d2_HandleSliderInput.c",
       "module": "GOLDTL",
       "va": "0x00474040",
       "basis": "source"
     },
     {
       "function": "d2_RenderMarkupText",
-      "file": "src/Develop/Units/d2.v1/d2_RenderMarkupText.c",
       "module": "GOLDTL",
       "va": "0x0046c5a0",
       "status": "RELOC",
@@ -160,20 +139,17 @@
     },
     {
       "function": "d2_AppendPlaceholderMarkup",
-      "file": "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c",
       "module": "GOLDTL",
       "va": "0x0051c840",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateWindowDrag.c",
       "function": "d2_UpdateWindowDrag",
       "module": "GOLDTL",
       "va": "0x005b0f00",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c",
       "function": "d2_UpdateWindowScroll",
       "module": "GOLDTL",
       "va": "0x0046c310",

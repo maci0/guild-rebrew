@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not checked | run | `dll_found` | math64.dll loaded | The library was found next to the game. |  | `LoadLibraryA` | `main_RunRainierProtectionCheck.c:23` |
-| 1 | Not checked | run |  | Check failed | The library is missing or blocked; an error box with the title Fehler is shown. | `ret = -1` | `MessageBoxA` | `main_RunRainierProtectionCheck.c:52` |
-| 2 | math64.dll loaded | run | `export_found` | Value received | The check function is called. |  |  | `main_RunRainierProtectionCheck.c:35` |
-| 3 | math64.dll loaded | run |  | Check failed | The library has no _Rainier@0 export, so it is not the expected file. | `ret = -1` | `FreeLibrary` | `main_RunRainierProtectionCheck.c:28` |
-| 4 | Value received | run | `value * 3 + 0x14 - 0x177d == 10` | Check passed | The value matches: three times the value must equal 0x1773, so the expected return is 0x7d1 (2001). | `ret = 0` | `FreeLibrary` | `main_RunRainierProtectionCheck.c:49` |
-| 5 | Value received | run |  | Check failed | The value is wrong. The library stays loaded on this path. | `ret = -1` |  | `main_RunRainierProtectionCheck.c:47` |
+| 0 | Not checked | run | `dll_found` | math64.dll loaded | The library was found next to the game. |  | `LoadLibraryA` | `main_RunRainierProtectionCheck:16` |
+| 1 | Not checked | run |  | Check failed | The library is missing or blocked; an error box with the title Fehler is shown. | `ret = -1` | `MessageBoxA` | `main_RunRainierProtectionCheck:45` |
+| 2 | math64.dll loaded | run | `export_found` | Value received | The check function is called. |  |  | `main_RunRainierProtectionCheck:28` |
+| 3 | math64.dll loaded | run |  | Check failed | The library has no _Rainier@0 export, so it is not the expected file. | `ret = -1` | `FreeLibrary` | `main_RunRainierProtectionCheck:21` |
+| 4 | Value received | run | `value * 3 + 0x14 - 0x177d == 10` | Check passed | The value matches: three times the value must equal 0x1773, so the expected return is 0x7d1 (2001). | `ret = 0` | `FreeLibrary` | `main_RunRainierProtectionCheck:42` |
+| 5 | Value received | run |  | Check failed | The value is wrong. The library stays loaded on this path. | `ret = -1` |  | `main_RunRainierProtectionCheck:40` |
 
 ## Events
 

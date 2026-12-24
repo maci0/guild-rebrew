@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 470" width="1160" height="470" role="img" aria-labelledby="t d" data-machine="ui-d2-graveyard-picker-dialog" data-body="0 74 1160 396">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 470" width="1160" height="470" role="img" aria-labelledby="t d" data-machine="ui-d2-graveyard-picker-dialog" data-key="689b50f98a2d" data-body="0 74 1160 396">
 <title id="t">Graveyard grave picker</title><desc id="d">Three pane picker of the Friedhof (cemetery) form Locations\Friedhof\Graves: up to 4 category tabs, up to 16 grave entries of the category and, in mode 0, up to 8 rows for the chosen entry. A final pick is written to the caller's result or handed to a callback while the picker stays open.</desc>
 <style>
 .fa-bg{fill:#0a1130}

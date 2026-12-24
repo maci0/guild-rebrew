@@ -8,7 +8,6 @@
   "summary": "evt_StartShopIntroScript starts the Einkauf (purchase) script of a shop when a visitor walks in: the scene in which the shopkeeper greets the customer. It finds the building owner among the characters present in the scene, builds the script path locations\\<name>\\Einkauf_<name>.esc from the building or object prototype name, ends a script the owner may still be running and starts the new one with the owner's scene record and the greeting sound callback.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_StartShopIntroScript.c",
       "function": "evt_StartShopIntroScript",
       "module": "GOLDTL",
       "va": "0x00515c60",
@@ -126,28 +125,28 @@
         "gm_FindBuildingOwner"
       ],
       "doc": "The owner of the visited building is looked up.",
-      "src": "evt_StartShopIntroScript.c:36"
+      "src": "evt_StartShopIntroScript:15"
     },
     {
       "from": "checks",
       "to": "skipped",
       "guard": "!owner_present",
       "doc": "The shopkeeper is not in the scene, so nobody can greet.",
-      "src": "evt_StartShopIntroScript.c:50"
+      "src": "evt_StartShopIntroScript:29"
     },
     {
       "from": "checks",
       "to": "skipped",
       "guard": "!owner_ready",
       "doc": "The owner's character state byte is 0 or 1. What these two values stand for is not visible here.",
-      "src": "evt_StartShopIntroScript.c:54"
+      "src": "evt_StartShopIntroScript:33"
     },
     {
       "from": "checks",
       "to": "skipped",
       "guard": "!visitor_match",
       "doc": "The owner is busy with a different visitor.",
-      "src": "evt_StartShopIntroScript.c:57"
+      "src": "evt_StartShopIntroScript:36"
     },
     {
       "from": "checks",
@@ -156,7 +155,7 @@
         "gm_CheckEntityType"
       ],
       "doc": "The script name comes from the building prototype when the first argument is a building, otherwise from the visitor's object prototype.",
-      "src": "evt_StartShopIntroScript.c:72"
+      "src": "evt_StartShopIntroScript:51"
     },
     {
       "from": "locate",
@@ -166,7 +165,7 @@
         "vfs_LookupPath"
       ],
       "doc": "This shop type has no greeting script.",
-      "src": "evt_StartShopIntroScript.c:90"
+      "src": "evt_StartShopIntroScript:69"
     },
     {
       "from": "locate",
@@ -175,7 +174,7 @@
         "evt_LoadScript"
       ],
       "doc": "The script file is there and gets loaded.",
-      "src": "evt_StartShopIntroScript.c:94"
+      "src": "evt_StartShopIntroScript:73"
     },
     {
       "from": "load",
@@ -185,7 +184,7 @@
         "shop_script = 0"
       ],
       "doc": "Loading failed, so the greeting id is marked empty.",
-      "src": "evt_StartShopIntroScript.c:114"
+      "src": "evt_StartShopIntroScript:93"
     },
     {
       "from": "load",
@@ -200,7 +199,7 @@
         "evt_CallScriptFunction"
       ],
       "doc": "The owner was still playing another script. That one is ended first, then the greeting starts.",
-      "src": "evt_StartShopIntroScript.c:100"
+      "src": "evt_StartShopIntroScript:79"
     },
     {
       "from": "load",
@@ -212,13 +211,13 @@
         "evt_CallScriptFunction"
       ],
       "doc": "The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting.",
-      "src": "evt_StartShopIntroScript.c:103"
+      "src": "evt_StartShopIntroScript:82"
     }
   ],
   "notes": [
     "The path format string is %slocations\\%s\\Einkauf_%s.esc, read from the binary. The name passed twice is the prototype address plus 1, the name field of the prototype record.",
     "The script's field +0xc94 is set to the owner's scene record; evt_RequestScriptExit later resets that record's script id (+0x28) to -1.",
-    "The result of evt_CallScriptFunction is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (lines 111-113); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.",
+    "The result of evt_CallScriptFunction is not checked. If the script fails to parse, has no main or main does not take two parameters, the script id is still written to the owner's scene record and evt_ShopIntroScriptId (evt_StartShopIntroScript:88-90); on a parameter count mismatch the script has already been asked to exit, which frees it when it has no exit function.",
     "In the non building branch a null object prototype pointer falls back to a zero local; that path formats from address 1 and looks like dead code."
   ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1083 860" width="1083" height="860" role="img" aria-labelledby="t d" data-machine="ui-d2-render-element-kinds" data-body="0 74 1083 786">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1083 860" width="1083" height="860" role="img" aria-labelledby="t d" data-machine="ui-d2-render-element-kinds" data-key="5d68780c1010" data-body="0 74 1083 786">
 <title id="t">UI control drawing by kind</title><desc id="d">The frame renderer of the 2D UI draws every control with the routine for its kind: pictures, animations, picture buttons, text buttons, window frames, input fields, labels, gauges and raw bitmaps. After all controls it draws the tooltip, the slider popup and the mouse cursor.</desc>
 <style>
 .fa-bg{fill:#0a1130}

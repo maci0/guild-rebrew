@@ -9,189 +9,160 @@
   "stateVar": "msg->op",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c",
       "function": "gm_DispatchEntityMessage",
       "module": "GOLDTL",
       "va": "0x004bbbd0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg00DebitWealth.c",
       "function": "gm_HandleMsg00DebitWealth",
       "module": "GOLDTL",
       "va": "0x004b6650",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg01DebitWealth.c",
       "function": "gm_HandleMsg01DebitWealth",
       "module": "GOLDTL",
       "va": "0x004b6740",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg02PayOfficeHolder.c",
       "function": "gm_HandleMsg02PayOfficeHolder",
       "module": "GOLDTL",
       "va": "0x004b6830",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg03DebitWealth.c",
       "function": "gm_HandleMsg03DebitWealth",
       "module": "GOLDTL",
       "va": "0x004b6a00",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg04DebitWealth.c",
       "function": "gm_HandleMsg04DebitWealth",
       "module": "GOLDTL",
       "va": "0x004b6af0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleDebitPercentMsg.c",
       "function": "gm_HandleDebitPercentMsg",
       "module": "GOLDTL",
       "va": "0x004b6fe0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0aGrantBonus.c",
       "function": "gm_HandleMsg0aGrantBonus",
       "module": "GOLDTL",
       "va": "0x004b70c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0bGrantBonus.c",
       "function": "gm_HandleMsg0bGrantBonus",
       "module": "GOLDTL",
       "va": "0x004b71a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg0c.c",
       "function": "gm_HandleEntityMsg0c",
       "module": "GOLDTL",
       "va": "0x004b7280",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0dGrantBonus.c",
       "function": "gm_HandleMsg0dGrantBonus",
       "module": "GOLDTL",
       "va": "0x004b73b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0eGrantBonus.c",
       "function": "gm_HandleMsg0eGrantBonus",
       "module": "GOLDTL",
       "va": "0x004b74b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg11GrantBonus.c",
       "function": "gm_HandleMsg11GrantBonus",
       "module": "GOLDTL",
       "va": "0x004b7800",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg14FineEntity.c",
       "function": "gm_HandleMsg14FineEntity",
       "module": "GOLDTL",
       "va": "0x004b7b60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg15BoostFavor.c",
       "function": "gm_HandleMsg15BoostFavor",
       "module": "GOLDTL",
       "va": "0x004b7c70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg16BoostFavor.c",
       "function": "gm_HandleMsg16BoostFavor",
       "module": "GOLDTL",
       "va": "0x004b7d70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg17.c",
       "function": "gm_HandleEntityMsg17",
       "module": "GOLDTL",
       "va": "0x004b7e70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg18.c",
       "function": "gm_HandleEntityMsg18",
       "module": "GOLDTL",
       "va": "0x004b7f70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg19GrantBonusAndFavor.c",
       "function": "gm_HandleMsg19GrantBonusAndFavor",
       "module": "GOLDTL",
       "va": "0x004b8130",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1aDropFavor.c",
       "function": "gm_HandleMsg1aDropFavor",
       "module": "GOLDTL",
       "va": "0x004b82f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1bDropFavor.c",
       "function": "gm_HandleMsg1bDropFavor",
       "module": "GOLDTL",
       "va": "0x004b8410",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyEntityPercentDebit.c",
       "function": "gm_ApplyEntityPercentDebit",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_entity_money_messages.c",
       "function": "gm_HandleEntityMsg06",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyType16PercentDebit.c",
       "function": "gm_ApplyType16PercentDebit",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_entity_money_messages.c",
       "function": "gm_HandleEntityMsg08",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyEntityPercentCredit.c",
       "function": "gm_ApplyEntityPercentCredit",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyOfficePercentCredit.c",
       "function": "gm_ApplyOfficePercentCredit",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyWealthPercentCredit.c",
       "function": "gm_ApplyWealthPercentCredit",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyWealthPercentDebit.c",
       "function": "gm_ApplyWealthPercentDebit",
       "basis": "source"
     }
@@ -452,14 +423,14 @@
       "to": "route",
       "event": "handle",
       "doc": "A random turn event arrives for one entity.",
-      "src": "gm_entity_turn_events.c:48"
+      "src": "gm_DispatchEntityMessage:16"
     },
     {
       "from": "done",
       "to": "route",
       "event": "handle",
       "doc": "The next random turn event arrives.",
-      "src": "gm_entity_turn_events.c:48"
+      "src": "gm_DispatchEntityMessage:16"
     },
     {
       "from": "route",
@@ -477,7 +448,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg00DebitWealth.c:29"
+      "src": "gm_HandleMsg00DebitWealth:9"
     },
     {
       "from": "op-00",
@@ -491,7 +462,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 1) percent of its own wealth from nowhere (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg00DebitWealth.c:35"
+      "src": "gm_HandleMsg00DebitWealth:15"
     },
     {
       "from": "route",
@@ -509,7 +480,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg01DebitWealth.c:28"
+      "src": "gm_HandleMsg01DebitWealth:10"
     },
     {
       "from": "op-01",
@@ -520,7 +491,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e (Amt byte +0x166).",
-      "src": "gm_HandleMsg01DebitWealth.c:31"
+      "src": "gm_HandleMsg01DebitWealth:13"
     },
     {
       "from": "op-01",
@@ -534,7 +505,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 2) percent of its wealth, 2 to 4 percent, from nowhere (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg01DebitWealth.c:39"
+      "src": "gm_HandleMsg01DebitWealth:21"
     },
     {
       "from": "route",
@@ -552,7 +523,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg02PayOfficeHolder.c:40"
+      "src": "gm_HandleMsg02PayOfficeHolder:18"
     },
     {
       "from": "op-02",
@@ -563,7 +534,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity holds an office of group 1 to 6 and a person of kind 3 or 4 holds a rank 3 office of that group.",
-      "src": "gm_HandleMsg02PayOfficeHolder.c:43"
+      "src": "gm_HandleMsg02PayOfficeHolder:21"
     },
     {
       "from": "op-02",
@@ -579,7 +550,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The rank 3 office holder of the entity's office group pays the entity (rand(4) + 2) percent of the holder's wealth. The entity is told by a message.",
-      "src": "gm_HandleMsg02PayOfficeHolder.c:93"
+      "src": "gm_HandleMsg02PayOfficeHolder:71"
     },
     {
       "from": "route",
@@ -597,7 +568,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg03DebitWealth.c:26"
+      "src": "gm_HandleMsg03DebitWealth:11"
     },
     {
       "from": "op-03",
@@ -608,7 +579,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
-      "src": "gm_HandleMsg03DebitWealth.c:29"
+      "src": "gm_HandleMsg03DebitWealth:14"
     },
     {
       "from": "op-03",
@@ -622,7 +593,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 1) percent of its wealth, 1 to 3 percent, from nowhere (source -1); the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
-      "src": "gm_HandleMsg03DebitWealth.c:37"
+      "src": "gm_HandleMsg03DebitWealth:22"
     },
     {
       "from": "route",
@@ -640,7 +611,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg04DebitWealth.c:25"
+      "src": "gm_HandleMsg04DebitWealth:9"
     },
     {
       "from": "op-04",
@@ -651,7 +622,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity's occupation is not in stat range 7 (gm_MapEntityStatRange).",
-      "src": "gm_HandleMsg04DebitWealth.c:28"
+      "src": "gm_HandleMsg04DebitWealth:12"
     },
     {
       "from": "op-04",
@@ -665,7 +636,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(4) + 1) percent of its wealth, 1 to 4 percent, from nowhere (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg04DebitWealth.c:35"
+      "src": "gm_HandleMsg04DebitWealth:19"
     },
     {
       "from": "route",
@@ -683,7 +654,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleDebitPercentMsg.c:29"
+      "src": "gm_HandleDebitPercentMsg:11"
     },
     {
       "from": "op-09",
@@ -697,7 +668,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 2) percent of its wealth (source -1). The entity is told by a message.",
-      "src": "gm_HandleDebitPercentMsg.c:37"
+      "src": "gm_HandleDebitPercentMsg:19"
     },
     {
       "from": "route",
@@ -715,7 +686,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg0aGrantBonus.c:26"
+      "src": "gm_HandleMsg0aGrantBonus:10"
     },
     {
       "from": "op-0a",
@@ -729,7 +700,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(2) + 1) * 1.25 percent of its wealth (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg0aGrantBonus.c:33"
+      "src": "gm_HandleMsg0aGrantBonus:17"
     },
     {
       "from": "route",
@@ -747,7 +718,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg0bGrantBonus.c:26"
+      "src": "gm_HandleMsg0bGrantBonus:10"
     },
     {
       "from": "op-0b",
@@ -761,7 +732,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives wealth * (rand(3) + 2) / 120, 2 to 4 120ths of its wealth (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg0bGrantBonus.c:33"
+      "src": "gm_HandleMsg0bGrantBonus:17"
     },
     {
       "from": "route",
@@ -779,7 +750,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg0c.c:34"
+      "src": "gm_HandleEntityMsg0c:10"
     },
     {
       "from": "op-0c",
@@ -790,7 +761,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
-      "src": "gm_HandleEntityMsg0c.c:37"
+      "src": "gm_HandleEntityMsg0c:13"
     },
     {
       "from": "op-0c",
@@ -801,7 +772,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleEntityMsg0c.c:40"
+      "src": "gm_HandleEntityMsg0c:16"
     },
     {
       "from": "op-0c",
@@ -815,7 +786,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth (destination -1). The entity is told by a message.",
-      "src": "gm_HandleEntityMsg0c.c:48"
+      "src": "gm_HandleEntityMsg0c:24"
     },
     {
       "from": "route",
@@ -833,7 +804,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg0dGrantBonus.c:27"
+      "src": "gm_HandleMsg0dGrantBonus:10"
     },
     {
       "from": "op-0d",
@@ -844,7 +815,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleMsg0dGrantBonus.c:30"
+      "src": "gm_HandleMsg0dGrantBonus:13"
     },
     {
       "from": "op-0d",
@@ -858,7 +829,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 2) percent of its wealth, 2 to 4 percent (destination -1). The entity is told by a message.",
-      "src": "gm_HandleMsg0dGrantBonus.c:37"
+      "src": "gm_HandleMsg0dGrantBonus:20"
     },
     {
       "from": "route",
@@ -876,7 +847,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg0eGrantBonus.c:29"
+      "src": "gm_HandleMsg0eGrantBonus:8"
     },
     {
       "from": "op-0e",
@@ -887,7 +858,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleMsg0eGrantBonus.c:32"
+      "src": "gm_HandleMsg0eGrantBonus:11"
     },
     {
       "from": "op-0e",
@@ -900,8 +871,8 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without a transfer and without a message (line 35).",
-      "src": "gm_HandleMsg0eGrantBonus.c:40"
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without a transfer and without a message (gm_HandleMsg0eGrantBonus:15).",
+      "src": "gm_HandleMsg0eGrantBonus:19"
     },
     {
       "from": "route",
@@ -919,7 +890,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg11GrantBonus.c:51"
+      "src": "gm_HandleMsg11GrantBonus:14"
     },
     {
       "from": "op-11",
@@ -930,7 +901,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleMsg11GrantBonus.c:54"
+      "src": "gm_HandleMsg11GrantBonus:17"
     },
     {
       "from": "op-11",
@@ -941,7 +912,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when ai_FindEntityInFavorRange finds another person and gm_ResolveEntityById resolves it. The message names that person.",
-      "src": "gm_HandleMsg11GrantBonus.c:60"
+      "src": "gm_HandleMsg11GrantBonus:23"
     },
     {
       "from": "op-11",
@@ -955,7 +926,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The entity is told by a message.",
-      "src": "gm_HandleMsg11GrantBonus.c:70"
+      "src": "gm_HandleMsg11GrantBonus:33"
     },
     {
       "from": "route",
@@ -973,7 +944,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg14FineEntity.c:29"
+      "src": "gm_HandleMsg14FineEntity:8"
     },
     {
       "from": "op-14",
@@ -984,7 +955,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleMsg14FineEntity.c:32"
+      "src": "gm_HandleMsg14FineEntity:11"
     },
     {
       "from": "op-14",
@@ -998,7 +969,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The text also gets rand(15) + 2, the hectares bought. The entity is told by a message.",
-      "src": "gm_HandleMsg14FineEntity.c:37"
+      "src": "gm_HandleMsg14FineEntity:16"
     },
     {
       "from": "route",
@@ -1016,7 +987,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg15BoostFavor.c:35"
+      "src": "gm_HandleMsg15BoostFavor:11"
     },
     {
       "from": "op-15",
@@ -1027,7 +998,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
-      "src": "gm_HandleMsg15BoostFavor.c:39"
+      "src": "gm_HandleMsg15BoostFavor:15"
     },
     {
       "from": "op-15",
@@ -1041,7 +1012,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the entity and that person rises by rand(4) * 2 + 4. The entity is told by a message.",
-      "src": "gm_HandleMsg15BoostFavor.c:44"
+      "src": "gm_HandleMsg15BoostFavor:20"
     },
     {
       "from": "route",
@@ -1059,7 +1030,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg16BoostFavor.c:31"
+      "src": "gm_HandleMsg16BoostFavor:11"
     },
     {
       "from": "op-16",
@@ -1070,7 +1041,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
-      "src": "gm_HandleMsg16BoostFavor.c:35"
+      "src": "gm_HandleMsg16BoostFavor:15"
     },
     {
       "from": "op-16",
@@ -1084,7 +1055,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the two rises by 2 * rand(5) + 6. The entity is told by a message.",
-      "src": "gm_HandleMsg16BoostFavor.c:40"
+      "src": "gm_HandleMsg16BoostFavor:20"
     },
     {
       "from": "route",
@@ -1102,7 +1073,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg17.c:33"
+      "src": "gm_HandleEntityMsg17:11"
     },
     {
       "from": "op-17",
@@ -1113,7 +1084,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
-      "src": "gm_HandleEntityMsg17.c:37"
+      "src": "gm_HandleEntityMsg17:15"
     },
     {
       "from": "op-17",
@@ -1127,7 +1098,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the two rises by 2 * rand(7) + 6. The entity is told by a message.",
-      "src": "gm_HandleEntityMsg17.c:42"
+      "src": "gm_HandleEntityMsg17:20"
     },
     {
       "from": "route",
@@ -1145,7 +1116,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg18.c:42"
+      "src": "gm_HandleEntityMsg18:17"
     },
     {
       "from": "op-18",
@@ -1156,7 +1127,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleEntityMsg18.c:45"
+      "src": "gm_HandleEntityMsg18:20"
     },
     {
       "from": "op-18",
@@ -1167,7 +1138,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when at least one church (class 7: Church, Abbey, Cathedral) has an owner.",
-      "src": "gm_HandleEntityMsg18.c:61"
+      "src": "gm_HandleEntityMsg18:36"
     },
     {
       "from": "op-18",
@@ -1182,7 +1153,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. Favor with each distinct owner of a church (class 7) rises by rand(4) * 2 + 6, and the entity pays (rand(4) + 2) percent of its wealth. The entity is told by a message.",
-      "src": "gm_HandleEntityMsg18.c:75"
+      "src": "gm_HandleEntityMsg18:50"
     },
     {
       "from": "route",
@@ -1200,7 +1171,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor.c:38"
+      "src": "gm_HandleMsg19GrantBonusAndFavor:15"
     },
     {
       "from": "op-19",
@@ -1211,7 +1182,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when byte +0x169 is in 0x1e to 0x21 (the range the imperial rank privilege tests) and the occupation maps to a stat range.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor.c:41"
+      "src": "gm_HandleMsg19GrantBonusAndFavor:18"
     },
     {
       "from": "op-19",
@@ -1222,7 +1193,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor.c:48"
+      "src": "gm_HandleMsg19GrantBonusAndFavor:25"
     },
     {
       "from": "op-19",
@@ -1237,7 +1208,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays (rand(4) + 1) percent of its wealth, 1 to 4 percent; the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor.c:58"
+      "src": "gm_HandleMsg19GrantBonusAndFavor:35"
     },
     {
       "from": "route",
@@ -1255,7 +1226,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg1aDropFavor.c:38"
+      "src": "gm_HandleMsg1aDropFavor:15"
     },
     {
       "from": "op-1a",
@@ -1266,7 +1237,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleMsg1aDropFavor.c:41"
+      "src": "gm_HandleMsg1aDropFavor:18"
     },
     {
       "from": "op-1a",
@@ -1277,7 +1248,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
-      "src": "gm_HandleMsg1aDropFavor.c:45"
+      "src": "gm_HandleMsg1aDropFavor:22"
     },
     {
       "from": "op-1a",
@@ -1291,7 +1262,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the entity and that person drops by rand(5) * 2 + 6. The entity is told by a message.",
-      "src": "gm_HandleMsg1aDropFavor.c:52"
+      "src": "gm_HandleMsg1aDropFavor:29"
     },
     {
       "from": "route",
@@ -1309,7 +1280,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg1bDropFavor.c:38"
+      "src": "gm_HandleMsg1bDropFavor:11"
     },
     {
       "from": "op-1b",
@@ -1320,7 +1291,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleMsg1bDropFavor.c:41"
+      "src": "gm_HandleMsg1bDropFavor:14"
     },
     {
       "from": "op-1b",
@@ -1331,7 +1302,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person whose record resolves.",
-      "src": "gm_HandleMsg1bDropFavor.c:45"
+      "src": "gm_HandleMsg1bDropFavor:18"
     },
     {
       "from": "op-1b",
@@ -1345,7 +1316,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the entity and that person drops by 2 * rand(15) + 10. The entity is told by a message.",
-      "src": "gm_HandleMsg1bDropFavor.c:53"
+      "src": "gm_HandleMsg1bDropFavor:26"
     },
     {
       "from": "route",
@@ -1363,7 +1334,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyEntityPercentDebit.c:31"
+      "src": "gm_ApplyEntityPercentDebit:12"
     },
     {
       "from": "op-05",
@@ -1377,7 +1348,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(4) + 2) percent of its own wealth from nowhere (source -1). The message also names a number from 3 to 8, the degree of kinship of the relative (\"%i time removed\").",
-      "src": "gm_ApplyEntityPercentDebit.c:38"
+      "src": "gm_ApplyEntityPercentDebit:19"
     },
     {
       "from": "route",
@@ -1395,7 +1366,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_entity_money_messages.c:28"
+      "src": "RandomMoneyTransfer:12"
     },
     {
       "from": "op-06",
@@ -1409,7 +1380,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 1) percent of its own wealth from nowhere (source -1) and is told by a message.",
-      "src": "gm_entity_money_messages.c:36"
+      "src": "RandomMoneyTransfer:20"
     },
     {
       "from": "route",
@@ -1427,7 +1398,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyType16PercentDebit.c:41"
+      "src": "gm_ApplyType16PercentDebit:16"
     },
     {
       "from": "op-07",
@@ -1438,7 +1409,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the town has a tavern (class 0x16: Tavern, Public House, Inn; search filter 5).",
-      "src": "gm_ApplyType16PercentDebit.c:55"
+      "src": "gm_ApplyType16PercentDebit:30"
     },
     {
       "from": "op-07",
@@ -1452,7 +1423,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. One of up to 12 taverns (class 0x16) is looked up at random and its result is not used. The entity receives (rand(5) + 2) percent of its own wealth from nowhere (source -1) and is told by a message.",
-      "src": "gm_ApplyType16PercentDebit.c:64"
+      "src": "gm_ApplyType16PercentDebit:39"
     },
     {
       "from": "route",
@@ -1470,7 +1441,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_entity_money_messages.c:28"
+      "src": "RandomMoneyTransfer:12"
     },
     {
       "from": "op-08",
@@ -1484,7 +1455,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 1) percent of its own wealth, or (rand(3) + 2) percent in GOLD, from nowhere (source -1) and is told by a message.",
-      "src": "gm_entity_money_messages.c:36"
+      "src": "RandomMoneyTransfer:20"
     },
     {
       "from": "route",
@@ -1502,7 +1473,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyEntityPercentCredit.c:25"
+      "src": "gm_ApplyEntityPercentCredit:11"
     },
     {
       "from": "op-0f",
@@ -1513,7 +1484,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_ApplyEntityPercentCredit.c:28"
+      "src": "gm_ApplyEntityPercentCredit:14"
     },
     {
       "from": "op-0f",
@@ -1524,7 +1495,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_MapEntityStatRange of the occupation is not 7.",
-      "src": "gm_ApplyEntityPercentCredit.c:31"
+      "src": "gm_ApplyEntityPercentCredit:17"
     },
     {
       "from": "op-0f",
@@ -1538,7 +1509,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(4) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
-      "src": "gm_ApplyEntityPercentCredit.c:37"
+      "src": "gm_ApplyEntityPercentCredit:23"
     },
     {
       "from": "route",
@@ -1556,7 +1527,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyOfficePercentCredit.c:29"
+      "src": "gm_ApplyOfficePercentCredit:11"
     },
     {
       "from": "op-10",
@@ -1567,7 +1538,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity holds an office (byte +0x166 or the grade byte is not 0).",
-      "src": "gm_ApplyOfficePercentCredit.c:32"
+      "src": "gm_ApplyOfficePercentCredit:14"
     },
     {
       "from": "op-10",
@@ -1578,7 +1549,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_ApplyOfficePercentCredit.c:35"
+      "src": "gm_ApplyOfficePercentCredit:17"
     },
     {
       "from": "op-10",
@@ -1592,7 +1563,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The office holder loses (rand(4) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
-      "src": "gm_ApplyOfficePercentCredit.c:41"
+      "src": "gm_ApplyOfficePercentCredit:23"
     },
     {
       "from": "route",
@@ -1610,7 +1581,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyWealthPercentCredit.c:29"
+      "src": "gm_ApplyWealthPercentCredit:11"
     },
     {
       "from": "op-12",
@@ -1621,7 +1592,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_ApplyWealthPercentCredit.c:32"
+      "src": "gm_ApplyWealthPercentCredit:14"
     },
     {
       "from": "op-12",
@@ -1635,7 +1606,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(2) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
-      "src": "gm_ApplyWealthPercentCredit.c:38"
+      "src": "gm_ApplyWealthPercentCredit:20"
     },
     {
       "from": "route",
@@ -1653,7 +1624,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_ApplyWealthPercentDebit.c:27"
+      "src": "gm_ApplyWealthPercentDebit:11"
     },
     {
       "from": "op-13",
@@ -1664,7 +1635,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
-      "src": "gm_ApplyWealthPercentDebit.c:30"
+      "src": "gm_ApplyWealthPercentDebit:14"
     },
     {
       "from": "op-13",
@@ -1678,7 +1649,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(2) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
-      "src": "gm_ApplyWealthPercentDebit.c:36"
+      "src": "gm_ApplyWealthPercentDebit:20"
     },
     {
       "from": "route",
@@ -1693,7 +1664,7 @@
         "ret = other_ret"
       ],
       "doc": "The other handler's answer is passed through unchanged.",
-      "src": "gm_entity_turn_events.c:48"
+      "src": "gm_DispatchEntityMessage:16"
     }
   ],
   "notes": [
@@ -1701,6 +1672,6 @@
     "All handlers format their text with id request.f4 + 0x12e7, where f4 is the event number. The message kind is 0x603 unless a transition names another. The event names in the state labels were read from the game's text data (keys _ZF_PERS_*, 0x12e7 + event number).",
     "cm_RequestTransferCurrencyNoKill takes (destination, source, town, amount). The docs state the direction from that argument order. Several function names in the repository (DebitWealth, GrantBonus) read the other way round. Only handlers that take money or favor from the entity test the protective object 0x290, which supports this reading.",
     "Where a handler has several decline tests they are folded into cond; the transition cites the first one.",
-    "Building categories come from gm_GetBuildingTypeCategory (spiel.c:5365), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt)."
+    "Building categories come from gm_GetBuildingTypeCategory (gm_GetBuildingTypeCategory:1), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt)."
   ]
 }

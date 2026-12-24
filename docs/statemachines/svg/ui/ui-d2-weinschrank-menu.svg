@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1059 242" width="1059" height="242" role="img" aria-labelledby="t d" data-machine="ui-d2-weinschrank-menu" data-body="0 74 1059 168">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1059 242" width="1059" height="242" role="img" aria-labelledby="t d" data-machine="ui-d2-weinschrank-menu" data-key="f0e5613b50f8" data-body="0 74 1059 168">
 <title id="t">Weinschrank (wine cabinet) menu</title><desc id="d">Frame loop that registers the contact_WEINSCHRANK hotspot every frame and opens the wine cellar dialog when it is clicked.</desc>
 <style>
 .fa-bg{fill:#0a1130}

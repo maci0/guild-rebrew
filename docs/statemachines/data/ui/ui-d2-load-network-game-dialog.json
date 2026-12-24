@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunLoadNetworkGameDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunLoadNetworkGameDialog.c",
       "module": "GOLDTL",
       "va": "0x005e0930",
       "status": "RELOC",
@@ -102,7 +101,7 @@
         "result = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunLoadNetworkGameDialog.c:60",
+      "src": "d2_RunLoadNetworkGameDialog:13",
       "calls": [
         "d2_LoadForm",
         "d2_PositionFormWindows",
@@ -118,14 +117,14 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunLoadNetworkGameDialog.c:83",
+      "src": "d2_RunLoadNetworkGameDialog:36",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
       "from": "open",
       "to": "confirm",
       "event": "click-slot",
-      "src": "d2_RunLoadNetworkGameDialog.c:86",
+      "src": "d2_RunLoadNetworkGameDialog:39",
       "doc": "The player clicks a save game entry."
     },
     {
@@ -136,7 +135,7 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunLoadNetworkGameDialog.c:96",
+      "src": "d2_RunLoadNetworkGameDialog:49",
       "calls": [
         "d2_ConfirmTextIdMessageBox",
         "strcpy"
@@ -146,7 +145,7 @@
     {
       "from": "confirm",
       "to": "open",
-      "src": "d2_RunLoadNetworkGameDialog.c:96",
+      "src": "d2_RunLoadNetworkGameDialog:49",
       "doc": "The player declined to abandon the running game. Confirmation declined. The list stays open."
     },
     {
@@ -154,7 +153,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunLoadNetworkGameDialog.c:103",
+      "src": "d2_RunLoadNetworkGameDialog:56",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -164,7 +163,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunLoadNetworkGameDialog.c:82",
+      "src": "d2_RunLoadNetworkGameDialog:35",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

@@ -48,14 +48,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dead slot | update | `can_spawn` | Fading in | A new particle is born with random colour, direction and wave offsets, still invisible. Random phases, colour and direction. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it. | `alpha = 0` | `rand` `d3_NormalizeVector` | `d3_particle_emitters.c:187` |
-| 1 | Fading in | update |  | Classify by age | A frame passes for a young particle: it moves and its age is checked. |  |  | `d3_particle_emitters.c:253` |
-| 2 | Full opacity wave | update |  | Classify by age | A frame passes for a fully visible particle: it moves and its age is checked. |  |  | `d3_particle_emitters.c:253` |
-| 3 | Fading out | update |  | Classify by age | A frame passes for a fading particle: it moves and its age is checked. |  |  | `d3_particle_emitters.c:253` |
-| 4 | Classify by age | automatic | `age < fade_in_end` | Fading in | Still in the fade-in time: visibility grows with age. | `alpha = max(0, min(255, (fade_in_end - (fade_in_end - age)) * opacity / fade_in_end))` |  | `d3_particle_emitters.c:293` |
-| 5 | Classify by age | automatic | `age < fade_out_start` | Full opacity wave | Between fade-in and fade-out: the particle shows at its wave opacity. | `alpha = max(0, min(255, opacity))` |  | `d3_particle_emitters.c:302` |
-| 6 | Classify by age | automatic | `age < life_end` | Fading out | In the fade-out time: visibility shrinks as the end of life approaches. | `alpha = max(0, min(255, (life_end - age) * opacity / (life_end - fade_out_start)))` |  | `d3_particle_emitters.c:305` |
-| 7 | Classify by age | automatic |  | Dead slot | The lifetime is over. The particle disappears and its slot can be reused. | `expired++` |  | `d3_particle_emitters.c:310` |
+| 0 | Dead slot | update | `can_spawn` | Fading in | A new particle is born with random colour, direction and wave offsets, still invisible. Random phases, colour and direction. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it. | `alpha = 0` | `rand` `d3_NormalizeVector` | `d3_UpdateDirectedEmitter:49` |
+| 1 | Fading in | update |  | Classify by age | A frame passes for a young particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
+| 2 | Full opacity wave | update |  | Classify by age | A frame passes for a fully visible particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
+| 3 | Fading out | update |  | Classify by age | A frame passes for a fading particle: it moves and its age is checked. |  |  | `d3_UpdateDirectedEmitter:115` |
+| 4 | Classify by age | automatic | `age < fade_in_end` | Fading in | Still in the fade-in time: visibility grows with age. | `alpha = max(0, min(255, (fade_in_end - (fade_in_end - age)) * opacity / fade_in_end))` |  | `d3_UpdateDirectedEmitter:155` |
+| 5 | Classify by age | automatic | `age < fade_out_start` | Full opacity wave | Between fade-in and fade-out: the particle shows at its wave opacity. | `alpha = max(0, min(255, opacity))` |  | `d3_UpdateDirectedEmitter:164` |
+| 6 | Classify by age | automatic | `age < life_end` | Fading out | In the fade-out time: visibility shrinks as the end of life approaches. | `alpha = max(0, min(255, (life_end - age) * opacity / (life_end - fade_out_start)))` |  | `d3_UpdateDirectedEmitter:167` |
+| 7 | Classify by age | automatic |  | Dead slot | The lifetime is over. The particle disappears and its slot can be reused. | `expired++` |  | `d3_UpdateDirectedEmitter:172` |
 
 ## Events
 
@@ -87,8 +87,8 @@ stateDiagram-v2
 
 ## Notes
 
-- If more than 150 ticks passed since the particle's last update, birthTick is pushed forward by the gap and the elapsed time is treated as 0, so the particle does not age across the pause (d3_particle_emitters.c:249).
-- When positionLimitZ is nonzero and the rendered z crosses it (below a negative limit, above a positive one), z is clamped to the limit and the velocity is multiplied by limitVelocityScale (lines 270 to 276).
+- If more than 150 ticks passed since the particle's last update, birthTick is pushed forward by the gap and the elapsed time is treated as 0, so the particle does not age across the pause (d3_UpdateDirectedEmitter:111).
+- When positionLimitZ is nonzero and the rendered z crosses it (below a negative limit, above a positive one), z is clamped to the limit and the velocity is multiplied by limitVelocityScale (d3_UpdateDirectedEmitter:148-154).
 - Bits 0x1f of +0xd4 give an animation frame period: frame = (age / period) % frameCount.
-- The drift variant runs the same phases at d3_particle_emitters.c:579 to 583.
+- The drift variant runs the same phases at d3_UpdateDriftEmitter:248-252.
 - Gold only: d3_UpdateParticleTimeAndAlpha is a script call that writes three ints at emitter+0xbc, +0xc0, +0xc4 and a float at +0xb8. Gold's emitter layout is 8 bytes shorter before these fields, so they are the fade ages and the base opacity. That mapping is inferred from the offset shift, not from a Gold struct definition.

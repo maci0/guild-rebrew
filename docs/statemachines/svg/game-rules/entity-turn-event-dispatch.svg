@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1950 601" width="1950" height="601" role="img" aria-labelledby="t d" data-machine="entity-turn-event-dispatch" data-body="0 74 1950 527">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1950 601" width="1950" height="601" role="img" aria-labelledby="t d" data-machine="entity-turn-event-dispatch" data-key="49679196fcb1" data-body="0 74 1950 527">
 <title id="t">Random turn event dispatcher</title><desc id="d">Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. gm_SendRandomTurnEvents queues the events as action 0x42 packets and gm_DispatchEntityMessage runs the handler when the action fires.</desc>
 <style>
 .fa-bg{fill:#0a1130}

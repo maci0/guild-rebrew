@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `suspended` | Created | The record is on hold when it is created, so no sermon cycle is set up. What sets the hold flag was not traced. |  |  | `he_AllocPredigt.c:32` |
-| 1 | Created | start | `!building_found` | -1 / -2 Ended | The church building does not exist, so the sermon cycle ends before it begins. |  | `gm_ResolveEntityById` `cm_SendSetHE` | `he_AllocPredigt.c:41` |
-| 2 | Created | start |  | 0 Morning check | Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0). |  | `gm_AddTime` `gm_QueryEntities` `cm_RequestAllocThemaPredigt` `cm_SendSetHE` | `he_AllocPredigt.c:51` |
+| 0 | Created | start | `suspended` | Created | The record is on hold when it is created, so no sermon cycle is set up. What sets the hold flag was not traced. |  |  | `he_AllocPredigt:7` |
+| 1 | Created | start | `!building_found` | -1 / -2 Ended | The church building does not exist, so the sermon cycle ends before it begins. |  | `gm_ResolveEntityById` `cm_SendSetHE` | `he_AllocPredigt:16` |
+| 2 | Created | start |  | 0 Morning check | Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0). |  | `gm_AddTime` `gm_QueryEntities` `cm_RequestAllocThemaPredigt` `cm_SendSetHE` | `he_AllocPredigt:26` |
 | 3 | 0 Morning check | tick | `suspended \|\| cmd_pending` | 0 Morning check | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 4 | 1 Sermon starts | tick | `suspended \|\| cmd_pending` | 1 Sermon starts | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 5 | 2 Sermon ends | tick | `suspended \|\| cmd_pending` | 2 Sermon ends | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
@@ -126,5 +126,5 @@ stateDiagram-v2
 - cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).
 - he_RunPredigt was NEAR_MATCHING at the time in GOLDTL and GOLDDETL (965 bytes each); states, guards and state writes were read from GOLDTL 0x0054a6a0 and agree with the C body. Addresses: GOLD 0x005427d0, GOLDDE 0x00542590, GOLDTL 0x0054a6a0 and GOLDDETL 0x00530b80.
 - The function writes -1 itself; -2 and outside writes of -1 are the cancel event.
-- Choosing the sermon topic (ai_SelectThemaPredigt.c, the player's dialog) and the collection (gm_ApplyPredigtCollection.c) are outside this machine.
+- Choosing the sermon topic (ai_SelectThemaPredigt, the player's dialog) and the collection (gm_ApplyPredigtCollection) are outside this machine.
 - Creation: he_EnsureCityBuilding0x2bActions (GOLDTL 0x005471c0, GOLD 0x0053f3f0, GOLDDETL 0x0052d7b0, all RELOC), called from gm_InitStartingEntitiesAndRelations and he_RunDailyActionMaintenance, walks the church buildings (filter 1, 5, 7) and sends a kind 0x2b create (cm_SendCopyEntityData, owner the city) for each church without a kind 0x2b action. Its found flag (ebp) is cleared once before the loop (0x005471dc) and set at 0x0054728b, never reset per building: once one church in the walk has its action, no later church in the same walk gets one. A church that comes earlier in the walk than every church with an action still gets its action, so the daily pass fills the gaps only up to the first church that already has one.

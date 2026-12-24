@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Typing | d2_QuickChatLastTick is reset. A checkbox is added for every entity slot of kind 7, preset from d2_ChatFilterChannelFlags. | `sent = 0` | `d2_LoadForm` `d2_AddElementToWindow` `d2_AddWindowTextButton` | `d2_RunChatConsole.c:70` |
-| 1 | Typing | click-send |  | Closed | The player sends the typed line to the ticked receivers. | `sent = 1` | `d2_GetControlValue` `cm_RequestSendChat` | `d2_RunChatConsole.c:97` |
-| 2 | Typing | key-enter |  | Closed | The player sends the typed line with Enter. | `sent = 1` | `d2_GetControlValue` `cm_RequestSendChat` | `d2_RunChatConsole.c:97` |
-| 3 | Typing | key-esc |  | Closed | The player presses Esc to leave the dialog. |  |  | `d2_RunChatConsole.c:93` |
-| 4 | Typing | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChatConsole.c:93` |
+| 0 | Not open | open |  | Typing | d2_QuickChatLastTick is reset. A checkbox is added for every entity slot of kind 7, preset from d2_ChatFilterChannelFlags. | `sent = 0` | `d2_LoadForm` `d2_AddElementToWindow` `d2_AddWindowTextButton` | `d2_RunChatConsole:20` |
+| 1 | Typing | click-send |  | Closed | The player sends the typed line to the ticked receivers. | `sent = 1` | `d2_GetControlValue` `cm_RequestSendChat` | `d2_RunChatConsole:47` |
+| 2 | Typing | key-enter |  | Closed | The player sends the typed line with Enter. | `sent = 1` | `d2_GetControlValue` `cm_RequestSendChat` | `d2_RunChatConsole:47` |
+| 3 | Typing | key-esc |  | Closed | The player presses Esc to leave the dialog. |  |  | `d2_RunChatConsole:43` |
+| 4 | Typing | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChatConsole:43` |
 
 ## Events
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (line 106).
+- The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (d2_RunChatConsole:54).
 - Loop flags 0x657c7.
-- The receiver array chat.names[8] is a stack local that is never cleared: only entries of ticked checkboxes are written (lines 101 to 105), the others keep whatever the stack held. How the server treats those entries was not traced.
-- The checkbox loop scans all 768 entity slots and has no limit of 8 on n, so more than eight slots of kind 7 would write past ids[8] (lines 76 to 84).
+- The receiver array chat.names[8] is a stack local that is never cleared: only entries of ticked checkboxes are written (d2_RunChatConsole:49-53), the others keep whatever the stack held. How the server treats those entries was not traced.
+- The checkbox loop scans all 768 entity slots and has no limit of 8 on n, so more than eight slots of kind 7 would write past ids[8] (d2_RunChatConsole:24-32).

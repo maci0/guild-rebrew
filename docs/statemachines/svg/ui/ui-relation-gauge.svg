@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1856 568" width="1856" height="568" role="img" aria-labelledby="t d" data-machine="ui-relation-gauge" data-body="0 74 1856 494">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1856 568" width="1856" height="568" role="img" aria-labelledby="t d" data-machine="ui-relation-gauge" data-key="3eb07c2cc12c" data-body="0 74 1856 494">
 <title id="t">Person relation gauge widget</title><desc id="d">A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player. d2_ClearGauge removes the portrait, the bar and the id arrays again.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -45,15 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | alloc |  | In use | The rectangle goes into slot 1 with its used flag set, and the slot number is returned. The count is also copied into sv_ActiveSceneDialogId. | `count++`<br>`ret = count` |  | `d2_hud_rect_slots.c:42` |
-| 1 | In use | alloc | `count + 1 > 0x40` | Over capacity | The table is full. The count still grows and is copied into sv_ActiveSceneDialogId, but no rectangle is stored. | `count++`<br>`ret = 0` |  | `d2_hud_rect_slots.c:45` |
-| 2 | In use | alloc |  | In use | The rectangle goes into the next numbered slot, which may still hold a live rectangle if an earlier slot was freed out of order. | `count++`<br>`ret = count` |  | `d2_hud_rect_slots.c:48` |
-| 3 | Over capacity | alloc |  | Over capacity | Still full; only the count grows. | `count++`<br>`ret = 0` |  | `d2_hud_rect_slots.c:45` |
-| 4 | In use | free | `index >= 0 && count == 1` | Empty | The last rectangle is cleared, which happens when the HUD panels are destroyed. | `count--` |  | `d2_hud_rect_slots.c:65` |
-| 5 | In use | free | `index >= 0` | In use | The given slot is zeroed and the count drops by one. | `count--` |  | `d2_hud_rect_slots.c:65` |
-| 6 | Over capacity | free | `index >= 0 && count - 1 <= 0x40` | In use | Freeing brings the count back within the table. | `count--` |  | `d2_hud_rect_slots.c:65` |
-| 7 | Over capacity | free | `index >= 0` | Over capacity | The given slot is zeroed; the count stays above the table size. | `count--` |  | `d2_hud_rect_slots.c:65` |
-| 8 | Empty | free |  | Empty | Nothing is registered, so the call does nothing. |  |  | `d2_hud_rect_slots.c:64` |
+| 0 | Empty | alloc |  | In use | The rectangle goes into slot 1 with its used flag set, and the slot number is returned. The count is also copied into sv_ActiveSceneDialogId. | `count++`<br>`ret = count` |  | `d2_AllocHudRectSlot:6` |
+| 1 | In use | alloc | `count + 1 > 0x40` | Over capacity | The table is full. The count still grows and is copied into sv_ActiveSceneDialogId, but no rectangle is stored. | `count++`<br>`ret = 0` |  | `d2_AllocHudRectSlot:9` |
+| 2 | In use | alloc |  | In use | The rectangle goes into the next numbered slot, which may still hold a live rectangle if an earlier slot was freed out of order. | `count++`<br>`ret = count` |  | `d2_AllocHudRectSlot:12` |
+| 3 | Over capacity | alloc |  | Over capacity | Still full; only the count grows. | `count++`<br>`ret = 0` |  | `d2_AllocHudRectSlot:9` |
+| 4 | In use | free | `index >= 0 && count == 1` | Empty | The last rectangle is cleared, which happens when the HUD panels are destroyed. | `count--` |  | `d2_FreeHudRectSlot:4` |
+| 5 | In use | free | `index >= 0` | In use | The given slot is zeroed and the count drops by one. | `count--` |  | `d2_FreeHudRectSlot:4` |
+| 6 | Over capacity | free | `index >= 0 && count - 1 <= 0x40` | In use | Freeing brings the count back within the table. | `count--` |  | `d2_FreeHudRectSlot:4` |
+| 7 | Over capacity | free | `index >= 0` | Over capacity | The given slot is zeroed; the count stays above the table size. | `count--` |  | `d2_FreeHudRectSlot:4` |
+| 8 | Empty | free |  | Empty | Nothing is registered, so the call does nothing. |  |  | `d2_FreeHudRectSlot:3` |
 
 ## Events
 
@@ -80,5 +80,5 @@ stateDiagram-v2
 ## Notes
 
 - Slot 0 is never handed out: the first allocation returns 1.
-- d2_ProcessMouseInput.c:238 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
-- The allocator writes the new count into sv_ActiveSceneDialogId (d2_hud_rect_slots.c:44). What that global means at this point is not established.
+- d2_ProcessMouseInput:107 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
+- The allocator writes the new count into sv_ActiveSceneDialogId (d2_AllocHudRectSlot:8). What that global means at this point is not established.

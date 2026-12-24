@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "dd_BeginLines",
-      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "module": "GOLDTL",
       "va": "0x0041b5b0",
       "basis": "source"
     },
     {
       "function": "dd_Line",
-      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "module": "GOLDTL",
       "va": "0x0041b5f0",
       "basis": "source"
     },
     {
       "function": "dd_EndLines",
-      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "module": "GOLDTL",
       "va": "0x0041b700",
       "basis": "source"
@@ -117,7 +114,7 @@
         "warned = 0"
       ],
       "doc": "A new batch starts: the counter is reset and the vertex buffer locked for writing.",
-      "src": "d8_vesa.c:910"
+      "src": "dd_BeginLines:6"
     },
     {
       "from": "open",
@@ -131,7 +128,7 @@
         "ReportMessage"
       ],
       "doc": "A batch was started while another is still open. The message is reported, the queued lines are discarded and the buffer is locked again.",
-      "src": "d8_vesa.c:908"
+      "src": "dd_BeginLines:4"
     },
     {
       "from": "full",
@@ -145,7 +142,7 @@
         "ReportMessage"
       ],
       "doc": "Same misuse with a full batch: its lines are discarded.",
-      "src": "d8_vesa.c:908"
+      "src": "dd_BeginLines:4"
     },
     {
       "from": "closed",
@@ -159,7 +156,7 @@
         "ReportMessage"
       ],
       "doc": "A line without a batch is reported but still written: the first vertex lands at index -1, in front of the buffer, and the counter ends at 1. The buffer is not locked in this case.",
-      "src": "d8_vesa.c:920"
+      "src": "dd_Line:4"
     },
     {
       "from": "open",
@@ -171,7 +168,7 @@
         "warned = 0"
       ],
       "doc": "The line takes the last two vertex places.",
-      "src": "d8_vesa.c:923"
+      "src": "dd_Line:7"
     },
     {
       "from": "open",
@@ -182,7 +179,7 @@
         "warned = 0"
       ],
       "doc": "Start and end point are stored as two pre-transformed vertices (z 0, rhw 1) with the line colour.",
-      "src": "d8_vesa.c:923"
+      "src": "dd_Line:7"
     },
     {
       "from": "full",
@@ -195,7 +192,7 @@
         "ReportMessage"
       ],
       "doc": "The batch limit of 32 lines is reached. The line is dropped and the message names the constant to raise.",
-      "src": "d8_vesa.c:937"
+      "src": "dd_Line:21"
     },
     {
       "from": "open",
@@ -217,7 +214,7 @@
         "EndScene"
       ],
       "doc": "The buffer is unlocked and all queued lines are drawn in one call as a line list with depth testing off.",
-      "src": "d8_vesa.c:957"
+      "src": "dd_EndLines:15"
     },
     {
       "from": "open",
@@ -232,7 +229,7 @@
         "Unlock"
       ],
       "doc": "Nothing to draw, or the device cannot begin a scene. The buffer is unlocked and the batch closed.",
-      "src": "d8_vesa.c:961"
+      "src": "dd_EndLines:19"
     },
     {
       "from": "full",
@@ -254,7 +251,7 @@
         "EndScene"
       ],
       "doc": "A full batch draws its 32 lines.",
-      "src": "d8_vesa.c:957"
+      "src": "dd_EndLines:15"
     },
     {
       "from": "full",
@@ -269,7 +266,7 @@
         "Unlock"
       ],
       "doc": "The device cannot begin a scene. The lines are lost and the batch closed.",
-      "src": "d8_vesa.c:961"
+      "src": "dd_EndLines:19"
     },
     {
       "from": "closed",
@@ -283,7 +280,7 @@
         "ReportMessage"
       ],
       "doc": "End without a batch is reported and nothing is drawn.",
-      "src": "d8_vesa.c:946"
+      "src": "dd_EndLines:4"
     }
   ],
   "notes": [

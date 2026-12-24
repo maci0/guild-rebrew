@@ -8,7 +8,6 @@
   "summary": "Map of the whole client: the frame loop in the middle and the subsystems it calls. Open a subsystem to see its machines. The server runs in its own thread and has its own machine.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
       "function": "WinMain",
       "module": "GOLDTL",
       "va": "0x00544c50",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
       "function": "d2_UpdateActionPopupFocus",
       "module": "GOLDTL",
       "va": "0x00545aa0",
@@ -26,25 +24,21 @@
       "function": "cm_StepCommandQueue",
       "module": "GOLDTL",
       "va": "0x00535960",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_StepCommandQueue.c"
+      "basis": "source"
     },
     {
       "function": "gm_UpdateAmbientAnimals",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c",
       "module": "GOLDTL",
       "va": "0x004bbd70",
       "basis": "source"
     },
     {
       "function": "gm_AddTime",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00500bb0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c",
       "function": "he_CreateEventFromRequest",
       "basis": "source",
       "module": "GOLDTL",
@@ -52,14 +46,12 @@
     },
     {
       "function": "ai_MeisterTrade",
-      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
       "module": "GOLDTL",
       "va": "0x00489a70",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",
       "function": "ob_HandleBepflanzung",
       "module": "GOLDTL",
       "va": "0x005c5310",
@@ -67,49 +59,42 @@
     },
     {
       "function": "gs_RemoveStraftat",
-      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5940",
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c",
       "function": "evt_AllocScriptEngineBuffers",
       "module": "GOLDTL",
       "va": "0x00429920",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunAuction.c",
       "function": "cut_RunAuction",
       "module": "GOLDTL",
       "va": "0x004e33a0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ExAllocAlchemist",
       "module": "SERVER",
       "va": "0x1000bdf0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c",
       "function": "plt_SetPlantMapSlot",
       "module": "GOLDTL",
       "va": "0x004bcda0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c",
       "function": "msx_StopOutdoorTrackOnSeason",
       "module": "GOLDTL",
       "va": "0x004c2860",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_BeginScenePass.c",
       "function": "d3_BeginScenePass",
       "module": "GOLDTL",
       "va": "0x00437160",
@@ -117,7 +102,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c",
       "function": "ls_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00514a20",
@@ -127,11 +111,9 @@
       "function": "gm_HandleIncitingHatredPrivilege",
       "module": "GOLD",
       "va": "0x004f6f10",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
+      "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/net.c",
       "function": "nt_ConnectTcp",
       "module": "GOLDTL",
       "va": "0x00420db0",
@@ -139,7 +121,6 @@
     },
     {
       "function": "dd_BeginLines",
-      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "module": "GOLDTL",
       "va": "0x0041b5b0",
       "basis": "source"

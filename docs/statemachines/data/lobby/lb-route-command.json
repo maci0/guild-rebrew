@@ -11,15 +11,13 @@
       "function": "cm_RouteCommand",
       "module": "SERVER",
       "va": "0x10014ca0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     },
     {
       "function": "lb_AppendChatLog",
       "module": "GOLDTL",
       "va": "0x004cdf40",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -123,7 +121,7 @@
       "to": "route",
       "event": "request",
       "doc": "A player has written a chat line.",
-      "src": "lobbycommands.c:421"
+      "src": "cm_RouteCommand:6"
     },
     {
       "from": "route",
@@ -134,7 +132,7 @@
         "recipients = 0"
       ],
       "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
-      "src": "lobbycommands.c:423"
+      "src": "cm_RouteCommand:8"
     },
     {
       "from": "route",
@@ -147,8 +145,8 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "doc": "The message names a player id that a connection slot holds. It goes to that slot, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:428-443). The slot's state flags are not checked.",
-      "src": "lobbycommands.c:433"
+      "doc": "The message names a player id that a connection slot holds. It goes to that slot, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (cm_RouteCommand:13-28). The slot's state flags are not checked.",
+      "src": "cm_RouteCommand:18"
     },
     {
       "from": "route",
@@ -159,7 +157,7 @@
         "recipients = 0"
       ],
       "doc": "No connection slot holds the named id.",
-      "src": "lobbycommands.c:444"
+      "src": "cm_RouteCommand:29"
     },
     {
       "from": "route",
@@ -172,33 +170,33 @@
         "srv_PutConnSCommand"
       ],
       "doc": "No target: the line is sent to everybody in the lobby.",
-      "src": "lobbycommands.c:447"
+      "src": "cm_RouteCommand:32"
     },
     {
       "from": "whisper",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:443"
+      "src": "cm_RouteCommand:28"
     },
     {
       "from": "broadcast",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:460"
+      "src": "cm_RouteCommand:45"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:445"
+      "src": "cm_RouteCommand:30"
     }
   ],
   "notes": [
     "The function is named cm_RouteCommand but lives in lobbycommands.c and only serves lobby request 6. It is not the game command dispatcher; that is documented in the commands slice (cm-command-dispatch).",
-    "That the payload is chat text follows from the client side: lb_ExLobbyClientCommand case 6 passes it to lb_AppendChatLog (lobbycommands.c:963-965). The server does not look at the text.",
-    "A player who whispers to itself receives the line once (lobbycommands.c:436-438)."
+    "That the payload is chat text follows from the client side: lb_ExLobbyClientCommand case 6 passes it to lb_AppendChatLog (lb_ExLobbyClientCommand:52-54). The server does not look at the text.",
+    "A player who whispers to itself receives the line once (cm_RouteCommand:21-23)."
   ]
 }

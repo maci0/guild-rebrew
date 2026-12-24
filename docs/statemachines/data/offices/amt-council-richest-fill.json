@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "amt_FillOffice0x1c0x1dFromRichest",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ea620",
@@ -125,14 +124,14 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "The owners of the two building classes are collected as candidates.",
-      "src": "aemter.c:3928"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:27"
     },
     {
       "from": "gate",
       "to": "done",
       "guard": "found < 3 || candidates == 0",
       "doc": "Fewer than three such buildings or no fitting owner: the seats are left as they are.",
-      "src": "aemter.c:3982"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:81"
     },
     {
       "from": "gate",
@@ -141,14 +140,14 @@
         "gm_CalcPersonWealth"
       ],
       "doc": "Enough candidates exist. Their wealth is compared.",
-      "src": "aemter.c:4016"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:115"
     },
     {
       "from": "pick",
       "to": "done",
       "guard": "!richer",
       "doc": "Nobody is richer than the current holder, so nothing changes.",
-      "src": "aemter.c:4024"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:123"
     },
     {
       "from": "pick",
@@ -163,7 +162,7 @@
         "amt_SendOfficeCommand"
       ],
       "doc": "Same class: the candidate gets the office of his class. The messages name the old holder's office byte.",
-      "src": "aemter.c:4028"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:127"
     },
     {
       "from": "pick",
@@ -179,7 +178,7 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "Other class: the candidate gets the office of his class and the other office is emptied.",
-      "src": "aemter.c:4040"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:139"
     },
     {
       "from": "pick",
@@ -192,11 +191,11 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "Both seats were empty. The richest candidate takes the seat of his class and players are told.",
-      "src": "aemter.c:4055"
+      "src": "amt_FillOffice0x1c0x1dFromRichest:154"
     }
   ],
   "notes": [
-    "The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:4007). When the chosen id has no record the seats count as empty.",
+    "The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (amt_FillOffice0x1c0x1dFromRichest:106). When the chosen id has no record the seats count as empty.",
     "The commands are status 1 system commands and are not waited for.",
     "In the same class branch the candidate's office slot is chosen by the candidate's profession, while the notification texts use the old holder's +0x169 byte."
   ]

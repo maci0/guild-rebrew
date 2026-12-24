@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1982 764" width="1982" height="764" role="img" aria-labelledby="t d" data-machine="ai-select-priv-target" data-body="0 74 1982 690">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1982 764" width="1982" height="764" role="img" aria-labelledby="t d" data-machine="ai-select-priv-target" data-key="6ba8c82a86b4" data-body="0 74 1982 690">
 <title id="t">Privilege target selection</title><desc id="d">Chooses one of three office privileges for the computer player and routes it to the handler that picks the target. Called by the pick callback of method 0x2d.</desc>
 <style>
 .fa-bg{fill:#0a1130}

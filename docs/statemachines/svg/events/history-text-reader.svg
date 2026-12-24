@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 779 748" width="779" height="748" role="img" aria-labelledby="t d" data-machine="history-text-reader" data-body="0 74 779 674">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 779 748" width="779" height="748" role="img" aria-labelledby="t d" data-machine="history-text-reader" data-key="a4d805aeac3f" data-body="0 74 779 674">
 <title id="t">Town chronicle reader</title><desc id="d">Each town has a history text file (historie\text_H_&lt;town&gt;) with dated entries. An entry is three labels: the date, the text shown to the player and a command line with effects on the town. hst_HistoryTextActive says whether the chronicle can still be read; the cursor moves forward through the entries as the years pass.</desc>
 <style>
 .fa-bg{fill:#0a1130}

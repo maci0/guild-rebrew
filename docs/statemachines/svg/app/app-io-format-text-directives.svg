@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1644" width="1360" height="1644" role="img" aria-labelledby="t d" data-machine="app-io-format-text-directives" data-body="0 74 1360 1570">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1644" width="1360" height="1644" role="img" aria-labelledby="t d" data-machine="app-io-format-text-directives" data-key="d57aa17adbb6" data-body="0 74 1360 1570">
 <title id="t">Text formatting directives (io_FormatTextBuffer)</title><desc id="d">io_FormatTextBuffer(output, text, ...) expands a game text into a buffer. The text is a text number below 0x4800 or a string. Markers %, $ and { followed by an optional digit and a letter are directives that insert arguments: numbers, money, names of people, buildings and items, season names, random variants, and German articles that agree with the following noun.</desc>
 <style>
 .fa-bg{fill:#0a1130}

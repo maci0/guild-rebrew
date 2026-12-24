@@ -8,49 +8,42 @@
   "summary": "Savegames on disk and the transfer of a world between the players of a network game.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c",
       "function": "ls_LoadNetworkGame",
       "module": "GOLDTL",
       "va": "0x00514a20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c",
       "function": "ls_LoadNetworkSaveHeader",
       "module": "GOLDTL",
       "va": "0x00539600",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_LoadSavegame",
       "module": "GOLDTL",
       "va": "0x00521920",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_SaveGame",
       "module": "GOLDTL",
       "va": "0x0051e080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveNetworkGame.c",
       "function": "ls_SaveNetworkGame",
       "module": "GOLDTL",
       "va": "0x005e41b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c",
       "function": "ls_StartNetworkGame",
       "module": "GOLD",
       "va": "0x00510e80",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "srv_RecvGame",
       "module": "SERVER",
       "va": "0x10014260",

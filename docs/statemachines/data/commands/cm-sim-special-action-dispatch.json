@@ -11,8 +11,7 @@
       "function": "cm_ExSimSpecialAction",
       "module": "SERVER",
       "va": "0x10010390",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -131,7 +130,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "command.c:15482",
+      "src": "cm_ExSimSpecialAction:9",
       "doc": "The target character is unknown."
     },
     {
@@ -146,7 +145,7 @@
         "gm_LookupEntityRecordById",
         "ahm_CheckFlag"
       ],
-      "src": "command.c:15485",
+      "src": "cm_ExSimSpecialAction:12",
       "doc": "The target character fails the alchemist test."
     },
     {
@@ -162,14 +161,14 @@
         "ahm_CheckFlag",
         "ahm_SearchAndSet"
       ],
-      "src": "command.c:15490",
+      "src": "cm_ExSimSpecialAction:17",
       "doc": "A recipe the alchemist knows gets a new research progress. Code 'aSRc' calls ahm_SearchAndSet."
     },
     {
       "from": "a0",
       "to": "idle",
       "event": "return",
-      "src": "command.c:15492",
+      "src": "cm_ExSimSpecialAction:19",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -185,14 +184,14 @@
         "ahm_CheckFlag",
         "ahm_ClampFloatValue"
       ],
-      "src": "command.c:15493",
+      "src": "cm_ExSimSpecialAction:20",
       "doc": "The alchemist's skill goes up or down by a signed amount and stays between 0.0 and 1.0. Code 'aSmS' calls ahm_ClampFloatValue."
     },
     {
       "from": "a1",
       "to": "idle",
       "event": "return",
-      "src": "command.c:15495",
+      "src": "cm_ExSimSpecialAction:22",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -208,14 +207,14 @@
         "ahm_CheckFlag",
         "ahm_FireEntityAndCleanup"
       ],
-      "src": "command.c:15496",
+      "src": "cm_ExSimSpecialAction:23",
       "doc": "The alchemist is dismissed: the recipes and the laboratory record are cleared and the character is deleted. Code 'FirE' calls ahm_FireEntityAndCleanup."
     },
     {
       "from": "a2",
       "to": "idle",
       "event": "return",
-      "src": "command.c:15498",
+      "src": "cm_ExSimSpecialAction:25",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -231,14 +230,14 @@
         "ahm_CheckFlag",
         "ahm_ApplyColorComponent"
       ],
-      "src": "command.c:15499",
+      "src": "cm_ExSimSpecialAction:26",
       "doc": "One of the four essence values of the laboratory is set. Code 'aCsS' calls ahm_ApplyColorComponent."
     },
     {
       "from": "a3",
       "to": "idle",
       "event": "return",
-      "src": "command.c:15501",
+      "src": "cm_ExSimSpecialAction:28",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -254,14 +253,14 @@
         "ahm_CheckFlag",
         "ahm_AllocateEntitySlot"
       ],
-      "src": "command.c:15502",
+      "src": "cm_ExSimSpecialAction:29",
       "doc": "The alchemist learns a new recipe, stored in the first free of six entries. Code 'aadR' calls ahm_AllocateEntitySlot."
     },
     {
       "from": "a4",
       "to": "idle",
       "event": "return",
-      "src": "command.c:15504",
+      "src": "cm_ExSimSpecialAction:31",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -277,14 +276,14 @@
         "ahm_CheckFlag",
         "ahm_SlotClearMatch"
       ],
-      "src": "command.c:15505",
+      "src": "cm_ExSimSpecialAction:32",
       "doc": "The laboratory loses one recipe. Code 'asdR' calls ahm_SlotClearMatch."
     },
     {
       "from": "a5",
       "to": "idle",
       "event": "return",
-      "src": "command.c:15507",
+      "src": "cm_ExSimSpecialAction:34",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -294,35 +293,35 @@
       "actions": [
         "ret = -3"
       ],
-      "src": "command.c:15509",
+      "src": "cm_ExSimSpecialAction:36",
       "doc": "The four character code names no known alchemist action, so nothing is done."
     },
     {
       "from": "unknown",
       "to": "idle",
       "event": "return",
-      "src": "command.c:15509",
+      "src": "cm_ExSimSpecialAction:36",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "no-entity",
       "to": "idle",
       "event": "return",
-      "src": "command.c:15482",
+      "src": "cm_ExSimSpecialAction:9",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "no-flag",
       "to": "idle",
       "event": "return",
-      "src": "command.c:15485",
+      "src": "cm_ExSimSpecialAction:12",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
     "Codes are shown as the characters of the 32 bit constant from high byte to low byte.",
     "All callees receive the packet tail at +0x10 and the pointer at +0x65 of the record's building (record + 0x16c). Three also get the building itself.",
-    "Client slot 0x64 is ahm_DispatchCommand (GOLDTL 0x004cdb90), which lives in the game directory and has its own machine, alchemy-command-dispatch. command.c also holds a client build of cm_ExSimSpecialAction (command.c:15513) that adds a status 2 preset; no client has a row for it.",
+    "Client slot 0x64 is ahm_DispatchCommand (GOLDTL 0x004cdb90), which lives in the game directory and has its own machine, alchemy-command-dispatch. command.c also holds a client build of cm_ExSimSpecialAction that adds a status 2 preset; no client has a row for it.",
     "The meanings were read from the function bodies in alchemistry_logic.c. The callee names are inherited labels and partly mislead: ahm_ApplyColorComponent sets an essence value and ahm_AllocateEntitySlot adds a recipe."
   ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 1030" width="1050" height="1030" role="img" aria-labelledby="t d" data-machine="action-predigt" data-body="0 74 1050 956">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 1030" width="1050" height="1030" role="img" aria-labelledby="t d" data-machine="action-predigt" data-key="506d3059cc81" data-body="0 74 1050 956">
 <title id="t">Gottesdienst (church service) with Predigt (sermon)</title><desc id="d">Action kind 43, one per church building (+0x10). Each morning at 7 it checks whether a Predigt (sermon) is set up on the building's sermon object (object type 0x1b5): for a player church the flag byte +0x22 of that object, for an AI church the result of ai_SelectThemaPredigt. One hour later the sermon starts, lasts 1 or 2 hours, and then the collection is paid out and the sermon object is reset. Kind 0x2b is HE_GOTTESDIENST (church service) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

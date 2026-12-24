@@ -9,7 +9,6 @@
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWachstubeMenu.c",
       "function": "d2_RunWachstubeMenu",
       "module": "GOLDTL",
       "va": "0x005ae3e0",
@@ -111,14 +110,14 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
-      "src": "d2_RunWachstubeMenu.c:43"
+      "src": "d2_RunWachstubeMenu:24"
     },
     {
       "from": "in-lager",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachstubeMenu.c:43"
+      "src": "d2_RunWachstubeMenu:24"
     },
     {
       "from": "idle",
@@ -132,14 +131,14 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
-      "src": "d2_RunWachstubeMenu.c:46"
+      "src": "d2_RunWachstubeMenu:27"
     },
     {
       "from": "in-transport",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachstubeMenu.c:46"
+      "src": "d2_RunWachstubeMenu:27"
     },
     {
       "from": "idle",
@@ -153,14 +152,14 @@
         "d2_RunEquipmentDialog"
       ],
       "doc": "The player clicked contact_AUSRUESTEN (equip) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view.",
-      "src": "d2_RunWachstubeMenu.c:49"
+      "src": "d2_RunWachstubeMenu:30"
     },
     {
       "from": "in-ausruesten",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachstubeMenu.c:49"
+      "src": "d2_RunWachstubeMenu:30"
     },
     {
       "from": "idle",
@@ -174,21 +173,21 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicked contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
-      "src": "d2_RunWachstubeMenu.c:52"
+      "src": "d2_RunWachstubeMenu:33"
     },
     {
       "from": "in-regen",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachstubeMenu.c:52"
+      "src": "d2_RunWachstubeMenu:33"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWachstubeMenu.c:32"
+      "src": "d2_RunWachstubeMenu:13"
     }
   ],
   "notes": [

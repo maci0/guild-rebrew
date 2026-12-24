@@ -45,22 +45,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  | `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartCourtTrial.c:35` |
-| 1 | Record filled, action_state 0 | create | `same_accuser_trial` | -1 Cancel requested | The same accuser already has a case at this court; the game refuses a second one and informs the accuser. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartCourtTrial.c:45` |
-| 2 | Record filled, action_state 0 | create | `later_trial_exists` | 0 Requested: trial scheduled | Other trials are already booked at this court, so this one is scheduled one day after the latest of them. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours. | `queued_behind = 1`<br>`requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial.c:55` |
-| 3 | Record filled, action_state 0 | create |  | 0 Requested: trial scheduled | The court is free: the trial keeps its default date of tomorrow at hour 10. | `requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial.c:60` |
+| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  | `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartCourtTrial:17` |
+| 1 | Record filled, action_state 0 | create | `same_accuser_trial` | -1 Cancel requested | The same accuser already has a case at this court; the game refuses a second one and informs the accuser. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartCourtTrial:27` |
+| 2 | Record filled, action_state 0 | create | `later_trial_exists` | 0 Requested: trial scheduled | Other trials are already booked at this court, so this one is scheduled one day after the latest of them. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours. | `queued_behind = 1`<br>`requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial:37` |
+| 3 | Record filled, action_state 0 | create |  | 0 Requested: trial scheduled | The court is free: the trial keeps its default date of tomorrow at hour 10. | `requested_state = 0` | `gm_LookupEntityRecordById` `gm_AddTime` `he_StartHandlungSearch` `he_fn_Handlung` `cm_RequestUpdateStraftatState` `cm_SendSetHE` | `he_StartCourtTrial:42` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114). |
+| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69). |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9830-9833 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9821) the bit stays as requested. Only records with this bit run the decision part of the handler. |
+| `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. Only records with this bit run the decision part of the handler. |
 | `same_accuser_trial` | input | bool | 0 |  | Another kind 0x2c record with the same court byte (+0xc4) and the same f_ac exists. |
 | `later_trial_exists` | input | bool | 0 |  | Another kind 0x2c record at the same court has a trial stamp (+0xc5) that is not earlier than this one. |
 | `queued_behind` | output | bool | 0 |  | 1 when the trial stamp was moved to an existing trial's stamp plus 24 hours. |

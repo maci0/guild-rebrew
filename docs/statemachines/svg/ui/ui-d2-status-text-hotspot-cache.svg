@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 473 364" width="473" height="364" role="img" aria-labelledby="t d" data-machine="ui-d2-status-text-hotspot-cache" data-body="0 74 473 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 473 364" width="473" height="364" role="img" aria-labelledby="t d" data-machine="ui-d2-status-text-hotspot-cache" data-key="02d3a29098ed" data-body="0 74 473 290">
 <title id="t">Interior hotspot status text slots</title><desc id="d">d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_UpdateSceneHover shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}

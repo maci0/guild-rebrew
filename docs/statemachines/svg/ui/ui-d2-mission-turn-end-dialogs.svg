@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 974" width="960" height="974" role="img" aria-labelledby="t d" data-machine="ui-d2-mission-turn-end-dialogs" data-body="0 74 960 900">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 974" width="960" height="974" role="img" aria-labelledby="t d" data-machine="ui-d2-mission-turn-end-dialogs" data-key="2ef3fc3424f4" data-body="0 74 960 900">
 <title id="t">Mission turn end dialog routing</title><desc id="d">Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_HandleMissionTurnEnd once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog. In a network game the player who holds the mission gets the mission dialog, every other player gets a briefing; for the history mission (index 5) the other players wait in the special_mission form until the holder has decided, then move on to the follow up dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

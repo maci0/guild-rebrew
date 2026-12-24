@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSaveGameDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunSaveGameDialog.c",
       "module": "GOLDTL",
       "va": "0x005e0c50",
       "status": "RELOC",
@@ -135,7 +134,7 @@
         "close_requested = 0",
         "saved_slot = -1"
       ],
-      "src": "d2_RunSaveGameDialog.c:109",
+      "src": "d2_RunSaveGameDialog:18",
       "calls": [
         "d2_LoadForm",
         "d2_PositionFormWindows",
@@ -155,7 +154,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSaveGameDialog.c:134",
+      "src": "d2_RunSaveGameDialog:43",
       "doc": "The player dismisses the dialog with the right mouse button. Nothing is sent."
     },
     {
@@ -163,7 +162,7 @@
       "to": "edit-name",
       "event": "click-slot",
       "guard": "!list_busy",
-      "src": "d2_RunSaveGameDialog.c:137",
+      "src": "d2_RunSaveGameDialog:46",
       "calls": [
         "vfs_LookupPath",
         "d2_SetSlotVisibility",
@@ -175,7 +174,7 @@
       "from": "edit-name",
       "to": "list",
       "event": "name-cancelled",
-      "src": "d2_RunSaveGameDialog.c:158",
+      "src": "d2_RunSaveGameDialog:67",
       "calls": [
         "d2_SetSlotVisibility"
       ],
@@ -186,7 +185,7 @@
       "to": "confirm-overwrite",
       "event": "name-entered",
       "guard": "file_exists",
-      "src": "d2_RunSaveGameDialog.c:161",
+      "src": "d2_RunSaveGameDialog:70",
       "calls": [
         "d2_ConfirmTextIdMessageBox"
       ],
@@ -200,7 +199,7 @@
         "saved_slot = slot",
         "close_requested = 1"
       ],
-      "src": "d2_RunSaveGameDialog.c:162",
+      "src": "d2_RunSaveGameDialog:71",
       "calls": [
         "d2_OpenMessageBox",
         "ls_SaveGame",
@@ -217,7 +216,7 @@
         "saved_slot = slot",
         "close_requested = 1"
       ],
-      "src": "d2_RunSaveGameDialog.c:162",
+      "src": "d2_RunSaveGameDialog:71",
       "calls": [
         "d2_OpenMessageBox",
         "ls_SaveGame",
@@ -230,7 +229,7 @@
       "from": "confirm-overwrite",
       "to": "list",
       "event": "overwrite-no",
-      "src": "d2_RunSaveGameDialog.c:170",
+      "src": "d2_RunSaveGameDialog:79",
       "calls": [
         "d2_SetSlotVisibility"
       ],
@@ -241,7 +240,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSaveGameDialog.c:174",
+      "src": "d2_RunSaveGameDialog:83",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -251,7 +250,7 @@
       "from": "list",
       "to": "list",
       "event": "frame",
-      "src": "d2_RunSaveGameDialog.c:133",
+      "src": "d2_RunSaveGameDialog:42",
       "doc": "Nothing was decided in this frame, so the dialog stays open."
     }
   ],

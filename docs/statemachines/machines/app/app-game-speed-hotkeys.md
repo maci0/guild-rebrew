@@ -63,28 +63,28 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | plus | `network && host && speed == 0` | Level 0 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction.c:49` |
-| 1 | any state | plus | `network && host && speed == 40` | Level 1 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction.c:49` |
-| 2 | any state | plus | `network && host && speed == 80` | Level 2 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction.c:49` |
-| 3 | any state | plus | `network && host && speed == 120` | Level 3 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction.c:49` |
-| 4 | any state | plus | `network && host` | Level 4 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction.c:49` |
-| 5 | any state | minus | `network && host && speed == 0` | Level 0 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction.c:52` |
-| 6 | any state | minus | `network && host && speed == 40` | Level 1 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction.c:52` |
-| 7 | any state | minus | `network && host && speed == 80` | Level 2 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction.c:52` |
-| 8 | any state | minus | `network && host && speed == 120` | Level 3 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction.c:52` |
-| 9 | any state | minus | `network && host` | Level 4 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction.c:52` |
-| 10 | Level 0 | plus | `!network` | Level 1 | Single player: the game runs one step faster. | `speed = 40` | `cm_RequestIncreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:32` |
-| 11 | Level 1 | plus | `!network` | Level 2 | Single player: the game runs one step faster. | `speed = 80` | `cm_RequestIncreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:32` |
-| 12 | Level 2 | plus | `!network` | Level 3 | Single player: the game runs one step faster. | `speed = 120` | `cm_RequestIncreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:32` |
-| 13 | Level 3 | plus | `!network` | Level 4 | Single player: the game reaches its fastest speed. | `speed = 160` | `cm_RequestIncreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:32` |
-| 14 | Level 4 | plus | `!network` | Level 4 | At level 4 only the command is sent. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction.c:32` |
-| 15 | Level 4 | minus | `!network` | Level 3 | Single player: the game runs one step slower. | `speed = 120` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:40` |
-| 16 | Level 3 | minus | `!network` | Level 2 | Single player: the game runs one step slower. | `speed = 80` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:40` |
-| 17 | Level 2 | minus | `!network` | Level 1 | Single player: the game runs one step slower. | `speed = 40` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:40` |
-| 18 | Level 1 | minus | `!network` | Level 0 | Single player: the game reaches its slowest speed. | `speed = 0` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:40` |
-| 19 | Level 0 | minus | `!network` | Level 0 | At level 0 only the command is sent. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction.c:40` |
-| 20 | any state | plus | `network && !host` | same state | A network guest may not change the speed; a status banner tells the player so and nothing is sent. | `banner = 1` | `d2_ShowStatusBanner` | `main_HandleHotkeyAction.c:55` |
-| 21 | any state | minus | `network && !host` | same state | A network guest may not change the speed; a status banner tells the player so and nothing is sent. | `banner = 1` | `d2_ShowStatusBanner` | `main_HandleHotkeyAction.c:55` |
+| 0 | any state | plus | `network && host && speed == 0` | Level 0 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction:34` |
+| 1 | any state | plus | `network && host && speed == 40` | Level 1 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction:34` |
+| 2 | any state | plus | `network && host && speed == 80` | Level 2 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction:34` |
+| 3 | any state | plus | `network && host && speed == 120` | Level 3 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction:34` |
+| 4 | any state | plus | `network && host` | Level 4 | Network host: the speed-up request goes to the server and the local setting is left alone. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction:34` |
+| 5 | any state | minus | `network && host && speed == 0` | Level 0 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction:37` |
+| 6 | any state | minus | `network && host && speed == 40` | Level 1 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction:37` |
+| 7 | any state | minus | `network && host && speed == 80` | Level 2 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction:37` |
+| 8 | any state | minus | `network && host && speed == 120` | Level 3 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction:37` |
+| 9 | any state | minus | `network && host` | Level 4 | Network host: the slow-down request goes to the server and the local setting is left alone. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction:37` |
+| 10 | Level 0 | plus | `!network` | Level 1 | Single player: the game runs one step faster. | `speed = 40` | `cm_RequestIncreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction:17` |
+| 11 | Level 1 | plus | `!network` | Level 2 | Single player: the game runs one step faster. | `speed = 80` | `cm_RequestIncreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction:17` |
+| 12 | Level 2 | plus | `!network` | Level 3 | Single player: the game runs one step faster. | `speed = 120` | `cm_RequestIncreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction:17` |
+| 13 | Level 3 | plus | `!network` | Level 4 | Single player: the game reaches its fastest speed. | `speed = 160` | `cm_RequestIncreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction:17` |
+| 14 | Level 4 | plus | `!network` | Level 4 | At level 4 only the command is sent. |  | `cm_RequestIncreaseGameSpeed` | `main_HandleHotkeyAction:17` |
+| 15 | Level 4 | minus | `!network` | Level 3 | Single player: the game runs one step slower. | `speed = 120` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction:25` |
+| 16 | Level 3 | minus | `!network` | Level 2 | Single player: the game runs one step slower. | `speed = 80` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction:25` |
+| 17 | Level 2 | minus | `!network` | Level 1 | Single player: the game runs one step slower. | `speed = 40` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction:25` |
+| 18 | Level 1 | minus | `!network` | Level 0 | Single player: the game reaches its slowest speed. | `speed = 0` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction:25` |
+| 19 | Level 0 | minus | `!network` | Level 0 | At level 0 only the command is sent. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction:25` |
+| 20 | any state | plus | `network && !host` | same state | A network guest may not change the speed; a status banner tells the player so and nothing is sent. | `banner = 1` | `d2_ShowStatusBanner` | `main_HandleHotkeyAction:40` |
+| 21 | any state | minus | `network && !host` | same state | A network guest may not change the speed; a status banner tells the player so and nothing is sent. | `banner = 1` | `d2_ShowStatusBanner` | `main_HandleHotkeyAction:40` |
 
 ## Events
 
@@ -111,6 +111,6 @@ stateDiagram-v2
 ## Notes
 
 - The level is not stored. Each call computes it as io_OptGameSpeed / 40 + 0.5 truncated, so the states mirror io_OptGameSpeed, which the options menu can also change.
-- A network guest (bit 0x04 without 0x10) gets d2_ShowStatusBanner(txt_TextEntries[0x86]) for either key and no state change (line 55).
+- A network guest (bit 0x04 without 0x10) gets d2_ShowStatusBanner(txt_TextEntries[0x86]) for either key and no state change (main_HandleHotkeyAction:40).
 - Addresses: GOLD 0x00589fc0, GOLDDE 0x00589cf0, GOLDTL 0x005924d0 and GOLDDETL 0x00578180.
-- Nothing happens while d2_InsideBuildingActive == 1 or without a key (line 21).
+- Nothing happens while d2_InsideBuildingActive == 1 or without a key (main_HandleHotkeyAction:6).

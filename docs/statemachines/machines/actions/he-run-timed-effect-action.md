@@ -54,18 +54,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | cancel |  | -1/-2 Cancel requested | Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also writes -1 itself when the effect is finished. |  |  | `he_RunTimedEffectAction.c:56` |
-| 1 | -1/-2 Cancel requested | step |  | Freed | The effect object is removed from the scene if it still exists and the record is released. | `effect_ptr = 0` | `m_is_tracked` `d3_SelectSceneContext` `d3_FreeMeshObject` `he_FreeAction` | `he_RunTimedEffectAction.c:66` |
-| 2 | 1 Effect running | pointer-lost |  | 1 Effect running | The effect object is no longer referenced, for example after loading a saved game. | `effect_ptr = 0` |  | `he_RunTimedEffectAction.c:47` |
-| 3 | 2 Fading out | pointer-lost |  | 2 Fading out | The effect object is no longer referenced while fading; the next call treats the fade as finished. | `effect_ptr = 0` |  | `he_RunTimedEffectAction.c:52` |
-| 4 | 0 Spawn effect | step | `!target_ok` | Freed | The building is gone or not in the scene, so there is nothing to attach the effect to. |  | `he_FreeAction` | `he_RunTimedEffectAction.c:27` |
-| 5 | 0 Spawn effect | step | `spawn_ok` | 1 Effect running | The effect was created on the building and starts playing. | `effect_ptr = 1` | `d3_SelectSceneContext` `he_SpawnTimedRauchEffect` `he_SpawnTimedPunkteEffect` | `he_RunTimedEffectAction.c:38` |
-| 6 | 0 Spawn effect | step |  | -1/-2 Cancel requested | The smoke or sparkles could not be created, so the building shows nothing and the action ends. There is no effect object: action_state = -1. |  |  | `he_RunTimedEffectAction.c:38` |
-| 7 | 1 Effect running | step | `expired` | 2 Fading out | The effect's time is up: new particles stop and the remaining ones fade out. |  | `m_is_tracked` | `he_RunTimedEffectAction.c:45` |
-| 8 | 1 Effect running | step | `!effect_ptr` | 0 Spawn effect | Pointer lost before the end time: spawn again. |  |  | `he_RunTimedEffectAction.c:48` |
-| 9 | 1 Effect running | step |  | 1 Effect running | The effect keeps playing; its end time has not come. |  |  | `he_RunTimedEffectAction.c:41` |
-| 10 | 2 Fading out | step | `!effect_ptr \|\| effect_done` | -1/-2 Cancel requested | The last smoke or sparkles have faded, or the effect is already gone, so the action can end. action_state = -1. |  |  | `he_RunTimedEffectAction.c:53` |
-| 11 | 2 Fading out | step |  | 2 Fading out | Particles are still fading out. |  |  | `he_RunTimedEffectAction.c:52` |
+| 0 | any state | cancel |  | -1/-2 Cancel requested | Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also writes -1 itself when the effect is finished. |  |  | `he_RunTimedEffectAction:39` |
+| 1 | -1/-2 Cancel requested | step |  | Freed | The effect object is removed from the scene if it still exists and the record is released. | `effect_ptr = 0` | `m_is_tracked` `d3_SelectSceneContext` `d3_FreeMeshObject` `he_FreeAction` | `he_RunTimedEffectAction:49` |
+| 2 | 1 Effect running | pointer-lost |  | 1 Effect running | The effect object is no longer referenced, for example after loading a saved game. | `effect_ptr = 0` |  | `he_RunTimedEffectAction:30` |
+| 3 | 2 Fading out | pointer-lost |  | 2 Fading out | The effect object is no longer referenced while fading; the next call treats the fade as finished. | `effect_ptr = 0` |  | `he_RunTimedEffectAction:35` |
+| 4 | 0 Spawn effect | step | `!target_ok` | Freed | The building is gone or not in the scene, so there is nothing to attach the effect to. |  | `he_FreeAction` | `he_RunTimedEffectAction:10` |
+| 5 | 0 Spawn effect | step | `spawn_ok` | 1 Effect running | The effect was created on the building and starts playing. | `effect_ptr = 1` | `d3_SelectSceneContext` `he_SpawnTimedRauchEffect` `he_SpawnTimedPunkteEffect` | `he_RunTimedEffectAction:21` |
+| 6 | 0 Spawn effect | step |  | -1/-2 Cancel requested | The smoke or sparkles could not be created, so the building shows nothing and the action ends. There is no effect object: action_state = -1. |  |  | `he_RunTimedEffectAction:21` |
+| 7 | 1 Effect running | step | `expired` | 2 Fading out | The effect's time is up: new particles stop and the remaining ones fade out. |  | `m_is_tracked` | `he_RunTimedEffectAction:28` |
+| 8 | 1 Effect running | step | `!effect_ptr` | 0 Spawn effect | Pointer lost before the end time: spawn again. |  |  | `he_RunTimedEffectAction:31` |
+| 9 | 1 Effect running | step |  | 1 Effect running | The effect keeps playing; its end time has not come. |  |  | `he_RunTimedEffectAction:24` |
+| 10 | 2 Fading out | step | `!effect_ptr \|\| effect_done` | -1/-2 Cancel requested | The last smoke or sparkles have faded, or the effect is already gone, so the action can end. action_state = -1. |  |  | `he_RunTimedEffectAction:36` |
+| 11 | 2 Fading out | step |  | 2 Fading out | Particles are still fading out. |  |  | `he_RunTimedEffectAction:35` |
 
 ## Events
 

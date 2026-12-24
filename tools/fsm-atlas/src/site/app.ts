@@ -265,7 +265,7 @@ async function viewHome(): Promise<void> {
           h("h3", {}, s, h("b", {}, String(list.length))),
           h("p", {}, `${list.reduce((a, e) => a + e.states, 0)} states · ${list.reduce((a, e) => a + e.transitions, 0)} transitions`),
           kindBar(list),
-          h("p", {}, sc ? `${sc.ruled}/${sc.candidates} files ruled on · ${sc.nativeMachines} native` : ""),
+          h("p", {}, sc ? `${sc.ruled}/${sc.candidates} functions ruled on · ${sc.nativeMachines} native` : ""),
         );
       }),
     ),
@@ -330,11 +330,11 @@ async function viewCoverage(): Promise<void> {
     .map((s) => {
       const cells = h("div", { class: "cells" });
       const order = Object.keys(VERDICT_COLORS);
-      const files = cov.files.filter((f) => f.slice === s.slice).sort((a, b) => order.indexOf(a.verdict) - order.indexOf(b.verdict));
+      const files = cov.verdicts.filter((f) => f.slice === s.slice).sort((a, b) => order.indexOf(a.verdict) - order.indexOf(b.verdict));
       for (const f of files) {
         const cellEl = h("i", { style: `background:${VERDICT_COLORS[f.verdict]}`, tabindex: f.machine ? 0 : undefined });
         cellEl.addEventListener("mouseenter", (ev) => {
-          tip.replaceChildren(h("b", {}, f.file.split("/").pop() ?? f.file), h("small", {}, f.machine ? `${f.verdict}: ${byId.get(f.machine)?.title ?? f.machine}` : `${f.verdict}${f.reason ? `: ${f.reason}` : ""}`));
+          tip.replaceChildren(h("b", {}, f.name), h("small", {}, f.machine ? `${f.verdict}: ${byId.get(f.machine)?.title ?? f.machine}` : `${f.verdict}${f.reason ? `: ${f.reason}` : ""}`));
           tip.hidden = false;
           const me = ev as MouseEvent;
           tip.style.left = `${Math.max(8, Math.min(me.clientX + 14, innerWidth - 440))}px`;
@@ -363,9 +363,9 @@ async function viewCoverage(): Promise<void> {
       h(
         "dl",
         { class: "kv" },
-        h("dt", {}, "Files and native functions ruled on"), h("dd", {}, `${cov.ruled} of ${cov.candidates}`),
-        h("dt", {}, "Native functions without a source file"), h("dd", {}, String(cov.unboundNative)),
-        h("dt", {}, "Source files"), h("dd", {}, String(cov.sourceFiles)),
+        h("dt", {}, "Functions ruled on"), h("dd", {}, `${cov.ruled} of ${cov.candidates}`),
+        h("dt", {}, "Native functions without C source"), h("dd", {}, String(cov.unboundNative)),
+        h("dt", {}, "Functions with C source"), h("dd", {}, String(cov.functions)),
         h("dt", {}, "Machines, states, transitions"), h("dd", {}, `${cov.machines}, ${cov.states}, ${cov.transitions}`),
         h("dt", {}, "Transitions with a source reference"), h("dd", {}, `${cov.transitionsWithSrc} (${p(cov.transitionsWithSrc, cov.transitions)})`),
         h("dt", {}, "Machines independently reviewed"), h("dd", {}, `${cov.reviewed} of ${cov.reviewable} (${p(cov.reviewed, cov.reviewable)})`),
@@ -373,8 +373,8 @@ async function viewCoverage(): Promise<void> {
         h("dt", {}, "Functions cited from native disassembly"), h("dd", {}, `${cov.nativeFunctions} (${p(cov.nativeFunctions, cov.sourceFunctions)})`),
       ),
     ),
-    h("p", { class: "empty", style: "margin-top:18px;max-width:80ch" }, "Counted are all C files of the game and every function of a shipped program that has no source file yet (row native). One is ruled on when the ledger names its machine, its counterpart in another edition (twin), or the reason why it has none. The percentage measures the ledger, not the completeness of each machine; unverified parts are listed in each machine's notes."),
-    h("div", { class: "section-h" }, h("h2", {}, "One cell per file or native function"), h("div", { class: "legend" }, ...Object.entries(VERDICT_COLORS).map(([k, col]) => h("span", {}, h("i", { style: `background:${col}` }), `${k} ${cov.files.filter((f) => f.verdict === k).length}`)))),
+    h("p", { class: "empty", style: "margin-top:18px;max-width:80ch" }, "Counted are all functions of the C sources, the data tables the ledger names, and every function of a shipped program that has no C source yet (row native). One is ruled on when the ledger names its machine, its counterpart in another edition (twin), or the reason why it has none. The percentage measures the ledger, not the completeness of each machine; unverified parts are listed in each machine's notes."),
+    h("div", { class: "section-h" }, h("h2", {}, "One cell per function"), h("div", { class: "legend" }, ...Object.entries(VERDICT_COLORS).map(([k, col]) => h("span", {}, h("i", { style: `background:${col}` }), `${k} ${cov.verdicts.filter((f) => f.verdict === k).length}`)))),
     h("div", { class: "covgrid" }, ...rows),
     tip,
   );

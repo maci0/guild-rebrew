@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 809 738" width="809" height="738" role="img" aria-labelledby="t d" data-machine="action-0x4b" data-body="0 74 809 664">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 809 738" width="809" height="738" role="img" aria-labelledby="t d" data-machine="action-0x4b" data-key="d372149bf629" data-body="0 74 809 664">
 <title id="t">Furcht einfloessen (instill fear), kind 0x4b (HE_FURCHT_EINFLOESSEN)</title><desc id="d">One character (+0xac) instills fear in another (+0xb0). Kind 0x4b, HE_FURCHT_EINFLOESSEN (to instill fear) in he_ActionNames. The create handler sets the due time 24 hours ahead and posts message 0x1d64 with that time to the affected character. When the time comes the dispatch handler cancels the record with a delay of 2 minutes and the next dispatch frees it. The record marks the 24 hours; what the fear changes is not in these handlers.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 602" width="780" height="602" role="img" aria-labelledby="t d" data-machine="msx-stream-handle" data-body="0 74 780 528">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 602" width="780" height="602" role="img" aria-labelledby="t d" data-machine="msx-stream-handle" data-key="5a038ca28adf" data-body="0 74 780 528">
 <title id="t">Stream handle slot</title><desc id="d">A stream opened on a wave driver is recorded in msx_StreamHandles[driver][slot] and counted in the driver's active_handle_count. Every stream wrapper first checks that the handle is in that table.</desc>
 <style>
 .fa-bg{fill:#0a1130}

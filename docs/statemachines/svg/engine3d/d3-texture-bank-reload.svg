@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 559 580" width="559" height="580" role="img" aria-labelledby="t d" data-machine="d3-texture-bank-reload" data-body="0 74 559 506">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 559 580" width="559" height="580" role="img" aria-labelledby="t d" data-machine="d3-texture-bank-reload" data-key="58b63367121e" data-body="0 74 559 506">
 <title id="t">Texture bank reload and shutdown</title><desc id="d">The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank.</desc>
 <style>
 .fa-bg{fill:#0a1130}

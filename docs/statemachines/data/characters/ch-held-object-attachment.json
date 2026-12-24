@@ -8,7 +8,6 @@
   "summary": "Keeps body attachment slot 2 of an entity's character in line with its equipped combat gear. The attachment model is ob_<OBJECT NAME> in upper case. +0x64 of the character holds the attached scene object (right hand), and the name stored at the start of that object is compared with the wanted name.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c",
       "function": "ch_UpdateHeldObjectAttachment",
       "module": "GOLDTL",
       "va": "0x004ce9e0",
@@ -79,14 +78,14 @@
       "calls": [
         "ch_SetBodyAttachment"
       ],
-      "src": "ch_UpdateHeldObjectAttachment.c:33",
+      "src": "ch_UpdateHeldObjectAttachment:23",
       "doc": "The person equipped gear, so its model is attached to the body."
     },
     {
       "from": "empty",
       "to": "empty",
       "event": "sync",
-      "src": "ch_UpdateHeldObjectAttachment.c:36",
+      "src": "ch_UpdateHeldObjectAttachment:26",
       "doc": "The person has no model or no gear, so nothing is attached."
     },
     {
@@ -97,7 +96,7 @@
       "actions": [
         "swapped = 0"
       ],
-      "src": "ch_UpdateHeldObjectAttachment.c:28",
+      "src": "ch_UpdateHeldObjectAttachment:18",
       "doc": "The equipped gear is already the one shown."
     },
     {
@@ -111,7 +110,7 @@
       "calls": [
         "ch_SetBodyAttachment"
       ],
-      "src": "ch_UpdateHeldObjectAttachment.c:31",
+      "src": "ch_UpdateHeldObjectAttachment:21",
       "doc": "The person equipped different gear, so the shown model is replaced."
     },
     {
@@ -125,19 +124,19 @@
       "calls": [
         "ch_SetBodyAttachment"
       ],
-      "src": "ch_UpdateHeldObjectAttachment.c:37",
+      "src": "ch_UpdateHeldObjectAttachment:27",
       "doc": "The person no longer has gear equipped, so the shown model is removed."
     },
     {
       "from": "attached",
       "to": "attached",
       "event": "sync",
-      "src": "ch_UpdateHeldObjectAttachment.c:22",
+      "src": "ch_UpdateHeldObjectAttachment:12",
       "doc": "The person has no model, so the attachment is left alone."
     }
   ],
   "notes": [
     "The object name comes from lpObjektePROT, record size 0x41, name at +1. _strupr converts that table entry to upper case in place.",
-    "When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment.c:35), so the transitions to attached then end in the empty state; that failure is not modelled."
+    "When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment:25), so the transitions to attached then end in the empty state; that failure is not modelled."
   ]
 }

@@ -1380,15 +1380,16 @@ built_va = "0x5bf7b0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005fb800"]
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SceneEvents"
 kind = "GLOBAL"
 type = "SCENE_EVENT_ENTRY[8]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:27:49+00:00"
 size = 288
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb800".verification]
 status = "DISPLACED"
@@ -5994,14 +5995,16 @@ built_va = "0x6a5d08"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0067a470"]
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SceneEvents"
 kind = "GLOBAL"
 type = "SCENE_EVENT_ENTRY[8]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T09:59:23+00:00"
+updated_at = "2026-12-24T23:27:55+00:00"
 size = 288
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a470".verification]
 status = "DISPLACED"
@@ -29872,26 +29875,25 @@ updated_at = "2026-12-19T06:35:27+00:00"
 
 ["GOLDTL.0x0068e020"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:26:34+00:00"
 
 ["GOLD.0x0060f2f0"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:26:28+00:00"
 
 ["GOLD.0x0060f2f0".verification]
 status = "DISPLACED"
@@ -29903,14 +29905,14 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDDETL.0x006385a0"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:26:37+00:00"
 
 ["GOLDTL.0x00690648"]
 name = "gm_WorkerMaleHeadSets"
@@ -69335,9 +69337,11 @@ name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:33+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:49+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb920".verification]
 status = "DISPLACED"
@@ -69352,9 +69356,10 @@ type = "char[30]"
 name = "str_d3e_RegisterEvent_eventtable"
 size = 30
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:27:49+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLD.0x005fb92c".verification]
 status = "DISPLACED"
@@ -69369,9 +69374,10 @@ type = "char[35]"
 name = "str_d3e_RegisterSceneEvent_eventtable"
 size = 35
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:27:49+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLD.0x005fb94c".verification]
 status = "DISPLACED"
@@ -89348,9 +89354,11 @@ name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:55+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a59c"]
 type = "char[30]"
@@ -89358,7 +89366,9 @@ name = "str_d3e_RegisterEvent_eventtable"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:55+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLDTL.0x0067a5bc"]
 type = "char[35]"
@@ -89366,7 +89376,9 @@ name = "str_d3e_RegisterSceneEvent_eventtable"
 size = 35
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:55+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLDTL.0x0067a930"]
 type = "char[5]"
@@ -102228,9 +102240,11 @@ name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:59+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0062517c"]
 type = "char[30]"
@@ -102238,7 +102252,9 @@ name = "str_d3e_RegisterEvent_eventtable"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLDDETL.0x0062519c"]
 type = "char[35]"
@@ -102246,7 +102262,9 @@ name = "str_d3e_RegisterSceneEvent_eventtable"
 size = 35
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLDDETL.0x00625510"]
 type = "char[5]"
@@ -146240,7 +146258,9 @@ size = 288
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:27:52+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_event.c"
 
 ["GOLDDE.0x005fb920"]
 name = "d3e_EventHandlerResolver"
@@ -146248,9 +146268,11 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:35+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:52+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005fb92c"]
 name = "str_d3e_RegisterEvent_eventtable"
@@ -146258,7 +146280,9 @@ type = "char[30]"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:27:52+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLDDE.0x005fb94c"]
 name = "str_d3e_RegisterSceneEvent_eventtable"
@@ -146266,7 +146290,9 @@ type = "char[35]"
 size = 35
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:27:52+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLDDE.0x005fbd00"]
 name = "d3_ActiveFogPaletteIndex"
@@ -149046,7 +149072,8 @@ section = ".data"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:26:31+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 
 ["GOLDDE.0x00611190"]
 name = "str_Avatar_not_found_in_savegame"
@@ -190546,3 +190573,13 @@ section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 updated_by = "data"
 updated_at = "2026-12-24T21:54:16+00:00"
+
+["GOLDDETL.0x00625050"]
+storage_kind = "object"
+name = "d3_SceneEvents"
+size = 288
+section = ".data"
+file = "src/Develop/Units/d3/d3_event.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:28:11+00:00"
+type = "SCENE_EVENT_ENTRY[8]"

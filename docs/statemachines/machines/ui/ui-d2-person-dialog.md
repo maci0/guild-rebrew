@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | State check | The request for a person sheet arrives. | `close_requested = 0`<br>`partner_text = 0`<br>`age_shown = 0` |  | `d2_RunPersonDialog.c:41` |
-| 1 | State check | automatic | `entity_state >= 10` | Rejected | Persons in state 10 or above get no sheet. Which conditions those states stand for (for example dead or removed) is not established here. |  |  | `d2_RunPersonDialog.c:41` |
-| 2 | State check | automatic |  | Dialog loop | The sheet is built once from the person's record, always with the age line (the 0x14 test at line 55 cannot be true here). The partner line names a living spouse, else the partner from a running type 0x41 action, else says there is none. | `age_shown = 1`<br>`partner_text = spouse_alive ? 0x30 : (engaged ? 0x31 : 0x32)` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_BuildPersonStatusDesc` `d2_DrawPersonTile` `gm_GetEntityAge` `gm_CalcPersonWealth` `gm_LookupEntityRecordById` `he_StartHandlungSearch` `d2_ShowTxt` `d2_DrawSkillBar` | `d2_RunPersonDialog.c:44` |
-| 3 | Dialog loop | right-click |  | Dialog loop | The player dismisses the sheet with the right mouse button. | `close_requested = 1` |  | `d2_RunPersonDialog.c:115` |
-| 4 | Dialog loop | frame | `close_requested` | Closed | The sheet disappears and input bounds are reset for the screen underneath. |  | `d2_ResetUiInputAndBounds` `d2_DestroyForm` | `d2_RunPersonDialog.c:119` |
-| 5 | Dialog loop | frame |  | Dialog loop | An idle frame: the sheet stays on screen unchanged. |  |  | `d2_RunPersonDialog.c:118` |
+| 0 | Not running | enter |  | State check | The request for a person sheet arrives. | `close_requested = 0`<br>`partner_text = 0`<br>`age_shown = 0` |  | `d2_RunPersonDialog:12` |
+| 1 | State check | automatic | `entity_state >= 10` | Rejected | Persons in state 10 or above get no sheet. Which conditions those states stand for (for example dead or removed) is not established here. |  |  | `d2_RunPersonDialog:12` |
+| 2 | State check | automatic |  | Dialog loop | The sheet is built once from the person's record, always with the age line (the 0x14 test at d2_RunPersonDialog:26 cannot be true here). The partner line names a living spouse, else the partner from a running type 0x41 action, else says there is none. | `age_shown = 1`<br>`partner_text = spouse_alive ? 0x30 : (engaged ? 0x31 : 0x32)` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_BuildPersonStatusDesc` `d2_DrawPersonTile` `gm_GetEntityAge` `gm_CalcPersonWealth` `gm_LookupEntityRecordById` `he_StartHandlungSearch` `d2_ShowTxt` `d2_DrawSkillBar` | `d2_RunPersonDialog:15` |
+| 3 | Dialog loop | right-click |  | Dialog loop | The player dismisses the sheet with the right mouse button. | `close_requested = 1` |  | `d2_RunPersonDialog:86` |
+| 4 | Dialog loop | frame | `close_requested` | Closed | The sheet disappears and input bounds are reset for the screen underneath. |  | `d2_ResetUiInputAndBounds` `d2_DestroyForm` | `d2_RunPersonDialog:90` |
+| 5 | Dialog loop | frame |  | Dialog loop | An idle frame: the sheet stays on screen unchanged. |  |  | `d2_RunPersonDialog:89` |
 
 ## Events
 

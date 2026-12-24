@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 803 392" width="803" height="392" role="img" aria-labelledby="t d" data-machine="ch-finish-animation" data-body="0 74 803 318">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 803 392" width="803" height="392" role="img" aria-labelledby="t d" data-machine="ch-finish-animation" data-key="fb72e9a817e3" data-body="0 74 803 318">
 <title id="t">Finish animation helper</title><desc id="d">ch_FinishAnimation is polled by animation handlers. On the first call of an entry without a clip it attaches the motion of the entry's kind. Later it returns -1 once the clip ended or the entry was cancelled, and the stage byte (+0x10) while the clip still runs.</desc>
 <style>
 .fa-bg{fill:#0a1130}

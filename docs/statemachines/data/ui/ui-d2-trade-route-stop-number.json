@@ -9,28 +9,24 @@
   "stateVar": "d2_Controls[slot->id].image",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c",
       "function": "d2_UpdateRoutePointImage",
       "module": "GOLDTL",
       "va": "0x004bfbc0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateAllRoutePointImages.c",
       "function": "d2_UpdateAllRoutePointImages",
       "module": "GOLDTL",
       "va": "0x004bfc10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c",
       "function": "d2_UpdateActiveSlotImages",
       "module": "GOLD",
       "va": "0x004bf3b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c",
       "function": "d2_FindLinkedRecordIndex",
       "module": "GOLDTL",
       "va": "0x004be300",
@@ -93,14 +89,14 @@
         "d2_FindLinkedRecordIndex"
       ],
       "doc": "The badge of a used stop is checked against the route.",
-      "src": "d2_UpdateAllRoutePointImages.c:12"
+      "src": "d2_UpdateAllRoutePointImages:6"
     },
     {
       "from": "current",
       "to": "current",
       "event": "frame",
       "doc": "The slot has no stop, so there is nothing to number.",
-      "src": "d2_UpdateAllRoutePointImages.c:12"
+      "src": "d2_UpdateAllRoutePointImages:6"
     },
     {
       "from": "compare",
@@ -113,13 +109,13 @@
         "d2_SetElementImage"
       ],
       "doc": "The stop moved up or down in the route, so the badge gets its new number.",
-      "src": "d2_UpdateRoutePointImage.c:30"
+      "src": "d2_UpdateRoutePointImage:14"
     },
     {
       "from": "compare",
       "to": "current",
       "doc": "The number is still right and the picture is left alone.",
-      "src": "d2_UpdateRoutePointImage.c:30"
+      "src": "d2_UpdateRoutePointImage:14"
     }
   ],
   "notes": [

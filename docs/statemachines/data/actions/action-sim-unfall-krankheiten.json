@@ -9,28 +9,24 @@
   "stateVar": "((HE_ACTION_RECORD*) s)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/RunSimUnfall.c",
       "function": "RunSimUnfall",
       "module": "GOLDTL",
       "va": "0x00554820",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartSimUnfall.c",
       "function": "he_StartSimUnfall",
       "module": "GOLDTL",
       "va": "0x00554770",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/RunSimKrankheiten.c",
       "function": "RunSimKrankheiten",
       "module": "GOLDTL",
       "va": "0x00556ed0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitSimKrankheiten.c",
       "function": "he_InitSimKrankheiten",
       "module": "GOLDTL",
       "va": "0x00556e30",
@@ -131,14 +127,14 @@
         "stride = 0",
         "visited = 0"
       ],
-      "src": "he_StartSimUnfall.c:9",
+      "src": "he_StartSimUnfall:3",
       "doc": "The first run is due at 10:00 of the current day with no sweep set up yet."
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "RunSimUnfall.c:58",
+      "src": "RunSimUnfall:13",
       "doc": "The framework cancels the action; both run handlers test for -2 first."
     },
     {
@@ -148,7 +144,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "RunSimUnfall.c:59",
+      "src": "RunSimUnfall:14",
       "doc": "A cancelled sweep is freed without rolling anything."
     },
     {
@@ -171,7 +167,7 @@
         "gm_ApplyEntityHealthDelta",
         "he_HandleAccidentOutcome"
       ],
-      "src": "RunSimUnfall.c:118",
+      "src": "RunSimUnfall:73",
       "doc": "The last 12 slots of the sweep are rolled. The cursor is cleared and the next sweep starts the next day at 10:00 with a new stride and start slot."
     },
     {
@@ -194,7 +190,7 @@
         "he_HandleAccidentOutcome",
         "gm_AddTime"
       ],
-      "src": "RunSimUnfall.c:128",
+      "src": "RunSimUnfall:83",
       "doc": "The 17:30 run rolls 12 slots. Adding 30 minutes reaches 18:00, so the next run is moved to 10:00 of the next day."
     },
     {
@@ -215,14 +211,14 @@
         "he_HandleAccidentOutcome",
         "gm_AddTime"
       ],
-      "src": "RunSimUnfall.c:127",
+      "src": "RunSimUnfall:82",
       "doc": "Twelve slots are rolled, a new stride being chosen first when none is set, and the next run is due 30 minutes later."
     }
   ],
   "notes": [
-    "Accident roll (RunSimUnfall.c:96): a person passes he_IsEntityEligibleForAccident and has a home whose owner slot (+0x27) is set; with x = tech effect 2 of the home times 0.0125, an accident happens when 100 * rand < 25 - 20x. Health drops by 50 plus gm_RandomMod(255 * clamp(2 - x, 0, 2) + 1) and he_HandleAccidentOutcome reports the result.",
-    "Illness roll (RunSimKrankheiten.c:102): a person passing he_IsEntityEligibleForIllness is rolled as f = 100 * rand. When the building pointer at entity +0x170 is null the threshold is 25 - 10 * rand (times 0.75 with special object 0x2b3); when it is set the threshold is 0 minus tech effect 8 of that building times 0.4 (0.25 for category 2 buildings), so such a person can only fall ill if that effect is negative. The illness happens when f is below the threshold. gm_ApplyRandomDisease picks the disease; the owner of the building at +0x16c (its slot at +0x27) is told through he_ResolveAccidentOutcome, otherwise a kind 6 or 7 person gets message 0x163c when the disease threshold is below its health. Constants read from GOLDTL 0x00662cf8, 0x00664f08, 0x00662908, 0x0066430c, 0x00665370, 0x006628ac and 0x00662a6c.",
-    "The guards show kind 0x66. RunSimKrankheiten has the same structure with lines 68 (cancel), 144 (sweep end) and 153 (18:00 rollover). At the sweep end RunSimKrankheiten sets the hour to 10 and the day forward but leaves the minute at +0x58 unchanged, while RunSimUnfall also sets it to 0.",
+    "Accident roll (RunSimUnfall:51): a person passes he_IsEntityEligibleForAccident and has a home whose owner slot (+0x27) is set; with x = tech effect 2 of the home times 0.0125, an accident happens when 100 * rand < 25 - 20x. Health drops by 50 plus gm_RandomMod(255 * clamp(2 - x, 0, 2) + 1) and he_HandleAccidentOutcome reports the result.",
+    "Illness roll (RunSimKrankheiten:56): a person passing he_IsEntityEligibleForIllness is rolled as f = 100 * rand. When the building pointer at entity +0x170 is null the threshold is 25 - 10 * rand (times 0.75 with special object 0x2b3); when it is set the threshold is 0 minus tech effect 8 of that building times 0.4 (0.25 for category 2 buildings), so such a person can only fall ill if that effect is negative. The illness happens when f is below the threshold. gm_ApplyRandomDisease picks the disease; the owner of the building at +0x16c (its slot at +0x27) is told through he_ResolveAccidentOutcome, otherwise a kind 6 or 7 person gets message 0x163c when the disease threshold is below its health. Constants read from GOLDTL 0x00662cf8, 0x00664f08, 0x00662908, 0x0066430c, 0x00665370, 0x006628ac and 0x00662a6c.",
+    "The guards show kind 0x66. RunSimKrankheiten has the same structure (RunSimKrankheiten:18 cancel, RunSimKrankheiten:96 sweep end, RunSimKrankheiten:105 rollover at 18:00). At the sweep end RunSimKrankheiten sets the hour to 10 and the day forward but leaves the minute at +0x58 unchanged, while RunSimUnfall also sets it to 0.",
     "Strides 3 and 765 share the factor 3 with 768, so a sweep with one of them visits only every third slot, each three times. All other strides are coprime with 768 and visit every slot once.",
     "Any action_state other than 0 and -2 makes both run handlers return after setting up the stride, without rolling or rescheduling. No code path that sets such a state for these kinds was found.",
     "The creator is the turn start code (see player-turn-begin), which creates one action of each kind when none exists.",

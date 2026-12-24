@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3sm_GetCellMaterial",
-      "file": "src/Develop/Units/d3/d3sm_GetCellMaterial.c",
       "module": "GOLDTL",
       "va": "0x0045a2e0",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "d3_GetTerrainSurfaceType",
-      "file": "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c",
       "module": "GOLD",
       "va": "0x0045db30",
       "status": "RELOC",
@@ -69,7 +67,7 @@
       "guard": "blocked",
       "returns": "0",
       "doc": "Cells flagged 0x80 have no surface type.",
-      "src": "d3sm_GetCellMaterial.c:14"
+      "src": "d3sm_GetCellMaterial:8"
     },
     {
       "from": "empty",
@@ -80,7 +78,7 @@
         "strstr"
       ],
       "doc": "Each layer gets type 1, or the index of the first surface name found in its upper-cased texture name; the floor is remembered.",
-      "src": "d3sm_GetCellMaterial.c:17"
+      "src": "d3sm_GetCellMaterial:11"
     },
     {
       "from": "cached",
@@ -89,7 +87,7 @@
       "guard": "same_floor",
       "returns": "layer type",
       "doc": "The cached table answers directly.",
-      "src": "d3sm_GetCellMaterial.c:32"
+      "src": "d3sm_GetCellMaterial:26"
     },
     {
       "from": "cached",
@@ -100,12 +98,12 @@
         "strstr"
       ],
       "doc": "A different floor was queried, so the table is rebuilt from its texture names and that floor is remembered.",
-      "src": "d3sm_GetCellMaterial.c:30"
+      "src": "d3sm_GetCellMaterial:24"
     }
   ],
   "notes": [
     "Nothing resets d3_CachedTerrainMap. When a floor's texture names change in place (season textures) or a new floor is allocated at the address of a freed one, the old table stays in use.",
     "_strupr upper-cases the floor's stored texture names in place while the table is built.",
-    "GOLD d3_GetTerrainSurfaceType (lines 22 to 35) is the same with the names at floor+0x1a64 instead of 0x7e24."
+    "GOLD d3_GetTerrainSurfaceType:11-24 is the same with the names at floor+0x1a64 instead of 0x7e24."
   ]
 }

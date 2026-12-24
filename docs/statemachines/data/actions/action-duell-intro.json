@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) o)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitDuellIntro.c",
       "function": "he_InitDuellIntro",
       "module": "GOLDTL",
       "va": "0x0054f340",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDuellIntro.c",
       "function": "he_RunDuellIntro",
       "module": "GOLDTL",
       "va": "0x0054f600",
@@ -143,7 +141,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_InitDuellIntro.c:30",
+      "src": "he_InitDuellIntro:4",
       "doc": "The prompt starts its life with a 2 hour deadline, measured from creation until the popup is actually opened."
     },
     {
@@ -160,7 +158,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:141"
+      "src": "he_RunDuellIntro:76"
     },
     {
       "from": "s0",
@@ -177,7 +175,7 @@
         "d2_DrawPersonTile",
         "gm_AddTime"
       ],
-      "src": "he_RunDuellIntro.c:133"
+      "src": "he_RunDuellIntro:68"
     },
     {
       "from": "s0",
@@ -189,7 +187,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:150"
+      "src": "he_RunDuellIntro:85"
     },
     {
       "from": "s1",
@@ -204,7 +202,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:141",
+      "src": "he_RunDuellIntro:76",
       "doc": "The duel request or one of the duelists vanished while the popup was open. The popup closes and the request, if it still exists, is ended."
     },
     {
@@ -221,14 +219,14 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:85"
+      "src": "he_RunDuellIntro:20"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "guard": "!prompt_active || button == -1",
-      "src": "he_RunDuellIntro.c:91",
+      "src": "he_RunDuellIntro:26",
       "doc": "The player has not answered yet, or another prompt currently has the input focus. Keep waiting."
     },
     {
@@ -244,7 +242,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:97",
+      "src": "he_RunDuellIntro:32",
       "doc": "The player accepts the duel. Both duelists are notified and the duel request moves on to the agreed state."
     },
     {
@@ -260,7 +258,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:100",
+      "src": "he_RunDuellIntro:35",
       "doc": "The player refuses the duel. The refusal costs the target favor with the office holders and ends the request."
     },
     {
@@ -273,13 +271,13 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:103"
+      "src": "he_RunDuellIntro:38"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The challenged character is gone or dead, so the framework marks the prompt as cancelled."
     },
     {
@@ -295,12 +293,12 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:141"
+      "src": "he_RunDuellIntro:76"
     }
   ],
   "notes": [
-    "Gold edition: accept button value is 0 instead of 2 and the popup uses the Gold control layout (he_RunDuellIntro.c:56-62). The state logic is the same.",
+    "Gold edition: accept button value is 0 instead of 2 and the popup uses the Gold control layout (the DUELL_ macros above he_RunDuellIntro). The state logic is the same.",
     "Any action_state other than 0, 1, -1, -2 returns without action (default case).",
-    "The flags value 9 comes from the create request built in he_StartDuellCutscene.c:134; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check."
+    "The flags value 9 comes from the create request built in he_StartDuellCutscene:110; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check."
   ]
 }

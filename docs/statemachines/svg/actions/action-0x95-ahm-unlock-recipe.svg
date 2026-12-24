@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 826" width="558" height="826" role="img" aria-labelledby="t d" data-machine="action-0x95-ahm-unlock-recipe" data-body="0 74 558 752">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 826" width="558" height="826" role="img" aria-labelledby="t d" data-machine="action-0x95-ahm-unlock-recipe" data-key="0b1093b794b0" data-body="0 74 558 752">
 <title id="t">Action 0x95 alchemist recipe research</title><desc id="d">Runs kind 0x95, registered as erforschen (research) by he_RegisterAhmHandlers. The alchemist at +0xac researches a random unknown recipe (+0xb0). Work time (+0xb4) counts down only during opening hours and while the lab object 0x24b is free; when it reaches zero the recipe is unlocked and the owner is told.</desc>
 <style>
 .fa-bg{fill:#0a1130}

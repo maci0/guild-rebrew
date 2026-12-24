@@ -63,16 +63,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Awaiting the sentence | sentence-given |  | Which sentence? | The host carries out what the judge decided. |  |  | `cut_ExecuteProzessPunishment.c:42` |
-| 1 | Which sentence? | automatic | `sentence == 0 \|\| sentence == 2` | Pillory | The mildest or the third level: the pillory, for one day (sentence 0) or three days (sentence 2). |  | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment.c:44` |
-| 2 | Which sentence? | automatic | `sentence == 1` | Fine | One payment. | `fine = wealth * 3 / 100`<br>`payments = 1` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment.c:58` |
-| 3 | Which sentence? | automatic | `sentence == 3` | Fine | Four payments. | `fine = wealth * 3 / 100`<br>`payments = 4` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment.c:86` |
-| 4 | Which sentence? | automatic | `sentence == 4 \|\| sentence == 6 \|\| sentence == 8` | Locked up | Locked up for a short, middle or long term. | `block_term = sentence / 2 - 1` | `cm_SendBlockCharacter` | `cut_ExecuteProzessPunishment.c:100` |
-| 5 | Which sentence? | automatic | `sentence == 5` | Office lost | The office is taken away. |  | `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment.c:103` |
-| 6 | Which sentence? | automatic | `sentence == 7` | Lower title | The title is lowered. |  | `cm_RequestChangeAttribute` | `cut_ExecuteProzessPunishment.c:109` |
-| 7 | Which sentence? | automatic | `sentence == 9 && has_office` | Condemned to death | The office falls vacant and the execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment.c:154` |
-| 8 | Which sentence? | automatic | `sentence == 9` | Condemned to death | The execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` | `cut_ExecuteProzessPunishment.c:150` |
-| 9 | Which sentence? | automatic |  | Awaiting the sentence | An unknown sentence has no effect. |  |  | `cut_ExecuteProzessPunishment.c:156` |
+| 0 | Awaiting the sentence | sentence-given |  | Which sentence? | The host carries out what the judge decided. |  |  | `cut_ExecuteProzessPunishment:14` |
+| 1 | Which sentence? | automatic | `sentence == 0 \|\| sentence == 2` | Pillory | The mildest or the third level: the pillory, for one day (sentence 0) or three days (sentence 2). |  | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment:16` |
+| 2 | Which sentence? | automatic | `sentence == 1` | Fine | One payment. | `fine = wealth * 3 / 100`<br>`payments = 1` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment:30` |
+| 3 | Which sentence? | automatic | `sentence == 3` | Fine | Four payments. | `fine = wealth * 3 / 100`<br>`payments = 4` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment:58` |
+| 4 | Which sentence? | automatic | `sentence == 4 \|\| sentence == 6 \|\| sentence == 8` | Locked up | Locked up for a short, middle or long term. | `block_term = sentence / 2 - 1` | `cm_SendBlockCharacter` | `cut_ExecuteProzessPunishment:72` |
+| 5 | Which sentence? | automatic | `sentence == 5` | Office lost | The office is taken away. |  | `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment:75` |
+| 6 | Which sentence? | automatic | `sentence == 7` | Lower title | The title is lowered. |  | `cm_RequestChangeAttribute` | `cut_ExecuteProzessPunishment:81` |
+| 7 | Which sentence? | automatic | `sentence == 9 && has_office` | Condemned to death | The office falls vacant and the execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment:126` |
+| 8 | Which sentence? | automatic | `sentence == 9` | Condemned to death | The execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` | `cut_ExecuteProzessPunishment:122` |
+| 9 | Which sentence? | automatic |  | Awaiting the sentence | An unknown sentence has no effect. |  |  | `cut_ExecuteProzessPunishment:128` |
 
 ## Events
 
@@ -101,4 +101,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The execution time is set near line 140 (one day later, at 10:00). The method is random among five (line 145).
+- The execution time is set near cut_ExecuteProzessPunishment:111 (one day later, at 10:00). The method is random among five (cut_ExecuteProzessPunishment:116).

@@ -9,14 +9,12 @@
   "stateVar": "shp_SuppressDraw, shp_ShapeBlendMode",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/shp_InitRenderState.c",
       "function": "shp_InitRenderState",
       "module": "GOLDTL",
       "va": "0x00477520",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/shp_ShowScaledShapeFromBank.c",
       "function": "shp_ShowScaledShapeFromBank",
       "module": "GOLDTL",
       "va": "0x00479c30",
@@ -98,7 +96,7 @@
         "initialized = 1"
       ],
       "doc": "Also writes the 16 bit mask 0xbdef to 0x100eb6c (GOLDDETL 0xfb66a0). Returns 1.",
-      "src": "shp_InitRenderState.c:56"
+      "src": "shp_InitRenderState:30"
     },
     {
       "from": "*",
@@ -108,7 +106,7 @@
         "blendMode = blendArg",
         "initialized = 1"
       ],
-      "src": "shp_InitRenderState.c:56",
+      "src": "shp_InitRenderState:30",
       "doc": "suppressDraw argument 0: drawing is enabled."
     },
     {
@@ -119,14 +117,14 @@
         "blits++"
       ],
       "doc": "The draw call goes on to the type switch.",
-      "src": "shp_ShowScaledShapeFromBank.c:29"
+      "src": "shp_ShowScaledShapeFromBank:18"
     },
     {
       "from": "suppressed",
       "to": "suppressed",
       "event": "draw",
       "doc": "The blit is skipped. Only d2_LastDrawnShapeWidth and Height are written.",
-      "src": "shp_ShowScaledShapeFromBank.c:50"
+      "src": "shp_ShowScaledShapeFromBank:39"
     }
   ],
   "notes": [

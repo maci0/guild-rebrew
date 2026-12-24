@@ -8,7 +8,6 @@
   "stateVar": "((HE_ACTION_RECORD*) transportEvent)->f_c4.s32",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_TransportStadtStadt.c",
       "function": "he_TransportStadtStadt",
       "module": "GOLDTL",
       "va": "0x0055df80",

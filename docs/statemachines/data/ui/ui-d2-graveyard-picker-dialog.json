@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunGraveyardPickerDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c",
    "module": "GOLDTL",
    "va": "0x0058bb10",
    "status": "RELOC",

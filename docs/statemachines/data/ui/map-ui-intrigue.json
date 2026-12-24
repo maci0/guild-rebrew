@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunAlternLassenDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c",
       "module": "GOLDTL",
       "va": "0x0058f6a0",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "d2_RunBeatupDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBeatupDialog.c",
       "module": "GOLDTL",
       "va": "0x005bf9e0",
       "status": "RELOC",
@@ -25,7 +23,6 @@
     },
     {
       "function": "d2_RunBeweiseFaelschenDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseFaelschenDialog.c",
       "module": "GOLDTL",
       "va": "0x00589d00",
       "status": "RELOC",
@@ -33,14 +30,12 @@
     },
     {
       "function": "d2_RunBeweiseSichtenDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseSichtenDialog.c",
       "module": "GOLDTL",
       "va": "0x005da250",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_StartEinbruchTargetSelect.c",
       "function": "d2_StartEinbruchTargetSelect",
       "module": "GOLDTL",
       "va": "0x005ad5a0",
@@ -48,7 +43,6 @@
     },
     {
       "function": "d2_RunDivorceAction",
-      "file": "src/Develop/Units/d2.v1/d2_RunDivorceAction.c",
       "module": "GOLDTL",
       "va": "0x005d52d0",
       "status": "RELOC",
@@ -56,14 +50,12 @@
     },
     {
       "function": "d2_RunErpressungDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunErpressungDialog.c",
       "module": "GOLDTL",
       "va": "0x005d5930",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_StartEntfuehrungDialog.c",
       "function": "d2_StartEntfuehrungDialog",
       "module": "GOLDTL",
       "va": "0x005ae960",
@@ -71,7 +63,6 @@
     },
     {
       "function": "d2_RunAction0x35Dialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunAction0x35Dialog.c",
       "module": "GOLDTL",
       "va": "0x005c0d90",
       "status": "RELOC",
@@ -79,7 +70,6 @@
     },
     {
       "function": "d2_RunGegenspionageDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c",
       "module": "GOLDTL",
       "va": "0x005d7640",
       "status": "RELOC",
@@ -87,7 +77,6 @@
     },
     {
       "function": "d2_OpenVerhoerDialog",
-      "file": "src/Develop/Units/d2.v1/d2_OpenVerhoerDialog.c",
       "module": "GOLDTL",
       "va": "0x005db460",
       "status": "RELOC",
@@ -95,7 +84,6 @@
     },
     {
       "function": "d2_RunBlutracheDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBlutracheDialog.c",
       "module": "GOLDTL",
       "va": "0x005e5a50",
       "status": "RELOC",

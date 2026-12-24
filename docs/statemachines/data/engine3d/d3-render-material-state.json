@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d3_SetRenderMaterialState",
-      "file": "src/Develop/Units/d3/d3_SetRenderMaterialState.c",
       "module": "GOLDTL",
       "va": "0x004372d0",
       "basis": "source"
     },
     {
       "function": "d3_ResetRenderStates",
-      "file": "src/Develop/Units/d3/d3_ResetRenderStates.c",
       "module": "GOLDTL",
       "va": "0x00436aa0",
       "basis": "source"
@@ -126,7 +124,7 @@
         "cull_disabled = in_cull",
         "env_map = in_envmap"
       ],
-      "src": "d3_SetRenderMaterialState.c:33",
+      "src": "d3_SetRenderMaterialState:22",
       "doc": "The next surface is a glow or fire texture: switch from solid drawing to additive blending so it brightens what is behind it."
     },
     {
@@ -139,7 +137,7 @@
         "cull_disabled = in_cull",
         "env_map = in_envmap"
       ],
-      "src": "d3_SetRenderMaterialState.c:41",
+      "src": "d3_SetRenderMaterialState:30",
       "doc": "The next surface is partly transparent (glass, fading object): switch on alpha blending."
     },
     {
@@ -151,7 +149,7 @@
         "cull_disabled = in_cull",
         "env_map = in_envmap"
       ],
-      "src": "d3_SetRenderMaterialState.c:61",
+      "src": "d3_SetRenderMaterialState:50",
       "doc": "Another solid surface: the blend mode is already right, only test, cull and environment map flags are refreshed."
     },
     {
@@ -164,7 +162,7 @@
         "cull_disabled = in_cull",
         "env_map = in_envmap"
       ],
-      "src": "d3_SetRenderMaterialState.c:33",
+      "src": "d3_SetRenderMaterialState:22",
       "doc": "From see-through drawing to a glow surface: change the blend factors to additive and turn fog off."
     },
     {
@@ -177,7 +175,7 @@
         "cull_disabled = in_cull",
         "env_map = in_envmap"
       ],
-      "src": "d3_SetRenderMaterialState.c:50",
+      "src": "d3_SetRenderMaterialState:39",
       "doc": "A fully opaque surface follows a transparent one: blending is switched off again and lighting is restored."
     },
     {
@@ -189,7 +187,7 @@
         "cull_disabled = in_cull",
         "env_map = in_envmap"
       ],
-      "src": "d3_SetRenderMaterialState.c:41",
+      "src": "d3_SetRenderMaterialState:30",
       "doc": "Another transparent surface: blending stays on, but the source and destination blend factors 5 and 6 (and fog on, when the pass uses fog) are written to the device again on every such call; only the additive state is cached."
     },
     {
@@ -202,7 +200,7 @@
         "cull_disabled = in_cull",
         "env_map = in_envmap"
       ],
-      "src": "d3_SetRenderMaterialState.c:41",
+      "src": "d3_SetRenderMaterialState:30",
       "doc": "A glow surface is followed by an ordinary transparent one: back to normal alpha blending with fog."
     },
     {
@@ -215,7 +213,7 @@
         "cull_disabled = in_cull",
         "env_map = in_envmap"
       ],
-      "src": "d3_SetRenderMaterialState.c:50",
+      "src": "d3_SetRenderMaterialState:39",
       "doc": "A glow surface is followed by a solid one: blending off."
     },
     {
@@ -227,7 +225,7 @@
         "cull_disabled = in_cull",
         "env_map = in_envmap"
       ],
-      "src": "d3_SetRenderMaterialState.c:33",
+      "src": "d3_SetRenderMaterialState:22",
       "doc": "Another glow surface: the additive state is kept."
     },
     {
@@ -238,14 +236,14 @@
         "alpha_test = 0",
         "env_map = 0"
       ],
-      "src": "d3_ResetRenderStates.c:68",
+      "src": "d3_ResetRenderStates:48",
       "doc": "A reset drops the cache to the solid default so the next draw call sets what it needs."
     }
   ],
   "notes": [
-    "The material colour and alpha are cached too (d3_CachedMaterialAlpha, d3_CachedMaterialColor) and d3_SetScaledMaterial runs only when either changes (d3_SetRenderMaterialState.c:61).",
-    "With alpha test on, the alpha reference is 0 while blending and 0xbf while opaque (line 84).",
-    "With culling enabled the cull mode is 2 during the reflection pass and 3 otherwise (line 88).",
+    "The material colour and alpha are cached too (d3_CachedMaterialAlpha, d3_CachedMaterialColor) and d3_SetScaledMaterial runs only when either changes (d3_SetRenderMaterialState:50).",
+    "With alpha test on, the alpha reference is 0 while blending and 0xbf while opaque (d3_SetRenderMaterialState:63).",
+    "With culling enabled the cull mode is 2 during the reflection pass and 3 otherwise (d3_SetRenderMaterialState:67).",
     "d3_ResetRenderStates does not write d3_CullDisabled; d3_RenderScene re-applies the cull mode after the alpha list.",
     "Addresses: GOLDTL 0x004372d0 and GOLDDETL 0x004307d0. GOLD and GOLDDE have no row for this function."
   ]

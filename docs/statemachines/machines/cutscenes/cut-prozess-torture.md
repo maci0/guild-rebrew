@@ -57,11 +57,11 @@ stateDiagram-v2
 | 0 | Choosing the instrument | answered |  | Torturer decides | The instrument is fetched and the length of the torture is set. | `rounds = max(2, min(6, severity / 4))` | `cut_RunTurnRound` `gm_CalcTrialTortureRounds` | `0x004de167` |
 | 1 | Torturer decides | answered |  | Torture chamber | The torturer has made up his mind and the court moves to the chamber. | `limit = endurance / 3` | `cut_RunTurnRound` `cut_StartSceneCutscene` | `0x004de34f` |
 | 2 | Torture chamber | step |  | Round after round | The torture begins. |  | `cut_EvaluateTortureStep` | `0x004de4bc` |
-| 3 | Round after round | round |  | Breaking point | The defendant suffers one more round. |  |  | `cut_EvaluateTortureStep.c:35` |
-| 4 | Breaking point | automatic | `total + pain >= endurance` | Confession | The pain is more than the defendant can bear in total. | `total = (total + pain) * (lucky ? 3 : 4) / 4`<br>`confessed = 1` |  | `cut_EvaluateTortureStep.c:37` |
-| 5 | Breaking point | automatic | `pain > limit` | Confession | This one round was too much for him. | `total = total + limit`<br>`confessed = 1` |  | `cut_EvaluateTortureStep.c:45` |
-| 6 | Breaking point | automatic | `round + 1 >= rounds` | Innocence sworn | He has survived all rounds without a word. | `total = total + pain`<br>`round++` |  | `cut_EvaluateTortureStep.c:53` |
-| 7 | Breaking point | automatic |  | Round after round | He grits his teeth, but the next round will be harder to bear. | `total = total + pain`<br>`round++`<br>`limit = limit * 4 / 5` |  | `cut_EvaluateTortureStep.c:50` |
+| 3 | Round after round | round |  | Breaking point | The defendant suffers one more round. |  |  | `cut_EvaluateTortureStep:26` |
+| 4 | Breaking point | automatic | `total + pain >= endurance` | Confession | The pain is more than the defendant can bear in total. | `total = (total + pain) * (lucky ? 3 : 4) / 4`<br>`confessed = 1` |  | `cut_EvaluateTortureStep:28` |
+| 5 | Breaking point | automatic | `pain > limit` | Confession | This one round was too much for him. | `total = total + limit`<br>`confessed = 1` |  | `cut_EvaluateTortureStep:36` |
+| 6 | Breaking point | automatic | `round + 1 >= rounds` | Innocence sworn | He has survived all rounds without a word. | `total = total + pain`<br>`round++` |  | `cut_EvaluateTortureStep:44` |
+| 7 | Breaking point | automatic |  | Round after round | He grits his teeth, but the next round will be harder to bear. | `total = total + pain`<br>`round++`<br>`limit = limit * 4 / 5` |  | `cut_EvaluateTortureStep:41` |
 
 ## Events
 

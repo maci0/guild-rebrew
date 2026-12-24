@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a3.c",
       "function": "he_UpdateEvent0a3",
       "module": "GOLDTL",
       "va": "0x0057d9e0",
@@ -98,7 +97,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a3.c:26",
+      "src": "he_UpdateEvent0a3:10",
       "doc": "The afflicted character no longer exists, so the effect ends."
     },
     {
@@ -117,7 +116,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008.",
-      "src": "he_UpdateEvent0a3.c:29"
+      "src": "he_UpdateEvent0a3:13"
     },
     {
       "from": "s1",
@@ -127,7 +126,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a3.c:26",
+      "src": "he_UpdateEvent0a3:10",
       "doc": "The afflicted character no longer exists, so the effect ends."
     },
     {
@@ -146,7 +145,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008.",
-      "src": "he_UpdateEvent0a3.c:29"
+      "src": "he_UpdateEvent0a3:13"
     },
     {
       "from": "s2",
@@ -156,7 +155,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a3.c:26",
+      "src": "he_UpdateEvent0a3:10",
       "doc": "The afflicted character no longer exists, so the effect ends."
     },
     {
@@ -175,7 +174,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008.",
-      "src": "he_UpdateEvent0a3.c:29"
+      "src": "he_UpdateEvent0a3:13"
     },
     {
       "from": "s3",
@@ -185,7 +184,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a3.c:26",
+      "src": "he_UpdateEvent0a3:10",
       "doc": "The afflicted character no longer exists, so the effect ends."
     },
     {
@@ -204,7 +203,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008. When the owner had action points the due time is then reset to now; with none it stays 3 to 5 hours ahead, so the record is freed that much later.",
-      "src": "he_UpdateEvent0a3.c:29"
+      "src": "he_UpdateEvent0a3:13"
     },
     {
       "from": "s4",
@@ -213,7 +212,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a3.c:26",
+      "src": "he_UpdateEvent0a3:10",
       "doc": "The effect has run its course and is removed."
     },
     {
@@ -223,20 +222,20 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a3.c:26",
+      "src": "he_UpdateEvent0a3:10",
       "doc": "The cancelled effect is removed."
     },
     {
       "from": "*",
       "to": "end",
       "event": "cancel",
-      "src": "he_UpdateEvent0a3.c:24",
+      "src": "he_UpdateEvent0a3:8",
       "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
     }
   ],
   "notes": [
     "Addresses: GOLD 0x005754a0, GOLDDE 0x005751e0, GOLDTL 0x0057d9e0 and GOLDDETL 0x00563810.",
-    "Start handler he_InitEvent0a3 (he_RegisterZigeunerHandlers.c:25) belongs to another part.",
-    "In-game this is the Voodoo Doll (object 0x29c, Text_E_Objekte.res 0xee0). offer_tables.c:72 binds the object to gm_ObjSendTargetMsg0xa3 (RELOC, GOLDTL 0x005df6b0), which requests the kind 0xa3 action for the chosen victim. Its description 0x1084 says the doll \"remains effective for 1 year. In this period of time, the victim will suffer severe pain up to four times, each time losing 1 to 2 AP\", and message 0x1008 reads \"You are writhing in pain! All of a sudden, you feel pricks all over your body, as if by huge needles. When the pain finally fades away, you have lost <n> AP...\". It is not a Zigeuner curse; only its handlers are registered in he_RegisterZigeunerHandlers.c:25."
+    "Start handler he_InitEvent0a3 (he_RegisterZigeunerHandlers:8) belongs to another part.",
+    "In-game this is the Voodoo Doll (object 0x29c, Text_E_Objekte.res 0xee0). gm_SpecialObjectOffers:46 binds the object to gm_ObjSendTargetMsg0xa3 (RELOC, GOLDTL 0x005df6b0), which requests the kind 0xa3 action for the chosen victim. Its description 0x1084 says the doll \"remains effective for 1 year. In this period of time, the victim will suffer severe pain up to four times, each time losing 1 to 2 AP\", and message 0x1008 reads \"You are writhing in pain! All of a sudden, you feel pricks all over your body, as if by huge needles. When the pain finally fades away, you have lost <n> AP...\". It is not a Zigeuner curse; only its handlers are registered in he_RegisterZigeunerHandlers:8."
   ]
 }

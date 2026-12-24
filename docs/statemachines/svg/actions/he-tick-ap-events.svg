@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 410" width="420" height="410" role="img" aria-labelledby="t d" data-machine="he-tick-ap-events" data-body="0 74 420 336">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 410" width="420" height="410" role="img" aria-labelledby="t d" data-machine="he-tick-ap-events" data-key="c5994d303d71" data-body="0 74 420 336">
 <title id="t">Event slot countdown for action points and money (he_ApEvents)</title><desc id="d">Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. gm_RunRoundUpdate calls he_TickApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.</desc>
 <style>
 .fa-bg{fill:#0a1130}

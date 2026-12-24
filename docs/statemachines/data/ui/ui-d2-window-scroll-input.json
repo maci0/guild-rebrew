@@ -8,7 +8,6 @@
   "summary": "Turns the two scroll arrow buttons of a list window and the mouse wheel into scroll steps of one line.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateMouseHoverAndScroll.c",
       "function": "d2_UpdateMouseHoverAndScroll",
       "module": "GOLDTL",
       "va": "0x00473b10",
@@ -101,7 +100,7 @@
         "queued = 1"
       ],
       "doc": "The player holds the first scroll arrow.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:279"
+      "src": "d2_UpdateMouseHoverAndScroll:54"
     },
     {
       "from": "ready",
@@ -111,7 +110,7 @@
         "queued = -1"
       ],
       "doc": "The player holds the second scroll arrow.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:286"
+      "src": "d2_UpdateMouseHoverAndScroll:61"
     },
     {
       "from": "ready",
@@ -121,7 +120,7 @@
         "queued = 1"
       ],
       "doc": "The player turns the wheel one way.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:299"
+      "src": "d2_UpdateMouseHoverAndScroll:74"
     },
     {
       "from": "ready",
@@ -131,7 +130,7 @@
         "queued = -1"
       ],
       "doc": "The player turns the wheel the other way.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:296"
+      "src": "d2_UpdateMouseHoverAndScroll:71"
     },
     {
       "from": "arrow",
@@ -141,7 +140,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The list moves by one step. Holding the button repeats this, which scrolls at a steady pace.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:281"
+      "src": "d2_UpdateMouseHoverAndScroll:56"
     },
     {
       "from": "arrow",
@@ -150,7 +149,7 @@
         "queued = 0"
       ],
       "doc": "The last step is still moving or an input field has the mouse, so nothing is added.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:281"
+      "src": "d2_UpdateMouseHoverAndScroll:56"
     },
     {
       "from": "wheel",
@@ -160,7 +159,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The list under the cursor moves by one step.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:294"
+      "src": "d2_UpdateMouseHoverAndScroll:69"
     },
     {
       "from": "wheel",
@@ -169,7 +168,7 @@
         "queued = 0"
       ],
       "doc": "No scrollable window is under the cursor or an input field has the mouse.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:294"
+      "src": "d2_UpdateMouseHoverAndScroll:69"
     }
   ],
   "notes": [

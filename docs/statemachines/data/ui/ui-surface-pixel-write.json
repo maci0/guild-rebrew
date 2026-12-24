@@ -9,7 +9,6 @@
   "stateVar": "s->bpp (surface +0x14)",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/GFX.c",
       "function": "d2_WriteSurfacePixel",
       "module": "GOLDTL",
       "va": "0x00476b10",
@@ -92,7 +91,7 @@
         "bytesWritten = 0"
       ],
       "doc": "Null surface or outside the clip rectangle.",
-      "src": "GFX.c:1896"
+      "src": "d2_WriteSurfacePixel:6"
     },
     {
       "from": "ready",
@@ -105,7 +104,7 @@
         "d2_PackColorForPixelFormat"
       ],
       "doc": "The 16 bit color is packed before the switch for every depth.",
-      "src": "GFX.c:1899"
+      "src": "d2_WriteSurfacePixel:9"
     },
     {
       "from": "by-depth",
@@ -115,7 +114,7 @@
         "bytesWritten = 1"
       ],
       "doc": "Gray value (r + g + b) / 3 at bits[pitch * y + x].",
-      "src": "GFX.c:1901"
+      "src": "d2_WriteSurfacePixel:11"
     },
     {
       "from": "by-depth",
@@ -125,7 +124,7 @@
         "bytesWritten = 2"
       ],
       "doc": "Packed 16 bit color at word index pitch * y + x.",
-      "src": "GFX.c:1904"
+      "src": "d2_WriteSurfacePixel:14"
     },
     {
       "from": "by-depth",
@@ -135,7 +134,7 @@
         "bytesWritten = 3"
       ],
       "doc": "One pixel of a 24 bit picture gets its colour. The bytes r, g, b go to (pitch * y + x) * 3.",
-      "src": "GFX.c:1908"
+      "src": "d2_WriteSurfacePixel:18"
     },
     {
       "from": "by-depth",
@@ -145,7 +144,7 @@
         "bytesWritten = 4"
       ],
       "doc": "One pixel of a 32 bit picture gets its colour and is opaque. The bytes b, g, r, 0xff go to (pitch * y + x) * 4.",
-      "src": "GFX.c:1914"
+      "src": "d2_WriteSurfacePixel:24"
     },
     {
       "from": "by-depth",
@@ -154,7 +153,7 @@
         "bytesWritten = 0"
       ],
       "doc": "Any other depth: nothing is written and the call still returns 1.",
-      "src": "GFX.c:1922"
+      "src": "d2_WriteSurfacePixel:32"
     }
   ],
   "notes": [

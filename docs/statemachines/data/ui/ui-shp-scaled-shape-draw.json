@@ -9,7 +9,6 @@
   "stateVar": "entry->type (shape +0x0c), shp_SuppressDraw",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/shp_ShowScaledShapeFromBank.c",
       "function": "shp_ShowScaledShapeFromBank",
       "module": "GOLDTL",
       "va": "0x00479c30",
@@ -135,7 +134,7 @@
         "drawn = 0",
         "sizeRecorded = 0"
       ],
-      "src": "shp_ShowScaledShapeFromBank.c:21",
+      "src": "shp_ShowScaledShapeFromBank:10",
       "doc": "There is no shape bank, so nothing is drawn. Returns 0."
     },
     {
@@ -152,7 +151,7 @@
         "sprintf"
       ],
       "doc": "Index above the bank count: an error text with the bank name (+0x0a) is formatted into a local buffer and dropped.",
-      "src": "shp_ShowScaledShapeFromBank.c:24"
+      "src": "shp_ShowScaledShapeFromBank:13"
     },
     {
       "from": "idle",
@@ -164,7 +163,7 @@
         "ret = 1"
       ],
       "doc": "Drawing suppressed: only the size is recorded.",
-      "src": "shp_ShowScaledShapeFromBank.c:29"
+      "src": "shp_ShowScaledShapeFromBank:18"
     },
     {
       "from": "idle",
@@ -176,7 +175,7 @@
         "widthSwapped = 1"
       ],
       "doc": "d2_RenderSurfaceWidth is saved and replaced by the surface width (+0x10).",
-      "src": "shp_ShowScaledShapeFromBank.c:30"
+      "src": "shp_ShowScaledShapeFromBank:19"
     },
     {
       "from": "by-type",
@@ -187,7 +186,7 @@
         "sizeRecorded = 0"
       ],
       "doc": "A shape of type 0 is not drawn. Returns 0.",
-      "src": "shp_ShowScaledShapeFromBank.c:34"
+      "src": "shp_ShowScaledShapeFromBank:23"
     },
     {
       "from": "by-type",
@@ -201,7 +200,7 @@
         "d2_DrawAlternateScaledSpriteNoop"
       ],
       "doc": "The return value is the blitter's result.",
-      "src": "shp_ShowScaledShapeFromBank.c:38"
+      "src": "shp_ShowScaledShapeFromBank:27"
     },
     {
       "from": "by-type",
@@ -215,7 +214,7 @@
         "d2_DrawScaledRleSprite"
       ],
       "doc": "Type 1 RLE shape drawn at 1/abs(scale). The return value is the blitter's result.",
-      "src": "shp_ShowScaledShapeFromBank.c:41"
+      "src": "shp_ShowScaledShapeFromBank:30"
     },
     {
       "from": "by-type",
@@ -225,7 +224,7 @@
         "sizeRecorded = 0"
       ],
       "doc": "A type 1 shape can only be drawn with a negative scale, so with scale >= 0 nothing appears. Returns 1.",
-      "src": "shp_ShowScaledShapeFromBank.c:44"
+      "src": "shp_ShowScaledShapeFromBank:33"
     },
     {
       "from": "by-type",
@@ -235,7 +234,7 @@
         "sizeRecorded = 0"
       ],
       "doc": "Type 2: nothing is drawn, return 1.",
-      "src": "shp_ShowScaledShapeFromBank.c:46"
+      "src": "shp_ShowScaledShapeFromBank:35"
     },
     {
       "from": "by-type",
@@ -244,7 +243,7 @@
         "widthSwapped = 0"
       ],
       "doc": "Any other type: d2_RenderSurfaceWidth is restored.",
-      "src": "shp_ShowScaledShapeFromBank.c:48"
+      "src": "shp_ShowScaledShapeFromBank:37"
     },
     {
       "from": "record-size",
@@ -253,7 +252,7 @@
         "sizeRecorded = 1"
       ],
       "doc": "Width and height divided by abs(scale). A scale of 0 would divide by zero here.",
-      "src": "shp_ShowScaledShapeFromBank.c:50"
+      "src": "shp_ShowScaledShapeFromBank:39"
     }
   ],
   "notes": [

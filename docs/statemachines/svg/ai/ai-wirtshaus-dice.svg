@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1073 498" width="1073" height="498" role="img" aria-labelledby="t d" data-machine="ai-wirtshaus-dice" data-body="0 74 1073 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1073 498" width="1073" height="498" role="img" aria-labelledby="t d" data-machine="ai-wirtshaus-dice" data-key="b514400d3ac3" data-body="0 74 1073 424">
 <title id="t">AI dice roll in the Wirtshaus dice game</title><desc id="d">ai_RollWirtshausDice produces the dice of a computer player in the tavern dice game. The opening call rolls three dice from a table chosen by the player's skill 2 (five tiers) and may improve them by a bonus of 1 to 3 points. Each later call adds one die and nudges it up or down by one, depending on the sum so far and the player's skill 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

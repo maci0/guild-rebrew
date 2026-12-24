@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1451 1318" width="1451" height="1318" role="img" aria-labelledby="t d" data-machine="action-city-population-event" data-body="0 74 1451 1244">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1451 1318" width="1451" height="1318" role="img" aria-labelledby="t d" data-machine="action-city-population-event" data-key="334d97299e91" data-body="0 74 1451 1244">
 <title id="t">Einwanderung (immigration), kind 0x6d (HE_SIM_EINWANDERUNG): town population</title><desc id="d">Daily population balancing of the active town. Kind 0x6d, HE_SIM_EINWANDERUNG (simulate immigration) in he_ActionNames. Each cycle reads the city statistics, then either rolls hourly for a new inhabitant (immigration), rolls hourly for the death of a non-player character without a workplace (+0x16c), or goes straight to the evening rehousing pass. The record never finishes by itself: after the rehousing pass it returns to state 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

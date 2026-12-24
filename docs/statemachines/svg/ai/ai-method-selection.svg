@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1606 424" width="1606" height="424" role="img" aria-labelledby="t d" data-machine="ai-method-selection" data-body="0 74 1606 350">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1606 424" width="1606" height="424" role="img" aria-labelledby="t d" data-machine="ai-method-selection" data-key="2d765812427b" data-body="0 74 1606 350">
 <title id="t">Method selection for one entity</title><desc id="d">ai_SelectEntityMethod walks all 73 method records. Each eligible method rates itself with two scores (sum of its effects weighted by the character's drive levels, once for the direct effects and once for the 'other' effects). A method that beats one of the two running bests must also produce a plan through its start routine. The first channel wins when it is nonzero and at least as high as the second. The winner's goal method, the method to execute now and both order records are stored in the entity.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | begin |  | Collecting field descriptors | Game code starts describing changes to one record. | `bytes = 0`<br>`count = 0` | `gm_ResolveEntityById` | `command.c:2619` |
-| 1 | Collecting field descriptors | append | `(width == 1 \|\| width == 2 \|\| width == 4) && bytes + width * n + 4 < 0x77` | Collecting field descriptors | One more field is added to the list. | `bytes += width * n + 4`<br>`count++`<br>`err = 0` |  | `command.c:2652` |
-| 2 | Collecting field descriptors | append |  | Collecting field descriptors | The field does not fit into the packet or has an unsupported size. It is left out and the caller is told. Bad width (command.c:2645) or payload would reach 0x77 bytes. | `err = 1` |  | `command.c:2649` |
-| 3 | Collecting field descriptors | send-set |  | Sent | The list is sent as 'set these fields to these values'. |  | `cm_EnqueueClientPacket` | `command.c:3593` |
-| 4 | Collecting field descriptors | send-change |  | Sent | The list is sent as 'add these amounts to these fields'. |  | `cm_EnqueueClientPacket` | `command.c:3579` |
+| 0 | any state | begin |  | Collecting field descriptors | Game code starts describing changes to one record. | `bytes = 0`<br>`count = 0` | `gm_ResolveEntityById` | `cm_BeginPacketFieldDelta:7` |
+| 1 | Collecting field descriptors | append | `(width == 1 \|\| width == 2 \|\| width == 4) && bytes + width * n + 4 < 0x77` | Collecting field descriptors | One more field is added to the list. | `bytes += width * n + 4`<br>`count++`<br>`err = 0` |  | `cm_AppendPacketFieldDelta:21` |
+| 2 | Collecting field descriptors | append |  | Collecting field descriptors | The field does not fit into the packet or has an unsupported size. It is left out and the caller is told. Bad width (cm_AppendPacketFieldDelta:14) or payload would reach 0x77 bytes. | `err = 1` |  | `cm_AppendPacketFieldDelta:18` |
+| 3 | Collecting field descriptors | send-set |  | Sent | The list is sent as 'set these fields to these values'. |  | `cm_EnqueueClientPacket` | `cm_SendSetAttribute:5` |
+| 4 | Collecting field descriptors | send-change |  | Sent | The list is sent as 'add these amounts to these fields'. |  | `cm_EnqueueClientPacket` | `cm_RequestChangeAttribute:5` |
 
 ## Events
 
@@ -85,5 +85,5 @@ stateDiagram-v2
 ## Notes
 
 - Three append functions share the same size test and header. cm_AppendPacketFieldDelta stores current minus previous value, reading the previous value at cm_PacketDeltaBase + offset. cm_AppendPacketFieldValue and cm_AppendCommandSyncField store the given values.
-- cm_BeginPacketFieldDelta only updates cm_PacketDeltaBase when the entity id resolves (command.c:2623). With an unknown id the previous base stays in use.
+- cm_BeginPacketFieldDelta only updates cm_PacketDeltaBase when the entity id resolves (cm_BeginPacketFieldDelta:11). With an unknown id the previous base stays in use.
 - Nothing stops an append or a send without a begin. The states describe the intended call order.

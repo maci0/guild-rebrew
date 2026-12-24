@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d3_ResetWorldSceneState",
-      "file": "src/Develop/Units/d3/d3_ResetWorldSceneState.c",
       "module": "GOLDTL",
       "va": "0x00516f60",
       "basis": "source"
     },
     {
       "function": "d3_UpdateBuildingView",
-      "file": "src/Develop/Units/d3/d3_UpdateBuildingView.c",
       "module": "GOLDTL",
       "va": "0x005167c0",
       "basis": "source"
@@ -114,14 +112,14 @@
         "d3_PrecacheAllSceneTextures"
       ],
       "doc": "The town view is restored. The camera goes back to the pose saved for the player (or a default height of one third), the season is applied to plants and terrain, and fog density follows the options.",
-      "src": "d3_ResetWorldSceneState.c:140"
+      "src": "d3_ResetWorldSceneState:58"
     },
     {
       "from": "*",
       "to": "*",
       "event": "reset-world",
       "doc": "Another scene context is current, so the town setup must not run.",
-      "src": "d3_ResetWorldSceneState.c:91"
+      "src": "d3_ResetWorldSceneState:9"
     },
     {
       "from": "*",
@@ -144,7 +142,7 @@
         "ch_PlaceOnGround"
       ],
       "doc": "A room of the building is shown: interior light, no terrain fog, furniture according to what is installed, and only the people who are in this building.",
-      "src": "d3_UpdateBuildingView.c:102"
+      "src": "d3_UpdateBuildingView:59"
     },
     {
       "from": "*",
@@ -167,7 +165,7 @@
         "ch_PlaceOnGround"
       ],
       "doc": "The building's own scene is shown with exterior light. Up to 4 (category 1) or 8 employees are made visible; other characters of the scene are hidden.",
-      "src": "d3_UpdateBuildingView.c:102"
+      "src": "d3_UpdateBuildingView:59"
     },
     {
       "from": "*",
@@ -181,7 +179,7 @@
         "d3_SetInteriorLightingDefaults"
       ],
       "doc": "The building is not the one on screen. Only the lighting defaults were switched before the early return; nothing visible is rearranged.",
-      "src": "d3_UpdateBuildingView.c:72"
+      "src": "d3_UpdateBuildingView:29"
     },
     {
       "from": "*",
@@ -194,13 +192,13 @@
         "d3_SetExteriorLightingDefaults"
       ],
       "doc": "Same early return for a main building record: exterior defaults are set and the call ends.",
-      "src": "d3_UpdateBuildingView.c:72"
+      "src": "d3_UpdateBuildingView:29"
     }
   ],
   "notes": [
-    "d3_UpdateBuildingView also sets ch_RenderSceneId and evt_ActiveContextId to the building (lines 86 to 92), limits lighting updates to 0x800 vertices (line 107), shows the Pflanzen (plant) map entries for building type 0x1e (line 113) and updates the owner decoration of residences (line 119).",
-    "The scene node named ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc) is found with d3_FindSceneObject and its whole subtree is shown or hidden by the d3_GfxDetails option (line 77).",
-    "d3_ResetWorldSceneState notifies the scene hook with code 4 (line 139) and precaches textures in mode 0 after a context switch, otherwise mode 1 (line 147).",
-    "GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (line 133)."
+    "d3_UpdateBuildingView also sets ch_RenderSceneId and evt_ActiveContextId to the building (d3_UpdateBuildingView:40-46), limits lighting updates to 0x800 vertices (d3_UpdateBuildingView:61), shows the Pflanzen (plant) map entries for building type 0x1e (d3_UpdateBuildingView:67) and updates the owner decoration of residences (d3_UpdateBuildingView:73).",
+    "The scene node named ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc) is found with d3_FindSceneObject and its whole subtree is shown or hidden by the d3_GfxDetails option (d3_UpdateBuildingView:31).",
+    "d3_ResetWorldSceneState notifies the scene hook with code 4 (d3_ResetWorldSceneState:54) and precaches textures in mode 0 after a context switch, otherwise mode 1 (d3_ResetWorldSceneState:62).",
+    "GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (d3_ResetWorldSceneState:48)."
   ]
 }

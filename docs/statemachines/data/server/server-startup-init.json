@@ -9,14 +9,12 @@
   "stateVar": "position in srv_Init and srv_CreateListenSocket; result in srv_ListenSocket",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_Init",
       "module": "SERVER",
       "va": "0x10009d30",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_CreateListenSocket",
       "module": "SERVER",
       "va": "0x10009e60",
@@ -203,7 +201,7 @@
         "InitializeLogAndErrorHandler",
         "m_init"
       ],
-      "src": "server.c:818",
+      "src": "srv_Init:7",
       "doc": "The server thread raises its priority and starts logging and memory management."
     },
     {
@@ -214,14 +212,14 @@
       "calls": [
         "gm_Open"
       ],
-      "src": "server.c:824",
+      "src": "srv_Init:13",
       "doc": "The game data directory was found."
     },
     {
       "from": "game-files",
       "to": "no-game-files",
       "event": "step",
-      "src": "server.c:825",
+      "src": "srv_Init:14",
       "doc": "The game data directory is missing, so the server has no world rules and opens no socket."
     },
     {
@@ -232,14 +230,14 @@
         "gm_KillAllSpieler",
         "srv_InitBuildingTypeTable"
       ],
-      "src": "server.c:829",
+      "src": "srv_Init:18",
       "doc": "Old players are removed and the table of public offices (g_office_slots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table."
     },
     {
       "from": "slot-reset",
       "to": "wsa",
       "event": "step",
-      "src": "server.c:861",
+      "src": "srv_CreateListenSocket:9",
       "doc": "All player seats are marked free."
     },
     {
@@ -251,7 +249,7 @@
         "WSAStartup",
         "socket"
       ],
-      "src": "server.c:870",
+      "src": "srv_CreateListenSocket:18",
       "doc": "The network library is up and a TCP socket exists."
     },
     {
@@ -264,7 +262,7 @@
       "calls": [
         "WSACleanup"
       ],
-      "src": "server.c:873",
+      "src": "srv_CreateListenSocket:21",
       "doc": "Windows gave no socket, so the server cannot accept players."
     },
     {
@@ -272,14 +270,14 @@
       "to": "opt-linger",
       "event": "step",
       "guard": "reuse_ok",
-      "src": "server.c:879",
+      "src": "srv_CreateListenSocket:27",
       "doc": "The port can be used again right after a restart; that option was accepted."
     },
     {
       "from": "opt-reuse",
       "to": "close-socket",
       "event": "step",
-      "src": "server.c:880",
+      "src": "srv_CreateListenSocket:28",
       "doc": "The option was refused, so the socket is abandoned."
     },
     {
@@ -287,14 +285,14 @@
       "to": "opt-1002",
       "event": "step",
       "guard": "linger_ok",
-      "src": "server.c:885",
+      "src": "srv_CreateListenSocket:33",
       "doc": "Closing will not wait for unsent data; that option was accepted."
     },
     {
       "from": "opt-linger",
       "to": "close-socket",
       "event": "step",
-      "src": "server.c:886",
+      "src": "srv_CreateListenSocket:34",
       "doc": "The option was refused, so the socket is abandoned."
     },
     {
@@ -302,7 +300,7 @@
       "to": "opt-1001",
       "event": "step",
       "guard": "opt1002_ok",
-      "src": "server.c:891",
+      "src": "srv_CreateListenSocket:39",
       "doc": "The 128 KB receive buffer was accepted."
     },
     {
@@ -310,14 +308,14 @@
       "to": "close-socket",
       "event": "step",
       "doc": "The 128 KB receive buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_RCVBUF.",
-      "src": "server.c:893"
+      "src": "srv_CreateListenSocket:41"
     },
     {
       "from": "opt-1001",
       "to": "nonblock",
       "event": "step",
       "guard": "opt1001_ok",
-      "src": "server.c:899",
+      "src": "srv_CreateListenSocket:47",
       "doc": "The 128 KB send buffer was accepted."
     },
     {
@@ -325,21 +323,21 @@
       "to": "close-socket",
       "event": "step",
       "doc": "The 128 KB send buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_SNDBUF.",
-      "src": "server.c:901"
+      "src": "srv_CreateListenSocket:49"
     },
     {
       "from": "nonblock",
       "to": "bind",
       "event": "step",
       "guard": "nonblock_ok",
-      "src": "server.c:907",
+      "src": "srv_CreateListenSocket:55",
       "doc": "The socket no longer blocks."
     },
     {
       "from": "nonblock",
       "to": "close-socket",
       "event": "step",
-      "src": "server.c:908",
+      "src": "srv_CreateListenSocket:56",
       "doc": "Non blocking mode was refused, so the socket is abandoned."
     },
     {
@@ -347,14 +345,14 @@
       "to": "listen",
       "event": "step",
       "guard": "bind_ok",
-      "src": "server.c:915",
+      "src": "srv_CreateListenSocket:63",
       "doc": "The port is reserved for the server."
     },
     {
       "from": "bind",
       "to": "close-socket",
       "event": "step",
-      "src": "server.c:916",
+      "src": "srv_CreateListenSocket:64",
       "doc": "The port could not be reserved, for example because another program uses it."
     },
     {
@@ -365,14 +363,14 @@
       "actions": [
         "listen_socket = 1"
       ],
-      "src": "server.c:920",
+      "src": "srv_CreateListenSocket:68",
       "doc": "The server is open and players can connect."
     },
     {
       "from": "listen",
       "to": "close-socket",
       "event": "step",
-      "src": "server.c:921",
+      "src": "srv_CreateListenSocket:69",
       "doc": "Listening failed, so the socket is abandoned."
     },
     {
@@ -387,12 +385,12 @@
         "closesocket",
         "WSACleanup"
       ],
-      "src": "server.c:927",
+      "src": "srv_CreateListenSocket:75",
       "doc": "The half built socket is closed and the server stays without a listen socket."
     }
   ],
   "notes": [
     "srv_Init is declared int but has no return statement. ServerMainThread does not read a result.",
-    "The source comments at server.c:889 and server.c:897 call option 0x1002 SO_SNDBUF and 0x1001 SO_RCVBUF. The log strings on the two failure paths say RCVBUF for 0x1002 and SNDBUF for 0x1001."
+    "The source comments at srv_CreateListenSocket:37 and srv_CreateListenSocket:45 call option 0x1002 SO_SNDBUF and 0x1001 SO_RCVBUF. The log strings on the two failure paths say RCVBUF for 0x1002 and SNDBUF for 0x1001."
   ]
 }

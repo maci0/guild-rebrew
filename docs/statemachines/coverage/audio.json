@@ -1,207 +1,230 @@
 [
   {
-    "file": "src/Develop/Units/Msx/msx.c",
+    "functions": [
+      "FadeMasterVolume",
+      "FindFreeTrack",
+      "FindTrackByName",
+      "SetMasterVolume",
+      "SetTrackPath",
+      "SetTrackVolume",
+      "StopTrackByName",
+      "msx_FindActiveTrack",
+      "msx_InitDrivers",
+      "msx_IsStreamIdle",
+      "msx_RunTrackThread",
+      "msx_SetAmbientVolume",
+      "msx_SetFadeDuration",
+      "msx_SetTrackVolume",
+      "msx_ShutdownDrivers",
+      "msx_StartAmbientTrack",
+      "msx_StartTrack",
+      "msx_StartTrackFade",
+      "msx_StartTrackInternal",
+      "msx_StopAmbientTrack",
+      "msx_StopTrack",
+      "msx_UpdateTracks"
+    ],
     "verdict": "machine",
     "machine": "music-track-channel"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_CloseAllStreams.c",
+    "functions": ["msx_CloseAllStreams"],
     "verdict": "part-of",
     "machine": "msx-stream-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c",
+    "functions": ["msx_CloseAllWaveDrivers"],
     "verdict": "part-of",
     "machine": "msx-wave-driver"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_CloseStream.c",
+    "functions": ["msx_CloseStream"],
     "verdict": "part-of",
     "machine": "msx-stream-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_CloseWaveStreams.c",
+    "functions": ["msx_CloseWaveStreams"],
     "verdict": "part-of",
     "machine": "msx-stream-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_EndSample.c",
+    "functions": ["msx_EndSample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_OpenStream.c",
+    "functions": ["msx_OpenStream"],
     "verdict": "machine",
     "machine": "msx-stream-handle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/msx_OverrideMusicTrack.c",
+    "functions": ["msx_OverrideMusicTrack"],
     "verdict": "machine",
     "machine": "music-override"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/msx_SelectOutdoorTrack.c",
+    "functions": ["msx_SelectOutdoorTrack"],
     "verdict": "machine",
     "machine": "music-outdoor-track-select"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/msx_StartLocationTrack.c",
+    "functions": ["msx_StartLocationTrack"],
     "verdict": "machine",
     "machine": "music-location-track-start"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_StartSample.c",
+    "functions": ["msx_StartSample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_StartSamplePlayback.c",
+    "functions": ["msx_StartSamplePlayback"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_StartStream.c",
+    "functions": ["msx_StartStream"],
     "verdict": "part-of",
     "machine": "msx-stream-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_CheckVoicePlaying.c",
+    "functions": ["sb_CheckVoicePlaying"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_ResetVoice.c",
+    "functions": ["sb_ResetVoice"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_ResumeOrStartVoice.c",
+    "functions": ["sb_ResumeOrStartVoice"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_SetVoiceCallback.c",
+    "functions": ["sb_SetVoiceCallback"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_SetVoiceLoopCount.c",
+    "functions": ["sb_SetVoiceLoopCount"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_SetVoicePan.c",
+    "functions": ["sb_SetVoicePan"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_SetVoiceVolume.c",
+    "functions": ["sb_SetVoiceVolume"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_StartVoice.c",
+    "functions": ["sb_StartVoice"],
     "verdict": "machine",
     "machine": "voice-start"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_StopVoice.c",
+    "functions": ["sb_StopVoice"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_UpdateVoices.c",
+    "functions": ["sb_UpdateVoices"],
     "verdict": "machine",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sbs_UpdateSampleSizes.c",
+    "functions": ["sbs_UpdateSampleSizes"],
     "verdict": "stateless",
     "reason": "Read in full. One pass over the root samples and every set that stores each sample's file size and the byte totals, replacing %lang in the path. It returns -1 on the first missing file. No value is compared across calls and nothing is dispatched."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c",
+    "functions": ["msx_StopOutdoorTrackOnSeason"],
     "verdict": "machine",
     "machine": "music-scheduler"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/msx_RestoreMusicVolume.c",
+    "functions": ["msx_RestoreMusicVolume"],
     "verdict": "part-of",
     "machine": "music-override"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/msx_PlayOrFadeTrack.c",
+    "functions": ["msx_PlayOrFadeTrack"],
     "verdict": "part-of",
     "machine": "music-override"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/msx_FadeMasterVolumeIfTrackActive.c",
+    "functions": ["msx_FadeMasterVolumeIfTrackActive"],
     "verdict": "part-of",
     "machine": "music-master-fade"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/msx_FindActiveGroup.c",
+    "functions": ["msx_FindActiveGroup"],
     "verdict": "part-of",
     "machine": "music-group-score"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_InitAIL.c",
+    "functions": ["msx_InitAIL"],
     "verdict": "machine",
     "machine": "msx-ail-lifecycle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_ShutdownAIL.c",
+    "functions": ["msx_ShutdownAIL"],
     "verdict": "part-of",
     "machine": "msx-ail-lifecycle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_OpenDigOutput.c",
+    "functions": ["msx_OpenDigOutput"],
     "verdict": "machine",
     "machine": "msx-wave-driver",
     "reason": "Primary source of msx-wave-driver."
   },
   {
-    "file": "src/Develop/Units/Msx/msx_ReleaseWaveDriver.c",
+    "functions": ["msx_ReleaseWaveDriver"],
     "verdict": "part-of",
     "machine": "msx-wave-driver"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_ReleaseDigitalHandle.c",
+    "functions": ["msx_ReleaseDigitalHandle"],
     "verdict": "part-of",
     "machine": "msx-wave-driver"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_ReacquireWaveDriver.c",
+    "functions": ["msx_ReacquireWaveDriver"],
     "verdict": "part-of",
     "machine": "msx-wave-driver"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_sample_handles.c",
+    "functions": ["msx_AllocateSampleHandle", "msx_GetSampleHandleLimit", "msx_SetSampleHandleLimit"],
     "verdict": "machine",
     "machine": "msx-sample-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_ReleaseSampleHandle.c",
+    "functions": ["msx_ReleaseSampleHandle"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_StopSample.c",
+    "functions": ["msx_StopSample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_ResumeSample.c",
+    "functions": ["msx_ResumeSample"],
     "verdict": "part-of",
     "machine": "msx-sample-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_AllocVoice.c",
+    "functions": ["sb_AllocVoice"],
     "verdict": "part-of",
     "machine": "voice-playback"
   },
   {
-    "file": "src/Develop/Units/Msx/sb_StopAllVoices.c",
+    "functions": ["sb_StopAllVoices"],
     "verdict": "machine",
     "machine": "voice-stop-all-fade"
   }

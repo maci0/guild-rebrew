@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 502" width="927" height="502" role="img" aria-labelledby="t d" data-machine="ui-d2-rathaus-council-menu" data-body="0 74 927 428">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 502" width="927" height="502" role="img" aria-labelledby="t d" data-machine="ui-d2-rathaus-council-menu" data-key="3cfb56285dd4" data-body="0 74 927 428">
 <title id="t">Rathaus council room menu loop</title><desc id="d">Modal click menu in the Rathaus (town hall) council room. Each frame the tutorial permission bits decide which entries are registered: the three Gesetzbuch (law book) objects, contact_BEWERBEN (apply for office) and contact_BUERGERRECHT (citizenship). A click opens the matching dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

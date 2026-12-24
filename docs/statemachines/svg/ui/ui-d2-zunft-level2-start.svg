@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 516" width="420" height="516" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-level2-start" data-body="0 74 420 442">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 516" width="420" height="516" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-level2-start" data-key="a5d5e5d8916c" data-body="0 74 420 442">
 <title id="t">Guild level 2 action start</title><desc id="d">Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

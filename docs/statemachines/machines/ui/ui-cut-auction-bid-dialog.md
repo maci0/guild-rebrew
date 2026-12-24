@@ -52,16 +52,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Prechecks | The lease auction (Pacht) asks one bidder for an offer. The bid placed flag starts cleared. | `bid_placed = 0`<br>`close_requested = 0` |  | `cut_RunAuctionBidDialog.c:48` |
-| 1 | Prechecks | automatic | `!bidder_listed` | No prompt | The bidder is not on the auction's list of participants. |  |  | `cut_RunAuctionBidDialog.c:54` |
-| 2 | Prechecks | automatic | `!slot_valid` | No prompt | The bidder's slot in the auction record is marked unused (-1). |  |  | `cut_RunAuctionBidDialog.c:57` |
-| 3 | Prechecks | automatic | `!entity_found` | No prompt | The bidder's entity record no longer exists. The minimum bid is noted but nobody is asked. | `bid = min_bid` |  | `cut_RunAuctionBidDialog.c:64` |
-| 4 | Prechecks | automatic | `funds < min_bid` | No prompt | The bidder cannot pay the minimum bid, so no prompt is shown. | `bid = min_bid` | `gm_AccumulateTyped2` `d2_ClampAmountToRange` `gm_AmountToUnits` | `cut_RunAuctionBidDialog.c:71` |
-| 5 | Prechecks | automatic |  | Bid prompt | The prompt opens with a number control from the minimum bid up to what the bidder can pay, under a countdown gauge. | `bid = min_bid` | `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_SetElementValue` `d2_AddWindowValueGauge` `d2_UpdateProgressBar` | `cut_RunAuctionBidDialog.c:74` |
-| 6 | Bid prompt | timeout |  | Bid prompt | The countdown ran out. The prompt closes without a bid. | `close_requested = 1` |  | `cut_RunAuctionBidDialog.c:86` |
-| 7 | Bid prompt | accept |  | Bid prompt | The player confirms. The entered amount becomes the bidder's offer. | `bid_placed = 1`<br>`bid = entered_bid`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` | `cut_RunAuctionBidDialog.c:93` |
-| 8 | Bid prompt | other-button |  | Bid prompt | The player presses cancel or another button. The prompt closes without a bid. | `close_requested = 1` |  | `cut_RunAuctionBidDialog.c:92` |
-| 9 | Bid prompt | frame | `close_requested` | Closed | The prompt window is removed and the auction cutscene continues. |  | `d2_DestroyForm` | `cut_RunAuctionBidDialog.c:100` |
+| 0 | Not running | enter |  | Prechecks | The lease auction (Pacht) asks one bidder for an offer. The bid placed flag starts cleared. | `bid_placed = 0`<br>`close_requested = 0` |  | `cut_RunAuctionBidDialog:16` |
+| 1 | Prechecks | automatic | `!bidder_listed` | No prompt | The bidder is not on the auction's list of participants. |  |  | `cut_RunAuctionBidDialog:22` |
+| 2 | Prechecks | automatic | `!slot_valid` | No prompt | The bidder's slot in the auction record is marked unused (-1). |  |  | `cut_RunAuctionBidDialog:25` |
+| 3 | Prechecks | automatic | `!entity_found` | No prompt | The bidder's entity record no longer exists. The minimum bid is noted but nobody is asked. | `bid = min_bid` |  | `cut_RunAuctionBidDialog:32` |
+| 4 | Prechecks | automatic | `funds < min_bid` | No prompt | The bidder cannot pay the minimum bid, so no prompt is shown. | `bid = min_bid` | `gm_AccumulateTyped2` `d2_ClampAmountToRange` `gm_AmountToUnits` | `cut_RunAuctionBidDialog:39` |
+| 5 | Prechecks | automatic |  | Bid prompt | The prompt opens with a number control from the minimum bid up to what the bidder can pay, under a countdown gauge. | `bid = min_bid` | `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_SetElementValue` `d2_AddWindowValueGauge` `d2_UpdateProgressBar` | `cut_RunAuctionBidDialog:42` |
+| 6 | Bid prompt | timeout |  | Bid prompt | The countdown ran out. The prompt closes without a bid. | `close_requested = 1` |  | `cut_RunAuctionBidDialog:54` |
+| 7 | Bid prompt | accept |  | Bid prompt | The player confirms. The entered amount becomes the bidder's offer. | `bid_placed = 1`<br>`bid = entered_bid`<br>`close_requested = 1` | `d2_GetControlValue` `gm_ConvertUnitsToAmount` | `cut_RunAuctionBidDialog:61` |
+| 8 | Bid prompt | other-button |  | Bid prompt | The player presses cancel or another button. The prompt closes without a bid. | `close_requested = 1` |  | `cut_RunAuctionBidDialog:60` |
+| 9 | Bid prompt | frame | `close_requested` | Closed | The prompt window is removed and the auction cutscene continues. |  | `d2_DestroyForm` | `cut_RunAuctionBidDialog:68` |
 
 ## Events
 
@@ -96,4 +96,4 @@ stateDiagram-v2
 ## Notes
 
 - Same code in GOLD 0x004e24c0 and GOLDDETL 0x004d07f0 (all RELOC, 514 bytes). GOLD reads the window width as a short at +8 and uses accept code 0.
-- The control range is min_bid to d2_ClampAmountToRange(min_bid, funds, 0x20), both converted with gm_AmountToUnits for the active town. That clamp (d2_ClampAmountToRange.c:13) caps the upper end at min_bid + 0x20 * 10000, so the most a bidder can enter is the smaller of its funds and min_bid + 320000. With min_bid below 1 the clamp returns without writing the upper end, which stays uninitialised.
+- The control range is min_bid to d2_ClampAmountToRange(min_bid, funds, 0x20), both converted with gm_AmountToUnits for the active town. That clamp (d2_ClampAmountToRange:8) caps the upper end at min_bid + 0x20 * 10000, so the most a bidder can enter is the smaller of its funds and min_bid + 320000. With min_bid below 1 the clamp returns without writing the upper end, which stays uninitialised.

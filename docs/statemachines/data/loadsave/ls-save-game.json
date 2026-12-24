@@ -9,14 +9,12 @@
   "stateVar": "position in ls_SaveGame",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_SaveGame",
       "module": "GOLDTL",
       "va": "0x0051e080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_SaveEntities",
       "module": "GOLDTL",
       "va": "0x0051f480",
@@ -225,7 +223,7 @@
         "vfs_Tfopen"
       ],
       "doc": "The save file cannot be created, so nothing is written.",
-      "src": "loadsave.c:174"
+      "src": "ls_SaveGame:6"
     },
     {
       "from": "idle",
@@ -236,7 +234,7 @@
         "ls_PrepareSavedSceneRefs"
       ],
       "doc": "The save starts: the title is stored and the scene references are detached for writing.",
-      "src": "loadsave.c:177"
+      "src": "ls_SaveGame:9"
     },
     {
       "from": "header",
@@ -252,7 +250,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The header could not be written. The file is closed and the scene references are restored.",
-      "src": "loadsave.c:179"
+      "src": "ls_SaveGame:11"
     },
     {
       "from": "header",
@@ -263,7 +261,7 @@
         "vfs_fwrite"
       ],
       "doc": "Header and the 12 counter fields are on disk.",
-      "src": "loadsave.c:182"
+      "src": "ls_SaveGame:14"
     },
     {
       "from": "objects",
@@ -279,7 +277,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The items cannot be written, for example on a full disk, so the game is not saved. ls_fio_SaveObjekteINST reported a write error and the file is closed.",
-      "src": "loadsave.c:194"
+      "src": "ls_SaveGame:26"
     },
     {
       "from": "objects",
@@ -289,7 +287,7 @@
         "ls_fio_SaveObjekteINST"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:194"
+      "src": "ls_SaveGame:26"
     },
     {
       "from": "buildings",
@@ -305,7 +303,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The buildings cannot be written, so the game is not saved. ls_WriteBuildingEntityState reported a write error and the file is closed.",
-      "src": "loadsave.c:200"
+      "src": "ls_SaveGame:32"
     },
     {
       "from": "buildings",
@@ -315,7 +313,7 @@
         "ls_WriteBuildingEntityState"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:200"
+      "src": "ls_SaveGame:32"
     },
     {
       "from": "dynasties",
@@ -331,7 +329,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The dynasties cannot be written, so the game is not saved. ls_SaveDynamicEntities reported a write error and the file is closed.",
-      "src": "loadsave.c:206"
+      "src": "ls_SaveGame:38"
     },
     {
       "from": "dynasties",
@@ -341,7 +339,7 @@
         "ls_SaveDynamicEntities"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:206"
+      "src": "ls_SaveGame:38"
     },
     {
       "from": "characters",
@@ -357,7 +355,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The characters cannot be written, so the game is not saved. ls_SaveEntities reported a write error and the file is closed.",
-      "src": "loadsave.c:212"
+      "src": "ls_SaveGame:44"
     },
     {
       "from": "characters",
@@ -367,7 +365,7 @@
         "ls_SaveEntities"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:212"
+      "src": "ls_SaveGame:44"
     },
     {
       "from": "towns",
@@ -383,7 +381,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The towns and their markets cannot be written, so the game is not saved. ls_SaveMarketsAndSeasons reported a write error and the file is closed.",
-      "src": "loadsave.c:218"
+      "src": "ls_SaveGame:50"
     },
     {
       "from": "towns",
@@ -393,7 +391,7 @@
         "ls_SaveMarketsAndSeasons"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:218"
+      "src": "ls_SaveGame:50"
     },
     {
       "from": "aemter",
@@ -409,7 +407,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The Aemter (public offices) cannot be written, so the game is not saved. amt_fio_SaveAemter reported a write error and the file is closed.",
-      "src": "loadsave.c:224"
+      "src": "ls_SaveGame:56"
     },
     {
       "from": "aemter",
@@ -419,7 +417,7 @@
         "amt_fio_SaveAemter"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:224"
+      "src": "ls_SaveGame:56"
     },
     {
       "from": "scene",
@@ -435,7 +433,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The 3D scene of the town cannot be written, so the game is not saved. gm_SaveSceneSnapshot reported a write error and the file is closed.",
-      "src": "loadsave.c:230"
+      "src": "ls_SaveGame:62"
     },
     {
       "from": "scene",
@@ -451,7 +449,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "A short save (mask 2) ends here: the .SRV file of a network save or a city start file. It holds only what is needed to build the world.",
-      "src": "loadsave.c:357"
+      "src": "ls_SaveGame:189"
     },
     {
       "from": "scene",
@@ -461,7 +459,7 @@
         "gm_SaveSceneSnapshot"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:230"
+      "src": "ls_SaveGame:62"
     },
     {
       "from": "crimes",
@@ -477,7 +475,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The known crimes cannot be written, so the game is not saved. ls_SaveCrimeRecords reported a write error and the file is closed.",
-      "src": "loadsave.c:236"
+      "src": "ls_SaveGame:68"
     },
     {
       "from": "crimes",
@@ -487,7 +485,7 @@
         "ls_SaveCrimeRecords"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:236"
+      "src": "ls_SaveGame:68"
     },
     {
       "from": "relations",
@@ -503,7 +501,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The relationships between the characters cannot be written, so the game is not saved. ls_SaveRelationMatrices reported a write error and the file is closed.",
-      "src": "loadsave.c:242"
+      "src": "ls_SaveGame:74"
     },
     {
       "from": "relations",
@@ -513,7 +511,7 @@
         "ls_SaveRelationMatrices"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:242"
+      "src": "ls_SaveGame:74"
     },
     {
       "from": "stats",
@@ -529,7 +527,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The city statistics and the crime map cannot be written, so the game is not saved. ls_SaveCityStatsAndCrimeGrid reported a write error and the file is closed.",
-      "src": "loadsave.c:248"
+      "src": "ls_SaveGame:80"
     },
     {
       "from": "stats",
@@ -539,7 +537,7 @@
         "ls_SaveCityStatsAndCrimeGrid"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:248"
+      "src": "ls_SaveGame:80"
     },
     {
       "from": "avatars",
@@ -555,7 +553,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "Which preset characters are in use cannot be written, so the game is not saved. ls_SaveAvatarStatesThunk reported a write error and the file is closed.",
-      "src": "loadsave.c:254"
+      "src": "ls_SaveGame:86"
     },
     {
       "from": "avatars",
@@ -565,7 +563,7 @@
         "ls_SaveAvatarStatesThunk"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:254"
+      "src": "ls_SaveGame:86"
     },
     {
       "from": "events",
@@ -581,7 +579,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The pending actions and events cannot be written, so the game is not saved. he_SaveEvents reported a write error and the file is closed.",
-      "src": "loadsave.c:260"
+      "src": "ls_SaveGame:92"
     },
     {
       "from": "events",
@@ -591,7 +589,7 @@
         "he_SaveEvents"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:260"
+      "src": "ls_SaveGame:92"
     },
     {
       "from": "cutscenes",
@@ -607,7 +605,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The running and queued cutscenes cannot be written, so the game is not saved. ls_SaveCutscenes reported a write error and the file is closed.",
-      "src": "loadsave.c:266"
+      "src": "ls_SaveGame:98"
     },
     {
       "from": "cutscenes",
@@ -617,7 +615,7 @@
         "ls_SaveCutscenes"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:266"
+      "src": "ls_SaveGame:98"
     },
     {
       "from": "history",
@@ -633,7 +631,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The town chronicle cannot be written, so the game is not saved. ls_SaveHistoryState reported a write error and the file is closed.",
-      "src": "loadsave.c:272"
+      "src": "ls_SaveGame:104"
     },
     {
       "from": "history",
@@ -643,7 +641,7 @@
         "ls_SaveHistoryState"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:272"
+      "src": "ls_SaveGame:104"
     },
     {
       "from": "node-pools",
@@ -659,7 +657,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The commands still waiting in the queue cannot be written, so the game is not saved. ls_SaveNodePools reported a write error and the file is closed.",
-      "src": "loadsave.c:278"
+      "src": "ls_SaveGame:110"
     },
     {
       "from": "node-pools",
@@ -669,7 +667,7 @@
         "ls_SaveNodePools"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:278"
+      "src": "ls_SaveGame:110"
     },
     {
       "from": "weather",
@@ -685,7 +683,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The weather and the cannon towers cannot be written, so the game is not saved. ls_SaveWeatherAndSlots reported a write error and the file is closed.",
-      "src": "loadsave.c:284"
+      "src": "ls_SaveGame:116"
     },
     {
       "from": "weather",
@@ -695,7 +693,7 @@
         "ls_SaveWeatherAndSlots"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:284"
+      "src": "ls_SaveGame:116"
     },
     {
       "from": "figures",
@@ -711,7 +709,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The walking figures cannot be written, so the game is not saved. ls_SaveFiguresAndAnimQueue reported a write error and the file is closed.",
-      "src": "loadsave.c:290"
+      "src": "ls_SaveGame:122"
     },
     {
       "from": "figures",
@@ -721,7 +719,7 @@
         "ls_SaveFiguresAndAnimQueue"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:290"
+      "src": "ls_SaveGame:122"
     },
     {
       "from": "missions",
@@ -737,7 +735,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The mission goals cannot be written, so the game is not saved. ls_SaveMissionJobs reported a write error and the file is closed.",
-      "src": "loadsave.c:296"
+      "src": "ls_SaveGame:128"
     },
     {
       "from": "missions",
@@ -747,7 +745,7 @@
         "ls_SaveMissionJobs"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:296"
+      "src": "ls_SaveGame:128"
     },
     {
       "from": "camera",
@@ -763,7 +761,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The stored camera positions cannot be written, and even that makes the save fail. ls_SaveCameraBookmarks reported a write error and the file is closed.",
-      "src": "loadsave.c:302"
+      "src": "ls_SaveGame:134"
     },
     {
       "from": "camera",
@@ -773,7 +771,7 @@
         "ls_SaveCameraBookmarks"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:302"
+      "src": "ls_SaveGame:134"
     },
     {
       "from": "production",
@@ -789,7 +787,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The production orders of the workshops cannot be written, so the game is not saved. ls_SaveProdSettings reported a write error and the file is closed.",
-      "src": "loadsave.c:308"
+      "src": "ls_SaveGame:140"
     },
     {
       "from": "production",
@@ -799,7 +797,7 @@
         "ls_SaveProdSettings"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:308"
+      "src": "ls_SaveGame:140"
     },
     {
       "from": "alchemy",
@@ -815,7 +813,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The alchemy slots cannot be written, so the game is not saved. ls_SaveAlchemyDrawSlots reported a write error and the file is closed.",
-      "src": "loadsave.c:314"
+      "src": "ls_SaveGame:146"
     },
     {
       "from": "alchemy",
@@ -825,7 +823,7 @@
         "ls_SaveAlchemyDrawSlots"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:314"
+      "src": "ls_SaveGame:146"
     },
     {
       "from": "high-office",
@@ -841,7 +839,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The targets of the highest offices cannot be written, so the game is not saved. ls_SaveHighOfficeTargets reported a write error and the file is closed.",
-      "src": "loadsave.c:322"
+      "src": "ls_SaveGame:154"
     },
     {
       "from": "high-office",
@@ -851,7 +849,7 @@
         "ls_SaveHighOfficeTargets"
       ],
       "doc": "The block is written and the next one follows.",
-      "src": "loadsave.c:322"
+      "src": "ls_SaveGame:154"
     },
     {
       "from": "routes",
@@ -867,7 +865,7 @@
         "ls_RebindSavedSceneRefs"
       ],
       "doc": "The trade routes, the last block, cannot be written, so the game is not saved. ls_SaveRoutes reported a write error and the file is closed.",
-      "src": "loadsave.c:330"
+      "src": "ls_SaveGame:162"
     },
     {
       "from": "routes",
@@ -880,11 +878,11 @@
         "ls_SaveRoutes"
       ],
       "doc": "The last block is written, the file is closed and the scene references are restored.",
-      "src": "loadsave.c:337"
+      "src": "ls_SaveGame:169"
     }
   ],
   "notes": [
-    "The counters written after the header are, in order: gm_NextEntityId, he_NextEventSerial, gm_GameTime (14 bytes), gm_ActiveTownIndex, the id of gm_CityEntity, gm_DynastySequenceCounter, gm_CurrentHumanFamilyCount, gm_ActiveCharacterCount, g_773d7c, ai_NextTurnEntityIndex (24 bytes), cut_NextCutsceneId, cm_LastCrimeId (loadsave.c:182). Their vfs_fwrite results are not checked.",
+    "The counters written after the header are, in order: gm_NextEntityId, he_NextEventSerial, gm_GameTime (14 bytes), gm_ActiveTownIndex, the id of gm_CityEntity, gm_DynastySequenceCounter, gm_CurrentHumanFamilyCount, gm_ActiveCharacterCount, g_773d7c, ai_NextTurnEntityIndex (24 bytes), cut_NextCutsceneId, cm_LastCrimeId (ls_SaveGame:14). Their vfs_fwrite results are not checked.",
     "Only the call order in ls_SaveGame is modelled. The writers are opaque steps. ls_SaveEntities, ls_WriteSaveHeader, ls_SaveFiguresAndAnimQueue and ls_SaveRenderSlots were not used as evidence.",
     "The block meanings are taken from the writer names and from the log texts of srv_RecvGame for the matching loaders.",
     "GOLD 0x005190e0 and GOLDDETL 0x00507350 build the same body, status RELOC."

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartWohnsitzBauen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c",
       "module": "GOLDTL",
       "va": "0x00497ec0",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunWohnsitzBauen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunWohnsitzBauen.c",
       "module": "GOLDTL",
       "va": "0x00498470",
       "status": "RELOC",
@@ -394,7 +392,7 @@
       "from": "selected",
       "to": "r-kind",
       "event": "run",
-      "src": "ai_RunWohnsitzBauen.c:24",
+      "src": "ai_RunWohnsitzBauen:5",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -722,7 +720,7 @@
       ],
       "returns": "0x11",
       "doc": "Message 0x1e (building upgrade) is sent for the home and the actor pays 30% of the new type's value from its account in the active town.",
-      "src": "ai_RunWohnsitzBauen.c:26"
+      "src": "ai_RunWohnsitzBauen:7"
     },
     {
       "from": "r-kind",
@@ -736,7 +734,7 @@
       ],
       "returns": "0x11",
       "doc": "The shared construction routine starts the new house on the prepared site.",
-      "src": "ai_RunWohnsitzBauen.c:46"
+      "src": "ai_RunWohnsitzBauen:27"
     },
     {
       "from": "r-kind",
@@ -746,14 +744,14 @@
       ],
       "returns": "0",
       "doc": "The construction routine refused the order, for example because the site is no longer free.",
-      "src": "ai_RunWohnsitzBauen.c:46"
+      "src": "ai_RunWohnsitzBauen:27"
     }
   ],
   "notes": [
-    "ai_StartWohnsitzBauen was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees, including the successor loop at ai_StartWohnsitzBauen.c:101..108.",
+    "ai_StartWohnsitzBauen was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees, including the successor loop at ai_StartWohnsitzBauen:71-78.",
     "ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.",
     "When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.",
     "The upgrade branch for the actor's own decision prices the enlargement with gm_CalcBuildingCost, the requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.",
-    "House types in A_Geb.dat (lpGebaeudePROT, 0x24d bytes per type, read by spiel.c:1382) with name text id*14+0x48e from Text_D_Gebaeude.res: 4 Haus \"House\" (0x4c6), 5 Buergerhaus \"Townhouse\" (0x4d4), 6 Villa \"Villa\" (0x4e2), 7 Palazzo \"Palace\" (0x4f0). The level byte at prototype +0x247 is 1, 2, 3 and 4 for these types."
+    "House types in A_Geb.dat (lpGebaeudePROT, 0x24d bytes per type, read by gm_InitGameData:45) with name text id*14+0x48e from Text_D_Gebaeude.res: 4 Haus \"House\" (0x4c6), 5 Buergerhaus \"Townhouse\" (0x4d4), 6 Villa \"Villa\" (0x4e2), 7 Palazzo \"Palace\" (0x4f0). The level byte at prototype +0x247 is 1, 2, 3 and 4 for these types."
   ]
 }

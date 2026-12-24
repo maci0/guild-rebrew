@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_PlanMasterProduction",
-      "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
       "module": "GOLDTL",
       "va": "0x00483480",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "ai_RunResourceMaster",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
       "module": "GOLDTL",
       "va": "0x0047f6b0",
       "status": "RELOC",

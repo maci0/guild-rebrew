@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Badge matches the route | frame | `used` | Check the number | The badge of a used stop is checked against the route. |  | `d2_FindLinkedRecordIndex` | `d2_UpdateAllRoutePointImages.c:12` |
-| 1 | Badge matches the route | frame |  | Badge matches the route | The slot has no stop, so there is nothing to number. |  |  | `d2_UpdateAllRoutePointImages.c:12` |
-| 2 | Check the number | automatic | `image != 0x7bb + index` | Badge matches the route | The stop moved up or down in the route, so the badge gets its new number. | `image = 0x7bb + index` | `d2_SetElementImage` | `d2_UpdateRoutePointImage.c:30` |
-| 3 | Check the number | automatic |  | Badge matches the route | The number is still right and the picture is left alone. |  |  | `d2_UpdateRoutePointImage.c:30` |
+| 0 | Badge matches the route | frame | `used` | Check the number | The badge of a used stop is checked against the route. |  | `d2_FindLinkedRecordIndex` | `d2_UpdateAllRoutePointImages:6` |
+| 1 | Badge matches the route | frame |  | Badge matches the route | The slot has no stop, so there is nothing to number. |  |  | `d2_UpdateAllRoutePointImages:6` |
+| 2 | Check the number | automatic | `image != 0x7bb + index` | Badge matches the route | The stop moved up or down in the route, so the badge gets its new number. | `image = 0x7bb + index` | `d2_SetElementImage` | `d2_UpdateRoutePointImage:14` |
+| 3 | Check the number | automatic |  | Badge matches the route | The number is still right and the picture is left alone. |  |  | `d2_UpdateRoutePointImage:14` |
 
 ## Events
 

@@ -8,21 +8,18 @@
   "summary": "The game server as it runs in its own thread: the start and stop of the thread, its phases and the state of each client connection.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_AcceptConnections",
       "module": "SERVER",
       "va": "0x1000a080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "Init",
       "module": "SERVER",
       "va": "0x10009320",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "ServerMainThread",
       "module": "SERVER",
       "va": "0x100093a0",

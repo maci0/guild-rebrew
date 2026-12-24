@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 989 642" width="989" height="642" role="img" aria-labelledby="t d" data-machine="he-run-schutzgeld-dialog" data-body="0 74 989 568">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 989 642" width="989" height="642" role="img" aria-labelledby="t d" data-machine="he-run-schutzgeld-dialog" data-key="9b567a6c05a1" data-body="0 74 989 568">
 <title id="t">Schutzgeld (protection money) answer dialog</title><desc id="d">Runs action kind 99, the message box that asks a human building owner to pay or refuse a Schutzgeld (protection money) demand. State 0 opens the popup and sets a three hour deadline, state 1 waits for the button and writes the answer into the demanding Schutzgeld action (kind 98). Kind 0x63 is HE_SCHUTZGELD_MSG (protection money message) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

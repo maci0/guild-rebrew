@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d3_StartCameraAnimation",
-      "file": "src/Develop/Units/d3/d3_StartCameraAnimation.c",
       "module": "GOLDTL",
       "va": "0x00412900",
       "basis": "source"
     },
     {
       "function": "d3_StartCameraFlight",
-      "file": "src/Develop/Units/d3/d3_StartCameraFlight.c",
       "module": "GOLDTL",
       "va": "0x00414d20",
       "basis": "source",
@@ -24,28 +22,24 @@
     },
     {
       "function": "d3_UpdateCameraAnimAndSunRays",
-      "file": "src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c",
       "module": "GOLDTL",
       "va": "0x00413380",
       "basis": "source"
     },
     {
       "function": "d3_StopCameraFlight",
-      "file": "src/Develop/Units/d3/d3_StopCameraFlight.c",
       "module": "GOLD",
       "va": "0x0040eea0",
       "basis": "source"
     },
     {
       "function": "d3_RemoveCameraAnim",
-      "file": "src/Develop/Units/d3/d3_RemoveCameraAnim.c",
       "module": "GOLDTL",
       "va": "0x0040fdb0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateCameraAtScreenEdges",
-      "file": "src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c",
       "module": "GOLDTL",
       "va": "0x0052ae80",
       "basis": "native"
@@ -134,8 +128,8 @@
       "calls": [
         "d3_CreateObjectAnimation"
       ],
-      "doc": "A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (line 70); its meaning was not traced.",
-      "src": "d3_StartCameraAnimation.c:67"
+      "doc": "A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (d3_StartCameraAnimation:44); its meaning was not traced.",
+      "src": "d3_StartCameraAnimation:42"
     },
     {
       "from": "animating",
@@ -148,7 +142,7 @@
         "d3_CreateObjectAnimation"
       ],
       "doc": "A new move replaces the one that was playing.",
-      "src": "d3_StartCameraAnimation.c:67"
+      "src": "d3_StartCameraAnimation:42"
     },
     {
       "from": "idle",
@@ -164,7 +158,7 @@
         "d3_CreateObjectAnimation"
       ],
       "doc": "A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots.",
-      "src": "d3_StartCameraFlight.c:225"
+      "src": "d3_StartCameraFlight:179"
     },
     {
       "from": "idle",
@@ -175,7 +169,7 @@
       ],
       "returns": "0",
       "doc": "A waypoint name does not exist in this scene, so the flight is refused and the script is told.",
-      "src": "d3_StartCameraFlight.c:183"
+      "src": "d3_StartCameraFlight:137"
     },
     {
       "from": "animating",
@@ -186,7 +180,7 @@
       ],
       "returns": "0",
       "doc": "A flight is refused while another camera animation is still playing.",
-      "src": "d3_StartCameraFlight.c:80"
+      "src": "d3_StartCameraFlight:34"
     },
     {
       "from": "animating",
@@ -200,7 +194,7 @@
         "d3_FreeObjectAnimation"
       ],
       "doc": "The animation reached its last key. It is freed and the player gets the camera back.",
-      "src": "d3_UpdateCameraAnimAndSunRays.c:22"
+      "src": "d3_UpdateCameraAnimAndSunRays:5"
     },
     {
       "from": "animating",
@@ -210,14 +204,14 @@
         "animating = 1"
       ],
       "doc": "The animation is still running; the flag is refreshed every frame.",
-      "src": "d3_UpdateCameraAnimAndSunRays.c:21"
+      "src": "d3_UpdateCameraAnimAndSunRays:4"
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "frame",
       "doc": "No animation is registered, so there is nothing to check.",
-      "src": "d3_UpdateCameraAnimAndSunRays.c:20"
+      "src": "d3_UpdateCameraAnimAndSunRays:3"
     },
     {
       "from": "*",
@@ -230,7 +224,7 @@
         "d3_FreeObjectAnimation"
       ],
       "doc": "The animation is cancelled and the player regains control at once.",
-      "src": "d3_RemoveCameraAnim.c:13"
+      "src": "d3_RemoveCameraAnim:5"
     },
     {
       "from": "*",
@@ -248,8 +242,8 @@
     }
   ],
   "notes": [
-    "d3_StartCameraFlight (GOLDTL 0x00414d20 is now RELOC; GOLDDETL twin 0x004132d0). The GOLDTL bytes 0x00414d20 to 0x00414faa were read in full and agree with d3_StartCameraFlight.c: return 0 when already animating (0x00414d41), return 0 when a non-empty waypoint name is not found (0x00414e38), flags byte 1 |= 0x1c and byte 8 |= 0x02, one key per found waypoint whose object has bit 0x40 of +0x214, holding its position (+0x5c) and rotation (+0x90) minus those of the camera (+0x4c, +0x84), each key lasting duration / waypoint count, a terminating key of length 0, then the registration at 0x00414f86 and the flag at 0x00414f93. With no non-empty waypoint name the division at 0x00414e59 divides by 0.",
+    "d3_StartCameraFlight (GOLDTL 0x00414d20 is now RELOC; GOLDDETL twin 0x004132d0). The GOLDTL bytes 0x00414d20 to 0x00414faa were read in full and agree with d3_StartCameraFlight: return 0 when already animating (0x00414d41), return 0 when a non-empty waypoint name is not found (0x00414e38), flags byte 1 |= 0x1c and byte 8 |= 0x02, one key per found waypoint whose object has bit 0x40 of +0x214, holding its position (+0x5c) and rotation (+0x90) minus those of the camera (+0x4c, +0x84), each key lasting duration / waypoint count, a terminating key of length 0, then the registration at 0x00414f86 and the flag at 0x00414f93. With no non-empty waypoint name the division at 0x00414e59 divides by 0.",
     "d3_StopCameraFlight is the GOLD name (0x0040eea0) and d3_RemoveCameraAnim the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.",
-    "d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (line 28); see d3-sun-rays-window."
+    "d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (d3_UpdateCameraAnimAndSunRays:11); see d3-sun-rays-window."
   ]
 }

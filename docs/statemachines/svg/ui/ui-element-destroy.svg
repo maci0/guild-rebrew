@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 458" width="1440" height="458" role="img" aria-labelledby="t d" data-machine="ui-element-destroy" data-body="0 74 1440 384">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 458" width="1440" height="458" role="img" aria-labelledby="t d" data-machine="ui-element-destroy" data-key="2f6be2116767" data-body="0 74 1440 384">
 <title id="t">GUI element destroy by control kind</title><desc id="d">Releases one GUI control slot. The control kind selects a kind specific teardown, then the common part drops the resource reference, removes the id from its parent window's child list, marks the screen area dirty, removes the control from the Z order stack and clears the 0x2f4 byte slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}

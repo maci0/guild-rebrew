@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761 350" width="761" height="350" role="img" aria-labelledby="t d" data-machine="ui-d2-action-popup-focus" data-body="0 74 761 276">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761 350" width="761" height="350" role="img" aria-labelledby="t d" data-machine="ui-d2-action-popup-focus" data-key="cbb26e6e85a3" data-body="0 74 761 276">
 <title id="t">Action popup focus</title><desc id="d">Up to 16 action popups (event notices, tutorial pages and similar) sit as buttons on the HUD. At most one is open at a time. Selecting a popup button opens its form and closes the previous one. Popups of a pausing kind stop the game clock while open in single player.</desc>
 <style>
 .fa-bg{fill:#0a1130}

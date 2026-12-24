@@ -8,7 +8,6 @@
   "summary": "ahm_ExAllocAlchemist executes the hire command for an alchemist. It checks the target laboratory, takes a character table entry, fills in a new character, resets the laboratory record and gives the laboratory the alchemist's first recipe. The result is the new character's index, or 0xffff on failure.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ExAllocAlchemist",
       "module": "SERVER",
       "va": "0x1000bdf0",
@@ -141,34 +140,34 @@
         "ok = 0"
       ],
       "doc": "A hire command reaches the server or the client's command executor.",
-      "src": "alchemistry_logic.c:1177"
+      "src": "ahm_ExAllocAlchemist:24"
     },
     {
       "from": "target",
       "to": "failed",
       "guard": "!building",
       "doc": "The building id in the command matches nothing, for example because the building was destroyed meanwhile.",
-      "src": "alchemistry_logic.c:1183"
+      "src": "ahm_ExAllocAlchemist:30"
     },
     {
       "from": "target",
       "to": "failed",
       "guard": "!is_lab",
       "doc": "The building is not an alchemist laboratory.",
-      "src": "alchemistry_logic.c:1196"
+      "src": "ahm_ExAllocAlchemist:43"
     },
     {
       "from": "target",
       "to": "entry",
       "doc": "The laboratory is valid. A character entry is searched.",
-      "src": "alchemistry_logic.c:1205"
+      "src": "ahm_ExAllocAlchemist:52"
     },
     {
       "from": "entry",
       "to": "character",
       "guard": "free_entry",
       "doc": "An unused character entry is taken.",
-      "src": "alchemistry_logic.c:1234"
+      "src": "ahm_ExAllocAlchemist:81"
     },
     {
       "from": "entry",
@@ -178,13 +177,13 @@
         "reused = 1"
       ],
       "doc": "All entries were used once, so the entry of a dead character is recycled. The live character count is corrected first.",
-      "src": "alchemistry_logic.c:1231"
+      "src": "ahm_ExAllocAlchemist:78"
     },
     {
       "from": "entry",
       "to": "failed",
       "doc": "All 0x300 character entries hold living characters. The hire is refused.",
-      "src": "alchemistry_logic.c:1221"
+      "src": "ahm_ExAllocAlchemist:68"
     },
     {
       "from": "character",
@@ -195,7 +194,7 @@
         "gm_RandomQuadratic"
       ],
       "doc": "The laboratory already had a record from an earlier alchemist. It is cleared and reused.",
-      "src": "alchemistry_logic.c:1429"
+      "src": "ahm_ExAllocAlchemist:276"
     },
     {
       "from": "character",
@@ -209,7 +208,7 @@
         "gm_RandomQuadratic"
       ],
       "doc": "The laboratory never had an alchemist. A record is allocated for it.",
-      "src": "alchemistry_logic.c:1425"
+      "src": "ahm_ExAllocAlchemist:272"
     },
     {
       "from": "record",
@@ -224,7 +223,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added.",
-      "src": "alchemistry_logic.c:1467"
+      "src": "ahm_ExAllocAlchemist:314"
     },
     {
       "from": "record",
@@ -236,7 +235,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "The building has no product store, so only the record is set up.",
-      "src": "alchemistry_logic.c:1473"
+      "src": "ahm_ExAllocAlchemist:320"
     }
   ],
   "notes": [

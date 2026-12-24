@@ -55,19 +55,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call | `tab` | Scan for the cell | A caller asks to set the plant at a garden cell and the building has a plant table. | `new_id = 0`<br>`stage_write = 0`<br>`destroyed = 0`<br>`ret = 0` |  | `plt_SetPlantMapSlot.c:33` |
-| 1 | Idle | call |  | Returned 0 | The building has no plant table, so nothing can be planted there and the call returns 0. | `ret = 0` |  | `plt_SetPlantMapSlot.c:94` |
-| 2 | Slot returned | call | `tab` | Scan for the cell | The next request for the same garden arrives after a successful one. | `new_id = 0`<br>`stage_write = 0`<br>`destroyed = 0`<br>`ret = 0` |  | `plt_SetPlantMapSlot.c:33` |
-| 3 | Slot returned | call |  | Returned 0 | A request arrives for a building without a plant table. Nothing can be planted there. | `ret = 0` |  | `plt_SetPlantMapSlot.c:94` |
-| 4 | Returned 0 | call | `tab` | Scan for the cell | A new request arrives after a failed one and the building has a plant table. | `new_id = 0`<br>`stage_write = 0`<br>`destroyed = 0`<br>`ret = 0` |  | `plt_SetPlantMapSlot.c:33` |
-| 5 | Returned 0 | call |  | Returned 0 | Another request for a building without a plant table fails the same way. | `ret = 0` |  | `plt_SetPlantMapSlot.c:94` |
-| 6 | Scan for the cell | automatic | `cell_used` | Write id and apply mode | The cell already holds a plant, so that slot is reused and keeps its slot id. |  |  | `plt_SetPlantMapSlot.c:44` |
-| 7 | Scan for the cell | automatic |  | Scan for a free slot | Nothing grows on the cell yet, so the function looks for an unused slot. |  |  | `plt_SetPlantMapSlot.c:47` |
-| 8 | Scan for a free slot | automatic | `free_slot` | Write id and apply mode | An unused slot is taken for the cell and gets the next free slot id, which also names its 3D object. | `new_id = 1` |  | `plt_SetPlantMapSlot.c:59` |
-| 9 | Scan for a free slot | automatic |  | Returned 0 | The garden is full: all 64 slots hold plants, so the new plant is refused. | `ret = 0` |  | `plt_SetPlantMapSlot.c:56` |
-| 10 | Write id and apply mode | automatic | `mode == 0 && id != 0` | Slot returned | Plain planting: the cell gets the plant type as a stage 1 seedling without an owner. | `stage_write = 1`<br>`ret = 1` |  | `plt_SetPlantMapSlot.c:68` |
-| 11 | Write id and apply mode | automatic | `mode == 0` | Slot returned | Clearing the cell: the plant is gone, its 3D model is removed and nobody owns the cell any more. | `stage_write = 255`<br>`destroyed = had_object`<br>`ret = 1` | `d3_DestroyObject` | `plt_SetPlantMapSlot.c:71` |
-| 12 | Write id and apply mode | automatic |  | Slot returned | Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is left as it is. | `destroyed = had_object`<br>`ret = 1` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_SetPlantMapSlot.c:83` |
+| 0 | Idle | call | `tab` | Scan for the cell | A caller asks to set the plant at a garden cell and the building has a plant table. | `new_id = 0`<br>`stage_write = 0`<br>`destroyed = 0`<br>`ret = 0` |  | `plt_SetPlantMapSlot:12` |
+| 1 | Idle | call |  | Returned 0 | The building has no plant table, so nothing can be planted there and the call returns 0. | `ret = 0` |  | `plt_SetPlantMapSlot:73` |
+| 2 | Slot returned | call | `tab` | Scan for the cell | The next request for the same garden arrives after a successful one. | `new_id = 0`<br>`stage_write = 0`<br>`destroyed = 0`<br>`ret = 0` |  | `plt_SetPlantMapSlot:12` |
+| 3 | Slot returned | call |  | Returned 0 | A request arrives for a building without a plant table. Nothing can be planted there. | `ret = 0` |  | `plt_SetPlantMapSlot:73` |
+| 4 | Returned 0 | call | `tab` | Scan for the cell | A new request arrives after a failed one and the building has a plant table. | `new_id = 0`<br>`stage_write = 0`<br>`destroyed = 0`<br>`ret = 0` |  | `plt_SetPlantMapSlot:12` |
+| 5 | Returned 0 | call |  | Returned 0 | Another request for a building without a plant table fails the same way. | `ret = 0` |  | `plt_SetPlantMapSlot:73` |
+| 6 | Scan for the cell | automatic | `cell_used` | Write id and apply mode | The cell already holds a plant, so that slot is reused and keeps its slot id. |  |  | `plt_SetPlantMapSlot:23` |
+| 7 | Scan for the cell | automatic |  | Scan for a free slot | Nothing grows on the cell yet, so the function looks for an unused slot. |  |  | `plt_SetPlantMapSlot:26` |
+| 8 | Scan for a free slot | automatic | `free_slot` | Write id and apply mode | An unused slot is taken for the cell and gets the next free slot id, which also names its 3D object. | `new_id = 1` |  | `plt_SetPlantMapSlot:38` |
+| 9 | Scan for a free slot | automatic |  | Returned 0 | The garden is full: all 64 slots hold plants, so the new plant is refused. | `ret = 0` |  | `plt_SetPlantMapSlot:35` |
+| 10 | Write id and apply mode | automatic | `mode == 0 && id != 0` | Slot returned | Plain planting: the cell gets the plant type as a stage 1 seedling without an owner. | `stage_write = 1`<br>`ret = 1` |  | `plt_SetPlantMapSlot:47` |
+| 11 | Write id and apply mode | automatic | `mode == 0` | Slot returned | Clearing the cell: the plant is gone, its 3D model is removed and nobody owns the cell any more. | `stage_write = 255`<br>`destroyed = had_object`<br>`ret = 1` | `d3_DestroyObject` | `plt_SetPlantMapSlot:50` |
+| 12 | Write id and apply mode | automatic |  | Slot returned | Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is left as it is. | `destroyed = had_object`<br>`ret = 1` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_SetPlantMapSlot:62` |
 
 ## Events
 
@@ -99,4 +99,4 @@ stateDiagram-v2
 
 ## Notes
 
-- plt_SetPlantMapSlot.c also binds GOLD 0x004bc7c0.
+- plt_SetPlantMapSlot also binds GOLD 0x004bc7c0.

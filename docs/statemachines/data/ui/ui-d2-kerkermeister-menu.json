@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunKerkermeisterMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunKerkermeisterMenu.c",
       "module": "GOLDTL",
       "va": "0x005ad260",
       "status": "RELOC",
@@ -84,7 +83,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunKerkermeisterMenu.c:19",
+      "src": "d2_RunKerkermeisterMenu:7",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -98,7 +97,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKerkermeisterMenu.c:30",
+      "src": "d2_RunKerkermeisterMenu:18",
       "calls": [
         "d2_RunKerkermeisterBribeDialog"
       ],
@@ -108,7 +107,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunKerkermeisterMenu.c:33",
+      "src": "d2_RunKerkermeisterMenu:21",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ]
