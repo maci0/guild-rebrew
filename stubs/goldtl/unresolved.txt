@@ -3070,7 +3070,6 @@ d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_1052ba4
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _d3_AnimationBaseDir
 d3_WriteRegistrySettings.c.obj : error LNK2001: unresolved external symbol _d3_ModelDetailMode
 d3_DispatchBinaryChunks.c.obj : error LNK2001: unresolved external symbol _d3_BinaryChunkDepth
-d3_LoadFlInfoChunks.c.obj : error LNK2001: unresolved external symbol _d3_FlInfoChunkTable
 d3_light_flicker.c.obj : error LNK2001: unresolved external symbol _d3_MaxLightListCount
 d3_InitLightBuffers.c.obj : error LNK2001: unresolved external symbol _d3_MaxLightListCount
 d3_ResetLightBuffers.c.obj : error LNK2001: unresolved external symbol _d3_MaxLightListCount

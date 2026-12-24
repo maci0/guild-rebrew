@@ -156,7 +156,6 @@ VAR _d3_ActiveFogPaletteIndex, 0x5fbd00
 VAR _d3_FogDistanceScale, 0x5fbd04
 VAR _d3_ModelDetailMode, 0x5fbf78
 VAR _d3_AnimationBaseDir, 0x5fbf80
-VAR _d3_FlInfoChunkTable, 0x5fc890
 VAR _d3_MaxGeometryUpdateVerts, 0x5fcc6c
 VAR _d3_MaxLightingUpdateVerts, 0x5fcc70
 VAR _d3_SceneFogDistance, 0x5fcc74
