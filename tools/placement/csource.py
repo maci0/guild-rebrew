@@ -164,6 +164,12 @@ def _type_text(node: tree_sitter.Node, declarator: tree_sitter.Node | None) -> s
     return re.sub(r"\s+", " ", re.sub(r"\b(?:struct|union|enum)\s+(?=\w)", "", text)).strip()
 
 
+def first_constant(node: tree_sitter.Node) -> tree_sitter.Node | None:
+    body = node.child_by_field_name("body")
+    first = body.named_children[0] if body and body.named_children else None
+    return first.child_by_field_name("name") if first and first.type == "enumerator" else None
+
+
 def signature(node: tree_sitter.Node) -> Signature | None:
     """Name, result and parameter types of a prototype or a definition."""
     outer = declarator = node.child_by_field_name("declarator")
@@ -368,7 +374,8 @@ def _parse(path: str, source: bytes) -> list[Item]:
                     targets,
                 )
             elif kind in ("struct_specifier", "union_specifier", "enum_specifier"):
-                name = node.child_by_field_name("name")
+                # an unnamed enum goes by its first constant
+                name = node.child_by_field_name("name") or first_constant(node)
                 push(
                     "type",
                     kind.split("_")[0] + " " + (name.text.decode() if name else ""),
