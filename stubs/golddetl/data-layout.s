@@ -364,7 +364,6 @@ VAR _d2_ActionPopupCount, 0x64e9d8
 VAR _d2_ActionPopupSelectedIndex, 0x64e9dc
 VAR _he_BuildingSceneModels, 0x651158
 VAR _d2_CompletedTutorialFlags, 0x65244c
-VAR _d2_TutorialChapterInitFns, 0x652460
 VAR _d3_FriedhofChatLastTick, 0x6537f8
 VAR _d2_SceneTooltipFormId, 0x653b8c
 VAR _d2_SceneTooltipEntityId, 0x653b90

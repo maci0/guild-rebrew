@@ -1598,7 +1598,6 @@ d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _d2_Brows
 d2_ShowTabbedSelectionDialog.c.obj : error LNK2001: unresolved external symbol _d2_SelectionDialogActiveTab
 d2_ShutdownTutorial.c.obj : error LNK2001: unresolved external symbol _d2_TutorialNodeList
 d2_CreateTutorialChapter4.c.obj : error LNK2001: unresolved external symbol _d2_TutorialSampleBanks
-d2_StartTutorial.c.obj : error LNK2001: unresolved external symbol _d2_TutorialChapterInitFns
 d2_UpdateAnimations.c.obj : error LNK2001: unresolved external symbol _d2_AnimLastTick
 d2_UpdateAnimations.c.obj : error LNK2001: unresolved external symbol _tb_AnimationTicks
 d2_UpdateBuildingCameraAndUi.c.obj : error LNK2001: unresolved external symbol _d2_BldgUiCachedSelectedBldg
