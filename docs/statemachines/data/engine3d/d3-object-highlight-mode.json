@@ -68,7 +68,7 @@
         "d3_InvalidateSubTreeFlags",
         "UpdateSceneLighting"
       ],
-      "src": "d3_ToggleObjectHighlightCallback.c:13",
+      "src": "d3_ToggleObjectHighlightCallback.c:38",
       "doc": "An r named node changes to kind 6 and its subtree is invalidated so the scene is relit with the new variant."
     },
     {
@@ -78,7 +78,7 @@
       "calls": [
         "UpdateSceneLighting"
       ],
-      "src": "d3_ToggleObjectHighlightCallback.c:12",
+      "src": "d3_ToggleObjectHighlightCallback.c:37",
       "doc": "Nodes with other names are not affected; only the scene relighting runs."
     },
     {
@@ -89,7 +89,7 @@
         "d3_InvalidateSubTreeFlags",
         "UpdateSceneLighting"
       ],
-      "src": "d3_ToggleObjectHighlightCallback.c:20",
+      "src": "d3_ToggleObjectHighlightCallback.c:45",
       "doc": "Every kind 6 node falls back to kind 5 when the option is turned off."
     },
     {
@@ -99,7 +99,7 @@
       "calls": [
         "UpdateSceneLighting"
       ],
-      "src": "d3_ToggleObjectHighlightCallback.c:12",
+      "src": "d3_ToggleObjectHighlightCallback.c:37",
       "doc": "The node is already kind 6; switching on again changes nothing for it."
     },
     {
@@ -109,12 +109,12 @@
       "calls": [
         "UpdateSceneLighting"
       ],
-      "src": "d3_ToggleObjectHighlightCallback.c:19",
+      "src": "d3_ToggleObjectHighlightCallback.c:44",
       "doc": "The node is already kind 5; switching off changes nothing for it."
     }
   ],
   "notes": [
-    "The function name comes from the reconstruction. d3_ApplyGraphicsOptions.c:108-112 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d2_RunIntroCutsceneGate also calls it.",
-    "GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectHighlightCallback (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3_FreeObjectLightNodes (d3_ToggleObjectLightNodes.c:19)."
+    "The function name comes from the reconstruction. d3_ApplyGraphicsOptions.c:261-265 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d2_RunIntroCutsceneGate also calls it.",
+    "GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectHighlightCallback (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3_FreeObjectLightNodes (d3_ToggleObjectHighlightCallback.c:20)."
   ]
 }

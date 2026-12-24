@@ -127,7 +127,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c",
+      "file": "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c",
       "function": "cm_ParseChurchDebugArgument",
       "module": "GOLDTL",
       "va": "0x004b0e80",

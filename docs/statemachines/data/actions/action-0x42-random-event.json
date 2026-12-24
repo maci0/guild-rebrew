@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x42EntityMsg.c",
+      "file": "src/Develop/DieGildeAddOn/game/he_StartRandomEvent.c",
       "function": "he_StartRandomEvent",
       "module": "GOLDTL",
       "va": "0x0054d7b0",

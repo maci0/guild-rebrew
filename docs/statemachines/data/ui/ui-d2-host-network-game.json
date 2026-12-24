@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d2_StartLocalSessionSetup",
-      "file": "src/Develop/Units/d2.v1/d2_HostNetworkGame.c",
+      "file": "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c",
       "module": "GOLD",
       "va": "0x00532960",
       "basis": "source"
@@ -95,7 +95,7 @@
         "d2_ChoosePlayerCount"
       ],
       "doc": "The player chose to host a network game.",
-      "src": "d2_HostNetworkGame.c:51"
+      "src": "d2_StartLocalSessionSetup.c:52"
     },
     {
       "from": "count",
@@ -107,7 +107,7 @@
         "d2_RunChooseCityDialog"
       ],
       "doc": "The player count was confirmed.",
-      "src": "d2_HostNetworkGame.c:53"
+      "src": "d2_StartLocalSessionSetup.c:54"
     },
     {
       "from": "count",
@@ -121,7 +121,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The player count dialog was cancelled.",
-      "src": "d2_HostNetworkGame.c:79"
+      "src": "d2_StartLocalSessionSetup.c:80"
     },
     {
       "from": "city",
@@ -135,7 +135,7 @@
         "d3_SetViewport"
       ],
       "doc": "City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored.",
-      "src": "d2_HostNetworkGame.c:54"
+      "src": "d2_StartLocalSessionSetup.c:55"
     },
     {
       "from": "city",
@@ -149,7 +149,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The city choice was cancelled.",
-      "src": "d2_HostNetworkGame.c:79"
+      "src": "d2_StartLocalSessionSetup.c:80"
     }
   ],
   "notes": [

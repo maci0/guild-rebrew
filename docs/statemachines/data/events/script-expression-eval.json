@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c",
+      "file": "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c",
       "function": "evt_EvaluateExpression",
       "module": "GOLD",
       "va": "0x00429f30",
@@ -176,7 +176,7 @@
       ],
       "returns": "0",
       "doc": "A word that is neither variable, command nor literal. The log gets Unknown symbol with the word.",
-      "src": "evt_EvaluateExpression.c:190"
+      "src": "evt_EvaluateExpression.c:192"
     },
     {
       "from": "read",
@@ -189,7 +189,7 @@
       ],
       "returns": "0",
       "doc": "A variable was indexed outside its size. The log gets Array index out of bounce (spelling as in the game) with the variable name.",
-      "src": "evt_EvaluateExpression.c:130"
+      "src": "evt_EvaluateExpression.c:132"
     },
     {
       "from": "read",
@@ -198,7 +198,7 @@
       "guard": "tok == 1 && (delim == 13 || delim == 28)",
       "returns": "value",
       "doc": "The closing parenthesis of a command call or sub expression, or the closing bracket of an index.",
-      "src": "evt_EvaluateExpression.c:211"
+      "src": "evt_EvaluateExpression.c:213"
     },
     {
       "from": "read",
@@ -210,7 +210,7 @@
       ],
       "returns": "value < rhs",
       "doc": "The operator < compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression.c:213"
+      "src": "evt_EvaluateExpression.c:215"
     },
     {
       "from": "read",
@@ -222,7 +222,7 @@
       ],
       "returns": "value > rhs",
       "doc": "The operator > compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression.c:215"
+      "src": "evt_EvaluateExpression.c:217"
     },
     {
       "from": "read",
@@ -234,7 +234,7 @@
       ],
       "returns": "value == rhs",
       "doc": "The operator == compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression.c:217"
+      "src": "evt_EvaluateExpression.c:219"
     },
     {
       "from": "read",
@@ -246,7 +246,7 @@
       ],
       "returns": "value != rhs",
       "doc": "The operator != compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression.c:219"
+      "src": "evt_EvaluateExpression.c:221"
     },
     {
       "from": "read",
@@ -258,7 +258,7 @@
       ],
       "returns": "value <= rhs",
       "doc": "The operator <= compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression.c:221"
+      "src": "evt_EvaluateExpression.c:223"
     },
     {
       "from": "read",
@@ -270,7 +270,7 @@
       ],
       "returns": "value >= rhs",
       "doc": "The operator >= compares the value so far with the rest of the expression and yields 1 or 0.",
-      "src": "evt_EvaluateExpression.c:223"
+      "src": "evt_EvaluateExpression.c:225"
     },
     {
       "from": "read",
@@ -282,7 +282,7 @@
       ],
       "returns": "rhs & value",
       "doc": "The operator && combines the value so far with the rest of the expression bit by bit, so it only acts as a logic operator on 0 and 1 values.",
-      "src": "evt_EvaluateExpression.c:225"
+      "src": "evt_EvaluateExpression.c:227"
     },
     {
       "from": "read",
@@ -294,7 +294,7 @@
       ],
       "returns": "rhs | value",
       "doc": "The operator || combines the value so far with the rest of the expression bit by bit, so it only acts as a logic operator on 0 and 1 values.",
-      "src": "evt_EvaluateExpression.c:227"
+      "src": "evt_EvaluateExpression.c:229"
     },
     {
       "from": "read",
@@ -303,7 +303,7 @@
       "guard": "tok == 1 && (delim == 10 || delim == 11)",
       "returns": "value",
       "doc": "A comma ends one argument, a semicolon ends the statement. After a semicolon the evaluator also pops a brace-less while entry and jumps back to the loop head, like the statement loop does.",
-      "src": "evt_EvaluateExpression.c:86"
+      "src": "evt_EvaluateExpression.c:88"
     },
     {
       "from": "read",
@@ -312,7 +312,7 @@
       "guard": "tok == 12",
       "returns": "value",
       "doc": "The script text ended in the middle of an expression.",
-      "src": "evt_EvaluateExpression.c:254"
+      "src": "evt_EvaluateExpression.c:256"
     },
     {
       "from": "read",
@@ -323,7 +323,7 @@
         "op = delim"
       ],
       "doc": "An arithmetic operator or another delimiter is remembered as the pending operator. It also clears the child script prefix.",
-      "src": "evt_EvaluateExpression.c:253"
+      "src": "evt_EvaluateExpression.c:255"
     },
     {
       "from": "read",
@@ -334,7 +334,7 @@
         "op = 2"
       ],
       "doc": "A child script name sets the scope for the next variable and skips the dot. It also drops the pending operator: the running value is overwritten with the previous operand and the next operand replaces it, so a + child.x yields only child.x.",
-      "src": "evt_EvaluateExpression.c:200"
+      "src": "evt_EvaluateExpression.c:202"
     },
     {
       "from": "read",
@@ -346,7 +346,7 @@
         "op = 0"
       ],
       "doc": "Plain value: the operand becomes the running value. This is the state at the start and after an assignment sign. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression.c:231"
+      "src": "evt_EvaluateExpression.c:233"
     },
     {
       "from": "read",
@@ -358,7 +358,7 @@
         "op = 0"
       ],
       "doc": "Addition. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression.c:234"
+      "src": "evt_EvaluateExpression.c:236"
     },
     {
       "from": "read",
@@ -370,7 +370,7 @@
         "op = 0"
       ],
       "doc": "Subtraction. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression.c:237"
+      "src": "evt_EvaluateExpression.c:239"
     },
     {
       "from": "read",
@@ -382,7 +382,7 @@
         "op = 0"
       ],
       "doc": "Multiplication. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression.c:243"
+      "src": "evt_EvaluateExpression.c:245"
     },
     {
       "from": "read",
@@ -394,7 +394,7 @@
         "op = 0"
       ],
       "doc": "Bitwise or with a single bar. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression.c:246"
+      "src": "evt_EvaluateExpression.c:248"
     },
     {
       "from": "read",
@@ -406,7 +406,7 @@
         "op = 0"
       ],
       "doc": "Bitwise and with a single ampersand. The operand is an integer literal, a variable element (int or signed byte), a string (its address), the result of a command call or a part in parentheses, which a recursive call evaluates.",
-      "src": "evt_EvaluateExpression.c:249"
+      "src": "evt_EvaluateExpression.c:251"
     },
     {
       "from": "read",
@@ -418,7 +418,7 @@
         "op = 0"
       ],
       "doc": "Integer division of the running value by the operand.",
-      "src": "evt_EvaluateExpression.c:241"
+      "src": "evt_EvaluateExpression.c:243"
     },
     {
       "from": "read",
@@ -428,12 +428,12 @@
         "op = 0"
       ],
       "doc": "An operand with no usable pending operator leaves the value unchanged.",
-      "src": "evt_EvaluateExpression.c:230"
+      "src": "evt_EvaluateExpression.c:232"
     }
   ],
   "notes": [
     "Evaluation is strictly left to right: 2 + 3 * 4 gives 20.",
-    "The loop also ends, returning the running value, when the script's running flag (mask evt_SCRIPT_RUNNING of +0x124) is cleared, for example by an error inside a command called from the expression (evt_EvaluateExpression.c:80).",
+    "The loop also ends, returning the running value, when the script's running flag (mask evt_SCRIPT_RUNNING of +0x124) is cleared, for example by an error inside a command called from the expression (evt_EvaluateExpression.c:82).",
     "The division branch has no zero check in the code; n == 0 with a pending slash divides by zero natively. The model leaves that case to the last transition instead.",
     "Float literals (token kind 6) are read but not evaluated, and float, void and unknown typed variables keep the previous operand value.",
     "Before each token the evaluator searches ahead (evt_FindLogicalOp) for && or || up to the next parenthesis, brace or semicolon and first evaluates the part before it by recursion. In a < b && c < d both comparisons are therefore made before they are combined.",

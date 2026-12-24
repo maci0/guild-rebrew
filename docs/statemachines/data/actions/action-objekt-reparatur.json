@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AllocTimedFlagAction.c",
+      "file": "src/Develop/DieGildeAddOn/game/he_StartReparatur.c",
       "function": "he_StartReparatur",
       "module": "GOLDTL",
       "va": "0x0055f1f0",
@@ -138,7 +138,7 @@
         "he_FreeAction"
       ],
       "doc": "The object is already under repair.",
-      "src": "he_AllocTimedFlagAction.c:36"
+      "src": "he_StartReparatur.c:36"
     },
     {
       "from": "created",
@@ -154,7 +154,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The repair begins and the object is reserved for it. The busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes.",
-      "src": "he_AllocTimedFlagAction.c:14"
+      "src": "he_StartReparatur.c:14"
     },
     {
       "from": "s0",
@@ -242,7 +242,7 @@
   "notes": [
     "he_StartReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).",
     "State 1 does not check the result of gm_ResolveEntityById.",
-    "The start handler lives in he_AllocTimedFlagAction.c and is registered for kind 0x10 in he_RegisterActionHandlers.c.",
+    "The start handler lives in he_StartReparatur.c and is registered for kind 0x10 in he_RegisterActionHandlers.c.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "GOLDDETL 0x00545510, same size (656 bytes); no GOLD entry in the function table."
   ]

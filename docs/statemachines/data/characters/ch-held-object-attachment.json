@@ -138,6 +138,6 @@
   ],
   "notes": [
     "The object name comes from lpObjektePROT, record size 0x41, name at +1. _strupr converts that table entry to upper case in place.",
-    "When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment.c:33), so the transitions to attached then end in the empty state; that failure is not modelled."
+    "When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment.c:35), so the transitions to attached then end in the empty state; that failure is not modelled."
   ]
 }

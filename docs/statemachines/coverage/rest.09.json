@@ -21,11 +21,6 @@
     "reason": "Selection sort of the crime record array by the kind byte at +0x1c."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_StoreShapeSize.c",
-    "verdict": "stateless",
-    "reason": "Blit callback that copies the shape's width and height words into two scratch globals at 0x7725f0."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_SwapWordBytesExceptLast.c",
     "verdict": "stateless",
     "reason": "Byte-swaps each 16-bit word of a buffer except the last one and returns 1."
@@ -420,12 +415,6 @@
     "reason": "Returns a cached model by variant name or loads it and its shadow variant, bumping their use count at +0x1e0, and in d3_LODMode 1 also loads LOD levels 1 and 2."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AcquireModelTemplate.c",
-    "verdict": "part-of",
-    "machine": "d3-lod-mode",
-    "reason": "GOLD counterpart of d3_AcquireModel: finds or loads a model template and its variants, bumping +0x1dc, and loads LOD levels 1 and 2 when the GOLD mode byte at 0x5fbf78 is 1."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_AcquireSlot170.c",
     "verdict": "part-of",
     "machine": "d3-cannon-projectile-slots",
@@ -600,12 +589,6 @@
     "reason": "Binds a cached stock model to an object part: copies its texture set with texture references, counts the part in the set, picks an LOD if none is current and raises the model's use count."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AttachObjectAnim.c",
-    "verdict": "part-of",
-    "machine": "d3-anim-slot-playback",
-    "reason": "GOLD counterpart of d3_ApplyObjectAnimation: loads an animation stream if absent and attaches it to the object's animation context, or else loads a .oam file, with layer bits from flags."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_AttachSceneNode.c",
     "verdict": "stateless",
     "reason": "Links a node as the first or appended child of a parent, or registers it as a scene root when there is no parent."
@@ -621,12 +604,6 @@
     "verdict": "part-of",
     "machine": "d3-bind-entity-scene-object",
     "reason": "Scene visitor that binds an object to every used building record whose entity id matches the object's +0x204 id."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_BindObjectTrackNodes.c",
-    "verdict": "part-of",
-    "machine": "d3-anim-slot-playback",
-    "reason": "GOLD twin of d3_BindAnimTrackNodes with GOLD offsets: records up to four matching track indices per animation slot."
   },
   {
     "file": "src/Develop/Units/d3/d3_BlendLightSet.c",
@@ -722,16 +699,6 @@
     "reason": "Computes the byte size of a mesh chunk from its point, face, material and bone counts and name lengths."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalcModelSaveSize.c",
-    "verdict": "stateless",
-    "reason": "GOLD twin of d3_CalcMeshBinarySize with the material count at +0x1e0."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CalcObjectBoundingSphere.c",
-    "verdict": "stateless",
-    "reason": "GOLD: computes an object's bounding sphere center and radius from its eight bound corners."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_CalcObjectWorldBounds.c",
     "verdict": "stateless",
     "reason": "Computes an object's axis aligned world bounds from its eight bound corners (GOLD temporarily resets the camera transform)."
@@ -821,12 +788,6 @@
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Scene visitor that releases every aux slot of an object bound to a given id and clears the slot's id and coordinates."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ClearObjectOverlayCoords.c",
-    "verdict": "part-of",
-    "machine": "d3-object-teardown",
-    "reason": "GOLD counterpart of d3_ClearAuxSlotState: zeroes the coordinates of each used aux slot."
   },
   {
     "file": "src/Develop/Units/d3/d3_ClearSceneDirtyFlag.c",
@@ -932,11 +893,6 @@
     "reason": "Scene visitor that lists up to 32 objects whose name contains a search string."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectMismatchedWareObjects.c",
-    "verdict": "stateless",
-    "reason": "GOLD scene visitor that lists ware objects whose owner differs from the given entity's."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_CollectObjectCallback.c",
     "verdict": "stateless",
     "reason": "Scene visitor that appends every object to a list of up to 64."
@@ -966,16 +922,6 @@
     "file": "src/Develop/Units/d3/d3_CollectSceneObjectsByName.c",
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 objects with an exact name."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CollectTorchNodes.c",
-    "verdict": "stateless",
-    "reason": "GOLD scene visitor that lists up to 32 ub_FACKEL_ (torch) objects."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/d3_CollectTransporterDummies.c",
-    "verdict": "stateless",
-    "reason": "GOLD scene visitor that lists up to 32 dummy_TRANSPORTER nodes."
   },
   {
     "file": "src/Develop/Units/d3/d3_CollectTreeSceneObjects.c",
@@ -1157,12 +1103,6 @@
     "reason": "Scene visitor that puts an animated sp_WIMPEL pennant in the owner's color on every dummy_FAHNE of a building."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateRainIfAllowed.c",
-    "verdict": "part-of",
-    "machine": "cut-hinrichtung",
-    "reason": "GOLD rain starter: unless cut_SkipMode is set, creates the scene rain effect and stores its handle at 0x6f0dbc."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_CreateRenderVertexBuffers.c",
     "verdict": "stateless",
     "reason": "Creates the rain and snow vertex buffers on the Direct3D device."
@@ -1237,12 +1177,6 @@
     "reason": "GOLD shutdown helper that destroys effects from the head of the scene render list until the list is empty."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroyEffect.c",
-    "verdict": "part-of",
-    "machine": "d3-object-dispose",
-    "reason": "GOLD effect destructor: unlinks the effect from the active scene list (moving the scene's cursor pointers) or from its owner, releases its scene resource and frees its buffers and itself."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_DestroyEntityWimpelNodes.c",
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
@@ -1253,12 +1187,6 @@
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "GOLD floor destructor that frees the tile layer buffers, the 8x8 patch records, water region textures and side tables, resets the floor tile cache and frees the floor."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_DestroyRainIfAllowed.c",
-    "verdict": "part-of",
-    "machine": "cut-hinrichtung",
-    "reason": "GOLD rain remover: unless cut_SkipMode is set, destroys the rain at 0x6f0dbc and clears the handle."
   },
   {
     "file": "src/Develop/Units/d3/d3_DestroySceneRain.c",
@@ -1273,12 +1201,6 @@
     "reason": "At shutdown, switches to scene context 0, destroys the three scene objects of each of the eight gm_CannonTowers entries and restores the previous context."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroySky.c",
-    "verdict": "part-of",
-    "machine": "d3-scene-context",
-    "reason": "GOLD sky destructor that unlinks every sky layer from the sky and frees it."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_DestroySkyLayer.c",
     "verdict": "part-of",
     "machine": "ui-d2-parent-profession-selection",
@@ -1289,12 +1211,6 @@
     "verdict": "part-of",
     "machine": "d3-weather-sky-blend",
     "reason": "Frees the sky dome held in d3_ActiveSky and clears it at engine shutdown."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_DestroySonnenstrahlen.c",
-    "verdict": "part-of",
-    "machine": "d3-sun-rays-fade",
-    "reason": "GOLD sun ray teardown: destroys the ray object in its own scene context and clears SonnenstrahlenAktiv."
   },
   {
     "file": "src/Develop/Units/d3/d3_DestroySunRayObject.c",

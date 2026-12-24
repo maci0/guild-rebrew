@@ -25,7 +25,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/GOLD.d3_Init.c",
+      "file": "src/Develop/Units/d3/d3_Init.c",
       "function": "d3_Init",
       "module": "GOLD",
       "va": "0x0043bc20",
@@ -90,7 +90,7 @@
         "d3_InitRenderVertexBuffer"
       ],
       "doc": "The 0x58 byte config is copied and the window rectangle clamped to the screen, the object, model and animation lists are reset to their sentinels, light buffers for 0x200 lights (at most 8 active) and textures are created, default render states applied and fog switched on. After the flag is set the viewport and field of view are computed and all 64 scene context slots are zeroed.",
-      "src": "d3_Init.c:139"
+      "src": "d3_Init.c:460"
     },
     {
       "from": "up",
@@ -100,7 +100,7 @@
         "ret = 1"
       ],
       "doc": "The function has no guard against a second call; it would reset every list and context again.",
-      "src": "d3_Init.c:55"
+      "src": "d3_Init.c:376"
     },
     {
       "from": "up",
@@ -136,6 +136,6 @@
   "notes": [
     "d3_Shutdown (GOLDTL, d3_Shutdown.c:174-241) was read in full; d3_ShutdownNoop and d3_ShutdownFinalNoop do nothing.",
     "GOLD reads the flag under the name d3_GoldInitialized (d3_RenderDefaultFrame.c:13).",
-    "GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is GOLD.d3_Init.c. main_InitGraphicsAndUi calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Shutdown (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (d3_InitSceneObject twice, InitColorTable, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareRendering with the byte at 0x0063345c, which holds the result of d3d_SelectRenderDevice when a Direct3D device was chosen and 0 otherwise (GOLD.d3_Init.c:158-159, :242)."
+    "GOLD 0x0043bc20 (1564 bytes) is the GOLD engine start; its C body is d3_Init.c. main_InitGraphicsAndUi calls it at 0x00532042 with the graphics config, the game window and the instance handle and calls d3_CreateSceneCameras when it returns nonzero, as GOLDTL main_CreateGameWindowAndDevice does with d3_Init at 0x00538b5b. It sets the byte at 0x00633451 to 1, the flag that GOLD d3_Shutdown (0x0043c240, the next function) tests and clears, and returns 1. Besides the calls d3_Init also makes (d3_InitSceneObject twice, InitColorTable, texture and viewport setup) it selects the DirectDraw driver and render device, allocates d3:PolyList1 and d3:PolyList2, builds the sine table, the floor tile renderer, the shadow system and the shadow_fake object. Just before it sets d3_Initialized it calls d3_SetHardwareRendering with the byte at 0x0063345c, which holds the result of d3d_SelectRenderDevice when a Direct3D device was chosen and 0 otherwise (d3_Init.c:159-160, :243)."
   ]
 }

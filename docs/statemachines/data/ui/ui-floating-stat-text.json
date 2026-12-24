@@ -30,7 +30,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateFloatingDamagePopups.c",
+      "file": "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c",
       "function": "d2_UpdateFloatingStatTexts",
       "module": "GOLD",
       "va": "0x004cee20",
@@ -142,7 +142,7 @@
       "event": "update",
       "guard": "!onScreen",
       "doc": "Owner not on screen: the function returns at once and later slots are not updated in this call.",
-      "src": "d2_UpdateFloatingStatTexts.c:38"
+      "src": "d2_UpdateFloatingStatTexts.c:40"
     },
     {
       "from": "pending",
@@ -161,7 +161,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "The element is created at (rect left + 0x10, rect top - 0x30 + speed).",
-      "src": "d2_UpdateFloatingStatTexts.c:48"
+      "src": "d2_UpdateFloatingStatTexts.c:50"
     },
     {
       "from": "pending",
@@ -179,7 +179,7 @@
         "d2_CreateShowTxtElement",
         "d2_SetSlotVisibility"
       ],
-      "src": "d2_UpdateFloatingStatTexts.c:51",
+      "src": "d2_UpdateFloatingStatTexts.c:53",
       "doc": "Style 2: the text is a minus sign and the number between chars 0x5e and 0x5f."
     },
     {
@@ -197,7 +197,7 @@
         "d2_CreateShowTxtElement",
         "d2_SetSlotVisibility"
       ],
-      "src": "d2_UpdateFloatingStatTexts.c:54",
+      "src": "d2_UpdateFloatingStatTexts.c:56",
       "doc": "Any other style: the plain number."
     },
     {
@@ -212,7 +212,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "Owner left the screen: the element is hidden and the function returns without advancing this or any later slot.",
-      "src": "d2_UpdateFloatingStatTexts.c:40"
+      "src": "d2_UpdateFloatingStatTexts.c:42"
     },
     {
       "from": "shown",
@@ -228,7 +228,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The number has finished rising and disappears. Its speed reached 0: the element is destroyed, ticks = 0, handle = -1, owner = 0.",
-      "src": "d2_UpdateFloatingStatTexts.c:65"
+      "src": "d2_UpdateFloatingStatTexts.c:67"
     },
     {
       "from": "shown",
@@ -244,7 +244,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "The element follows the owner and the offset shrinks by 0.5.",
-      "src": "d2_UpdateFloatingStatTexts.c:59"
+      "src": "d2_UpdateFloatingStatTexts.c:61"
     },
     {
       "from": "pending",

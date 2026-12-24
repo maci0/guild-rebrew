@@ -5,11 +5,11 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. The handler counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate. The file is named he_RunDelayedEntityDemotion.c, the function he_RunMeisterpruefungFinish.",
+  "summary": "A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. The handler counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate. The file is named he_RunMeisterpruefungFinish.c, the function he_RunMeisterpruefungFinish.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDelayedEntityDemotion.c",
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungFinish.c",
       "function": "he_RunMeisterpruefungFinish",
       "module": "GOLDTL",
       "va": "0x00564fc0",
@@ -125,7 +125,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDelayedEntityDemotion.c:38",
+      "src": "he_RunMeisterpruefungFinish.c:38",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
     },
     {
@@ -137,7 +137,7 @@
         "counter--"
       ],
       "doc": "Not expired yet, or the character no longer exists. In the second case the record is never freed by this handler.",
-      "src": "he_RunDelayedEntityDemotion.c:43"
+      "src": "he_RunMeisterpruefungFinish.c:43"
     },
     {
       "from": "s0",
@@ -154,7 +154,7 @@
         "cm_RequestSetEntityLevel",
         "he_FreeAction"
       ],
-      "src": "he_RunDelayedEntityDemotion.c:52",
+      "src": "he_RunMeisterpruefungFinish.c:52",
       "doc": "The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank."
     },
     {
@@ -169,7 +169,7 @@
         "cm_RequestSetEntityLevel",
         "he_FreeAction"
       ],
-      "src": "he_RunDelayedEntityDemotion.c:54",
+      "src": "he_RunMeisterpruefungFinish.c:54",
       "doc": "The delay is over for a computer controlled character: it gets the next higher rank without a notice."
     }
   ],

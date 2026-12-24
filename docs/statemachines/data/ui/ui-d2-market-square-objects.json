@@ -136,14 +136,14 @@
       "event": "tick",
       "guard": "clicked == 0",
       "doc": "Nothing was clicked. Only the hover names are refreshed.",
-      "src": "d2_HandleMarketSquareObjects.c:37"
+      "src": "d2_HandleMarketSquareObjects.c:115"
     },
     {
       "from": "idle",
       "to": "route",
       "event": "tick",
       "doc": "The player clicked a scene object.",
-      "src": "d2_HandleMarketSquareObjects.c:40"
+      "src": "d2_HandleMarketSquareObjects.c:118"
     },
     {
       "from": "route",
@@ -153,14 +153,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for joiner and smith goods.",
-      "src": "d2_HandleMarketSquareObjects.c:41"
+      "src": "d2_HandleMarketSquareObjects.c:119"
     },
     {
       "from": "s92",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the joiner and smith stall and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
@@ -170,14 +170,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for stonemason and innkeeper goods.",
-      "src": "d2_HandleMarketSquareObjects.c:44"
+      "src": "d2_HandleMarketSquareObjects.c:122"
     },
     {
       "from": "s93",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the stonemason and innkeeper stall and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
@@ -187,14 +187,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for perfume and herbs.",
-      "src": "d2_HandleMarketSquareObjects.c:47"
+      "src": "d2_HandleMarketSquareObjects.c:125"
     },
     {
       "from": "s94",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the perfume and herb stall and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
@@ -204,14 +204,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for raw materials.",
-      "src": "d2_HandleMarketSquareObjects.c:50"
+      "src": "d2_HandleMarketSquareObjects.c:128"
     },
     {
       "from": "s95",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the raw materials stall and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
@@ -221,14 +221,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for imported goods.",
-      "src": "d2_HandleMarketSquareObjects.c:53"
+      "src": "d2_HandleMarketSquareObjects.c:131"
     },
     {
       "from": "s96",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the stall for imported goods and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
@@ -238,14 +238,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for church goods.",
-      "src": "d2_HandleMarketSquareObjects.c:56"
+      "src": "d2_HandleMarketSquareObjects.c:134"
     },
     {
       "from": "s97",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the stall for church goods and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
@@ -255,14 +255,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for occult goods.",
-      "src": "d2_HandleMarketSquareObjects.c:59"
+      "src": "d2_HandleMarketSquareObjects.c:137"
     },
     {
       "from": "s2db",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the stall for occult goods and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
@@ -272,14 +272,14 @@
         "d2_RunSchwarzesBrettDialog"
       ],
       "doc": "The notice board or its contact spot was clicked.",
-      "src": "d2_HandleMarketSquareObjects.c:65"
+      "src": "d2_HandleMarketSquareObjects.c:143"
     },
     {
       "from": "brett",
       "to": "idle",
       "event": "closed",
       "doc": "The notice board was closed.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
@@ -289,14 +289,14 @@
         "d2_ShowBardPoemDialog"
       ],
       "doc": "The player clicked the Tribuene (stage), so the bard recites a poem.",
-      "src": "d2_HandleMarketSquareObjects.c:68"
+      "src": "d2_HandleMarketSquareObjects.c:146"
     },
     {
       "from": "poem",
       "to": "idle",
       "event": "closed",
       "doc": "The bard's poem is closed and the player is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
@@ -306,20 +306,20 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "A Nuernberg contact spot with a stored entity was clicked.",
-      "src": "d2_HandleMarketSquareObjects.c:73"
+      "src": "d2_HandleMarketSquareObjects.c:151"
     },
     {
       "from": "contact",
       "to": "idle",
       "event": "closed",
       "doc": "The player closes the raw materials panel of the Nuernberg contact and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     },
     {
       "from": "route",
       "to": "idle",
       "doc": "Any other object, or a contact spot without an entity, is ignored here.",
-      "src": "d2_HandleMarketSquareObjects.c:76"
+      "src": "d2_HandleMarketSquareObjects.c:154"
     }
   ],
   "notes": [

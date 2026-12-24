@@ -33,11 +33,6 @@
     "reason": "Disposes the object's attached and first child objects, cleans its draw data, loads the named model, attaches its parts and reloads textures; returns whether the new model has a mesh."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ReplaceOwnerTexture.c",
-    "verdict": "stateless",
-    "reason": "Gold function that releases the texture held at +0x1c of an owner record, loads the named texture with the owner's style and stores it, loading its surface when found."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ResetActionTimers.c",
     "verdict": "part-of",
     "machine": "ui-floating-stat-text",
@@ -355,12 +350,6 @@
     "reason": "Stores the VFS directory node for the object base path."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetObjectColor.c",
-    "verdict": "part-of",
-    "machine": "d3-object-lighting-update",
-    "reason": "Gold tint setter: a black colour clears the relight exclusion bit 0x02 of +0x212 and relights the object, any other colour is written into every face vertex and sets that bit; both mark the object dirty."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_SetObjectColorBytes.c",
     "verdict": "stateless",
     "reason": "Callback that passes a three byte colour to d3_SetObjectColorRgb (d3_SetObjectColorRgb in Gold)."
@@ -379,11 +368,6 @@
     "file": "src/Develop/Units/d3/d3_SetObjectEulerRotation.c",
     "verdict": "stateless",
     "reason": "Packs three angles and calls d3_SetObjectRotation."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SetObjectField40.c",
-    "verdict": "stateless",
-    "reason": "Stores a value at +0x40 of the given record and returns it."
   },
   {
     "file": "src/Develop/Units/d3/d3_SetObjectGreyTint.c",
@@ -629,12 +613,6 @@
     "reason": "Returns whether a triangle's bounding box overlaps an axis aligned box."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ToggleObjectLightNodes.c",
-    "verdict": "part-of",
-    "machine": "d3-object-kind-toggle",
-    "reason": "Gold function that switches an \"r\" light object from kind 5 to 6 and stamps the current tick at +0x40, or back from 6 to 5 freeing its light nodes, and marks the subtree dirty."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_TransferObjectSceneCallback.c",
     "verdict": "stateless",
     "reason": "Scene visit callback that stores a new owner at +0x20c and frees the render list meshes of the old scene that belong to the node."
@@ -678,11 +656,6 @@
     "file": "src/Develop/Units/d3/d3_TransformPointToRef.c",
     "verdict": "stateless",
     "reason": "Transforms a point to world space and then into a reference node's frame unless the node is flagged as already in that frame."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_TransformPointToView.c",
-    "verdict": "stateless",
-    "reason": "Gold function that transforms a point to world space and then into the camera's frame."
   },
   {
     "file": "src/Develop/Units/d3/d3_TransformToObjectSpace.c",
@@ -749,12 +722,6 @@
     "reason": "Removes a layer from the Gold sky layer list and frees it; d3_CreateSkyLayer (init stores checked in native 0x0045d870) creates a layer with both alpha bytes at the start style, fade position 1.0 and rate 0, loads its texture and appends or prepends it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-surface-lock",
-    "reason": "Gold unlock of a 2D surface record: refuses when its lock flag at +0x34 is clear, otherwise unlocks the surface, clears the pixel pointer and the lock flag."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpsampleSurface16.c",
     "verdict": "stateless",
     "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so it keeps no state."
@@ -783,11 +750,6 @@
     "file": "src/Develop/Units/d3/d3_VisitSceneObjects.c",
     "verdict": "stateless",
     "reason": "Walks a scene subtree (or all top level objects) calling a callback with a context for each node whose kind matches, stopping when the callback returns 0."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_VisitSceneObjectsUntilStopped.c",
-    "verdict": "stateless",
-    "reason": "Gold twin of d3_VisitSceneObjects with the Gold link offsets, stopping when the callback returns 0."
   },
   {
     "file": "src/Develop/Units/d3/d3_WrapEulerAnglesPi.c",
@@ -904,12 +866,6 @@
     "verdict": "part-of",
     "machine": "d3-interior-supermap",
     "reason": "Fills a supermap's heights and cell surface types from a terrain, averaging or spreading samples depending on the size ratio, as the terrain branch of d3sm_Rebuild."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3sm_Create.c",
-    "verdict": "part-of",
-    "machine": "d3-interior-supermap",
-    "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Rebuild."
   },
   {
     "file": "src/Develop/Units/d3/d3sm_Destroy.c",

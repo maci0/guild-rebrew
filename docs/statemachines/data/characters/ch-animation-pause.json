@@ -67,21 +67,21 @@
       "calls": [
         "d3_DeactivateObjectAnimation"
       ],
-      "src": "ch_animation_camera.c:26",
+      "src": "ch_animation_camera.c:27",
       "doc": "A character that is busy with an animated action is frozen in place."
     },
     {
       "from": "running",
       "to": "running",
       "event": "pause",
-      "src": "ch_animation_camera.c:18",
+      "src": "ch_animation_camera.c:19",
       "doc": "The character has no action or no clip, so there is nothing to freeze."
     },
     {
       "from": "paused",
       "to": "paused",
       "event": "pause",
-      "src": "ch_animation_camera.c:30",
+      "src": "ch_animation_camera.c:31",
       "doc": "The character is already frozen."
     },
     {
@@ -92,7 +92,7 @@
       "calls": [
         "d3_SetObjectAnimationActive"
       ],
-      "src": "ch_animation_camera.c:33",
+      "src": "ch_animation_camera.c:34",
       "doc": "The frozen clip plays on from where it stopped."
     },
     {
@@ -100,18 +100,18 @@
       "to": "paused",
       "event": "resume",
       "doc": "Without an action or a clip the call returns and the flag stays set.",
-      "src": "ch_animation_camera.c:18"
+      "src": "ch_animation_camera.c:19"
     },
     {
       "from": "running",
       "to": "running",
       "event": "resume",
-      "src": "ch_animation_camera.c:38",
+      "src": "ch_animation_camera.c:39",
       "doc": "The character was not frozen, so the resume changes nothing."
     }
   ],
   "notes": [
     "ch_GetCameraView in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. It is a lookup and not part of this machine.",
-    "GOLD has the same function under the name ch_SetAnimationPaused (0x00404c20, 94 bytes, RELOC, ch_SetObjectAnimationPaused.c), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one."
+    "GOLD has the same function under the name ch_SetAnimationPaused (0x00404c20, 94 bytes, RELOC, ch_animation_camera.c), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one."
   ]
 }

@@ -273,7 +273,7 @@
         "ch_RemoveQueueEntry"
       ],
       "doc": "No grid cell under the character, wrong context index or FindPath returned -1. The optional failure callback at +0x15c runs on the FindPath failure.",
-      "src": "ch_BuildWalkPath.c:173"
+      "src": "ch_BuildWalkPath.c:167"
     },
     {
       "from": "new",
@@ -348,7 +348,7 @@
       "calls": [
         "ch_BuildWalkPath"
       ],
-      "src": "ch_BuildWalkPath.c:173",
+      "src": "ch_BuildWalkPath.c:167",
       "doc": "A new path was requested but none was found, so the walk ends."
     },
     {

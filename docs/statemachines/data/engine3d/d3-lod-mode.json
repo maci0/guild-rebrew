@@ -150,7 +150,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the low model detail option. If that is a change, the world scene reloads its models.",
-      "src": "d3_ApplyGraphicsOptions.c:75"
+      "src": "d3_ApplyGraphicsOptions.c:228"
     },
     {
       "from": "*",
@@ -166,7 +166,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the high model detail option. If that is a change, the world scene reloads its models.",
-      "src": "d3_ApplyGraphicsOptions.c:78"
+      "src": "d3_ApplyGraphicsOptions.c:231"
     },
     {
       "from": "*",
@@ -181,7 +181,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "Any other option value leaves the local default 0, which is stored like the others.",
-      "src": "d3_ApplyGraphicsOptions.c:80"
+      "src": "d3_ApplyGraphicsOptions.c:233"
     }
   ],
   "notes": [

@@ -133,7 +133,7 @@
     "reason": "Create handler of kind 0xc, called once by he_CreateEventFromRequest. Copies the created stamp to +0x52 and +0x60, due + gm_AddTime(0,1,0), clears +0xbc, +0xc0, +0xc4. action_state stays 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x1b.c",
+    "file": "src/Develop/DieGildeAddOn/game/he_StartGebVerkaufen.c",
     "verdict": "part-of",
     "machine": "action-building-offer",
     "reason": "Create handler of kind 0x1b, called once by he_CreateEventFromRequest. he_StartGebVerkaufen: due = now + gm_AddTime(random(3)+4,0,0); for a sellable building sets building flag bit 2 (field 0x5a), f_b8 = 0, notifies other players (text 0x17f4), moves the container credits to an AI owner, pending_command_id = -1; frees the record for a missing building or categories 0xb, 0xc, 0xd. action_state stays 0."
@@ -157,7 +157,7 @@
     "reason": "Create handler of kind 0x2e; its outcome is the first state of he_HandleAction0x2e (RUN:he_HandleAction0x2e)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x42EntityMsg.c",
+    "file": "src/Develop/DieGildeAddOn/game/he_StartRandomEvent.c",
     "verdict": "part-of",
     "machine": "action-0x42-random-event",
     "reason": "Create handler of kind 0x42, called once by he_CreateEventFromRequest. he_StartRandomEvent: due = now with hour word +0x56 = random(10)+10, +0x58 = random(0x3b), +0x5c = 0. action_state stays 0."
@@ -169,7 +169,7 @@
     "reason": "Create handler of kind 0x4b; its outcome is the first state of he_HandleAction0x4b (RUN:he_HandleAction0x4b)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x67.c",
+    "file": "src/Develop/DieGildeAddOn/game/he_StartPacht.c",
     "verdict": "part-of",
     "machine": "action-pacht",
     "reason": "Create handler of kind 0x67, called once by he_CreateEventFromRequest. he_StartPacht: unless flags & 4, due = now + gm_AddTime(0x18,0,0) with +0x56 = 9 and +0x58 = 0, then cm_SendSetHE(0)."
@@ -658,7 +658,7 @@
     "machine": "he-transport-stadt-stadt"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_TriggerAction0x67.c",
+    "file": "src/Develop/DieGildeAddOn/game/he_TriggerLeaseOffer.c",
     "verdict": "stateless",
     "reason": "Holds he_TriggerLeaseOffer: a one-shot spawner called from he_RunDailyActionMaintenance. It checks day >= 8, a 1 in 4 roll and that no kind 0x67 action exists, picks one of up to three city buildings and sends a create message for a kind 0x67 action. It keeps no state between calls and has no dispatch."
   },

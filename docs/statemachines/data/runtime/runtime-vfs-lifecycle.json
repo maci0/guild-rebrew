@@ -131,7 +131,7 @@
         "getcwd"
       ],
       "doc": "The open stream counter is reset, the name compare mode stored and the root folder scanned.",
-      "src": "vfs.c:3150"
+      "src": "vfs.c:3131"
     },
     {
       "from": "scanning",
@@ -141,7 +141,7 @@
         "ret = 1"
       ],
       "doc": "The data folder was found and indexed. The game can now load its files.",
-      "src": "vfs.c:3158"
+      "src": "vfs.c:3139"
     },
     {
       "from": "scanning",
@@ -150,7 +150,7 @@
         "ret = 0"
       ],
       "doc": "The data folder does not exist relative to the working directory. The caller ignores this result, and later file opens fail.",
-      "src": "vfs.c:3158"
+      "src": "vfs.c:3139"
     },
     {
       "from": "mounted",
@@ -170,7 +170,7 @@
         "m_pool_free_all"
       ],
       "doc": "Some game code forgot to close files. The count is reported, then every stream still in the pool is closed and the tree and the pools are freed.",
-      "src": "vfs.c:3189"
+      "src": "vfs.c:3170"
     },
     {
       "from": "mounted",
@@ -188,7 +188,7 @@
         "m_pool_free_all"
       ],
       "doc": "Normal unmount: the directory tree is freed, leftover streams are closed without a warning and the pools released.",
-      "src": "vfs.c:3185"
+      "src": "vfs.c:3166"
     },
     {
       "from": "unmounted",
@@ -199,7 +199,7 @@
         "closed_leftovers = open_streams"
       ],
       "doc": "Without a tree vfs_FreeDirs is skipped. Streams that do not need the tree (memory streams from vfs_OpenStream) are still reported when verbose and closed, then the stream counter and the compare mode are reset.",
-      "src": "vfs.c:3199",
+      "src": "vfs.c:3180",
       "calls": [
         "ReportClientMessage",
         "m_pool_first",

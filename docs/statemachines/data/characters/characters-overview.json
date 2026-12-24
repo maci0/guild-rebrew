@@ -43,7 +43,7 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c",
       "function": "cut_UpdateCombatEffects",
       "module": "GOLD",
       "va": "0x004cf000",

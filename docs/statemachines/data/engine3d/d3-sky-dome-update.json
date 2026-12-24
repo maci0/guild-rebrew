@@ -30,7 +30,7 @@
     },
     {
       "function": "d3_ResetSkyDomeVertices",
-      "file": "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c",
+      "file": "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c",
       "module": "GOLD",
       "va": "0x0045d680",
       "basis": "native"

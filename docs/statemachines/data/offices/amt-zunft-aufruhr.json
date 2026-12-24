@@ -119,28 +119,28 @@
         "share = 0"
       ],
       "doc": "The request is checked before any money moves.",
-      "src": "aemter.c:4492"
+      "src": "aemter.c:4485"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "request_kind != 2",
       "doc": "The request is not an unrest request.",
-      "src": "aemter.c:4492"
+      "src": "aemter.c:4485"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "!building_found",
       "doc": "The target building no longer exists.",
-      "src": "aemter.c:4496"
+      "src": "aemter.c:4489"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "!foreign_owned",
       "doc": "A guild master cannot incite his own workers, and an ownerless building has nobody to harm.",
-      "src": "aemter.c:4499"
+      "src": "aemter.c:4492"
     },
     {
       "from": "validate",
@@ -151,7 +151,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "doc": "The actor pays the bribe. The relation loss per worker is ((random + 1) * skill 4 * 15 + 5) * 2.55.",
-      "src": "aemter.c:4504"
+      "src": "aemter.c:4497"
     },
     {
       "from": "pay",
@@ -172,7 +172,7 @@
       ],
       "returns": "1",
       "doc": "Every worker's relation to the owner drops and each gets an equal share of the bribe plus 0x20. A player owner gets text 0x1663 with a jump to the building, other players get 0x1662, the acting player sees 0x1661.",
-      "src": "aemter.c:4519"
+      "src": "aemter.c:4512"
     },
     {
       "from": "pay",
@@ -189,7 +189,7 @@
       ],
       "returns": "1",
       "doc": "The building has no workers. The bribe is spent without effect, but the action point cost, the used mark and the news still happen.",
-      "src": "aemter.c:4533"
+      "src": "aemter.c:4526"
     }
   ],
   "notes": [

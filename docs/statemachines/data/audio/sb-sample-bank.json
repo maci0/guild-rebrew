@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sb_LoadSampleBankFromFile.c",
+      "file": "src/Develop/Units/Msx/sb_LoadSampleBank.c",
       "function": "sb_LoadSampleBank",
       "module": "GOLD",
       "va": "0x00426950",
@@ -157,13 +157,13 @@
       "id": "absent",
       "label": "Not loaded",
       "doc": "No record for this bank path is in the bank list. Lookups by name or path find nothing.",
-      "src": "sb_LoadSampleBank.c:26"
+      "src": "sb_LoadSampleBank.c:28"
     },
     {
       "id": "loaded",
       "label": "Loaded",
       "doc": "The bank record with all sample names, types and file offsets is in the list and counts toward MemUsed. Sound data of single samples comes and goes independently.",
-      "src": "sb_LoadSampleBank.c:55"
+      "src": "sb_LoadSampleBank.c:57"
     }
   ],
   "transitions": [
@@ -173,7 +173,7 @@
       "event": "load",
       "guard": "!driver_open",
       "doc": "Without a sound effect driver the caller gets the shared null bank and nothing is read.",
-      "src": "sb_LoadSampleBank.c:23"
+      "src": "sb_LoadSampleBank.c:25"
     },
     {
       "from": "absent",
@@ -186,7 +186,7 @@
         "m_FreeTracked"
       ],
       "doc": "The file is missing or short, or the record cannot be allocated. The caller gets 0; a missing file only formats an error text that is never shown.",
-      "src": "sb_LoadSampleBank.c:30"
+      "src": "sb_LoadSampleBank.c:32"
     },
     {
       "from": "absent",
@@ -204,7 +204,7 @@
         "sb_LoadEntry"
       ],
       "doc": "The bank is appended to the end of the list with one reference. With preload every sample's sound data is read at once.",
-      "src": "sb_LoadSampleBank.c:55"
+      "src": "sb_LoadSampleBank.c:57"
     },
     {
       "from": "loaded",
@@ -218,7 +218,7 @@
         "sb_FindBankByPath"
       ],
       "doc": "A bank whose stored path contains the requested name is already loaded; it gains a reference and the file is not read again.",
-      "src": "sb_LoadSampleBank.c:75"
+      "src": "sb_LoadSampleBank.c:77"
     },
     {
       "from": "absent",

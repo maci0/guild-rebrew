@@ -22,18 +22,6 @@
     "reason": "Forward only variant of the same search; described in the notes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/SearchGridPathBidirectionally.c",
-    "verdict": "part-of",
-    "machine": "grid-path-search",
-    "reason": "Gold twin of RunBidirectionalPathSearch (listing not compared; recorded in the notes)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/SearchGridPathForward.c",
-    "verdict": "part-of",
-    "machine": "grid-path-search",
-    "reason": "Gold twin of RunForwardPathSearch. The Gold listing matches the GoldTL body 0x00421890 (206 instructions) once addresses are masked, as the grid-path-search notes record."
-  },
-  {
     "file": "src/Develop/Units/d3/UpdateSceneLighting.c",
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
@@ -66,12 +54,6 @@
     "machine": "historical-entry-cursor"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdvancePrimaryQueryCursor.c",
-    "verdict": "part-of",
-    "machine": "historical-entry-cursor",
-    "reason": "Gold name of the same cursor function."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceRoundCounters.c",
     "verdict": "machine",
     "machine": "round-counters-advance"
@@ -81,12 +63,6 @@
     "verdict": "part-of",
     "machine": "historical-entry-cursor",
     "reason": "Same cursor code on the ruler list."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceSecondaryQueryCursor.c",
-    "verdict": "part-of",
-    "machine": "historical-entry-cursor",
-    "reason": "Gold name of the same cursor function on the second list."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c",
@@ -236,11 +212,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_FindSimilarEntities.c",
     "verdict": "stateless",
     "reason": "Random search for entities similar to a given one. Its counters are locals."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FormatEntityName.c",
-    "verdict": "lookup",
-    "reason": "Text formatter: nine format modes build title, office and name strings with genitive endings. Native GOLD 0x00514400 checked: no global writes, only text lookups and string calls."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c",

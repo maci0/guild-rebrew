@@ -8,7 +8,7 @@
   "summary": "Byte +8 of a context character counts down from 4 once per 350 game ticks while the local player is the active one. Each step except the last requests a lifespan reduction; at 1 the byte is replaced by 100, which stops the countdown.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c",
       "function": "cut_UpdateCombatEffects",
       "module": "GOLD",
       "va": "0x004cf000",

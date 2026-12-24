@@ -191,7 +191,7 @@
     "reason": "On zero health sends a kind 0x71 (death) action request and tells the player; below half health sends the person home with an 'Unfall' movement and ends its script; otherwise only posts the injury message."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RestartAction03b.c",
+    "file": "src/Develop/DieGildeAddOn/game/he_RestartMarktSupervisor.c",
     "verdict": "part-of",
     "machine": "action-markt-supervisor",
     "reason": "he_RestartMarktSupervisor frees any running action 0x3b and requests a new one for the local player at the current game time."
@@ -231,12 +231,6 @@
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Gold-only create handler: sets the action's due time at +0x52 to the current game time plus 2 hours and clears +0x70, so the due-time pass runs it later."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_ScheduleActionFromStartTime.c",
-    "verdict": "part-of",
-    "machine": "action-record-lifecycle",
-    "reason": "Gold-only create handler: sets the action's due time at +0x52 to its start time at +0x44 plus 2 hours."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_SendCmdMessage.c",
@@ -375,7 +369,7 @@
     "reason": "At the cart's current route stop, sells up to three listed wares from the cart into the market, Lager or building stock, at the season price unless the stop belongs to the cart owner, when the owner can pay."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_consolidated.c",
+    "file": "src/Develop/DieGildeAddOn/game/cut_registry.c",
     "verdict": "part-of",
     "machine": "cut-cutscene-scheduler",
     "reason": "cut_InitCutsceneRegistry clears the 96 cutscene slots to id -1 and fills the 12 entry he_EventCallbacks table (run, prompt, event, check handler and flag per cutscene type) through cut_RegisterEventCallbacks."
@@ -650,12 +644,6 @@
     "reason": "Moves the player's view into the prison room: the Diebesgilde jail object when an action 0x3d holds the local player, otherwise the town jail object 0xba."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/lc_RefreshBuildingVegetation.c",
-    "verdict": "part-of",
-    "machine": "bauplatz-vegetation-visibility",
-    "reason": "Gold variant of lc_UpdateBuildingVegetation: hides a site's vegetation when its anchor or any bk_ marker lies within 100 units of a building."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/main_ApplyAllSettings.c",
     "verdict": "stateless",
     "reason": "Calls the graphics, audio and game settings apply functions in that order."
@@ -682,12 +670,6 @@
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Destroys the game window and unregisters its window class during main_ShutdownEngine."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/main_DrainWindowMessages.c",
-    "verdict": "part-of",
-    "machine": "app-winmain-program-flow",
-    "reason": "Gold variant: dispatches all pending window messages and sets main_QuitRequested (0x6f25b4) when WM_QUIT arrives, which ends the program loop."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/main_FadeOutToBlack.c",
@@ -881,19 +863,19 @@
     "reason": "Script math command that returns sin of the argument and copies the result bits to evt_NativeMathResultBits for the script engine."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/spiel_client_004ac.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_bard_poem.c",
     "verdict": "part-of",
     "machine": "action-barde-event",
     "reason": "gm_CalcBardPoemCost prices a poem from the person's wealth relative to the richest (1600 to 16000); gm_ApplyBardPoemEffect pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBardeEvent clears, and raises one attribute or relations with persons of the matching occupation."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/spiel_client_004b.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_amount_thresholds.c",
     "verdict": "part-of",
     "machine": "mission-condition-check",
     "reason": "Three mission condition tests that compare the converted combined, primary or secondary amount of an entity table entry with the threshold at +0x14."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/spiel_client_004bc.c",
+    "file": "src/Develop/DieGildeAddOn/game/anm_ambient_animals.c",
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Per-slot update handlers for ambient cats or dogs and sheep: when the animal is idle they mostly queue a standing, barking or grazing clip, otherwise queue walk actions (kind 0x2d) to one to three nearby walkable points."
@@ -938,7 +920,7 @@
     "reason": "Sets the character node position, places it on the ground and moves its attached and low poly models along (Gold also refreshes lighting)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/client_scene_transform.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_character_lookup.c",
     "verdict": "lookup",
     "reason": "ch_FindCharacterByName and ch_FindCharacterByKey return the first of the 768 character slots whose model name (case-insensitive) or key at +0x34 matches."
   },
@@ -1013,7 +995,7 @@
     "reason": "Load block that reads the entity relation matrix and, from version 0x10036, the relation delta matrix, sized 0x100, 0x200 or 0x300 by save version."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c",
+    "file": "src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c",
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads the current and next historical office and ruler ids and the selected special office, setting all five to -1 if any read fails."
@@ -1025,7 +1007,7 @@
     "reason": "Load block that reads the chronicle active flag, reloads the history text, restores its cursor and due-entry offsets, the 16 event flags and the four history groups."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c",
+    "file": "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c",
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads the selected mission index and the 128 mission job records with their condition-satisfied flags."
@@ -1108,7 +1090,7 @@
     "reason": "Save block that writes the count and entries (ids and seven setting pairs) of the hp_ProdEntryList production settings list."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c",
+    "file": "src/Develop/DieGildeAddOn/game/ls_SaveRenderSlots.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Save block (via ls_SaveWeatherAndSlots) that writes the cannon update time, the active cannon UI state and each cannon tower record."
@@ -1176,20 +1158,10 @@
     "reason": "Gold-only: draws a subform title and one person card with a right label per item at fixed rows, then sets the scroll limit and row spacing."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetControlTextByIndex.c",
-    "verdict": "stateless",
-    "reason": "Gold-only: copies text into a control's text buffer and recomputes its width unless the control has a fixed size."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ShowTutorialOptionsDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-message-filter-dialog",
     "reason": "Gold twin of the message filter dialog: nine check boxes for message types 0x605 to 0x60d; right click or Escape closes it and writes each box through d2_ToggleMessageFilterFlag."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_GetSceneById.c",
-    "verdict": "stateless",
-    "reason": "Gold-only wrapper that returns d3_LookupSceneEntry(id)."
   },
   {
     "file": "src/Develop/Units/d3/d3_ProjectPointsToScreen.c",
@@ -1202,41 +1174,9 @@
     "reason": "Gold-only scene visitor callback: for objects of the requested scene kind it reports progress, strips a 3D/LW suffix from the model name, reloads the model and reassigns the mesh, or only counts objects in counting mode."
   },
   {
-    "file": "src/Develop/Units/d3_tools/d3_ReleaseSceneTexturesAndFree.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "Gold-only: releases a scene's resource reference and buffer, resets the colour key of the referenced texture slots whose name matches the prefix (reloading surfaces on failure), reloads the floor mipmaps of the other scene contexts and the current floor, then frees the scene."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReloadObjectModel.c",
-    "verdict": "stateless",
-    "reason": "Gold-only: disposes an object's attached and child nodes, reloads its model under a new name, reassigns the mesh and textures and updates lighting; returns 1 when a mesh name results."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SetViewportProjectionParams.c",
-    "verdict": "part-of",
-    "machine": "map-engine3d-frame",
-    "reason": "Gold-only: when any viewport or projection parameter changed it stores them, recomputes centres and inverse far plane, and on a new viewport rectangle clears the two viewport-cleared flags that d3_ClearViewport tests, then updates the frustum and invalidates the render cache."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_VisitBuildingScene651c0.c",
     "verdict": "stateless",
     "reason": "Gold-only: for entities of slot kinds 5, 6 or 7 with a scene object it visits that object's subtree with callback 0x5281c0, hiding the sibling link during the walk for unshared nodes."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_GetPoemValue51.c",
-    "verdict": "stateless",
-    "reason": "Gold-only constant getter returning 0x33."
-  },
-  {
-    "file": "src/Develop/Units/m_alloc/m_FreeTrackedGold.c",
-    "verdict": "stateless",
-    "reason": "Gold-only wrapper that forwards to m_FreeTracked."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/main_GetLanguageId.c",
-    "verdict": "stateless",
-    "reason": "Gold-only getter returning main_LanguageId."
   },
   {
     "file": "src/Develop/Units/Msx/GetSampleBankHandle.c",
@@ -1449,17 +1389,6 @@
     "reason": "Under msx_TrackLock sets the ambient wave driver's master volume and stores it in msx_AmbientVolume, which no C function reads."
   },
   {
-    "file": "src/Develop/Units/Msx/msx_SetAmbientVolumeImpl.c",
-    "verdict": "stateless",
-    "reason": "Gold twin of msx_SetAmbientVolume: under msx_TrackLock sets the ambient driver's master volume and stores it in msx_AmbientVolume."
-  },
-  {
-    "file": "src/Develop/Units/Msx/msx_SetAudioFadeDuration.c",
-    "verdict": "part-of",
-    "machine": "music-track-fade",
-    "reason": "Gold twin of msx_SetFadeDuration: stores the music track fade length in msx_TrackFadeDuration."
-  },
-  {
     "file": "src/Develop/Units/Msx/msx_SetMasterVolume.c",
     "verdict": "stateless",
     "reason": "Sets AIL digital master volume of a registered wave driver for values 0 to 0x7f, else returns -1."
@@ -1519,12 +1448,6 @@
     "verdict": "part-of",
     "machine": "sbs-preview-sample",
     "reason": "Stops the editor preview sample sbs_ActivePreviewSample through msx_StopSample when one exists."
-  },
-  {
-    "file": "src/Develop/Units/Msx/msx_StopSamplePlayback.c",
-    "verdict": "part-of",
-    "machine": "msx-sample-handle",
-    "reason": "Gold-only, despite its name resumes a registered sample handle through AIL_resume_sample (stopped to playing); -1 when uninitialised or unknown."
   },
   {
     "file": "src/Develop/Units/Msx/msx_handle_ops.c",
@@ -1607,11 +1530,6 @@
     "verdict": "part-of",
     "machine": "sb-sample-bank",
     "reason": "Loads a localized sample bank unless cutscene skip mode is active, returning 0 then."
-  },
-  {
-    "file": "src/Develop/Units/Msx/sb_LoadSampleBankFromFile.c",
-    "verdict": "machine",
-    "machine": "sb-sample-bank"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/sb_LoadSampleBankIfAllowed.c",

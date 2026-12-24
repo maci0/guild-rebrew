@@ -74,7 +74,7 @@
       "actions": [
         "count++"
       ],
-      "src": "d2_RenderAllElements.c:916",
+      "src": "d2_RenderAllElements.c:917",
       "doc": "One more frame was drawn."
     },
     {
@@ -95,7 +95,7 @@
       "actions": [
         "count++"
       ],
-      "src": "d2_RenderAllElements.c:916",
+      "src": "d2_RenderAllElements.c:917",
       "doc": "One more frame was drawn."
     },
     {

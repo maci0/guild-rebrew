@@ -145,11 +145,6 @@
     "machine": "ch-pending-position"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",
-    "verdict": "machine",
-    "machine": "ch-context-characters-update"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_UpdateFade.c",
     "verdict": "machine",
     "machine": "ch-fade-action"

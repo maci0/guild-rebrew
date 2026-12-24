@@ -209,7 +209,7 @@
       "calls": [
         "SetUnhandledExceptionFilter"
       ],
-      "src": "Error.c:696",
+      "src": "Error.c:598",
       "doc": "The game crashed. Windows hands the exception to the filter, which first removes itself so a second fault inside the dump code is not caught again."
     },
     {
@@ -219,13 +219,13 @@
       "calls": [
         "GetModuleFileNameA"
       ],
-      "src": "Error.c:699",
+      "src": "Error.c:601",
       "doc": "The path of the running executable is known, so the matching symbol file can be located next to it."
     },
     {
       "from": "filter-removed",
       "to": "late-notify",
-      "src": "Error.c:699",
+      "src": "Error.c:601",
       "doc": "The executable path is unknown. No dump is possible and the filter goes straight to the final notification."
     },
     {
@@ -235,13 +235,13 @@
       "calls": [
         "CreateFileA"
       ],
-      "src": "Error.c:729",
+      "src": "Error.c:631",
       "doc": "The symbol file next to the executable exists and opens for reading."
     },
     {
       "from": "dbg-open",
       "to": "late-notify",
-      "src": "Error.c:729",
+      "src": "Error.c:631",
       "doc": "There is no readable symbol file next to the executable, so no crash log entry is written. Whether retail installs ship the .dbg file is not shown by the code."
     },
     {
@@ -251,13 +251,13 @@
       "calls": [
         "ReadFile"
       ],
-      "src": "Error.c:732",
+      "src": "Error.c:634",
       "doc": "The size field was read, so the filter knows how much symbol data to load."
     },
     {
       "from": "dbg-size",
       "to": "close-dbg",
-      "src": "Error.c:732",
+      "src": "Error.c:634",
       "doc": "The symbol file is too short to hold a size. The dump is abandoned."
     },
     {
@@ -267,13 +267,13 @@
       "calls": [
         "VirtualAlloc"
       ],
-      "src": "Error.c:735",
+      "src": "Error.c:637",
       "doc": "Windows granted the memory for the symbol data."
     },
     {
       "from": "dbg-alloc",
       "to": "close-dbg",
-      "src": "Error.c:735",
+      "src": "Error.c:637",
       "doc": "No memory for the symbol data. The dump is abandoned."
     },
     {
@@ -283,13 +283,13 @@
       "calls": [
         "ReadFile"
       ],
-      "src": "Error.c:738",
+      "src": "Error.c:640",
       "doc": "The symbol data is complete and can be decrypted."
     },
     {
       "from": "dbg-read",
       "to": "free-blob",
-      "src": "Error.c:738",
+      "src": "Error.c:640",
       "doc": "The symbol file is shorter than its size field says. The dump is abandoned."
     },
     {
@@ -300,13 +300,13 @@
         "CreateFileA",
         "SetFilePointer"
       ],
-      "src": "Error.c:752",
+      "src": "Error.c:654",
       "doc": "The crash log is open and positioned at its end, so earlier crash entries are kept."
     },
     {
       "from": "log-open",
       "to": "free-blob",
-      "src": "Error.c:752",
+      "src": "Error.c:654",
       "doc": "The crash log cannot be opened, for example in a write protected folder. The dump is abandoned."
     },
     {
@@ -320,7 +320,7 @@
         "GetTimeFormatA",
         "WriteFile"
       ],
-      "src": "Error.c:784",
+      "src": "Error.c:686",
       "doc": "A new crash entry starts with a separator, the date and time and the kind of crash (for example ACCESS_VIOLATION with the faulting address)."
     },
     {
@@ -333,7 +333,7 @@
         "AnalyzeInstruction",
         "EmitCrashModuleLine"
       ],
-      "src": "Error.c:897",
+      "src": "Error.c:799",
       "doc": "Lists the chain of functions that led to the crash, by name, so developers can find the faulty code."
     },
     {
@@ -348,7 +348,7 @@
         "CloseHandle"
       ],
       "doc": "The callback gets the open crash log handle and may append its own text.",
-      "src": "Error.c:955"
+      "src": "Error.c:857"
     },
     {
       "from": "notify",
@@ -356,7 +356,7 @@
       "calls": [
         "CloseHandle"
       ],
-      "src": "Error.c:960",
+      "src": "Error.c:862",
       "doc": "No crash callback is registered. The crash log is closed as it is."
     },
     {
@@ -365,7 +365,7 @@
       "calls": [
         "VirtualFree"
       ],
-      "src": "Error.c:964",
+      "src": "Error.c:866",
       "doc": "Releases the symbol data memory."
     },
     {
@@ -374,7 +374,7 @@
       "calls": [
         "CloseHandle"
       ],
-      "src": "Error.c:967",
+      "src": "Error.c:869",
       "doc": "The stack walk is over, so the symbol file is closed."
     },
     {
@@ -390,7 +390,7 @@
         "UnhandledExceptionFilter"
       ],
       "doc": "No dump was produced, so the callback is told with -1.",
-      "src": "Error.c:971"
+      "src": "Error.c:873"
     },
     {
       "from": "late-notify",
@@ -401,12 +401,12 @@
       "calls": [
         "UnhandledExceptionFilter"
       ],
-      "src": "Error.c:974",
+      "src": "Error.c:876",
       "doc": "The callback was already served or does not exist. Windows' default crash handling runs and the process ends."
     }
   ],
   "notes": [
-    "SERVER and SERVERDE use CrashDumpUnhandledExceptionFilter with the same steps. Their failure branches also log \"no dbg file\", \"bad dbg file\", \"no memory\", \"bad (small) dbg file\" and \"not open crashdump\" through LogMessageInternal (Error.c:633 to Error.c:651). The client version has no such log calls.",
+    "SERVER and SERVERDE use CrashDumpUnhandledExceptionFilter with the same steps. Their failure branches also log \"no dbg file\", \"bad dbg file\", \"no memory\", \"bad (small) dbg file\" and \"not open crashdump\" through LogMessageInternal (Error.c:535 to Error.c:553). The client version has no such log calls.",
     "AnalyzeInstruction accepts these byte patterns before a return address: E8 rel32 (returns 1 and the call target), FF 14 xx, FF 15 abs32, FF with a ModRM byte below 0x40 (any reg field, so not only call /2), FF D0 to D7, FF 50 to 57 disp8 and FF 90 to 97 disp32 (returns 2). check_memory_protection accepts PAGE_EXECUTE variants, and read-only or read-write pages only when the function's own page has that protection.",
     "The exception name switch is a pure code to text mapping and is not modeled as states."
   ]

@@ -30,7 +30,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c",
+      "file": "src/Develop/DieGildeAddOn/game/ls_LoadCrimeRecords.c",
       "function": "ls_LoadCrimeRecords",
       "module": "GOLDTL",
       "va": "0x004f4c40",

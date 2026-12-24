@@ -104,7 +104,7 @@
         "d3_LoadAGF"
       ],
       "doc": "The model is loaded, appended to the model list and counted once. The extra part (variant -1) and, when (d3_LODMode & 0x7f) == 1, LOD variants 1 and 2 are loaded and counted the same way.",
-      "src": "d3_AcquireModel.c:29"
+      "src": "d3_AcquireModel.c:75"
     },
     {
       "from": "absent",
@@ -114,8 +114,8 @@
       "calls": [
         "d3_LoadCachedModel"
       ],
-      "doc": "The AGF file is missing or fails to load and 0 is returned. The extra part (variant -1) and, in LOD mode 1, LOD variants 1 and 2 are still loaded and counted (d3_AcquireModel.c:31-45).",
-      "src": "d3_AcquireModel.c:27"
+      "doc": "The AGF file is missing or fails to load and 0 is returned. The extra part (variant -1) and, in LOD mode 1, LOD variants 1 and 2 are still loaded and counted (d3_AcquireModel.c:77-91).",
+      "src": "d3_AcquireModel.c:73"
     },
     {
       "from": "cached",
@@ -123,7 +123,7 @@
       "event": "acquire",
       "guard": "cached",
       "doc": "A cache hit returns the model without raising the count.",
-      "src": "d3_AcquireModel.c:20"
+      "src": "d3_AcquireModel.c:66"
     },
     {
       "from": "cached",

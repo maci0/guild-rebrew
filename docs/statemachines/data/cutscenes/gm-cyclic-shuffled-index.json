@@ -24,7 +24,7 @@
     },
     {
       "function": "cut_InitShufflePool",
-      "file": "src/Develop/DieGildeAddOn/game/gm_InitShuffledIndexPool.c",
+      "file": "src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c",
       "module": "GOLD",
       "va": "0x004de5e0",
       "basis": "source"
@@ -94,7 +94,7 @@
       "calls": [
         "gm_GenerateShuffledIndices"
       ],
-      "src": "cut_InitShufflePool.c:11",
+      "src": "cut_InitShufflePool.c:13",
       "doc": "The first duel fills the table with a shuffle of 0..9 and resets the cursor."
     },
     {
@@ -108,7 +108,7 @@
       "calls": [
         "gm_GenerateShuffledIndices"
       ],
-      "src": "cut_InitShufflePool.c:11",
+      "src": "cut_InitShufflePool.c:13",
       "doc": "A new duel reshuffles the table and starts handing out values from the first entry."
     },
     {

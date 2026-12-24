@@ -143,7 +143,7 @@
         "d3sm_Rebuild"
       ],
       "doc": "A background scene was made live again and it is an indoor scene, so its shadow map is recomputed.",
-      "src": "d3_InitUniverse.c:32"
+      "src": "d3_InitUniverse.c:78"
     },
     {
       "from": "absent",
@@ -154,14 +154,14 @@
         "d3sm_CreateMap"
       ],
       "doc": "The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here.",
-      "src": "d3_LoadScene.c:216"
+      "src": "d3_LoadScene.c:456"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "scene-load",
       "doc": "The loaded scene has a floor and no map exists.",
-      "src": "d3_LoadScene.c:219"
+      "src": "d3_LoadScene.c:459"
     },
     {
       "from": "present",
@@ -172,7 +172,7 @@
         "d3sm_Rebuild"
       ],
       "doc": "The loaded scene has no floor; the existing map is rebuilt.",
-      "src": "d3_LoadScene.c:213"
+      "src": "d3_LoadScene.c:453"
     },
     {
       "from": "present",
@@ -182,7 +182,7 @@
         "gv_Free3Fields"
       ],
       "doc": "The loaded scene has a floor, so the map is freed.",
-      "src": "d3_LoadScene.c:220"
+      "src": "d3_LoadScene.c:460"
     },
     {
       "from": "present",
@@ -196,6 +196,6 @@
     }
   ],
   "notes": [
-    "GOLD keeps the same test in d3_InitUniverse with g_633df8 and d3sm_Rebuild (d3_RefreshSceneForFlags.c:39)."
+    "GOLD keeps the same test in d3_InitUniverse with g_633df8 and d3sm_Rebuild (d3_InitUniverse.c:40)."
   ]
 }

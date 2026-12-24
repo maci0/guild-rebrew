@@ -156,7 +156,7 @@
       "actions": [
         "start_tick = 0"
       ],
-      "src": "sb_StartVoice.c:92",
+      "src": "sb_StartVoice.c:100",
       "doc": "A new start of the voice arms the repeat logic again."
     }
   ],

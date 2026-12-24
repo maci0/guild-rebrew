@@ -1,11 +1,5 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_InitShuffledIndexPool.c",
-    "verdict": "machine",
-    "machine": "gm-cyclic-shuffled-index",
-    "reason": "Fills the shuffled index table for a pool size, stores the size and resets the draw cursor to 0."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_InitStartingBuildingsAndWorkers.c",
     "verdict": "part-of",
     "machine": "app-game-session",
@@ -115,12 +109,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_LookupMissionSpec.c",
     "verdict": "lookup",
     "reason": "Returns the 0x1c byte gm_MissionSpecs entry whose key matches, or 0."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c",
-    "verdict": "machine",
-    "machine": "gm-portrait-scratch-ring",
-    "reason": "GOLD edition of gm_SelectEntityHeadSet; for an entity with a custom portrait name it advances the 8-entry scratch cursor at 0x6f1bb0 and fills that head set entry."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_LookupSlot170ByKey.c",
@@ -542,7 +530,7 @@
     "reason": "Edition variant of gm_ReplaceActivePlayerCardSlot that reads the card game state pointer from 0xf83654."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ReplenishAiBuildingFunds.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_ReplenishPersonFunds.c",
     "verdict": "stateless",
     "reason": "gm_ReplenishPersonFunds: on rounds selected by the game year, tops kind 5, 4 and some kind 2 persons up to (difficulty*5+20)*1600 credits."
   },
@@ -787,11 +775,6 @@
     "reason": "Plunder step of a raid or combat win: takes 7 to 12 percent of the victim's money (capped) and 80 to 99 percent of each stock item for the winner, adding the loot value to the winner's table +0x1c."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UnpackEconomyStats.c",
-    "verdict": "stateless",
-    "reason": "GOLD only: copies a city statistics packet into the city stat globals, averages the population's skills and calls gm_PostPeriodicCityReport."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_UnpackGameTimestamp.c",
     "verdict": "stateless",
     "reason": "Converts a packed game time back into year minus 1400, season, day and tick fields."
@@ -844,7 +827,7 @@
     "reason": "Lists a building prototype's component object ids, all or those after a given component up to the next kind 2 or 6 entry, skipping kind 0x21 in the count."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_consolidated.c",
+    "file": "src/Develop/DieGildeAddOn/game/aip_exec_privileges.c",
     "verdict": "part-of",
     "machine": "ai-run-social-methods",
     "reason": "AI social method executors: pamphlet (message 0x35 against a person), threaten (skill 4 duel roll, message 0x2e, costs 2) and denounce (message 0x2f, costs 3)."
@@ -942,25 +925,9 @@
     "reason": "Scans the 256 building instances for a graveyard with a slot entry matching the entity's slot index and returns building and slot."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gv_FindGraveyardFieldSlot.c",
-    "verdict": "stateless",
-    "reason": "GOLD variant of the graveyard scan that matches a slot entry by the entity's slot index through gv_MatchEntityGraveyardSlot."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_FindGraveyardWorkerSlot.c",
-    "verdict": "stateless",
-    "reason": "GOLD variant of the graveyard scan that matches a slot entry by entity id."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gv_FindLowestCostSlot.c",
     "verdict": "stateless",
     "reason": "Returns the valid grave slot with the lowest condition byte below the limit, for a non-city owned graveyard with the required object."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_Free3Fields.c",
-    "verdict": "part-of",
-    "machine": "gm-cleanup-gebaeude-type",
-    "reason": "Frees a graveyard data block and its two tracked arrays at +0x24 and +0x28 when a building record is cleaned up."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_GetEntryIndexByKind.c",
@@ -1169,12 +1136,6 @@
     "verdict": "machine",
     "machine": "action-zigeuner-event-dispatch",
     "reason": "Takes 2 to 7 action points by level when the entity has them and posts the gypsy message, else falls through to the gypsy event dispatch."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_ClearActionProgress.c",
-    "verdict": "part-of",
-    "machine": "action-record-lifecycle",
-    "reason": "GOLD only: sets the action record's state field +0x70 to 0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_ClearActivePlayerActions.c",
@@ -1445,7 +1406,7 @@
     "reason": "On a chance roll picks a free affliction type for mode 0 to 2, writes its random level into the entity's +0x2c bit field through a field delta and deals scaled damage."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x02.c",
+    "file": "src/Develop/DieGildeAddOn/game/he_StartUpgradeDummy.c",
     "verdict": "part-of",
     "machine": "he-run-upgrade-dummy",
     "reason": "he_StartUpgradeDummy sets the due time to now plus the object's build hours, or one minute when every entity is controllable."

@@ -51,7 +51,7 @@
     "reason": "Maps its arguments to a result code (7 when actor kind and busy are 0, else 0) and stores nothing."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/client_state.c",
+    "file": "src/Develop/DieGildeAddOn/game/io_input_state.c",
     "verdict": "machine",
     "machine": "app-io-input-snapshot-queue",
     "reason": "Holds the mouse snapshot queue; its reset function is also a step of app-io-input-frame-poll."

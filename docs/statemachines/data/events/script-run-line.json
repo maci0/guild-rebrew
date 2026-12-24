@@ -43,14 +43,14 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_RunScriptCommandLine.c",
+      "file": "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c",
       "function": "evt_RunScriptLine",
       "module": "GOLD",
       "va": "0x00429c40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ecmd_RunScriptWithArgument.c",
+      "file": "src/Develop/DieGildeAddOn/game/ecmd_RunScriptInt.c",
       "function": "ecmd_RunScriptInt",
       "module": "GOLD",
       "va": "0x0040b680",
@@ -144,7 +144,7 @@
       "to": "ignored",
       "guard": "argc > 7",
       "doc": "Lines with eight or more tokens are dropped without a message.",
-      "src": "evt_RunScriptLine.c:89"
+      "src": "evt_RunScriptLine.c:82"
     },
     {
       "from": "split",
@@ -154,7 +154,7 @@
         "evt_CallScriptFunction"
       ],
       "doc": "Zero tokens start main without arguments; one to seven pass the converted values on.",
-      "src": "evt_RunScriptLine.c:64"
+      "src": "evt_RunScriptLine.c:57"
     },
     {
       "from": "check",

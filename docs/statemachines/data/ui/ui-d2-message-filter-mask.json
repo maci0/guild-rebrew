@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c",
+      "file": "src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c",
       "function": "d2_IsPrivilegeMessageEnabled",
       "module": "GOLD",
       "va": "0x00575900",
@@ -170,7 +170,7 @@
         "ret = (id >= 0x605 && id <= 0x60d) ? ((mask >> (id - 0x605)) & 1) : 0"
       ],
       "doc": "The bit of the id is reported. Ids outside the range report 0.",
-      "src": "d2_IsPrivilegeMessageEnabled.c:7"
+      "src": "d2_IsPrivilegeMessageEnabled.c:69"
     },
     {
       "from": "idle",

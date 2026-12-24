@@ -177,7 +177,7 @@
     "Client table addresses: GOLDTL 0x0068a9e0, GOLD 0x0060bd78, GOLDDETL 0x00635030 (cm_IsQueuedCommandComplete.c:59-61). The GOLDTL table was read from the binary; every slot resolves to a named function.",
     "The GOLD and GOLDDETL tables were also read. Every slot that resolves to a named function has the same name as GOLDTL except: GOLD 0x1f cm_ExExitToFrameLoop, GOLD 0x3a cm_ExUpgradeBuilding, GOLD 0x3e cm_ExReplaceCharacterModel, and slot 0x02, which resolves to a 'return 1' stub listed under another name in each edition. 12 GOLD slots point at functions without an inventory name.",
     "The server table in command.c matches the SERVER binary table at 0x1002c3f8 slot for slot.",
-    "command.c has one table for the servers (command.c:2060) and one for the clients (command.c:2362). Slot 0x21 is cm_ExKillSpieler in the server table and cm_ExRemoveSpieler in the client table. The Gold clients differ from T&L in slots 0x1f, 0x3a and 0x3e.",
+    "command.c has one table for the servers (command.c:2056) and one for the clients (command.c:2358). Slot 0x21 is cm_ExKillSpieler in the server table and cm_ExRemoveSpieler in the client table. The Gold clients differ from T&L in slots 0x1f, 0x3a and 0x3e.",
     "Handlers take (packet, result). The client passes the status slot of the request (or 0 when the packet carries handle -1). The server always passes 0.",
     "What follows a handler's return differs: the client ignores the return value (the handler marks the request's status slot itself), while the server relays a packet whose handler returned 0 and sends any other back to its sender as type 0x02; see cm-server-process-command-queue."
   ]

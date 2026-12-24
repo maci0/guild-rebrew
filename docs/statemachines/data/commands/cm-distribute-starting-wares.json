@@ -12,7 +12,7 @@
       "module": "GOLDTL",
       "va": "0x00511900",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c"
+      "file": "src/Develop/DieGildeAddOn/game/cm_DistributeStartingWares.c"
     }
   ],
   "variables": [

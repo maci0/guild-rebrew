@@ -155,11 +155,6 @@
     "machine": "amt-historical-ruler-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_SubmitOfficeApplication.c",
-    "verdict": "part-of",
-    "machine": "amt-office-application"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c",
     "verdict": "stateless",
     "reason": "Finds the first city office slot with a given role and sends office command mode 3 for it. Only caller is the tutorial step d2_RunTutorialOfficeStep. The command itself is modelled in amt-office-command."

@@ -16,7 +16,7 @@
     },
     {
       "function": "gm_TryRecordCrime",
-      "file": "src/Develop/DieGildeAddOn/game/gm_SubmitCrimeReport.c",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c",
       "module": "GOLD",
       "va": "0x004f2e30",
       "basis": "source"
@@ -143,7 +143,7 @@
         "gm_ResolveEntityById"
       ],
       "doc": "A deed is reported to the law.",
-      "src": "gm_TryRecordCrime.c:28"
+      "src": "gm_TryRecordCrime.c:32"
     },
     {
       "from": "recorded",
@@ -153,7 +153,7 @@
         "gm_GetLawEntry"
       ],
       "doc": "Somebody has done another deed that may be a crime, and it is judged anew.",
-      "src": "gm_TryRecordCrime.c:28"
+      "src": "gm_TryRecordCrime.c:32"
     },
     {
       "from": "dropped",
@@ -163,21 +163,21 @@
         "gm_GetLawEntry"
       ],
       "doc": "Somebody has done another deed that may be a crime. That the last one had no consequences does not matter for it.",
-      "src": "gm_TryRecordCrime.c:28"
+      "src": "gm_TryRecordCrime.c:32"
     },
     {
       "from": "law",
       "to": "dropped",
       "guard": "!law_found || cmp < 1 || cmp > 7",
       "doc": "No law covers this kind of deed.",
-      "src": "gm_TryRecordCrime.c:35"
+      "src": "gm_TryRecordCrime.c:39"
     },
     {
       "from": "law",
       "to": "dropped",
       "guard": "(cmp == 1 && value != param) || (cmp == 2 && value == param) || (cmp == 6 && value > param) || (cmp == 5 && value >= param) || (cmp == 4 && value < param) || (cmp == 3 && value <= param) || (cmp == 7 && (value == param || value == 2))",
       "doc": "The comparison of the law entry fails, so the deed is legal under the current laws.",
-      "src": "gm_TryRecordCrime.c:44"
+      "src": "gm_TryRecordCrime.c:48"
     },
     {
       "from": "law",
@@ -186,14 +186,14 @@
         "gm_CalcCrimeReportChance"
       ],
       "doc": "The deed is illegal; now it depends on whether anyone noticed.",
-      "src": "gm_TryRecordCrime.c:83"
+      "src": "gm_TryRecordCrime.c:87"
     },
     {
       "from": "notice",
       "to": "dropped",
       "guard": "unnoticed",
       "doc": "The culprit was not noticed.",
-      "src": "gm_TryRecordCrime.c:84",
+      "src": "gm_TryRecordCrime.c:88",
       "calls": [
         "gm_RandomFloat01"
       ]
@@ -203,7 +203,7 @@
       "to": "dropped",
       "guard": "has_22a && coin",
       "doc": "The Skull Candle (object 0x22a) saves the culprit half of the time; its help text says half of the crimes committed while it works are forgotten.",
-      "src": "gm_TryRecordCrime.c:88",
+      "src": "gm_TryRecordCrime.c:92",
       "calls": [
         "gm_HasActiveSpecialObject",
         "gm_RandomFloat01"
@@ -219,7 +219,7 @@
         "cm_SendAddStraftat"
       ],
       "doc": "The crime is recorded and broadcast.",
-      "src": "gm_TryRecordCrime.c:103"
+      "src": "gm_TryRecordCrime.c:104"
     }
   ],
   "notes": [

@@ -104,7 +104,7 @@
         "d2_AddRefcount"
       ],
       "doc": "The resource is resolved into the backdrop surface and its reference count is raised so it stays loaded.",
-      "src": "d2_SetBackdropResource.c:15"
+      "src": "d2_SetBackdropResource.c:34"
     },
     {
       "from": "shown",
@@ -119,7 +119,7 @@
         "d2_AddRefcount"
       ],
       "doc": "Switching pictures first releases the old one, then resolves and references the new one.",
-      "src": "d2_SetBackdropResource.c:12"
+      "src": "d2_SetBackdropResource.c:31"
     },
     {
       "from": "shown",
@@ -143,7 +143,7 @@
         "res_id = -1"
       ],
       "doc": "Clearing without a backdrop changes nothing; d2_ClearScreen does not even call the release then.",
-      "src": "d2_ClearScreen.c:15"
+      "src": "d2_ClearScreen.c:45"
     },
     {
       "from": "shown",

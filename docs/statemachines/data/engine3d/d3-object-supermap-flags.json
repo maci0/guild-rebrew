@@ -31,7 +31,7 @@
     },
     {
       "function": "d3_ClassifyBuildingSceneObject",
-      "file": "src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c",
+      "file": "src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c",
       "module": "GOLD",
       "va": "0x00511730",
       "basis": "source"
@@ -257,7 +257,7 @@
         "layer = 3"
       ],
       "doc": "Parts of a type 0x1f building go on both transient layers.",
-      "src": "d3_MarkGebaeudeGateFlagsCb.c:32"
+      "src": "d3_ClassifyBuildingSceneObject.c:33"
     },
     {
       "from": "solid",
@@ -268,7 +268,7 @@
         "layer = 1"
       ],
       "doc": "Building parts of other prototypes, and gb_ parts without a prototype whose name has no _TOR_, go on layer 1 (mask 0x8 cleared, mask 0x4 set).",
-      "src": "d3_MarkGebaeudeGateFlagsCb.c:23"
+      "src": "d3_ClassifyBuildingSceneObject.c:24"
     },
     {
       "from": "transient",
@@ -279,7 +279,7 @@
         "layer = is_wall_proto ? 3 : 1"
       ],
       "doc": "The callback overwrites an existing layer the same way: layer 3 for type 0x1f building parts, layer 1 for the rest.",
-      "src": "d3_MarkGebaeudeGateFlagsCb.c:23"
+      "src": "d3_ClassifyBuildingSceneObject.c:24"
     },
     {
       "from": "blocked",
@@ -290,7 +290,7 @@
         "layer = is_wall_proto ? 3 : 1"
       ],
       "doc": "The layer is set as for any building part; the blocked bit is kept, so the object stays in the supermap.",
-      "src": "d3_MarkGebaeudeGateFlagsCb.c:23"
+      "src": "d3_ClassifyBuildingSceneObject.c:24"
     },
     {
       "from": "transient",
@@ -325,7 +325,7 @@
     }
   ],
   "notes": [
-    "GOLD only. The comment in d3_MarkGebaeudeGateFlagsCb.c says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.",
+    "GOLD only. The comment in d3_ClassifyBuildingSceneObject.c says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.",
     "Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.",
     "Other C writers of the same byte: ch_SetBodyAttachment, he_CreateAnimatedEntityMarker, sonnenstrahlen.c and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.",
     "d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:215) grows the scene bounds only from objects with layer 0 or the blocked bit.",

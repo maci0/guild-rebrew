@@ -57,7 +57,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "Every existing HUD element is hidden, including the event bar toggle button.",
-      "src": "d2_UpdateHudVisibility.c:31"
+      "src": "d2_UpdateHudVisibility.c:118"
     },
     {
       "from": "hidden",
@@ -70,7 +70,7 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "Every existing HUD element is shown again. The event bar toggle button is not touched on show.",
-      "src": "d2_UpdateHudVisibility.c:31"
+      "src": "d2_UpdateHudVisibility.c:118"
     },
     {
       "from": "visible",
@@ -78,7 +78,7 @@
       "event": "set",
       "guard": "show",
       "doc": "The visibility is applied again to all parts.",
-      "src": "d2_UpdateHudVisibility.c:31",
+      "src": "d2_UpdateHudVisibility.c:118",
       "calls": [
         "d2_SetFormVisibility",
         "d2_SetEventLeisteVisibility",
@@ -90,7 +90,7 @@
       "to": "hidden",
       "event": "set",
       "doc": "The hidden state is applied again to all parts.",
-      "src": "d2_UpdateHudVisibility.c:31",
+      "src": "d2_UpdateHudVisibility.c:118",
       "calls": [
         "d2_SetFormVisibility",
         "d2_SetEventLeisteVisibility",
@@ -100,6 +100,6 @@
   ],
   "notes": [
     "The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title.",
-    "GOLD has the same logic in d2_SetHudVisibility (GOLD 0x00522140, RELOC, d2_SetHudVisibility.c:29): it stores show in d2_HudVisibleFlag, calls d2_SetTooltipPanelVisible where GOLDTL calls d2_SetEventLeisteVisibility, and uses d2_SetSlotVisibility for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide."
+    "GOLD has the same logic in d2_SetHudVisibility (GOLD 0x00522140, RELOC, d2_UpdateHudVisibility.c:30): it stores show in d2_HudVisibleFlag, calls d2_SetTooltipPanelVisible where GOLDTL calls d2_SetEventLeisteVisibility, and uses d2_SetSlotVisibility for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide."
   ]
 }

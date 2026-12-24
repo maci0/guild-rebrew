@@ -43,12 +43,6 @@
     "reason": "Hermite-resamples a square byte image in place, first the columns, then the rows, at the given sample spacing; pure function of its arguments. Native GOLDTL 0x00441f90 checked: no global writes, only calls to d3_EvalHermiteSpline."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c",
-    "verdict": "part-of",
-    "machine": "d3-sky-dome-update",
-    "reason": "GOLD writer of the dome invalidation (vertex count -1), the invalidate event."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ResetWorldSceneState.c",
     "verdict": "machine",
     "machine": "d3-scene-view-context"
@@ -97,11 +91,6 @@
     "file": "src/Develop/Units/d3/d3_ShutdownTextures.c",
     "verdict": "machine",
     "machine": "d3-texture-bank-reload"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SpawnModelObject.c",
-    "verdict": "machine",
-    "machine": "d3-spawn-model-object"
   },
   {
     "file": "src/Develop/Units/d3/d3_SpawnObject.c",

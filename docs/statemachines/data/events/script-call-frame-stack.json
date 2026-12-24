@@ -30,7 +30,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_BindScriptCallArguments.c",
+      "file": "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c",
       "function": "evt_EnterFunction",
       "module": "GOLD",
       "va": "0x004293b0",
@@ -118,7 +118,7 @@
         "evt_LogScriptError"
       ],
       "doc": "A call to a function that does not exist is logged as Unknown function and ignored.",
-      "src": "evt_EnterFunction.c:61"
+      "src": "evt_EnterFunction.c:63"
     },
     {
       "from": "active",
@@ -129,7 +129,7 @@
         "evt_LogScriptError"
       ],
       "doc": "A call to a function that does not exist is logged as Unknown function and ignored.",
-      "src": "evt_EnterFunction.c:61"
+      "src": "evt_EnterFunction.c:63"
     },
     {
       "from": "empty",
@@ -143,7 +143,7 @@
         "evt_AllocateLocalVariable"
       ],
       "doc": "main or exit is entered. Its parameters take the values the starter placed in the command line argument buffers (integers) and the string argument buffer (strings).",
-      "src": "evt_EnterFunction.c:97"
+      "src": "evt_EnterFunction.c:99"
     },
     {
       "from": "active",
@@ -158,7 +158,7 @@
         "evt_AllocateLocalVariable"
       ],
       "doc": "A nested call. One expression per parameter is evaluated from the script text, a new frame is opened and the values are stored into the callee's parameter variables by type: 1 integer, 2 byte, 7 float, 6 string.",
-      "src": "evt_EnterFunction.c:78"
+      "src": "evt_EnterFunction.c:80"
     },
     {
       "from": "active",
@@ -169,7 +169,7 @@
         "evt_LogScriptError"
       ],
       "doc": "All 16 frames are taken. The call is logged as Callstack overflow and not made.",
-      "src": "evt_EnterFunction.c:71"
+      "src": "evt_EnterFunction.c:73"
     },
     {
       "from": "empty",
@@ -180,7 +180,7 @@
         "evt_RequestScriptExit"
       ],
       "doc": "No room for a parameter variable. The error is logged and the script ends.",
-      "src": "evt_EnterFunction.c:111"
+      "src": "evt_EnterFunction.c:113"
     },
     {
       "from": "active",
@@ -191,7 +191,7 @@
         "evt_RequestScriptExit"
       ],
       "doc": "No room for a parameter variable. The error is logged and the script ends.",
-      "src": "evt_EnterFunction.c:111"
+      "src": "evt_EnterFunction.c:113"
     },
     {
       "from": "active",
@@ -243,7 +243,7 @@
     "evt_EnterFunction ends by setting the script position (+0x118) and the frame position to the function's start offset (+0x20 of the descriptor) and clearing the frame flags.",
     "evt_ReturnFromFunction evaluates the return expression first, then pops the frame and stores the value in evt_ReturnValue.",
     "GOLD compiles the same routine as evt_EnterFunction (0x004293b0); it differs only in calling evt_EvaluateExpression, the GOLD name of the expression evaluator.",
-    "On an allocation failure the new frame is already claimed (function pointer, +0xc28 and splice set at evt_EnterFunction.c:101-103) and the parameters allocated before stay in place; only the exit request ends the script.",
+    "On an allocation failure the new frame is already claimed (function pointer, +0xc28 and splice set at evt_EnterFunction.c:103-105) and the parameters allocated before stay in place; only the exit request ends the script.",
     "evt_PopCallFrame finds the top frame by scanning from slot 15 down for a non null function pointer."
   ]
 }

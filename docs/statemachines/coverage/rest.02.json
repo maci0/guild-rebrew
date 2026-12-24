@@ -252,22 +252,10 @@
     "reason": "Walks the 2000 action pool entries and clears the finish callback field of each active entry whose owner character belongs to the given scene."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_ClearSittingAnimation.c",
-    "verdict": "part-of",
-    "machine": "ch-character-flags",
-    "reason": "When sitting flag 0x10 of +0x8c is set, removes the sitting clip at +0x74 (loading the meshes first if needed) and clears the flag."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_CollectContextCharacters.c",
     "verdict": "part-of",
     "machine": "d3-scene-view-context",
     "reason": "Rebuilds ch_ContextCharacters for a view switch: up to 31 characters inside the given building (hiding all after the eighth) or all characters outside any building."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ch_CollectSceneContextCharacters.c",
-    "verdict": "part-of",
-    "machine": "ch-context-characters-update",
-    "reason": "Gold variant that refills ch_ContextCharacters with the small-table characters whose model belongs to the active scene, the list cut_UpdateCombatEffects walks."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ch_CopyMapBounds.c",
@@ -293,11 +281,6 @@
     "file": "src/Develop/DieGildeAddOn/game/ch_CountOccupiedQueueSlots.c",
     "verdict": "stateless",
     "reason": "Counts the occupied entries among the 2000 action pool slots."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ch_CountSceneCharacters.c",
-    "verdict": "stateless",
-    "reason": "Gold variant counting characters of one universe (stride 992 from 0xfd7ba0), optionally skipping type 1 models."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ch_CreateAction.c",
@@ -459,12 +442,6 @@
     "reason": "Same put-down action of kind 0x32 with hand selector 1 (left hand); in Gold the handler is the separate routine at 0x405fb0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_QueueObjectWalkAndFace.c",
-    "verdict": "part-of",
-    "machine": "ch-action-queue",
-    "reason": "Gold helper that queues a walk (kind 0x2d, exact target flag 0x10 and position) to an object's cell and then a turn action (kind 7) to the object's heading."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_QueuePlayAnimation.c",
     "verdict": "part-of",
     "machine": "ch-action-queue",
@@ -529,12 +506,6 @@
     "reason": "Picks a start cell 4 below to 5 above the position's cell on each axis (clamped to 2..size-2), places the marker on the walkable cell ch_FindWalkableCell finds from there (limit 600) or on the position's own cell, and returns 0 without writing anything when the active scene has no room map."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_SetAttachedObject.c",
-    "verdict": "part-of",
-    "machine": "ch-held-object-attachment",
-    "reason": "Gold variant: in the character's scene context destroys the model in attachment slot 1, 2 or 3 (left hand, right hand, head) and, for a nonzero object id, spawns the new model and binds it to that bone."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_SetBodyAttachment.c",
     "verdict": "part-of",
     "machine": "ch-held-object-attachment",
@@ -544,12 +515,6 @@
     "file": "src/Develop/DieGildeAddOn/game/ch_SetCameraView.c",
     "verdict": "stateless",
     "reason": "Moves the active camera directly to the character's camera view (position and rotation)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ch_SetObjectAnimationPaused.c",
-    "verdict": "part-of",
-    "machine": "ch-animation-pause",
-    "reason": "Gold variant: for a character with an action and a clip, deactivates the clip and sets flag 4 at +0x8c, or reactivates it and clears the flag."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ch_SetToDummy.c",
@@ -956,12 +921,6 @@
     "reason": "Gives a fighter task 8 (leave through an exit) and sends the order with cm_SendUpdateCutsceneEntitySlot."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_SetCutsceneRandSeed.c",
-    "verdict": "part-of",
-    "machine": "cut-random-seed",
-    "reason": "Variant without address that stores the given value as cut_RandomSeed and formats an unused debug string."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/cut_SetRandSeed.c",
     "verdict": "machine",
     "machine": "cut-random-seed"
@@ -1001,12 +960,6 @@
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
     "reason": "Releases a sample bank unless cut_SkipMode is set."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/cut_WaitForBlackOverlay.c",
-    "verdict": "part-of",
-    "machine": "cut-execute-cutscene",
-    "reason": "Gold variant of the fade: unless in skip mode, creates the BLACK overlay over the viewport and runs frames until it reports done bit 4."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/cut_WaitForPendingScripts.c",
@@ -1074,21 +1027,9 @@
     "reason": "Releases the three shadow render textures, zeroes the shadow texture size limits, frees the shadow cache and the interior supermap."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/dialog_5e3b.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_QuickSave.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "ls_QuickSave saves to Quicksave.SAV in single player or asks the server with system message 0xf in a network game (refused with a banner when saving is not allowed); d2_EnterMenuScreen fades to black, sets the menu frame flags and draws the menu backdrop 0x794."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ecmd_CharacterSitsDown.c",
-    "verdict": "part-of",
-    "machine": "ch-character-flags",
-    "reason": "Gold script command that reports sitting flag 0x10 of the character flag word, logging a script error for a null character."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ecmd_CharacterSitting.c",
-    "verdict": "part-of",
-    "machine": "ch-character-flags",
-    "reason": "Gold script command, same body as CharacterSitsDown: reports sitting flag 0x10 of the character flag word."
   }
 ]

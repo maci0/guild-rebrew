@@ -18,12 +18,6 @@
     "reason": "Clears the selection on drag reset."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-screen-fade-overlay",
-    "reason": "GOLD build of d2_StartScreenFade."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_DrawStatusBannerText.c",
     "verdict": "part-of",
     "machine": "ui-d2-status-banner",
@@ -181,12 +175,6 @@
     "reason": "Releases stock slots whose item left the storage (line 119). The rest of the file was not ruled on."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-message-filter-mask",
-    "reason": "GOLD reader of the same nine bits."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_TickFadeOverlays.c",
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
@@ -278,18 +266,6 @@
     "reason": "Closes all entity status popups and reopens one for each of the 32 small entities whose active byte is set. Nothing persists in this file."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_UpdateFloatingDamagePopups.c",
-    "verdict": "part-of",
-    "machine": "ui-floating-stat-text",
-    "reason": "GOLD build of d2_UpdateFloatingStatTexts; unstyled numbers get a minus sign."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_UpdateFormPageTextures.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-paged-panel",
-    "reason": "Binds a page form to the book page textures when d2_TurnBookPages turns a page."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_UpdateHoverSlotDialogs.c",
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
@@ -316,11 +292,6 @@
     "verdict": "machine",
     "machine": "ui-d2-kanone-dialog-controls",
     "reason": "Also contributes the fire gate to ui-d2-kanone-shift-ramp."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c",
-    "verdict": "machine",
-    "machine": "ui-d2-marktplatz-click-dispatch"
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_UpdateMatchAttitudeBars.c",
@@ -500,11 +471,6 @@
     "machine": "ui-d2-tutorial-progress-gauge"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_UpdateUiAndPresent.c",
-    "verdict": "stateless",
-    "reason": "GOLD helper that flushes dirty rectangles, locks the screen, draws all elements and presents. It keeps no state."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_UpdateViewportCenter.c",
     "verdict": "stateless",
     "reason": "Computes the dialog centre point from the loop flags and the viewport on every call. The result does not depend on earlier calls."
@@ -531,11 +497,6 @@
     "verdict": "machine",
     "machine": "ui-window-scroll",
     "reason": "Pending scroll distance per axis stepped per call, read from GOLDTL bytes."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_UpdateWindowSpriteBounds.c",
-    "verdict": "stateless",
-    "reason": "GOLD helper that copies a frame sprite's size and four fixed margins into a window record. No condition depends on earlier calls."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c",

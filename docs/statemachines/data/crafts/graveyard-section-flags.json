@@ -134,7 +134,7 @@
         "ret = 0"
       ],
       "doc": "The first extra section is opened. Its field must exist.",
-      "src": "friedhof_logic.c:1593"
+      "src": "friedhof_logic.c:1597"
     },
     {
       "from": "base",
@@ -147,7 +147,7 @@
         "ret = 0"
       ],
       "doc": "Opening section 2 also opens section 1. The graveyard must be at level 2 or higher.",
-      "src": "friedhof_logic.c:1582"
+      "src": "friedhof_logic.c:1586"
     },
     {
       "from": "open1",
@@ -160,7 +160,7 @@
         "ret = 0"
       ],
       "doc": "Section 2 is opened in addition to section 1.",
-      "src": "friedhof_logic.c:1582"
+      "src": "friedhof_logic.c:1586"
     },
     {
       "from": "base",
@@ -174,7 +174,7 @@
         "ret = 0"
       ],
       "doc": "Opening section 3 opens all three extra sections. The graveyard must be at level 3.",
-      "src": "friedhof_logic.c:1572"
+      "src": "friedhof_logic.c:1576"
     },
     {
       "from": "open1",
@@ -188,7 +188,7 @@
         "ret = 0"
       ],
       "doc": "Section 3 is opened and section 2 with it.",
-      "src": "friedhof_logic.c:1572"
+      "src": "friedhof_logic.c:1576"
     },
     {
       "from": "open2",
@@ -202,7 +202,7 @@
         "ret = 0"
       ],
       "doc": "The last section of the graveyard opens, so plots of every type can be used.",
-      "src": "friedhof_logic.c:1572"
+      "src": "friedhof_logic.c:1576"
     },
     {
       "from": "base",
@@ -212,37 +212,37 @@
         "ret = -7"
       ],
       "doc": "Section 1 has no field yet, so it cannot be opened.",
+      "src": "friedhof_logic.c:1595"
+    },
+    {
+      "from": "base",
+      "to": "base",
+      "event": "activate-2",
+      "actions": [
+        "ret = -7"
+      ],
+      "doc": "Section 2 has no field or the graveyard level is below 2.",
+      "src": "friedhof_logic.c:1591"
+    },
+    {
+      "from": "open1",
+      "to": "open1",
+      "event": "activate-2",
+      "actions": [
+        "ret = -7"
+      ],
+      "doc": "Section 2 has no field or the graveyard level is below 2.",
       "src": "friedhof_logic.c:1591"
     },
     {
       "from": "base",
       "to": "base",
-      "event": "activate-2",
-      "actions": [
-        "ret = -7"
-      ],
-      "doc": "Section 2 has no field or the graveyard level is below 2.",
-      "src": "friedhof_logic.c:1587"
-    },
-    {
-      "from": "open1",
-      "to": "open1",
-      "event": "activate-2",
-      "actions": [
-        "ret = -7"
-      ],
-      "doc": "Section 2 has no field or the graveyard level is below 2.",
-      "src": "friedhof_logic.c:1587"
-    },
-    {
-      "from": "base",
-      "to": "base",
       "event": "activate-3",
       "actions": [
         "ret = -7"
       ],
       "doc": "Section 3 has no field or the graveyard level is below 3.",
-      "src": "friedhof_logic.c:1577"
+      "src": "friedhof_logic.c:1581"
     },
     {
       "from": "open1",
@@ -252,7 +252,7 @@
         "ret = -7"
       ],
       "doc": "Section 3 has no field or the graveyard level is below 3.",
-      "src": "friedhof_logic.c:1577"
+      "src": "friedhof_logic.c:1581"
     },
     {
       "from": "open2",
@@ -262,13 +262,13 @@
         "ret = -7"
       ],
       "doc": "Section 3 has no field or the graveyard level is below 3.",
-      "src": "friedhof_logic.c:1577"
+      "src": "friedhof_logic.c:1581"
     }
   ],
   "notes": [
     "The handler never clears a flag. Repeated activation of an open section writes the same bytes again; those self loops are omitted.",
     "A type other than 1, 2 or 3 returns -8. The other error codes are those of graveyard-plot-lifecycle.",
-    "gv_AllocGraveyardField (friedhof_logic.c:573, GOLDTL 0x004f1d20, RELOC; SERVER EXACT) sets the section 0 byte (+0x18) to 1 and +0x19..+0x1b to 0 when the graveyard record is allocated, so section 0 is always open. gv_UpgradeField (both copies, friedhof_logic.c:849 and 996) copies the four bytes into the new record when the graveyard is enlarged.",
+    "gv_AllocGraveyardField (friedhof_logic.c:577, GOLDTL 0x004f1d20, RELOC; SERVER EXACT) sets the section 0 byte (+0x18) to 1 and +0x19..+0x1b to 0 when the graveyard record is allocated, so section 0 is always open. gv_UpgradeField (both copies, friedhof_logic.c:853 and 1000) copies the four bytes into the new record when the graveyard is enlarged.",
     "Line references point to the client copy of gv_ActivateSection (GOLDTL 0x004f2c00); the SERVER copy precedes it in the file."
   ]
 }

@@ -101,7 +101,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c",
+      "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
       "function": "d2_UpdateMarktplatzInteractions",
       "module": "GOLD",
       "va": "0x0059a950",
@@ -116,7 +116,7 @@
     },
     {
       "function": "d2_EnterMenuScreen",
-      "file": "src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c",
+      "file": "src/Develop/Units/d2.v1/d2_EnterMenuScreen.c",
       "module": "GOLD",
       "va": "0x005d70f0",
       "basis": "source"
@@ -130,7 +130,7 @@
     },
     {
       "function": "d2_InitPlayerBar",
-      "file": "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c",
+      "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",
       "module": "GOLD",
       "va": "0x00525260",
       "status": "RELOC",

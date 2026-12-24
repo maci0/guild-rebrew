@@ -16,7 +16,7 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x67.c",
+      "file": "src/Develop/DieGildeAddOn/game/he_StartPacht.c",
       "function": "he_StartPacht",
       "module": "GOLDTL",
       "va": "0x00554b20",
@@ -122,7 +122,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Due time = now + 0x18 hours, hour 9, minute 0, cm_SendSetHE(0).",
-      "src": "he_StartAction0x67.c:19"
+      "src": "he_StartPacht.c:19"
     },
     {
       "from": "s0",

@@ -5,19 +5,9 @@
     "machine": "d3-scene-context"
   },
   {
-    "file": "src/Develop/Units/d3/d3_RefreshSceneForFlags.c",
-    "verdict": "part-of",
-    "machine": "d3-universe-state-flags"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_RestoreItemStates.c",
     "verdict": "stateless",
     "reason": "GOLD helper that walks a list and writes saved item words back into their items; it keeps no state between calls and branches only on list bounds."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SetSceneVisitFlags.c",
-    "verdict": "part-of",
-    "machine": "d3-universe-state-flags"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/EvtSensenmann.c",
@@ -268,11 +258,6 @@
     "file": "src/Develop/Units/d3/d3_LoadCachedModel.c",
     "verdict": "stateless",
     "reason": "One-shot loader: resolves the model path, loads its texture set and AGF mesh, sets three callbacks and links the model into the model list. The branches only decide who frees the texture set; nothing is read back as a state."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_LoadModelTemplate.c",
-    "verdict": "stateless",
-    "reason": "GOLD counterpart of d3_LoadCachedModel for .bgf files with the same structure: load, set callbacks, link into the list. No state variable."
   },
   {
     "file": "src/Develop/Units/d3/d3_LoadSavedDisplayConfig.c",

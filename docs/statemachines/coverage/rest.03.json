@@ -15,11 +15,6 @@
     "reason": "Script command that destroys an effect emitter if its handle is still tracked by the allocator, otherwise logs a script error."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ecmd_KillSampleBank.c",
-    "verdict": "stateless",
-    "reason": "Script command that forwards the bank name to sb_ReleaseSampleBank."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ecmd_LoadScene.c",
     "verdict": "stateless",
     "reason": "Script command that loads a scene file and logs a script error when the scene is not on disk."
@@ -41,7 +36,7 @@
     "reason": "Script command that, while a camera zoom it started is still running or the script is in single step mode, parks the script on itself through +0xc60, otherwise starts a camera flight to the named object."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ecmd_object_0040e9c0.c",
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_object_transform.c",
     "verdict": "stateless",
     "reason": "Six script commands (SetAngle, MoveObject, RotateObject, the two relative variants, ReplaceObject) that write an object's rotation or hand absolute or relative targets to d3_AnimateObjectToTransform or d3_ReplaceObjectModel, logging an error for a missing object."
   },
@@ -158,12 +153,6 @@
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Load step of a slot: takes the first slot with an empty name, reads and normalizes the script text, allocates the stack, records owner and context and assigns the next script id."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/evt_LoadScriptFromVfs.c",
-    "verdict": "part-of",
-    "machine": "script-slot-lifecycle",
-    "reason": "GOLD copy of evt_LoadScript with the same body: fills the first empty slot from a VFS file and assigns the next script id."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c",
@@ -287,7 +276,7 @@
     "reason": "Sends one favor change command between the given entity and every slot that holds an office (+0x166 nonzero)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdjustSlot170Resource.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_ExecCannonFire.c",
     "verdict": "part-of",
     "machine": "d3-cannon-projectile-slots",
     "reason": "gm_ExecCannonFire takes a free ball entry of the cannon tower slot, deducts the ammunition, stores the shot data and start tick and sets the volley bit that d3_UpdateCannonProjectiles advances."
@@ -904,7 +893,7 @@
     "reason": "Writes each of laws 9 to 15 as a 0..1 ratio between its minimum and maximum; no caller in the C sources."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ComputeWerbungSteps.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c",
     "verdict": "part-of",
     "machine": "action-courtship",
     "reason": "GOLD (native 0x005c6770 read): computes the number of courtship steps, 2 to 15, from the two persons' wealth, favor, ages and privilege 16; he_RunCourtship stores it in the action at +0xb9."
@@ -987,7 +976,7 @@
     "reason": "New game setup: clears the mission jobs, creates the player character from the menu setup, his spouse and child in waited command batches, links the family, gives starting money and allocates the selected mission job."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CreditCityTreasury.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_DebitCityTreasury.c",
     "verdict": "stateless",
     "reason": "gm_DebitCityTreasury: transfers an amount out of the guild hall treasury object 0x115 to the town."
   },
@@ -1287,12 +1276,6 @@
     "reason": "Frees the historical ruler and office tables and resets their counts and the current, next and selected office ids to -1 at shutdown."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimals.c",
-    "verdict": "part-of",
-    "machine": "ambient-animal-slot",
-    "reason": "Frees the ambient animal slot table at 0x6f0738 (gm_AmbientAnimals in GOLD) and clears the pointer; the file has no address and no caller in the C sources."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_InitAmbientBirds.c",
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
@@ -1372,12 +1355,6 @@
     "verdict": "part-of",
     "machine": "he-run-transport",
     "reason": "Walks count links along the +0x3c chain of a cargo route node. The C is declared without a return value, but native GOLDTL 0x004be320 (EXACT) leaves the reached node, or 0 when the chain ends, in eax, and callers use it as the result."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetCharacterDistFromTarget.c",
-    "verdict": "part-of",
-    "machine": "ch-context-stealth-visibility",
-    "reason": "Returns the horizontal distance between a point and the scene position of the character's model."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_GetCityEconomyDelta.c",
@@ -1529,7 +1506,7 @@
     "reason": "Fills the ids and wealth of the five wealthiest live persons by insertion into a sorted top five."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetLiteracyRate.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetJusticeRating.c",
     "verdict": "stateless",
     "reason": "The file holds gm_GetJusticeRating, which sums seven weighted inverted law value ratios of laws 9 to 0xf and adds the last term once more."
   },
@@ -1601,7 +1578,7 @@
     "reason": "Maps a ware or room object of kind 2 or 6 to its icon id through a 54-entry table plus 0x60e, -1 when not listed."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetWorkforceOutput.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetTypeWageBase.c",
     "verdict": "part-of",
     "machine": "owner-building-round-pass",
     "reason": "The file holds gm_GetTypeWageBase: the prototype's wage byte for worker class a or b times 896, cut by a difficulty factor for player-owned (kind 6 or 7) buildings, used for the round wage bill."

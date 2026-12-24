@@ -16,7 +16,7 @@
     },
     {
       "function": "d3_CreateSceneModelObject",
-      "file": "src/Develop/Units/d3/d3_SpawnModelObject.c",
+      "file": "src/Develop/Units/d3/d3_CreateSceneModelObject.c",
       "module": "GOLD",
       "va": "0x00446e10",
       "basis": "source"

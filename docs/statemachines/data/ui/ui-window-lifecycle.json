@@ -31,7 +31,7 @@
     },
     {
       "function": "d2_DestroyElement",
-      "file": "src/Develop/Units/d2.v1/d2_DestroyGuiElement.c",
+      "file": "src/Develop/Units/d2.v1/d2_DestroyElement.c",
       "module": "GOLD",
       "va": "0x0046e700",
       "basis": "source"
@@ -173,7 +173,7 @@
         "d2_DestroyElement",
         "d2_DestroyWindow"
       ],
-      "doc": "The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement.c:48 calls d2_DestroyWindow; GOLD d2_DestroyGuiElement.c:76 calls d2_DestroyElementWindow).",
+      "doc": "The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement.c:200 calls d2_DestroyWindow; GOLD d2_DestroyElement.c:77 calls d2_DestroyElementWindow).",
       "src": "d2_CloseWindow.c:33"
     },
     {

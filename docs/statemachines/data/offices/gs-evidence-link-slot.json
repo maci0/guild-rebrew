@@ -58,7 +58,7 @@
     },
     {
       "function": "cm_InitCrimeRecords",
-      "file": "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c",
+      "file": "src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f6740",

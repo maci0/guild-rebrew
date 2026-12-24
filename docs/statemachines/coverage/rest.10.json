@@ -388,11 +388,6 @@
     "reason": "Switches to scene context 0, transforms the object origin to world space and switches back to the saved context."
   },
   {
-    "file": "src/Develop/Units/d3/d3_GetSceneContextIndex.c",
-    "verdict": "stateless",
-    "reason": "GOLD counterpart of d3_GetContextIndex: universe pointer to index with stride 992, -1 when outside 0 to 63."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_GetSceneEntry.c",
     "verdict": "stateless",
     "reason": "Wrapper around d3_LookupSceneEntry."
@@ -606,12 +601,6 @@
     "reason": "Visitor that sets bit 0x04 of +0x214 (refresh LOD and bounds), clears bit 0x40 of +0x216 and optionally bit 0x20."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InvalidateObjectState.c",
-    "verdict": "part-of",
-    "machine": "d3-object-lod-bounds-refresh",
-    "reason": "GOLD visitor: sets refresh bit 0x04 of +0x210, optionally clears bit 0x80 of +0x212 and clears bit 0 of +0x213."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_InvalidateSceneRenderCache.c",
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
@@ -723,17 +712,6 @@
     "reason": "Reads a scene file under the scene render lock (lighting presets, fog, objects, floor, camera, events) and then creates, rebuilds or frees d3_InteriorSupermap depending on whether the scene has a floor, before reloading texture surfaces."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadSceneStream.c",
-    "verdict": "part-of",
-    "machine": "d3-interior-supermap",
-    "reason": "GOLD body of d3_LoadScene: same scene read, then builds, creates or destroys the interior supermap at 0x633df8 depending on the floor, and reloads all textures."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_LoadStadtScene.c",
-    "verdict": "stateless",
-    "reason": "GOLD wrapper: loads the formatted city scene with d3_LoadScene and fills default light rates of kind 6 objects."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_LoadTexture.c",
     "verdict": "part-of",
     "machine": "d3-texture-bank-reload",
@@ -783,12 +761,6 @@
     "reason": "Sets or clears the uniform bit 0x40 of every block in the three subdivision maps and sets the floor dirty bit 0 of renderFlags so the geometry is rebuilt."
   },
   {
-    "file": "src/Develop/Units/d3/d3_MarkGateNodes.c",
-    "verdict": "part-of",
-    "machine": "d3-scene-view-context",
-    "reason": "GOLD twin of d3_InitGateNodeFlags: a \"gate\" node becomes pickable (pick_mask 1, bit 0 of +0x211 cleared), all others get pick_mask 0."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_MarkSceneObjectForQuadtree.c",
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
@@ -835,11 +807,6 @@
     "file": "src/Develop/Units/d3/d3_NormalizeVector.c",
     "verdict": "stateless",
     "reason": "Normalizes a 3D vector (zero for zero length); d3_ExtractBoxCenterAndAngles in the same file derives the center and Euler angles of a box from its eight corners."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ObjectNoopStub.c",
-    "verdict": "stateless",
-    "reason": "Empty function, EXACT at GOLDTL 0x00415300."
   },
   {
     "file": "src/Develop/Units/d3/d3_PackTextureFlags.c",
@@ -1060,12 +1027,6 @@
     "reason": "Precaches each texture of an object's material table once per pass: only when the visited bit (0x40 at +0x54, GOLD 0x80 at +0x68) is clear, then sets it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_PrecacheSceneTextures.c",
-    "verdict": "part-of",
-    "machine": "d3-resource-visit-marks",
-    "reason": "GOLD precache pass: clears bit 0x80 of every texture slot, opens a device scene, precaches object textures, optionally builds the floor tile textures, and closes the scene."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_PresentFrame.c",
     "verdict": "stateless",
     "reason": "Calls the device Present method."
@@ -1116,12 +1077,6 @@
     "file": "src/Develop/Units/d3/d3_ReadAnimFramePose.c",
     "verdict": "stateless",
     "reason": "Copies the position and rotation of one animation frame record."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReadBgiChunk.c",
-    "verdict": "part-of",
-    "machine": "d3-binary-chunk-dispatch",
-    "reason": "GOLD: reads the BGI stream header and, on token 0x2e, dispatches the chunks with the seven-entry table at 0x5fc890."
   },
   {
     "file": "src/Develop/Units/d3/d3_ReadBgiHeaderValue.c",
@@ -1188,12 +1143,6 @@
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch",
     "reason": "Material chunk handler that reads the bump map name without extension to +0x40 of the current material."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c",
-    "verdict": "part-of",
-    "machine": "d3sm-mesh-draw-gate",
-    "reason": "GOLD twin of d3_ClassifyBuildingSceneObject: for gb_ scene objects sets bit 2 of +0x212, or bits 2 and 3 for gates (_TOR_ name or category 0x1f), the pass exclusion bits the supermap projection tests."
   },
   {
     "file": "src/Develop/Units/d3/d3_ReadMatEnvMap.c",
@@ -1336,11 +1285,6 @@
     "reason": "GOLD move callback: frees the object's light nodes, stores the target universe at +0x208 and destroys the effects attached to the object."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RefreshObjectMeshIfPresent.c",
-    "verdict": "stateless",
-    "reason": "GOLD wrapper that releases the stock model when the object has LOD meshes (+0x1dc > 0)."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_RegisterFackelSlot.c",
     "verdict": "stateless",
     "reason": "Visit callback that appends ub_FACKEL_ node names to a 32-entry global list; no reader of the list exists in the source."
@@ -1352,12 +1296,6 @@
     "reason": "GOLD: makes the first camera object the active camera and appends every non-root object to the root list with bits 0 and 1 of +0x210 set, then stores the active universe."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RegisterSceneObjectTl.c",
-    "verdict": "part-of",
-    "machine": "d3-object-teardown",
-    "reason": "TL variant at +0x214/+0x20c of the scene object registration that links the object and sets its linked bits."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_RelabelMatchingCells.c",
     "verdict": "stateless",
     "reason": "Supermap rebuild pass that relabels inner grid cells from one value to another when all four neighbours already hold either value."
@@ -1367,12 +1305,6 @@
     "verdict": "part-of",
     "machine": "d3-texture-bank-reload",
     "reason": "Releases every texture reference, frees the texture bank, resets the texture counters and on GOLD also frees the hicolor palette pool and shuts down the surface cache."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReleaseAndDetachSceneSlot.c",
-    "verdict": "part-of",
-    "machine": "action-event-gfx-marker",
-    "reason": "Frees every event marker slot keyed to the id, then removes the id subtree from the cell tree when that tree exists."
   },
   {
     "file": "src/Develop/Units/d3/d3_ReleaseAnim.c",
@@ -1437,12 +1369,6 @@
     "verdict": "part-of",
     "machine": "d3-gold-surface-cache",
     "reason": "GOLD: hands a released * render texture to the surface cache when caching is on, else releases both texture interfaces, then frees the pixel data."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ReleaseSceneResourceRef.c",
-    "verdict": "part-of",
-    "machine": "d3-texture-bank-reload",
-    "reason": "GOLD: drops one reference of a texture slot (and of its animation frames), and at zero promotes an alias to owner or releases the surface data."
   },
   {
     "file": "src/Develop/Units/d3/d3_ReleaseSceneSlotById.c",

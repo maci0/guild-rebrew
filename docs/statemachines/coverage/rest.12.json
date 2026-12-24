@@ -112,12 +112,6 @@
     "reason": "Visitor that appends an object with draw data, an enabled mesh and flag bit 1 at +0x217 to the object list of the quad tree cell being built."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectQuadtreeNode.c",
-    "verdict": "part-of",
-    "machine": "d3-frustum-cell-visibility",
-    "reason": "GOLD twin of the quad tree object collector, testing the mesh field at +0x104 and bit 4 of +0x213 before linking the object into the cell."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_CreateFloor.c",
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
@@ -601,7 +595,7 @@
     "reason": "Writes the alchemy draw slot cursors, steps, RNG seed and the three draw slots."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c",
+    "file": "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the 32 preset character slots (id and state byte) for the save, reached through ls_SaveAvatarStatesThunk."
@@ -625,7 +619,7 @@
     "reason": "Writes the city history samples, population, slope, statistics buffer, disaster state and the 8x8 crime grid."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c",
+    "file": "src/Develop/DieGildeAddOn/game/ls_SaveCrimeRecords.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the crime table version 0x1d, the 29 crime counters, the last crime id, live crime records and live evidence links."
@@ -643,7 +637,7 @@
     "reason": "Writes the 16 dynamic entity save entries, including the extra fields of save version 0x10014 and newer."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c",
+    "file": "src/Develop/DieGildeAddOn/game/ls_SaveHighOfficeTargets.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the current and next historical office and ruler ids and the selected special office."
@@ -661,7 +655,7 @@
     "reason": "Writes the season table rows and the market part of every town record."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c",
+    "file": "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the selected mission index and all 128 mission job records."
@@ -735,11 +729,6 @@
     "file": "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c",
     "verdict": "lookup",
     "reason": "Maps a city key to its _STADTAUSWAHL_<key>_INFO+0 text, or to the key itself when that label is missing."
-  },
-  {
-    "file": "src/Develop/Units/vfs/txt_GetPackedStringEntry.c",
-    "verdict": "lookup",
-    "reason": "Returns the index-th string of a packed string list, with fallbacks to the first entry (mode 4) or to entry 4 or 6 (mode 8)."
   },
   {
     "file": "src/Develop/Units/vfs/txt_ParseRandomText.c",

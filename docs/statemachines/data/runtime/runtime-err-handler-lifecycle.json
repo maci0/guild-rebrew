@@ -117,7 +117,7 @@
         "CrashDumpClientUnhandledExceptionFilter"
       ],
       "doc": "The crash filter installed at client start takes over instead of the plain Windows crash handling.",
-      "src": "Error.c:1240"
+      "src": "Error.c:1142"
     },
     {
       "from": "stopped",
@@ -137,7 +137,7 @@
         "DispatchLogOutput"
       ],
       "doc": "From now on errors are logged and a crash leaves a report. Stores both callbacks, the owner window and the flags, installs CrashDumpClientUnhandledExceptionFilter, derives the log directory from the module path and sends the banner line to every log level.",
-      "src": "Error.c:1235"
+      "src": "Error.c:1137"
     },
     {
       "from": "started",
@@ -150,7 +150,7 @@
         "console = (flags_arg & 8) != 0"
       ],
       "doc": "The function has no started check. A second call overwrites the stored values.",
-      "src": "Error.c:1235"
+      "src": "Error.c:1137"
     },
     {
       "from": "started",
@@ -165,7 +165,7 @@
         "FreeConsole"
       ],
       "doc": "The program ends and errors are no longer logged. Writes \"Error-Handler closed.\" to all 12 log levels, frees the console if flag 8 was set, then clears the panic callback, the owner window and the flags.",
-      "src": "Error.c:1308"
+      "src": "Error.c:1210"
     },
     {
       "from": "stopped",
@@ -176,12 +176,12 @@
         "console = 0"
       ],
       "doc": "No started check. The closing line is dispatched with whatever flags are stored.",
-      "src": "Error.c:1308"
+      "src": "Error.c:1210"
     }
   ],
   "notes": [
     "Log file table (client, 32 bytes per name, indexed by level bit): 1 _error.log, 2 _ai.log, 4 _sim.log, 8 _dbg.log, 0x10 _script.log, 0x20 _cutscene.log, 0x40 _meister.log, 0x80 _d3.log, 0x100 _stats.log, 0x200 _msx.log, 0x400 ___tracker.log, 0x800 _meister2.log (Error.c:84, Error.c:99).",
-    "SERVER and SERVERDE: three levels 1, 2, 8 with files __server.log, gilde_server.log, __dbg.log, and the functions are named InitializeLogAndErrorHandler and ShutdownLogAndErrorHandler (Error.c:1171, Error.c:1285).",
+    "SERVER and SERVERDE: three levels 1, 2, 8 with files __server.log, gilde_server.log, __dbg.log, and the functions are named InitializeLogAndErrorHandler and ShutdownLogAndErrorHandler (Error.c:1073, Error.c:1187).",
     "With the client value 0x10 no report produces output: bits 1, 2, 4 and 8 are clear. Only the crash dump frame option is on.",
     "The crash callback pointer is not cleared by the shutdown function."
   ]

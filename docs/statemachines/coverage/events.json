@@ -1,6 +1,6 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c",
     "verdict": "part-of",
     "machine": "history-command-dispatch"
   },
@@ -15,17 +15,7 @@
     "machine": "script-slot-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ecmd_ExitScript.c",
-    "verdict": "part-of",
-    "machine": "script-slot-lifecycle"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ecmd_RunScriptInt.c",
-    "verdict": "part-of",
-    "machine": "script-run-line"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ecmd_RunScriptWithArgument.c",
     "verdict": "part-of",
     "machine": "script-run-line"
   },
@@ -38,11 +28,6 @@
     "file": "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c",
     "verdict": "machine",
     "machine": "script-slot-lifecycle"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/evt_BindScriptCallArguments.c",
-    "verdict": "part-of",
-    "machine": "script-call-frame-stack"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c",
@@ -67,11 +52,6 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c",
     "verdict": "machine",
-    "machine": "script-expression-eval"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c",
-    "verdict": "part-of",
     "machine": "script-expression-eval"
   },
   {
@@ -134,11 +114,6 @@
     "file": "src/Develop/DieGildeAddOn/game/evt_RunScript.c",
     "verdict": "machine",
     "machine": "script-slot-lifecycle"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/evt_RunScriptCommandLine.c",
-    "verdict": "part-of",
-    "machine": "script-run-line"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c",

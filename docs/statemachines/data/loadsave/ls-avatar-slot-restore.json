@@ -9,7 +9,7 @@
   "stateVar": "gm_PresetCharacterSlots[n].state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c",
+      "file": "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c",
       "function": "ls_LoadAvatarStates",
       "module": "GOLDTL",
       "va": "0x004ef0d0",

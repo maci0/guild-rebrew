@@ -185,7 +185,7 @@
         "ret = 0xffff"
       ],
       "doc": "A seventeenth human dynasty cannot be registered. The caller gets 0xffff although the slot stays filled, a leak in the original code.",
-      "src": "spiel.c:6218"
+      "src": "spiel.c:6210"
     },
     {
       "from": "allocating",
@@ -194,7 +194,7 @@
         "ret = 1"
       ],
       "doc": "The person is complete and the caller gets the slot index.",
-      "src": "spiel.c:6466"
+      "src": "spiel.c:6458"
     },
     {
       "from": "alive",

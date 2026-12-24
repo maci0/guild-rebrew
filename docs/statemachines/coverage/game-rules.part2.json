@@ -437,12 +437,6 @@
     "reason": "Advances the ring that the machine seeds and returns the current candidate."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_SubmitCrimeReport.c",
-    "verdict": "part-of",
-    "machine": "crime-report-attempt",
-    "reason": "Gold edition body of the same function."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c",
     "verdict": "machine",
     "machine": "timed-object-expiry"
@@ -463,7 +457,7 @@
     "machine": "entity-kind-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllBuildingLevels.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllTitles.c",
     "verdict": "part-of",
     "machine": "title-rank-advance",
     "reason": "Holds gm_UpdateAllTitles, the loop that calls gm_AdvanceTitle for every character."

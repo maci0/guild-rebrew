@@ -159,7 +159,7 @@
         "skip = 0"
       ],
       "doc": "Reset before the loop that calls ai_EvaluateMeister for every used entity slot. Both run only while ai_TickEnabled is nonzero; otherwise the count keeps its value.",
-      "src": "cm_ExAdvanceGameTick.c:42"
+      "src": "cm_ExAdvanceGameTick.c:39"
     },
     {
       "from": "zero",

@@ -279,14 +279,14 @@
         "dispatch_ran = 0",
         "trade_ran = 0"
       ],
-      "src": "ai_EvaluateMeister.c:76",
+      "src": "ai_EvaluateMeister.c:75",
       "doc": "The master starts to plan the work of his building. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set."
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "evaluate",
-      "src": "ai_EvaluateMeister.c:83",
+      "src": "ai_EvaluateMeister.c:82",
       "doc": "The Meister is not evaluated this tick: too early in the day, not allowed, or not AI controlled."
     },
     {
@@ -296,7 +296,7 @@
       "calls": [
         "ai_PlanMasterProduction"
       ],
-      "src": "ai_EvaluateMeister.c:116",
+      "src": "ai_EvaluateMeister.c:115",
       "doc": "A graveyard (category 0x1d, among building type categories 1 and 4) is planned by ai_PlanMasterProduction."
     },
     {
@@ -306,7 +306,7 @@
       "calls": [
         "ai_RunResourceMaster"
       ],
-      "src": "ai_EvaluateMeister.c:126",
+      "src": "ai_EvaluateMeister.c:125",
       "doc": "A raw material building (type category 2) is planned by ai_RunResourceMaster."
     },
     {
@@ -318,7 +318,7 @@
         "ai_CalcMeisterDiebe",
         "ai_CalcMeisterRaeuber"
       ],
-      "src": "ai_EvaluateMeister.c:131",
+      "src": "ai_EvaluateMeister.c:130",
       "doc": "Guard house (category 0x13), thieves (4) and robbers (0x10) run their own ai_CalcMeister function, which calls ai_CollectGoodsResources before trading."
     },
     {
@@ -328,7 +328,7 @@
       "calls": [
         "ai_StartMeisterProduction"
       ],
-      "src": "ai_EvaluateMeister.c:113",
+      "src": "ai_EvaluateMeister.c:112",
       "doc": "The building is a workshop (type category 1 or 4) of category 0xe, 8 or 0x20."
     },
     {
@@ -338,7 +338,7 @@
       "calls": [
         "ai_RunWorkshopMaster"
       ],
-      "src": "ai_EvaluateMeister.c:119",
+      "src": "ai_EvaluateMeister.c:118",
       "doc": "The building is a workshop of category 0x1f."
     },
     {
@@ -348,7 +348,7 @@
       "calls": [
         "ai_UpdateMeisterBuilding"
       ],
-      "src": "ai_EvaluateMeister.c:122",
+      "src": "ai_EvaluateMeister.c:121",
       "doc": "Any other workshop of type category 1 or 4."
     },
     {
@@ -358,28 +358,28 @@
         "ai_CalcMeisterBank",
         "ai_CalcMeisterLager"
       ],
-      "src": "ai_EvaluateMeister.c:139",
+      "src": "ai_EvaluateMeister.c:138",
       "doc": "Banks (category 5) and warehouses (9) have their own master routines and do not produce; other buildings have none."
     },
     {
       "from": "workshop",
       "to": "idle",
       "event": "step",
-      "src": "ai_EvaluateMeister.c:122",
+      "src": "ai_EvaluateMeister.c:121",
       "doc": "The workshop's pass is complete."
     },
     {
       "from": "workshop-special",
       "to": "idle",
       "event": "step",
-      "src": "ai_EvaluateMeister.c:113",
+      "src": "ai_EvaluateMeister.c:112",
       "doc": "The workshop's pass is complete."
     },
     {
       "from": "workshop-1f",
       "to": "idle",
       "event": "step",
-      "src": "ai_EvaluateMeister.c:119",
+      "src": "ai_EvaluateMeister.c:118",
       "doc": "The building's pass is complete."
     },
     {

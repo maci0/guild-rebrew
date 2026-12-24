@@ -164,7 +164,7 @@
         "ret = 1"
       ],
       "doc": "The device object is unlocked and the pixel pointer and sizes are cleared.",
-      "src": "d2_UnlockSurface.c:44"
+      "src": "d2_UnlockSurface.c:62"
     },
     {
       "from": "unlocked",
@@ -174,7 +174,7 @@
         "ret = 0"
       ],
       "doc": "Nothing is locked, so there is nothing to release.",
-      "src": "d2_UnlockSurface.c:30"
+      "src": "d2_UnlockSurface.c:48"
     }
   ],
   "notes": [

@@ -147,9 +147,10 @@ void d3_RasterizeHeightTriangle(
 		count = colors[2] - t1;
 		d3_FloatToInt(&d3_RasterSpanZStep, (flip * dy1 - count * dy2) * (65536.0f / det));
 	}
-	/* Inferred check of the bottom vertex index: native shows one copy of this block
-	 * and no test. The equal arms give size, i and lower2 their native registers; in
-	 * T&L the test has to read i twice. */
+	/* Invented condition, not evidence: native shows one copy of this block and no
+	 * test, and i is always 0 to 2 here. The equal arms only give size, i and lower2
+	 * the reference counts that the native registers show; in T&L the test has to read
+	 * i twice. The original cause is open. */
 	if (i < 0 || i > 2) { /* NOLINT(bugprone-branch-clone) */
 		if (d3_RasterVertexY[i] - d3_RasterVertexY[upper1] <= 0) {
 			return;

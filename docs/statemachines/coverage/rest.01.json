@@ -59,7 +59,7 @@
     "reason": "Finds the transport action (kind 0x0f) of the given entity, sets its due time +0x52 to gm_GameTime and sends it with cm_SendSetHE so it runs on the next tick."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_CountOccupiedBuildingStats.c",
     "verdict": "stateless",
     "reason": "Counts the 0x44-byte stat entries of a building whose first int is not -1."
   },
@@ -70,7 +70,7 @@
     "reason": "Client handler that allocates a Gebaeude for the resolved owner, copies flags and init block, and stores its id in cm_LastBuildingId for later -3 references."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_CrimeGridCellToWorld.c",
     "verdict": "stateless",
     "reason": "Picks a random point inside grid cell (x, y) of the path grid, one eighth of the grid size wide, and converts it to world coordinates."
   },
@@ -362,12 +362,12 @@
     "reason": "Client handler of 0x2e that queues action 0x2d with three packet arguments on the character."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_GetBuildingSlotCount.c",
     "verdict": "lookup",
     "reason": "Returns a building's slot count from its prototype level (8, 12 or 16 base) raised by the upgrade bytes +0x19..+0x1b."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_HasStraftatEntry.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_HasStraftatEntry.c",
     "verdict": "part-of",
     "machine": "gs-evidence-link-slot",
     "reason": "Returns 1 when one of the evidence link slots holds the given owner and key."
@@ -685,12 +685,6 @@
     "reason": "Queues command 0x0c with parents, look, face, seed, hair, body and names for a player's own character."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendAllocCutscene.c",
-    "verdict": "part-of",
-    "machine": "cm-raw-payload-staging",
-    "reason": "Stages the 0x114-byte cutscene record as raw payload and queues command 0x27 that carries it."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c",
     "verdict": "part-of",
     "machine": "cm-command-dispatch-60-69",
@@ -841,19 +835,19 @@
     "reason": "Queues command 0x38 with building, new owner and previous owner."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_SendSlotAddNCta.c",
     "verdict": "part-of",
     "machine": "cm-command-dispatch-60-69",
     "reason": "Sends code 'nCTa' with the building id through cm_RequestSlot170Command to reserve a cannon tower slot."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendSlotReleaseById.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_SendSlotReleaseById.c",
     "verdict": "part-of",
     "machine": "cm-command-dispatch-60-69",
     "reason": "Sends code 'nCTd' with a given id through cm_RequestSlot170Command to free a cannon tower slot."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendSlotRemoveNCtd.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_SendSlotRemoveNCtd.c",
     "verdict": "part-of",
     "machine": "cm-command-dispatch-60-69",
     "reason": "Sends code 'nCTd' with the record's id at +1 through cm_RequestSlot170Command to free a cannon tower slot."
@@ -913,7 +907,7 @@
     "reason": "Client handler of 0x32 that places the named character at the packet position with ch_SetPosition."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c",
+    "file": "src/Develop/DieGildeAddOn/game/cm_SubtractCrimeGrid.c",
     "verdict": "part-of",
     "machine": "cm-straftat-record-state",
     "reason": "Called when a crime record is removed: subtracts the law entry amount from the supply of the crime grid cell at the location and from the demand of the 3x3 neighbourhood."

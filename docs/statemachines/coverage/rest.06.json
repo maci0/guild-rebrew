@@ -275,11 +275,6 @@
     "reason": "Vote tally callback: adds one seat marker image 0x4df to the current window 10 pixels above the previous one and counts it in ctx+0x2c."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_AddDialogChoiceButton.c",
-    "verdict": "stateless",
-    "reason": "GOLD builder that adds a 300-pixel wide text button on row a of a dialog window and sets its +0x5c display flag."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_AddDirtyRect.c",
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
@@ -341,11 +336,6 @@
     "reason": "Builds a price tile from a frame, the good's icon and a label and writes the good's season price as currency text under it."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_AddTrainingDialogRow.c",
-    "verdict": "stateless",
-    "reason": "Adds one training dialog row: frame image, item icon with two display fields set, and a child text window, returning the frame id."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_AddWindowBitmapElement.c",
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
@@ -387,12 +377,6 @@
     "reason": "GOLD: creates a raw element at a window-relative position and links it as a child of the window."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_AddWindowSlider.c",
-    "verdict": "part-of",
-    "machine": "ui-window-lifecycle",
-    "reason": "GOLD: creates a value gauge inside an active window, offset by its scroll, and links it as a child; -1 when the id is out of range, inactive or full."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_AddWindowText.c",
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
@@ -409,12 +393,6 @@
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
     "reason": "Creates a value gauge inside an active window, offset by its scroll, and links it as a child; -1 when the id is out of range, inactive or full."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-animation-slot",
-    "reason": "GOLD (native checked at 0x0047cd10): claims the first of 16 free 0x11-byte animation slots at 0xf8a520, stores the sequence and position, resets the frame and sets looping on flag 1."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_AllocAnimationSlot.c",
@@ -473,12 +451,6 @@
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
     "reason": "GOLD twin of d2_AddWindowText: allocates a text label control inside an active window and records it as a child; -1 when inactive or full."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ApplyElementEnabled.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-render-element-kinds",
-    "reason": "GOLD: writes control +0x38 = (flag == 0) on a control and, for a window, on all its children and its three scroll controls; +0x38 is the GOLD slot that d2_AddWindowChild copies from the window like the TL hidden flag +0x48 the renderer skips on."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_BindQuadVertexBuffer.c",
@@ -587,11 +559,6 @@
     "reason": "Normalises the cannon angle at a[4] between two configured limits to a 0..1 fraction."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CalcTextWidth.c",
-    "verdict": "stateless",
-    "reason": "GOLD: sums glyph advances and kerning of a string in a font, skipping '~', plus the default spacing."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
@@ -611,11 +578,6 @@
     "file": "src/Develop/Units/d2.v1/d2_CenterElement.c",
     "verdict": "stateless",
     "reason": "Centres a control horizontally in its parent window or the viewport when its centre flag (+0x6c, GOLD +0x5c) is set."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_CenterTopLevelWindows.c",
-    "verdict": "stateless",
-    "reason": "GOLD: moves every top-level window of a form to the screen centre."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CenterWindowAxes.c",
@@ -811,38 +773,6 @@
     "reason": "Closes the window and destroys the frame of each of the six combat unit cards that is open, marking it -1."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ClearDrawnShapeSize.c",
-    "verdict": "stateless",
-    "reason": "Zeroes the last drawn shape width and height at 0x7725f0, scratch output of the blitters that nothing tests."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ClearDrawnSpriteSize.c",
-    "verdict": "stateless",
-    "reason": "Identical twin of d2_ClearDrawnShapeSize: zeroes the last drawn size at 0x7725f0."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ClearFlag0x6f2660.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-tutorial-lesson",
-    "reason": "Clears d2_TutorialPaused, one of the conditions that hold the tutorial step machine."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ClearHudWinSlots.c",
-    "verdict": "part-of",
-    "machine": "ui-window-lifecycle",
-    "reason": "Closes each open window of the 32 HUD window ids at 0x935d20 and marks the slot -1; no recovered C caller."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/d2_ClearInteractionScratchTable.c",
-    "verdict": "stateless",
-    "reason": "GOLD only: zeroes the 0x4000-byte table at 0x6f5f60, called once from main_OpenEngine (GOLD 0x005322cd). A scan of every GOLD function for addresses 0x6f5f60 to 0x6f9f5c finds only this memset, so nothing reads the table."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ClearLastSpriteSize.c",
-    "verdict": "stateless",
-    "reason": "Zeroes the last drawn sprite width and height shorts at 0x7725f0, the same output cells as d2_ClearDrawnShapeSize."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ClearOverlaySprites.c",
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
@@ -865,12 +795,6 @@
     "verdict": "part-of",
     "machine": "ui-radio-group-update",
     "reason": "Zeroes the 0x8c-byte radio group record i, removing its ids and selection."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ClearRouteMarkerSlot.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-routing-settings-dialog",
-    "reason": "Destroys the element of one route marker slot and resets its id to -1 and its flag to 0."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ClearRoutePointSlot.c",
@@ -1059,12 +983,6 @@
     "reason": "Allocates a bitmap element at a screen position and creates and fills its own 16-bit surface from the given pixels."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateBitmapElementGold.c",
-    "verdict": "part-of",
-    "machine": "ui-element-lifecycle",
-    "reason": "DirectDraw clients: allocates a bitmap element at a screen position and copies the given 16-bit pixels to its own memory block."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_CreateCannonControls.c",
     "verdict": "part-of",
     "machine": "ui-d2-kanone-ui",
@@ -1081,12 +999,6 @@
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
     "reason": "Thin wrapper that forwards to d2_CreateElementCore to allocate an image element."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_CreateElementAt.c",
-    "verdict": "part-of",
-    "machine": "ui-element-lifecycle",
-    "reason": "Thin wrapper that forwards to d2_CreateGuiElement to allocate an image element at a position."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CreateEventBar.c",
@@ -1227,12 +1139,6 @@
     "reason": "GOLD: restores a saved global, frees the panel's window and destroys each of its 0x300 element ids; no recovered C caller."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DestroyDependencyDiagram.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-dependency-diagram-open",
-    "reason": "Frees the window of the dependency diagram form."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_DestroyElementWindow.c",
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
@@ -1278,11 +1184,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-scroll-perga",
     "reason": "Destroys the scroll parchment form when open and resets its form and top and bottom element ids to -1."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_DestroySurface.c",
-    "verdict": "stateless",
-    "reason": "GOLD: unlocks a surface if locked, frees its pixel memory and DirectDraw surface unless external, and frees the record."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_DestroyWindow.c",

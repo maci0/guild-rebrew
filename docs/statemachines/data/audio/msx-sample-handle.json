@@ -172,7 +172,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_ResumeSample.c:20",
+      "src": "msx_ResumeSample.c:22",
       "doc": "With the sound library down, resuming fails with -1."
     },
     {
@@ -288,7 +288,7 @@
       "calls": [
         "AIL_resume_sample"
       ],
-      "src": "msx_ResumeSample.c:13",
+      "src": "msx_ResumeSample.c:15",
       "doc": "The paused sample continues."
     },
     {

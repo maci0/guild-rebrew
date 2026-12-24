@@ -346,7 +346,7 @@
       "event": "start",
       "guard": "!start_ok",
       "returns": "-1",
-      "src": "sb_StartVoice.c:38",
+      "src": "sb_StartVoice.c:46",
       "doc": "The sample could not be loaded or prepared. No sound is heard and the caller gets -1."
     },
     {
@@ -363,7 +363,7 @@
         "msx_SetSampleVolume",
         "msx_StartSample"
       ],
-      "src": "sb_StartVoice.c:83",
+      "src": "sb_StartVoice.c:91",
       "doc": "The sound starts silent and rises to its loudness over the sample fade time."
     },
     {
@@ -379,7 +379,7 @@
         "msx_SetSampleVolume",
         "msx_StartSample"
       ],
-      "src": "sb_StartVoice.c:103",
+      "src": "sb_StartVoice.c:111",
       "doc": "The sound starts at its set loudness."
     },
     {

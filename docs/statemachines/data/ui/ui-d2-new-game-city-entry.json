@@ -98,7 +98,7 @@
         "d2_ChoosePlayerCount"
       ],
       "doc": "The player count dialog opens.",
-      "src": "d2_StartLocalSessionSetup.c:39"
+      "src": "d2_StartLocalSessionSetup.c:123"
     },
     {
       "from": "player-count",
@@ -109,7 +109,7 @@
         "d2_RunChooseCityDialog"
       ],
       "doc": "The menu backdrop is released and the city choice opens.",
-      "src": "d2_StartLocalSessionSetup.c:40"
+      "src": "d2_StartLocalSessionSetup.c:124"
     },
     {
       "from": "player-count",
@@ -123,7 +123,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",
-      "src": "d2_StartLocalSessionSetup.c:67"
+      "src": "d2_StartLocalSessionSetup.c:151"
     },
     {
       "from": "city-local",
@@ -136,7 +136,7 @@
         "d3_SetViewport"
       ],
       "doc": "The network save path is built from the city and player name, the host is set to 127.0.0.1, mask 0x10 of gm_ClientModeFlags is set, the session record is published with slot state 0x3f and the 3D viewport is set.",
-      "src": "d2_StartLocalSessionSetup.c:42"
+      "src": "d2_StartLocalSessionSetup.c:126"
     },
     {
       "from": "city-local",
@@ -150,7 +150,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The screen is cleared and the menu backdrop is shown again.",
-      "src": "d2_StartLocalSessionSetup.c:67"
+      "src": "d2_StartLocalSessionSetup.c:151"
     },
     {
       "from": "menu",

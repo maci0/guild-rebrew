@@ -80,11 +80,6 @@
     "reason": "Launches the city map picker with d2_OpenTaschendiebstahlDialog as callback."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_OpenTradeSearch.c",
-    "verdict": "machine",
-    "machine": "ui-d2-trade-search"
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_OpenVerhoerDialog.c",
     "verdict": "machine",
     "machine": "ui-d2-verhoer-dialog"
@@ -254,11 +249,6 @@
     "reason": "Empties the info panel slot."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c",
-    "verdict": "machine",
-    "machine": "ui-d2-player-bar-open"
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
     "verdict": "machine",
     "machine": "ui-d2-book-lifecycle"
@@ -324,12 +314,6 @@
     "file": "src/Develop/Units/d2.v1/d2_PositionControl.c",
     "verdict": "machine",
     "machine": "ui-d2-position-control"
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_MoveElement.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-position-control",
-    "reason": "GOLD body of the same control move routine."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_Plot.c",

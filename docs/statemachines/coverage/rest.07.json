@@ -132,11 +132,6 @@
     "reason": "Adds len/42 bar segment elements side by side and a half segment for an odd remainder."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawShapeFrame.c",
-    "verdict": "stateless",
-    "reason": "GOLD: blits frame n of a shape bank, returning 0 for a null bank or an out of range frame."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_DrawShapeFrameHighlighted.c",
     "verdict": "stateless",
     "reason": "GOLD: blits a shape bank frame with its draw mode byte temporarily set to 3 (highlight) and restored afterwards."
@@ -171,11 +166,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-cursor-shape-bank",
     "reason": "GOLD cursor draw: blits the cursor frame from the cached cursor shape bank (or the cursor animation slot when one is set) and the 3 by N grid of carried item icons with their counts, saving and restoring font and clip."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_DrawSpritesWithSurfaceRestore.c",
-    "verdict": "stateless",
-    "reason": "GOLD: draws a resource to the screen, copies it to the back surface, draws all sprites, runs the path search step and copies the back surface back."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_DrawSurfaceLine.c",
@@ -225,11 +215,6 @@
     "file": "src/Develop/Units/d2.v1/d2_DrawWindowBackground.c",
     "verdict": "stateless",
     "reason": "Draws a window's background in layers: optional black backdrop, black or palette colored quad or image, the tiled background texture scrolled by the window offsets, and the window's own surface."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_DrawWindowFrame.c",
-    "verdict": "stateless",
-    "reason": "GOLD copy of the building panel frame builder: adds frame, building icon and page artwork elements and sets the window margins to 0x18."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_DrawWrappedText.c",
@@ -432,18 +417,6 @@
     "reason": "Releases every overlay sprite still held in the 32 d2_OverlaySprites slots and clears the slots."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_FreeAnimationSlot.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-animation-slot",
-    "reason": "GOLD: zeroes the 0x11 byte animation slot record at the given index, which frees the slot."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_FreeOverlaySprite.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-screen-fade-overlay",
-    "reason": "GOLD: finds the sprite in the 32 overlay slots, clears its slot, releases its scene resource and frees the node."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_FreeSpriteRemapLut.c",
     "verdict": "part-of",
     "machine": "ui-shp-render-state-flags",
@@ -542,11 +515,6 @@
     "file": "src/Develop/Units/d2.v1/d2_GetWindowBorderSize.c",
     "verdict": "stateless",
     "reason": "GOLD: returns a framed window's border height and width from entries 4 and 6 of its frame shape bank, or 0, 0 when the window has no frame flag."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_GetWindowChildByIndex.c",
-    "verdict": "stateless",
-    "reason": "GOLD: returns window id N of a form record, or -1 when N is out of range."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_GetWindowListItem.c",
@@ -730,17 +698,6 @@
     "verdict": "machine",
     "machine": "ui-d2-goods-list-row",
     "reason": "Refreshes the 16 row goods list of a store: claims a free row for each new goods type, updates count text and slider range, removes rows whose amount fell to 0, keeps one selected row and returns its index or -1."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_FreeWindowSlot.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-form-slot",
-    "reason": "GOLD form release: when the form slot is in use, closes its windows from last to first, destroys its two surfaces and zeroes the slot."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_LoadBackgroundTexture.c",
-    "verdict": "stateless",
-    "reason": "GOLD: releases a window's current background texture and, for a non-empty name, loads the named texture into the window with alpha 0.5, reporting a message when loading fails."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_LoadBmpPalette.c",
@@ -1020,11 +977,6 @@
     "reason": "Sets 16 records of 0x38 bytes at 0x776720 to field 0 = 0 and fields +0x10 and +0x20 = -1. In GOLDTL native code nothing calls or references the function (0x005bebc0), and a scan of every GOLDTL function for addresses 0x776710 to 0x776a9c finds only its own stores, so the table is neither read nor written elsewhere."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ResetDisplaySurface.c",
-    "verdict": "stateless",
-    "reason": "GOLD screen wipe: clears the screen surface, draws all sprites, presents, clears the screen surface again and clears the UI drawing surface; used at engine open and town view return."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ResetDrawState.c",
     "verdict": "part-of",
     "machine": "ui-d2-quad-queue",
@@ -1053,12 +1005,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-routing-settings-dialog",
     "reason": "Clears the route radio group when d2_RouteRadioGroupId is set and marks it unused with -1."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ResetScreenInputState.c",
-    "verdict": "part-of",
-    "machine": "app-io-input-frame-poll",
-    "reason": "GOLD screen reset: clears overlay, display counters, input, status banner and tooltip, sets CursorOsBypass to 1 and widens the mouse bounds to the viewport."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ResetSelectedControl.c",
@@ -1118,11 +1064,5 @@
     "verdict": "part-of",
     "machine": "ui-dialog-loop",
     "reason": "Rebuilds the deal summary list of the Panel_AP form: clears d2_DealSummaryButtons, builds the player's deal summary and stores one list button id and deal record per row, which d2_ShowApPanel matches on click to write back the control value."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_InitScreenControls.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-hud-rect-slots",
-    "reason": "GOLD counterpart of d2_InitHudPanels: allocates the clock HUD rect slot, creates the top bar window, the right bar shape and aux surface, sets the 15 ground plan element ids to -1, empties the dirty bounds and creates the event bar toggle button."
   }
 ]

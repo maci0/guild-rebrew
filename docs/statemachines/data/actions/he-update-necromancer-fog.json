@@ -102,7 +102,7 @@
       "to": "no-fx",
       "event": "start",
       "doc": "A necromancer tower gets its fog keeper, but no fog is visible yet. action_state = 0. Nothing else is set up.",
-      "src": "he_StartNecromancerFog.c:5"
+      "src": "he_StartNecromancerFog.c:7"
     },
     {
       "from": "no-fx",

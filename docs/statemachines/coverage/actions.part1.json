@@ -644,7 +644,7 @@
     "machine": "action-death-pact-collection"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunDelayedEntityDemotion.c",
+    "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungFinish.c",
     "verdict": "machine",
     "machine": "action-delayed-entity-demotion"
   },

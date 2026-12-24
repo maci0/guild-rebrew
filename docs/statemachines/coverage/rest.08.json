@@ -197,12 +197,6 @@
     "reason": "Copies up to 63 characters of text into a control and recomputes its width from the text width plus the button edge shapes or the control's resource width."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetCurrentFont.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-render-element-kinds",
-    "reason": "GOLD counterpart of d2_SelectFont: when the resource is a font it loads the bank and height, makes it current and sets space width 8 for the default font and default+2, 4 otherwise."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_SetDisplayCounter.c",
     "verdict": "machine",
     "machine": "ui-d2-display-counter-slots"
@@ -218,29 +212,9 @@
     "reason": "Writes the inverted enabled argument into a control's disabled field and value_060; a plain setter read by drawing and hit tests."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetElementEnabledVisibility.c",
-    "verdict": "stateless",
-    "reason": "GOLD: writes the inverted flag into a control's hidden field and the word at +0x50; a plain setter."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_SetElementLabel.c",
-    "verdict": "stateless",
-    "reason": "GOLD: copies up to 63 characters of label text into the control at offset 0x9c."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_SetElementPipeStrings.c",
-    "verdict": "stateless",
-    "reason": "GOLD: rebuilds a control's option text from the variadic strings, each followed by a pipe separator."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_SetElementScale.c",
     "verdict": "stateless",
     "reason": "Stores a scale factor in the control and multiplies (scale above 1) or divides (scale below -1) its resource size into the control's width and height; native GOLDTL 0x00472680 does the same."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_SetElementScrollLimit.c",
-    "verdict": "stateless",
-    "reason": "GOLD: writes b into the control word at offset 0x88; a plain setter."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_SetElementWidth.c",
@@ -274,12 +248,6 @@
     "reason": "Replaces a text field's inserted text with text table entry str and sets the field and control width to its measured width."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetFlag0x6f2660.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-tutorial-lesson",
-    "reason": "GOLD: sets d2_TutorialPaused to 1, the value the tutorial step tests as updates enabled."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_SetForm.c",
     "verdict": "stateless",
     "reason": "Makes form k current (or keeps the current form when k is 0) and selects its window i as d2_CurrentWindow for the following control calls; reports and returns 0 when i is out of range."
@@ -307,20 +275,9 @@
     "reason": "Hides or shows the trial duel HUD form, forcing hide while cut_SkipMode is set (the 0.0f store writes 0)."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetFormVisible.c",
-    "verdict": "stateless",
-    "reason": "GOLD: for a used form, sets the hidden flag of every control in each of its windows to the inverse of flag and stores flag in the form record."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_SetGroupVisibility.c",
     "verdict": "stateless",
     "reason": "For a used form, sets the disabled flag of every control in each of its windows to the inverse of flag and stores flag in the form record."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_SetHudVisibility.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-hud-visible-flag",
-    "reason": "GOLD twin of d2_UpdateHudVisibility: stores show in d2_HudVisibleFlag and shows or hides the info panel, tooltip panel, HUD buttons, top bar and floor plan elements (the event bar toggle only on hide)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_SetLabelText.c",
@@ -356,11 +313,6 @@
     "file": "src/Develop/Units/d2.v1/d2_SetSlotVisibility.c",
     "verdict": "stateless",
     "reason": "Sets a control's hidden flag to the inverse of flag and, for a window control, recurses into all its children."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_SetSolidColor16.c",
-    "verdict": "stateless",
-    "reason": "GOLD: packs an RGB color for the surface format and stores it twice in the solid fill color global at 0xf8a638."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c",
@@ -712,22 +664,10 @@
     "reason": "Debug window opened from the scene checker that rewrites, every frame, the memory used by scene objects, textures, terrain, animations and the counts of characters and entities, until a right click."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowMissionBriefing.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-mission-dialog",
-    "reason": "GOLD: shows a mission's briefing text in form special\\mission and plays its _AUFTRAEGE_VERGABE_HS voice line, closing on a right click or button 0 and stopping the voice."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-choose-mission-dialog",
     "reason": "Mission briefing with accept and back buttons, called from d2_ChooseMission: plays the mission's voice line and returns 1 for button 2 (accept), 0 for button 1 or a right click."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ShowMissionDeclineDialog.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-special-mission-dialog",
-    "reason": "GOLD: shows text 0x1b99 with one button in form special\\mission and closes on a right click or button 0."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowMissionForEntity.c",
@@ -872,18 +812,6 @@
     "verdict": "part-of",
     "machine": "action-geb-spionage",
     "reason": "Starts building espionage on a target building: refuses when a kind 0x62 action is active or the visited building's spy limit (twice the prototype max count, counting objects and running kind 0x40 actions) is reached, then on confirm sends kind 0x40 with up to eight selected spies and returns 1."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ShowTownOverviewOverlay.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-town-view-fade",
-    "reason": "GOLD-only switch to the town overview: draws the town view into the screen surface, runs a BLACK fade overlay sprite for one frame call and copies the result back to the screen."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ShowTradeTransportMode2.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-trade-inventory-panel",
-    "reason": "One-line wrapper that calls d2_RunTradeInventoryPanel(obj, 2)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowTrainingDialog.c",

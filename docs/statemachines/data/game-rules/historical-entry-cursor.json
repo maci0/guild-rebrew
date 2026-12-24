@@ -37,7 +37,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c",
+      "file": "src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c",
       "function": "ls_LoadHighOfficeTargets",
       "module": "GOLDTL",
       "va": "0x004adba0",
@@ -122,7 +122,7 @@
       "event": "advance",
       "guard": "found && !is_last",
       "doc": "The pending person becomes the current one and the next list entry becomes pending.",
-      "src": "gm_AdvanceHistoricalEntry.c:20"
+      "src": "gm_AdvanceHistoricalEntry.c:22"
     },
     {
       "from": "pending",
@@ -130,21 +130,21 @@
       "event": "advance",
       "guard": "found && is_last",
       "doc": "The last person of the list becomes the current one. Nothing is pending any more.",
-      "src": "gm_AdvanceHistoricalEntry.c:23"
+      "src": "gm_AdvanceHistoricalEntry.c:25"
     },
     {
       "from": "pending",
       "to": "pending",
       "event": "advance",
       "doc": "The pending id is not in the list, so nothing changes.",
-      "src": "gm_AdvanceHistoricalEntry.c:16"
+      "src": "gm_AdvanceHistoricalEntry.c:18"
     },
     {
       "from": "exhausted",
       "to": "exhausted",
       "event": "advance",
       "doc": "With pending id -1 no entry matches and the cursor stays where it is.",
-      "src": "gm_AdvanceHistoricalEntry.c:16"
+      "src": "gm_AdvanceHistoricalEntry.c:18"
     },
     {
       "from": "*",

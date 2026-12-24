@@ -65,7 +65,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ecmd_ExitScript.c",
+      "file": "src/Develop/DieGildeAddOn/game/StopScript.c",
       "function": "StopScript",
       "module": "GOLD",
       "va": "0x0040b6f0",

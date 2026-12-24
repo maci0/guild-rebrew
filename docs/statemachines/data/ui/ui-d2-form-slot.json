@@ -30,7 +30,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_FreeWindowSlot.c",
+      "file": "src/Develop/Units/d2.v1/d2_DestroyForm.c",
       "function": "d2_DestroyForm",
       "module": "GOLD",
       "va": "0x004758e0",
@@ -200,14 +200,14 @@
         "d2_CloseWindow",
         "d2_ReleaseSurface"
       ],
-      "src": "d2_DestroyForm.c:27",
+      "src": "d2_DestroyForm.c:64",
       "doc": "Windows are closed from last to first, the two page surface pairs are released and the 700 byte record is zeroed."
     },
     {
       "from": "free",
       "to": "free",
       "event": "destroy",
-      "src": "d2_DestroyForm.c:22",
+      "src": "d2_DestroyForm.c:59",
       "doc": "The slot is not in use and nothing happens."
     }
   ],

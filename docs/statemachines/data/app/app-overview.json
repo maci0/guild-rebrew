@@ -48,7 +48,7 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/client_state.c",
+      "file": "src/Develop/DieGildeAddOn/game/io_input_state.c",
       "function": "io_PopQueuedInputState",
       "module": "GOLDTL",
       "va": "0x00412630",

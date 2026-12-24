@@ -176,7 +176,7 @@
         "remaining--"
       ],
       "doc": "The broadcast payload carries the driver's decremented counter.",
-      "src": "command.c:5922"
+      "src": "command.c:5918"
     }
   ],
   "notes": [

@@ -433,7 +433,7 @@
     "reason": "Create handler of kind 0xa registered for he_RunNeueVorkommenSuchen; its body is empty, so it sets none of the machine's fields."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_AllocTimedFlagAction.c",
+    "file": "src/Develop/DieGildeAddOn/game/he_StartReparatur.c",
     "verdict": "part-of",
     "machine": "action-objekt-reparatur"
   },

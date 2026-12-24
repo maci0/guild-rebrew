@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d2_RunMissionAssignmentDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunMissionAssignmentDialog.c",
+      "file": "src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c",
       "module": "GOLD",
       "va": "0x004b3d50",
       "basis": "source"
@@ -105,7 +105,7 @@
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e.",
-      "src": "d2_RunMissionAssignmentDialog.c:29"
+      "src": "d2_ShowMissionBriefingDialog.c:30"
     },
     {
       "from": "open",
@@ -116,7 +116,7 @@
         "close_requested = 1"
       ],
       "doc": "The player accepts the mission order.",
-      "src": "d2_RunMissionAssignmentDialog.c:45"
+      "src": "d2_ShowMissionBriefingDialog.c:46"
     },
     {
       "from": "open",
@@ -126,7 +126,7 @@
         "close_requested = 1"
       ],
       "doc": "The player refuses the mission order.",
-      "src": "d2_RunMissionAssignmentDialog.c:42"
+      "src": "d2_ShowMissionBriefingDialog.c:43"
     },
     {
       "from": "open",
@@ -142,7 +142,7 @@
         "sb_StopVoice"
       ],
       "doc": "The sheet is removed. If the spoken briefing is still playing it is faded out.",
-      "src": "d2_RunMissionAssignmentDialog.c:51"
+      "src": "d2_ShowMissionBriefingDialog.c:52"
     }
   ],
   "notes": [

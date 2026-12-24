@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x1b.c",
+      "file": "src/Develop/DieGildeAddOn/game/he_StartGebVerkaufen.c",
       "function": "he_StartGebVerkaufen",
       "module": "GOLDTL",
       "va": "0x005633e0",
@@ -153,7 +153,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartAction0x1b.c:87",
+      "src": "he_StartGebVerkaufen.c:87",
       "doc": "The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened."
     },
     {
@@ -173,7 +173,7 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner.",
-      "src": "he_StartAction0x1b.c:83"
+      "src": "he_StartGebVerkaufen.c:83"
     },
     {
       "from": "*",
@@ -186,7 +186,7 @@
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5922",
+      "src": "command.c:5918",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -304,6 +304,6 @@
   "notes": [
     "The first two dispatches (tries 0 and 1) never roll.",
     "The request of kind 0x6e is handled by he_StartInitBetrieb and he_RunInitBetrieb (another part of this slice). What that action does with the building is not covered here.",
-    "The create handler lives in he_StartAction0x1b.c under the name he_StartGebVerkaufen."
+    "The create handler lives in he_StartGebVerkaufen.c under the name he_StartGebVerkaufen."
   ]
 }
