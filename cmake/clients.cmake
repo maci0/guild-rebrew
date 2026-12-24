@@ -182,10 +182,10 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/ahm_SaveAlchemyData.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_AddDirtyRect.c
     src/Develop/Units/d3/UpdateSceneLighting.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetSnowEffectOptions.c
+  rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c
     src/Develop/Units/d3/GetRndSubObjectHandle.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetRainEffectOptions.c
-    src/Develop/Units/d3/d3_SetSnowEffectOptions.c)
+  rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c
+    src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c)
   # d2 GOLD cluster, later slots first, ending at PlayVideo.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c
     src/Develop/Units/d2.v1/PlayVideo.c)
