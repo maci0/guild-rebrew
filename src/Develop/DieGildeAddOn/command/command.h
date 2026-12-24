@@ -82,7 +82,7 @@ void cm_RequestChrMoveToUniverse(
 );
 void cm_RequestChrWalkToDummy(int charId, int gebId, int objId, char* text);
 void cm_RequestClearEvidenceLink(int key, int owner, int unused);
-void cm_RequestClearLagerslot(int entity_id, unsigned short item_id);
+void cm_RequestClearLagerslot(int entity_id, int item_id);
 void cm_RequestDestroyBuilding(int value);
 void cm_RequestIncreaseGameSpeed(void);
 void cm_RequestKillSpieler(int entityId, int flag);

@@ -22,7 +22,7 @@ int cm_SendProdObjekt(int building_id, unsigned short item_id, int amount)
 /* ADDRESS: GOLDTL 0x004c52d0 */
 /* ADDRESS: GOLDDETL 0x004b2ce0 */
 /* ADDRESS: GOLDDE 0x004c4960 */
-void cm_RequestClearLagerslot(int entity_id, unsigned short item_id)
+void cm_RequestClearLagerslot(int entity_id, int item_id)
 {
 	char buf[0x9c];
 
