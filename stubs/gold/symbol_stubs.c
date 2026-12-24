@@ -14,33 +14,14 @@
 /* Global variable stubs */
 #include <time.h>
 
-int ai_TrackedGoodPlanCounts[1] = {0};
-int cm_NextActionChainId = 0;
-int cm_NextCrimeId = 0;
 int cut_DuelTurnPhase = 0;
 int g_1464fc0 = 0;
-int g_631064 = 0;
 int g_92cac0 = 0;
-unsigned char g_city_records[1] = {0};
 int g_entity_ref_table = 0;
 char g_gap_10035410[28] = {0};
-int g_recv_game_buffer = 0;
-int g_save_info[2] = {0};
-char g_saved_dynasty_field[1] = {0};
 int gm_DefaultBuildingItems[1] = {0};
-char gm_EntitySlotKind[2] = {0};
-unsigned char gm_InitialStatProfiles[780] = {0};
-int gm_ItemAmountPerTradeUnit[16] = {0};
-char gm_ManufacturerPrototypeByType[1] = {0};
-unsigned int gm_MarketSeedDst = 0;
-unsigned int gm_MarketSeedSrc = 0;
-char gm_ObjektNr2MinimalHersteller[1] = {0};
-char ls_SaveSessionState[1] = {0};
 int plt_NextDynamicMapEntryId = 0;
 unsigned char srv_ConnectionSlots[22566276] = {0};
-int srv_DownloadState = 0;
-int srv_MaxPlayers = 0;
-unsigned int srv_OverflowConnectionFlags = 0;
 
 /* String literal globals */
 char s_Unknown_winsock_error_u[1] = "";
@@ -105,11 +86,6 @@ int __cdecl am_StartBetriebUpgradenAP(void)
 }
 
 int __cdecl am_StartBuyObjektAP(void)
-{
-	return 0;
-}
-
-int __cdecl d2_RunChooseMissionDialog(void)
 {
 	return 0;
 }
