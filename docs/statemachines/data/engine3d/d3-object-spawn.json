@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d3_SpawnObject",
-      "file": "src/Develop/Units/d3/d3_SpawnObject.c",
       "module": "GOLDTL",
       "va": "0x00439750",
       "basis": "source"
     },
     {
       "function": "d3_CreateSceneModelObject",
-      "file": "src/Develop/Units/d3/d3_CreateSceneModelObject.c",
       "module": "GOLD",
       "va": "0x00446e10",
       "basis": "source"
@@ -137,7 +135,7 @@
         "m_alloc",
         "d3_InitSceneObject"
       ],
-      "src": "d3_SpawnObject.c:73",
+      "src": "d3_SpawnObject:5",
       "doc": "A node is allocated and initialised. Kinds 5 and above also get the extension block that holds their extra parameters."
     },
     {
@@ -147,7 +145,7 @@
       "actions": [
         "node_kind = kind"
       ],
-      "src": "d3_SpawnObject.c:99",
+      "src": "d3_SpawnObject:31",
       "doc": "Plain nodes, cameras and models keep the kind the caller asked for."
     },
     {
@@ -157,7 +155,7 @@
       "actions": [
         "node_kind = 7"
       ],
-      "src": "d3_SpawnObject.c:82",
+      "src": "d3_SpawnObject:14",
       "doc": "The name starts with p: the node becomes kind 7."
     },
     {
@@ -167,7 +165,7 @@
       "actions": [
         "node_kind = 6"
       ],
-      "src": "d3_SpawnObject.c:85",
+      "src": "d3_SpawnObject:17",
       "doc": "The name starts with r and the game is not in editor mode: the node becomes kind 6, the variant that d3_SetHighlightMode can switch."
     },
     {
@@ -178,7 +176,7 @@
         "node_kind = 5"
       ],
       "doc": "Editor mode turns kind 6 back into 5.",
-      "src": "d3_SpawnObject.c:95"
+      "src": "d3_SpawnObject:27"
     },
     {
       "from": "classify",
@@ -187,7 +185,7 @@
       "actions": [
         "node_kind = 8"
       ],
-      "src": "d3_SpawnObject.c:88",
+      "src": "d3_SpawnObject:20",
       "doc": "The name starts with s: the node becomes kind 8 and is marked as a shadow relevant light source (bit 0 of +0x215 is the bit the shadow code tests)."
     },
     {
@@ -196,7 +194,7 @@
       "actions": [
         "node_kind = 5"
       ],
-      "src": "d3_SpawnObject.c:91",
+      "src": "d3_SpawnObject:23",
       "doc": "Any other name: the node stays the generic kind 5."
     }
   ],

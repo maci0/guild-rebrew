@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | queue |  | Models waiting | One model is acquired by name and appended at the current count. | `count += 1` | `d3_AcquireModel` | `anm_animal_queue.c:14` |
-| 1 | Models waiting | spawn |  | Handed over | Every non-null entry is passed to d3_ReleaseModelIfUsed, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and the entry is then set to 0. |  | `d3_ReleaseModelIfUsed` `d3_ReleaseAGFMesh` | `anm_animal_queue.c:25` |
-| 2 | Nothing queued | spawn |  | Nothing queued | With a count of 0 the loop does nothing. |  |  | `anm_animal_queue.c:23` |
-| 3 | Handed over | spawn |  | Handed over | The loop walks the zeroed entries and passes nothing on. |  |  | `anm_animal_queue.c:23` |
-| 4 | any state | queue-defaults |  | Models waiting | Earlier entries are released first when the count is not 0, then seven models are queued: dog (Hund), cat (Katze), cow (Kuh), horse (Pferd), sheep (Schaf), horse again and pig (Schwein). | `count += 7` | `anm_SpawnQueuedAnimals` `anm_QueueAnimalModel` | `anm_animal_queue.c:37` |
+| 0 | any state | queue |  | Models waiting | One model is acquired by name and appended at the current count. | `count += 1` | `d3_AcquireModel` | `anm_QueueAnimalModel:3` |
+| 1 | Models waiting | spawn |  | Handed over | Every non-null entry is passed to d3_ReleaseModelIfUsed, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and the entry is then set to 0. |  | `d3_ReleaseModelIfUsed` `d3_ReleaseAGFMesh` | `anm_SpawnQueuedAnimals:7` |
+| 2 | Nothing queued | spawn |  | Nothing queued | With a count of 0 the loop does nothing. |  |  | `anm_SpawnQueuedAnimals:5` |
+| 3 | Handed over | spawn |  | Handed over | The loop walks the zeroed entries and passes nothing on. |  |  | `anm_SpawnQueuedAnimals:5` |
+| 4 | any state | queue-defaults |  | Models waiting | Earlier entries are released first when the count is not 0, then seven models are queued: dog (Hund), cat (Katze), cow (Kuh), horse (Pferd), sheep (Schaf), horse again and pig (Schwein). | `count += 7` | `anm_SpawnQueuedAnimals` `anm_QueueAnimalModel` | `anm_QueueDefaultAnimalModels:6` |
 
 ## Events
 

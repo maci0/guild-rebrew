@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { scan } from "./scan";
+import { loadSources } from "./source";
 import { type LedgerRow, type Machine, validateMachine } from "./schema";
 
 export const ROOT = resolve(import.meta.dir, "../../..");
@@ -21,9 +22,6 @@ export function loadMachines(): { machines: Machine[]; errors: string[]; broken:
         const errs = validateMachine(m);
         if (m.id !== f.slice(0, -5)) errs.push(`id ${m.id} must equal the file name`);
         if (m.subsystem !== slice) errs.push(`subsystem ${m.subsystem} must equal the directory ${slice}`);
-        for (const s of m.sources ?? []) {
-          if (s.file && !existsSync(join(ROOT, s.file))) errs.push(`source file not found: ${s.file}`);
-        }
         for (const err of errs) errors.push(`${path}: ${err}`);
         if (errs.length) broken.add(m.id);
         machines.push(m);
@@ -65,16 +63,17 @@ export function loadLedger(): { rows: LedgerRow[]; errors: string[] } {
 if (import.meta.main) {
   const cmd = process.argv[2];
   if (cmd === "scan") {
-    const { all, candidates } = scan(ROOT);
+    const all = scan(loadSources(ROOT));
+    const candidates = all.filter((c) => c.signals.length);
     const out = join(ROOT, ".scratch/fsm/candidates");
     mkdirSync(out, { recursive: true });
     const bySlice = new Map<string, typeof candidates>();
     for (const c of candidates) bySlice.set(c.slice, [...(bySlice.get(c.slice) ?? []), c]);
     for (const [slice, list] of [...bySlice].sort()) {
-      writeFileSync(join(out, `${slice}.tsv`), `${list.map((c) => `${c.file}\t${c.signals.join(",")}\t${c.lines}`).join("\n")}\n`);
-      console.log(`${slice}\t${list.length} files\t${list.reduce((a, c) => a + c.lines, 0)} lines`);
+      writeFileSync(join(out, `${slice}.tsv`), `${list.map((c) => `${c.name}\t${c.path}\t${c.signals.join(",")}\t${c.lines}`).join("\n")}\n`);
+      console.log(`${slice}\t${list.length} functions\t${list.reduce((a, c) => a + c.lines, 0)} lines`);
     }
-    console.log(`${candidates.length} candidates of ${all.length} source files`);
+    console.log(`${candidates.length} candidates of ${all.length} functions`);
   } else if (cmd === "validate") {
     const only = process.argv[3];
     const { machines, errors } = loadMachines();
@@ -84,7 +83,10 @@ if (import.meta.main) {
     process.exit(shown.length ? 1 : 0);
   } else if (cmd === "refs") {
     const { updateRefs } = await import("./refs");
-    updateRefs(process.argv[3]);
+    process.exit(updateRefs(!process.argv.includes("--check")) ? 1 : 0);
+  } else if (cmd === "where") {
+    const { where } = await import("./refs");
+    process.exit(where(process.argv.slice(3).join(" ")) ? 1 : 0);
   } else {
     const { main } = await import("./build");
     await main(cmd, process.argv.slice(3));

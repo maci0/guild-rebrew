@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | New entry (call counter 0) | tick | `!ctx_match` | Entry removed | The character is no longer in the room (scene context) the action was queued for, so the action is dropped. |  | `ch_RemoveQueueEntry` | `ch_RunWalkToRandomDummy.c:41` |
-| 1 | New entry (call counter 0) | tick | `dummy_found && cell_found` | Entry removed | A walk to a random dummy marker of the room is queued in front of this entry, labeled Walk2RndDummy at +0x70, and this entry leaves the queue. | `walk_inserted = 1` | `d3_SelectSceneContext` `ch_SelectRandomDummy` `d3_TransformPoint` `d3sm_3D2SuperMap` `ch_InsertAction` `ch_RemoveQueueEntry` | `ch_RunWalkToRandomDummy.c:49` |
-| 2 | New entry (call counter 0) | tick |  | Entry removed | The room has no dummy marker, the character has no supermap, or the marker lies off the supermap, so no walk is queued and the action is dropped. |  | `d3_SelectSceneContext` `ch_SelectRandomDummy` `ch_RemoveQueueEntry` | `ch_RunWalkToRandomDummy.c:57` |
+| 0 | New entry (call counter 0) | tick | `!ctx_match` | Entry removed | The character is no longer in the room (scene context) the action was queued for, so the action is dropped. |  | `ch_RemoveQueueEntry` | `ch_RunWalkToRandomDummy:20` |
+| 1 | New entry (call counter 0) | tick | `dummy_found && cell_found` | Entry removed | A walk to a random dummy marker of the room is queued in front of this entry, labeled Walk2RndDummy at +0x70, and this entry leaves the queue. | `walk_inserted = 1` | `d3_SelectSceneContext` `ch_SelectRandomDummy` `d3_TransformPoint` `d3sm_3D2SuperMap` `ch_InsertAction` `ch_RemoveQueueEntry` | `ch_RunWalkToRandomDummy:28` |
+| 2 | New entry (call counter 0) | tick |  | Entry removed | The room has no dummy marker, the character has no supermap, or the marker lies off the supermap, so no walk is queued and the action is dropped. |  | `d3_SelectSceneContext` `ch_SelectRandomDummy` `ch_RemoveQueueEntry` | `ch_RunWalkToRandomDummy:36` |
 
 ## Events
 
@@ -65,5 +65,5 @@ stateDiagram-v2
 
 ## Notes
 
-- A call with a call counter other than 0 returns at once (ch_RunWalkToRandomDummy.c:34). Every path of the first call removes the entry, so that case was not reached in the traced code.
-- ch_InsertAction can return 0 (no free queue entry, or a target cell it rejects); ch_RunWalkToRandomDummy.c:50 then writes through the null pointer. That path is not modelled.
+- A call with a call counter other than 0 returns at once (ch_RunWalkToRandomDummy:13). Every path of the first call removes the entry, so that case was not reached in the traced code.
+- ch_InsertAction can return 0 (no free queue entry, or a target cell it rejects); ch_RunWalkToRandomDummy:29 then writes through the null pointer. That path is not modelled.

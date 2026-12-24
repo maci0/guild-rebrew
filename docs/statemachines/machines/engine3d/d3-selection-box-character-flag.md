@@ -37,8 +37,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `box_active && alive && controllable && in_scene && inside` | In box | The player's rectangle covers this character, so it is marked. |  | `gm_GetEntityControlMask` `d3_UpdateObjectCameraTransform` `D3DXVec3Project` | `d3_UpdateSelectionBoxCharacters.c:112` |
-| 1 | any state | update | `box_active && alive` | Not in box | The mark is cleared first on every pass. It stays cleared for characters of other players, in other scenes or outside the rectangle. |  | `gm_GetEntityControlMask` | `d3_UpdateSelectionBoxCharacters.c:73` |
+| 0 | any state | update | `box_active && alive && controllable && in_scene && inside` | In box | The player's rectangle covers this character, so it is marked. |  | `gm_GetEntityControlMask` `d3_UpdateObjectCameraTransform` `D3DXVec3Project` | `d3_UpdateSelectionBoxCharacters:71` |
+| 1 | any state | update | `box_active && alive` | Not in box | The mark is cleared first on every pass. It stays cleared for characters of other players, in other scenes or outside the rectangle. |  | `gm_GetEntityControlMask` | `d3_UpdateSelectionBoxCharacters:32` |
 
 ## Events
 
@@ -64,8 +64,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The rectangle end point follows the cursor, clamped to the viewport (lines 61, 62).
-- The box centre is computed by adding the first corner eight times and dividing by 8, so the first corner is used, not the true centre (comment at line 97).
-- Without an open rectangle the flags keep their last values (line 58).
+- The rectangle end point follows the cursor, clamped to the viewport (d3_UpdateSelectionBoxCharacters:20,21).
+- The box centre is computed by adding the first corner eight times and dividing by 8, so the first corner is used, not the true centre (comment at d3_UpdateSelectionBoxCharacters:56).
+- Without an open rectangle the flags keep their last values (d3_UpdateSelectionBoxCharacters:17).
 - Who reads +0x188 to build the selection is not covered by this machine.
 - GOLDDETL 0x0051d190 shares the C text.

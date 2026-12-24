@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572 1042" width="572" height="1042" role="img" aria-labelledby="t d" data-machine="ls-load-network-game" data-body="0 74 572 968">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572 1042" width="572" height="1042" role="img" aria-labelledby="t d" data-machine="ls-load-network-game" data-key="bd3b47a9e018" data-body="0 74 572 968">
 <title id="t">ls_LoadNetworkGame: client continues a saved network game</title><desc id="d">How a client resumes a saved network game. The host uploads the server part of the save (.SRV) so that the server has the world. Every client then loads its own local copy (.SAV) instead of downloading, waits for the go command and syncs.</desc>
 <style>
 .fa-bg{fill:#0a1130}

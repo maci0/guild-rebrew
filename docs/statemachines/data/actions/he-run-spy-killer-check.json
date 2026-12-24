@@ -5,11 +5,10 @@
   "parent": "action-assassin",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Helper of the assassin action state 7 (he_RunAssassinAction.c:265). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.",
+  "summary": "Helper of the assassin action state 7 (he_RunAssassinAction:218). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.",
   "stateVar": "((HE_ACTION_RECORD*) action)->f_c4.u32",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunSpyKillerCheck.c",
       "function": "he_RunSpyKillerCheck",
       "module": "GOLDTL",
       "va": "0x00577e70",
@@ -103,7 +102,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "he_RunSpyKillerCheck.c:43",
+      "src": "he_RunSpyKillerCheck:18",
       "doc": "No spy is working against the hunted house, so the assassin has nobody to chase."
     },
     {
@@ -114,7 +113,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "he_RunSpyKillerCheck.c:44",
+      "src": "he_RunSpyKillerCheck:19",
       "doc": "The assassin has checked 0x14 times without catching the spy and gives up."
     },
     {
@@ -126,7 +125,7 @@
         "attempts++",
         "ret = -1"
       ],
-      "src": "he_RunSpyKillerCheck.c:47",
+      "src": "he_RunSpyKillerCheck:22",
       "doc": "The spy is not present in the 3D scene right now; the attempt is used up without effect."
     },
     {
@@ -143,7 +142,7 @@
         "cm_SendSetHE",
         "he_PostEntityMessage"
       ],
-      "src": "he_RunSpyKillerCheck.c:67",
+      "src": "he_RunSpyKillerCheck:42",
       "doc": "The assassin is next to the spy and wins the skill comparison: the spy's job is cancelled and both houses are told (texts 0x4028 and 0x4029)."
     },
     {
@@ -159,7 +158,7 @@
         "gm_GetEntitySkill"
       ],
       "doc": "Lost the comparison: nothing happens.",
-      "src": "he_RunSpyKillerCheck.c:66"
+      "src": "he_RunSpyKillerCheck:41"
     },
     {
       "from": "hunting",
@@ -174,12 +173,12 @@
         "ch_StartMovement"
       ],
       "doc": "Too far: if the spy's target (Spionage f_b4) differs from the assassin's f_ac, the assassin is sent there.",
-      "src": "he_RunSpyKillerCheck.c:76"
+      "src": "he_RunSpyKillerCheck:51"
     }
   ],
   "notes": [
     "The caller treats 0 as keep hunting (state 7 again) and both 1 and -1 as go to assassin state 6.",
-    "The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction.c:264, he_RunSpyKillerCheck.c:45).",
+    "The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction:217, he_RunSpyKillerCheck:20).",
     "After a catch the caller leaves state 7, so the final state stands for the end of the hunt, not for a stored value."
   ]
 }

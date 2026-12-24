@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 651 774" width="651" height="774" role="img" aria-labelledby="t d" data-machine="graveyard-section-flags" data-body="0 74 651 700">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 651 774" width="651" height="774" role="img" aria-labelledby="t d" data-machine="graveyard-section-flags" data-key="6b3b76180aa3" data-body="0 74 651 700">
 <title id="t">Graveyard section activation</title><desc id="d">A graveyard record has four section active bytes (+0x18 to +0x1b) for plot types 0 to 3. gv_ActivateSection opens sections 1 to 3. A plot command is only accepted when gv_CheckSlotActive finds the section of its plot type allocated and active.</desc>
 <style>
 .fa-bg{fill:#0a1130}

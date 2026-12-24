@@ -50,15 +50,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | ground |  | Normal pointer | The pointer leaves all targets. |  |  | `cut_UpdateCombatHoverTarget.c:80` |
-| 1 | any state | exit | `selected > 0 && over_button == 0` | Escape pointer | The selected fighters could leave the battle here. |  |  | `cut_UpdateCombatHoverTarget.c:131` |
-| 2 | any state | point | `selected > 0 && over_button == 0` | Conquest pointer | The selected fighters could take this point. |  |  | `cut_UpdateCombatHoverTarget.c:134` |
-| 3 | any state | goods | `selected > 0 && over_button == 0` | Goods pointer | The selected fighters could take these goods. |  |  | `cut_UpdateCombatHoverTarget.c:137` |
-| 4 | any state | person | `selected > 0 && over_button == 0 && attackable` | Weapon pointer | The selected fighters could attack this person. |  |  | `cut_UpdateCombatHoverTarget.c:146` |
-| 5 | any state | exit |  | Normal pointer | Nobody is selected, or a button lies in between. |  |  | `cut_UpdateCombatHoverTarget.c:126` |
-| 6 | any state | point |  | Normal pointer | Nobody is selected, or a button lies in between. |  |  | `cut_UpdateCombatHoverTarget.c:126` |
-| 7 | any state | goods |  | Normal pointer | Nobody is selected, or a button lies in between. |  |  | `cut_UpdateCombatHoverTarget.c:126` |
-| 8 | any state | person |  | Normal pointer | The person is one of the own men, or nobody is selected. |  |  | `cut_UpdateCombatHoverTarget.c:144` |
+| 0 | any state | ground |  | Normal pointer | The pointer leaves all targets. |  |  | `cut_UpdateCombatHoverTarget:42` |
+| 1 | any state | exit | `selected > 0 && over_button == 0` | Escape pointer | The selected fighters could leave the battle here. |  |  | `cut_UpdateCombatHoverTarget:93` |
+| 2 | any state | point | `selected > 0 && over_button == 0` | Conquest pointer | The selected fighters could take this point. |  |  | `cut_UpdateCombatHoverTarget:96` |
+| 3 | any state | goods | `selected > 0 && over_button == 0` | Goods pointer | The selected fighters could take these goods. |  |  | `cut_UpdateCombatHoverTarget:99` |
+| 4 | any state | person | `selected > 0 && over_button == 0 && attackable` | Weapon pointer | The selected fighters could attack this person. |  |  | `cut_UpdateCombatHoverTarget:108` |
+| 5 | any state | exit |  | Normal pointer | Nobody is selected, or a button lies in between. |  |  | `cut_UpdateCombatHoverTarget:88` |
+| 6 | any state | point |  | Normal pointer | Nobody is selected, or a button lies in between. |  |  | `cut_UpdateCombatHoverTarget:88` |
+| 7 | any state | goods |  | Normal pointer | Nobody is selected, or a button lies in between. |  |  | `cut_UpdateCombatHoverTarget:88` |
+| 8 | any state | person |  | Normal pointer | The person is one of the own men, or nobody is selected. |  |  | `cut_UpdateCombatHoverTarget:106` |
 
 ## Events
 
@@ -89,5 +89,5 @@ stateDiagram-v2
 ## Notes
 
 - Weapon names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8, read from the game's text data).
-- Line 144 would show the weapon pointer over own men with the right shift key, but line 88 counts no selected fighter while the key is held, so that case cannot occur.
+- cut_UpdateCombatHoverTarget:107 would show the weapon pointer over own men with the right shift key, but cut_UpdateCombatHoverTarget:51 counts no selected fighter while the key is held, so that case cannot occur.
 - The GOLDTL build of this function was used here.

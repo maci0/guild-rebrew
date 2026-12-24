@@ -8,7 +8,6 @@
   "summary": "main_RunRainierProtectionCheck loads math64.dll, calls its export _Rainier@0 and checks the returned number with a small fixed calculation. main_VerifyMath64Protection ends the process with exit(-1) when the check fails.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c",
       "function": "main_RunRainierProtectionCheck",
       "module": "GOLDTL",
       "va": "0x00544a90",
@@ -93,7 +92,7 @@
         "LoadLibraryA"
       ],
       "doc": "The library was found next to the game.",
-      "src": "main_RunRainierProtectionCheck.c:23"
+      "src": "main_RunRainierProtectionCheck:16"
     },
     {
       "from": "start",
@@ -106,7 +105,7 @@
         "MessageBoxA"
       ],
       "doc": "The library is missing or blocked; an error box with the title Fehler is shown.",
-      "src": "main_RunRainierProtectionCheck.c:52"
+      "src": "main_RunRainierProtectionCheck:45"
     },
     {
       "from": "loaded",
@@ -114,7 +113,7 @@
       "event": "run",
       "guard": "export_found",
       "doc": "The check function is called.",
-      "src": "main_RunRainierProtectionCheck.c:35"
+      "src": "main_RunRainierProtectionCheck:28"
     },
     {
       "from": "loaded",
@@ -127,7 +126,7 @@
         "FreeLibrary"
       ],
       "doc": "The library has no _Rainier@0 export, so it is not the expected file.",
-      "src": "main_RunRainierProtectionCheck.c:28"
+      "src": "main_RunRainierProtectionCheck:21"
     },
     {
       "from": "called",
@@ -141,7 +140,7 @@
         "FreeLibrary"
       ],
       "doc": "The value matches: three times the value must equal 0x1773, so the expected return is 0x7d1 (2001).",
-      "src": "main_RunRainierProtectionCheck.c:49"
+      "src": "main_RunRainierProtectionCheck:42"
     },
     {
       "from": "called",
@@ -151,7 +150,7 @@
         "ret = -1"
       ],
       "doc": "The value is wrong. The library stays loaded on this path.",
-      "src": "main_RunRainierProtectionCheck.c:47"
+      "src": "main_RunRainierProtectionCheck:40"
     }
   ],
   "notes": [

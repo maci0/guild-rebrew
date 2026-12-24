@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 710" width="808" height="710" role="img" aria-labelledby="t d" data-machine="app-io-input-snapshot-queue" data-body="0 74 808 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 710" width="808" height="710" role="img" aria-labelledby="t d" data-machine="app-io-input-snapshot-queue" data-key="72fe4b885941" data-body="0 74 808 636">
 <title id="t">Queued mouse snapshots</title><desc id="d">A table of 32 mouse state records (0x4c bytes each, base 0x14ce980, pending flag at +0x48). io_UpdateMouseClickState appends a copy of the device-side state whenever a button, click, drag or wheel field differs from the last published copy. io_PopQueuedInputState hands the oldest record to the game once per frame. New records go behind the highest pending slot and slot 0 is never written, so at most 31 records wait.</desc>
 <style>
 .fa-bg{fill:#0a1130}

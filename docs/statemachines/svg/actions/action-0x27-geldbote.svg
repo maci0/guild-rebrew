@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 714" width="497" height="714" role="img" aria-labelledby="t d" data-machine="action-0x27-geldbote" data-body="0 74 497 640">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 714" width="497" height="714" role="img" aria-labelledby="t d" data-machine="action-0x27-geldbote" data-key="26a1c8b36444" data-body="0 74 497 640">
 <title id="t">Action 0x27 (HE_GELDBOTE) money messenger</title><desc id="d">Runs kind 0x27, named HE_GELDBOTE (money messenger). The create handler schedules it 24 hours ahead. The single dispatch tells the owner (text 0x190b) and books the amount at +0xb4 for the town at +0xb0 with cm_SendSellObjekt, then frees the record.</desc>
 <style>
 .fa-bg{fill:#0a1130}

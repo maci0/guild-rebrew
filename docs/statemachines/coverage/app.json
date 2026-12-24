@@ -1,287 +1,271 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
+    "functions": ["WinMain"],
     "verdict": "machine",
     "machine": "app-winmain-program-flow",
     "reason": "Program start, session loop and shutdown, read from the GoldTL bytes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/am_RunBuergermeisterUpgrade.c",
+    "functions": ["am_RunBuergermeisterUpgrade"],
     "verdict": "stateless",
     "reason": "Body is a single return of the constant 0; it reads and writes no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/am_RunBuyObjektAP.c",
+    "functions": ["am_RunBuyObjektAP"],
     "verdict": "stateless",
     "reason": "Body is a single return of the constant 0; it reads and writes no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/am_RunDummyFortpflanzung.c",
+    "functions": ["am_RunDummyFortpflanzung"],
     "verdict": "stateless",
     "reason": "Body is a single return of the constant 8; it reads and writes no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/am_RunDummyRechtschaffenheit.c",
+    "functions": ["am_RunDummyRechtschaffenheit"],
     "verdict": "stateless",
     "reason": "Body is a single return of the constant 6; it reads and writes no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/am_RunDummySicherheit.c",
+    "functions": ["am_RunDummySicherheit"],
     "verdict": "stateless",
     "reason": "Body is a single return of the constant 7; it reads and writes no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/am_StartBetriebUpgradenAP.c",
+    "functions": ["am_StartBetriebUpgradenAP"],
     "verdict": "stateless",
     "reason": "Body is a single return of the constant 0; it reads and writes no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/am_StartBuyObjektAP.c",
+    "functions": ["am_StartBuyObjektAP"],
     "verdict": "stateless",
     "reason": "Body is a single return of the constant 0; it reads and writes no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/am_StartDummyRechtschaffenheit.c",
+    "functions": ["am_StartDummyRechtschaffenheit"],
     "verdict": "lookup",
     "reason": "Maps its arguments to a result code (6 when the first and third argument are 0, else 0) and stores nothing."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/am_StartDummySicherheit.c",
+    "functions": ["am_StartDummySicherheit"],
     "verdict": "lookup",
     "reason": "Maps its arguments to a result code (7 when actor kind and busy are 0, else 0) and stores nothing."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_input_state.c",
+    "functions": ["io_PopQueuedInputState", "io_ResetInputToCursor", "io_SetMouseCursorPos"],
     "verdict": "machine",
     "machine": "app-io-input-snapshot-queue",
     "reason": "Holds the mouse snapshot queue; its reset function is also a step of app-io-input-frame-poll."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/client_initial_state.c",
-    "verdict": "stateless",
-    "reason": "Start values of variables only, no function."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/game_float_constants.c",
-    "verdict": "stateless",
-    "reason": "Only constant data, no code: float tables (for example gm_CannonShotParameters, gm_InitialTraitRanges) and int tables (cm_GameSpeedTickMs, grave and field capacities, gm_TitleWealthThresholds)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/init_LoadGebaeudeScene.c",
+    "functions": ["init_LoadGebaeudeScene"],
     "verdict": "machine",
     "machine": "app-init-scene-context",
     "reason": "Unloaded, loaded and reload states of a building interior scene context."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/init_LoadObjektScene.c",
+    "functions": ["init_LoadObjektScene"],
     "verdict": "part-of",
     "machine": "app-init-scene-context",
     "reason": "Objekt type variant of the same scene context lifecycle, read from the GoldTL bytes."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_AppendText.c",
+    "functions": ["io_AppendText"],
     "verdict": "machine",
     "machine": "app-io-append-text-directives",
     "reason": "Directive letter dispatch for dialog window text."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_CloseRegistryKey.c",
+    "functions": ["io_CloseRegistryKey"],
     "verdict": "part-of",
     "machine": "app-io-registry-key",
     "reason": "Closes the handle opened by io_OpenRegistryKey."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c",
+    "functions": ["io_FormatEntityNameMarkup"],
     "verdict": "machine",
     "machine": "app-io-entity-name-format",
     "reason": "Dispatch over nine name layouts."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c",
+    "functions": ["io_FormatTextBuffer"],
     "verdict": "machine",
     "machine": "app-io-format-text-directives",
     "reason": "Directive letter dispatch; the pending article state is in app-io-format-text-article."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c",
+    "functions": ["io_InitDirectInputMouse"],
     "verdict": "machine",
     "machine": "app-io-directinput-devices",
     "reason": "Creation and acquisition of the DirectInput mouse and keyboard."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_LoadIniSettings.c",
+    "functions": ["io_LoadIniSettings"],
     "verdict": "stateless",
     "reason": "Straight-line list of game.INI reads into option globals; no branch and no value that is later advanced."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_OpenRegistryKey.c",
+    "functions": ["io_OpenRegistryKey"],
     "verdict": "machine",
     "machine": "app-io-registry-key",
     "reason": "Open for read, open for write, closed."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_PollDirectInputMouse.c",
+    "functions": ["io_PollDirectInputMouse"],
     "verdict": "part-of",
     "machine": "app-io-input-frame-poll",
     "reason": "Alternative immediate mouse poll, modelled as the immediate-poll event."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_PollInputSnapshots.c",
-    "verdict": "part-of",
-    "machine": "app-io-input-snapshot-queue",
-    "reason": "Pops queued snapshots into the published mouse state."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/io_PollKeyboardInput.c",
+    "functions": ["io_PollKeyboardInput"],
     "verdict": "machine",
     "machine": "app-io-keyboard-repeat",
     "reason": "Key repeat delay and repeat states."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_PollMouseInput.c",
+    "functions": ["io_PollMouseInput"],
     "verdict": "machine",
     "machine": "app-io-mouse-event-dispatch",
     "reason": "Dispatch of buffered DirectInput mouse events by offset."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c",
+    "functions": ["io_UpdateMouseClickState"],
     "verdict": "machine",
     "machine": "app-io-mouse-left-click",
     "reason": "Left button click, double click and drag detector; right and middle buttons are in app-io-mouse-secondary-button."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_CloseFrameRateTimer.c",
+    "functions": ["main_CloseFrameRateTimer"],
     "verdict": "part-of",
     "machine": "app-frame-rate-timer",
     "reason": "Removes the sampler callback."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_ExitToFrameHandler.c",
+    "functions": ["main_ExitToFrameHandler"],
     "verdict": "part-of",
     "machine": "app-frame-handler-stack",
     "reason": "Requests unwinding to a named handler."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_ExitToGameLoop.c",
+    "functions": ["main_ExitToGameLoop"],
     "verdict": "part-of",
     "machine": "app-frame-handler-stack",
     "reason": "Requests unwinding to the round loop."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c",
+    "functions": ["main_HandleHotkeyAction"],
     "verdict": "machine",
     "machine": "app-game-speed-hotkeys",
     "reason": "Game speed level changes from the numpad keys."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_InitComMovieState.c",
+    "functions": ["main_InitComMovieState"],
     "verdict": "part-of",
     "machine": "app-winmain-program-flow",
     "reason": "Called in the intro movie step: CoInitialize and reset of the movie state word."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_InitFrameRateTimer.c",
+    "functions": ["main_InitFrameRateTimer"],
     "verdict": "machine",
     "machine": "app-frame-rate-timer",
     "reason": "Gold variant of the open step (main_InitFrameProfile in GoldTL and GoldDETL)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_LeaveMovieStateUnchanged.c",
+    "functions": ["main_LeaveMovieStateUnchanged"],
     "verdict": "stateless",
     "reason": "Empty function body."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_OpenEngine.c",
+    "functions": ["main_OpenEngine"],
     "verdict": "machine",
     "machine": "app-engine-open",
     "reason": "Ordered engine start-up phases."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c",
+    "functions": ["main_ProcessGameHotkeys"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
     "reason": "Forwards the frame's key to the hotkey dispatch."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_RunAdvanceGameDialog.c",
+    "functions": ["main_RunAdvanceGameDialog"],
     "verdict": "machine",
     "machine": "app-advance-game-dialog",
     "reason": "Fast-forward dialog loop."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+    "functions": ["main_RunFrameLoop"],
     "verdict": "machine",
     "machine": "app-frame-loop",
     "reason": "Phases of one frame; sub-machines hang off its states. Also the primary source of ui-dialog-loop, the run loop every modal dialog shares."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
+    "functions": ["main_RunGameLoop"],
     "verdict": "machine",
     "machine": "app-game-session",
     "reason": "Session lifecycle read from the GoldTL bytes; the round loop is app-round-loop."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c",
+    "functions": ["main_RunRainierProtectionCheck"],
     "verdict": "machine",
     "machine": "app-rainier-protection-check",
     "reason": "Load, call, verify and release of math64.dll."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_RundenBeginn.c",
+    "functions": ["main_RundenBeginn"],
     "verdict": "part-of",
     "machine": "app-round-loop",
     "reason": "Round start step of the round loop."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_WindowProc.c",
+    "functions": ["main_WindowProc"],
     "verdict": "machine",
     "machine": "app-window-messages",
     "reason": "Window message dispatch; focus handling is app-window-activation."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c",
+    "functions": ["sv_ClearObjectSelection", "sv_HandleObjects"],
     "verdict": "machine",
     "machine": "app-sv-click-target",
     "reason": "Per-frame click reaction by hovered target."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/sv_UpdateObjectSelection.c",
+    "functions": ["sv_UpdateObjectSelection"],
     "verdict": "machine",
     "machine": "app-sv-person-selection",
     "reason": "Selection box, move and gate orders, recount."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/sv_UpdateSceneHover.c",
+    "functions": ["sv_UpdateSceneHover"],
     "verdict": "machine",
     "machine": "app-sv-scene-hover",
     "reason": "Hover target kind and cursor shape."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_AcquireKeyboard.c",
+    "functions": ["io_AcquireKeyboard"],
     "verdict": "part-of",
     "machine": "app-io-directinput-devices",
     "reason": "Acquire step for the keyboard."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_AcquireMouse.c",
+    "functions": ["io_AcquireMouse"],
     "verdict": "part-of",
     "machine": "app-io-directinput-devices",
     "reason": "Acquire step for the mouse."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_InitFrameProfile.c",
+    "functions": ["main_InitFrameProfile"],
     "verdict": "part-of",
     "machine": "app-frame-rate-timer",
     "reason": "Registers the sampler callback in GoldTL and GoldDETL."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_SampleFrameCounter.c",
+    "functions": ["main_SampleFrameCounter"],
     "verdict": "part-of",
     "machine": "app-frame-rate-timer",
     "reason": "The sampler callback."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_SwapMouseButtons.c",
+    "functions": ["io_SwapMouseButtons"],
     "verdict": "part-of",
     "machine": "app-io-mouse-event-dispatch",
     "reason": "Left and right button swap applied while mouse events are dispatched."

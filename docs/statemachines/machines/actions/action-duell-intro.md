@@ -54,18 +54,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create |  | 0 Open popup | The prompt starts its life with a 2 hour deadline, measured from creation until the popup is actually opened. |  | `gm_AddTime` | `he_InitDuellIntro.c:30` |
-| 1 | 0 Open popup | tick | `!duel_valid` | Record freed | The duel is off because the request or a duelist is gone, so the player is not asked. Closes the popup if one exists. If the kind 0x47 record was found: its due_time = now and cm_SendSetHE(-1) for it. Then he_FreeAction. | `answer = duel_found ? 3 : 0` | `d2_CloseActionPopup` `cm_SendSetHE` `he_FreeAction` | `he_RunDuellIntro.c:141` |
-| 2 | 0 Open popup | tick | `duel_valid && popup_created` | 1 Waiting for button | The challenged player sees who demands the duel and has two hours to answer. Popup built: voice sample NeueMessage_s_01 unless gm_InWorldHud == 2, text 0x1d6c, portrait tile of the challenger, text 0x1d6b. Start time = now, due_time = now + 2 hours, action_state++. |  | `d2_CreateActionPopupSlot` `sb_PlayVoice` `d2_SetForm` `io_AppendText` `d2_BuildPersonStatusDesc` `d2_DrawPersonTile` `gm_AddTime` | `he_RunDuellIntro.c:133` |
-| 3 | 0 Open popup | tick | `duel_valid && !popup_created` | Record freed | No popup slot: the record is freed without telling the kind 0x47 record, which then runs into its own 24 hour timeout. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunDuellIntro.c:150` |
-| 4 | 1 Waiting for button | tick | `!duel_valid` | Record freed | The duel request or one of the duelists vanished while the popup was open. The popup closes and the request, if it still exists, is ended. | `answer = duel_found ? 3 : 0` | `d2_CloseActionPopup` `cm_SendSetHE` `he_FreeAction` | `he_RunDuellIntro.c:141` |
-| 5 | 1 Waiting for button | tick | `deadline_passed` | Record freed | The player let the two hours pass, which counts as a refusal. he_DeclineDuell runs and the popup closes. | `answer = 2` | `he_DeclineDuell` `d2_CloseActionPopup` `he_FreeAction` | `he_RunDuellIntro.c:85` |
-| 6 | 1 Waiting for button | tick | `!prompt_active \|\| button == -1` | 1 Waiting for button | The player has not answered yet, or another prompt currently has the input focus. Keep waiting. |  |  | `he_RunDuellIntro.c:91` |
-| 7 | 1 Waiting for button | tick | `button == 2` | Record freed | The player accepts the duel. Both duelists are notified and the duel request moves on to the agreed state. | `answer = 1` | `he_AcceptDuell` `d2_CloseActionPopup` `he_FreeAction` | `he_RunDuellIntro.c:97` |
-| 8 | 1 Waiting for button | tick | `button == 1` | Record freed | The player refuses the duel. The refusal costs the target favor with the office holders and ends the request. | `answer = 2` | `he_DeclineDuell` `d2_CloseActionPopup` `he_FreeAction` | `he_RunDuellIntro.c:100` |
-| 9 | 1 Waiting for button | tick | `button != 1 && button != 2` | Record freed | Any other button closes the popup and frees the record without calling accept or decline. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunDuellIntro.c:103` |
-| 10 | any state | cancel |  | -2 Cancelled by framework | The challenged character is gone or dead, so the framework marks the prompt as cancelled. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 11 | -2 Cancelled by framework | tick |  | Record freed | Same abort path as an invalid duel record. | `answer = duel_found ? 3 : 0` | `d2_CloseActionPopup` `cm_SendSetHE` `he_FreeAction` | `he_RunDuellIntro.c:141` |
+| 0 | Record allocated | create |  | 0 Open popup | The prompt starts its life with a 2 hour deadline, measured from creation until the popup is actually opened. |  | `gm_AddTime` | `he_InitDuellIntro:4` |
+| 1 | 0 Open popup | tick | `!duel_valid` | Record freed | The duel is off because the request or a duelist is gone, so the player is not asked. Closes the popup if one exists. If the kind 0x47 record was found: its due_time = now and cm_SendSetHE(-1) for it. Then he_FreeAction. | `answer = duel_found ? 3 : 0` | `d2_CloseActionPopup` `cm_SendSetHE` `he_FreeAction` | `he_RunDuellIntro:76` |
+| 2 | 0 Open popup | tick | `duel_valid && popup_created` | 1 Waiting for button | The challenged player sees who demands the duel and has two hours to answer. Popup built: voice sample NeueMessage_s_01 unless gm_InWorldHud == 2, text 0x1d6c, portrait tile of the challenger, text 0x1d6b. Start time = now, due_time = now + 2 hours, action_state++. |  | `d2_CreateActionPopupSlot` `sb_PlayVoice` `d2_SetForm` `io_AppendText` `d2_BuildPersonStatusDesc` `d2_DrawPersonTile` `gm_AddTime` | `he_RunDuellIntro:68` |
+| 3 | 0 Open popup | tick | `duel_valid && !popup_created` | Record freed | No popup slot: the record is freed without telling the kind 0x47 record, which then runs into its own 24 hour timeout. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunDuellIntro:85` |
+| 4 | 1 Waiting for button | tick | `!duel_valid` | Record freed | The duel request or one of the duelists vanished while the popup was open. The popup closes and the request, if it still exists, is ended. | `answer = duel_found ? 3 : 0` | `d2_CloseActionPopup` `cm_SendSetHE` `he_FreeAction` | `he_RunDuellIntro:76` |
+| 5 | 1 Waiting for button | tick | `deadline_passed` | Record freed | The player let the two hours pass, which counts as a refusal. he_DeclineDuell runs and the popup closes. | `answer = 2` | `he_DeclineDuell` `d2_CloseActionPopup` `he_FreeAction` | `he_RunDuellIntro:20` |
+| 6 | 1 Waiting for button | tick | `!prompt_active \|\| button == -1` | 1 Waiting for button | The player has not answered yet, or another prompt currently has the input focus. Keep waiting. |  |  | `he_RunDuellIntro:26` |
+| 7 | 1 Waiting for button | tick | `button == 2` | Record freed | The player accepts the duel. Both duelists are notified and the duel request moves on to the agreed state. | `answer = 1` | `he_AcceptDuell` `d2_CloseActionPopup` `he_FreeAction` | `he_RunDuellIntro:32` |
+| 8 | 1 Waiting for button | tick | `button == 1` | Record freed | The player refuses the duel. The refusal costs the target favor with the office holders and ends the request. | `answer = 2` | `he_DeclineDuell` `d2_CloseActionPopup` `he_FreeAction` | `he_RunDuellIntro:35` |
+| 9 | 1 Waiting for button | tick | `button != 1 && button != 2` | Record freed | Any other button closes the popup and frees the record without calling accept or decline. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunDuellIntro:38` |
+| 10 | any state | cancel |  | -2 Cancelled by framework | The challenged character is gone or dead, so the framework marks the prompt as cancelled. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 11 | -2 Cancelled by framework | tick |  | Record freed | Same abort path as an invalid duel record. | `answer = duel_found ? 3 : 0` | `d2_CloseActionPopup` `cm_SendSetHE` `he_FreeAction` | `he_RunDuellIntro:76` |
 
 ## Events
 
@@ -96,6 +96,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Gold edition: accept button value is 0 instead of 2 and the popup uses the Gold control layout (he_RunDuellIntro.c:56-62). The state logic is the same.
+- Gold edition: accept button value is 0 instead of 2 and the popup uses the Gold control layout (the DUELL_ macros above he_RunDuellIntro). The state logic is the same.
 - Any action_state other than 0, 1, -1, -2 returns without action (default case).
-- The flags value 9 comes from the create request built in he_StartDuellCutscene.c:134; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check.
+- The flags value 9 comes from the create request built in he_StartDuellCutscene:110; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check.

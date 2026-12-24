@@ -9,14 +9,12 @@
   "stateVar": "d2_OverlayAnimSlotId",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetOverlayAnimation.c",
       "function": "d2_SetOverlayAnimation",
       "module": "GOLDTL",
       "va": "0x00473a90",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetMouseCursor.c",
       "function": "d2_SetMouseCursor",
       "module": "GOLDTL",
       "va": "0x00473680",
@@ -81,7 +79,7 @@
         "d2_GetResourceData",
         "d2_AllocAnimationSlot"
       ],
-      "src": "d2_SetOverlayAnimation.c:19",
+      "src": "d2_SetOverlayAnimation:8",
       "doc": "Game code attaches an animation to the mouse pointer."
     },
     {
@@ -93,7 +91,7 @@
         "d2_AllocAnimationSlot"
       ],
       "doc": "The old slot is cleared first.",
-      "src": "d2_SetOverlayAnimation.c:15"
+      "src": "d2_SetOverlayAnimation:4"
     },
     {
       "from": "active",
@@ -105,7 +103,7 @@
       "calls": [
         "d2_ClearAnimationSlot"
       ],
-      "src": "d2_SetOverlayAnimation.c:22",
+      "src": "d2_SetOverlayAnimation:11",
       "doc": "The pointer animation is removed and the pointer returns to the normal cursor."
     },
     {
@@ -115,7 +113,7 @@
       "actions": [
         "cursor = 0"
       ],
-      "src": "d2_SetOverlayAnimation.c:26",
+      "src": "d2_SetOverlayAnimation:15",
       "doc": "There was nothing to remove; the cursor is still reset to the normal one."
     },
     {
@@ -125,7 +123,7 @@
       "actions": [
         "cursor = newCursor"
       ],
-      "src": "d2_SetMouseCursor.c:5",
+      "src": "d2_SetMouseCursor:3",
       "doc": "Game code selects a different mouse cursor shape."
     },
     {
@@ -135,7 +133,7 @@
       "actions": [
         "cursor = newCursor"
       ],
-      "src": "d2_SetMouseCursor.c:5",
+      "src": "d2_SetMouseCursor:3",
       "doc": "Game code selects a different mouse cursor shape while the overlay stays."
     }
   ],

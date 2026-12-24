@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunBeatUp",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBeatUp.c",
       "module": "GOLDTL",
       "va": "0x00499950",
       "basis": "source"
@@ -91,7 +90,7 @@
       ],
       "returns": "0x18",
       "doc": "The character sends thugs after the victim.",
-      "src": "ai_RunBeatUp.c:34"
+      "src": "ai_RunBeatUp:14"
     },
     {
       "from": "*",
@@ -102,7 +101,7 @@
       ],
       "returns": "0",
       "doc": "No victim named, or the victim is gone.",
-      "src": "ai_RunBeatUp.c:27"
+      "src": "ai_RunBeatUp:7"
     }
   ],
   "notes": [

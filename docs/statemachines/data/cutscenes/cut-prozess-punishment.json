@@ -8,14 +8,12 @@
   "summary": "Turns the sentence of the judge into consequences for the convicted person. The hosting machine sends the needed commands.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteProzessPunishment.c",
       "function": "cut_ExecuteProzessPunishment",
       "module": "GOLDTL",
       "va": "0x004f6850",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_FormatProzessPunishment.c",
       "function": "cut_FormatProzessPunishment",
       "module": "GOLDTL",
       "va": "0x004f6ce0",
@@ -153,7 +151,7 @@
       "from": "waiting",
       "to": "route",
       "event": "sentence-given",
-      "src": "cut_ExecuteProzessPunishment.c:42",
+      "src": "cut_ExecuteProzessPunishment:14",
       "doc": "The host carries out what the judge decided."
     },
     {
@@ -163,7 +161,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "cut_ExecuteProzessPunishment.c:44",
+      "src": "cut_ExecuteProzessPunishment:16",
       "doc": "The mildest or the third level: the pillory, for one day (sentence 0) or three days (sentence 2)."
     },
     {
@@ -177,7 +175,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "cut_ExecuteProzessPunishment.c:58",
+      "src": "cut_ExecuteProzessPunishment:30",
       "doc": "One payment."
     },
     {
@@ -191,7 +189,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "cut_ExecuteProzessPunishment.c:86",
+      "src": "cut_ExecuteProzessPunishment:58",
       "doc": "Four payments."
     },
     {
@@ -204,7 +202,7 @@
       "calls": [
         "cm_SendBlockCharacter"
       ],
-      "src": "cut_ExecuteProzessPunishment.c:100",
+      "src": "cut_ExecuteProzessPunishment:72",
       "doc": "Locked up for a short, middle or long term."
     },
     {
@@ -214,7 +212,7 @@
       "calls": [
         "amt_SendOfficeCommand"
       ],
-      "src": "cut_ExecuteProzessPunishment.c:103",
+      "src": "cut_ExecuteProzessPunishment:75",
       "doc": "The office is taken away."
     },
     {
@@ -224,7 +222,7 @@
       "calls": [
         "cm_RequestChangeAttribute"
       ],
-      "src": "cut_ExecuteProzessPunishment.c:109",
+      "src": "cut_ExecuteProzessPunishment:81",
       "doc": "The title is lowered."
     },
     {
@@ -239,7 +237,7 @@
         "cm_EnqueueStagedPacket",
         "amt_SendOfficeCommand"
       ],
-      "src": "cut_ExecuteProzessPunishment.c:154",
+      "src": "cut_ExecuteProzessPunishment:126",
       "doc": "The office falls vacant and the execution is put on the calendar."
     },
     {
@@ -253,17 +251,17 @@
         "cm_SendBlockCharacter",
         "cm_EnqueueStagedPacket"
       ],
-      "src": "cut_ExecuteProzessPunishment.c:150",
+      "src": "cut_ExecuteProzessPunishment:122",
       "doc": "The execution is put on the calendar."
     },
     {
       "from": "route",
       "to": "waiting",
-      "src": "cut_ExecuteProzessPunishment.c:156",
+      "src": "cut_ExecuteProzessPunishment:128",
       "doc": "An unknown sentence has no effect."
     }
   ],
   "notes": [
-    "The execution time is set near line 140 (one day later, at 10:00). The method is random among five (line 145)."
+    "The execution time is set near cut_ExecuteProzessPunishment:111 (one day later, at 10:00). The method is random among five (cut_ExecuteProzessPunishment:116)."
   ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 834 378" width="834" height="378" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-stock-slot" data-body="0 74 834 304">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 834 378" width="834" height="378" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-stock-slot" data-key="aec92d618273" data-body="0 74 834 304">
 <title id="t">Produktion stock grid slot</title><desc id="d">Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. The tile elements of a claimed slot are handled by ui-d2-produktion-slot-tile.</desc>
 <style>
 .fa-bg{fill:#0a1130}

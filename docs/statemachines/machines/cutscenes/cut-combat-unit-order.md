@@ -56,19 +56,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for an order | order | `fit` | Understanding the task | The fighter is able to act. |  |  | `cut_AssignCombatUnitOrder.c:31` |
-| 1 | Waiting for an order | order |  | No new order | The fighter is dead or lies on the ground. |  |  | `cut_AssignCombatUnitOrder.c:31` |
-| 2 | Understanding the task | automatic | `task == 0` | Looking for a target | Task: attack. |  | `gm_GetEquippedCombatGear` | `cut_AssignCombatUnitOrder.c:33` |
-| 3 | Understanding the task | automatic | `task == 5 && found` | Order sent | Task: run for the nearest exit. | `order = 3` | `d3_FindNearestEscapeNode` `gm_IssueEscapeOrder` | `cut_AssignCombatUnitOrder.c:68` |
-| 4 | Understanding the task | automatic | `task == 1 && found` | Order sent | Task: carry off the nearest goods of the enemy. | `order = 6` | `d3_FindNearestEnemyWare` `he_QueueTradeWareCommand` | `cut_AssignCombatUnitOrder.c:75` |
-| 5 | Understanding the task | automatic | `task == 2 && found` | Order sent | Task: take the nearest conquest point. | `order = 4` | `d3_FindNearestConquerNode` `cut_AssignConquerTarget` | `cut_AssignCombatUnitOrder.c:82` |
-| 6 | Understanding the task | automatic | `task == 4 && found` | Order sent | Task: guard. The fighter steps back (order 7) to a good place near the current position. | `order = 7` | `cut_AssignGuardOrder` | `cut_AssignCombatUnitOrder.c:87` |
-| 7 | Understanding the task | automatic | `task == 3` | Order sent | Task: cheer. The fighter gets order 8 and cheers. | `order = 8` | `cut_SendExitSlotCommand` | `cut_AssignCombatUnitOrder.c:90` |
-| 8 | Understanding the task | automatic |  | No new order | There is no exit, no goods, no conquest point or no tile to guard within reach. A guard order is not sent when gm_FindBestBalancedTile finds no tile (cut_AssignGuardOrder returns -1). |  |  | `cut_AssignCombatUnitOrder.c:71` |
-| 9 | Looking for a target | automatic | `weapon != 0 && ammo <= 0` | No new order | The weapon is empty. |  |  | `cut_AssignCombatUnitOrder.c:36` |
-| 10 | Looking for a target | automatic | `weapon == 2 && found` | Order sent | A thrown weapon is aimed at the nearby cell with the most enemies and the fewest comrades close to it. | `order = 2` | `gm_FindBestCombatCell` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:52` |
-| 11 | Looking for a target | automatic | `weapon != 2 && found` | Order sent | The fighter goes for a chosen enemy. | `order = 2` | `cut_FindCombatTarget` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:60` |
-| 12 | Looking for a target | automatic |  | No new order | No worthwhile target was found. |  |  | `cut_AssignCombatUnitOrder.c:64` |
+| 0 | Waiting for an order | order | `fit` | Understanding the task | The fighter is able to act. |  |  | `cut_AssignCombatUnitOrder:9` |
+| 1 | Waiting for an order | order |  | No new order | The fighter is dead or lies on the ground. |  |  | `cut_AssignCombatUnitOrder:9` |
+| 2 | Understanding the task | automatic | `task == 0` | Looking for a target | Task: attack. |  | `gm_GetEquippedCombatGear` | `cut_AssignCombatUnitOrder:11` |
+| 3 | Understanding the task | automatic | `task == 5 && found` | Order sent | Task: run for the nearest exit. | `order = 3` | `d3_FindNearestEscapeNode` `gm_IssueEscapeOrder` | `cut_AssignCombatUnitOrder:46` |
+| 4 | Understanding the task | automatic | `task == 1 && found` | Order sent | Task: carry off the nearest goods of the enemy. | `order = 6` | `d3_FindNearestEnemyWare` `he_QueueTradeWareCommand` | `cut_AssignCombatUnitOrder:53` |
+| 5 | Understanding the task | automatic | `task == 2 && found` | Order sent | Task: take the nearest conquest point. | `order = 4` | `d3_FindNearestConquerNode` `cut_AssignConquerTarget` | `cut_AssignCombatUnitOrder:60` |
+| 6 | Understanding the task | automatic | `task == 4 && found` | Order sent | Task: guard. The fighter steps back (order 7) to a good place near the current position. | `order = 7` | `cut_AssignGuardOrder` | `cut_AssignCombatUnitOrder:65` |
+| 7 | Understanding the task | automatic | `task == 3` | Order sent | Task: cheer. The fighter gets order 8 and cheers. | `order = 8` | `cut_SendExitSlotCommand` | `cut_AssignCombatUnitOrder:68` |
+| 8 | Understanding the task | automatic |  | No new order | There is no exit, no goods, no conquest point or no tile to guard within reach. A guard order is not sent when gm_FindBestBalancedTile finds no tile (cut_AssignGuardOrder returns -1). |  |  | `cut_AssignCombatUnitOrder:49` |
+| 9 | Looking for a target | automatic | `weapon != 0 && ammo <= 0` | No new order | The weapon is empty. |  |  | `cut_AssignCombatUnitOrder:14` |
+| 10 | Looking for a target | automatic | `weapon == 2 && found` | Order sent | A thrown weapon is aimed at the nearby cell with the most enemies and the fewest comrades close to it. | `order = 2` | `gm_FindBestCombatCell` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder:30` |
+| 11 | Looking for a target | automatic | `weapon != 2 && found` | Order sent | The fighter goes for a chosen enemy. | `order = 2` | `cut_FindCombatTarget` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder:38` |
+| 12 | Looking for a target | automatic |  | No new order | No worthwhile target was found. |  |  | `cut_AssignCombatUnitOrder:42` |
 
 ## Events
 
@@ -97,5 +97,5 @@ stateDiagram-v2
 ## Notes
 
 - Task 3 gives order 8, cheer; order 7 is step back. The function name says that the fighter leaves his order slot, which the order codes do not support.
-- gm_FindBestCombatCell (RELOC, gm_FindBestCombatCell.c:43) walks the grid cells in a diamond around the thrower, skips empty cells (0) and border cells (0xd), and scores each with gm_ScorePositionBalance (RELOC): plus 70/d for every living enemy and minus 70/d for every living comrade other than the thrower within twice the search radius (d = distance to the cell). It returns the best cell, and reports success only when its score exceeds 5, so a throw that would hit friends as much as foes is not made.
-- The test at line 30 is wide: a fighter without a character object also passes it and would be read through a null pointer at line 40.
+- gm_FindBestCombatCell (RELOC, gm_FindBestCombatCell:34) walks the grid cells in a diamond around the thrower, skips empty cells (0) and border cells (0xd), and scores each with gm_ScorePositionBalance (RELOC): plus 70/d for every living enemy and minus 70/d for every living comrade other than the thrower within twice the search radius (d = distance to the cell). It returns the best cell, and reports success only when its score exceeds 5, so a throw that would hit friends as much as foes is not made.
+- The test at cut_AssignCombatUnitOrder:8 is wide: a fighter without a character object also passes it and would be read through a null pointer at cut_AssignCombatUnitOrder:18.

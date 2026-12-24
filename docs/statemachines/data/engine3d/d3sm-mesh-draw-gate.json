@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3sm_DrawMeshTriangles",
-      "file": "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c",
       "module": "GOLDTL",
       "va": "0x0045a9d0",
       "status": "RELOC",
@@ -198,7 +197,7 @@
   ],
   "notes": [
     "Read from GoldTL 0x0045a9d0. Checked natively: the null returns at 0x0045a9e6 and 0x0045a9f4, the exclusion test, the steep test with constant 0.05 and flag 0x10, the back face test and the twelve corner tests ending at 0x0045adf7. The vertex projection adds 0.875 (0x00662e5c) to both image coordinates (0x0045ab88, 0x0045ab9b) and the widening at 0x0045ae05 to 0x0045b05f picks the corner by the neighbour table at 0x00662c7c, moves it by -0.875 times the normal and the other two by +0.875 times it, then clamps all three to 0 .. width - 1, as in the C text.",
-    "Both image axes are tested against viewport.width, also in the C text (lines 185 to 216).",
+    "Both image axes are tested against viewport.width, also in the C text (d3sm_DrawMeshTriangles:96-127).",
     "The flag byte passed to the rasterizer packs: not excluded, object flag 8, object flag 4.",
     "steps = clamp((int)(50 / viewport.ext[0] + 0.5) / 4, 1, 4) (computed at 0x0045aa30 to 0x0045aa9e) is the last argument of d3_RasterizeHeightTriangle, which stores it in d3_RasterHeightParam (0x01040620, store at 0x0045631c). d3_RasterizeTriangleSpans (0x00455d30) passes it to the span callback: d3_RasterizeHeightSpanAndMarkGrid and d3_FillDiamondAreaIfHeight (both EXACT) use it as the radius of the diamond of grid cells they mark around each covered pixel; d3_RasterizeFlatHeightSpan ignores it.",
     "GOLDDETL 0x0044fa90 (same C status) has the GOLDTL instruction sequence with only relocated addresses changed."

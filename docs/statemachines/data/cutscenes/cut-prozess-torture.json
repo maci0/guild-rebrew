@@ -8,21 +8,18 @@
   "summary": "The accuser picks an instrument, the torturer may secretly go easy on the defendant, and then the pain of each round is added up. The defendant confesses when the total passes his endurance or a single round is too much for him.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunProzess.c",
       "function": "cut_RunProzess",
       "module": "GOLDTL",
       "va": "0x004dcf50",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_EvaluateTortureStep.c",
       "function": "cut_EvaluateTortureStep",
       "module": "GOLDTL",
       "va": "0x00493920",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_CalcTrialTortureRounds.c",
       "function": "gm_CalcTrialTortureRounds",
       "module": "GOLDTL",
       "va": "0x004938c0",
@@ -238,7 +235,7 @@
       "from": "rounds-run",
       "to": "weigh",
       "event": "round",
-      "src": "cut_EvaluateTortureStep.c:35",
+      "src": "cut_EvaluateTortureStep:26",
       "doc": "The defendant suffers one more round."
     },
     {
@@ -249,7 +246,7 @@
         "total = (total + pain) * (lucky ? 3 : 4) / 4",
         "confessed = 1"
       ],
-      "src": "cut_EvaluateTortureStep.c:37",
+      "src": "cut_EvaluateTortureStep:28",
       "doc": "The pain is more than the defendant can bear in total."
     },
     {
@@ -260,7 +257,7 @@
         "total = total + limit",
         "confessed = 1"
       ],
-      "src": "cut_EvaluateTortureStep.c:45",
+      "src": "cut_EvaluateTortureStep:36",
       "doc": "This one round was too much for him."
     },
     {
@@ -271,7 +268,7 @@
         "total = total + pain",
         "round++"
       ],
-      "src": "cut_EvaluateTortureStep.c:53",
+      "src": "cut_EvaluateTortureStep:44",
       "doc": "He has survived all rounds without a word."
     },
     {
@@ -282,7 +279,7 @@
         "round++",
         "limit = limit * 4 / 5"
       ],
-      "src": "cut_EvaluateTortureStep.c:50",
+      "src": "cut_EvaluateTortureStep:41",
       "doc": "He grits his teeth, but the next round will be harder to bear."
     }
   ],

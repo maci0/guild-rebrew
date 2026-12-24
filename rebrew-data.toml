@@ -1328,9 +1328,9 @@ size = 29
 section = ".data"
 storage_kind = "literal"
 note = "Exact complete compiler string literal, no independent C global or data verification claim. Original unit/expression content attested."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:58+00:00"
+link_symbol = "??_C@_0BN@BCCC@D?3?2develop?2Units?2d3?2d3_d3d?4c?$AA@"
 
 ["GOLD.0x005f944c".verification]
 status = "DISPLACED"
@@ -1349,9 +1349,9 @@ size = 41
 section = ".data"
 storage_kind = "literal"
 note = "Exact complete compiler string literal, no independent C global or data verification claim. Original unit/expression content attested."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:58+00:00"
+link_symbol = "??_C@_0CJ@HGGF@d3d_Device?9?$DOlpVtbl?9?$DOEndScene?$CId3d@"
 
 ["GOLD.0x005faf08".verification]
 status = "DRIFT"
@@ -1380,15 +1380,16 @@ built_va = "0x5bf7b0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005fb800"]
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SceneEvents"
 kind = "GLOBAL"
 type = "SCENE_EVENT_ENTRY[8]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:27:49+00:00"
 size = 288
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb800".verification]
 status = "DISPLACED"
@@ -2859,16 +2860,16 @@ built_va = "0x1cf0925"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633418"]
-file = "src/Develop/Units/d3/d3_d3d.h"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3d_Device"
 kind = "GLOBAL"
 type = "void *"
 size = 4
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Declaration-only native4-byte accessed view; no storage definition or data verification. Complete allocation owner and interface type unresolved. Device name attested in native diagnostic; LastResult name inferred."
 updated_by = "data"
-updated_at = "2026-12-19T03:15:31+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 
 ["GOLD.0x00633418".verification]
 status = "DISPLACED"
@@ -4238,15 +4239,16 @@ built_va = "0x6b705c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00f83ea4"]
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_ActiveMethodCount"
 kind = "GLOBAL"
 type = "int"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:19+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+storage_kind = "object"
 
 ["GOLD.0x00f83ea4".verification]
 status = "DISPLACED"
@@ -4257,14 +4259,16 @@ built_va = "0x61f234"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00f86900"]
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_ActiveMethodStack"
 kind = "GLOBAL"
-type = "int[]"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+type = "int[73]"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+storage_kind = "object"
+size = 292
 
 ["GOLD.0x00f86900".verification]
 status = "DISPLACED"
@@ -5994,14 +5998,16 @@ built_va = "0x6a5d08"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0067a470"]
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SceneEvents"
 kind = "GLOBAL"
 type = "SCENE_EVENT_ENTRY[8]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T09:59:23+00:00"
+updated_at = "2026-12-24T23:27:55+00:00"
 size = 288
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a470".verification]
 status = "DISPLACED"
@@ -6901,12 +6907,13 @@ file = "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c"
 name = "str_empty"
 kind = "STRING"
 type = "char[1]"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-11T14:27:21+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
 storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL) passed as dummy name; native push operand proved; extent 1, no separate allocation claimed."
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDTL.0x006b5c60".verification]
 status = "DISPLACED"
@@ -8583,14 +8590,16 @@ built_va = "0x70a2d8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x01008524"]
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_ActiveMethodCount"
 kind = "GLOBAL"
 type = "int"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:34:52+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+storage_kind = "object"
 
 ["GOLDTL.0x01008524".verification]
 status = "DISPLACED"
@@ -8601,13 +8610,16 @@ built_va = "0x70a364"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0100af80"]
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_ActiveMethodStack"
 kind = "GLOBAL"
-type = "int[]"
-section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:18:48+00:00"
+type = "int[73]"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:54+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+storage_kind = "object"
+size = 292
 
 ["GOLDTL.0x0100af80".verification]
 status = "DISPLACED"
@@ -23150,15 +23162,15 @@ built_va = "0x61f3d8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00fe7a20"]
-file = "src/Develop/Units/d3/d3_d3d.h"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3d_PrecacheBuffer"
 kind = "DATA"
 type = "D3D_TL_VERTEX[3]"
 storage_kind = "object"
-section = ".data"
+section = ".bss"
 note = "Name d3d_PrecacheBuffer attested in native d3_d3d.c DrawPrimitive diagnostic. Declaration-only address view passed to DrawPrimitive; complete allocation extent, vertex declaration and storage owner unresolved. No storage or initialized-data verification is claimed."
 updated_by = "data"
-updated_at = "2026-12-24T10:24:43+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 size = 96
 
 ["GOLD.0x00fe7a20".verification]
@@ -23232,13 +23244,15 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLDTL.0x01008420"]
 type = "char[260]"
 name = "am_MethodIniPath"
-section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "GLOBAL"
 note = "Native GetModuleFileNameA capacity 0x104 and next slot ai_ActiveMethodCount at +0x104 bound a 260-byte buffer. Owner remains unresolved; the linked placeholder is one byte."
 updated_by = "data"
-updated_at = "2026-12-19T06:42:58+00:00"
+updated_at = "2026-12-24T23:34:48+00:00"
 size = 260
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+storage_kind = "object"
 
 ["GOLDTL.0x01008420".verification]
 status = "DISPLACED"
@@ -23251,14 +23265,15 @@ measured_at = "2026-12-05T20:56:49.429771+00:00"
 ["GOLDTL.0x01008540"]
 type = "AM_METHOD[73]"
 name = "am_Methods"
-section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "GLOBAL"
 note = "Native initialization clears 0x49 records of 0x94 bytes; linked placeholder is 4 bytes and native owner is unresolved."
-updated_by = "verify"
-updated_at = "2026-12-05T20:34:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:57+00:00"
 size = 10804
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+storage_kind = "object"
 
 ["GOLDTL.0x01008540".verification]
 status = "DISPLACED"
@@ -23271,13 +23286,15 @@ measured_at = "2026-12-05T20:34:07+00:00"
 ["GOLD.0x00f83da0"]
 type = "char[260]"
 name = "am_MethodIniPath"
-section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "GLOBAL"
 note = "Native GetModuleFileNameA capacity 0x104 and next slot ai_ActiveMethodCount at +0x104 bound a 260-byte buffer. Owner remains unresolved; the linked placeholder is one byte."
 updated_by = "data"
-updated_at = "2026-12-19T06:42:51+00:00"
+updated_at = "2026-12-24T23:34:17+00:00"
 size = 260
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+storage_kind = "object"
 
 ["GOLD.0x00f83da0".verification]
 status = "DISPLACED"
@@ -23290,14 +23307,15 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00f83ec0"]
 type = "AM_METHOD[73]"
 name = "am_Methods"
-section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "GLOBAL"
 note = "Native initialization clears 0x49 records of 0x94 bytes; linked placeholder is 4 bytes and native owner is unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:24+00:00"
 size = 10804
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+storage_kind = "object"
 
 ["GOLD.0x00f83ec0".verification]
 status = "DISPLACED"
@@ -23311,14 +23329,14 @@ measured_at = "2026-12-17T23:57:07+00:00"
 type = "char[1]"
 name = "str_empty"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "STRING"
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:43+00:00"
 storage_kind = "literal"
 size = 1
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLD.0x00631090".verification]
 status = "DISPLACED"
@@ -24392,12 +24410,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633410"]
 name = "d3d_VertexBuffer"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 note = "Inferred pointer-slot name from the m_alloc(0x10000, d3d:VertexBuffer) store, getter and free/zero uses. Declaration only; complete allocation and defining source owner unknown. Native sites and rejecting controls: .scratch/goal92-getter/REPORT.md."
-updated_by = "verify"
-updated_at = "2026-10-18T19:40:33+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:12+00:00"
+storage_kind = "object"
+size = 4
+file = "src/Develop/Units/d3/d3_d3d.c"
+type = "void*"
 
 ["GOLD.0x00633410".verification]
 status = "DISPLACED"
@@ -25504,11 +25525,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char"
 name = "d3_RenderAmbientOnly"
 section = ".bss"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+file = "src/Develop/Units/d3/d3_d3d.c"
 note = "Type conflict canonicalized: majority .c declaration 'char' (2 of 3 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
 size = 1
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7ffa".verification]
 status = "DISPLACED"
@@ -25522,12 +25545,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "VECTOR3"
 name = "d3_SceneAmbientColor"
 section = ".data"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+file = "src/Develop/Units/d3/d3_d3d.c"
 note = "Type conflict canonicalized: majority .c declaration 'VECTOR3' (7 of 8 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T11:42:45+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:28+00:00"
 size = 12
 storage_kind = "object"
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
 
 ["GOLDTL.0x0067bbdc".verification]
 status = "DISPLACED"
@@ -25541,11 +25565,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char"
 name = "d3_LightingEnabled"
 section = ".data"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+file = "src/Develop/Units/d3/d3_d3d.c"
 note = "Type conflict canonicalized: majority .c declaration 'char' (2 of 3 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
 size = 1
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a2ac".verification]
 status = "DISPLACED"
@@ -26898,13 +26924,14 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *"
 name = "txt_NoEntityName"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (3 of 4 .c files). Native text-pointer table view: backing txt_TextEntries, byte offset 0x6908. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
-updated_by = "data"
-updated_at = "2026-12-07T22:38:14+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:27+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLDTL.0x014abc28".verification]
 status = "DISPLACED"
@@ -28061,14 +28088,15 @@ built_va = "0x8809d8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x01052bd0"]
-type = "Flags"
+type = "D3_DISPLAY_CONFIG"
 name = "d3_RenderQualityFlags"
 section = ".bss"
-file = "src/Develop/Units/d3/d3_ConfigureSceneRenderQuality.c"
+file = "src/Develop/Units/d3/d3_d3d.c"
 note = "Type conflict resolved from source usage evidence: field access g_1052bd0.on; memcpy(g_1052bd0, flags, 8) buffer."
 updated_by = "data"
-updated_at = "2026-12-14T07:14:45+00:00"
-size = 1
+updated_at = "2026-12-24T23:37:18+00:00"
+size = 8
+storage_kind = "object"
 
 ["GOLDTL.0x01052bd0".verification]
 status = "DISPLACED"
@@ -29872,26 +29900,25 @@ updated_at = "2026-12-19T06:35:27+00:00"
 
 ["GOLDTL.0x0068e020"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:26:34+00:00"
 
 ["GOLD.0x0060f2f0"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:26:28+00:00"
 
 ["GOLD.0x0060f2f0".verification]
 status = "DISPLACED"
@@ -29903,14 +29930,14 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDDETL.0x006385a0"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:26:37+00:00"
 
 ["GOLDTL.0x00690648"]
 name = "gm_WorkerMaleHeadSets"
@@ -34053,19 +34080,23 @@ section = ".data"
 kind = "GLOBAL"
 name = "d3_RenderAmbientOnly"
 type = "char"
-section = ".data"
+section = ".bss"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7ad0"]
 kind = "GLOBAL"
 name = "d3_RenderQualityFlags"
-type = "Flags"
-section = ".data"
-size = 1
+type = "D3_DISPLAY_CONFIG"
+section = ".bss"
+size = 8
 updated_by = "data"
-updated_at = "2026-12-14T07:15:02+00:00"
+updated_at = "2026-12-24T23:37:20+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00624f10"]
 kind = "GLOBAL"
@@ -34074,7 +34105,9 @@ type = "char"
 section = ".data"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00fe74a0"]
 kind = "GLOBAL"
@@ -34845,10 +34878,12 @@ updated_at = "2026-12-24T21:54:11+00:00"
 kind = "GLOBAL"
 name = "ai_ActiveMethodCount"
 type = "int"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:34:40+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDETL.0x0079cd44"]
 kind = "GLOBAL"
@@ -39655,8 +39690,9 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:37:09+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
 storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLDTL.0x006a42c8"]
 type = "char[5]"
@@ -43687,7 +43723,9 @@ name = "flt_inv_255"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3b808081"
 
 ["GOLDTL.0x0066293c"]
 type = "float"
@@ -59992,7 +60030,9 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLDDETL.0x0064e61c"]
 type = "char[5]"
@@ -63741,7 +63781,9 @@ name = "flt_inv_255"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3b808081"
 
 ["GOLDDETL.0x0061585c"]
 type = "float"
@@ -69335,9 +69377,11 @@ name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:33+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:49+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb920".verification]
 status = "DISPLACED"
@@ -69352,9 +69396,10 @@ type = "char[30]"
 name = "str_d3e_RegisterEvent_eventtable"
 size = 30
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:27:49+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLD.0x005fb92c".verification]
 status = "DISPLACED"
@@ -69369,9 +69414,10 @@ type = "char[35]"
 name = "str_d3e_RegisterSceneEvent_eventtable"
 size = 35
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:27:49+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLD.0x005fb94c".verification]
 status = "DISPLACED"
@@ -89251,8 +89297,9 @@ name = "d3_CachedViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a290"]
 type = "float"
@@ -89260,8 +89307,9 @@ name = "d3_CachedViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a294"]
 type = "float"
@@ -89269,8 +89317,9 @@ name = "d3_CachedViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a298"]
 type = "float"
@@ -89278,8 +89327,9 @@ name = "d3_CachedViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a29c"]
 type = "float"
@@ -89287,8 +89337,9 @@ name = "d3_CachedProjZNear"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a2a0"]
 type = "float"
@@ -89296,8 +89347,9 @@ name = "d3_CachedProjZFar"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a2a4"]
 type = "float"
@@ -89305,8 +89357,9 @@ name = "d3_CachedProjFov"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a2a8"]
 type = "float"
@@ -89314,8 +89367,9 @@ name = "d3_CachedProjAspect"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a374"]
 type = "int"
@@ -89348,9 +89402,11 @@ name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:55+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a59c"]
 type = "char[30]"
@@ -89358,7 +89414,9 @@ name = "str_d3e_RegisterEvent_eventtable"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:55+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLDTL.0x0067a5bc"]
 type = "char[35]"
@@ -89366,7 +89424,9 @@ name = "str_d3e_RegisterSceneEvent_eventtable"
 size = 35
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:55+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLDTL.0x0067a930"]
 type = "char[5]"
@@ -95295,73 +95355,91 @@ updated_at = "2026-12-04T15:19:58+00:00"
 type = "unsigned char"
 name = "d3_TextureMipSkip"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ff9"]
 type = "unsigned char"
 name = "d3_WBufferEnabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ffb"]
 type = "unsigned char"
 name = "d3_AdditiveBlendActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ffc"]
 type = "unsigned char"
 name = "d3_AlphaTestActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ffd"]
 type = "unsigned char"
 name = "d3_ScenePassFogActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ffe"]
 type = "unsigned char"
 name = "d3_CullDisabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7fff"]
 type = "unsigned char"
 name = "d3_SphereEnvMapActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b8000"]
 type = "char"
 name = "d3_ReflectionPassActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b8001"]
 type = "unsigned char"
 name = "d3_AnisotropicFilterEnabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b8004"]
 type = "char"
@@ -99629,41 +99707,51 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "float"
 name = "d3_CachedMaterialAlpha"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052bdc"]
 type = "int"
 name = "d3_CachedMaterialColor"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052be0"]
-type = "struct D3D_VIEWPORT8"
+type = "char[24]"
 name = "d3_D3DViewport"
 size = 24
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052c00"]
 type = "float[16]"
 name = "d3_ProjectionMatrix"
 size = 64
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052c40"]
 type = "char"
 name = "d3_CachedMaterialFlags"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052de0"]
 type = "int"
@@ -102131,8 +102219,9 @@ name = "d3_CachedViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624ef4"]
 type = "float"
@@ -102140,8 +102229,9 @@ name = "d3_CachedViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624ef8"]
 type = "float"
@@ -102149,8 +102239,9 @@ name = "d3_CachedViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624efc"]
 type = "float"
@@ -102158,8 +102249,9 @@ name = "d3_CachedViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f00"]
 type = "float"
@@ -102167,8 +102259,9 @@ name = "d3_CachedProjZNear"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f04"]
 type = "float"
@@ -102176,8 +102269,9 @@ name = "d3_CachedProjZFar"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f08"]
 type = "float"
@@ -102185,8 +102279,9 @@ name = "d3_CachedProjFov"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f0c"]
 type = "float"
@@ -102194,8 +102289,9 @@ name = "d3_CachedProjAspect"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f54"]
 type = "int"
@@ -102228,9 +102324,11 @@ name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:59+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0062517c"]
 type = "char[30]"
@@ -102238,7 +102336,9 @@ name = "str_d3e_RegisterEvent_eventtable"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLDDETL.0x0062519c"]
 type = "char[35]"
@@ -102246,7 +102346,9 @@ name = "str_d3e_RegisterSceneEvent_eventtable"
 size = 35
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLDDETL.0x00625510"]
 type = "char[5]"
@@ -107939,73 +108041,91 @@ updated_at = "2026-12-04T15:20:19+00:00"
 type = "unsigned char"
 name = "d3_TextureMipSkip"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00661319"]
 type = "unsigned char"
 name = "d3_WBufferEnabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131b"]
 type = "unsigned char"
 name = "d3_AdditiveBlendActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131c"]
 type = "unsigned char"
 name = "d3_AlphaTestActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131d"]
 type = "unsigned char"
 name = "d3_ScenePassFogActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131e"]
 type = "unsigned char"
 name = "d3_CullDisabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131f"]
 type = "unsigned char"
 name = "d3_SphereEnvMapActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00661320"]
 type = "char"
 name = "d3_ReflectionPassActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00661321"]
 type = "unsigned char"
 name = "d3_AnisotropicFilterEnabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00661324"]
 type = "char"
@@ -112160,41 +112280,51 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "float"
 name = "d3_CachedMaterialAlpha"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7adc"]
 type = "int"
 name = "d3_CachedMaterialColor"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7ae0"]
-type = "struct D3D_VIEWPORT8"
+type = "char[24]"
 name = "d3_D3DViewport"
 size = 24
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:20+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7b00"]
 type = "float[16]"
 name = "d3_ProjectionMatrix"
 size = 64
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7b40"]
 type = "char"
 name = "d3_CachedMaterialFlags"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7ce0"]
 type = "int"
@@ -129248,21 +129378,25 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "AM_METHOD[73]"
 name = "am_Methods"
 size = 10804
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 note = "Native initialization clears 0x49 records of 0x94 bytes; native owner is unresolved."
 updated_by = "data"
-updated_at = "2026-12-05T20:33:31+00:00"
+updated_at = "2026-12-24T23:34:46+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDETL.0x00faff60"]
 type = "char[260]"
 name = "am_MethodIniPath"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 note = "Native GetModuleFileNameA capacity 0x104 and next slot ai_ActiveMethodCount at +0x104 bound a 260-byte buffer. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T06:43:04+00:00"
+updated_at = "2026-12-24T23:34:37+00:00"
 size = 260
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDTL.0x00681758"]
 storage_kind = "object"
@@ -146187,7 +146321,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+link_symbol = "??_C@_0BN@BCCC@D?3?2develop?2Units?2d3?2d3_d3d?4c?$AA@"
 
 ["GOLDDE.0x005faf08"]
 name = "str_d3d_Device_EndScene"
@@ -146197,7 +146332,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+link_symbol = "??_C@_0CJ@HGGF@d3d_Device?9?$DOlpVtbl?9?$DOEndScene?$CId3d@"
 
 ["GOLDDE.0x005fb5b0"]
 name = "d3_ActiveScene"
@@ -146240,7 +146376,9 @@ size = 288
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:27:52+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_event.c"
 
 ["GOLDDE.0x005fb920"]
 name = "d3e_EventHandlerResolver"
@@ -146248,9 +146386,11 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:35+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:52+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005fb92c"]
 name = "str_d3e_RegisterEvent_eventtable"
@@ -146258,7 +146398,9 @@ type = "char[30]"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:27:52+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLDDE.0x005fb94c"]
 name = "str_d3e_RegisterSceneEvent_eventtable"
@@ -146266,7 +146408,9 @@ type = "char[35]"
 size = 35
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:27:52+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLDDE.0x005fbd00"]
 name = "d3_ActiveFogPaletteIndex"
@@ -149046,7 +149190,8 @@ section = ".data"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:26:31+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 
 ["GOLDDE.0x00611190"]
 name = "str_Avatar_not_found_in_savegame"
@@ -155197,20 +155342,25 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00633410"]
 name = "d3d_VertexBuffer"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:15+00:00"
+storage_kind = "object"
+size = 4
+file = "src/Develop/Units/d3/d3_d3d.c"
+type = "void*"
 
 ["GOLDDE.0x00633418"]
 name = "d3d_Device"
 type = "void *"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633438"]
 name = "d3_EditorModeEnabled"
@@ -160612,36 +160762,45 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "am_MethodIniPath"
 type = "char[260]"
 size = 260
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:26+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDE.0x00f83ea4"]
 name = "ai_ActiveMethodCount"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:29+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDE.0x00f83ec0"]
 name = "am_Methods"
 type = "AM_METHOD[73]"
 size = 10804
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:35+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDE.0x00f86900"]
 name = "ai_ActiveMethodStack"
-type = "int[]"
-section = ".data"
+type = "int[73]"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:32+00:00"
+storage_kind = "object"
+size = 292
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDE.0x00f86a24"]
 name = "ai_MeisterTradeAbortFlag"
@@ -161843,12 +162002,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 ["GOLDDE.0x00fe7a20"]
 name = "d3d_PrecacheBuffer"
 type = "D3D_TL_VERTEX[3]"
-section = ".data"
+section = ".bss"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:52+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 size = 96
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe7a80"]
 name = "tb_TimeCaps"
@@ -163278,10 +163438,12 @@ updated_at = "2026-12-23T08:10:46+00:00"
 type = "unsigned char"
 name = "d3_TextureMipSkip"
 size = 1
-section = ".data"
+section = ".bss"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-23T08:10:46+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x006f22d4"]
 type = "float"
@@ -163407,10 +163569,12 @@ updated_at = "2026-12-23T08:10:47+00:00"
 type = "unsigned char"
 name = "d3_TextureMipSkip"
 size = 1
-section = ".data"
+section = ".bss"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-23T08:10:47+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x006f22d4"]
 type = "float"
@@ -165034,8 +165198,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb970"]
 name = "d3_BlitWeightedFloorRowsProc"
@@ -165529,7 +165694,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0063341c"]
 name = "d3d_Viewport"
@@ -165537,7 +165704,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633420"]
 name = "d3d_ZBuffer"
@@ -165545,7 +165714,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0063342e"]
 name = "d3d_balpha"
@@ -165553,7 +165724,9 @@ type = "unsigned char"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633432"]
 name = "d3d_AlternateBlend"
@@ -165561,7 +165734,9 @@ type = "unsigned char"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633448"]
 name = "d3_FrameVertexCount"
@@ -168335,7 +168510,9 @@ type = "D3D_RENDER_OPTIONS"
 size = 12
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:43+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00fe798d"]
 name = "g_fe798d"
@@ -168361,7 +168538,9 @@ type = "D3D_TEX_FORMATS"
 size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:43+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00fe79c4"]
 name = "g_fe79c4"
@@ -176345,8 +176524,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005fb970"]
 name = "d3_BlitWeightedFloorRowsProc"
@@ -176822,7 +177002,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0063341c"]
 name = "d3d_Viewport"
@@ -176830,7 +177012,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633420"]
 name = "d3d_ZBuffer"
@@ -176838,7 +177022,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0063342e"]
 name = "d3d_balpha"
@@ -176846,7 +177032,9 @@ type = "unsigned char"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633432"]
 name = "d3d_AlternateBlend"
@@ -176854,7 +177042,9 @@ type = "unsigned char"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633448"]
 name = "d3_FrameVertexCount"
@@ -179620,7 +179810,9 @@ type = "D3D_RENDER_OPTIONS"
 size = 12
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:52+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe798d"]
 name = "g_fe798d"
@@ -179646,7 +179838,9 @@ type = "D3D_TEX_FORMATS"
 size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:52+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe79c4"]
 name = "g_fe79c4"
@@ -184489,10 +184683,13 @@ size = 4
 
 ["GOLDDETL.0x00fb2ac0"]
 name = "ai_ActiveMethodStack"
-type = "int[]"
+type = "int[73]"
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:25+00:00"
+updated_at = "2026-12-24T23:34:43+00:00"
+storage_kind = "object"
+size = 292
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDETL.0x00fb2c20"]
 name = "g_100b0e0"
@@ -188096,7 +188293,9 @@ name = "d3d_MinMipSize"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x005f9430"]
 type = "float"
@@ -188104,8 +188303,9 @@ name = "d3d_ViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f9434"]
 type = "float"
@@ -188113,8 +188313,9 @@ name = "d3d_ViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f9438"]
 type = "float"
@@ -188122,8 +188323,9 @@ name = "d3d_ViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f943c"]
 type = "float"
@@ -188131,8 +188333,9 @@ name = "d3d_ViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f9440"]
 type = "float"
@@ -188140,8 +188343,9 @@ name = "d3d_ViewportNearClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f9444"]
 type = "float"
@@ -188149,8 +188353,9 @@ name = "d3d_ViewportFarClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb5c0"]
 type = "int"
@@ -188218,7 +188423,9 @@ name = "d3_WBufferEnabled"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0063342f"]
 type = "unsigned char"
@@ -188226,7 +188433,9 @@ name = "d3d_AdditiveBlend"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633430"]
 type = "unsigned char"
@@ -188234,7 +188443,9 @@ name = "d3d_ColorKeyMode"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633431"]
 type = "unsigned char"
@@ -188242,7 +188453,9 @@ name = "d3d_ColorKeyEnabled"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633433"]
 type = "unsigned char"
@@ -188250,7 +188463,9 @@ name = "d3d_OptionsCached"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633434"]
 type = "unsigned char"
@@ -188258,7 +188473,9 @@ name = "d3d_HasMultitexture"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0063348c"]
 type = "float"
@@ -188594,15 +188811,19 @@ name = "d3d_ZBufferMemoryCaps"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00fe7620"]
-type = "int[10]"
+type = "D3D_TEX_FORMATS"
 name = "d3d_UsedZBufferFormat"
-size = 40
+size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_at = "2026-12-24T23:37:12+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00fe7680"]
 type = "DD_DEVICE"
@@ -188610,7 +188831,9 @@ name = "d3d_UsedCard"
 size = 824
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:43+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0146358c"]
 type = "int"
@@ -189022,7 +189245,9 @@ name = "d3d_MinMipSize"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x005f9430"]
 type = "float"
@@ -189030,8 +189255,9 @@ name = "d3d_ViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f9434"]
 type = "float"
@@ -189039,8 +189265,9 @@ name = "d3d_ViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f9438"]
 type = "float"
@@ -189048,8 +189275,9 @@ name = "d3d_ViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f943c"]
 type = "float"
@@ -189057,8 +189285,9 @@ name = "d3d_ViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f9440"]
 type = "float"
@@ -189066,8 +189295,9 @@ name = "d3d_ViewportNearClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f9444"]
 type = "float"
@@ -189075,8 +189305,9 @@ name = "d3d_ViewportFarClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005fb5c0"]
 type = "int"
@@ -189162,7 +189393,9 @@ name = "d3_WBufferEnabled"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0063342f"]
 type = "unsigned char"
@@ -189170,7 +189403,9 @@ name = "d3d_AdditiveBlend"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633430"]
 type = "unsigned char"
@@ -189178,7 +189413,9 @@ name = "d3d_ColorKeyMode"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633431"]
 type = "unsigned char"
@@ -189186,7 +189423,9 @@ name = "d3d_ColorKeyEnabled"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633433"]
 type = "unsigned char"
@@ -189194,7 +189433,9 @@ name = "d3d_OptionsCached"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633434"]
 type = "unsigned char"
@@ -189202,7 +189443,9 @@ name = "d3d_HasMultitexture"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0063348c"]
 type = "float"
@@ -189546,15 +189789,19 @@ name = "d3d_ZBufferMemoryCaps"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe7620"]
-type = "int[10]"
+type = "D3D_TEX_FORMATS"
 name = "d3d_UsedZBufferFormat"
-size = 40
+size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_at = "2026-12-24T23:37:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe7680"]
 type = "DD_DEVICE"
@@ -189562,7 +189809,9 @@ name = "d3d_UsedCard"
 size = 824
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:52+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0146358c"]
 type = "int"
@@ -190546,3 +190795,113 @@ section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 updated_by = "data"
 updated_at = "2026-12-24T21:54:16+00:00"
+
+["GOLDDETL.0x00625050"]
+storage_kind = "object"
+name = "d3_SceneEvents"
+size = 288
+section = ".data"
+file = "src/Develop/Units/d3/d3_event.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:28:11+00:00"
+type = "SCENE_EVENT_ENTRY[8]"
+
+["GOLD.0x00633424"]
+storage_kind = "object"
+name = "d3d_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:12+00:00"
+type = "int"
+
+["GOLD.0x00633428"]
+storage_kind = "object"
+name = "d3d_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:12+00:00"
+type = "int"
+
+["GOLDDE.0x00633424"]
+storage_kind = "object"
+name = "d3d_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:15+00:00"
+type = "int"
+
+["GOLDDE.0x00633428"]
+storage_kind = "object"
+name = "d3d_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:15+00:00"
+type = "int"
+
+["GOLDTL.0x006b7ff0"]
+storage_kind = "object"
+name = "d3d_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:18+00:00"
+type = "int"
+
+["GOLDTL.0x006b7ff4"]
+storage_kind = "object"
+name = "d3d_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:18+00:00"
+type = "int"
+
+["GOLDTL.0x0067a288"]
+storage_kind = "object"
+name = "d3d_MinMipSize"
+size = 4
+section = ".data"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:18+00:00"
+type = "unsigned int"
+
+["GOLDDETL.0x00661310"]
+storage_kind = "object"
+name = "d3d_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:20+00:00"
+type = "int"
+
+["GOLDDETL.0x00661314"]
+storage_kind = "object"
+name = "d3d_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:20+00:00"
+type = "int"
+
+["GOLDDETL.0x00624eec"]
+storage_kind = "object"
+name = "d3d_MinMipSize"
+size = 4
+section = ".data"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:20+00:00"
+type = "unsigned int"

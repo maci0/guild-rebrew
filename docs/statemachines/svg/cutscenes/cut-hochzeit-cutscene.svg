@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 1180" width="838" height="1180" role="img" aria-labelledby="t d" data-machine="cut-hochzeit-cutscene" data-body="0 74 838 1106">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 1180" width="838" height="1180" role="img" aria-labelledby="t d" data-machine="cut-hochzeit-cutscene" data-key="e25c49498d6e" data-body="0 74 838 1106">
 <title id="t">Wedding cutscene (KIRCHE_HOCHZEIT)</title><desc id="d">cut_PlayHochzeitCutscene plays the church wedding of two entities: it loads the HOCHZEIT_NEU sample bank, the KIRCHE_HOCHZEIT scene, the wedding music and a subtitle form, then runs the scripts hochzeit-create, intro and reden1 to reden4 with five spoken parts, each shown as a subtitle. Every wait ends the cutscene early on a right mouse click; the normal end and the abort both go through cut_ReleaseSceneContexts, which plays hochzeit-exit.esc and cleans up.</desc>
 <style>
 .fa-bg{fill:#0a1130}

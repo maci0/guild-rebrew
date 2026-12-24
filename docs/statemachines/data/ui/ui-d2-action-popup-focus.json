@@ -9,14 +9,12 @@
   "stateVar": "tp_d2_ActiveHudSlot",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
       "function": "d2_UpdateActionPopupFocus",
       "module": "GOLDTL",
       "va": "0x00545aa0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateHoverSlotDialogs.c",
       "function": "d2_UpdateHoverSlotDialogs",
       "module": "GOLD",
       "va": "0x0053dd50",
@@ -94,7 +92,7 @@
         "d2_BringFormToFront"
       ],
       "doc": "The player selected another popup button. The old form is hidden and its button deselected, the new form is shown in front, and the clock is paused if the new popup is of a pausing kind.",
-      "src": "d2_UpdateActionPopupFocus.c:51"
+      "src": "d2_UpdateActionPopupFocus:20"
     },
     {
       "from": "open",
@@ -108,7 +106,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player deselected the open popup's button. Its form is hidden and a paused clock runs again.",
-      "src": "d2_UpdateActionPopupFocus.c:40"
+      "src": "d2_UpdateActionPopupFocus:9"
     },
     {
       "from": "none",
@@ -123,21 +121,21 @@
         "d2_BringFormToFront"
       ],
       "doc": "The player selected a popup button. Its form is shown in front and the clock is paused for pausing kinds.",
-      "src": "d2_UpdateActionPopupFocus.c:51"
+      "src": "d2_UpdateActionPopupFocus:20"
     },
     {
       "from": "none",
       "to": "none",
       "event": "update",
       "doc": "The player has selected no popup button, so all popups stay closed.",
-      "src": "d2_UpdateActionPopupFocus.c:37"
+      "src": "d2_UpdateActionPopupFocus:6"
     },
     {
       "from": "open",
       "to": "open",
       "event": "update",
       "doc": "The open popup stays as it is.",
-      "src": "d2_UpdateActionPopupFocus.c:37"
+      "src": "d2_UpdateActionPopupFocus:6"
     }
   ],
   "notes": [

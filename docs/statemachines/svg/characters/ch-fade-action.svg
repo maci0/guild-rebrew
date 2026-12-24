@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 636" width="952" height="636" role="img" aria-labelledby="t d" data-machine="ch-fade-action" data-body="0 74 952 562">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 636" width="952" height="636" role="img" aria-labelledby="t d" data-machine="ch-fade-action" data-key="d4b86f9a18c9" data-body="0 74 952 562">
 <title id="t">Fade action (kind 56)</title><desc id="d">Handler of action kind 56. It fades a character and its attached and low poly models in or out over 50 update ticks. A character that is not in the rendered scene and sector is switched at once. A fade in next to another character is postponed by a wait action.</desc>
 <style>
 .fa-bg{fill:#0a1130}

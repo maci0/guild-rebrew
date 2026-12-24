@@ -48,13 +48,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | check |  | Compare wealth | The yearly title check reaches this person. |  |  | `gm_AdvanceTitle.c:49` |
-| 1 | Compare wealth | automatic | `!valid` | No change | Empty slots, non persons and the dead have no title to raise. |  |  | `gm_AdvanceTitle.c:51` |
-| 2 | Compare wealth | automatic | `rich_enough && title == 1 && !office_found` | No change | The person would qualify, but the town has no place to acquire the title. |  |  | `gm_AdvanceTitle.c:71` |
-| 3 | Compare wealth | automatic | `rich_enough && title == 1` | Invited to first title | The first step up is not automatic. The person is marked as eligible (bit 0x4000) and a human player gets message 0x161d with a jump to the object in the category 0x0f building where the title is acquired. | `invited = 1` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_RequestChangeBits` `he_MessageBoxQuickjump` | `gm_AdvanceTitle.c:77` |
-| 4 | Compare wealth | automatic | `rich_enough && title < 9 && !is_player` | Title raised | An AI person simply receives the next title. | `title++` | `cm_RequestChangeAttribute` | `gm_AdvanceTitle.c:99` |
-| 5 | Compare wealth | automatic | `rich_enough && title < 9` | Title raised | For a human player action 0x69 is created with the new title, which presents the award. The model raises the title at once; in the game that action applies it. | `title++` | `cm_SendCopyEntityData` `gm_AddTime` | `gm_AdvanceTitle.c:158` |
-| 6 | Compare wealth | automatic |  | No change | Not rich enough for the next title, or already at title 9. |  |  | `gm_AdvanceTitle.c:235` |
+| 0 | any state | check |  | Compare wealth | The yearly title check reaches this person. |  |  | `gm_AdvanceTitle:13` |
+| 1 | Compare wealth | automatic | `!valid` | No change | Empty slots, non persons and the dead have no title to raise. |  |  | `gm_AdvanceTitle:15` |
+| 2 | Compare wealth | automatic | `rich_enough && title == 1 && !office_found` | No change | The person would qualify, but the town has no place to acquire the title. |  |  | `gm_AdvanceTitle:35` |
+| 3 | Compare wealth | automatic | `rich_enough && title == 1` | Invited to first title | The first step up is not automatic. The person is marked as eligible (bit 0x4000) and a human player gets message 0x161d with a jump to the object in the category 0x0f building where the title is acquired. | `invited = 1` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_RequestChangeBits` `he_MessageBoxQuickjump` | `gm_AdvanceTitle:41` |
+| 4 | Compare wealth | automatic | `rich_enough && title < 9 && !is_player` | Title raised | An AI person simply receives the next title. | `title++` | `cm_RequestChangeAttribute` | `gm_AdvanceTitle:63` |
+| 5 | Compare wealth | automatic | `rich_enough && title < 9` | Title raised | For a human player action 0x69 is created with the new title, which presents the award. The model raises the title at once; in the game that action applies it. | `title++` | `cm_SendCopyEntityData` `gm_AddTime` | `gm_AdvanceTitle:122` |
+| 6 | Compare wealth | automatic |  | No change | Not rich enough for the next title, or already at title 9. |  |  | `gm_AdvanceTitle:199` |
 
 ## Events
 
@@ -82,8 +82,8 @@ stateDiagram-v2
 
 ## Notes
 
-- After a promotion of a dynasty member (kinds 5, 6, 7) the other human players (kinds 6 and 7) also get an action 0x69 naming the promoted person (lines 140 to 192); the loop stops after gm_PlayerCount notices or at the end of the slot table. When the promoted person is of kind 5 each notice is delayed by gm_RandomMod(4) hours and gm_RandomMod(8) * 7 minutes (line 184). The model does not track these notices.
-- Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (PrepareBuergerrecht.c:25). An AI person runs ai_RunBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (ai_RunBuergerrecht.c:69-74). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog.c:207-223).
-- gm_TitleWealthThresholds (GoldTL 0x006653a0, read from the executable; game_float_constants.c:58) holds 10 entries, 0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000, indexed by title 0 to 9. The check reads index title + 1 capped at 10, so a title 1 person needs more than 320000 and a title 8 person more than 32000000. At title 9 index 10 lies past the table, but title 9 cannot rise anyway.
+- After a promotion of a dynasty member (kinds 5, 6, 7) the other human players (kinds 6 and 7) also get an action 0x69 naming the promoted person (gm_AdvanceTitle:124-197); the loop stops after gm_PlayerCount notices or at the end of the slot table. When the promoted person is of kind 5 each notice is delayed by gm_RandomMod(4) hours and gm_RandomMod(8) * 7 minutes (gm_AdvanceTitle:189). The model does not track these notices.
+- Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (PrepareBuergerrecht:17). An AI person runs ai_RunBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (ai_RunBuergerrecht:19-24). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog:146-162).
+- gm_TitleWealthThresholds (GoldTL 0x006653a0, read from the executable; gm_TitleWealthThresholds:1) holds 10 entries, 0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000, indexed by title 0 to 9. The check reads index title + 1 capped at 10, so a title 1 person needs more than 320000 and a title 8 person more than 32000000. At title 9 index 10 lies past the table, but title 9 cannot rise anyway.
 - The comment above the function in the C file (theft counter) does not match the code.
-- The caller gm_UpdateAllTitles lives in gm_UpdateAllTitles.c.
+- The caller gm_UpdateAllTitles lives in gm_UpdateAllTitles.

@@ -8,14 +8,12 @@
   "summary": "Routes a variadic value write by control kind and edit flags: text edit, numeric edit with optional step rounding, number control (kind 0x45) or a plain two state element.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetElementValue.c",
       "function": "d2_SetElementValue",
       "module": "GOLDTL",
       "va": "0x00472380",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetElementFont.c",
       "function": "d2_SetElementFont",
       "module": "GOLDTL",
       "va": "0x00472900",
@@ -118,7 +116,7 @@
       "actions": [
         "path = 0"
       ],
-      "src": "d2_SetElementValue.c:43",
+      "src": "d2_SetElementValue:16",
       "doc": "The control handle is invalid, so the write is dropped."
     },
     {
@@ -129,7 +127,7 @@
       "actions": [
         "path = 1"
       ],
-      "src": "d2_SetElementValue.c:50",
+      "src": "d2_SetElementValue:23",
       "doc": "The control is a text field and receives the new string."
     },
     {
@@ -143,7 +141,7 @@
       "calls": [
         "d2_GetValueStep"
       ],
-      "src": "d2_SetElementValue.c:69",
+      "src": "d2_SetElementValue:42",
       "doc": "The control is a number field that only allows multiples of a step, so the range and value are rounded to that step."
     },
     {
@@ -154,7 +152,7 @@
       "actions": [
         "path = 2"
       ],
-      "src": "d2_SetElementValue.c:60",
+      "src": "d2_SetElementValue:33",
       "doc": "The control is a plain number field and receives range and value."
     },
     {
@@ -165,7 +163,7 @@
       "actions": [
         "path = 4"
       ],
-      "src": "d2_SetElementValue.c:89",
+      "src": "d2_SetElementValue:62",
       "doc": "The control is a slider or gauge and receives range and value."
     },
     {
@@ -176,7 +174,7 @@
       "actions": [
         "path = 5"
       ],
-      "src": "d2_SetElementValue.c:101",
+      "src": "d2_SetElementValue:74",
       "doc": "Any other element that tracks a state gets that state byte."
     },
     {
@@ -186,7 +184,7 @@
       "actions": [
         "path = 0"
       ],
-      "src": "d2_SetElementValue.c:101",
+      "src": "d2_SetElementValue:74",
       "doc": "The element holds no value at all."
     }
   ],

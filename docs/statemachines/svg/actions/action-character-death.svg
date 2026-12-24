@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1503 1755" width="1503" height="1755" role="img" aria-labelledby="t d" data-machine="action-character-death" data-body="0 74 1503 1681">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1503 1755" width="1503" height="1755" role="img" aria-labelledby="t d" data-machine="action-character-death" data-key="295bf2a8bbf9" data-body="0 74 1503 1681">
 <title id="t">Character death (kind 0x72)</title><desc id="d">Runs the death of an entity (+0xac), kind 0x72, created by he_AllocKillPlayer. The character stops its script and collapses, a player entity gets a staged death cutscene, then the buildings pass to the heir chosen by gm_SelectEntityHeir or to the city and cm_RequestKillSpieler removes the entity. Kind 0x72 is HE_KILL_PLAYER (kill a player character) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

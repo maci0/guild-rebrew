@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d3_UpdateCannonAimCamera",
-      "file": "src/Develop/Units/d3/d3_UpdateCannonAimCamera.c",
       "module": "GOLDTL",
       "va": "0x00587a50",
       "basis": "native"
     },
     {
       "function": "d3_UpdateCannonAimMatrices",
-      "file": "src/Develop/Units/d3/d3_UpdateCannonAimMatrices.c",
       "module": "GOLDTL",
       "va": "0x00587f40",
       "basis": "source"

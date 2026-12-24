@@ -52,17 +52,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to research a recipe nobody in the house knows yet. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `ahm_CalcUnlockDuration` `gm_AddTime` `gm_QueryEntities` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmUnlockRecipe.c:34` |
-| 1 | Being created | create |  | Freed | The alchemist is missing, or the lab has no free recipe slot or no unknown recipe left, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `he_FreeAction` | `he_StartAhmUnlockRecipe.c:45` |
-| 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession. The order is abandoned. |  |  | `he_RunAhmUnlockRecipe.c:32` |
-| 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession before the result was applied. The work is lost. |  |  | `he_RunAhmUnlockRecipe.c:32` |
-| 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeAction` | `he_RunAhmUnlockRecipe.c:69` |
-| 5 | 0 Working | tick | `!open` | 0 Working | Closed: restamp and retry in 1 hour. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe.c:66` |
-| 6 | 1 Work done | tick | `!open` | 1 Work done | The work is finished but the lab is closed. The result is handed over when it opens again. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe.c:66` |
-| 7 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_QueryEntities` `he_NotifyDomizil01` `ahm_UnlockSlotRecipe` `he_AssignActionSlot` `he_FreeAction` | `he_RunAhmUnlockRecipe.c:43` |
-| 8 | 0 Working | tick | `lab_busy` | 0 Working | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe.c:50` |
-| 9 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe.c:61` |
-| 10 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe.c:56` |
+| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to research a recipe nobody in the house knows yet. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `ahm_CalcUnlockDuration` `gm_AddTime` `gm_QueryEntities` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmUnlockRecipe:18` |
+| 1 | Being created | create |  | Freed | The alchemist is missing, or the lab has no free recipe slot or no unknown recipe left, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_PickRandomUnknownRecipe` `he_FreeAction` | `he_StartAhmUnlockRecipe:29` |
+| 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession. The order is abandoned. |  |  | `he_RunAhmUnlockRecipe:12` |
+| 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist is gone or left the profession before the result was applied. The work is lost. |  |  | `he_RunAhmUnlockRecipe:12` |
+| 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeAction` | `he_RunAhmUnlockRecipe:49` |
+| 5 | 0 Working | tick | `!open` | 0 Working | Closed: restamp and retry in 1 hour. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:46` |
+| 6 | 1 Work done | tick | `!open` | 1 Work done | The work is finished but the lab is closed. The result is handed over when it opens again. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:46` |
+| 7 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_QueryEntities` `he_NotifyDomizil01` `ahm_UnlockSlotRecipe` `he_AssignActionSlot` `he_FreeAction` | `he_RunAhmUnlockRecipe:23` |
+| 8 | 0 Working | tick | `lab_busy` | 0 Working | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmUnlockRecipe:30` |
+| 9 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:41` |
+| 10 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmUnlockRecipe:36` |
 
 ## Events
 
@@ -92,5 +92,5 @@ stateDiagram-v2
 ## Notes
 
 - These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The -2 state is consumed in the same call that writes it (the write and the free are in one handler pass); the model shows it as a state so the cancel path is visible.
-- State 1 is checked before the lab busy test (lines 36 and 47), so a finished research completes even while the lab is in use. Refine (0x96) orders the two tests the other way.
-- State -1 also frees the record (line 33).
+- State 1 is checked before the lab busy test (he_RunAhmUnlockRecipe:17,28), so a finished research completes even while the lab is in use. Refine (0x96) orders the two tests the other way.
+- State -1 also frees the record (he_RunAhmUnlockRecipe:14).

@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3_UpdateSceneDetailLevel",
-      "file": "src/Develop/Units/d3/d3_UpdateSceneDetailLevel.c",
       "module": "GOLDTL",
       "va": "0x00516de0",
       "basis": "source"
@@ -148,7 +147,7 @@
         "old = mode"
       ],
       "doc": "The current mode is remembered and a new one is chosen.",
-      "src": "d3_UpdateSceneDetailLevel.c:98"
+      "src": "d3_UpdateSceneDetailLevel:11"
     },
     {
       "from": "pick",
@@ -159,7 +158,7 @@
         "step = 1"
       ],
       "doc": "Small floors and wide city maps always get the full mesh, whatever the option says.",
-      "src": "d3_UpdateSceneDetailLevel.c:101"
+      "src": "d3_UpdateSceneDetailLevel:14"
     },
     {
       "from": "pick",
@@ -170,7 +169,7 @@
         "step = 4"
       ],
       "doc": "Option value 0 selects the coarsest mesh.",
-      "src": "d3_UpdateSceneDetailLevel.c:113"
+      "src": "d3_UpdateSceneDetailLevel:26"
     },
     {
       "from": "pick",
@@ -181,7 +180,7 @@
         "step = 2"
       ],
       "doc": "Option value 1 selects the half mesh.",
-      "src": "d3_UpdateSceneDetailLevel.c:119"
+      "src": "d3_UpdateSceneDetailLevel:32"
     },
     {
       "from": "pick",
@@ -192,14 +191,14 @@
         "step = 1"
       ],
       "doc": "Option value 2 selects the full mesh.",
-      "src": "d3_UpdateSceneDetailLevel.c:125"
+      "src": "d3_UpdateSceneDetailLevel:38"
     },
     {
       "from": "pick",
       "to": "apply",
       "guard": "main_ctx",
       "doc": "Any other option value leaves the mode and d3_FloorDetailStep as they were. The local step stays 0, so a forced call rebuilds the floor with d3_SetFloorDetailLevel(floor, 0, 1), the full mesh level, whatever the stored mode says.",
-      "src": "d3_UpdateSceneDetailLevel.c:100"
+      "src": "d3_UpdateSceneDetailLevel:13"
     },
     {
       "from": "pick",
@@ -210,7 +209,7 @@
         "step = 1"
       ],
       "doc": "A secondary view uses the full mesh only at option value 2. d3_FloorDetailStep is not written on this path.",
-      "src": "d3_UpdateSceneDetailLevel.c:133"
+      "src": "d3_UpdateSceneDetailLevel:46"
     },
     {
       "from": "pick",
@@ -220,7 +219,7 @@
         "step = 2"
       ],
       "doc": "A secondary view otherwise uses the half mesh and never the quarter mesh.",
-      "src": "d3_UpdateSceneDetailLevel.c:138"
+      "src": "d3_UpdateSceneDetailLevel:51"
     },
     {
       "from": "apply",
@@ -230,7 +229,7 @@
         "d3_SetFloorDetailLevel"
       ],
       "doc": "The floor is in full mesh mode. d3_SetFloorDetailLevel(floor, step >> 1, 1) runs only if the mode changed or force is set.",
-      "src": "d3_UpdateSceneDetailLevel.c:144"
+      "src": "d3_UpdateSceneDetailLevel:57"
     },
     {
       "from": "apply",
@@ -240,7 +239,7 @@
         "d3_SetFloorDetailLevel"
       ],
       "doc": "The floor is in half mesh mode. The rebuild call runs only if the mode changed or force is set.",
-      "src": "d3_UpdateSceneDetailLevel.c:144"
+      "src": "d3_UpdateSceneDetailLevel:57"
     },
     {
       "from": "apply",
@@ -249,7 +248,7 @@
         "d3_SetFloorDetailLevel"
       ],
       "doc": "The floor is in quarter mesh mode. The rebuild call runs only if the mode changed or force is set.",
-      "src": "d3_UpdateSceneDetailLevel.c:144"
+      "src": "d3_UpdateSceneDetailLevel:57"
     }
   ],
   "notes": [

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 809 572" width="809" height="572" role="img" aria-labelledby="t d" data-machine="action-0x57-soeldner-pluendern" data-body="0 74 809 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 809 572" width="809" height="572" role="img" aria-labelledby="t d" data-machine="action-0x57-soeldner-pluendern" data-key="9d46bc681b9f" data-body="0 74 809 498">
 <title id="t">Mercenary plunder action, kind 0x57</title><desc id="d">Action kind 0x57, HE_EVT_SOELDNER_PLUENDERN (mercenaries plunder) in he_ActionNames. The history word SOELDNER_PLUENDERN creates one record per living person, due between 10:00 and 13:00. Half of the records are dropped at creation. When a remaining record comes due, mercenaries take a quarter of every ware from the storage of one random building of that person, the owner of a player character is told the value lost, and the record is freed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

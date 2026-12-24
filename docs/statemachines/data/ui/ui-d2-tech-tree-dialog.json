@@ -8,7 +8,6 @@
   "summary": "Dependency diagram of the upgrades of a building. Clicking a node that is not built yet offers to buy it for money or, when the prototype byte +0x40 is set, for action points. Clicking a built node may enter that object. After a purchase the loop waits for the command status.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTechTreeDialog.c",
       "function": "d2_RunTechTreeDialog",
       "module": "GOLDTL",
       "va": "0x0059aa10",

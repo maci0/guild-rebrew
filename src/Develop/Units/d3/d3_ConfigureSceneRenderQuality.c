@@ -6,16 +6,9 @@ typedef struct Player {
 	char rest[0x3d8];
 } Player;
 
-/* SIZE 0x1 */
-typedef struct Flags {
-	unsigned char lo : 2;
-	unsigned char on : 3;
-	unsigned char hi : 3;
-} Flags;
-
+#include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/client_types.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
-extern Flags d3_RenderQualityFlags;
 
 void d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
@@ -45,7 +38,7 @@ void d3_ConfigureSceneRenderQuality(
 	d3_SelectSceneContext(previous_context, 1);
 	max_shadow_texture_size = d3_ShadowMaxTextureSize;
 	d3_ReleaseAllShadowTextures();
-	d3_RenderQualityFlags.on = requested_shadow_texture_size > 0;
+	d3_RenderQualityFlags.shadows = requested_shadow_texture_size > 0;
 	d3_ShadowTextureSize = max_shadow_texture_size < requested_shadow_texture_size ? max_shadow_texture_size
 																				   : requested_shadow_texture_size;
 	d3_AllocShadowTextures();

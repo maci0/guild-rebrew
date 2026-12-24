@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSchneiderMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunSchneiderMenu.c",
       "module": "GOLDTL",
       "va": "0x005e51f0",
       "status": "RELOC",
@@ -123,7 +122,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunSchneiderMenu.c:37",
+      "src": "d2_RunSchneiderMenu:18",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -137,7 +136,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSchneiderMenu.c:52",
+      "src": "d2_RunSchneiderMenu:33",
       "calls": [
         "d2_ShowLagerOptions"
       ],
@@ -151,7 +150,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSchneiderMenu.c:55",
+      "src": "d2_RunSchneiderMenu:36",
       "calls": [
         "d2_RunProduktionDialog"
       ],
@@ -165,7 +164,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSchneiderMenu.c:58",
+      "src": "d2_RunSchneiderMenu:39",
       "calls": [
         "d2_OpenTransportPanel"
       ],
@@ -179,7 +178,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSchneiderMenu.c:61",
+      "src": "d2_RunSchneiderMenu:42",
       "calls": [
         "d2_ShowPersonalbuch"
       ],
@@ -193,7 +192,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSchneiderMenu.c:64",
+      "src": "d2_RunSchneiderMenu:45",
       "calls": [
         "d2_OpenMeisterbriefDialog"
       ],
@@ -207,7 +206,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunSchneiderMenu.c:67",
+      "src": "d2_RunSchneiderMenu:48",
       "calls": [
         "d2_ShowHandelSearch"
       ],
@@ -221,7 +220,7 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunSchneiderMenu.c:70",
+      "src": "d2_RunSchneiderMenu:51",
       "calls": [
         "d2_SelectPlauschTarget"
       ],
@@ -231,7 +230,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSchneiderMenu.c:75",
+      "src": "d2_RunSchneiderMenu:56",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],

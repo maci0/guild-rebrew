@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1023 816" width="1023" height="816" role="img" aria-labelledby="t d" data-machine="card-game-round" data-body="0 74 1023 742">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1023 816" width="1023" height="816" role="img" aria-labelledby="t d" data-machine="card-game-round" data-key="4b4471ff8474" data-body="0 74 1023 742">
 <title id="t">Card game round sequencer</title><desc id="d">Advances one round of the tavern card game. Each call runs the step for the current state and returns a flag word that tells the dialog what to do before the next call.</desc>
 <style>
 .fa-bg{fill:#0a1130}

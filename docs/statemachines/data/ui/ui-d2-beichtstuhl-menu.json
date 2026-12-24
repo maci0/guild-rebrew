@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunBeichtstuhlMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunBeichtstuhlMenu.c",
       "module": "GOLDTL",
       "va": "0x005ac250",
       "status": "RELOC",
@@ -88,7 +87,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The player enters the confessional view. The status texts are cleared.",
-      "src": "d2_RunBeichtstuhlMenu.c:19"
+      "src": "d2_RunBeichtstuhlMenu:6"
     },
     {
       "from": "menu",
@@ -99,14 +98,14 @@
         "d2_OpenBeichteDialog"
       ],
       "doc": "The player clicks the confessional as a visitor. The confession dialog opens.",
-      "src": "d2_RunBeichtstuhlMenu.c:24"
+      "src": "d2_RunBeichtstuhlMenu:11"
     },
     {
       "from": "confession",
       "to": "menu",
       "event": "dialog-closed",
       "doc": "The confession dialog closed. The room becomes clickable again.",
-      "src": "d2_RunBeichtstuhlMenu.c:25"
+      "src": "d2_RunBeichtstuhlMenu:12"
     },
     {
       "from": "menu",
@@ -114,7 +113,7 @@
       "event": "frame",
       "guard": "!frame_loop_alive",
       "doc": "The frame loop ended, for example because the player left the room. The confessional view closes.",
-      "src": "d2_RunBeichtstuhlMenu.c:20"
+      "src": "d2_RunBeichtstuhlMenu:7"
     }
   ]
 }

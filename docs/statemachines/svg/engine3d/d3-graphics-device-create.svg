@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884 1876" width="884" height="1876" role="img" aria-labelledby="t d" data-machine="d3-graphics-device-create" data-body="0 74 884 1802">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884 1876" width="884" height="1876" role="img" aria-labelledby="t d" data-machine="d3-graphics-device-create" data-key="c964fa0990ae" data-body="0 74 884 1802">
 <title id="t">Direct3D device creation with fallbacks</title><desc id="d">d3_CreateGraphicsDevice picks a display adapter and mode (saved settings, or the setup dialog until settings exist) and then tries IDirect3D8::CreateDevice with decreasing demands: behavior flags 0x50, 0x40, then 0x20, each tried a second time when triple buffering was requested.</desc>
 <style>
 .fa-bg{fill:#0a1130}

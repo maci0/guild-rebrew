@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 276" width="820" height="276" role="img" aria-labelledby="t d" data-machine="map-ui-goods" data-body="0 74 820 202">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 276" width="820" height="276" role="img" aria-labelledby="t d" data-machine="map-ui-goods" data-key="ff1187fc8c7f" data-body="0 74 820 202">
 <title id="t">Trade and inventory dialogs</title><desc id="d">Trade and inventory dialogs: the 2 machines of this part of the game and what activates them. The player opens a dialog about goods, money or staff, and the matching machine takes over.</desc>
 <style>
 .fa-bg{fill:#0a1130}

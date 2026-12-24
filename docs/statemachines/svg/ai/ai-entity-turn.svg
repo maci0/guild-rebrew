@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 768" width="1030" height="768" role="img" aria-labelledby="t d" data-machine="ai-entity-turn" data-body="0 74 1030 694">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 768" width="1030" height="768" role="img" aria-labelledby="t d" data-machine="ai-entity-turn" data-key="b8e750ecc428" data-body="0 74 1030 694">
 <title id="t">AI entity decision turn</title><desc id="d">One decision turn of a computer-run entity. It hires a Meister (workshop manager) for every own workshop that lacks one, updates the feud target, builds the action candidates, selects a method and runs it when the method changed or is flagged as repeatable.</desc>
 <style>
 .fa-bg{fill:#0a1130}

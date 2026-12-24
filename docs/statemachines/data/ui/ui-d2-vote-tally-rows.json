@@ -9,14 +9,12 @@
   "stateVar": "d2_VoteRow0Count, d2_VoteRow1Count, d2_VoteRow2Count",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateVoteTallyIcons.c",
       "function": "d2_UpdateVoteTallyIcons",
       "module": "GOLDTL",
       "va": "0x004da510",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateVoteTallyMarkers.c",
       "function": "d2_UpdateVoteTallyMarkers",
       "module": "GOLD",
       "va": "0x004d8cb0",
@@ -97,7 +95,7 @@
         "d2_SetElementFont"
       ],
       "doc": "The window is cleared, the three labels are written in font 0x54 and all counters return to 0.",
-      "src": "d2_UpdateVoteTallyIcons.c:31"
+      "src": "d2_UpdateVoteTallyIcons:6"
     },
     {
       "from": "*",
@@ -111,7 +109,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "A marker is added to the first row at x (count * 5 + 40) * 2.",
-      "src": "d2_UpdateVoteTallyIcons.c:48"
+      "src": "d2_UpdateVoteTallyIcons:23"
     },
     {
       "from": "*",
@@ -125,7 +123,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "A marker is added to the second row.",
-      "src": "d2_UpdateVoteTallyIcons.c:53"
+      "src": "d2_UpdateVoteTallyIcons:28"
     },
     {
       "from": "*",
@@ -139,7 +137,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "A marker is added to the third row.",
-      "src": "d2_UpdateVoteTallyIcons.c:58"
+      "src": "d2_UpdateVoteTallyIcons:33"
     }
   ],
   "notes": [

@@ -12,22 +12,19 @@
       "function": "cm_BeginSecondaryPacketDelta",
       "module": "GOLDTL",
       "va": "0x004c47e0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_AppendDesireDelta",
       "module": "GOLDTL",
       "va": "0x004c4820",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_SendChangeDesire",
       "module": "GOLDTL",
       "va": "0x004c53e0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -97,7 +94,7 @@
         "bytes = 0",
         "count = 0"
       ],
-      "src": "command.c:2776",
+      "src": "cm_BeginSecondaryPacketDelta:6",
       "doc": "Game code starts describing desire changes for one character."
     },
     {
@@ -110,7 +107,7 @@
         "count++",
         "err = 0"
       ],
-      "src": "command.c:2795",
+      "src": "cm_AppendDesireDelta:9",
       "doc": "One more desire and amount is added."
     },
     {
@@ -120,7 +117,7 @@
       "actions": [
         "err = 1"
       ],
-      "src": "command.c:2792",
+      "src": "cm_AppendDesireDelta:6",
       "doc": "The packet is full. The entry is left out and the caller is told."
     },
     {
@@ -130,11 +127,11 @@
       "calls": [
         "cm_EnqueueClientPacket"
       ],
-      "src": "command.c:3607",
+      "src": "cm_SendChangeDesire:5",
       "doc": "The collected changes of the character's desires are sent as one command."
     }
   ],
   "notes": [
-    "The handler cm_ExChangeDesire adds each value to the float at entity + 0x90 + index * 12 and clamps the result to 0..1000 (command.c:9478-9484)."
+    "The handler cm_ExChangeDesire adds each value to the float at entity + 0x90 + index * 12 and clamps the result to 0..1000 (cm_ExChangeDesire:13-19)."
   ]
 }

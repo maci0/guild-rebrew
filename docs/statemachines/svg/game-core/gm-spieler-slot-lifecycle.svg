@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 986" width="675" height="986" role="img" aria-labelledby="t d" data-machine="gm-spieler-slot-lifecycle" data-body="0 74 675 912">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 986" width="675" height="986" role="img" aria-labelledby="t d" data-machine="gm-spieler-slot-lifecycle" data-key="0652729e154f" data-body="0 74 675 912">
 <title id="t">Spieler (character) slot lifecycle</title><desc id="d">Life of one of the 0x300 character slots of 0x21c bytes. Spieler here means every person in the game, not only human players. The id word at +0 is 0xffff while the slot is free. The state byte at +2 is the character's role and becomes 0xf when the character is dead but its data is kept for family trees.</desc>
 <style>
 .fa-bg{fill:#0a1130}

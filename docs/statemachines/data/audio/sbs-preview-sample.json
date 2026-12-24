@@ -9,28 +9,24 @@
   "stateVar": "sbs_ActivePreviewSample, sbs_PreviewSampleData",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/sbs_PlaySample.c",
       "function": "sbs_PlaySample",
       "module": "GOLDTL",
       "va": "0x00425550",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sbs_IsSamplePlaying.c",
       "function": "sbs_IsSamplePlaying",
       "module": "GOLDTL",
       "va": "0x00425520",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_StopActiveSample.c",
       "function": "msx_StopActiveSample",
       "module": "GOLDTL",
       "va": "0x004257f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sb_ShutdownAudio.c",
       "function": "sb_ShutdownAudio",
       "module": "GOLDTL",
       "va": "0x00425880",
@@ -126,7 +122,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_PlaySample.c:34",
+      "src": "sbs_PlaySample:15",
       "doc": "No sample handle is free on the wave driver, so nothing plays."
     },
     {
@@ -148,7 +144,7 @@
         "msx_SetSampleData",
         "msx_StartSample"
       ],
-      "src": "sbs_PlaySample.c:68",
+      "src": "sbs_PlaySample:49",
       "doc": "The first preview allocates the handle, loads the file and starts it."
     },
     {
@@ -163,7 +159,7 @@
         "msx_AllocateSampleHandle",
         "msx_InitSample"
       ],
-      "src": "sbs_PlaySample.c:73",
+      "src": "sbs_PlaySample:54",
       "doc": "The handle is kept but the file could not be loaded; the loaded bytes are freed."
     },
     {
@@ -184,7 +180,7 @@
         "msx_SetSampleData",
         "msx_StartSample"
       ],
-      "src": "sbs_PlaySample.c:68",
+      "src": "sbs_PlaySample:49",
       "doc": "The old bytes are freed and the new file is loaded and started on the same handle."
     },
     {
@@ -205,7 +201,7 @@
         "msx_SetSampleData",
         "msx_StartSample"
       ],
-      "src": "sbs_PlaySample.c:38",
+      "src": "sbs_PlaySample:19",
       "doc": "A new preview cuts off the running one: msx_InitSample resets the handle before the new file starts."
     },
     {
@@ -216,7 +212,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_PlaySample.c:87",
+      "src": "sbs_PlaySample:68",
       "doc": "The file could not be loaded; nothing plays."
     },
     {
@@ -228,7 +224,7 @@
         "ret = -1",
         "playing = 0"
       ],
-      "src": "sbs_PlaySample.c:38",
+      "src": "sbs_PlaySample:19",
       "doc": "The running preview is reset before the load fails, so it falls silent."
     },
     {
@@ -242,8 +238,8 @@
         "sbs_FindSet",
         "sbs_PlaySample"
       ],
-      "src": "sbs_PlaySample.c:92",
-      "doc": "A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1. When the member walk runs past the end of the list the call returns 0 without playing anything (sbs_PlaySample.c:106). A set with no entries divides by zero in rand() % size."
+      "src": "sbs_PlaySample:73",
+      "doc": "A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1. When the member walk runs past the end of the list the call returns 0 without playing anything (sbs_PlaySample:87). A set with no entries divides by zero in rand() % size."
     },
     {
       "from": "playing",
@@ -252,7 +248,7 @@
       "actions": [
         "playing = 0"
       ],
-      "src": "sbs_IsSamplePlaying.c:10",
+      "src": "sbs_IsSamplePlaying:7",
       "doc": "The sample ends on its own; the status poll stops reporting 4."
     },
     {
@@ -265,7 +261,7 @@
       "calls": [
         "msx_StopSample"
       ],
-      "src": "msx_StopActiveSample.c:7",
+      "src": "msx_StopActiveSample:4",
       "doc": "The preview is stopped; the handle and bytes stay."
     },
     {
@@ -278,7 +274,7 @@
         "m_FreeTracked",
         "d3snd_Shutdown"
       ],
-      "src": "sb_ShutdownAudio.c:10",
+      "src": "sb_ShutdownAudio:5",
       "doc": "Audio shutdown releases the preview handle and frees the loaded bytes."
     },
     {
@@ -294,7 +290,7 @@
         "m_FreeTracked",
         "d3snd_Shutdown"
       ],
-      "src": "sb_ShutdownAudio.c:10",
+      "src": "sb_ShutdownAudio:5",
       "doc": "Audio shutdown releases the handle of a sample that is still playing."
     }
   ],

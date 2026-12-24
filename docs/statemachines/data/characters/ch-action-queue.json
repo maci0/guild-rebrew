@@ -8,21 +8,18 @@
   "summary": "Each character owns a linked queue of action entries. ch_ExecuteAction runs the handler of the head entry once per ch_Update pass. ch_InitActionQueue registers one handler per action kind in ch_ActionDefinitions.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/character.c",
       "function": "ch_ExecuteAction",
       "module": "GOLDTL",
       "va": "0x004054b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_InitActionQueue.c",
       "function": "ch_InitActionQueue",
       "module": "GOLDTL",
       "va": "0x0040bde0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_DeclareAction.c",
       "function": "ch_DeclareAction",
       "module": "GOLDTL",
       "va": "0x00406210",
@@ -216,8 +213,8 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "character.c:264",
-      "doc": "The character has nothing queued, so no handler runs this frame. ret is 0 only when +0x128 is null; a head entry without owner or handler also runs nothing but returns 1 (character.c:268)."
+      "src": "ch_ExecuteAction:6",
+      "doc": "The character has nothing queued, so no handler runs this frame. ret is 0 only when +0x128 is null; a head entry without owner or handler also runs nothing but returns 1 (ch_ExecuteAction:10)."
     },
     {
       "from": "idle",
@@ -227,7 +224,7 @@
       "calls": [
         "ch_ExecuteTurn90"
       ],
-      "src": "ch_InitActionQueue.c:38",
+      "src": "ch_InitActionQueue:9",
       "doc": "The head action is a quarter turn on the spot."
     },
     {
@@ -238,7 +235,7 @@
       "calls": [
         "ch_ExecFinishAnimation"
       ],
-      "src": "ch_InitActionQueue.c:39",
+      "src": "ch_InitActionQueue:10",
       "doc": "The head action waits for the current animation to end."
     },
     {
@@ -249,7 +246,7 @@
       "calls": [
         "ch_ExecPlayAnimation"
       ],
-      "src": "ch_InitActionQueue.c:40",
+      "src": "ch_InitActionQueue:11",
       "doc": "The head action plays a named animation."
     },
     {
@@ -260,7 +257,7 @@
       "calls": [
         "ch_WalkOnPath"
       ],
-      "src": "ch_InitActionQueue.c:41",
+      "src": "ch_InitActionQueue:12",
       "doc": "The head action walks the character along a path over the map grid."
     },
     {
@@ -271,7 +268,7 @@
       "calls": [
         "ch_WalkOnPath58"
       ],
-      "src": "ch_InitActionQueue.c:42",
+      "src": "ch_InitActionQueue:13",
       "doc": "The head action walks the character along a prepared waypoint list."
     },
     {
@@ -282,7 +279,7 @@
       "calls": [
         "ch_RunWalkToRandomDummy"
       ],
-      "src": "ch_InitActionQueue.c:43",
+      "src": "ch_InitActionQueue:14",
       "doc": "The head action sends the character to a randomly chosen marker of the scene."
     },
     {
@@ -293,7 +290,7 @@
       "calls": [
         "ch_ExecPlayAnimation"
       ],
-      "src": "ch_InitActionQueue.c:44",
+      "src": "ch_InitActionQueue:15",
       "doc": "The head action plays a named animation through the second registration of the same handler."
     },
     {
@@ -304,7 +301,7 @@
       "calls": [
         "ch_RunAnimationEvent"
       ],
-      "src": "ch_InitActionQueue.c:45",
+      "src": "ch_InitActionQueue:16",
       "doc": "The head action plays an animation that triggers a game event at a given frame."
     },
     {
@@ -315,7 +312,7 @@
       "calls": [
         "ch_RunStandUpAnimation"
       ],
-      "src": "ch_InitActionQueue.c:46",
+      "src": "ch_InitActionQueue:17",
       "doc": "The head action makes a sitting character stand up."
     },
     {
@@ -326,7 +323,7 @@
       "calls": [
         "ch_TakingObject"
       ],
-      "src": "ch_InitActionQueue.c:47",
+      "src": "ch_InitActionQueue:18",
       "doc": "The head action makes the character pick up an object."
     },
     {
@@ -337,7 +334,7 @@
       "calls": [
         "ch_DroppingObject"
       ],
-      "src": "ch_InitActionQueue.c:48",
+      "src": "ch_InitActionQueue:19",
       "doc": "The head action makes the character put down an object."
     },
     {
@@ -348,7 +345,7 @@
       "calls": [
         "ch_Move2Universe"
       ],
-      "src": "ch_InitActionQueue.c:49",
+      "src": "ch_InitActionQueue:20",
       "doc": "The head action moves the character into another scene (Universe)."
     },
     {
@@ -359,7 +356,7 @@
       "calls": [
         "ch_ExecTurnTowards"
       ],
-      "src": "ch_InitActionQueue.c:50",
+      "src": "ch_InitActionQueue:21",
       "doc": "The head action turns the character toward a target."
     },
     {
@@ -370,7 +367,7 @@
       "calls": [
         "ch_ExecuteAttachAnimation"
       ],
-      "src": "ch_InitActionQueue.c:51",
+      "src": "ch_InitActionQueue:22",
       "doc": "The head action attaches an animation without waiting for it."
     },
     {
@@ -381,7 +378,7 @@
       "calls": [
         "ch_DequeueIfIdle"
       ],
-      "src": "ch_InitActionQueue.c:52",
+      "src": "ch_InitActionQueue:23",
       "doc": "The head action removes itself once the character is idle."
     },
     {
@@ -392,7 +389,7 @@
       "calls": [
         "ch_UpdateFade"
       ],
-      "src": "ch_InitActionQueue.c:53",
+      "src": "ch_InitActionQueue:24",
       "doc": "The head action fades the character in or out."
     },
     {
@@ -403,7 +400,7 @@
       "calls": [
         "ch_UpdateWait"
       ],
-      "src": "ch_InitActionQueue.c:54",
+      "src": "ch_InitActionQueue:25",
       "doc": "The head action makes the character wait for a time."
     },
     {
@@ -414,7 +411,7 @@
       "calls": [
         "UsingGate"
       ],
-      "src": "ch_InitActionQueue.c:55",
+      "src": "ch_InitActionQueue:26",
       "doc": "The head action walks the character through a gate."
     },
     {
@@ -425,7 +422,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k0",
@@ -435,7 +432,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k23",
@@ -445,7 +442,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k45",
@@ -455,7 +452,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k58",
@@ -465,7 +462,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k57",
@@ -475,7 +472,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k46",
@@ -485,7 +482,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k47",
@@ -495,7 +492,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k48",
@@ -505,7 +502,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k49",
@@ -515,7 +512,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k50",
@@ -525,7 +522,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k51",
@@ -535,7 +532,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k53",
@@ -545,7 +542,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k54",
@@ -555,7 +552,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k55",
@@ -565,7 +562,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k56",
@@ -575,7 +572,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k59",
@@ -585,7 +582,7 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     },
     {
       "from": "k52",
@@ -595,13 +592,13 @@
         "ret = 1"
       ],
       "doc": "zustand (+0xc) is incremented after the handler returns.",
-      "src": "character.c:270"
+      "src": "ch_ExecuteAction:12"
     }
   ],
   "notes": [
     "ch_DeclareAction accepts kinds up to 63 (signed compare) and refuses a slot that already has a handler.",
     "After the handler and the counter increment, ch_ExecuteAction runs the entry's completion callback when it is due; see ch-action-completion-latch.",
-    "ch_InsertAction replaces a kind without a registered handler by kind 0 and stores the original kind in the first parameter (character.c:145, character.c:201).",
+    "ch_InsertAction replaces a kind without a registered handler by kind 0 and stores the original kind in the first parameter (ch_InsertAction:13, ch_InsertAction:69).",
     "Handlers without a child machine here (kinds 7, 0, 23, 46, 49 to 55, 52) live in files outside this slice's candidate list.",
     "The third ch_DeclareAction argument is the parameter count copied by ch_InsertAction: 3 for the walk kinds and ch_Move2Universe, 5 for UsingGate, 2 for the turn, 1 or 0 for the rest."
   ]

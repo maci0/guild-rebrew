@@ -70,25 +70,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | call | `driver` | Ensure payload | Sound is available, so the start sequence begins. | `random_variation = 0`<br>`ext = 0`<br>`flag_fade_in = 0`<br>`result = 0` |  | `sb_StartVoice.c:40` |
-| 1 | any state | call |  | No driver, returned 0 | The game runs without a sample driver. Nothing is played. | `result = 0` |  | `sb_StartVoice.c:36` |
-| 2 | Ensure payload | automatic | `loaded` | Pick entry | The sound data is already in memory. |  |  | `sb_StartVoice.c:51` |
-| 3 | Ensure payload | automatic | `!bank` | Returned -1 | The sample belongs to no loaded sample bank, so its data cannot be fetched. | `result = -1` | `sb_FindSampleBank` | `sb_StartVoice.c:46` |
-| 4 | Ensure payload | automatic | `!load_ok` | Returned -1 | The result of sb_LoadEntry is returned as is. | `result = -1` | `sb_LoadEntry` | `sb_StartVoice.c:43` |
-| 5 | Ensure payload | automatic |  | Pick entry | The sound data was not in memory and is loaded from its sample bank file now. |  | `sb_FindSampleBank` `sb_LoadEntry` | `sb_StartVoice.c:43` |
-| 6 | Pick entry | automatic | `sample_type == 1` | Select decoder | The sample is a single recording. That recording is used. |  |  | `sb_StartVoice.c:53` |
-| 7 | Pick entry | automatic | `sample_type == 2 && fixed` | Select decoder | The caller fixed which variation to play (prioritised voice). The index comes from the voice's priority field. |  |  | `sb_StartVoice.c:58` |
-| 8 | Pick entry | automatic | `sample_type == 2` | Select decoder | One variation of the group is picked at random so repeated sounds do not all sound the same. | `random_variation = 1` | `rand` | `sb_StartVoice.c:61` |
-| 9 | Pick entry | automatic |  | Returned -1 | The sample record has an unknown kind. The start is aborted. | `result = -1` |  | `sb_StartVoice.c:66` |
-| 10 | Select decoder | automatic | `entry_type == 1` | Set sample data | The recording is a WAV file. | `ext = 1` |  | `sb_StartVoice.c:71` |
-| 11 | Select decoder | automatic | `entry_type == 2` | Set sample data | The recording is an MP3 file. | `ext = 2` |  | `sb_StartVoice.c:74` |
-| 12 | Select decoder | automatic |  | Returned -1 | The recording has an unknown format. The start is aborted. | `result = -1` |  | `sb_StartVoice.c:77` |
-| 13 | Set sample data | automatic | `!data_ok` | Returned -1 | The sound library rejected the data. The start is aborted. | `result = -1` | `msx_SetSampleData` | `sb_StartVoice.c:86` |
-| 14 | Set sample data | automatic |  | Volume and fade | The data was accepted. Loudness and pan are set next. |  | `msx_SetSampleData` | `sb_StartVoice.c:89` |
-| 15 | Volume and fade | automatic | `fade_in` | Loop setup | The sound begins silently and will swell up. fade_start_tick = now, volume 0. | `flag_fade_in = 1` | `msx_SetSampleVolume` `msx_SetSamplePan` | `sb_StartVoice.c:91` |
-| 16 | Volume and fade | automatic |  | Loop setup | No fade in was asked for. The sound will start at the voice's loudness. |  | `msx_SetSampleVolume` `msx_SetSamplePan` | `sb_StartVoice.c:95` |
-| 17 | Loop setup | automatic | `!fixed && loop_limit != 0` | Sample started | Sample loop count 1, repeat_start_tick 0. The repeat is done by sb_UpdateVoices. | `repeat_interval = loop_limit` | `msx_SetSampleLoopCount` `msx_StartSample` | `sb_StartVoice.c:101` |
-| 18 | Loop setup | automatic |  | Sample started | The sound is given the number of repetitions stored in the voice. Sample loop count = voice->loop_count. | `repeat_interval = 0` | `msx_SetSampleLoopCount` `msx_StartSample` | `sb_StartVoice.c:105` |
+| 0 | any state | call | `driver` | Ensure payload | Sound is available, so the start sequence begins. | `random_variation = 0`<br>`ext = 0`<br>`flag_fade_in = 0`<br>`result = 0` |  | `sb_StartVoice:20` |
+| 1 | any state | call |  | No driver, returned 0 | The game runs without a sample driver. Nothing is played. | `result = 0` |  | `sb_StartVoice:16` |
+| 2 | Ensure payload | automatic | `loaded` | Pick entry | The sound data is already in memory. |  |  | `sb_StartVoice:31` |
+| 3 | Ensure payload | automatic | `!bank` | Returned -1 | The sample belongs to no loaded sample bank, so its data cannot be fetched. | `result = -1` | `sb_FindSampleBank` | `sb_StartVoice:26` |
+| 4 | Ensure payload | automatic | `!load_ok` | Returned -1 | The result of sb_LoadEntry is returned as is. | `result = -1` | `sb_LoadEntry` | `sb_StartVoice:23` |
+| 5 | Ensure payload | automatic |  | Pick entry | The sound data was not in memory and is loaded from its sample bank file now. |  | `sb_FindSampleBank` `sb_LoadEntry` | `sb_StartVoice:23` |
+| 6 | Pick entry | automatic | `sample_type == 1` | Select decoder | The sample is a single recording. That recording is used. |  |  | `sb_StartVoice:33` |
+| 7 | Pick entry | automatic | `sample_type == 2 && fixed` | Select decoder | The caller fixed which variation to play (prioritised voice). The index comes from the voice's priority field. |  |  | `sb_StartVoice:38` |
+| 8 | Pick entry | automatic | `sample_type == 2` | Select decoder | One variation of the group is picked at random so repeated sounds do not all sound the same. | `random_variation = 1` | `rand` | `sb_StartVoice:41` |
+| 9 | Pick entry | automatic |  | Returned -1 | The sample record has an unknown kind. The start is aborted. | `result = -1` |  | `sb_StartVoice:46` |
+| 10 | Select decoder | automatic | `entry_type == 1` | Set sample data | The recording is a WAV file. | `ext = 1` |  | `sb_StartVoice:51` |
+| 11 | Select decoder | automatic | `entry_type == 2` | Set sample data | The recording is an MP3 file. | `ext = 2` |  | `sb_StartVoice:54` |
+| 12 | Select decoder | automatic |  | Returned -1 | The recording has an unknown format. The start is aborted. | `result = -1` |  | `sb_StartVoice:57` |
+| 13 | Set sample data | automatic | `!data_ok` | Returned -1 | The sound library rejected the data. The start is aborted. | `result = -1` | `msx_SetSampleData` | `sb_StartVoice:66` |
+| 14 | Set sample data | automatic |  | Volume and fade | The data was accepted. Loudness and pan are set next. |  | `msx_SetSampleData` | `sb_StartVoice:69` |
+| 15 | Volume and fade | automatic | `fade_in` | Loop setup | The sound begins silently and will swell up. fade_start_tick = now, volume 0. | `flag_fade_in = 1` | `msx_SetSampleVolume` `msx_SetSamplePan` | `sb_StartVoice:71` |
+| 16 | Volume and fade | automatic |  | Loop setup | No fade in was asked for. The sound will start at the voice's loudness. |  | `msx_SetSampleVolume` `msx_SetSamplePan` | `sb_StartVoice:75` |
+| 17 | Loop setup | automatic | `!fixed && loop_limit != 0` | Sample started | Sample loop count 1, repeat_start_tick 0. The repeat is done by sb_UpdateVoices. | `repeat_interval = loop_limit` | `msx_SetSampleLoopCount` `msx_StartSample` | `sb_StartVoice:81` |
+| 18 | Loop setup | automatic |  | Sample started | The sound is given the number of repetitions stored in the voice. Sample loop count = voice->loop_count. | `repeat_interval = 0` | `msx_SetSampleLoopCount` `msx_StartSample` | `sb_StartVoice:85` |
 
 ## Events
 

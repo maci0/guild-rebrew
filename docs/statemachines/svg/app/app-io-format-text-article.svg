@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1043 836" width="1043" height="836" role="img" aria-labelledby="t d" data-machine="app-io-format-text-article" data-body="0 74 1043 762">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1043 836" width="1043" height="836" role="img" aria-labelledby="t d" data-machine="app-io-format-text-article" data-key="bbca49b22f31" data-body="0 74 1043 762">
 <title id="t">Pending article for the next noun</title><desc id="d">While io_FormatTextBuffer expands a text, a directive u, U, b, B, e or E announces that the next inserted noun needs an article. The noun directive (S, s or G) then looks up the article in one of three tables by the noun's gender kind and grammatical form, puts it in front of the noun and clears the request. A second flag remembers that a printed number was 0 or more than 1, which makes s nouns plural.</desc>
 <style>
 .fa-bg{fill:#0a1130}

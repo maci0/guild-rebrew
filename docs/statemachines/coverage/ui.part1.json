@@ -1,429 +1,429 @@
 [
   {
-    "file": "src/Develop/Units/d2.v1/d2_OpenMeisterbriefDialog.c",
+    "functions": ["d2_OpenMeisterbriefDialog"],
     "verdict": "machine",
     "machine": "ui-d2-open-meisterbrief-dialog",
     "reason": "Primary source of ui-d2-open-meisterbrief-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionDialogGold.c",
+    "functions": ["d2_RunChooseMissionDialogGold"],
     "verdict": "machine",
     "machine": "ui-d2-choose-mission-dialog-gold",
     "reason": "Primary source of ui-d2-choose-mission-dialog-gold."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_EnterMenuScreen.c",
+    "functions": ["d2_EnterMenuScreen"],
     "verdict": "machine",
     "machine": "ui-d2-town-view-fade",
     "reason": "Primary source of ui-d2-town-view-fade."
   },
   {
-    "file": "src/Develop/Units/d2.v1/VideoWindowProc.c",
+    "functions": ["VideoWindowProc"],
     "verdict": "machine",
     "machine": "ui-video-window-proc",
     "reason": "Primary source of ui-video-window-proc."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunAuctionBidDialog.c",
+    "functions": ["cut_RunAuctionBidDialog"],
     "verdict": "machine",
     "machine": "ui-cut-auction-bid-dialog",
     "reason": "Primary source of ui-cut-auction-bid-dialog."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c",
+    "functions": ["cut_RunOfficeSessions"],
     "verdict": "machine",
     "machine": "ui-cut-office-sessions",
     "reason": "Primary source of ui-cut-office-sessions."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_AddStatusTextButton.c",
+    "functions": ["d2_AddStatusTextButton", "main_Menue"],
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Holds the GOLD main_Menue (0x005338c0) and its button helper. Edition variant of the main menu machine, whose sources list only the add-on editions. The GOLD call order was compared with the C body in the Europa1400Gold.exe listing and matches; button slots differ (single player b[4], tutorial b[10], load b[7], network b[3], graphics b[9], sound b[1], game options b[8], credits b[11], quit b[6])."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_AddWindowScrollButtons.c",
+    "functions": ["d2_AddWindowScrollButtons"],
     "verdict": "stateless",
     "reason": "Adds the two scroll buttons to a window. Construction only."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_AdvanceTutCh3BookCue.c",
+    "functions": ["d2_AdvanceTutCh3BookCue"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-input-dispatch",
     "reason": "Reads two fields of the tutorial state record (index 16 values 2 and 3) and turns the book pages forward or back. Changes no tutorial state."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c",
+    "functions": ["d2_AppendPlaceholderMarkup"],
     "verdict": "machine",
     "machine": "ui-d2-placeholder-markup-dispatch",
     "reason": "Primary source of ui-d2-placeholder-markup-dispatch."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_AttemptThiefRescue.c",
+    "functions": ["d2_AttemptThiefRescue"],
     "verdict": "machine",
     "machine": "ui-d2-thief-rescue-attempt",
     "reason": "Primary source of ui-d2-thief-rescue-attempt."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_BlitRawShape16.c",
+    "functions": ["d2_BlitRawShape16"],
     "verdict": "stateless",
     "reason": "Clipped 16-bit copy with three draw modes (copy, half-dark, palette remap); records the last drawn shape size. Native GOLD 0x0047ba50 checked."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c",
+    "functions": ["d2_BlitRleShape16Clipped"],
     "verdict": "stateless",
     "reason": "Same as d2_BlitRleSprite with a per-pixel x counter in 0xf8a108 for left and right clipping; all those globals are reset at entry. Native GOLD 0x0047d200 checked."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c",
+    "functions": ["d2_BlitRleShapePal16"],
     "verdict": "lookup",
     "reason": "Switch over the draw mode (1 remap, 2 half-dark, 3 blend, default palette expand) inside one blit call; the scratch globals are reset at entry. Native GOLD 0x0047d700 checked."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_BlitShape.c",
+    "functions": ["d2_BlitShape"],
     "verdict": "lookup",
     "reason": "Switch over the shape kind (0, 1, 2) that picks the blitter."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_BuildCityScrollMap.c",
+    "functions": ["d2_BuildCityScrollMap"],
     "verdict": "stateless",
     "reason": "Builds the city scroll map picture. The dialog around it is ui-d2-city-scroll-map-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CalcTradeCartCost.c",
+    "functions": ["d2_CalcTradeCartCost"],
     "verdict": "stateless",
     "reason": "Sums season price times count over the 8 trade cart and 16 stock slots and stores the negated sum in d2_PendingTradeCartCostDelta, which d2_RefreshTownView adds to the shown money and d2_RunTradeInventoryPanel resets to 0. A computed value, no mode."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CheckKanoneFireInput.c",
+    "functions": ["d2_CheckKanoneFireInput"],
     "verdict": "machine",
     "machine": "ui-d2-kanone-fire-input",
     "reason": "Primary source of ui-d2-kanone-fire-input."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CheckTutorialStep0x1a.c",
+    "functions": ["d2_CheckTutorialStep0x1a"],
     "verdict": "lookup",
     "reason": "Predicate: returns 1 when the step id is 0x1a and its second field is nonzero. Changes no state."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c",
+    "functions": ["d2_ChoosePlayerCount"],
     "verdict": "machine",
     "machine": "ui-d2-choose-player-count",
     "reason": "Primary source of ui-d2-choose-player-count."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ClearStatusTextSlots.c",
+    "functions": ["d2_ClearStatusTextSlots"],
     "verdict": "part-of",
     "machine": "ui-d2-abduction-dialog",
     "reason": "Clears the 32 status text slots; called during the teardown modelled in that machine and in ui-d2-enter-objekt-interior. Keeps no state of its own."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CloseActionPopup.c",
+    "functions": ["d2_CloseActionPopup"],
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
     "reason": "Secondary source of ui-d2-action-popup-focus."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c",
+    "functions": ["d2_CloseAllEntityStatusPopups"],
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
     "reason": "Closes up to 32 popup windows through d2_CloseWindow and resets their ids to -1."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CloseAllWindows.c",
+    "functions": ["d2_CloseAllWindows"],
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
     "reason": "Secondary source of ui-window-lifecycle."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CloseExpelWorkersWindow.c",
+    "functions": ["d2_CloseExpelWorkersWindow"],
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
     "reason": "GOLD: frees one window slot through d2_DestroyForm and resets its id to -1."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CloseInventoryPanel.c",
+    "functions": ["d2_CloseInventoryPanel"],
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
     "reason": "Closes the inventory panel window through d2_CloseWindow and resets its id to -1."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CloseWindow.c",
+    "functions": ["d2_CloseWindow"],
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
     "reason": "Secondary source of ui-window-lifecycle."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CollectDynastyCandidates.c",
+    "functions": ["d2_CollectDynastyCandidates"],
     "verdict": "stateless",
     "reason": "Counts or fills rows of characters related to the subject: a match in the subject's 8 relation slots gives class 0, 1, 4/5 or 6/7 by slot index, the same +0x50/+0x58 group gives 2/3, a Handlung 0x41 partner gives 8/9. Native GOLDTL 0x005cb440 checked: no global writes."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ConfirmMeisterbrief.c",
+    "functions": ["d2_ConfirmMeisterbrief"],
     "verdict": "machine",
     "machine": "ui-d2-confirm-meisterbrief-dialog",
     "reason": "Primary source of ui-d2-confirm-meisterbrief-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateElementCore.c",
+    "functions": ["d2_CreateElementCore"],
     "verdict": "machine",
     "machine": "ui-element-lifecycle",
     "reason": "Primary source of ui-element-lifecycle."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateGuiElement.c",
+    "functions": ["d2_CreateGuiElement"],
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
     "reason": "GOLD twin of d2_CreateElementCore (0x0046cb10). Same kind switch in the C body; not checked against the GOLD binary, as that machine's notes say."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateWindow.c",
+    "functions": ["d2_CreateWindow"],
     "verdict": "machine",
     "machine": "ui-window-lifecycle",
     "reason": "Primary source of ui-window-lifecycle."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DispatchAlchemyOrder.c",
+    "functions": ["d2_DispatchAlchemyOrder"],
     "verdict": "machine",
     "machine": "ui-d2-alchemy-order",
     "reason": "Primary source of ui-d2-alchemy-order."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DispatchLawTargetDialog.c",
+    "functions": ["d2_DispatchLawTargetDialog", "d2_IgnoreLawTargetEvent", "d2_ReturnEmptyLawTargetSelection"],
     "verdict": "machine",
     "machine": "ui-d2-law-target-dialog-dispatch",
     "reason": "Primary source of ui-d2-law-target-dialog-dispatch."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c",
+    "functions": ["d2_DispatchTutorialEvent"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-input-dispatch",
     "reason": "Secondary source of ui-d2-tutorial-input-dispatch."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c",
+    "functions": ["d2_DispatchTutorialInput"],
     "verdict": "machine",
     "machine": "ui-d2-tutorial-input-dispatch",
     "reason": "Primary source of ui-d2-tutorial-input-dispatch."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawCameraPanArrows.c",
+    "functions": ["d2_DrawCameraPanArrows"],
     "verdict": "lookup",
     "reason": "Same mapping as d2_DrawCameraScrollArrows for the camera pad variant. Nothing is kept between frames."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawCameraScrollArrows.c",
+    "functions": ["d2_DrawCameraScrollArrows"],
     "verdict": "lookup",
     "reason": "Each frame maps the camera step indices and four limit vectors to arrow sprite frames (hidden, frame for moving, frame for at rest). Nothing is kept between frames."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawCityHistoryCharts.c",
+    "functions": ["d2_DrawCityHistoryCharts"],
     "verdict": "stateless",
     "reason": "Draws charts from history data."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawGrayscaleShapeFrame.c",
+    "functions": ["d2_DrawGrayscaleShapeFrame"],
     "verdict": "lookup",
     "reason": "Switch over the shape type (0, 1, 2) that picks the grayscale blitter."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawHistoryGraph.c",
+    "functions": ["d2_DrawHistoryGraph"],
     "verdict": "stateless",
     "reason": "Draws one graph from history data."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawMagentaHistoryGraph.c",
+    "functions": ["d2_DrawMagentaHistoryGraph"],
     "verdict": "stateless",
     "reason": "Draws one graph from history data."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawMoodHistoryGraph.c",
+    "functions": ["d2_DrawMoodHistoryGraph"],
     "verdict": "stateless",
     "reason": "Draws one graph from history data."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawOrMeasureSpriteFrame.c",
+    "functions": ["d2_DrawOrMeasureSpriteFrame"],
     "verdict": "lookup",
     "reason": "GOLD: switch over the frame format byte (0, 1, 2) that picks draw or measure code."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawPersonCardGrid.c",
+    "functions": ["d2_DrawPersonCardGrid"],
     "verdict": "lookup",
     "reason": "Switch over the item count (1 to 8) that selects grid positions for person cards."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawRedHistoryGraph.c",
+    "functions": ["d2_DrawRedHistoryGraph"],
     "verdict": "stateless",
     "reason": "Draws one graph from history data."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawResource.c",
+    "functions": ["d2_DrawResource"],
     "verdict": "lookup",
     "reason": "Switch over the resource type that picks the draw routine."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawScaledSprite16.c",
+    "functions": ["d2_DrawScaledSprite16"],
     "verdict": "stateless",
     "reason": "16-bit scaled copy with 8.8 fixed point steps; transparent mode skips pixel 0. Native GOLDTL 0x00478eb0 checked: no global access and no calls."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawShapeFrameDispatch.c",
+    "functions": ["d2_DrawShapeFrameDispatch"],
     "verdict": "lookup",
     "reason": "GOLD: switch over the frame kind (0, 1, 2) that picks the blitter."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawWindow.c",
+    "functions": ["d2_DrawWindow"],
     "verdict": "part-of",
     "machine": "ui-window-scroll",
     "reason": "Per-frame driver of the window scroll: sets the step byte +0x270 to 8, 6, 4 or 2 from +0x274, enables the scroll buttons from offset and limit, calls d2_UpdateWindowScroll, then draws background and border. It also decrements window +0x280 when nonzero; the reader of that field in GOLDTL was not traced. Native GOLDTL 0x0046dff0 checked."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawYellowHistoryGraph.c",
+    "functions": ["d2_DrawYellowHistoryGraph"],
     "verdict": "stateless",
     "reason": "Draws one graph from history data."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_EnterBuildingObjekt.c",
+    "functions": ["d2_EnterBuildingObjekt"],
     "verdict": "machine",
     "machine": "ui-d2-enter-building-objekt",
     "reason": "Primary source of ui-d2-enter-building-objekt."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c",
+    "functions": ["d2_EnterGebaeudeInterior"],
     "verdict": "machine",
     "machine": "ui-d2-enter-gebaeude-interior",
     "reason": "Primary source of ui-d2-enter-gebaeude-interior."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_EnterObjektInterior.c",
+    "functions": ["d2_EnterObjektInterior"],
     "verdict": "machine",
     "machine": "ui-d2-enter-objekt-interior",
     "reason": "Primary source of ui-d2-enter-objekt-interior."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c",
+    "functions": ["d2_FinishHistoryMissionDialog"],
     "verdict": "machine",
     "machine": "ui-d2-finish-history-mission-dialog",
     "reason": "Primary source of ui-d2-finish-history-mission-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_GetValueStep.c",
+    "functions": ["d2_GetValueStep"],
     "verdict": "lookup",
     "reason": "Maps a control's value range to a step size between 1 and 10000 through a threshold ladder."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HandleBookPageButton.c",
+    "functions": ["d2_HandleBookPageButton"],
     "verdict": "lookup",
     "reason": "Maps button action 0x767 to page forward and 0x768 to page back. Two way mapping without state."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HandleEntityChooser.c",
+    "functions": ["d2_HandleEntityChooser"],
     "verdict": "machine",
     "machine": "ui-d2-entity-chooser",
     "reason": "Primary source of ui-d2-entity-chooser."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HandleErnten.c",
+    "functions": ["d2_HandleErnten"],
     "verdict": "machine",
     "machine": "ui-d2-ernten-hover",
     "reason": "Primary source of ui-d2-ernten-hover."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
+    "functions": ["d2_HandleMarketSquareObjects"],
     "verdict": "machine",
     "machine": "ui-d2-market-square-objects",
     "reason": "Primary source of ui-d2-market-square-objects."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HandleSliderDrag.c",
+    "functions": ["d2_HandleSliderDrag"],
     "verdict": "part-of",
     "machine": "ui-selected-control",
     "reason": "GOLD twin of d2_UpdateSelectedControlDrag, which is a source of that machine."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HandleSliderInput.c",
+    "functions": ["d2_HandleSliderInput"],
     "verdict": "machine",
     "machine": "ui-d2-slider-input",
     "reason": "Primary source of ui-d2-slider-input."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HandleTalentLevelDialog.c",
+    "functions": ["d2_HandleTalentLevelDialog"],
     "verdict": "machine",
     "machine": "ui-d2-talent-level-dialog",
     "reason": "Primary source of ui-d2-talent-level-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HandleTextInput.c",
+    "functions": ["d2_HandleTextInput"],
     "verdict": "machine",
     "machine": "ui-d2-text-input-keys",
     "reason": "Primary source of ui-d2-text-input-keys."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HighlightSelectedControl.c",
+    "functions": ["d2_HighlightSelectedControl"],
     "verdict": "machine",
     "machine": "ui-d2-action-popup-focus",
     "reason": "Primary source of ui-d2-action-popup-focus."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_InitCombatHud.c",
+    "functions": ["d2_InitCombatHud"],
     "verdict": "stateless",
     "reason": "One time setup of the combat HUD elements."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_InitLandkarteDialog.c",
+    "functions": ["d2_InitLandkarteDialog"],
     "verdict": "stateless",
     "reason": "One time setup of the map dialog elements."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_InitOverlayState.c",
+    "functions": ["d2_InitOverlayState"],
     "verdict": "part-of",
     "machine": "ui-d2-display-counter-slots",
     "reason": "One time setup: sets all six d2_DisplayCounters keys to -1 (the machine's free state), resets d2_CursorStateId to 0 and the overlay slots to -1, and creates the overlay textures."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",
+    "functions": ["d2_InitPlayerBar"],
     "verdict": "machine",
     "machine": "ui-d2-player-bar-form",
     "reason": "Primary source of ui-d2-player-bar-form."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c",
+    "functions": ["d2_IsPrivilegeMessageEnabled"],
     "verdict": "part-of",
     "machine": "ui-d2-message-filter-mask",
     "reason": "GOLD reader of the same nine bits."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LayoutAlternatePersonCandidates.c",
+    "functions": ["d2_LayoutAlternatePersonCandidates"],
     "verdict": "stateless",
     "reason": "Positions candidate cards. Layout only."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LayoutCenteredButtonRow.c",
+    "functions": ["d2_LayoutCenteredButtonRow"],
     "verdict": "stateless",
     "reason": "Positions a row of buttons. Layout only."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LayoutDynastyCandidateList.c",
+    "functions": ["d2_LayoutDynastyCandidateList"],
     "verdict": "stateless",
     "reason": "Positions candidate cards. Layout only."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LayoutFavorCandidateList.c",
+    "functions": ["d2_LayoutFavorCandidateList"],
     "verdict": "stateless",
     "reason": "Positions candidate cards. Layout only."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LayoutGeliebteCandidateList.c",
+    "functions": ["d2_LayoutGeliebteCandidateList"],
     "verdict": "stateless",
     "reason": "Positions candidate cards. Layout only."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_LayoutOfficeCandidateList.c",
+    "functions": ["d2_LayoutOfficeCandidateList"],
     "verdict": "stateless",
     "reason": "Positions candidate cards. Layout only."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RestoreHudAfterDialog.c",
+    "functions": ["d2_RestoreHudAfterDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-player-bar-form",
     "reason": "Secondary source of ui-d2-player-bar-form."

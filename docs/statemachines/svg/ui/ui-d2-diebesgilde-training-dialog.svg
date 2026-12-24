@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 543 680" width="543" height="680" role="img" aria-labelledby="t d" data-machine="ui-d2-diebesgilde-training-dialog" data-body="0 74 543 606">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 543 680" width="543" height="680" role="img" aria-labelledby="t d" data-machine="ui-d2-diebesgilde-training-dialog" data-key="4a63b6bc48d5" data-body="0 74 543 606">
 <title id="t">Diebesgilde training dialog</title><desc id="d">Training rows of the Diebesgilde. A right click first clears pending row selections and only closes the dialog when nothing is selected.</desc>
 <style>
 .fa-bg{fill:#0a1130}

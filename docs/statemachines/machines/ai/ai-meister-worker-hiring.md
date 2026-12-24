@@ -42,13 +42,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | visit | `hour != 7 && hour != 0xc && hour != 0x12` | Waiting for a staffing hour | Not a staffing hour: the latch is released for the next one. | `latched = 0`<br>`promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers.c:62` |
-| 1 | Checked this hour | visit | `latched` | Checked this hour | Already handled in this hour. | `promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers.c:67` |
-| 2 | Waiting for a staffing hour | visit | `owner_human && !auto_manage` | Checked this hour | A human owner who has not let the master manage the staff is left alone. | `latched = 1`<br>`promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers.c:71` |
-| 3 | Waiting for a staffing hour | visit | `staff >= capacity` | Checked this hour | Experienced workers are promoted. The house is full, so nobody is hired. | `latched = 1`<br>`promoted = veterans`<br>`hired = 0` | `cm_SendCopyEntityData` | `ai_ManageMeisterWorkers.c:133` |
-| 4 | Waiting for a staffing hour | visit | `staff != 0 && (frozen \|\| !can_pay \|\| roll < (0x12 - staff) * 2)` | Checked this hour | The workshop already has staff and the master holds back: the budget is frozen this round, the wage is not affordable, or the random test says skip. The fewer workers there are, the more often the master skips hiring on the random test. | `latched = 1`<br>`promoted = veterans`<br>`hired = 0` | `gm_GetHireWage` `gm_RandomMod` | `ai_ManageMeisterWorkers.c:139` |
-| 5 | Waiting for a staffing hour | visit | `hiring_open` | Checked this hour | A hiring action is already open; no second one is posted. | `latched = 1`<br>`promoted = veterans`<br>`hired = 0` |  | `ai_ManageMeisterWorkers.c:150` |
-| 6 | Waiting for a staffing hour | visit |  | Checked this hour | The master posts a job offer for one worker of the workshop's role and books the wage against its budget. | `latched = 1`<br>`promoted = veterans`<br>`hired = 1` | `gm_CheckEntityType` `cm_SendCopyEntityData` | `ai_ManageMeisterWorkers.c:153` |
+| 0 | any state | visit | `hour != 7 && hour != 0xc && hour != 0x12` | Waiting for a staffing hour | Not a staffing hour: the latch is released for the next one. | `latched = 0`<br>`promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers:15` |
+| 1 | Checked this hour | visit | `latched` | Checked this hour | Already handled in this hour. | `promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers:20` |
+| 2 | Waiting for a staffing hour | visit | `owner_human && !auto_manage` | Checked this hour | A human owner who has not let the master manage the staff is left alone. | `latched = 1`<br>`promoted = 0`<br>`hired = 0` |  | `ai_ManageMeisterWorkers:24` |
+| 3 | Waiting for a staffing hour | visit | `staff >= capacity` | Checked this hour | Experienced workers are promoted. The house is full, so nobody is hired. | `latched = 1`<br>`promoted = veterans`<br>`hired = 0` | `cm_SendCopyEntityData` | `ai_ManageMeisterWorkers:86` |
+| 4 | Waiting for a staffing hour | visit | `staff != 0 && (frozen \|\| !can_pay \|\| roll < (0x12 - staff) * 2)` | Checked this hour | The workshop already has staff and the master holds back: the budget is frozen this round, the wage is not affordable, or the random test says skip. The fewer workers there are, the more often the master skips hiring on the random test. | `latched = 1`<br>`promoted = veterans`<br>`hired = 0` | `gm_GetHireWage` `gm_RandomMod` | `ai_ManageMeisterWorkers:92` |
+| 5 | Waiting for a staffing hour | visit | `hiring_open` | Checked this hour | A hiring action is already open; no second one is posted. | `latched = 1`<br>`promoted = veterans`<br>`hired = 0` |  | `ai_ManageMeisterWorkers:103` |
+| 6 | Waiting for a staffing hour | visit |  | Checked this hour | The master posts a job offer for one worker of the workshop's role and books the wage against its budget. | `latched = 1`<br>`promoted = veterans`<br>`hired = 1` | `gm_CheckEntityType` `cm_SendCopyEntityData` | `ai_ManageMeisterWorkers:106` |
 
 ## Events
 

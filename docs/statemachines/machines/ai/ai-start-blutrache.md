@@ -56,28 +56,28 @@ stateDiagram-v2
 | Rival found? |  | choice | The target is the current feud target when it passes filter 0xf00500, otherwise the first entity in the candidate ring whose score lies between 0 and a random 25..56 and that passes the filter. |  |
 | Target cost + 2 within action points? |  | choice | Each participant costs points by office level. The target's cost plus 2 must fit the actor's points. |  |
 | Eligible allies? |  | choice | Entities whose favor value gm_CalcEntityFavor(candidate, actor) lies between 25 and 75 and whose office level is close enough to the actor's are collected as possible allies, at most four. |  |
-| Any ally selected? |  | choice | An ally is kept when its cost plus the running total is >= the actor's action points (+0x194) (comparison as written at line 225). |  |
+| Any ally selected? |  | choice | An ally is kept when its cost plus the running total is >= the actor's action points (+0x194) (comparison as written at ai_StartBlutrache:90). |  |
 | Selected (returns 0x44) | `0x44` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBlutrache.c:136` |
-| 1 | Rejected (returns 0) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBlutrache.c:136` |
-| 2 | Selected (returns 0x44) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBlutrache.c:136` |
-| 3 | Preconditions | automatic | `flag_8 \|\| x194 < 5 \|\| (action != 0x44 && action != 0) \|\| busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartBlutrache.c:167` |
-| 4 | Preconditions | automatic |  | Building with object 0x27c? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBlutrache.c:167` |
-| 5 | Building with object 0x27c? | automatic | `extensions == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `gm_CountBuildingExtensions` | `ai_StartBlutrache.c:189` |
-| 6 | Building with object 0x27c? | automatic |  | Rival found? | This test is passed and the evaluation moves on to the next question. |  | `gm_QueryEntities` `gm_CountBuildingExtensions` | `ai_StartBlutrache.c:189` |
-| 7 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No entity passes the filter and the score limit, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartBlutrache.c:193` |
-| 8 | Rival found? | automatic |  | Target cost + 2 within action points? | This test is passed and the evaluation moves on to the next question. |  | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartBlutrache.c:193` |
-| 9 | Target cost + 2 within action points? | automatic | `target_cost + 2 > x194` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetRoleLevel` | `ai_StartBlutrache.c:205` |
-| 10 | Target cost + 2 within action points? | automatic |  | Eligible allies? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetRoleLevel` | `ai_StartBlutrache.c:205` |
-| 11 | Eligible allies? | automatic | `eligible == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_CollectEligibleEntities` | `ai_StartBlutrache.c:217` |
-| 12 | Eligible allies? | automatic |  | Any ally selected? | This test is passed and the evaluation moves on to the next question. |  | `ai_CollectEligibleEntities` | `ai_StartBlutrache.c:217` |
-| 13 | Any ally selected? | automatic | `joined == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetRoleLevel` | `ai_StartBlutrache.c:230` |
-| 14 | Any ally selected? | automatic |  | Selected (returns 0x44) | The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4. | `participants = joined`<br>`ret = 0x44` | `amt_GetRoleLevel` | `ai_StartBlutrache.c:233` |
+| 0 | Not evaluated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBlutrache:1` |
+| 1 | Rejected (returns 0) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBlutrache:1` |
+| 2 | Selected (returns 0x44) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBlutrache:1` |
+| 3 | Preconditions | automatic | `flag_8 \|\| x194 < 5 \|\| (action != 0x44 && action != 0) \|\| busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartBlutrache:32` |
+| 4 | Preconditions | automatic |  | Building with object 0x27c? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBlutrache:32` |
+| 5 | Building with object 0x27c? | automatic | `extensions == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `gm_CountBuildingExtensions` | `ai_StartBlutrache:54` |
+| 6 | Building with object 0x27c? | automatic |  | Rival found? | This test is passed and the evaluation moves on to the next question. |  | `gm_QueryEntities` `gm_CountBuildingExtensions` | `ai_StartBlutrache:54` |
+| 7 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No entity passes the filter and the score limit, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartBlutrache:58` |
+| 8 | Rival found? | automatic |  | Target cost + 2 within action points? | This test is passed and the evaluation moves on to the next question. |  | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartBlutrache:58` |
+| 9 | Target cost + 2 within action points? | automatic | `target_cost + 2 > x194` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetRoleLevel` | `ai_StartBlutrache:70` |
+| 10 | Target cost + 2 within action points? | automatic |  | Eligible allies? | This test is passed and the evaluation moves on to the next question. |  | `amt_GetRoleLevel` | `ai_StartBlutrache:70` |
+| 11 | Eligible allies? | automatic | `eligible == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `ai_CollectEligibleEntities` | `ai_StartBlutrache:82` |
+| 12 | Eligible allies? | automatic |  | Any ally selected? | This test is passed and the evaluation moves on to the next question. |  | `ai_CollectEligibleEntities` | `ai_StartBlutrache:82` |
+| 13 | Any ally selected? | automatic | `joined == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `amt_GetRoleLevel` | `ai_StartBlutrache:95` |
+| 14 | Any ally selected? | automatic |  | Selected (returns 0x44) | The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4. | `participants = joined`<br>`ret = 0x44` | `amt_GetRoleLevel` | `ai_StartBlutrache:98` |
 
 ## Events
 
@@ -111,5 +111,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Line numbers refer to the GOLDTL and GOLDDETL body (lines 136..247). The GOLD body (lines 23..127) is the same logic with g_entity_ptr, g_entity_type_table and ai_GatherEligibleEntities in place of lpGebaeudeINST, lpGebaeudePROT and ai_CollectEligibleEntities.
-- Mask 8 at +0x1cc is the Blutrache counterpart of mask 0x10 used by Verfluchen. ai_RunBlutrache sets it (cm_RequestChangeBits(..., 0x1cc, 4, 8, 0), ai_RunBlutrache.c:50).
+- GOLD.ai_StartBlutrache is the same logic with g_entity_ptr and g_entity_type_table in place of lpGebaeudeINST and lpGebaeudePROT.
+- Mask 8 at +0x1cc is the Blutrache counterpart of mask 0x10 used by Verfluchen. ai_RunBlutrache sets it (cm_RequestChangeBits(..., 0x1cc, 4, 8, 0), ai_RunBlutrache:38).

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunStadtkasseMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunStadtkasseMenu.c",
       "module": "GOLDTL",
       "va": "0x005a9120",
       "status": "RELOC",
@@ -76,7 +75,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunStadtkasseMenu.c:21",
+      "src": "d2_RunStadtkasseMenu:5",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -90,7 +89,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunStadtkasseMenu.c:30",
+      "src": "d2_RunStadtkasseMenu:14",
       "calls": [
         "RegisterStatusText",
         "d2_ShowGildenkasseDialog"
@@ -101,7 +100,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunStadtkasseMenu.c:22",
+      "src": "d2_RunStadtkasseMenu:6",
       "doc": "The player leaves the treasury spot."
     }
   ],

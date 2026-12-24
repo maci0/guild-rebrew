@@ -8,7 +8,6 @@
   "summary": "Per frame handler of the Marktplatz (market square) scene. It registers hover texts for the stalls, the notice board and the stand, and opens the matching panel or dialog when the player clicks one of them.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
       "function": "d2_HandleMarketSquareObjects",
       "module": "GOLD",
       "va": "0x0059a950",
@@ -54,7 +53,7 @@
       "event": "update",
       "guard": "clicked != 0",
       "doc": "The hover texts of the market objects are registered, then a clicked object is examined.",
-      "src": "d2_HandleMarketSquareObjects.c:47",
+      "src": "d2_HandleMarketSquareObjects:25",
       "calls": [
         "RegisterStatusText"
       ]
@@ -67,7 +66,7 @@
         "RegisterStatusText"
       ],
       "doc": "The hover texts are registered. Nothing was clicked this frame.",
-      "src": "d2_HandleMarketSquareObjects.c:33"
+      "src": "d2_HandleMarketSquareObjects:11"
     },
     {
       "from": "pick",
@@ -77,7 +76,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the carpenter and smith stall (ob_MARKTSTAND_TISCHLER_SCHMIEDE): its trade panel opens with stall type 0x92.",
-      "src": "d2_HandleMarketSquareObjects.c:50"
+      "src": "d2_HandleMarketSquareObjects:28"
     },
     {
       "from": "pick",
@@ -87,7 +86,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stonemason and innkeeper stall (ob_MARKTSTAND_STEINMETZ_WIRT): its trade panel opens with stall type 0x93.",
-      "src": "d2_HandleMarketSquareObjects.c:53"
+      "src": "d2_HandleMarketSquareObjects:31"
     },
     {
       "from": "pick",
@@ -97,7 +96,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the perfume and herbs stall (ob_MARKTSTAND_PARFUM_KRAEUTER): its trade panel opens with stall type 0x94.",
-      "src": "d2_HandleMarketSquareObjects.c:56"
+      "src": "d2_HandleMarketSquareObjects:34"
     },
     {
       "from": "pick",
@@ -107,7 +106,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the raw materials stall (ob_MARKTSTAND_ROHSTOFFE): its trade panel opens with stall type 0x95.",
-      "src": "d2_HandleMarketSquareObjects.c:59"
+      "src": "d2_HandleMarketSquareObjects:37"
     },
     {
       "from": "pick",
@@ -117,7 +116,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the importer stall (ob_MARKTSTAND_IMPORTEUR): its trade panel opens with stall type 0x96.",
-      "src": "d2_HandleMarketSquareObjects.c:62"
+      "src": "d2_HandleMarketSquareObjects:40"
     },
     {
       "from": "pick",
@@ -127,7 +126,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the church goods stall (ob_MARKTSTAND_KIRCHE): its trade panel opens with stall type 0x97.",
-      "src": "d2_HandleMarketSquareObjects.c:65"
+      "src": "d2_HandleMarketSquareObjects:43"
     },
     {
       "from": "pick",
@@ -137,7 +136,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the occult goods stall (ob_MARKTSTAND_OKKULT): its trade panel opens with stall type 0x2db.",
-      "src": "d2_HandleMarketSquareObjects.c:68"
+      "src": "d2_HandleMarketSquareObjects:46"
     },
     {
       "from": "pick",
@@ -147,7 +146,7 @@
         "d2_RunSchwarzesBrettDialog"
       ],
       "doc": "The player clicked the Schwarzes Brett (notice board), by its object name ob_SCHWARZES_BRETT or contact_ob_SCHWARZES_BRETT: the notice board dialog opens.",
-      "src": "d2_HandleMarketSquareObjects.c:72"
+      "src": "d2_HandleMarketSquareObjects:50"
     },
     {
       "from": "pick",
@@ -157,7 +156,7 @@
         "d2_ShowBardPoemDialog"
       ],
       "doc": "The player clicked the Tribuene (stand): the bard's poem dialog opens.",
-      "src": "d2_HandleMarketSquareObjects.c:77"
+      "src": "d2_HandleMarketSquareObjects:55"
     },
     {
       "from": "pick",
@@ -167,13 +166,13 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "Nuernberg only: one of three market spot contacts was clicked. If the spot has a linked building, its raw materials panel (0x95) opens.",
-      "src": "d2_HandleMarketSquareObjects.c:80"
+      "src": "d2_HandleMarketSquareObjects:58"
     },
     {
       "from": "pick",
       "to": "idle",
       "doc": "Any other object is ignored here.",
-      "src": "d2_HandleMarketSquareObjects.c:86"
+      "src": "d2_HandleMarketSquareObjects:64"
     }
   ],
   "notes": [

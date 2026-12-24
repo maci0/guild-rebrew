@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_UpdateBuildingSceneScripts",
-      "file": "src/Develop/Units/d3/d3_UpdateBuildingSceneScripts.c",
       "module": "GOLDTL",
       "va": "0x00530c60",
       "basis": "source"
@@ -35,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The character works in this building and either has character type byte +0x180 = 0 (the same type that gets meister, faulenzen or pause at line 147), the closing hour of the season has passed, or a type 4 action with pending work waits."
+      "doc": "The character works in this building and either has character type byte +0x180 = 0 (the same type that gets meister, faulenzen or pause at d3_UpdateBuildingSceneScripts:109), the closing hour of the season has passed, or a type 4 action with pending work waits."
     },
     {
       "name": "is_job_script",
@@ -99,14 +98,14 @@
         "evt_CallScriptFunction"
       ],
       "doc": "The lowest variant number not used by another character in the room is picked, so two workers do not stand at the same spot, and the script is started for this character.",
-      "src": "d3_UpdateBuildingSceneScripts.c:219"
+      "src": "d3_UpdateBuildingSceneScripts:181"
     },
     {
       "from": "none",
       "to": "none",
       "event": "update",
       "doc": "No script is wanted, or the scene has no script file for this job: the character just stands there.",
-      "src": "d3_UpdateBuildingSceneScripts.c:213"
+      "src": "d3_UpdateBuildingSceneScripts:175"
     },
     {
       "from": "running",
@@ -117,7 +116,7 @@
         "evt_FindScriptById"
       ],
       "doc": "The character is already animated and still has the same reason to be.",
-      "src": "d3_UpdateBuildingSceneScripts.c:170"
+      "src": "d3_UpdateBuildingSceneScripts:132"
     },
     {
       "from": "running",
@@ -128,43 +127,43 @@
         "evt_RequestScriptExit"
       ],
       "doc": "Work is over (closing time, a new order, or the character is no longer employed here), so the work loop is asked to end.",
-      "src": "d3_UpdateBuildingSceneScripts.c:246"
+      "src": "d3_UpdateBuildingSceneScripts:208"
     },
     {
       "from": "running",
       "to": "running",
       "event": "update",
       "doc": "No reason to stop, or the running script is not a job script: it is left alone.",
-      "src": "d3_UpdateBuildingSceneScripts.c:226"
+      "src": "d3_UpdateBuildingSceneScripts:188"
     },
     {
       "from": "exiting",
       "to": "exiting",
       "event": "update",
       "doc": "The script is still winding down.",
-      "src": "d3_UpdateBuildingSceneScripts.c:169"
+      "src": "d3_UpdateBuildingSceneScripts:131"
     },
     {
       "from": "running",
       "to": "none",
       "event": "script-ended",
-      "doc": "The script ended by itself. Line 172 is where the next update sees the cleared id.",
-      "src": "d3_UpdateBuildingSceneScripts.c:172"
+      "doc": "The script ended by itself. d3_UpdateBuildingSceneScripts:134 is where the next update sees the cleared id.",
+      "src": "d3_UpdateBuildingSceneScripts:134"
     },
     {
       "from": "exiting",
       "to": "none",
       "event": "script-ended",
       "doc": "The requested exit completed and the character is free for a new script.",
-      "src": "d3_UpdateBuildingSceneScripts.c:172"
+      "src": "d3_UpdateBuildingSceneScripts:134"
     }
   ],
   "notes": [
-    "Job name selection (lines 88 to 166): he_FindActionMetaName gives the name of the current action; without one, category 0x16 buildings use besucher for the selected visitor, category 1 buildings use bewohner for residents, and employees of the building without a script use meister, faulenzen or pause. A character with action 0x1c and mask 1 of +0x1b4 gets faulenzen whenever it has no script yet (lines 162 to 166).",
-    "The scene name is Training_Allgemein for character type 0x16, else the building scene name or the selected object's name (lines 198 to 208). The script path root is x:\\engine\\gfx\\scripts\\.",
-    "The free variant scan (lines 178 to 197) stops at the first other character whose script name has a non-digit after the job name, so later characters are not checked; a digit 8 or 9 is written past the 8 entry flag array; with all 8 variants taken k is 8. A missing variant file falls back to variant 0 even when that spot is in use.",
-    "Every 500 game ticks the function also notifies the scene hook with code 6 (lines 73 to 80).",
-    "A stored script id whose script no longer exists is neither restarted nor cleared by this function (lines 169 to 172).",
+    "Job name selection (d3_UpdateBuildingSceneScripts:50-128): he_FindActionMetaName gives the name of the current action; without one, category 0x16 buildings use besucher for the selected visitor, category 1 buildings use bewohner for residents, and employees of the building without a script use meister, faulenzen or pause. A character with action 0x1c and mask 1 of +0x1b4 gets faulenzen whenever it has no script yet (d3_UpdateBuildingSceneScripts:124-128).",
+    "The scene name is Training_Allgemein for character type 0x16, else the building scene name or the selected object's name (d3_UpdateBuildingSceneScripts:160-170). The script path root is x:\\engine\\gfx\\scripts\\.",
+    "The free variant scan (d3_UpdateBuildingSceneScripts:140-159) stops at the first other character whose script name has a non-digit after the job name, so later characters are not checked; a digit 8 or 9 is written past the 8 entry flag array; with all 8 variants taken k is 8. A missing variant file falls back to variant 0 even when that spot is in use.",
+    "Every 500 game ticks the function also notifies the scene hook with code 6 (d3_UpdateBuildingSceneScripts:35-42).",
+    "A stored script id whose script no longer exists is neither restarted nor cleared by this function (d3_UpdateBuildingSceneScripts:131-134).",
     "GOLD 0x0052b530 and GOLDDETL 0x005195e0 are RELOC twins."
   ]
 }

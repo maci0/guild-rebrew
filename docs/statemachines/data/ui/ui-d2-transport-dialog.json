@@ -9,7 +9,6 @@
   "stateVar": "sel (local), compared with shown",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTransportDialog.c",
       "function": "d2_RunTransportDialog",
       "module": "GOLDTL",
       "va": "0x0059e090",
@@ -136,7 +135,7 @@
       "to": "rejected",
       "event": "call",
       "guard": "!isG",
-      "src": "d2_RunTransportDialog.c:80",
+      "src": "d2_RunTransportDialog:20",
       "doc": "The record is not a building record."
     },
     {
@@ -147,7 +146,7 @@
         "sel = 1",
         "shown = -1"
       ],
-      "src": "d2_RunTransportDialog.c:83",
+      "src": "d2_RunTransportDialog:23",
       "doc": "The dialog starts on the import page."
     },
     {
@@ -159,7 +158,7 @@
         "d2_LoadForm",
         "gm_QueryEntities"
       ],
-      "src": "d2_RunTransportDialog.c:110",
+      "src": "d2_RunTransportDialog:50",
       "doc": "The trade post has no goods slots for the wanted direction, so the dialog gives up."
     },
     {
@@ -185,7 +184,7 @@
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],
-      "src": "d2_RunTransportDialog.c:108",
+      "src": "d2_RunTransportDialog:48",
       "doc": "The import page is built: goods this trade post brings in from the partner town."
     },
     {
@@ -211,7 +210,7 @@
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],
-      "src": "d2_RunTransportDialog.c:116",
+      "src": "d2_RunTransportDialog:56",
       "doc": "The export page is built: goods this trade post sends to the partner town."
     },
     {
@@ -221,7 +220,7 @@
       "actions": [
         "sel = 0"
       ],
-      "src": "d2_RunTransportDialog.c:142",
+      "src": "d2_RunTransportDialog:82",
       "doc": "The player switches to the export page."
     },
     {
@@ -231,7 +230,7 @@
       "actions": [
         "sel = 1"
       ],
-      "src": "d2_RunTransportDialog.c:139",
+      "src": "d2_RunTransportDialog:79",
       "doc": "The player switches to the import page."
     },
     {
@@ -242,7 +241,7 @@
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],
-      "src": "d2_RunTransportDialog.c:136",
+      "src": "d2_RunTransportDialog:76",
       "doc": "The import slots are kept up to date and drawn."
     },
     {
@@ -253,7 +252,7 @@
         "d2_SyncProduktionSlotGrid",
         "d2_DrawProduktionSlotGrid"
       ],
-      "src": "d2_RunTransportDialog.c:136",
+      "src": "d2_RunTransportDialog:76",
       "doc": "The export slots are kept up to date and drawn."
     },
     {
@@ -263,7 +262,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTransportDialog.c:87",
+      "src": "d2_RunTransportDialog:27",
       "doc": "The player right clicks to close the trade post dialog."
     },
     {
@@ -273,7 +272,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTransportDialog.c:87",
+      "src": "d2_RunTransportDialog:27",
       "doc": "The player right clicks to close the trade post dialog."
     },
     {
@@ -284,7 +283,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The close request is raised before the rebuild of the same frame.",
-      "src": "d2_RunTransportDialog.c:87"
+      "src": "d2_RunTransportDialog:27"
     }
   ],
   "notes": [

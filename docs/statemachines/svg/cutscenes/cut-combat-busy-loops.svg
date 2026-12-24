@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" width="496" height="512" role="img" aria-labelledby="t d" data-machine="cut-combat-busy-loops" data-body="0 74 496 438">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" width="496" height="512" role="img" aria-labelledby="t d" data-machine="cut-combat-busy-loops" data-key="64ee02b45b9b" data-body="0 74 496 438">
 <title id="t">Waiting for battle effects</title><desc id="d">Two small waiting loops for a battle. One runs until all movements, bombs and pot grenades have finished. The other runs for a fixed time and can be ended with a right click.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 918 648" width="918" height="648" role="img" aria-labelledby="t d" data-machine="runtime-sbs-bank-edits" data-body="0 74 918 574">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 918 648" width="918" height="648" role="img" aria-labelledby="t d" data-machine="runtime-sbs-bank-edits" data-key="551db2991464" data-body="0 74 918 574">
 <title id="t">Sample bank description and unsaved edit counter</title><desc id="d">The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. Outside the sbs_ functions only sb_ShutdownAudio calls one of them (sbs_DestroySB), and nothing in src/Develop calls sb_ShutdownAudio.</desc>
 <style>
 .fa-bg{fill:#0a1130}

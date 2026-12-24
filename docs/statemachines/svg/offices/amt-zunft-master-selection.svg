@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 1006" width="1150" height="1006" role="img" aria-labelledby="t d" data-machine="amt-zunft-master-selection" data-body="0 74 1150 932">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 1006" width="1150" height="1006" role="img" aria-labelledby="t d" data-machine="amt-zunft-master-selection" data-key="118834a76176" data-body="0 74 1150 932">
 <title id="t">Guild master selection (amt_calc_zuenfte)</title><desc id="d">Fills one guild master office (Zunftmeister, roles 0x1e to 0x21). It needs at least three buildings of the guild trade. If the guild house does not exist yet it orders its construction for the city. Otherwise the richest eligible building owner replaces the current master when richer.</desc>
 <style>
 .fa-bg{fill:#0a1130}

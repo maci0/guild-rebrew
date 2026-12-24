@@ -8,14 +8,12 @@
   "summary": "ahm_ApplyColorComponent stores one of the four essence values of a laboratory. The command carries a component index 0 to 3 and a fraction; the byte written is the fraction times gm_CharacterStatScale.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ApplyColorComponent",
       "module": "GOLDTL",
       "va": "0x004ee790",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_RequestApplyColorComponent",
       "module": "GOLDTL",
       "va": "0x004ee6d0",
@@ -94,7 +92,7 @@
         "ret = 0"
       ],
       "doc": "An essence command reaches its handler.",
-      "src": "alchemistry_logic.c:1505"
+      "src": "ahm_ApplyColorComponent:4"
     },
     {
       "from": "sw",
@@ -105,7 +103,7 @@
         "ret = 1"
       ],
       "doc": "Essence 0 is set. ahm_CalcResearchDuration uses it to shorten research by up to half.",
-      "src": "alchemistry_logic.c:1508"
+      "src": "ahm_ApplyColorComponent:7"
     },
     {
       "from": "sw",
@@ -116,7 +114,7 @@
         "ret = 1"
       ],
       "doc": "Essence 1 is set. ahm_CalcRecipeProductivityBonus multiplies it with the recipe progress.",
-      "src": "alchemistry_logic.c:1512"
+      "src": "ahm_ApplyColorComponent:11"
     },
     {
       "from": "sw",
@@ -127,7 +125,7 @@
         "ret = 1"
       ],
       "doc": "Essence 2 is set. It decides how many of the six recipe slots may be used.",
-      "src": "alchemistry_logic.c:1516"
+      "src": "ahm_ApplyColorComponent:15"
     },
     {
       "from": "sw",
@@ -138,7 +136,7 @@
         "ret = 1"
       ],
       "doc": "Essence 3 is set. d2_RunDomizilSkillDialog multiplies it into the value bought (paid share times essence 3 times 0.75), and ahm_CalcWorkshopOutputScore adds its square.",
-      "src": "alchemistry_logic.c:1520"
+      "src": "ahm_ApplyColorComponent:19"
     },
     {
       "from": "sw",
@@ -147,7 +145,7 @@
         "ret = 0"
       ],
       "doc": "An index outside 0 to 3 is ignored.",
-      "src": "alchemistry_logic.c:1523"
+      "src": "ahm_ApplyColorComponent:22"
     }
   ],
   "notes": [

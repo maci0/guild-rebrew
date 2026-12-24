@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | New record | start | `person_ok` | 0 Pending | The employee exists and is of a class that can quit, so the notice takes effect right away. Due time +0x52 = start time +0x44. |  |  | `he_RunWorkerQuitAction.c:33` |
-| 1 | New record | start |  | Freed | The person is gone or of a class that cannot quit, so nothing happens. |  | `he_FreeAction` | `he_RunWorkerQuitAction.c:37` |
-| 2 | 0 Pending | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunWorkerQuitAction.c:131` |
-| 3 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunWorkerQuitAction.c:134` |
-| 4 | 0 Pending | step | `employed && unhappy` | Freed | The employee quits: the job is given up, the person walks off to a public building, likes the employer a little less, and the employer is told. Clears the person's action and event, writes 0 to the workplace field +0x16c, walks the person to a fallback public building (tag "Entlassen"), changes the relation by -5 and posts text 0x1bac (code 0x5f2, _NACHRICHTEN_HS_01) to the employer. | `quit = 1` | `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `cm_RequestCopyEntityData` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_PostEntityMessage` `he_FreeAction` | `he_RunWorkerQuitAction.c:67` |
-| 5 | 0 Pending | step |  | Freed | The employee is gone, has no job, or is not unhappy enough any more, so nobody quits. Person gone, unemployed or relation better than -26. |  | `he_FreeAction` | `he_RunWorkerQuitAction.c:65` |
+| 0 | New record | start | `person_ok` | 0 Pending | The employee exists and is of a class that can quit, so the notice takes effect right away. Due time +0x52 = start time +0x44. |  |  | `he_StartWorkerQuitAction:6` |
+| 1 | New record | start |  | Freed | The person is gone or of a class that cannot quit, so nothing happens. |  | `he_FreeAction` | `he_StartWorkerQuitAction:10` |
+| 2 | 0 Pending | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunWorkerQuitAction:82` |
+| 3 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunWorkerQuitAction:85` |
+| 4 | 0 Pending | step | `employed && unhappy` | Freed | The employee quits: the job is given up, the person walks off to a public building, likes the employer a little less, and the employer is told. Clears the person's action and event, writes 0 to the workplace field +0x16c, walks the person to a fallback public building (tag "Entlassen"), changes the relation by -5 and posts text 0x1bac (code 0x5f2, _NACHRICHTEN_HS_01) to the employer. | `quit = 1` | `cm_RequestChangePlayerHe` `cm_RequestCancelEntityEvent` `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `cm_RequestCopyEntityData` `gm_FindBuildingPrimarySlot` `he_MessageBoxQuickjump` `he_PostEntityMessage` `he_FreeAction` | `he_RunWorkerQuitAction:18` |
+| 5 | 0 Pending | step |  | Freed | The employee is gone, has no job, or is not unhappy enough any more, so nobody quits. Person gone, unemployed or relation better than -26. |  | `he_FreeAction` | `he_RunWorkerQuitAction:16` |
 
 ## Events
 
@@ -78,4 +78,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Editions: GOLD 0x0055e450 and GOLDTL 0x00566700 are 531 bytes and fall back to he_PostEntityMessage when the workplace has no primary slot. GOLDDETL 0x0054c810 is 458 bytes and always calls he_MessageBoxQuickjump with the primary slot (he_RunWorkerQuitAction.c:89).
+- Editions: GOLD 0x0055e450 and GOLDTL 0x00566700 are 531 bytes and fall back to he_PostEntityMessage when the workplace has no primary slot. GOLDDETL 0x0054c810 is 458 bytes and always calls he_MessageBoxQuickjump with the primary slot (he_RunWorkerQuitAction:40).

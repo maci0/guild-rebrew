@@ -1,236 +1,249 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c",
+    "functions": ["ch_ApplyCharacterSeparation"],
     "verdict": "part-of",
     "machine": "ch-pending-position"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_AttachAni.c",
+    "functions": ["ch_AttachAni"],
     "verdict": "part-of",
     "machine": "ch-ani-morph"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_AttachMotion.c",
+    "functions": ["ch_AttachMotion"],
     "verdict": "part-of",
     "machine": "ch-finish-animation"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c",
+    "functions": ["ch_BuildWalkPath"],
     "verdict": "part-of",
     "machine": "ch-walk-on-path"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c",
+    "functions": ["ch_CheckAniMorph"],
     "verdict": "machine",
     "machine": "ch-ani-morph"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_ClearSitting.c",
+    "functions": ["ch_ClearSitting"],
     "verdict": "part-of",
     "machine": "ch-stand-up-animation"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c",
+    "functions": ["ch_CreateCharacterAtSceneObject"],
     "verdict": "machine",
     "machine": "ch-create-at-scene-object"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_DeclareAction.c",
+    "functions": ["ch_DeclareAction"],
     "verdict": "part-of",
     "machine": "ch-action-queue"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_FinishAnimation.c",
+    "functions": ["ch_FinishAnimation"],
     "verdict": "machine",
     "machine": "ch-finish-animation"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_InitActionQueue.c",
+    "functions": ["ch_InitActionQueue"],
     "verdict": "machine",
     "machine": "ch-action-queue"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_LeaveLowPolyUnchanged.c",
+    "functions": ["ch_LeaveLowPolyUnchanged"],
     "verdict": "part-of",
     "machine": "ch-lowpoly-switch"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_PlayFootstepSound.c",
+    "functions": ["ch_PlayFootstepSound"],
     "verdict": "machine",
     "machine": "ch-footstep-sound"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_PlayRandomGesture.c",
+    "functions": ["ch_PlayRandomGesture"],
     "verdict": "lookup",
     "reason": "A random roll selects one entry of a fixed gesture list and queues it; no state is kept between calls."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_QueueStandUpAnimation.c",
+    "functions": ["ch_QueueStandUpAnimation"],
     "verdict": "part-of",
     "machine": "ch-stand-up-animation"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c",
+    "functions": [
+      "ch_CollectCharacterOccupiedCells",
+      "ch_ConvertGridPointToCharacterGrid",
+      "ch_ReplanBlockedPath",
+      "ch_WorldToGridCoordinates"
+    ],
     "verdict": "machine",
     "machine": "ch-replan-blocked-path"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_RunAnimationEvent.c",
+    "functions": ["ch_RunAnimationEvent"],
     "verdict": "machine",
     "machine": "ch-animation-event"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c",
+    "functions": ["ch_RunDeathFallAction"],
     "verdict": "stateless",
     "reason": "One-shot queue callback: plays the sound of the falling body and creates the blood pool. It keeps no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_RunQueuedAniScript.c",
+    "functions": ["ch_RunQueuedAniScript"],
     "verdict": "stateless",
     "reason": "One-shot queue callback: loads one gfx script, calls it and hands it one value. It keeps no state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_RunStandUpAnimation.c",
+    "functions": ["ch_RunStandUpAnimation"],
     "verdict": "machine",
     "machine": "ch-stand-up-animation"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_RunWalkToRandomDummy.c",
+    "functions": ["ch_RunWalkToRandomDummy"],
     "verdict": "machine",
     "machine": "ch-walk-to-random-dummy"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_SetVisible.c",
+    "functions": ["ch_SetVisible"],
     "verdict": "part-of",
     "machine": "ch-character-flags"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_StartFade.c",
+    "functions": ["ch_StartFade"],
     "verdict": "part-of",
     "machine": "ch-fade-slots"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_StartLoopingAnimation.c",
+    "functions": ["ch_StartLoopingAnimation"],
     "verdict": "part-of",
     "machine": "ch-ani-morph"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_StartTurn90Animation.c",
+    "functions": ["ch_StartTurn90Animation"],
     "verdict": "machine",
     "machine": "ch-turn90-start"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_StartWalkAnimation.c",
+    "functions": ["ch_StartWalkAnimation"],
     "verdict": "part-of",
     "machine": "ch-walk-on-path"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_StepToTargetPosition.c",
+    "functions": ["ch_StepToTargetPosition"],
     "verdict": "machine",
     "machine": "ch-step-to-target"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_Update.c",
+    "functions": ["ch_Update"],
     "verdict": "machine",
     "machine": "ch-update-frame"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_UpdateCharacterObjectPositions.c",
+    "functions": ["ch_UpdateCharacterObjectPositions"],
     "verdict": "part-of",
     "machine": "ch-pending-position"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_UpdateFade.c",
+    "functions": ["ch_UpdateFade"],
     "verdict": "machine",
     "machine": "ch-fade-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_UpdateFades.c",
+    "functions": ["ch_UpdateFades"],
     "verdict": "machine",
     "machine": "ch-fade-slots"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c",
+    "functions": ["ch_UpdateHeldObjectAttachment"],
     "verdict": "machine",
     "machine": "ch-held-object-attachment"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_UpdateWait.c",
+    "functions": ["ch_UpdateWait"],
     "verdict": "machine",
     "machine": "ch-wait-action"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_UpdateWalkOnPath.c",
+    "functions": ["ch_UpdateWalkOnPath"],
     "verdict": "machine",
     "machine": "ch-walk-waypoint-advance"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath.c",
+    "functions": ["ch_WalkOnPath"],
     "verdict": "machine",
     "machine": "ch-walk-on-path"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
+    "functions": ["ch_WalkOnPath58"],
     "verdict": "machine",
     "machine": "ch-walk-on-path-58"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPathRotation.c",
+    "functions": ["ch_WalkOnPathRotation"],
     "verdict": "machine",
     "machine": "ch-walk-rotation"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_animation_camera.c",
+    "functions": ["ch_GetCameraView", "ch_SetAnimationPaused"],
     "verdict": "machine",
     "machine": "ch-animation-pause"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_character_motions.c",
+    "functions": ["ch_FinishAni", "ch_PreloadCharacterMotions", "ch_PreloadModelMotions"],
     "verdict": "part-of",
     "machine": "ch-ani-morph"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_walk_ground.c",
+    "functions": ["ch_AdjustHeightToGround", "ch_DownsamplePath"],
     "verdict": "part-of",
     "machine": "ch-walk-on-path"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/character.c",
+    "functions": [
+      "ch_CancelActionQueue",
+      "ch_ClearActionQueue",
+      "ch_ExecuteAction",
+      "ch_GetFreeQueueEntry",
+      "ch_InsertAction",
+      "ch_PlaceOnGround",
+      "ch_RemoveQueueEntry"
+    ],
     "verdict": "machine",
     "machine": "ch-action-entry-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_CreateMesh.c",
+    "functions": ["ch_CreateMesh"],
     "verdict": "part-of",
     "machine": "ch-character-flags"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_UpdateAttachedModelPosition.c",
+    "functions": ["ch_UpdateAttachedModelPosition"],
     "verdict": "machine",
     "machine": "ch-attached-model-follow"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_UpdatePendingPositions.c",
+    "functions": ["ch_UpdatePendingPositions"],
     "verdict": "machine",
     "machine": "ch-pending-position"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_Updatelowpoly.c",
+    "functions": ["ch_Updatelowpoly"],
     "verdict": "machine",
     "machine": "ch-lowpoly-switch"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",
+    "functions": ["ob_HandleBepflanzung"],
     "verdict": "machine",
     "machine": "ob-bepflanzung-dialog"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c",
+    "functions": ["rd_ConnectBuildingToSupermap"],
     "verdict": "machine",
     "machine": "rd-connect-building-to-supermap"
   },
   {
-    "file": "src/Develop/Units/d3/rd_object.c",
+    "functions": ["rd_object"],
     "verdict": "machine",
     "machine": "rd-object-reader"
   }

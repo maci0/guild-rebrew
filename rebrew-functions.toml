@@ -70422,13 +70422,14 @@ measured_at = "2026-12-24T22:14:48+00:00"
 ["GOLD.0x0043e6c0"]
 size = 68
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:24:54+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneEventId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindSceneEventId"
 symbol = "_d3_FindSceneEventId"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneEventId.c"
 
 ["GOLD.0x0043e6c0".verification]
 source_hash = "7bf44287ba4c75aa9feeae7f80df03599641988837ce8ec68285148b69144b39"
@@ -70521,12 +70522,13 @@ kind = "FUNCTION"
 size = 44
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:13:11+00:00"
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_FindEventName"
 kind = "FUNCTION"
 name = "d3_FindEventName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
 
 ["GOLD.0x0043e710".verification]
 source_hash = "8e1ccdd868e8736186771d206298e8c17f41940a0d92b6e70fe436e80a531bb8"
@@ -70554,13 +70556,13 @@ measured_at = "2026-12-24T21:43:16+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectEvent.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_SetObjectEvent"
 kind = "FUNCTION"
 name = "d3_SetObjectEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SetObjectEvent.c"
+moved_from = "src/Develop/Units/d3/d3_SetObjectEvent.c"
 
 ["GOLD.0x0043e740".verification]
 source_hash = "4c02387ab4e5dd6ce2014309e5b1a426729621456dc0627e0139bd58fd2fa5fb"
@@ -70588,13 +70590,13 @@ measured_at = "2026-12-24T22:14:48+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3e_RegisterSceneEvent"
 kind = "FUNCTION"
 name = "d3e_RegisterSceneEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c"
+moved_from = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
 
 ["GOLD.0x0043e820".verification]
 source_hash = "58196e0a8717d61938e2f900a1c02ba6ce9db636297f6b13000c40d310fe3aee"
@@ -70622,13 +70624,13 @@ measured_at = "2026-12-24T22:14:48+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_WriteEventTable.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_WriteEventTable"
 kind = "FUNCTION"
 name = "d3_WriteEventTable"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_WriteEventTable.c"
+moved_from = "src/Develop/Units/d3/d3_WriteEventTable.c"
 
 ["GOLD.0x0043e900".verification]
 source_hash = "3ccd3e59644c2393d63b1d1ae4474bf5a1bbbd7d0f6e641250e803a238820983"
@@ -70656,13 +70658,13 @@ measured_at = "2026-12-24T22:14:48+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_scene_helpers.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_ReadObjectEvents"
 symbol = "_d3_ReadObjectEvents"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_scene_helpers.c"
+moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
 ["GOLD.0x0043e970".verification]
 source_hash = "73521a7c2a6e2b3918c0428bb2fed5f37d50fb6fc3fe814462279c9d3897db3e"
@@ -70755,13 +70757,13 @@ kind = "FUNCTION"
 size = 145
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_ReadSceneEvents"
 symbol = "_d3e_ReadSceneEvents"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c"
+moved_from = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
 
 ["GOLD.0x0043ea10".verification]
 source_hash = "d7f08f55d04901cb756aef3b5331fa07d212ba2b5cb119dee4c7a89033af4c6b"
@@ -141930,13 +141932,14 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x00494e60"]
 size = 1700
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:19:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_InitMethods"
 symbol = "_am_InitMethods"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
 ["GOLD.0x00494e60".verification]
 source_hash = "0dc3245e93a0f5c026b131fd9202a0245194cd6bbcd430f3732ebbd1b78d9922"
@@ -142036,13 +142039,14 @@ updated_by = "test"
 size = 579
 status = "RELOC"
 note = "Attested am_RegisterMethod diagnostic; shared reconstructed C89 body and header layout inferred from TL494ed0/Gold495510. Complete579-byte proof,27 operands,seven literal uses and41 rejecting controls per target: .scratch/goal66/method-production-proof.json. Explicit native memcpy call retained with inferred pragma function(memcpy). Callback slots remain opaque address views. Global full extents/storage owners and client raw-link providers unresolved."
-updated_by = "test"
-updated_at = "2026-11-29T10:06:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_RegisterMethod"
 symbol = "_am_RegisterMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLD.0x00495510".verification]
 source_hash = "90aa9a4ed469e0c4dbf14b39b3c45be81c1b2eff059252a0c919a99c3d370f34"
@@ -142134,13 +142138,14 @@ kind = "FUNCTION"
 ["GOLD.0x00495760"]
 size = 23
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:22:15+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PushActiveMethod"
 symbol = "_ai_PushActiveMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
 
 ["GOLD.0x00495760".verification]
 source_hash = "bbe59237f9fdc7a40d389a20d9fe917c84848ca73b424df4c79930c0589381e6"
@@ -142239,12 +142244,13 @@ updated_by = "test"
 size = 7
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PopActiveMethod"
 symbol = "_ai_PopActiveMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
 
 [["GOLD.0x00495780".binding_history]]
 action = "retire"
@@ -142302,12 +142308,13 @@ measured_at = "2026-12-24T22:14:49+00:00"
 size = 39
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:00:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_IsMethodActive"
 kind = "FUNCTION"
 name = "ai_IsMethodActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
 
 ["GOLD.0x00495790".verification]
 source_hash = "691470f29cbba3d79e62f5b13ffdb68666f60caf65540f2ac997ca22108686e1"
@@ -142334,13 +142341,14 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x004957c0"]
 size = 625
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-08T17:53:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectEntityMethod"
 symbol = "_ai_SelectEntityMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
 
 ["GOLD.0x004957c0".verification]
 source_hash = "6fe1c2e879bbc069d2f62a9938293cc0aa48c4c14a9cc0cff46836004fbaa576"
@@ -142439,13 +142447,14 @@ updated_by = "verify"
 ["GOLD.0x00495a40"]
 size = 646
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T09:29:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectBestMethod"
 symbol = "_ai_SelectBestMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 
 ["GOLD.0x00495a40".verification]
 source_hash = "3156e5b7237c2508287975d8c45e9212270bc1698d51913e6c90c006f70cc34c"
@@ -142538,13 +142547,14 @@ kind = "FUNCTION"
 ["GOLD.0x00495cd0"]
 size = 497
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T20:33:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_RunSelectedMethod"
 symbol = "_ai_RunSelectedMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
 ["GOLD.0x00495cd0".verification]
 source_hash = "b7ab81c77dfe73a5ec4c7533bf27fbbb6e1777f676c81be3f5a6b504d53a5c74"
@@ -222710,12 +222720,13 @@ updated_by = "test"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
+updated_at = "2026-12-24T23:26:13+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_gm_PickUnusedPresetCharacter"
 kind = "FUNCTION"
 name = "gm_PickUnusedPresetCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
 ["GOLD.0x004ed170".verification]
 source_hash = "befa99fe71fbb0070b8fbfeb9b99a97209a8a777632096ce2661df30de6df5ec"
@@ -222755,13 +222766,13 @@ updated_by = "test"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T23:26:13+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_ls_SaveAvatarStates"
 kind = "FUNCTION"
 name = "ls_SaveAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
 ["GOLD.0x004ed1e0".verification]
 source_hash = "6fba68dcc8700b7c732d9f8690cbd02938a12708214f3782d6af17c232fd17eb"
@@ -222789,13 +222800,13 @@ measured_at = "2026-12-24T20:27:36+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
+updated_at = "2026-12-24T23:26:13+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_ls_LoadAvatarStates"
 kind = "FUNCTION"
 name = "ls_LoadAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
 ["GOLD.0x004ed270".verification]
 source_hash = "84f02aac929cac170b13130f97a37e390cf5ff584e1a5f1e0a3d7cb81975cca8"
@@ -256877,12 +256888,13 @@ updated_by = "test"
 size = 170
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
+updated_at = "2026-12-24T23:28:47+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_io_ParseCsvIntList"
 kind = "FUNCTION"
 name = "io_ParseCsvIntList"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
 
 ["GOLD.0x005139a0".verification]
 source_hash = "62af677689963491920622863ba3bd980dacaabd6d72466e266ff931b3459180"
@@ -256909,13 +256921,14 @@ measured_at = "2026-12-24T20:27:37+00:00"
 ["GOLD.0x00513a50"]
 size = 2238
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:22:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:47+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "gm_LoadCityIniData"
 symbol = "_gm_LoadCityIniData"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
 
 ["GOLD.0x00513a50".verification]
 source_hash = "6bd31c030b6dd45435912605ff753f025654368ec3621dc0de1a1956747461c5"
@@ -257009,13 +257022,13 @@ kind = "FUNCTION"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
+updated_at = "2026-12-24T23:28:47+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_txt_GetCitySelectInfo"
 kind = "FUNCTION"
 name = "txt_GetCitySelectInfo"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetCitySelectInfo.c"
+moved_from = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
 
 ["GOLD.0x00514310".verification]
 source_hash = "7872994178179bbd5907dc3d98f70cd44b3d22c865cb00cda3b2f16833894e04"
@@ -257043,12 +257056,13 @@ measured_at = "2026-12-24T20:27:37+00:00"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_CopyTrailingDigits"
 kind = "FUNCTION"
 name = "io_CopyTrailingDigits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
 ["GOLD.0x00514390".verification]
 source_hash = "50925a2175ea465542748e6c490abe75e73ff8663e0457bd09b61ef1a1f7ae63"
@@ -257076,13 +257090,13 @@ measured_at = "2026-12-24T20:27:37+00:00"
 size = 2752
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "gm_FormatEntityTitleAndName"
 symbol = "_gm_FormatEntityTitleAndName"
 kind = "FUNCTION"
 similarity = 97.822623
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityName.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLD.0x00514400".verification]
 source_hash = "c19726be09ba660359c4bd2e0328758ef6f3dd1d3a44c9276a69ade663b4d18c"
@@ -257187,13 +257201,14 @@ updated_by = "test"
 ["GOLD.0x00514ec0"]
 size = 2756
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T00:22:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatEntityNameMarkup"
 symbol = "_io_FormatEntityNameMarkup"
 kind = "FUNCTION"
 similarity = 98.199152
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
 ["GOLD.0x00514ec0".verification]
 source_hash = "f061a060f7cd71aa98f08243c75d6453d747e6da3fddaa5c91aeddd4c24839f7"
@@ -257293,13 +257308,14 @@ updated_by = "test"
 size = 7527
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x00519190. io_Text-family GUI text expansion and append. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.793176 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-24T21:43:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_AppendText"
 symbol = "_io_AppendText"
 kind = "FUNCTION"
 similarity = 98.056344
+moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
 ["GOLD.0x00515990".verification]
 source_hash = "bdb7dac68545de80a1fa305a84a39c1c9dafc35b1518f6f2e284b1ad723e591d"
@@ -257404,13 +257420,14 @@ updated_by = "verify"
 size = 6455
 status = "RELOC"
 note = "Goal72 io_Text-family output-buffer grammar expansion. Shared native diagnostic establishes family, not a unique overload identity; retain existing address name. Full6282 code bytes plus2 alignment,88-byte jump table and83-byte selector are retained. Existing933 source calls discard return; source contracts remain open. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "test"
-updated_at = "2026-12-24T04:45:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatTextBuffer"
 symbol = "_io_FormatTextBuffer"
 kind = "FUNCTION"
 similarity = 98.037216
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
 ["GOLD.0x00517700".verification]
 source_hash = "ac94b79d92b6a06ba43b430b6d40d41c5ba0ae2ded61cc03f38882d223271480"
@@ -401517,13 +401534,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0043e6c0"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneEventId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindSceneEventId"
 kind = "FUNCTION"
 symbol = "_d3_FindSceneEventId"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneEventId.c"
 
 ["GOLDDE.0x0043e6c0".verification]
 source_hash = "7bf44287ba4c75aa9feeae7f80df03599641988837ce8ec68285148b69144b39"
@@ -401550,13 +401568,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0043e710"]
 size = 44
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindEventName"
 kind = "FUNCTION"
 symbol = "_d3_FindEventName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
 
 ["GOLDDE.0x0043e710".verification]
 source_hash = "8e1ccdd868e8736186771d206298e8c17f41940a0d92b6e70fe436e80a531bb8"
@@ -401584,13 +401603,13 @@ measured_at = "2026-12-24T21:44:55+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectEvent.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SetObjectEvent"
 kind = "FUNCTION"
 symbol = "_d3_SetObjectEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SetObjectEvent.c"
+moved_from = "src/Develop/Units/d3/d3_SetObjectEvent.c"
 
 ["GOLDDE.0x0043e740".verification]
 source_hash = "4c02387ab4e5dd6ce2014309e5b1a426729621456dc0627e0139bd58fd2fa5fb"
@@ -401618,13 +401637,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_RegisterSceneEvent"
 kind = "FUNCTION"
 symbol = "_d3e_RegisterSceneEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c"
+moved_from = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
 
 ["GOLDDE.0x0043e820".verification]
 source_hash = "58196e0a8717d61938e2f900a1c02ba6ce9db636297f6b13000c40d310fe3aee"
@@ -401652,13 +401671,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_WriteEventTable.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_WriteEventTable"
 kind = "FUNCTION"
 symbol = "_d3_WriteEventTable"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_WriteEventTable.c"
+moved_from = "src/Develop/Units/d3/d3_WriteEventTable.c"
 
 ["GOLDDE.0x0043e900".verification]
 source_hash = "3ccd3e59644c2393d63b1d1ae4474bf5a1bbbd7d0f6e641250e803a238820983"
@@ -401686,13 +401705,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_scene_helpers.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_ReadObjectEvents"
 kind = "FUNCTION"
 symbol = "_d3_ReadObjectEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_scene_helpers.c"
+moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
 ["GOLDDE.0x0043e970".verification]
 source_hash = "73521a7c2a6e2b3918c0428bb2fed5f37d50fb6fc3fe814462279c9d3897db3e"
@@ -401720,13 +401739,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 145
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_ReadSceneEvents"
 kind = "FUNCTION"
 symbol = "_d3e_ReadSceneEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c"
+moved_from = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
 
 ["GOLDDE.0x0043ea10".verification]
 source_hash = "d7f08f55d04901cb756aef3b5331fa07d212ba2b5cb119dee4c7a89033af4c6b"
@@ -429169,13 +429188,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00494e70"]
 size = 1700
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_InitMethods"
 kind = "FUNCTION"
 symbol = "_am_InitMethods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
 ["GOLDDE.0x00494e70".verification]
 source_hash = "0dc3245e93a0f5c026b131fd9202a0245194cd6bbcd430f3732ebbd1b78d9922"
@@ -429202,13 +429222,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00495520"]
 size = 579
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_RegisterMethod"
 kind = "FUNCTION"
 symbol = "_am_RegisterMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLDDE.0x00495520".verification]
 source_hash = "90aa9a4ed469e0c4dbf14b39b3c45be81c1b2eff059252a0c919a99c3d370f34"
@@ -429235,13 +429256,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00495770"]
 size = 23
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PushActiveMethod"
 kind = "FUNCTION"
 symbol = "_ai_PushActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
 
 ["GOLDDE.0x00495770".verification]
 source_hash = "bbe59237f9fdc7a40d389a20d9fe917c84848ca73b424df4c79930c0589381e6"
@@ -429268,13 +429290,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00495790"]
 size = 7
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PopActiveMethod"
 kind = "FUNCTION"
 symbol = "_ai_PopActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
 
 ["GOLDDE.0x00495790".verification]
 source_hash = "738eacb9725850811c68cb5a081cbebeb4feade4af1bbcc19682deb99ae2dfe7"
@@ -429301,13 +429324,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004957a0"]
 size = 39
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_IsMethodActive"
 kind = "FUNCTION"
 symbol = "_ai_IsMethodActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
 
 ["GOLDDE.0x004957a0".verification]
 source_hash = "691470f29cbba3d79e62f5b13ffdb68666f60caf65540f2ac997ca22108686e1"
@@ -429334,13 +429358,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004957d0"]
 size = 625
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectEntityMethod"
 kind = "FUNCTION"
 symbol = "_ai_SelectEntityMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
 
 ["GOLDDE.0x004957d0".verification]
 source_hash = "6fe1c2e879bbc069d2f62a9938293cc0aa48c4c14a9cc0cff46836004fbaa576"
@@ -429367,13 +429392,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x00495a50"]
 size = 646
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectBestMethod"
 kind = "FUNCTION"
 symbol = "_ai_SelectBestMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 
 ["GOLDDE.0x00495a50".verification]
 source_hash = "3156e5b7237c2508287975d8c45e9212270bc1698d51913e6c90c006f70cc34c"
@@ -429400,13 +429426,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00495ce0"]
 size = 497
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_RunSelectedMethod"
 kind = "FUNCTION"
 symbol = "_ai_RunSelectedMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
 ["GOLDDE.0x00495ce0".verification]
 source_hash = "b7ab81c77dfe73a5ec4c7533bf27fbbb6e1777f676c81be3f5a6b504d53a5c74"
@@ -467544,13 +467571,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004ed170"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:26:18+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "gm_PickUnusedPresetCharacter"
 kind = "FUNCTION"
 symbol = "_gm_PickUnusedPresetCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
 ["GOLDDE.0x004ed170".verification]
 source_hash = "befa99fe71fbb0070b8fbfeb9b99a97209a8a777632096ce2661df30de6df5ec"
@@ -467578,13 +467606,13 @@ measured_at = "2026-12-24T20:29:34+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T23:26:18+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "ls_SaveAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_SaveAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
 ["GOLDDE.0x004ed1e0".verification]
 source_hash = "6fba68dcc8700b7c732d9f8690cbd02938a12708214f3782d6af17c232fd17eb"
@@ -467612,13 +467640,13 @@ measured_at = "2026-12-24T20:29:34+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
+updated_at = "2026-12-24T23:26:18+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "ls_LoadAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_LoadAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
 ["GOLDDE.0x004ed270".verification]
 source_hash = "84f02aac929cac170b13130f97a37e390cf5ff584e1a5f1e0a3d7cb81975cca8"
@@ -484999,13 +485027,14 @@ measured_at = "2026-12-24T22:16:25+00:00"
 ["GOLDDE.0x00513970"]
 size = 170
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:51+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "io_ParseCsvIntList"
 kind = "FUNCTION"
 symbol = "_io_ParseCsvIntList"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
 
 ["GOLDDE.0x00513970".verification]
 source_hash = "62af677689963491920622863ba3bd980dacaabd6d72466e266ff931b3459180"
@@ -485032,13 +485061,14 @@ measured_at = "2026-12-24T20:29:35+00:00"
 ["GOLDDE.0x00513a20"]
 size = 2238
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:51+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "gm_LoadCityIniData"
 kind = "FUNCTION"
 symbol = "_gm_LoadCityIniData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
 
 ["GOLDDE.0x00513a20".verification]
 source_hash = "6bd31c030b6dd45435912605ff753f025654368ec3621dc0de1a1956747461c5"
@@ -485066,13 +485096,13 @@ measured_at = "2026-12-24T22:16:25+00:00"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
+updated_at = "2026-12-24T23:28:51+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "txt_GetCitySelectInfo"
 kind = "FUNCTION"
 symbol = "_txt_GetCitySelectInfo"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetCitySelectInfo.c"
+moved_from = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
 
 ["GOLDDE.0x005142e0".verification]
 source_hash = "7872994178179bbd5907dc3d98f70cd44b3d22c865cb00cda3b2f16833894e04"
@@ -485099,13 +485129,14 @@ measured_at = "2026-12-24T20:29:35+00:00"
 ["GOLDDE.0x00514360"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_CopyTrailingDigits"
 kind = "FUNCTION"
 symbol = "_io_CopyTrailingDigits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
 ["GOLDDE.0x00514360".verification]
 source_hash = "50925a2175ea465542748e6c490abe75e73ff8663e0457bd09b61ef1a1f7ae63"
@@ -485133,13 +485164,13 @@ measured_at = "2026-12-24T20:29:35+00:00"
 size = 2752
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "gm_FormatEntityTitleAndName"
 kind = "FUNCTION"
 symbol = "_gm_FormatEntityTitleAndName"
 similarity = 98.24
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityName.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLDDE.0x005143d0".verification]
 source_hash = "c19726be09ba660359c4bd2e0328758ef6f3dd1d3a44c9276a69ade663b4d18c"
@@ -485172,13 +485203,14 @@ updated_by = "test"
 ["GOLDDE.0x00514e90"]
 size = 2756
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatEntityNameMarkup"
 kind = "FUNCTION"
 symbol = "_io_FormatEntityNameMarkup"
 similarity = 97.991543
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
 ["GOLDDE.0x00514e90".verification]
 source_hash = "f061a060f7cd71aa98f08243c75d6453d747e6da3fddaa5c91aeddd4c24839f7"
@@ -485205,13 +485237,14 @@ measured_at = "2026-12-24T22:16:25+00:00"
 ["GOLDDE.0x00515960"]
 size = 7527
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T21:44:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_AppendText"
 kind = "FUNCTION"
 symbol = "_io_AppendText"
 similarity = 97.365602
+moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
 ["GOLDDE.0x00515960".verification]
 source_hash = "bdb7dac68545de80a1fa305a84a39c1c9dafc35b1518f6f2e284b1ad723e591d"
@@ -485249,13 +485282,14 @@ updated_by = "verify"
 ["GOLDDE.0x005176d0"]
 size = 6455
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:46:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatTextBuffer"
 kind = "FUNCTION"
 symbol = "_io_FormatTextBuffer"
 similarity = 98.087222
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
 ["GOLDDE.0x005176d0".verification]
 source_hash = "ac94b79d92b6a06ba43b430b6d40d41c5ba0ae2ded61cc03f38882d223271480"
@@ -560366,13 +560400,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 843
 status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:14:06+00:00"
-file = "src/Develop/Units/d3/d3_ResetRenderStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_ResetRenderStates"
 kind = "FUNCTION"
 symbol = "_d3_ResetRenderStates"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetRenderStates.c"
 
 ["GOLDDETL.0x0042ffc0".verification]
 source_hash = "e8ff8431fe698a00f304e51819066584eaa280eb38eaeb94039de45a54433855"
@@ -560400,12 +560435,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:49:06+00:00"
-file = "src/Develop/Units/d3/d3_viewport_fog.c"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_SetViewportAndProjection"
 kind = "FUNCTION"
 symbol = "_d3_SetViewportAndProjection"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_viewport_fog.c"
 
 ["GOLDDETL.0x00430310".verification]
 source_hash = "b754b94459811369796c4dcfd70a4c56a91a43c21eefaa2ad7f5398b61146a5d"
@@ -560433,12 +560469,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:49:06+00:00"
-file = "src/Develop/Units/d3/d3_viewport_fog.c"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_SetFogEnabled"
 kind = "FUNCTION"
 symbol = "_d3_SetFogEnabled"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_viewport_fog.c"
 
 ["GOLDDETL.0x00430490".verification]
 source_hash = "b754b94459811369796c4dcfd70a4c56a91a43c21eefaa2ad7f5398b61146a5d"
@@ -560465,13 +560502,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004304d0"]
 size = 17
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_FilterTextureMipMaps.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_FilterTextureMipMaps"
 kind = "FUNCTION"
 symbol = "_d3_FilterTextureMipMaps"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FilterTextureMipMaps.c"
 
 ["GOLDDETL.0x004304d0".verification]
 source_hash = "6a5218ccfd4b1612daea9691abad65fcee879a80088bb8934d71015d40ae98c3"
@@ -560499,12 +560537,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 286
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:17+00:00"
-file = "src/Develop/Units/d3/d3_LoadTextureFromFile.c"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_LoadTextureFromFile"
 kind = "FUNCTION"
 symbol = "_d3_LoadTextureFromFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTextureFromFile.c"
 
 ["GOLDDETL.0x004304f0".verification]
 source_hash = "996d817dc8246db1e230e0bda66f3ba1ee917abd2f1615773bcb8c28226c58b1"
@@ -560531,13 +560570,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00430610"]
 size = 78
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_CreateDeviceTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_CreateDeviceTexture"
 kind = "FUNCTION"
 symbol = "_d3_CreateDeviceTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateDeviceTexture.c"
 
 ["GOLDDETL.0x00430610".verification]
 source_hash = "26e3c4d05c06c5f2ccd907441ef768b6cfdc1104a3b9bab778d3be848c07b363"
@@ -560564,13 +560604,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00430660"]
 size = 261
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_BeginScenePass"
 kind = "FUNCTION"
 symbol = "_d3_BeginScenePass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
 
 ["GOLDDETL.0x00430660".verification]
 source_hash = "9606b8d35763f2c4c2f3c6bca5f7bb5da3aa04cec50734c313c1d3f19316dc36"
@@ -560597,13 +560638,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00430770"]
 size = 96
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_EndScenePass.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_EndScenePass"
 kind = "FUNCTION"
 symbol = "_d3_EndScenePass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EndScenePass.c"
 
 ["GOLDDETL.0x00430770".verification]
 source_hash = "d8a026538e8f63fea12b1b8fdd402f360426614c131c119061e97426df19f31b"
@@ -560630,13 +560672,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004307d0"]
 size = 778
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_SetRenderMaterialState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:24+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3_SetRenderMaterialState"
 kind = "FUNCTION"
 symbol = "_d3_SetRenderMaterialState"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetRenderMaterialState.c"
 
 ["GOLDDETL.0x004307d0".verification]
 source_hash = "82e6f07f7748fd66abdc72ae88aba5c1322a32402c5ff010c55848fa3e1c3c5d"
@@ -562599,13 +562642,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004342b0"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneEventId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindSceneEventId"
 kind = "FUNCTION"
 symbol = "_d3_FindSceneEventId"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneEventId.c"
 
 ["GOLDDETL.0x004342b0".verification]
 source_hash = "7bf44287ba4c75aa9feeae7f80df03599641988837ce8ec68285148b69144b39"
@@ -562632,13 +562676,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00434300"]
 size = 44
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindEventName"
 kind = "FUNCTION"
 symbol = "_d3_FindEventName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
 
 ["GOLDDETL.0x00434300".verification]
 source_hash = "8e1ccdd868e8736186771d206298e8c17f41940a0d92b6e70fe436e80a531bb8"
@@ -562666,13 +562711,13 @@ measured_at = "2026-12-24T21:45:08+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectEvent.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SetObjectEvent"
 kind = "FUNCTION"
 symbol = "_d3_SetObjectEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SetObjectEvent.c"
+moved_from = "src/Develop/Units/d3/d3_SetObjectEvent.c"
 
 ["GOLDDETL.0x00434330".verification]
 source_hash = "4c02387ab4e5dd6ce2014309e5b1a426729621456dc0627e0139bd58fd2fa5fb"
@@ -562700,13 +562745,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_RegisterSceneEvent"
 kind = "FUNCTION"
 symbol = "_d3e_RegisterSceneEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c"
+moved_from = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
 
 ["GOLDDETL.0x00434410".verification]
 source_hash = "58196e0a8717d61938e2f900a1c02ba6ce9db636297f6b13000c40d310fe3aee"
@@ -562734,13 +562779,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_WriteEventTable.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_WriteEventTable"
 kind = "FUNCTION"
 symbol = "_d3_WriteEventTable"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_WriteEventTable.c"
+moved_from = "src/Develop/Units/d3/d3_WriteEventTable.c"
 
 ["GOLDDETL.0x004344f0".verification]
 source_hash = "3ccd3e59644c2393d63b1d1ae4474bf5a1bbbd7d0f6e641250e803a238820983"
@@ -562768,13 +562813,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_scene_helpers.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_ReadObjectEvents"
 kind = "FUNCTION"
 symbol = "_d3_ReadObjectEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_scene_helpers.c"
+moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
 ["GOLDDETL.0x00434560".verification]
 source_hash = "73521a7c2a6e2b3918c0428bb2fed5f37d50fb6fc3fe814462279c9d3897db3e"
@@ -562802,13 +562847,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 145
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_ReadSceneEvents"
 kind = "FUNCTION"
 symbol = "_d3e_ReadSceneEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c"
+moved_from = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
 
 ["GOLDDETL.0x00434600".verification]
 source_hash = "d7f08f55d04901cb756aef3b5331fa07d212ba2b5cb119dee4c7a89033af4c6b"
@@ -590012,13 +590057,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004832e0"]
 size = 1700
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:43:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_InitMethods"
 kind = "FUNCTION"
 symbol = "_am_InitMethods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
 ["GOLDDETL.0x004832e0".verification]
 source_hash = "0dc3245e93a0f5c026b131fd9202a0245194cd6bbcd430f3732ebbd1b78d9922"
@@ -590051,13 +590097,14 @@ updated_by = "test"
 ["GOLDDETL.0x00483990"]
 size = 579
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_RegisterMethod"
 kind = "FUNCTION"
 symbol = "_am_RegisterMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLDDETL.0x00483990".verification]
 source_hash = "90aa9a4ed469e0c4dbf14b39b3c45be81c1b2eff059252a0c919a99c3d370f34"
@@ -590084,13 +590131,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00483be0"]
 size = 23
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:22:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PushActiveMethod"
 kind = "FUNCTION"
 symbol = "_ai_PushActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
 
 ["GOLDDETL.0x00483be0".verification]
 source_hash = "bbe59237f9fdc7a40d389a20d9fe917c84848ca73b424df4c79930c0589381e6"
@@ -590129,13 +590177,14 @@ updated_by = "test"
 ["GOLDDETL.0x00483c00"]
 size = 7
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PopActiveMethod"
 kind = "FUNCTION"
 symbol = "_ai_PopActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
 
 ["GOLDDETL.0x00483c00".verification]
 source_hash = "738eacb9725850811c68cb5a081cbebeb4feade4af1bbcc19682deb99ae2dfe7"
@@ -590162,13 +590211,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00483c10"]
 size = 39
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_IsMethodActive"
 kind = "FUNCTION"
 symbol = "_ai_IsMethodActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
 
 ["GOLDDETL.0x00483c10".verification]
 source_hash = "691470f29cbba3d79e62f5b13ffdb68666f60caf65540f2ac997ca22108686e1"
@@ -590195,13 +590245,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00483c40"]
 size = 625
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T20:58:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectEntityMethod"
 kind = "FUNCTION"
 symbol = "_ai_SelectEntityMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
 
 ["GOLDDETL.0x00483c40".verification]
 source_hash = "6fe1c2e879bbc069d2f62a9938293cc0aa48c4c14a9cc0cff46836004fbaa576"
@@ -590234,13 +590285,14 @@ updated_by = "test"
 ["GOLDDETL.0x00483ec0"]
 size = 646
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectBestMethod"
 kind = "FUNCTION"
 symbol = "_ai_SelectBestMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 
 ["GOLDDETL.0x00483ec0".verification]
 source_hash = "3156e5b7237c2508287975d8c45e9212270bc1698d51913e6c90c006f70cc34c"
@@ -590267,13 +590319,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00484150"]
 size = 497
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T20:33:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_RunSelectedMethod"
 kind = "FUNCTION"
 symbol = "_ai_RunSelectedMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
 ["GOLDDETL.0x00484150".verification]
 source_hash = "b7ab81c77dfe73a5ec4c7533bf27fbbb6e1777f676c81be3f5a6b504d53a5c74"
@@ -629646,13 +629699,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004db340"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:26:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "gm_PickUnusedPresetCharacter"
 kind = "FUNCTION"
 symbol = "_gm_PickUnusedPresetCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
 ["GOLDDETL.0x004db340".verification]
 source_hash = "befa99fe71fbb0070b8fbfeb9b99a97209a8a777632096ce2661df30de6df5ec"
@@ -629680,13 +629734,13 @@ measured_at = "2026-12-24T20:29:54+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T23:26:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "ls_SaveAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_SaveAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
 ["GOLDDETL.0x004db3b0".verification]
 source_hash = "6fba68dcc8700b7c732d9f8690cbd02938a12708214f3782d6af17c232fd17eb"
@@ -629714,13 +629768,13 @@ measured_at = "2026-12-24T20:29:54+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
+updated_at = "2026-12-24T23:26:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "ls_LoadAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_LoadAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
 ["GOLDDETL.0x004db440".verification]
 source_hash = "84f02aac929cac170b13130f97a37e390cf5ff584e1a5f1e0a3d7cb81975cca8"
@@ -647783,13 +647837,14 @@ measured_at = "2026-12-24T22:16:42+00:00"
 ["GOLDDETL.0x00501c10"]
 size = 170
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:55+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "io_ParseCsvIntList"
 kind = "FUNCTION"
 symbol = "_io_ParseCsvIntList"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
 
 ["GOLDDETL.0x00501c10".verification]
 source_hash = "62af677689963491920622863ba3bd980dacaabd6d72466e266ff931b3459180"
@@ -647816,13 +647871,14 @@ measured_at = "2026-12-24T20:29:55+00:00"
 ["GOLDDETL.0x00501cc0"]
 size = 2238
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:28:55+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "gm_LoadCityIniData"
 kind = "FUNCTION"
 symbol = "_gm_LoadCityIniData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
 
 ["GOLDDETL.0x00501cc0".verification]
 source_hash = "6bd31c030b6dd45435912605ff753f025654368ec3621dc0de1a1956747461c5"
@@ -647850,13 +647906,13 @@ measured_at = "2026-12-24T22:16:42+00:00"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
+updated_at = "2026-12-24T23:28:55+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 name = "txt_GetCitySelectInfo"
 kind = "FUNCTION"
 symbol = "_txt_GetCitySelectInfo"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetCitySelectInfo.c"
+moved_from = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
 
 ["GOLDDETL.0x00502580".verification]
 source_hash = "7872994178179bbd5907dc3d98f70cd44b3d22c865cb00cda3b2f16833894e04"
@@ -647883,13 +647939,14 @@ measured_at = "2026-12-24T20:29:55+00:00"
 ["GOLDDETL.0x00502600"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_CopyTrailingDigits"
 kind = "FUNCTION"
 symbol = "_io_CopyTrailingDigits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
 ["GOLDDETL.0x00502600".verification]
 source_hash = "50925a2175ea465542748e6c490abe75e73ff8663e0457bd09b61ef1a1f7ae63"
@@ -647916,13 +647973,14 @@ measured_at = "2026-12-24T20:29:55+00:00"
 ["GOLDDETL.0x00502670"]
 size = 2752
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:19:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "gm_FormatEntityTitleAndName"
 kind = "FUNCTION"
 symbol = "_gm_FormatEntityTitleAndName"
 similarity = 98.344901
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLDDETL.0x00502670".verification]
 source_hash = "c19726be09ba660359c4bd2e0328758ef6f3dd1d3a44c9276a69ade663b4d18c"
@@ -647955,13 +648013,14 @@ updated_by = "test"
 ["GOLDDETL.0x00503130"]
 size = 2756
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-01T02:43:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatEntityNameMarkup"
 kind = "FUNCTION"
 symbol = "_io_FormatEntityNameMarkup"
 similarity = 98.407643
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
 ["GOLDDETL.0x00503130".verification]
 source_hash = "f061a060f7cd71aa98f08243c75d6453d747e6da3fddaa5c91aeddd4c24839f7"
@@ -648000,13 +648059,14 @@ updated_by = "test"
 ["GOLDDETL.0x00503c00"]
 size = 7527
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T18:08:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_AppendText"
 symbol = "_io_AppendText"
 kind = "FUNCTION"
 similarity = 97.727272
+moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
 [["GOLDDETL.0x00503c00".binding_history]]
 action = "retire"
@@ -648072,13 +648132,14 @@ updated_by = "test"
 ["GOLDDETL.0x00505970"]
 size = 6455
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:46:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatTextBuffer"
 kind = "FUNCTION"
 symbol = "_io_FormatTextBuffer"
 similarity = 97.962302
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
 [["GOLDDETL.0x00505970".status_history]]
 old_status = "MISSING_SIZE"
@@ -759837,13 +759898,14 @@ updated_by = "test"
 size = 843
 status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:11:35+00:00"
-file = "src/Develop/Units/d3/d3_ResetRenderStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_ResetRenderStates"
 name = "d3_ResetRenderStates"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetRenderStates.c"
 
 ["GOLDTL.0x00436aa0".verification]
 source_hash = "e8ff8431fe698a00f304e51819066584eaa280eb38eaeb94039de45a54433855"
@@ -759883,12 +759945,13 @@ updated_by = "test"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:49:06+00:00"
-file = "src/Develop/Units/d3/d3_viewport_fog.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_SetViewportAndProjection"
 kind = "FUNCTION"
 name = "d3_SetViewportAndProjection"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_viewport_fog.c"
 
 ["GOLDTL.0x00436df0".verification]
 source_hash = "b754b94459811369796c4dcfd70a4c56a91a43c21eefaa2ad7f5398b61146a5d"
@@ -759916,12 +759979,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:49:06+00:00"
-file = "src/Develop/Units/d3/d3_viewport_fog.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_SetFogEnabled"
 kind = "FUNCTION"
 name = "d3_SetFogEnabled"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_viewport_fog.c"
 
 ["GOLDTL.0x00436f70".verification]
 source_hash = "b754b94459811369796c4dcfd70a4c56a91a43c21eefaa2ad7f5398b61146a5d"
@@ -759949,12 +760013,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 3
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:21:24+00:00"
-file = "src/Develop/Units/d3/d3_GetDefaultRenderResult.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_GetDefaultRenderResult"
 name = "d3_GetDefaultRenderResult"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetDefaultRenderResult.c"
 
 ["GOLDTL.0x00436fb0".verification]
 source_hash = "67f1ac01179362363249cd121ae855b1bf05c5a799b5a0d5cb759017ca97ffdd"
@@ -759987,13 +760052,14 @@ updated_by = "test"
 ["GOLDTL.0x00436fc0"]
 size = 1
 status = "EXACT"
-updated_by = "rename"
-updated_at = "2026-12-01T02:51:45+00:00"
-file = "src/Develop/Units/d3/d3_ShutdownFinalNoop.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_ShutdownFinalNoop"
 name = "d3_ShutdownFinalNoop"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ShutdownFinalNoop.c"
 
 ["GOLDTL.0x00436fc0".verification]
 source_hash = "fa4d1b701e86a4f4ab694858f940db1691e517b44a495e46b3971781fc5f6f0d"
@@ -760027,12 +760093,13 @@ updated_by = "test"
 size = 17
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_FilterTextureMipMaps.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_FilterTextureMipMaps"
 kind = "FUNCTION"
 name = "d3_FilterTextureMipMaps"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FilterTextureMipMaps.c"
 
 ["GOLDTL.0x00436fd0".verification]
 source_hash = "6a5218ccfd4b1612daea9691abad65fcee879a80088bb8934d71015d40ae98c3"
@@ -760060,12 +760127,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 286
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:17+00:00"
-file = "src/Develop/Units/d3/d3_LoadTextureFromFile.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_LoadTextureFromFile"
 kind = "FUNCTION"
 name = "d3_LoadTextureFromFile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTextureFromFile.c"
 
 ["GOLDTL.0x00436ff0".verification]
 source_hash = "996d817dc8246db1e230e0bda66f3ba1ee917abd2f1615773bcb8c28226c58b1"
@@ -760093,12 +760161,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 78
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CreateDeviceTexture.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_CreateDeviceTexture"
 kind = "FUNCTION"
 name = "d3_CreateDeviceTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateDeviceTexture.c"
 
 ["GOLDTL.0x00437110".verification]
 source_hash = "26e3c4d05c06c5f2ccd907441ef768b6cfdc1104a3b9bab778d3be848c07b363"
@@ -760126,12 +760195,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 261
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:12:39+00:00"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_BeginScenePass"
 kind = "FUNCTION"
 name = "d3_BeginScenePass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
 
 ["GOLDTL.0x00437160".verification]
 source_hash = "9606b8d35763f2c4c2f3c6bca5f7bb5da3aa04cec50734c313c1d3f19316dc36"
@@ -760159,12 +760229,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 96
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_EndScenePass.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_EndScenePass"
 kind = "FUNCTION"
 name = "d3_EndScenePass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EndScenePass.c"
 
 ["GOLDTL.0x00437270".verification]
 source_hash = "d8a026538e8f63fea12b1b8fdd402f360426614c131c119061e97426df19f31b"
@@ -760192,12 +760263,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 778
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_SetRenderMaterialState.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_SetRenderMaterialState"
 kind = "FUNCTION"
 name = "d3_SetRenderMaterialState"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetRenderMaterialState.c"
 
 ["GOLDTL.0x004372d0".verification]
 source_hash = "82e6f07f7748fd66abdc72ae88aba5c1322a32402c5ff010c55848fa3e1c3c5d"
@@ -760225,12 +760297,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 301
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/d3_SaveDisplayOptions.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_SaveDisplayOptions"
 kind = "FUNCTION"
 name = "d3_SaveDisplayOptions"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SaveDisplayOptions.c"
 
 ["GOLDTL.0x004375e0".verification]
 source_hash = "2a21dbdd444475eef5613ca4d09d3ee61b9b3b19775b0e7a6cd8ad5588db3504"
@@ -760259,12 +760332,13 @@ size = 379
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/d3_LoadDisplayConfigFromRegistry.c"
+updated_at = "2026-12-24T23:35:16+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 symbol = "_d3_LoadDisplayConfigFromRegistry"
 kind = "FUNCTION"
 name = "d3_LoadDisplayConfigFromRegistry"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadDisplayConfigFromRegistry.c"
 
 ["GOLDTL.0x00437710".verification]
 source_hash = "b2b7935783329f6259184ff4b2a74865b6ee451a6e73e41e7fa59d12244fa131"
@@ -763156,12 +763230,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 6
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_HandleEventNone.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_HandleEventNone"
 name = "d3_HandleEventNone"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_HandleEventNone.c"
 
 ["GOLDTL.0x0043b4e0".verification]
 source_hash = "50df0b289928f328394e7e5e94b54d89b1cf18625f39fe17404d7e90fe910b98"
@@ -763194,13 +763269,14 @@ updated_by = "verify"
 ["GOLDTL.0x0043b4f0"]
 size = 6
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:38:04+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_GetEventNoneHandler"
 name = "d3_GetEventNoneHandler"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
 
 ["GOLDTL.0x0043b4f0".verification]
 source_hash = "875e3eee48ab2d8075b84e7045d56296e68ba2a3c297fc19c22b78d818c58dd6"
@@ -763240,12 +763316,13 @@ updated_by = "test"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneEventId.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_FindSceneEventId"
 kind = "FUNCTION"
 name = "d3_FindSceneEventId"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneEventId.c"
 
 ["GOLDTL.0x0043b500".verification]
 source_hash = "7bf44287ba4c75aa9feeae7f80df03599641988837ce8ec68285148b69144b39"
@@ -763273,12 +763350,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 44
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:13:11+00:00"
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_FindEventName"
 kind = "FUNCTION"
 name = "d3_FindEventName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
 
 ["GOLDTL.0x0043b550".verification]
 source_hash = "8e1ccdd868e8736186771d206298e8c17f41940a0d92b6e70fe436e80a531bb8"
@@ -763306,13 +763384,13 @@ measured_at = "2026-12-24T21:43:33+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectEvent.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_SetObjectEvent"
 kind = "FUNCTION"
 name = "d3_SetObjectEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SetObjectEvent.c"
+moved_from = "src/Develop/Units/d3/d3_SetObjectEvent.c"
 
 ["GOLDTL.0x0043b580".verification]
 source_hash = "4c02387ab4e5dd6ce2014309e5b1a426729621456dc0627e0139bd58fd2fa5fb"
@@ -763340,13 +763418,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3e_RegisterSceneEvent"
 kind = "FUNCTION"
 name = "d3e_RegisterSceneEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c"
+moved_from = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
 
 ["GOLDTL.0x0043b660".verification]
 source_hash = "58196e0a8717d61938e2f900a1c02ba6ce9db636297f6b13000c40d310fe3aee"
@@ -763374,13 +763452,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_WriteEventTable.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_WriteEventTable"
 kind = "FUNCTION"
 name = "d3_WriteEventTable"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_WriteEventTable.c"
+moved_from = "src/Develop/Units/d3/d3_WriteEventTable.c"
 
 ["GOLDTL.0x0043b740".verification]
 source_hash = "3ccd3e59644c2393d63b1d1ae4474bf5a1bbbd7d0f6e641250e803a238820983"
@@ -763408,13 +763486,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_scene_helpers.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_ReadObjectEvents"
 kind = "FUNCTION"
 name = "d3_ReadObjectEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_scene_helpers.c"
+moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
 ["GOLDTL.0x0043b7b0".verification]
 source_hash = "73521a7c2a6e2b3918c0428bb2fed5f37d50fb6fc3fe814462279c9d3897db3e"
@@ -763442,13 +763520,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 145
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3e_ReadSceneEvents"
 kind = "FUNCTION"
 name = "d3e_ReadSceneEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c"
+moved_from = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
 
 ["GOLDTL.0x0043b850".verification]
 source_hash = "d7f08f55d04901cb756aef3b5331fa07d212ba2b5cb119dee4c7a89033af4c6b"
@@ -818633,13 +818711,14 @@ updated_by = "test"
 ["GOLDTL.0x00494820"]
 size = 1700
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:49:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_am_InitMethods"
 name = "am_InitMethods"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
 ["GOLDTL.0x00494820".verification]
 source_hash = "0dc3245e93a0f5c026b131fd9202a0245194cd6bbcd430f3732ebbd1b78d9922"
@@ -818680,12 +818759,13 @@ size = 579
 status = "RELOC"
 note = "Attested am_RegisterMethod diagnostic; shared reconstructed C89 body and header layout inferred from TL494ed0/Gold495510. Complete579-byte proof,27 operands,seven literal uses and41 rejecting controls per target: .scratch/goal66/method-production-proof.json. Explicit native memcpy call retained with inferred pragma function(memcpy). Callback slots remain opaque address views. Global full extents/storage owners and client raw-link providers unresolved."
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:55+00:00"
+updated_at = "2026-12-24T23:31:27+00:00"
 name = "am_RegisterMethod"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "FUNCTION"
 symbol = "_am_RegisterMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLDTL.0x00494ed0".verification]
 source_hash = "90aa9a4ed469e0c4dbf14b39b3c45be81c1b2eff059252a0c919a99c3d370f34"
@@ -818712,13 +818792,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00495120"]
 size = 23
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:22:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_PushActiveMethod"
 kind = "FUNCTION"
 name = "ai_PushActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
 
 ["GOLDTL.0x00495120".verification]
 source_hash = "bbe59237f9fdc7a40d389a20d9fe917c84848ca73b424df4c79930c0589381e6"
@@ -818752,12 +818833,13 @@ updated_by = "test"
 size = 7
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_PopActiveMethod"
 name = "ai_PopActiveMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
 
 ["GOLDTL.0x00495140".verification]
 source_hash = "738eacb9725850811c68cb5a081cbebeb4feade4af1bbcc19682deb99ae2dfe7"
@@ -818791,12 +818873,13 @@ updated_by = "test"
 size = 39
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:00:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_IsMethodActive"
 kind = "FUNCTION"
 name = "ai_IsMethodActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
 
 ["GOLDTL.0x00495150".verification]
 source_hash = "691470f29cbba3d79e62f5b13ffdb68666f60caf65540f2ac997ca22108686e1"
@@ -818823,13 +818906,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00495180"]
 size = 625
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T17:32:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_SelectEntityMethod"
 name = "ai_SelectEntityMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
 
 ["GOLDTL.0x00495180".verification]
 source_hash = "6fe1c2e879bbc069d2f62a9938293cc0aa48c4c14a9cc0cff46836004fbaa576"
@@ -818905,12 +818989,13 @@ updated_by = "test"
 size = 646
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_SelectBestMethod"
 kind = "FUNCTION"
 name = "ai_SelectBestMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 
 ["GOLDTL.0x00495400".verification]
 source_hash = "3156e5b7237c2508287975d8c45e9212270bc1698d51913e6c90c006f70cc34c"
@@ -818937,13 +819022,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00495690"]
 size = 497
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T20:33:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_RunSelectedMethod"
 name = "ai_RunSelectedMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
 ["GOLDTL.0x00495690".verification]
 source_hash = "b7ab81c77dfe73a5ec4c7533bf27fbbb6e1777f676c81be3f5a6b504d53a5c74"
@@ -869115,12 +869201,13 @@ updated_by = "test"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
+updated_at = "2026-12-24T23:26:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_gm_PickUnusedPresetCharacter"
 kind = "FUNCTION"
 name = "gm_PickUnusedPresetCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
 ["GOLDTL.0x004eef70".verification]
 source_hash = "befa99fe71fbb0070b8fbfeb9b99a97209a8a777632096ce2661df30de6df5ec"
@@ -869160,12 +869247,13 @@ updated_by = "verify"
 size = 30
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CountUnusedPresetCharacters.c"
+updated_at = "2026-12-24T23:26:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_gm_CountUnusedPresetCharacters"
 kind = "FUNCTION"
 name = "gm_CountUnusedPresetCharacters"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CountUnusedPresetCharacters.c"
 
 ["GOLDTL.0x004eefe0".verification]
 source_hash = "1c5160c9eebee67f005d63dde55b0d7050267b1fd4cb06795f3770637760cfe6"
@@ -869194,12 +869282,13 @@ size = 49
 status = "RELOC"
 note = "Inferred address-only GOLDTL identity for a native inventory start whose only row was the GOLD target's row at the same VA; stub body is an unreconstructed work item, not a match."
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_at = "2026-12-24T23:26:06+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/game/gm_FindSaveFourCCEntry.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "gm_FindSaveFourCCEntry"
 symbol = "_gm_FindSaveFourCCEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindSaveFourCCEntry.c"
 
 [["GOLDTL.0x004ef000".status_history]]
 old_status = "MISSING_SIZE"
@@ -869277,13 +869366,13 @@ kind = "FUNCTION"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T23:26:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_ls_SaveAvatarStates"
 kind = "FUNCTION"
 name = "ls_SaveAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
 ["GOLDTL.0x004ef040".verification]
 source_hash = "6fba68dcc8700b7c732d9f8690cbd02938a12708214f3782d6af17c232fd17eb"
@@ -869311,13 +869400,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
+updated_at = "2026-12-24T23:26:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_ls_LoadAvatarStates"
 kind = "FUNCTION"
 name = "ls_LoadAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
 ["GOLDTL.0x004ef0d0".verification]
 source_hash = "84f02aac929cac170b13130f97a37e390cf5ff584e1a5f1e0a3d7cb81975cca8"
@@ -893637,12 +893726,13 @@ measured_at = "2026-12-24T22:15:09+00:00"
 size = 170
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
+updated_at = "2026-12-24T23:28:39+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_io_ParseCsvIntList"
 kind = "FUNCTION"
 name = "io_ParseCsvIntList"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c"
 
 ["GOLDTL.0x005171a0".verification]
 source_hash = "62af677689963491920622863ba3bd980dacaabd6d72466e266ff931b3459180"
@@ -893670,12 +893760,13 @@ measured_at = "2026-12-24T20:27:55+00:00"
 size = 2238
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
+updated_at = "2026-12-24T23:28:39+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_gm_LoadCityIniData"
 name = "gm_LoadCityIniData"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c"
 
 ["GOLDTL.0x00517250".verification]
 source_hash = "6bd31c030b6dd45435912605ff753f025654368ec3621dc0de1a1956747461c5"
@@ -893715,13 +893806,13 @@ updated_by = "test"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
+updated_at = "2026-12-24T23:28:39+00:00"
+file = "src/Develop/DieGildeAddOn/init/ini.c"
 symbol = "_txt_GetCitySelectInfo"
 kind = "FUNCTION"
 name = "txt_GetCitySelectInfo"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/txt_GetCitySelectInfo.c"
+moved_from = "src/Develop/DieGildeAddOn/game/txt_GetCitySelectInfo.c"
 
 ["GOLDTL.0x00517b10".verification]
 source_hash = "7872994178179bbd5907dc3d98f70cd44b3d22c865cb00cda3b2f16833894e04"
@@ -893749,12 +893840,13 @@ measured_at = "2026-12-24T20:27:55+00:00"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
+updated_at = "2026-12-24T23:32:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_CopyTrailingDigits"
 kind = "FUNCTION"
 name = "io_CopyTrailingDigits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
 ["GOLDTL.0x00517b90".verification]
 source_hash = "50925a2175ea465542748e6c490abe75e73ff8663e0457bd09b61ef1a1f7ae63"
@@ -893781,13 +893873,14 @@ measured_at = "2026-12-24T20:27:55+00:00"
 ["GOLDTL.0x00517c00"]
 size = 2752
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T02:05:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_gm_FormatEntityTitleAndName"
 name = "gm_FormatEntityTitleAndName"
 kind = "FUNCTION"
 similarity = 98.397435
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLDTL.0x00517c00".verification]
 source_hash = "c19726be09ba660359c4bd2e0328758ef6f3dd1d3a44c9276a69ade663b4d18c"
@@ -893826,13 +893919,14 @@ updated_by = "test"
 ["GOLDTL.0x005186c0"]
 size = 2756
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-01T02:43:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_FormatEntityNameMarkup"
 name = "io_FormatEntityNameMarkup"
 kind = "FUNCTION"
 similarity = 98.355437
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
 ["GOLDTL.0x005186c0".verification]
 source_hash = "f061a060f7cd71aa98f08243c75d6453d747e6da3fddaa5c91aeddd4c24839f7"
@@ -893878,13 +893972,14 @@ updated_by = "test"
 size = 7527
 status = "RELOC"
 note = "Goal63 native mapping. io_Text-family GUI text expansion and append. Resolves a text ID or literal, expands percent/dollar/brace markup in a 0x17d0-scale temporary buffer, appends to the selected text-box storage and schedules redraw. Exact original identifier is not unique from the repeated io_Text diagnostics. Evidence: 0x519ce3 -> io_Text(): too many icons before redraw!. retain fcn_00519190; role mapping only. Gold counterpart GOLD.0x00515990, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.793176 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T18:07:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
 name = "io_AppendText"
-file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_AppendText"
 kind = "FUNCTION"
 similarity = 97.445803
+moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
 ["GOLDTL.0x00519190".verification]
 source_hash = "bdb7dac68545de80a1fa305a84a39c1c9dafc35b1518f6f2e284b1ad723e591d"
@@ -893953,13 +894048,14 @@ updated_by = "test"
 size = 6455
 status = "RELOC"
 note = "Goal72 io_Text-family output-buffer grammar expansion. Shared native diagnostic establishes family, not a unique overload identity; retain existing address name. Full6282 code bytes plus2 alignment,88-byte jump table and83-byte selector are retained. Existing933 source calls discard return; source contracts remain open. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "test"
-updated_at = "2026-12-24T05:09:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
 name = "io_FormatTextBuffer"
-file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_FormatTextBuffer"
 kind = "FUNCTION"
 similarity = 98.012232
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
 ["GOLDTL.0x0051af00".verification]
 source_hash = "ac94b79d92b6a06ba43b430b6d40d41c5ba0ae2ded61cc03f38882d223271480"
@@ -894011,13 +894107,14 @@ updated_by = "test"
 size = 6043
 status = "RELOC"
 note = "Goal63 native mapping. io_Text-family player-name/template text append. Uses the same localized markup grammar and GUI append/redraw state, plus Spielername and a local XXXXXXXXX template/packed record. Native caller/prototype remain unestablished; Kuna loses the input register/stack relationship. No Gold counterpart was established. Evidence: 0x51d2a3 -> io_Text(): too many icons before redraw!. retain fcn_0051c840; role mapping only. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T17:30:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
 name = "d2_AppendPlaceholderMarkup"
-file = "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_d2_AppendPlaceholderMarkup"
 kind = "FUNCTION"
 similarity = 97.541421
+moved_from = "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c"
 
 ["GOLDTL.0x0051c840".verification]
 source_hash = "e4f5ac7f62550cee69333900ec2b753eeec75969624f791eac67d7026560035f"
@@ -1376708,11 +1376805,11 @@ source_hash = "595134d5f1a45f098768bb9b62a66a9c0094176098c94c7b3ea7d714a7a2b7a0"
 evidence = "The German GildeGold.exe body at 0x004276a0 equals Gold 0x004276a0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c".ch_WalkOnPath58.GOLD]
-source_hash = "d96d01ff5d653e5cd810eac042e2dee20087eb6f5ca344257e86f7929734072e"
+source_hash = "4f0859e4b082d9fca6ccd08096909e576878ffeb63459b0d11a223f1108dc413"
 evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allocation returns 0; the __asm block reproduces that trap in place of the former null dereference. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c".ch_WalkOnPath58.GOLDDE]
-source_hash = "d96d01ff5d653e5cd810eac042e2dee20087eb6f5ca344257e86f7929734072e"
+source_hash = "4f0859e4b082d9fca6ccd08096909e576878ffeb63459b0d11a223f1108dc413"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c".hst_ParseText_Real.GOLD]
@@ -1376828,11 +1376925,11 @@ source_hash = "47b9243c3d72c9fd1eab97dd46c8d3b4f524de4be8a7d75c5493a747bdc1a416"
 evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x435a49, 0x435b0f, 0x435c1a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateRenderDevice.GOLD]
-source_hash = "225364d96123542c2164ed24deda933684b2ee935e87f599ac766221390d0d42"
+source_hash = "5e3dd618456c09862e617365bccac70618129ecdb7a25ceb6470d521795262c5"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43624a, 0x4362a6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_CreateRenderDevice.GOLDDE]
-source_hash = "225364d96123542c2164ed24deda933684b2ee935e87f599ac766221390d0d42"
+source_hash = "5e3dd618456c09862e617365bccac70618129ecdb7a25ceb6470d521795262c5"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43624a, 0x4362a6, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_ApplyRenderOptions.GOLD]
@@ -1376844,11 +1376941,11 @@ source_hash = "bd94b788081a337a172537048a64cc1c5ff571d4d27c3c54db78335ff9e7a10b"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4368a8, 0x436db3, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTextureResources.GOLD]
-source_hash = "f203dfa212f425a6a3e8bcf4de75f79068fe69eba0dac731bdaaebc3d5419544"
+source_hash = "ffbda4872b2afc787139d7c52663c32881f379ac001d8758f38dfb3549e95e77"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4373f7, 0x43742a, 0x4374f6, 0x437569, 0x43761c, 0x4376a4, 0x43788b, 0x437dbe, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTextureResources.GOLDDE]
-source_hash = "f203dfa212f425a6a3e8bcf4de75f79068fe69eba0dac731bdaaebc3d5419544"
+source_hash = "ffbda4872b2afc787139d7c52663c32881f379ac001d8758f38dfb3549e95e77"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4373f7, 0x43742a, 0x4374f6, 0x437569, 0x43761c, 0x4376a4, 0x43788b, 0x437dbe, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetViewportProjection.GOLD]
@@ -1377640,12 +1377737,12 @@ source_hash = "58d52095804e51c1946f0ed8b753f0c7e4be7c43f14d7554ff0bcfbd393b36d3"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectSceneContext.GOLD]
-source_hash = "2b497a9eb92b4874c6515f3203f04ef71543b02a278c7526cffe7724ef48ec7e"
-evidence = "Previously reviewed original fixed-EBX inline copy provenance retained after binding the scene-render-list head to its canonical name. The four assembly blocks are unchanged. Native cores 0x447a3c..0x447a5f, 0x447aa5..0x447ac8, 0x447c6d..0x447c90 and 0x447ca5..0x447cc8 retain LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVSB/MOVSD/MOVSB with C-local operands and the same fixed source or destination constants. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols."
+source_hash = "5c54de5ca6b336ec3fd12ec0f7b979584f423a18defdf41f2e45be5b57bc1be9"
+evidence = "Previously reviewed original fixed-EBX inline copy provenance retained after binding the scene-render-list head to its canonical name. The four assembly blocks are unchanged. Native cores 0x447a3c..0x447a5f, 0x447aa5..0x447ac8, 0x447c6d..0x447c90 and 0x447ca5..0x447cc8 retain LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVSB/MOVSD/MOVSB with C-local operands and the same fixed source or destination constants. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols. Rechecked 2026-12-25 after 0095901fe joined the bodies of all clients: the four blocks hold the same instructions as the former Gold body."
 
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectSceneContext.GOLDDE]
-source_hash = "2b497a9eb92b4874c6515f3203f04ef71543b02a278c7526cffe7724ef48ec7e"
-evidence = "The German GildeGold.exe body at 0x004478e0 equals Gold 0x004478e0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x447a47, 0x447ab0, 0x447c78, 0x447cb0. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols."
+source_hash = "5c54de5ca6b336ec3fd12ec0f7b979584f423a18defdf41f2e45be5b57bc1be9"
+evidence = "The German GildeGold.exe body at 0x004478e0 equals Gold 0x004478e0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x447a47, 0x447ab0, 0x447c78, 0x447cb0. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols. Rechecked 2026-12-25 after 0095901fe joined the bodies of all clients: the four blocks hold the same instructions as the former Gold body."
 [source.definitions."src/Develop/Units/d3/ts_texture.c".d3_CloneTexture.GOLD]
 source_hash = "92ed68409b77f222f9c9f8b68c83b8fc8d0bca4d07e2283ba36b2e29faac33e0"
 evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46151f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1377868,11 +1377965,11 @@ source_hash = "7620ad681395baa18a03279746b1e4928a71a5a7272a61fd1c3371e465881285"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ef889, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_Init.c".d3_Init.GOLD]
-source_hash = "0608e5ca0a026402d05030f76a67c7b8025cb3b1c4bb872fac8b3744aa40924c"
+source_hash = "63a22f1f7c15714e6d418508800c68a272a6496e3875541d0e510af6c21a0e95"
 evidence = "Native Gold d3_Init 0x43bc20 has two inline cores with the same structure as GoldTL d3_Init 0x439020: a 0x60-byte copy at 0x43bc37 (fixed EBX count from [ebp-4]=0x60, lea ecx,[edi+edi*2]; and ecx,3; rep movsb/movsd/movsb) and a 0xf800-byte zero fill at 0x43c115 (count homed in the cfg parameter slot, lea ecx,[edi+edi*2]; and ecx,3; rep stosb/stosd/stosb). Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/d3_Init.c".d3_Init.GOLDDE]
-source_hash = "0608e5ca0a026402d05030f76a67c7b8025cb3b1c4bb872fac8b3744aa40924c"
+source_hash = "63a22f1f7c15714e6d418508800c68a272a6496e3875541d0e510af6c21a0e95"
 evidence = "The German GildeGold.exe body at 0x0043bc20 equals Gold 0x0043bc20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x43bc49, 0x43c140. The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
 [source.definitions."src/Develop/Units/d3/d3sm_Rebuild.c".d3sm_Rebuild.GOLD]
 source_hash = "84d2becd3de2bc9cbbdae0b6181c83a9aff9426d17cfeaf7a38108fa6b566d76"
@@ -1378069,15 +1378166,16 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-24T21:44:57+00:00"
 ["GOLDDETL.0x004342a0"]
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_GetEventNoneHandler"
 kind = "FUNCTION"
 symbol = "_d3_GetEventNoneHandler"
 size = 6
-updated_by = "verify"
-updated_at = "2026-12-24T21:45:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:48+00:00"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
 
 ["GOLDDETL.0x004342a0".verification]
 source_hash = "875e3eee48ab2d8075b84e7045d56296e68ba2a3c297fc19c22b78d818c58dd6"
@@ -1378101,15 +1378199,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T21:45:08+00:00"
 ["GOLD.0x0043e6b0"]
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_GetEventNoneHandler"
 kind = "FUNCTION"
 symbol = "_d3_GetEventNoneHandler"
 size = 6
-updated_by = "verify"
-updated_at = "2026-12-24T21:43:16+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:40+00:00"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
 
 ["GOLD.0x0043e6b0".verification]
 source_hash = "875e3eee48ab2d8075b84e7045d56296e68ba2a3c297fc19c22b78d818c58dd6"
@@ -1378133,15 +1378232,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T21:43:16+00:00"
 ["GOLDDE.0x0043e6b0"]
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_GetEventNoneHandler"
 kind = "FUNCTION"
 symbol = "_d3_GetEventNoneHandler"
 size = 6
-updated_by = "verify"
-updated_at = "2026-12-24T21:44:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:44+00:00"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
 
 ["GOLDDE.0x0043e6b0".verification]
 source_hash = "875e3eee48ab2d8075b84e7045d56296e68ba2a3c297fc19c22b78d818c58dd6"

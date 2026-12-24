@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 360" width="514" height="360" role="img" aria-labelledby="t d" data-machine="d3-anim-slot-weight-fade" data-body="0 74 514 286">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 360" width="514" height="360" role="img" aria-labelledby="t d" data-machine="d3-anim-slot-weight-fade" data-key="dbe775415800" data-body="0 74 514 286">
 <title id="t">Animation slot blend weight fade</title><desc id="d">Linear fade of the slot blend weight at slot+0x40 from slot+0x44 to slot+0x48 between the ticks at slot+0x34 and slot+0x38. When the end tick is reached the weight snaps to the target and both ticks are cleared. A target of exactly 0 stops the slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}

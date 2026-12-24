@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_UpdateConquerFlag",
-      "file": "src/Develop/Units/d3/d3_UpdateConquerFlag.c",
       "module": "GOLDTL",
       "va": "0x004d87f0",
       "basis": "native"

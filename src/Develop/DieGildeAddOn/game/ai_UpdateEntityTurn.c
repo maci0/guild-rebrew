@@ -1,4 +1,5 @@
 /* Reconstruction of ai_UpdateEntityTurn (Europa 1400 Gold). */
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 
 typedef struct AI_TURN_ENTITY {
 	char bytes[0x21c];
@@ -21,7 +22,7 @@ extern char g_7d5f82[];
 extern int g_770ae4;
 extern int g_770ae6;
 extern int g_6f0468;
-extern char g_f83f50[];
+extern AM_METHOD am_Methods[];
 
 int ai_IsEntityTurnActive(AI_TURN_ENTITY* entity);
 int gm_GetBuildingTypeCategory(int arg1);
@@ -111,7 +112,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 	state = *(unsigned char*) ((char*) entity + 0x132);
 	if (!*(unsigned char*) ((char*) entity + 0x1b1) && ai_SelectEntityMethod(*(unsigned short*) ((char*) entity))) {
 		if (*(unsigned char*) ((char*) entity + 0x132) != state ||
-			(*(unsigned int*) ((int) &g_f83f50 + *(unsigned char*) ((char*) entity + 0x132) * 0x94) & 0x200)) {
+			(am_Methods[*(unsigned char*) ((char*) entity + 0x132)].flags & 0x200)) {
 			ai_RunSelectedMethod(*(unsigned short*) ((char*) entity));
 		}
 	}

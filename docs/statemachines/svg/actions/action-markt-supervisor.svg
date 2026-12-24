@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 548" width="724" height="548" role="img" aria-labelledby="t d" data-machine="action-markt-supervisor" data-body="0 74 724 474">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 548" width="724" height="548" role="img" aria-labelledby="t d" data-machine="action-markt-supervisor" data-key="34a506919cc6" data-body="0 74 724 474">
 <title id="t">Markt supervisor (market stock and price tick)</title><desc id="d">Action kind 0x3b. Runs the city market once per hour of game time between its start and hour 0x14: refills and sells stock, moves the price pressure of every market slot and reprices slots. A negative state (-1 or -2) is not a cancel here: it binds the action to the city entity and switches to state 0. Kind 0x3b is HE_MARKT_SUPERVISOR (market supervisor) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

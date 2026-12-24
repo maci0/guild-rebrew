@@ -58,20 +58,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | format |  | Range of the crime kind | The charge is routed by its kind. | `text_id = 0`<br>`ret = 0` |  | `gs_FormatStraftatText.c:14` |
-| 1 | Range of the crime kind | automatic | `kind < 9` | Kinds 0 to 8 | The charge is a minor offence (kinds 0 to 8). |  |  | `gs_FormatStraftatText.c:14` |
-| 2 | Range of the crime kind | automatic | `kind < 0x11` | Kinds 9 to 0x10 | An offence of the middle range. |  |  | `gs_FormatStraftatText.c:17` |
-| 3 | Range of the crime kind | automatic | `kind < 0x1d` | Kinds 0x11 to 0x1c | The charge is a serious crime (kinds 0x11 to 0x1c). |  |  | `gs_FormatStraftatText.c:20` |
-| 4 | Range of the crime kind | automatic |  | Text written | An unknown kind writes nothing and returns 0. | returns `0` |  | `gs_FormatStraftatText.c:23` |
-| 5 | Kinds 0 to 8 | automatic | `kind == 2` | Text written | Kind 2. The sentence takes the culprit and a second text chosen from the record value at +0x1d, with base 0x13f9 when the dword at +4 is below 0x75 and 0x13fb otherwise. | `text_id = 0x140a + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextLow.c:37` |
-| 6 | Kinds 0 to 8 | automatic | `kind == 3` | Text written | Kind 3. The sentence names only the culprit. | `text_id = 0x140f + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextLow.c:45` |
-| 7 | Kinds 0 to 8 | automatic | `kind == 4` | Text written | Kind 4. The sentence names culprit and victim. | `text_id = 0x1414 + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextLow.c:48` |
-| 8 | Kinds 0 to 8 | automatic | `kind == 8` | Text written | Kind 8. The sentence names only the culprit. | `text_id = 0x1428 + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextLow.c:51` |
-| 9 | Kinds 0 to 8 | automatic |  | Text written | No charge exists for this kind. The buffer gets the German sentence 'Hm, das ist doch nicht verboten' (that is not forbidden). | returns `0` |  | `gs_FormatStraftatTextLow.c:54` |
-| 10 | Kinds 9 to 0x10 | automatic | `kind == 0xe` | Text written | Kind 0xe. The sentence names culprit, then victim. | `text_id = 0x1446 + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextMid.c:35` |
-| 11 | Kinds 9 to 0x10 | automatic | `kind == 0x10` | Text written | Kind 0x10. The sentence names victim, then culprit. | `text_id = 0x1450 + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextMid.c:38` |
-| 12 | Kinds 9 to 0x10 | automatic |  | Text written | No charge exists for this kind. The same fallback sentence is written. | returns `0` |  | `gs_FormatStraftatTextMid.c:41` |
-| 13 | Kinds 0x11 to 0x1c | automatic |  | Text written | Each kind from 0x11 to 0x1c has its own sentence, five text ids apart. Kinds 0x11, 0x12 and 0x1b name only the culprit, 0x13, 0x16 and 0x19 name the victim first, the others the culprit first. Kind 0x18 also names a building and orders its arguments by game language. | `text_id = 0x1455 + (kind - 0x11) * 5 + (times <= 1)`<br>returns `0` |  | `gs_FormatStraftatTextHigh.c:40` |
+| 0 | Idle | format |  | Range of the crime kind | The charge is routed by its kind. | `text_id = 0`<br>`ret = 0` |  | `gs_FormatStraftatText:3` |
+| 1 | Range of the crime kind | automatic | `kind < 9` | Kinds 0 to 8 | The charge is a minor offence (kinds 0 to 8). |  |  | `gs_FormatStraftatText:3` |
+| 2 | Range of the crime kind | automatic | `kind < 0x11` | Kinds 9 to 0x10 | An offence of the middle range. |  |  | `gs_FormatStraftatText:6` |
+| 3 | Range of the crime kind | automatic | `kind < 0x1d` | Kinds 0x11 to 0x1c | The charge is a serious crime (kinds 0x11 to 0x1c). |  |  | `gs_FormatStraftatText:9` |
+| 4 | Range of the crime kind | automatic |  | Text written | An unknown kind writes nothing and returns 0. | returns `0` |  | `gs_FormatStraftatText:12` |
+| 5 | Kinds 0 to 8 | automatic | `kind == 2` | Text written | Kind 2. The sentence takes the culprit and a second text chosen from the record value at +0x1d, with base 0x13f9 when the dword at +4 is below 0x75 and 0x13fb otherwise. | `text_id = 0x140a + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextLow:16` |
+| 6 | Kinds 0 to 8 | automatic | `kind == 3` | Text written | Kind 3. The sentence names only the culprit. | `text_id = 0x140f + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextLow:24` |
+| 7 | Kinds 0 to 8 | automatic | `kind == 4` | Text written | Kind 4. The sentence names culprit and victim. | `text_id = 0x1414 + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextLow:27` |
+| 8 | Kinds 0 to 8 | automatic | `kind == 8` | Text written | Kind 8. The sentence names only the culprit. | `text_id = 0x1428 + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextLow:30` |
+| 9 | Kinds 0 to 8 | automatic |  | Text written | No charge exists for this kind. The buffer gets the German sentence 'Hm, das ist doch nicht verboten' (that is not forbidden). | returns `0` |  | `gs_FormatStraftatTextLow:33` |
+| 10 | Kinds 9 to 0x10 | automatic | `kind == 0xe` | Text written | Kind 0xe. The sentence names culprit, then victim. | `text_id = 0x1446 + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextMid:16` |
+| 11 | Kinds 9 to 0x10 | automatic | `kind == 0x10` | Text written | Kind 0x10. The sentence names victim, then culprit. | `text_id = 0x1450 + (times <= 1)`<br>`ret = 1`<br>returns `1` |  | `gs_FormatStraftatTextMid:19` |
+| 12 | Kinds 9 to 0x10 | automatic |  | Text written | No charge exists for this kind. The same fallback sentence is written. | returns `0` |  | `gs_FormatStraftatTextMid:22` |
+| 13 | Kinds 0x11 to 0x1c | automatic |  | Text written | Each kind from 0x11 to 0x1c has its own sentence, five text ids apart. Kinds 0x11, 0x12 and 0x1b name only the culprit, 0x13, 0x16 and 0x19 name the victim first, the others the culprit first. Kind 0x18 also names a building and orders its arguments by game language. | `text_id = 0x1455 + (kind - 0x11) * 5 + (times <= 1)`<br>returns `0` |  | `gs_FormatStraftatTextHigh:21` |
 
 ## Events
 

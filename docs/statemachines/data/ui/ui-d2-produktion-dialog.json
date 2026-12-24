@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RunProduktionDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c",
       "module": "GOLDTL",
       "va": "0x005944d0",
       "status": "RELOC",

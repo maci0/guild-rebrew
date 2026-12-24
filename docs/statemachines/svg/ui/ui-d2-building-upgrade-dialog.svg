@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1211 1008" width="1211" height="1008" role="img" aria-labelledby="t d" data-machine="ui-d2-building-upgrade-dialog" data-body="0 74 1211 934">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1211 1008" width="1211" height="1008" role="img" aria-labelledby="t d" data-machine="ui-d2-building-upgrade-dialog" data-key="3fb27a3e2034" data-body="0 74 1211 934">
 <title id="t">Building upgrade request</title><desc id="d">Check chain for upgrading a Gebaeude (building) to its next level. Each failed check ends with a message box; a confirmed and affordable upgrade sends the building_upgrade request.</desc>
 <style>
 .fa-bg{fill:#0a1130}

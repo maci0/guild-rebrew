@@ -46,14 +46,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | tick | `spawn_due && spawn_roll > active && season != 3 && kind != 5 && kind != 2` | Roaming | A new animal appears. The spawn roll gets harder the more animals already exist, and nothing spawns in winter. | `active++` | `gm_AllocAmbientAnimalSlot` `gm_SpawnAmbientCat` `ch_SpawnAmbientDog` `gm_SpawnAmbientSheep` `ch_SpawnAmbientCow` `ch_SpawnAmbientLivestock` | `gm_UpdateAmbientAnimals.c:45` |
-| 1 | Free | tick |  | Free | No spawn this call: not due, unlucky roll, winter, or kind 5 was rolled. |  |  | `gm_UpdateAmbientAnimals.c:69` |
-| 2 | Roaming | cursor | `season == 3` | Removal check | The animal gets its movement update and is marked to leave because it is winter. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals.c:90` |
-| 3 | Roaming | cursor | `age > 0x834 && retire_roll` | Removal check | After movement, the age test can mark the animal to leave once the game clock exceeds twice the sum of its creation tick and 2100. The unsigned integer quotient is then zero and the random draw must exceed zero. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals.c:96` |
-| 4 | Roaming | cursor |  | Roaming | The animal gets its movement update and stays. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals.c:73` |
-| 5 | Removal check | automatic | `off_screen \|\| season == 3 \|\| active > limit` | Free | The marked animal is removed: it is not visible, it is winter, or there are more animals than the detail setting allows. | `active--` | `gm_DestroyAmbientAnimal` `ch_DestroyCharacter` | `gm_UpdateAmbientAnimals.c:108` |
-| 6 | Removal check | automatic |  | Marked for removal | The marked animal is still visible and within the budget, so it stays until a later cursor visit. |  |  | `gm_UpdateAmbientAnimals.c:99` |
-| 7 | Marked for removal | cursor |  | Removal check | A marked animal still gets its movement update on each cursor visit, then the removal test runs again. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals.c:73` |
+| 0 | Free | tick | `spawn_due && spawn_roll > active && season != 3 && kind != 5 && kind != 2` | Roaming | A new animal appears. The spawn roll gets harder the more animals already exist, and nothing spawns in winter. | `active++` | `gm_AllocAmbientAnimalSlot` `gm_SpawnAmbientCat` `ch_SpawnAmbientDog` `gm_SpawnAmbientSheep` `ch_SpawnAmbientCow` `ch_SpawnAmbientLivestock` | `gm_UpdateAmbientAnimals:19` |
+| 1 | Free | tick |  | Free | No spawn this call: not due, unlucky roll, winter, or kind 5 was rolled. |  |  | `gm_UpdateAmbientAnimals:43` |
+| 2 | Roaming | cursor | `season == 3` | Removal check | The animal gets its movement update and is marked to leave because it is winter. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals:64` |
+| 3 | Roaming | cursor | `age > 0x834 && retire_roll` | Removal check | After movement, the age test can mark the animal to leave once the game clock exceeds twice the sum of its creation tick and 2100. The unsigned integer quotient is then zero and the random draw must exceed zero. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals:70` |
+| 4 | Roaming | cursor |  | Roaming | The animal gets its movement update and stays. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals:47` |
+| 5 | Removal check | automatic | `off_screen \|\| season == 3 \|\| active > limit` | Free | The marked animal is removed: it is not visible, it is winter, or there are more animals than the detail setting allows. | `active--` | `gm_DestroyAmbientAnimal` `ch_DestroyCharacter` | `gm_UpdateAmbientAnimals:82` |
+| 6 | Removal check | automatic |  | Marked for removal | The marked animal is still visible and within the budget, so it stays until a later cursor visit. |  |  | `gm_UpdateAmbientAnimals:73` |
+| 7 | Marked for removal | cursor |  | Removal check | A marked animal still gets its movement update on each cursor visit, then the removal test runs again. |  | `anm_UpdateCat` `anm_UpdateSheep` `gm_InitAmbientBirds` | `gm_UpdateAmbientAnimals:47` |
 
 ## Events
 

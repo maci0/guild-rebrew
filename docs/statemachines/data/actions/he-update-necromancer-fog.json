@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->f_b0",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_UpdateNecromancerFog.c",
       "function": "he_UpdateNecromancerFog",
       "module": "GOLDTL",
       "va": "0x0057ae50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartNecromancerFog.c",
       "function": "he_StartNecromancerFog",
       "module": "GOLDTL",
       "va": "0x0057ae40",
@@ -102,7 +100,7 @@
       "to": "no-fx",
       "event": "start",
       "doc": "A necromancer tower gets its fog keeper, but no fog is visible yet. action_state = 0. Nothing else is set up.",
-      "src": "he_StartNecromancerFog.c:7"
+      "src": "he_StartNecromancerFog:3"
     },
     {
       "from": "no-fx",
@@ -115,7 +113,7 @@
         "evt_FindScriptById",
         "he_FreeAction"
       ],
-      "src": "he_UpdateNecromancerFog.c:39",
+      "src": "he_UpdateNecromancerFog:19",
       "doc": "The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends."
     },
     {
@@ -133,13 +131,13 @@
         "evt_CallScriptFunction"
       ],
       "doc": "Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0.",
-      "src": "he_UpdateNecromancerFog.c:72"
+      "src": "he_UpdateNecromancerFog:52"
     },
     {
       "from": "no-fx",
       "to": "no-fx",
       "event": "step",
-      "src": "he_UpdateNecromancerFog.c:61",
+      "src": "he_UpdateNecromancerFog:41",
       "doc": "The fog script could not be loaded this time. The keeper tries again on its next call."
     },
     {
@@ -155,7 +153,7 @@
         "evt_RequestScriptExit",
         "he_FreeAction"
       ],
-      "src": "he_UpdateNecromancerFog.c:39",
+      "src": "he_UpdateNecromancerFog:19",
       "doc": "The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends."
     },
     {
@@ -163,7 +161,7 @@
       "to": "fx",
       "event": "step",
       "guard": "script_alive",
-      "src": "he_UpdateNecromancerFog.c:46",
+      "src": "he_UpdateNecromancerFog:26",
       "doc": "The fog is still drifting over the tower. Nothing to do."
     },
     {
@@ -181,13 +179,13 @@
         "evt_CallScriptFunction"
       ],
       "doc": "Script lost: a new one is loaded in the same call.",
-      "src": "he_UpdateNecromancerFog.c:72"
+      "src": "he_UpdateNecromancerFog:52"
     },
     {
       "from": "fx",
       "to": "no-fx",
       "event": "step",
-      "src": "he_UpdateNecromancerFog.c:61",
+      "src": "he_UpdateNecromancerFog:41",
       "doc": "The fog script vanished and could not be reloaded. The keeper tries again on its next call."
     }
   ],
@@ -195,6 +193,6 @@
     "action_state is written once (0) and never read by this handler; the working state is the script id in +0xb0.",
     "When the stored id resolves to a script with a different tag or owner, +0xb0 is reset to -1 before reloading. When the id does not resolve at all, +0xb0 keeps the stale id until a load succeeds.",
     "Addresses: GOLD 0x005729b0, GOLDDE 0x005726b0, GOLDTL 0x0057ae50 and GOLDDETL 0x00560cb0.",
-    "Registered in he_RegisterFriedhofHandlers.c:56."
+    "Registered in he_RegisterFriedhofHandlers:21."
   ]
 }

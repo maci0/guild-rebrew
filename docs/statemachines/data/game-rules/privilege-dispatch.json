@@ -8,14 +8,12 @@
   "summary": "Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c",
       "function": "gm_CheckPrivilege",
       "module": "GOLDTL",
       "va": "0x004fa5b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c",
       "function": "gm_PrivilegeHandlers",
       "module": "GOLDTL",
       "va": "0x00690478",
@@ -107,7 +105,7 @@
       "to": "validate",
       "event": "check",
       "doc": "The privilege menu, an AI routine or an office screen asks about one privilege of one person.",
-      "src": "gm_CheckPrivilege.c:130"
+      "src": "gm_CheckPrivilege:1"
     },
     {
       "from": "validate",
@@ -117,7 +115,7 @@
         "ret = 0x40"
       ],
       "doc": "The index is outside the 58 known privileges. Code 0x40 tells the caller the request itself was invalid.",
-      "src": "gm_CheckPrivilege.c:132"
+      "src": "gm_CheckPrivilege:3"
     },
     {
       "from": "validate",
@@ -127,7 +125,7 @@
         "ret = 0x40"
       ],
       "doc": "No person was passed. The request is rejected as invalid with code 0x40.",
-      "src": "gm_CheckPrivilege.c:135"
+      "src": "gm_CheckPrivilege:6"
     },
     {
       "from": "validate",
@@ -137,7 +135,7 @@
         "ret = 1"
       ],
       "doc": "Entity kinds of 10 and above are not persons who can hold privileges, so the answer is 1, not available.",
-      "src": "gm_CheckPrivilege.c:138"
+      "src": "gm_CheckPrivilege:9"
     },
     {
       "from": "validate",
@@ -727,7 +725,7 @@
         "ret = handler_ret"
       ],
       "doc": "The handler's answer goes back to the caller unchanged: available, not available, blocked, or available through a blackmailed person.",
-      "src": "gm_CheckPrivilege.c:141"
+      "src": "gm_CheckPrivilege:12"
     }
   ],
   "notes": [

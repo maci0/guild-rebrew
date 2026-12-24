@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 966 724" width="966" height="724" role="img" aria-labelledby="t d" data-machine="ui-d2-routing-settings-dialog" data-body="0 74 966 650">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 966 724" width="966" height="724" role="img" aria-labelledby="t d" data-machine="ui-d2-routing-settings-dialog" data-key="fa4d251dfbd4" data-body="0 74 966 650">
 <title id="t">Route settings dialog</title><desc id="d">Modal settings dialog of a trade route. A five step gauge edits the route's frequency (byte p+0x31, 0 to 4), one button switches the route on or off (byte p+0x33) through a set attribute command, one button clears all route points and one closes. On exit a changed gauge value is sent to the server.</desc>
 <style>
 .fa-bg{fill:#0a1130}

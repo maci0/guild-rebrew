@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenJournalBook",
-      "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
       "module": "GOLD",
       "va": "0x0052f390",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "d3_CloseBookPagerDialog",
-      "file": "src/Develop/Units/d3/d3_CloseBookPagerDialog.c",
       "module": "GOLD",
       "va": "0x0052f560",
       "status": "RELOC",
@@ -102,14 +100,14 @@
         "d3_FindSceneObjectByName"
       ],
       "doc": "The game reserves the book record and looks for the book model by name.",
-      "src": "d2_OpenJournalBook.c:34"
+      "src": "GOLD.d2_OpenJournalBook:11"
     },
     {
       "from": "building",
       "to": "closed",
       "guard": "!alloc_ok",
       "doc": "No memory for the book record. The caller gets no book.",
-      "src": "d2_OpenJournalBook.c:36"
+      "src": "GOLD.d2_OpenJournalBook:13"
     },
     {
       "from": "building",
@@ -119,7 +117,7 @@
         "m_FreeTracked"
       ],
       "doc": "The room has no model with that name. The record is freed and the caller gets no book.",
-      "src": "d2_OpenJournalBook.c:42"
+      "src": "GOLD.d2_OpenJournalBook:19"
     },
     {
       "from": "building",
@@ -129,7 +127,7 @@
         "m_FreeTracked"
       ],
       "doc": "A page form cannot be created. The record is freed and the caller gets no book.",
-      "src": "d2_OpenJournalBook.c:71"
+      "src": "GOLD.d2_OpenJournalBook:48"
     },
     {
       "from": "building",
@@ -149,7 +147,7 @@
         "sb_PlayVoice"
       ],
       "doc": "Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays.",
-      "src": "d2_OpenJournalBook.c:92"
+      "src": "GOLD.d2_OpenJournalBook:69"
     },
     {
       "from": "open",
@@ -167,12 +165,12 @@
         "sb_PlayVoice"
       ],
       "doc": "The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays.",
-      "src": "d3_CloseBookPagerDialog.c:57"
+      "src": "GOLD.d3_CloseBookPagerDialog:24"
     }
   ],
   "notes": [
     "This machine follows the body that GOLD and GOLDDE compile: d2_OpenJournalBook (0x0052f390 and 0x0052f360, 452 bytes) and d3_CloseBookPagerDialog (0x0052f560 and 0x0052f530, 208 bytes). GOLDTL and GOLDDETL compile a longer body of both functions; ui-journal-book-open models their d2_OpenJournalBook.",
-    "When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (lines 77-81 and 117-119).",
-    "A failed page leaves the page forms created so far allocated (line 62 frees only the record). With a parent the room's own book was already hidden and a copy spawned (lines 40-45); a failed page leaves the room book hidden and the copy in the scene."
+    "When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (d2_OpenJournalBook:89-92, d3_CloseBookPagerDialog:35-37).",
+    "A failed page leaves the page forms created so far allocated (GOLD.d2_OpenJournalBook:47 frees only the record). With a parent the room's own book was already hidden and a copy spawned (GOLD.d2_OpenJournalBook:21-31); a failed page leaves the room book hidden and the copy in the scene."
   ]
 }

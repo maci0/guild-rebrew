@@ -17,6 +17,7 @@ FILES = {
         "/* SIZE 0x4 */\n"
         "struct item {\n\tint a;\n};\n"
         "#define LIMIT 4\n"
+        "enum {\n\tFIRST_WORD = 1\n};\n"
         "/* Counts. */\n"
         "/* ADDRESS: GOLDTL 0x00401000 */\n"
         "int demo_First(void)\n{\n\treturn demo_Count + LIMIT;\n}\n"
@@ -26,6 +27,7 @@ FILES = {
         "extern char* demo_Buffer;\n"
         "struct item {\n\tchar b;\n};\n"
         "#define LIMIT 5\n"
+        "enum {\n\tFIRST_WORD = 2\n};\n"
         "void demo_Last(int);\n"
         '#pragma optimize("y", off)\n'
         "int demo_Second(struct item* i)\n"
@@ -92,6 +94,9 @@ def test_merge_keeps_native_order_and_lists_conflicts(tmp_path: Path) -> None:
     assert "/* Counts. */\n/* ADDRESS: GOLDTL 0x00401000 */\nint demo_First(void)" in text
     # a function that only one client has does not reach the others
     assert "#if !defined(REBREW_GOLD)\n#define LIMIT 4\n/* Counts. */" in text
+    # unnamed enums differ by their first constant
+    assert "enum {\n\tFIRST_WORD = 1\n};" in text
+    assert "enum {\n\tFIRST_WORD_demo_Second = 2\n};" in text
     # both bodies of the last function stay, each for its clients
     assert text.count("int demo_Last(int a)\n{") == 2
     kinds = {tuple(line.split("\t")[:2]) for line in done.stderr.splitlines()}

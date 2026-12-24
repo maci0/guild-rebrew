@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 590" width="1080" height="590" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-preismanipulation-dialog" data-body="0 74 1080 516">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 590" width="1080" height="590" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-preismanipulation-dialog" data-key="bab3bc101cf1" data-body="0 74 1080 516">
 <title id="t">Zunft Preismanipulation (guild price manipulation) dialog</title><desc id="d">Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call gm_ExecZunftPreismanipulation with kind 3, the selected index plus 1 and direction 1 or -1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

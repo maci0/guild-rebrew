@@ -8,7 +8,6 @@
   "summary": "Gives an order to one selected fighter after a left click on the battle map. What was clicked decides about the order.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_DispatchTacticalOrder.c",
       "function": "cut_DispatchTacticalOrder",
       "module": "GOLDTL",
       "va": "0x004d15c0",
@@ -104,7 +103,7 @@
       "from": "ready",
       "to": "look",
       "event": "click",
-      "src": "cut_DispatchTacticalOrder.c:53",
+      "src": "cut_DispatchTacticalOrder:11",
       "doc": "The player points at something."
     },
     {
@@ -117,7 +116,7 @@
       "calls": [
         "cut_AssignTargetOrder"
       ],
-      "src": "cut_DispatchTacticalOrder.c:59",
+      "src": "cut_DispatchTacticalOrder:17",
       "doc": "The fighter attacks the clicked person."
     },
     {
@@ -130,7 +129,7 @@
       "calls": [
         "gm_IssueEscapeOrder"
       ],
-      "src": "cut_DispatchTacticalOrder.c:67",
+      "src": "cut_DispatchTacticalOrder:25",
       "doc": "The fighter runs to the exit."
     },
     {
@@ -143,7 +142,7 @@
       "calls": [
         "cut_AssignConquerTarget"
       ],
-      "src": "cut_DispatchTacticalOrder.c:72",
+      "src": "cut_DispatchTacticalOrder:30",
       "doc": "The fighter takes the conquest point."
     },
     {
@@ -156,7 +155,7 @@
       "calls": [
         "he_QueueTradeWareCommand"
       ],
-      "src": "cut_DispatchTacticalOrder.c:77",
+      "src": "cut_DispatchTacticalOrder:35",
       "doc": "The fighter carries off the goods."
     },
     {
@@ -169,7 +168,7 @@
       "calls": [
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "src": "cut_DispatchTacticalOrder.c:96",
+      "src": "cut_DispatchTacticalOrder:54",
       "doc": "The fighter walks to the clicked spot."
     },
     {
@@ -179,13 +178,13 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "cut_DispatchTacticalOrder.c:103",
+      "src": "cut_DispatchTacticalOrder:61",
       "doc": "The spot cannot be reached and a message says so."
     },
     {
       "from": "look",
       "to": "ready",
-      "src": "cut_DispatchTacticalOrder.c:107",
+      "src": "cut_DispatchTacticalOrder:65",
       "doc": "A friend or an unimportant object was clicked. Nothing happens."
     }
   ],

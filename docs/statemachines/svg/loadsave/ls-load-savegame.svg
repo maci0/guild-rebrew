@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1892 5344" width="1892" height="5344" role="img" aria-labelledby="t d" data-machine="ls-load-savegame" data-body="0 74 1892 5270">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1892 5344" width="1892" height="5344" role="img" aria-labelledby="t d" data-machine="ls-load-savegame" data-key="d293be1916e0" data-body="0 74 1892 5270">
 <title id="t">ls_LoadSavegame read sequence</title><desc id="d">Loads a savegame file into the running client. The world is cleared first, then the blocks are read in the order ls_SaveGame wrote them. The save format version decides which blocks exist. A file with header flag 2 ends after the scene. Any failing block closes the file and returns 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 739 748" width="739" height="748" role="img" aria-labelledby="t d" data-machine="d3-emitter-particle-slot" data-body="0 74 739 674">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 739 748" width="739" height="748" role="img" aria-labelledby="t d" data-machine="d3-emitter-particle-slot" data-key="8a8610d35134" data-body="0 74 739 674">
 <title id="t">Emitter particle slot life</title><desc id="d">d3_StepParticleEmitter runs the generic emitter used for smoke, fire and dust. Every particle slot is either empty or carries a particle that fades in, holds full opacity, fades out and dies by its age in game ticks. Empty slots are refilled while the emitter has spawn budget.</desc>
 <style>
 .fa-bg{fill:#0a1130}

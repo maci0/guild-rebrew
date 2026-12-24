@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 644 664" width="644" height="664" role="img" aria-labelledby="t d" data-machine="d3-scene-slot-scan" data-body="0 74 644 590">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 644 664" width="644" height="664" role="img" aria-labelledby="t d" data-machine="d3-scene-slot-scan" data-key="75c8ff4d5ac6" data-body="0 74 644 590">
 <title id="t">Scene scan for an active light slot</title><desc id="d">d3_HasAnySceneObjectSlot(n) answers whether any object of kind 5 to 7 in the active scene has a live entry in slot n of its seven slot table. It clears a global found flag, walks the scene with a callback and stops at the first hit. The slot counts as live when it has a size or direction and a positive strength.</desc>
 <style>
 .fa-bg{fill:#0a1130}

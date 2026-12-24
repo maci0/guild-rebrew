@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1182 544" width="1182" height="544" role="img" aria-labelledby="t d" data-machine="ui-d2-file-selector" data-body="0 74 1182 470">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1182 544" width="1182" height="544" role="img" aria-labelledby="t d" data-machine="ui-d2-file-selector" data-key="5c8c1857bd2d" data-body="0 74 1182 470">
 <title id="t">File selector dialog</title><desc id="d">Modal file list (form menu\fileselector). In pick mode (mode bit 0) a click on a file row returns that path at once. Otherwise a click copies the name into an edit field and the OK button returns the typed name.</desc>
 <style>
 .fa-bg{fill:#0a1130}

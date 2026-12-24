@@ -8,7 +8,6 @@
   "summary": "io_PollMouseInput reads buffered DirectInput mouse events one at a time and switches on the data offset: 0 and 4 are X and Y movement, 8 is the wheel, 12, 13 and 14 are the three buttons. Before each event the one-shot edge fields of the device-side state are cleared, so every event stands alone.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_PollMouseInput.c",
       "function": "io_PollMouseInput",
       "module": "GOLDTL",
       "va": "0x00411fe0",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_SwapMouseButtons.c",
       "function": "io_SwapMouseButtons",
       "module": "GOLDTL",
       "va": "0x00411f90",
@@ -151,7 +149,7 @@
         "events++"
       ],
       "doc": "Horizontal mouse movement arrived.",
-      "src": "io_PollMouseInput.c:256"
+      "src": "io_PollMouseInput:31"
     },
     {
       "from": "fetch",
@@ -162,7 +160,7 @@
         "events++"
       ],
       "doc": "Vertical mouse movement arrived.",
-      "src": "io_PollMouseInput.c:261"
+      "src": "io_PollMouseInput:36"
     },
     {
       "from": "fetch",
@@ -176,7 +174,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "The wheel was turned; the click state is updated so the wheel flags get queued.",
-      "src": "io_PollMouseInput.c:266"
+      "src": "io_PollMouseInput:41"
     },
     {
       "from": "fetch",
@@ -191,7 +189,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "The left button went down or up.",
-      "src": "io_PollMouseInput.c:279"
+      "src": "io_PollMouseInput:54"
     },
     {
       "from": "fetch",
@@ -206,7 +204,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "The right button went down or up.",
-      "src": "io_PollMouseInput.c:297"
+      "src": "io_PollMouseInput:72"
     },
     {
       "from": "fetch",
@@ -221,7 +219,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "The middle button went down or up.",
-      "src": "io_PollMouseInput.c:313"
+      "src": "io_PollMouseInput:88"
     },
     {
       "from": "fetch",
@@ -231,63 +229,63 @@
         "events++"
       ],
       "doc": "An event the game has no use for.",
-      "src": "io_PollMouseInput.c:255"
+      "src": "io_PollMouseInput:30"
     },
     {
       "from": "move-x",
       "to": "fetch",
       "event": "handled",
       "doc": "Position updated; movement does not run the click detectors.",
-      "src": "io_PollMouseInput.c:260"
+      "src": "io_PollMouseInput:35"
     },
     {
       "from": "move-y",
       "to": "fetch",
       "event": "handled",
       "doc": "Position updated; movement does not run the click detectors.",
-      "src": "io_PollMouseInput.c:265"
+      "src": "io_PollMouseInput:40"
     },
     {
       "from": "wheel",
       "to": "fetch",
       "event": "handled",
       "doc": "Wheel total and wheel flags updated.",
-      "src": "io_PollMouseInput.c:278"
+      "src": "io_PollMouseInput:53"
     },
     {
       "from": "left",
       "to": "fetch",
       "event": "handled",
       "doc": "With the swap flag set the left and right fields are exchanged before the click detectors run.",
-      "src": "io_PollMouseInput.c:296"
+      "src": "io_PollMouseInput:71"
     },
     {
       "from": "right",
       "to": "fetch",
       "event": "handled",
       "doc": "With the swap flag set the left and right fields are exchanged before the click detectors run.",
-      "src": "io_PollMouseInput.c:312"
+      "src": "io_PollMouseInput:87"
     },
     {
       "from": "middle",
       "to": "fetch",
       "event": "handled",
       "doc": "The middle button fields are updated; the swap does not touch them.",
-      "src": "io_PollMouseInput.c:328"
+      "src": "io_PollMouseInput:103"
     },
     {
       "from": "ignored",
       "to": "fetch",
       "event": "handled",
       "doc": "The event changed nothing and the next one is read.",
-      "src": "io_PollMouseInput.c:329"
+      "src": "io_PollMouseInput:104"
     },
     {
       "from": "fetch",
       "to": "drained",
       "event": "buffer-empty",
       "doc": "GetDeviceData failed or returned no event, which ends the loop.",
-      "src": "io_PollMouseInput.c:253"
+      "src": "io_PollMouseInput:28"
     }
   ],
   "notes": [

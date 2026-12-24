@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunSetGebUpgrade.c",
       "function": "he_RunSetGebUpgrade",
       "module": "GOLDTL",
       "va": "0x00563cc0",
@@ -89,7 +88,7 @@
       "from": "*",
       "to": "cx",
       "event": "cancel",
-      "src": "he_RunSetGebUpgrade.c:95",
+      "src": "he_RunSetGebUpgrade:80",
       "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
@@ -104,7 +103,7 @@
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],
-      "src": "he_RunSetGebUpgrade.c:100",
+      "src": "he_RunSetGebUpgrade:85",
       "doc": "Upgrade cancelled: the building's upgrade-pending mark is removed and nothing is upgraded."
     },
     {
@@ -114,7 +113,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunSetGebUpgrade.c:98",
+      "src": "he_RunSetGebUpgrade:83",
       "doc": "Upgrade cancelled and the building no longer exists, so only the action record is freed."
     },
     {
@@ -134,7 +133,7 @@
         "he_FreeAction"
       ],
       "doc": "Owner in state 6 gets message 0x17e7 (icon 0x5f6, or 0x60b when the building owner has bit 0 of +0x1b4 set, see character-script-flag). If the owner is in state 5 or 6 every other slot in state 6 or 7 gets message 0x1c32 with icon 0x607.",
-      "src": "he_RunSetGebUpgrade.c:90"
+      "src": "he_RunSetGebUpgrade:75"
     },
     {
       "from": "s0",
@@ -144,11 +143,11 @@
         "he_FreeAction"
       ],
       "doc": "The building no longer exists, so there is nothing to upgrade and nobody is told.",
-      "src": "he_RunSetGebUpgrade.c:93"
+      "src": "he_RunSetGebUpgrade:78"
     }
   ],
   "notes": [
-    "States below -2 and above 0 return without doing anything (lines 27 to 33).",
+    "States below -2 and above 0 return without doing anything (he_RunSetGebUpgrade:14-20).",
     "owner_state is shown for documentation; it only selects which messages are posted."
   ]
 }

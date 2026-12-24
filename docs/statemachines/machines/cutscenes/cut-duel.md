@@ -130,6 +130,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Computer duellists cheat in one of five cases. In later rounds they shoot in about half of the cases, taunt in about a third and dodge otherwise (cut_SelectDuellResponse.c:12 to 27).
+- Computer duellists cheat in one of five cases. In later rounds they shoot in about half of the cases, taunt in about a third and dodge otherwise (cut_SelectDuellResponse:6-21).
 - The early shot of a cheater can already end the duel. The flag for a finished duel is cleared after the paces (0x004e0d04), so the first round is still played in that case.
 - Mechanics of the health added after the duel, checked in native code (0x004e0f38 to 0x004e0f5e, factor 5.0 at 0x664e78): each hit in cut_ResolveDuelShot (RELOC) adds its damage percentage n (15 to 44, or 5 to 19 with reduced damage) to a byte counter per fighter and takes max health * n / 100 at once through gm_ApplyEntityHealthDelta. After the duel a fighter who did not cheat gets 5 * (counter & 0xff) back through gm_ApplyEntityHealthDelta and text 0x111e; a fighter who cheated gets text 0x1120 or 0x1121 and nothing. The refund is the doctor's treatment, read from the game's text data (Text_J_Duell): 0x111e "The doctor heals some of the wounds", 0x111f the doctor finds no injuries, 0x1120 the doctor refuses to treat the wounds because of cheating, 0x1121 a cheater who is not injured.

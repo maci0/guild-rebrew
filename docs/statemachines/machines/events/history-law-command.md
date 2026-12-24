@@ -43,10 +43,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read the argument | automatic | `relative` | Law unchanged | GESETZ_REL never works in the shipped game. After PLUS or MINUS the handler skips the length of a law name instead of the length of the sign word, does not find the underscore there and gives up. | returns `0` |  | `hst_HandleGesetzRel.c:58` |
-| 1 | Read the argument | automatic | `!syntax_ok \|\| !law_known` | Law unchanged | The command word is written wrongly or the law does not exist. | returns `0` | `gm_GetLawEntry` | `hst_HandleGesetz.c:59` |
-| 2 | Read the argument | automatic | `strict && (n < lo \|\| n > hi)` | Law unchanged | The law does not accept values outside its range. | returns `0` |  | `hst_HandleGesetz.c:62` |
-| 3 | Read the argument | automatic |  | Law changed | The town gets the new law value, adjusted to the allowed range if needed. | `law = max(min(hi, n), lo)`<br>returns `1` | `gm_SetLawValue` | `hst_HandleGesetz.c:67` |
+| 0 | Read the argument | automatic | `relative` | Law unchanged | GESETZ_REL never works in the shipped game. After PLUS or MINUS the handler skips the length of a law name instead of the length of the sign word, does not find the underscore there and gives up. | returns `0` |  | `hst_HandleGesetzRel:31` |
+| 1 | Read the argument | automatic | `!syntax_ok \|\| !law_known` | Law unchanged | The command word is written wrongly or the law does not exist. | returns `0` | `gm_GetLawEntry` | `hst_HandleGesetz:34` |
+| 2 | Read the argument | automatic | `strict && (n < lo \|\| n > hi)` | Law unchanged | The law does not accept values outside its range. | returns `0` |  | `hst_HandleGesetz:37` |
+| 3 | Read the argument | automatic |  | Law changed | The town gets the new law value, adjusted to the allowed range if needed. | `law = max(min(hi, n), lo)`<br>returns `1` | `gm_SetLawValue` | `hst_HandleGesetz:42` |
 
 ## Variables
 

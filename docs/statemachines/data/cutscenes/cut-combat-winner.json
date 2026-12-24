@@ -8,7 +8,6 @@
   "summary": "Finds the side that has lost a battle. A side loses when none of its fighters can stand, and the attacked side also loses when the aggressor holds every conquest point. The loser then gives up on all machines.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c",
       "function": "cut_ResolveCombatWinner",
       "module": "GOLDTL",
       "va": "0x004d4f30",
@@ -109,7 +108,7 @@
       "from": "open",
       "to": "count",
       "event": "frame",
-      "src": "cut_ResolveCombatWinner.c:62",
+      "src": "cut_ResolveCombatWinner:23",
       "doc": "The host counts fighters and conquest points."
     },
     {
@@ -122,7 +121,7 @@
       "calls": [
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "src": "cut_ResolveCombatWinner.c:102",
+      "src": "cut_ResolveCombatWinner:63",
       "doc": "The aggressor has taken every conquest point. The building falls, whoever is still standing."
     },
     {
@@ -135,7 +134,7 @@
       "calls": [
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "src": "cut_ResolveCombatWinner.c:82",
+      "src": "cut_ResolveCombatWinner:43",
       "doc": "No man of the aggressor is left standing."
     },
     {
@@ -148,27 +147,27 @@
       "calls": [
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "src": "cut_ResolveCombatWinner.c:85",
+      "src": "cut_ResolveCombatWinner:46",
       "doc": "No defender is left standing."
     },
     {
       "from": "count",
       "to": "open",
-      "src": "cut_ResolveCombatWinner.c:107",
+      "src": "cut_ResolveCombatWinner:68",
       "doc": "Both sides can go on fighting."
     },
     {
       "from": "giving-up",
       "to": "decided",
       "event": "confirmed",
-      "src": "cut_ResolveCombatWinner.c:58",
+      "src": "cut_ResolveCombatWinner:19",
       "doc": "The surrender is carried out and the battle ends."
     },
     {
       "from": "open",
       "to": "decided",
       "event": "confirmed",
-      "src": "cut_ResolveCombatWinner.c:58",
+      "src": "cut_ResolveCombatWinner:19",
       "doc": "A surrender that arrives from elsewhere (cut_CancelActorActions, run by cutscene action 7) ends the battle too: once cut_CombatCancelledEntity is set, that entity is returned before any counting."
     }
   ],

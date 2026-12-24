@@ -8,35 +8,30 @@
   "summary": "A stream opened on a wave driver is recorded in msx_StreamHandles[driver][slot] and counted in the driver's active_handle_count. Every stream wrapper first checks that the handle is in that table.",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx_OpenStream.c",
       "function": "msx_OpenStream",
       "module": "GOLDTL",
       "va": "0x0042abd0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_CloseStream.c",
       "function": "msx_CloseStream",
       "module": "GOLDTL",
       "va": "0x0042ac40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_StartStream.c",
       "function": "msx_StartStream",
       "module": "GOLDTL",
       "va": "0x0042ad60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_CloseWaveStreams.c",
       "function": "msx_CloseWaveStreams",
       "module": "GOLDTL",
       "va": "0x0042aca0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_CloseAllStreams.c",
       "function": "msx_CloseAllStreams",
       "module": "GOLDTL",
       "va": "0x0042ad00",
@@ -124,7 +119,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_StartStream.c:24",
+      "src": "msx_StartStream:14",
       "doc": "With the sound library down, starting fails with -1 and the stream stays as it is."
     },
     {
@@ -135,7 +130,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_CloseStream.c:25",
+      "src": "msx_CloseStream:14",
       "doc": "With the sound library down, closing fails with -1 and the stream stays in the table."
     },
     {
@@ -146,7 +141,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_OpenStream.c:32",
+      "src": "msx_OpenStream:20",
       "doc": "The library is down, the driver is unknown or its stream table is full. No stream is opened."
     },
     {
@@ -161,7 +156,7 @@
         "AIL_open_stream",
         "AIL_last_error"
       ],
-      "src": "msx_OpenStream.c:27",
+      "src": "msx_OpenStream:15",
       "doc": "The sound library could not open the file (missing or unsupported). No stream is opened."
     },
     {
@@ -175,7 +170,7 @@
       "calls": [
         "AIL_open_stream"
       ],
-      "src": "msx_OpenStream.c:24",
+      "src": "msx_OpenStream:12",
       "doc": "The file is open for streaming and registered with its driver."
     },
     {
@@ -189,7 +184,7 @@
       "calls": [
         "AIL_start_stream"
       ],
-      "src": "msx_StartStream.c:17",
+      "src": "msx_StartStream:7",
       "doc": "Playback of the stream begins."
     },
     {
@@ -203,7 +198,7 @@
       "calls": [
         "AIL_start_stream"
       ],
-      "src": "msx_StartStream.c:17",
+      "src": "msx_StartStream:7",
       "doc": "Starting a running stream restarts it."
     },
     {
@@ -213,7 +208,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_StartStream.c:20",
+      "src": "msx_StartStream:10",
       "doc": "Starting a handle the game does not know fails with -1."
     },
     {
@@ -228,7 +223,7 @@
       "calls": [
         "AIL_close_stream"
       ],
-      "src": "msx_CloseStream.c:21",
+      "src": "msx_CloseStream:10",
       "doc": "The stream is closed before it was started and its table slot is freed."
     },
     {
@@ -243,7 +238,7 @@
       "calls": [
         "AIL_close_stream"
       ],
-      "src": "msx_CloseStream.c:21",
+      "src": "msx_CloseStream:10",
       "doc": "The stream is closed and its table slot is freed. The music or ambient sound stops."
     },
     {
@@ -253,12 +248,12 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_CloseStream.c:25",
+      "src": "msx_CloseStream:14",
       "doc": "Closing a handle the game does not know fails with -1."
     }
   ],
   "notes": [
     "msx_CloseWaveStreams closes every stream of one driver and msx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.",
-    "msx_ReleaseWaveDriver (msx_ReleaseWaveDriver.c:24) frees a driver's whole stream table after AIL_waveOutClose without calling msx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls msx_CloseAllStreams before releasing the track driver (msx.c:77), but not before releasing the ambient driver."
+    "msx_ReleaseWaveDriver (msx_ReleaseWaveDriver:14) frees a driver's whole stream table after AIL_waveOutClose without calling msx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls msx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers:5), but not before releasing the ambient driver."
   ]
 }

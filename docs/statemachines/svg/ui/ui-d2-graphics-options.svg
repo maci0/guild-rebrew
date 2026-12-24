@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 678" width="664" height="678" role="img" aria-labelledby="t d" data-machine="ui-d2-graphics-options" data-body="0 74 664 604">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 678" width="664" height="678" role="img" aria-labelledby="t d" data-machine="ui-d2-graphics-options" data-key="6816c64c3060" data-body="0 74 664 604">
 <title id="t">Graphics options screen</title><desc id="d">Options page for resolution, detail levels, shadows, fog distance and camera limits. Accept stores the values, saves the ini file and applies them; a changed resolution additionally schedules a display restart. GOLDTL has a third button that opens the advanced graphics dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

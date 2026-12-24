@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1866 1354" width="1866" height="1354" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-allgemein" data-body="0 74 1866 1280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1866 1354" width="1866" height="1354" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-allgemein" data-key="9e5b6c1c70fe" data-body="0 74 1866 1280">
 <title id="t">AI Meister general trade (request type 0x116)</title><desc id="d">ai_MeisterTradeAllgemein (general Meister trade) is the variant of the trade pass that ai_MeisterTrade delegates to when the request word is 0x116. It stages surplus resources, runs the pricing pass once per odd hour, then handles every trade cart of the home building: unload, load sale goods, list purchases, send a kind 0x0b trade message.</desc>
 <style>
 .fa-bg{fill:#0a1130}

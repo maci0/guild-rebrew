@@ -52,20 +52,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty slot | step | `can_spawn` | Fading in | The emitter still has spawn budget for this step, so the empty slot becomes a new particle at the emitter position with alpha 0. | `spawned++` |  | `d3_StepParticleEmitter.c:65` |
-| 1 | Empty slot | step |  | Empty slot | The budget for this step is used up, or the emitter is gated and no burst was requested: the slot stays empty. |  |  | `d3_StepParticleEmitter.c:64` |
-| 2 | Fading in | step | `age < fade_in_end` | Fading in | The particle is young: its opacity rises with age so it does not pop into view. |  |  | `d3_StepParticleEmitter.c:173` |
-| 3 | Fading in | step | `age < fade_out_start` | Full opacity | The particle is in the middle of its life and is shown at the full opacity of the emitter. |  |  | `d3_StepParticleEmitter.c:177` |
-| 4 | Fading in | step | `age < life_end` | Fading out | The particle is old: its opacity falls linearly to 0 at the end of its lifetime. |  |  | `d3_StepParticleEmitter.c:180` |
-| 5 | Fading in | step |  | Empty slot | The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter.c:185` |
-| 6 | Full opacity | step | `age < fade_in_end` | Fading in | The particle is young: its opacity rises with age so it does not pop into view. |  |  | `d3_StepParticleEmitter.c:173` |
-| 7 | Full opacity | step | `age < fade_out_start` | Full opacity | The particle is in the middle of its life and is shown at the full opacity of the emitter. |  |  | `d3_StepParticleEmitter.c:177` |
-| 8 | Full opacity | step | `age < life_end` | Fading out | The particle is old: its opacity falls linearly to 0 at the end of its lifetime. |  |  | `d3_StepParticleEmitter.c:180` |
-| 9 | Full opacity | step |  | Empty slot | The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter.c:185` |
-| 10 | Fading out | step | `age < fade_in_end` | Fading in | The particle is young: its opacity rises with age so it does not pop into view. |  |  | `d3_StepParticleEmitter.c:173` |
-| 11 | Fading out | step | `age < fade_out_start` | Full opacity | The particle is in the middle of its life and is shown at the full opacity of the emitter. |  |  | `d3_StepParticleEmitter.c:177` |
-| 12 | Fading out | step | `age < life_end` | Fading out | The particle is old: its opacity falls linearly to 0 at the end of its lifetime. |  |  | `d3_StepParticleEmitter.c:180` |
-| 13 | Fading out | step |  | Empty slot | The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter.c:185` |
+| 0 | Empty slot | step | `can_spawn` | Fading in | The emitter still has spawn budget for this step, so the empty slot becomes a new particle at the emitter position with alpha 0. | `spawned++` |  | `d3_StepParticleEmitter:41` |
+| 1 | Empty slot | step |  | Empty slot | The budget for this step is used up, or the emitter is gated and no burst was requested: the slot stays empty. |  |  | `d3_StepParticleEmitter:40` |
+| 2 | Fading in | step | `age < fade_in_end` | Fading in | The particle is young: its opacity rises with age so it does not pop into view. |  |  | `d3_StepParticleEmitter:149` |
+| 3 | Fading in | step | `age < fade_out_start` | Full opacity | The particle is in the middle of its life and is shown at the full opacity of the emitter. |  |  | `d3_StepParticleEmitter:153` |
+| 4 | Fading in | step | `age < life_end` | Fading out | The particle is old: its opacity falls linearly to 0 at the end of its lifetime. |  |  | `d3_StepParticleEmitter:156` |
+| 5 | Fading in | step |  | Empty slot | The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter:161` |
+| 6 | Full opacity | step | `age < fade_in_end` | Fading in | The particle is young: its opacity rises with age so it does not pop into view. |  |  | `d3_StepParticleEmitter:149` |
+| 7 | Full opacity | step | `age < fade_out_start` | Full opacity | The particle is in the middle of its life and is shown at the full opacity of the emitter. |  |  | `d3_StepParticleEmitter:153` |
+| 8 | Full opacity | step | `age < life_end` | Fading out | The particle is old: its opacity falls linearly to 0 at the end of its lifetime. |  |  | `d3_StepParticleEmitter:156` |
+| 9 | Full opacity | step |  | Empty slot | The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter:161` |
+| 10 | Fading out | step | `age < fade_in_end` | Fading in | The particle is young: its opacity rises with age so it does not pop into view. |  |  | `d3_StepParticleEmitter:149` |
+| 11 | Fading out | step | `age < fade_out_start` | Full opacity | The particle is in the middle of its life and is shown at the full opacity of the emitter. |  |  | `d3_StepParticleEmitter:153` |
+| 12 | Fading out | step | `age < life_end` | Fading out | The particle is old: its opacity falls linearly to 0 at the end of its lifetime. |  |  | `d3_StepParticleEmitter:156` |
+| 13 | Fading out | step |  | Empty slot | The lifetime is over. The slot is released and counted, which is what lets a one-shot emitter finish. | `expired++` |  | `d3_StepParticleEmitter:161` |
 
 ## Events
 
@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can_spawn` | input | bool | 1 |  | Fewer particles than the per step limit were spawned in this call, and the emitter is either free running (mask 0x80 of f_d4 clear) or has a burst request (mask 2 of f_d5). The limit is particleCapacity when free running and particleCapacity * particleCapacityFraction when gated (lines 42 to 47). |
+| `can_spawn` | input | bool | 1 |  | Fewer particles than the per step limit were spawned in this call, and the emitter is either free running (mask 0x80 of f_d4 clear) or has a burst request (mask 2 of f_d5). The limit is particleCapacity when free running and particleCapacity * particleCapacityFraction when gated (d3_StepParticleEmitter:25-30). |
 | `age` | input | int | 0 | 0..1000 | Game ticks since the particle was born. |
 | `fade_in_end` | input | int | 10 |  | Emitter field fadeInEndAge: age at which the particle is fully opaque. |
 | `fade_out_start` | input | int | 50 |  | Emitter field fadeOutStartAge: age at which the particle starts to vanish. |
@@ -94,9 +94,9 @@ stateDiagram-v2
 ## Notes
 
 - Return value: 0 when the emitter is one-shot (bit 0 of f_d5) and f_20 reached the spawn limit, otherwise 1. A return of 0 ends the whole effect through d3-particle-effect-lifecycle.
-- After the slot loop the call clears mask 0x20 of f_d4 and the burst mask 2 of f_d5 (lines 185 to 190), so a burst request lasts one step.
-- The call returns 1 at once without touching any slot when the emitter was already stepped at this tick (line 39). A live particle whose last update lies more than 150 ticks back has its birth tick moved forward by the gap and moves 0 this step (lines 104 to 109), so particles of an emitter that was not stepped for a while do not age or jump.
-- Mask 0x40 of f_d4 gives new particles a random age so a fresh emitter does not start with all particles in phase (line 86). The low five bits of f_d4 select a texture frame from the particle age (line 111).
-- Lines 156 to 165 (RELOC body): only the z axis is limited. When the emitter's positionLimitZ is negative and the particle's drawn z falls below it, or positive and the drawn z rises above it, the drawn z is set to the limit and the particle velocity is multiplied per axis by limitVelocityScaleX/Y/Z (+0xa4 to +0xac). The particle stays alive; its stored position is not changed.
+- After the slot loop the call clears mask 0x20 of f_d4 and the burst mask 2 of f_d5 (d3_StepParticleEmitter:168-173), so a burst request lasts one step.
+- The call returns 1 at once without touching any slot when the emitter was already stepped at this tick (d3_StepParticleEmitter:22). A live particle whose last update lies more than 150 ticks back has its birth tick moved forward by the gap and moves 0 this step (d3_StepParticleEmitter:87-92), so particles of an emitter that was not stepped for a while do not age or jump.
+- Mask 0x40 of f_d4 gives new particles a random age so a fresh emitter does not start with all particles in phase (d3_StepParticleEmitter:69). The low five bits of f_d4 select a texture frame from the particle age (d3_StepParticleEmitter:94).
+- d3_StepParticleEmitter:139-148 (RELOC body): only the z axis is limited. When the emitter's positionLimitZ is negative and the particle's drawn z falls below it, or positive and the drawn z rises above it, the drawn z is set to the limit and the particle velocity is multiplied per axis by limitVelocityScaleX/Y/Z (+0xa4 to +0xac). The particle stays alive; its stored position is not changed.
 - GOLDDETL twin at 0x00449630. No GOLD address is listed.
 - This is the stepped callback (settings word 2) of d3-particle-emitter-lifecycle; the directed and drift callbacks are in d3-emitter-particle-life.

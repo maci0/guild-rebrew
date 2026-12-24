@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3_UpdateSceneObjectAnimCallback",
-      "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00432480",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "d3_AttachAnimationToContext",
-      "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00434970",
       "basis": "source"
@@ -119,7 +117,7 @@
         "weight = 1000",
         "stop = 0"
       ],
-      "src": "d3_anim_frames.c:1200",
+      "src": "d3_AttachAnimationToContext:47",
       "doc": "A newly attached animation has full influence and no fade is running."
     },
     {

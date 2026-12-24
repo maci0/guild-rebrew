@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 766" width="1376" height="766" role="img" aria-labelledby="t d" data-machine="app-window-messages" data-body="0 74 1376 692">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 766" width="1376" height="766" role="img" aria-labelledby="t d" data-machine="app-window-messages" data-key="fe7d6838622b" data-body="0 74 1376 692">
 <title id="t">Main window message dispatch (main_WindowProc)</title><desc id="d">The window procedure of the game window. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA. Mouse and keyboard input do not come through here; they are read from DirectInput.</desc>
 <style>
 .fa-bg{fill:#0a1130}

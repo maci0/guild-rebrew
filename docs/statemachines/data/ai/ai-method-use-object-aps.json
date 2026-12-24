@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartUseObjectAps",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAps.c",
       "module": "GOLDTL",
       "va": "0x0049a590",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunUseObjectAps",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartEducationObject.c",
       "module": "GOLDTL",
       "va": "0x0049a7b0",
       "status": "RELOC",
@@ -223,7 +221,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:37",
+      "src": "ai_StartUseObjectAps:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -234,7 +232,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:37",
+      "src": "ai_StartUseObjectAps:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -245,7 +243,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:37",
+      "src": "ai_StartUseObjectAps:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -256,7 +254,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:37",
+      "src": "ai_StartUseObjectAps:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -267,14 +265,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:37",
+      "src": "ai_StartUseObjectAps:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-item",
       "event": "run",
-      "src": "ai_StartEducationObject.c:58",
+      "src": "ai_RunUseObjectAps:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -282,13 +280,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:50",
+      "src": "ai_StartUseObjectAps:14",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-slots",
-      "src": "ai_StartUseObjectAps.c:50",
+      "src": "ai_StartUseObjectAps:14",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -299,7 +297,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:55",
+      "src": "ai_StartUseObjectAps:19",
       "doc": "The inventory is full without one of the two objects, or both are blocked, so the method is refused."
     },
     {
@@ -308,7 +306,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartUseObjectAps.c:56",
+      "src": "ai_StartUseObjectAps:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -318,7 +316,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectAps.c:57",
+      "src": "ai_StartUseObjectAps:21",
       "doc": "The actor owns none and has a free slot, so it plans to buy one."
     },
     {
@@ -328,14 +326,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectAps.c:76",
+      "src": "ai_StartUseObjectAps:40",
       "doc": "The actor owns a usable object and picks one at random."
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:101",
+      "src": "ai_StartUseObjectAps:65",
       "doc": "Neither a usable object nor a free slot."
     },
     {
@@ -348,7 +346,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartUseObjectAps.c:68",
+      "src": "ai_StartUseObjectAps:32",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -358,7 +356,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:73",
+      "src": "ai_StartUseObjectAps:37",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
     },
     {
@@ -370,7 +368,7 @@
       ],
       "returns": "0x1d",
       "doc": "Object 0x15b is used directly.",
-      "src": "ai_StartUseObjectAps.c:97"
+      "src": "ai_StartUseObjectAps:61"
     },
     {
       "from": "c-use",
@@ -383,7 +381,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Object 0x173 goes through a sub-method with request code 4.",
-      "src": "ai_StartUseObjectAps.c:88"
+      "src": "ai_StartUseObjectAps:52"
     },
     {
       "from": "c-use",
@@ -392,7 +390,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:93",
+      "src": "ai_StartUseObjectAps:57",
       "doc": "No method takes the use request for object 0x173."
     },
     {
@@ -403,7 +401,7 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:76",
+      "src": "ai_RunUseObjectAps:19",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -415,7 +413,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:79",
+      "src": "ai_RunUseObjectAps:22",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -425,7 +423,7 @@
         "gm_QueryEntities",
         "gm_LookupSpecialObject"
       ],
-      "src": "ai_StartEducationObject.c:80",
+      "src": "ai_RunUseObjectAps:23",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -436,7 +434,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:85",
+      "src": "ai_RunUseObjectAps:28",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -451,7 +449,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_StartEducationObject.c:86",
+      "src": "ai_RunUseObjectAps:29",
       "doc": "The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update."
     },
     {
@@ -466,7 +464,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_StartEducationObject.c:90",
+      "src": "ai_RunUseObjectAps:33",
       "doc": "Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value."
     },
     {
@@ -480,12 +478,12 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_StartEducationObject.c:94",
+      "src": "ai_RunUseObjectAps:37",
       "doc": "The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed."
     }
   ],
   "notes": [
-    "ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.c.",
-    "The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_StartEducationObject.c:60..66)."
+    "ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.",
+    "The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_RunUseObjectAps:3-9)."
   ]
 }

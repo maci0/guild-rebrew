@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1946 1674" width="1946" height="1674" role="img" aria-labelledby="t d" data-machine="hausbau-action" data-body="0 74 1946 1600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1946 1674" width="1946" height="1674" role="img" aria-labelledby="t d" data-machine="hausbau-action" data-key="41d8484418e2" data-body="0 74 1946 1600">
 <title id="t">Hausbau construction action</title><desc id="d">Hausbau (house building) action record. Each tick of gm_HandleHausbau runs the step for action_state: pay, request the building record, create the scene model, clear the lot, then raise the build stages until the building is complete. Steps that change shared data advance through cm_SendSetHE, so the new state arrives with the processed command.</desc>
 <style>
 .fa-bg{fill:#0a1130}

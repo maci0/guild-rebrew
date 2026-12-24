@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 648" width="995" height="648" role="img" aria-labelledby="t d" data-machine="ui-d2-scene-checker" data-body="0 74 995 574">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 648" width="995" height="648" role="img" aria-labelledby="t d" data-machine="ui-d2-scene-checker" data-key="6a7bd03a758f" data-body="0 74 995 574">
 <title id="t">Scene checker debug dialog</title><desc id="d">Developer dialog misc\scenechecker. Seven buttons open diagnostic views. Every 128th frame it redraws a map of the active scene's cell types. A right click closes it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

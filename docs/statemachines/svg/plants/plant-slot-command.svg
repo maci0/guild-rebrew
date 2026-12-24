@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1293 443" width="1293" height="443" role="img" aria-labelledby="t d" data-machine="plant-slot-command" data-body="0 74 1293 369">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1293 443" width="1293" height="443" role="img" aria-labelledby="t d" data-machine="plant-slot-command" data-key="daa6e82613ff" data-body="0 74 1293 369">
 <title id="t">Plant slot command executor</title><desc id="d">plt_ExecutePlantSlotCommand applies one plant command record to the plant map of the target building. The mode byte (cmd+0x1c) and the owner field (cmd+0x1d) select between claim, release and plain set, and the result record gets status 1 (done) or 2 (failed).</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -8,7 +8,6 @@
   "summary": "Lifetime of nt_ServerDllHandle (0x7e2500) inside main_RunGameLoop. A hosting client loads Server\\Server.dll (path from game.INI [Network] Server), calls its exported Init with the local session info, and frees it on any failure or when the network lobby is cancelled.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
       "function": "main_RunGameLoop",
       "module": "GOLDTL",
       "va": "0x005438c0",

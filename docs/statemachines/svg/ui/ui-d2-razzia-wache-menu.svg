@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 823 570" width="823" height="570" role="img" aria-labelledby="t d" data-machine="ui-d2-razzia-wache-menu" data-body="0 74 823 496">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 823 570" width="823" height="570" role="img" aria-labelledby="t d" data-machine="ui-d2-razzia-wache-menu" data-key="250a69974267" data-body="0 74 823 496">
 <title id="t">Razzia Wache menu loop</title><desc id="d">Modal click menu in the Wache (guard house) that offers the Razzia (raid). All six entries are registered and dispatched only while d2_SelectedEntityUiFlags has bit 0x200.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No gauge | update | `show` | Gauge exists | The gauge is created and set to the minimum bet. |  | `d2_SetForm` `d2_AddWindowValueGauge` `gm_AmountToUnits` `d2_SetElementValue` | `d2_UpdateCardGameBetGauge.c:74` |
-| 1 | Gauge exists | update | `show` | Gauge exists | The existing gauge is made visible. |  | `d2_SetSlotVisibility` | `d2_UpdateCardGameBetGauge.c:93` |
-| 2 | No gauge | update |  | No gauge | The bet slider is not needed and does not exist yet. A call with 0 does nothing. |  |  | `d2_UpdateCardGameBetGauge.c:71` |
-| 3 | Gauge exists | update |  | Gauge exists | A call with 0 does nothing; this function never hides the gauge. |  |  | `d2_UpdateCardGameBetGauge.c:71` |
+| 0 | No gauge | update | `show` | Gauge exists | The gauge is created and set to the minimum bet. |  | `d2_SetForm` `d2_AddWindowValueGauge` `gm_AmountToUnits` `d2_SetElementValue` | `d2_UpdateCardGameBetGauge:6` |
+| 1 | Gauge exists | update | `show` | Gauge exists | The existing gauge is made visible. |  | `d2_SetSlotVisibility` | `d2_UpdateCardGameBetGauge:25` |
+| 2 | No gauge | update |  | No gauge | The bet slider is not needed and does not exist yet. A call with 0 does nothing. |  |  | `d2_UpdateCardGameBetGauge:3` |
+| 3 | Gauge exists | update |  | Gauge exists | A call with 0 does nothing; this function never hides the gauge. |  |  | `d2_UpdateCardGameBetGauge:3` |
 
 ## Events
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1663 804" width="1663" height="804" role="img" aria-labelledby="t d" data-machine="amt-zunft-preismanipulation" data-body="0 74 1663 730">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1663 804" width="1663" height="804" role="img" aria-labelledby="t d" data-machine="amt-zunft-preismanipulation" data-key="2d7df5dc5bd7" data-body="0 74 1663 730">
 <title id="t">Guild price manipulation</title><desc id="d">Execution of the tier 1 guild privilege (Preismanipulation). The best building of the chosen guild's trade is found, one or two of its products are picked at random, and their market price in the active town is scaled up or down by an amount that grows with the actor's skill. All players are told.</desc>
 <style>
 .fa-bg{fill:#0a1130}

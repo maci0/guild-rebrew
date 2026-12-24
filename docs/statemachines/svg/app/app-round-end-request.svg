@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 765 410" width="765" height="410" role="img" aria-labelledby="t d" data-machine="app-round-end-request" data-body="0 74 765 336">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 765 410" width="765" height="410" role="img" aria-labelledby="t d" data-machine="app-round-end-request" data-key="71bff9fc8093" data-body="0 74 765 336">
 <title id="t">Round end request flag</title><desc id="d">main_RoundEndRequested (0x774960) latches the end of the playable part of a round. The frame loop sets it when the clock reaches 23:00 offline, when the server announced the round end, or when the player ends the round with the End key or the HUD clock. While set, the world HUD loop is told to close. main_RunGameLoop clears it before the next world HUD loop.</desc>
 <style>
 .fa-bg{fill:#0a1130}

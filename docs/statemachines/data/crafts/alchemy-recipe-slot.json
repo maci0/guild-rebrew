@@ -9,56 +9,48 @@
   "stateVar": "record + 0xc + i*8 (recipe id), + 0x10 + i*8 (progress float)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_AllocateEntitySlot",
       "module": "GOLDTL",
       "va": "0x004ee8c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_SlotClearMatch",
       "module": "GOLDTL",
       "va": "0x004ee9c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_SetMatchingSlotValue",
       "module": "GOLDTL",
       "va": "0x004eeb10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_HandleFireCommand",
       "module": "GOLDTL",
       "va": "0x004eec60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_CalcResearchStep",
       "module": "GOLDTL",
       "va": "0x004ecd50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_HasRecipeSlotCapacity",
       "module": "GOLDTL",
       "va": "0x004ec9a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_UnlockSlotRecipe",
       "module": "GOLDTL",
       "va": "0x004ee830",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_RequestSetMatchingSlotValue",
       "module": "GOLDTL",
       "va": "0x004eea30",
@@ -150,7 +142,7 @@
       "event": "learn",
       "guard": "!capacity",
       "doc": "The alchemist cannot hold more recipes: the third essence limits how many of the six slots may be used. The request is not even sent.",
-      "src": "alchemistry_logic.c:1541"
+      "src": "ahm_UnlockSlotRecipe:10"
     },
     {
       "from": "empty",
@@ -165,7 +157,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "A recipe is learned that needs no research. It is added to the laboratory's product list at once.",
-      "src": "alchemistry_logic.c:1601"
+      "src": "ahm_AllocateEntitySlot:13"
     },
     {
       "from": "empty",
@@ -179,7 +171,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed.",
-      "src": "alchemistry_logic.c:1600"
+      "src": "ahm_AllocateEntitySlot:12"
     },
     {
       "from": "research",
@@ -190,7 +182,7 @@
         "progress = new_pct"
       ],
       "doc": "Research finished: the recipe reaches full progress.",
-      "src": "alchemistry_logic.c:1705"
+      "src": "ahm_SetMatchingSlotValue:7"
     },
     {
       "from": "research",
@@ -200,7 +192,7 @@
         "progress = new_pct"
       ],
       "doc": "Research advanced. The new fraction replaces the old one.",
-      "src": "alchemistry_logic.c:1705"
+      "src": "ahm_SetMatchingSlotValue:7"
     },
     {
       "from": "complete",
@@ -211,7 +203,7 @@
         "progress = new_pct"
       ],
       "doc": "The handler stores whatever fraction is sent, so progress can also be lowered. No caller that does this was identified.",
-      "src": "alchemistry_logic.c:1705"
+      "src": "ahm_SetMatchingSlotValue:7"
     },
     {
       "from": "complete",
@@ -221,7 +213,7 @@
         "progress = new_pct"
       ],
       "doc": "Full progress is written again. Nothing changes for the player.",
-      "src": "alchemistry_logic.c:1705"
+      "src": "ahm_SetMatchingSlotValue:7"
     },
     {
       "from": "research",
@@ -234,7 +226,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The recipe is dropped while still in research. Its product leaves the laboratory's product list and the slot is free again.",
-      "src": "alchemistry_logic.c:1658"
+      "src": "ahm_SlotClearMatch:23"
     },
     {
       "from": "complete",
@@ -247,7 +239,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "A finished recipe is dropped. Its product leaves the laboratory's product list and the slot is free again.",
-      "src": "alchemistry_logic.c:1658"
+      "src": "ahm_SlotClearMatch:23"
     },
     {
       "from": "research",
@@ -260,7 +252,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The alchemist is dismissed and takes the unfinished recipe along.",
-      "src": "alchemistry_logic.c:1784"
+      "src": "ahm_HandleFireCommand:20"
     },
     {
       "from": "complete",
@@ -273,7 +265,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The alchemist is dismissed and the laboratory loses the finished recipe.",
-      "src": "alchemistry_logic.c:1784"
+      "src": "ahm_HandleFireCommand:20"
     }
   ],
   "notes": [

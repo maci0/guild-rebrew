@@ -39,8 +39,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Info shown | A law line was clicked in the law book. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_RunGesetzbuchInfoDialog.c:19` |
-| 1 | Info shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunGesetzbuchInfoDialog.c:26` |
+| 0 | Not open | open |  | Info shown | A law line was clicked in the law book. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_RunGesetzbuchInfoDialog:5` |
+| 1 | Info shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunGesetzbuchInfoDialog:12` |
 
 ## Events
 

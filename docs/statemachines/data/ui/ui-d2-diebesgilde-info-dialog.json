@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunDiebesgildeInfoDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunDiebesgildeInfoDialog.c",
    "module": "GOLDTL",
    "va": "0x005ada30",
    "status": "RELOC",
@@ -98,7 +97,7 @@
     "d2_AddWindowScrollButtons"
    ],
    "doc": "The guild master opens the list; header text 0x19fb.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:86"
+   "src": "d2_RunDiebesgildeInfoDialog:21"
   },
   {
    "from": "dirty",
@@ -111,8 +110,8 @@
     "d2_CreateRadioGroup",
     "cm_RequestFreeEntity"
    ],
-   "doc": "The rows are rebuilt from the building's linked objects, at most eight. An entry whose target building is missing or has slot 0xffff is skipped, not freed: the cm_RequestFreeEntity branch at line 156 runs only if the target vanishes between the two searches of the same pass, which the first filter already excludes.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:99"
+   "doc": "The rows are rebuilt from the building's linked objects, at most eight. An entry whose target building is missing or has slot 0xffff is skipped, not freed: the cm_RequestFreeEntity branch at d2_RunDiebesgildeInfoDialog:91 runs only if the target vanishes between the two searches of the same pass, which the first filter already excludes.",
+   "src": "d2_RunDiebesgildeInfoDialog:34"
   },
   {
    "from": "listed",
@@ -129,7 +128,7 @@
     "cm_StepCommandQueue"
    ],
    "doc": "The player removes the selected entry. The dialog waits for the server and then rebuilds the list.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:165"
+   "src": "d2_RunDiebesgildeInfoDialog:100"
   },
   {
    "from": "listed",
@@ -141,7 +140,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:96"
+   "src": "d2_RunDiebesgildeInfoDialog:31"
   },
   {
    "from": "dirty",
@@ -152,12 +151,12 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:96"
+   "src": "d2_RunDiebesgildeInfoDialog:31"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The 0xca objects are entries the guild holds on target buildings: each links to a target building (+0x2a) and holds a percent value (+0x37). he_RunEinbruch looks up the entry for the burgled building (GOLDTL native 0x0056a794 to 0x0056a7f7), uses value * 0.01 (at least 0.001) in its success roll and removes the entry afterwards with cm_SendRemoveLinkedObject (0x0056ad02); he_RunAngriff.c:128 to 132 uses (value + 100) / 100 and also removes it (line 240). No client code that creates them was found; they come from the server.",
+  "The 0xca objects are entries the guild holds on target buildings: each links to a target building (+0x2a) and holds a percent value (+0x37). he_RunEinbruch looks up the entry for the burgled building (GOLDTL native 0x0056a794 to 0x0056a7f7), uses value * 0.01 (at least 0.001) in its success roll and removes the entry afterwards with cm_SendRemoveLinkedObject (0x0056ad02); he_RunAngriff:96-100 uses (value + 100) / 100 and also removes it (he_RunAngriff:199). No client code that creates them was found; they come from the server.",
   "GOLD uses other control field offsets through the GUILD_ macros. Loop flags 0x677c7."
  ]
 }

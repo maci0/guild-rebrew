@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2237 1225" width="2237" height="1225" role="img" aria-labelledby="t d" data-machine="ui-d2-personalbuch-dialog" data-body="0 74 2237 1151">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2237 1225" width="2237" height="1225" role="img" aria-labelledby="t d" data-machine="ui-d2-personalbuch-dialog" data-key="2215f7eaacea" data-body="0 74 2237 1151">
 <title id="t">Personalbuch dialog</title><desc id="d">Book dialog Personalbuch (staff book) of a workshop. It shows a manager gauge and up to twelve worker rows on book pages and refreshes them every frame from the building's object slots. The action button in window 2 depends on what was clicked last: hire a manager, fire the manager, or dismiss a worker. A bonus button pays all workers. Right click closes the book.</desc>
 <style>
 .fa-bg{fill:#0a1130}

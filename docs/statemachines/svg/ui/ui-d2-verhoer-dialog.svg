@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1115 952" width="1115" height="952" role="img" aria-labelledby="t d" data-machine="ui-d2-verhoer-dialog" data-body="0 74 1115 878">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1115 952" width="1115" height="952" role="img" aria-labelledby="t d" data-machine="ui-d2-verhoer-dialog" data-key="f95b77ecab92" data-body="0 74 1115 878">
 <title id="t">Verhoer (interrogation) privilege dialog</title><desc id="d">An office holder has another office holder interrogated and gets a hold over him for a day. It sends action 0x45, HE_ERPRESSUNG (blackmail), with a nonzero mode at +0xb4: for 24 hours instead of 96 the target counts as blackmailed and the holder can use the target's privileges. The mode is 1 here. Non player entities decide without UI and return a status code. The player picks a target from office group 4, then confirms in a two button dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 406" width="604" height="406" role="img" aria-labelledby="t d" data-machine="action-dunkle-ecke-evidence" data-body="0 74 604 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 406" width="604" height="406" role="img" aria-labelledby="t d" data-machine="action-dunkle-ecke-evidence" data-key="1f5a783cb9ca" data-body="0 74 604 332">
 <title id="t">Dunkle Ecke evidence and visit counters</title><desc id="d">Two counters of the Dunkle Ecke record: remaining building visits (+0xbc) and gathered evidence (+0xc0). Each completed visit lowers the first and may raise the second; three pieces of evidence end the tour early.</desc>
 <style>
 .fa-bg{fill:#0a1130}

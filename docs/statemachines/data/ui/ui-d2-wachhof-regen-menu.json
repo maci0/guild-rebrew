@@ -9,7 +9,6 @@
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWachhofRegenMenu.c",
       "function": "d2_RunWachhofRegenMenu",
       "module": "GOLDTL",
       "va": "0x005b0010",
@@ -81,21 +80,21 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicked ob_ZIELSCHEIBE, contact_NACHT or contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
-      "src": "d2_RunWachhofRegenMenu.c:35"
+      "src": "d2_RunWachhofRegenMenu:19"
     },
     {
       "from": "in-any",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachhofRegenMenu.c:35"
+      "src": "d2_RunWachhofRegenMenu:19"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWachhofRegenMenu.c:27"
+      "src": "d2_RunWachhofRegenMenu:11"
     }
   ]
 }

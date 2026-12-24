@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688 1028" width="688" height="1028" role="img" aria-labelledby="t d" data-machine="action-markt-supervisor-pass" data-body="0 74 688 954">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688 1028" width="688" height="1028" role="img" aria-labelledby="t d" data-machine="action-markt-supervisor-pass" data-key="8de9378e64e1" data-body="0 74 688 954">
 <title id="t">Markt supervisor: phases of one market pass</title><desc id="d">The work he_RunMarktSupervisor does in one call while action_state is 0. The phases run in a fixed order inside that single call; the scale factor of every change is the number of game minutes since the last pass divided by 60. Kind 0x3b is HE_MARKT_SUPERVISOR (market supervisor) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

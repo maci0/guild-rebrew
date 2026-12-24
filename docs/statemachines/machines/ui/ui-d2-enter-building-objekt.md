@@ -63,9 +63,9 @@ stateDiagram-v2
 | 9 | Resolve target and route | automatic | `same_building && is_plain_type` | 1 Entry pending | Same building, no room shown yet: the dialogs are closed and the building loop picks the new room. | `close_requested = nested` |  | `0x00526a8e` |
 | 10 | Resolve target and route | automatic | `!is_plain_type && !is_warehouse` | 1 Entry pending | A different building with its own room scenes: the room scene is loaded in advance if needed, then control is thrown to the HUD loop. | `thrown_to_hud = 1` | `init_EnsureObjektSceneContext` `init_LoadObjektScene` `main_ExitToFrameHandler` | `0x00526ae1` |
 | 11 | Resolve target and route | automatic |  | 1 Entry pending | A different building without preloading: control is thrown to the HUD loop. | `thrown_to_hud = 1` | `main_ExitToFrameHandler` | `0x00526b2a` |
-| 12 | 1 Entry pending | hud-consumes | `room_found && entry_locked` | 1 Entry pending | A room was requested but the building has mask 1 in byte +0x5a. The HUD loop copies the room id into the building and runs the next frame; the flag stays set until other code clears it. |  |  | `d2_RunWorldHudLoop.c:205` |
-| 13 | 1 Entry pending | hud-consumes | `room_found && (is_plain_type \|\| !is_warehouse)` | 1 Entry pending | The HUD loop enters the interior (plain building type) or runs the visit (other non-warehouse). Neither callee clears the flag after a successful entry; they clear it only when gm_CanEnterGebaeude refuses (d2_EnterGebaeudeInterior.c:82, gm_RunGebaeudeVisit.c:114). Inside, the interior loops call d3_UpdateBuildingInteriorState, which moves to the requested room and clears the flag once the main room 0xfd is the requested one (d3_UpdateBuildingInteriorState.c:54). |  | `d3_SnapCameraToEntity` `d2_EnterGebaeudeInterior` `gm_RunGebaeudeVisit` | `d2_RunWorldHudLoop.c:209` |
-| 14 | 1 Entry pending | hud-consumes |  | 0 No entry pending | A warehouse, or a request without a room, only moves the camera to the building, and the HUD loop clears the flag. |  | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop.c:228` |
+| 12 | 1 Entry pending | hud-consumes | `room_found && entry_locked` | 1 Entry pending | A room was requested but the building has mask 1 in byte +0x5a. The HUD loop copies the room id into the building and runs the next frame; the flag stays set until other code clears it. |  |  | `d2_RunWorldHudLoop:145` |
+| 13 | 1 Entry pending | hud-consumes | `room_found && (is_plain_type \|\| !is_warehouse)` | 1 Entry pending | The HUD loop enters the interior (plain building type) or runs the visit (other non-warehouse). Neither callee clears the flag after a successful entry; they clear it only when gm_CanEnterGebaeude refuses (d2_EnterGebaeudeInterior:25, gm_RunGebaeudeVisit:16). Inside, the interior loops call d3_UpdateBuildingInteriorState, which moves to the requested room and clears the flag once the main room 0xfd is the requested one (d3_UpdateBuildingInteriorState:27). |  | `d3_SnapCameraToEntity` `d2_EnterGebaeudeInterior` `gm_RunGebaeudeVisit` | `d2_RunWorldHudLoop:149` |
+| 14 | 1 Entry pending | hud-consumes |  | 0 No entry pending | A warehouse, or a request without a room, only moves the camera to the building, and the HUD loop clears the flag. |  | `d3_FocusCameraOnEntity` | `d2_RunWorldHudLoop:168` |
 
 ## Events
 
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `room_shown` | input | bool | 0 |  | sv_SelectedBuilding is not 0. |
 | `interior_shown` | input | bool | 0 |  | d2_InteriorBuilding is not 0. |
 | `nested` | input | int | 0 | 0.. | main_FrameLoopDepth - main_BaseFrameLoopDepth, dialogs open above the HUD loop. |
-| `entry_locked` | input | bool | 0 |  | Byte +0x5a of the entered building has mask 1 while a room is requested. The world HUD loop then does nothing with the request (d2_RunWorldHudLoop.c:205). |
+| `entry_locked` | input | bool | 0 |  | Byte +0x5a of the entered building has mask 1 while a room is requested. The world HUD loop then does nothing with the request (d2_RunWorldHudLoop:145). |
 | `close_requested` | output | int | 0 |  | Value written to d2_DialogCloseRequested. |
 | `thrown_to_hud` | output | bool | 0 |  | main_ExitToFrameHandler(d2_RunWorldHudLoop) was called. |
 

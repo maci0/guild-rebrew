@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 324" width="830" height="324" role="img" aria-labelledby="t d" data-machine="ui-d2-social-actions-hud" data-body="0 74 830 250">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 324" width="830" height="324" role="img" aria-labelledby="t d" data-machine="ui-d2-social-actions-hud" data-key="fed7bce89d60" data-body="0 74 830 250">
 <title id="t">Social actions HUD loop</title><desc id="d">Modal click menu for the social actions of a person. Each frame it registers contact_FESTGEBEN, contact_KAMPF and contact_ANSCHWAERZEN and routes a click to the Fest (feast) invitation, the Talente dialog in mode 3 or the Anschwaerzen (denounce) dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

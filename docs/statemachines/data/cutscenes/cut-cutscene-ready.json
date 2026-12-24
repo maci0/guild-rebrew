@@ -8,14 +8,12 @@
   "summary": "The hosting machine checks that all participants of a planned cutscene can attend. Busy participants are struck off or make the event wait, an absent host is replaced, and at the end all machines have to confirm that they are ready.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_CutsceneReady.c",
       "function": "cut_CutsceneReady",
       "module": "GOLDTL",
       "va": "0x004e64e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_CheckMaster.c",
       "function": "cut_CheckMaster",
       "module": "GOLDTL",
       "va": "0x004e63e0",
@@ -147,7 +145,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "cut_CutsceneReady.c:38",
+      "src": "cut_CutsceneReady:9",
       "doc": "The check starts with the guest list."
     },
     {
@@ -157,7 +155,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "cut_CutsceneReady.c:64",
+      "src": "cut_CutsceneReady:35",
       "doc": "An essential player is still in another scene, so this event has to wait."
     },
     {
@@ -167,20 +165,20 @@
       "calls": [
         "cm_RequestRemoveCutsceneParticipant"
       ],
-      "src": "cut_CutsceneReady.c:45",
+      "src": "cut_CutsceneReady:16",
       "doc": "The event can do without this person, who is missing or busy elsewhere."
     },
     {
       "from": "attendees",
       "to": "host",
-      "src": "cut_CutsceneReady.c:69",
+      "src": "cut_CutsceneReady:40",
       "doc": "Everybody on the list is available."
     },
     {
       "from": "strike",
       "to": "host",
       "event": "reply",
-      "src": "cut_CutsceneReady.c:51",
+      "src": "cut_CutsceneReady:22",
       "doc": "The shortened guest list is valid on all machines."
     },
     {
@@ -190,7 +188,7 @@
       "calls": [
         "cm_RequestSetCutsceneMaster"
       ],
-      "src": "cut_CheckMaster.c:37",
+      "src": "cut_CheckMaster:24",
       "doc": "The host is not part of the event any more and somebody else can lead it."
     },
     {
@@ -199,7 +197,7 @@
       "calls": [
         "cm_RequestCutsceneReady"
       ],
-      "src": "cut_CutsceneReady.c:75",
+      "src": "cut_CutsceneReady:46",
       "doc": "The host is fine, or nobody better was found, and the final confirmation goes out."
     },
     {
@@ -209,7 +207,7 @@
       "actions": [
         "result = -1"
       ],
-      "src": "cut_CheckMaster.c:43",
+      "src": "cut_CheckMaster:30",
       "doc": "The new host is known everywhere. The scheduler has to ask again later."
     },
     {
@@ -219,7 +217,7 @@
       "actions": [
         "result = status != 2 ? 1 : 0"
       ],
-      "src": "cut_CutsceneReady.c:80",
+      "src": "cut_CutsceneReady:51",
       "doc": "The session has replied and the scheduler learns whether the event may start."
     }
   ]

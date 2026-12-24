@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 368" width="580" height="368" role="img" aria-labelledby="t d" data-machine="runtime-err-handler-lifecycle" data-body="0 74 580 294">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 368" width="580" height="368" role="img" aria-labelledby="t d" data-machine="runtime-err-handler-lifecycle" data-key="b18aae3def78" data-body="0 74 580 294">
 <title id="t">Log and error handler lifecycle</title><desc id="d">Start and stop of the Error unit. The handler counts as started while the panic callback pointer is nonzero. The output flag word given at start selects log file, message box, debugger and console output for every later report.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | visit | `has_cell` | Frustum result? | A real cell: transform its bounding box and test it against the camera view volume. |  | `d3_TransformBoundsCorners` `d3_TestBoxAgainstFrustum` | `d3_UpdateFrustumCellVisibility.c:41` |
-| 1 | Idle | visit |  | Idle | An empty branch of the tree: nothing to examine. |  |  | `d3_UpdateFrustumCellVisibility.c:37` |
-| 2 | Frustum result? | automatic | `bit6` | Idle | The whole cell lies outside the camera view, so every object linked to it is marked culled for this frame without testing the smaller cells. The tick argument is written to +0xb0 of the model data of every such object. | `stamped++` |  | `d3_UpdateFrustumCellVisibility.c:45` |
-| 3 | Frustum result? | automatic | `low_bits != 0` | Idle | Recurse into the non-null children. |  | `d3_UpdateFrustumCellVisibility` | `d3_UpdateFrustumCellVisibility.c:52` |
-| 4 | Frustum result? | automatic |  | Idle | Result 0: nothing to do for this cell. |  |  | `d3_UpdateFrustumCellVisibility.c:49` |
+| 0 | Idle | visit | `has_cell` | Frustum result? | A real cell: transform its bounding box and test it against the camera view volume. |  | `d3_TransformBoundsCorners` `d3_TestBoxAgainstFrustum` | `d3_UpdateFrustumCellVisibility:12` |
+| 1 | Idle | visit |  | Idle | An empty branch of the tree: nothing to examine. |  |  | `d3_UpdateFrustumCellVisibility:8` |
+| 2 | Frustum result? | automatic | `bit6` | Idle | The whole cell lies outside the camera view, so every object linked to it is marked culled for this frame without testing the smaller cells. The tick argument is written to +0xb0 of the model data of every such object. | `stamped++` |  | `d3_UpdateFrustumCellVisibility:16` |
+| 3 | Frustum result? | automatic | `low_bits != 0` | Idle | Recurse into the non-null children. |  | `d3_UpdateFrustumCellVisibility` | `d3_UpdateFrustumCellVisibility:23` |
+| 4 | Frustum result? | automatic |  | Idle | Result 0: nothing to do for this cell. |  |  | `d3_UpdateFrustumCellVisibility:20` |
 
 ## Events
 

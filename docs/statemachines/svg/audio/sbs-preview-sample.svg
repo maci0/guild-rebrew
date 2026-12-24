@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 914 662" width="914" height="662" role="img" aria-labelledby="t d" data-machine="sbs-preview-sample" data-body="0 74 914 588">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 914 662" width="914" height="662" role="img" aria-labelledby="t d" data-machine="sbs-preview-sample" data-key="09e9a5fc1f2c" data-body="0 74 914 588">
 <title id="t">Sample bank preview sample</title><desc id="d">The sample bank functions play one sample file at a time for preview. sbs_ActivePreviewSample holds a sample handle allocated on first use and kept until sb_ShutdownAudio; sbs_PreviewSampleData holds the loaded file bytes, replaced on every play. A set name plays a random member of the set.</desc>
 <style>
 .fa-bg{fill:#0a1130}

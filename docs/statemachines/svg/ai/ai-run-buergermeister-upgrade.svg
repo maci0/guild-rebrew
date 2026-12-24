@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 401" width="708" height="401" role="img" aria-labelledby="t d" data-machine="ai-run-buergermeister-upgrade" data-body="0 74 708 327">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 401" width="708" height="401" role="img" aria-labelledby="t d" data-machine="ai-run-buergermeister-upgrade" data-key="dc59c57db043" data-body="0 74 708 327">
 <title id="t">Run: Buergermeister upgrades Kerker or Rathaus</title><desc id="d">Executes methods 0x3c (Kerker, dungeon) and 0x31 (Rathaus, town hall) for the holder of office 0x0f (Buergermeister, mayor). Both routines are the same code with a different log tag and return value: an upgrade action for the public building is sent and 30 percent of its type value is taken from the public treasury.</desc>
 <style>
 .fa-bg{fill:#0a1130}

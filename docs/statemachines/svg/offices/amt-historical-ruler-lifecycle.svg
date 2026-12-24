@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 498" width="848" height="498" role="img" aria-labelledby="t d" data-machine="amt-historical-ruler-lifecycle" data-body="0 74 848 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 498" width="848" height="498" role="img" aria-labelledby="t d" data-machine="amt-historical-ruler-lifecycle" data-key="32bf4b2370fd" data-body="0 74 848 424">
 <title id="t">Historical rulers of slots 0x26 and 0x27</title><desc id="d">The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the start year of the next entry is reached a ruler character is created. He is removed and killed when the end year of the current entry is reached. A ruler who dies earlier frees the slot at once.</desc>
 <style>
 .fa-bg{fill:#0a1130}

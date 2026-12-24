@@ -9,42 +9,36 @@
   "stateVar": "d2_DisplayCounters[i].key",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_AddDisplayCounter.c",
       "function": "d2_AddDisplayCounter",
       "module": "GOLDTL",
       "va": "0x00473690",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SubDisplayCounter.c",
       "function": "d2_SubDisplayCounter",
       "module": "GOLDTL",
       "va": "0x00473700",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetDisplayCounter.c",
       "function": "d2_SetDisplayCounter",
       "module": "GOLDTL",
       "va": "0x00473750",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/ResetDisplayCounters.c",
       "function": "ResetDisplayCounters",
       "module": "GOLDTL",
       "va": "0x004737c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c",
       "function": "CountDisplayCounters",
       "module": "GOLDTL",
       "va": "0x004737e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_DrawCursorAndCounters.c",
       "function": "d2_DrawCursorAndCounters",
       "module": "GOLDTL",
       "va": "0x00473800",
@@ -119,7 +113,7 @@
       "actions": [
         "amount = amount + n"
       ],
-      "src": "d2_AddDisplayCounter.c:33",
+      "src": "d2_AddDisplayCounter:24",
       "doc": "The player picks up the first units of a good; a free slot takes the key. The slot's old value (0 after a reset) is added to."
     },
     {
@@ -127,7 +121,7 @@
       "to": "free",
       "event": "add",
       "guard": "n == 0 || !free_slot",
-      "src": "d2_AddDisplayCounter.c:30",
+      "src": "d2_AddDisplayCounter:21",
       "doc": "A zero amount is ignored, and with all 6 slots taken the seventh good is not shown."
     },
     {
@@ -138,7 +132,7 @@
       "actions": [
         "amount = amount + n"
       ],
-      "src": "d2_AddDisplayCounter.c:34",
+      "src": "d2_AddDisplayCounter:25",
       "doc": "More of the same good is picked up. The slot is kept even if the sum reaches 0."
     },
     {
@@ -149,7 +143,7 @@
       "actions": [
         "amount = 0"
       ],
-      "src": "d2_SubDisplayCounter.c:24",
+      "src": "d2_SubDisplayCounter:12",
       "doc": "The player puts back the last units, so the icon disappears from the cursor."
     },
     {
@@ -160,7 +154,7 @@
       "actions": [
         "amount = amount - n"
       ],
-      "src": "d2_SubDisplayCounter.c:23",
+      "src": "d2_SubDisplayCounter:11",
       "doc": "Part of the carried amount is put back."
     },
     {
@@ -171,7 +165,7 @@
       "actions": [
         "amount = n"
       ],
-      "src": "d2_SetDisplayCounter.c:36",
+      "src": "d2_SetDisplayCounter:21",
       "doc": "A dialog sets the carried amount directly."
     },
     {
@@ -182,7 +176,7 @@
       "actions": [
         "amount = n"
       ],
-      "src": "d2_SetDisplayCounter.c:36",
+      "src": "d2_SetDisplayCounter:21",
       "doc": "The carried amount is replaced."
     },
     {
@@ -193,7 +187,7 @@
       "actions": [
         "amount = 0"
       ],
-      "src": "d2_SetDisplayCounter.c:38",
+      "src": "d2_SetDisplayCounter:23",
       "doc": "Setting 0 frees the slot."
     },
     {
@@ -203,7 +197,7 @@
       "actions": [
         "amount = 0"
       ],
-      "src": "ResetDisplayCounters.c:11",
+      "src": "ResetDisplayCounters:5",
       "doc": "All carried goods are dropped from the cursor."
     }
   ],
@@ -212,6 +206,6 @@
     "d2_DrawCursorAndCounters draws up to 6 held slots in rows of 3 beside the cursor, skipping it all while d2_SuppressOverlay is set.",
     "Which callers own which keys (goods ids, worker ids) is not modelled here; see the dialog machines that test CountDisplayCounters, such as ui-d2-equipment-dialog.",
     "ResetDisplayCounters: GOLD 0x00476c60, GOLDDE 0x00476c70, GOLDTL 0x004737c0 and GOLDDETL 0x004664c0.",
-    "d2_InitOverlayState.c:92 also clears all slots at overlay start."
+    "d2_InitOverlayState:30 also clears all slots at overlay start."
   ]
 }

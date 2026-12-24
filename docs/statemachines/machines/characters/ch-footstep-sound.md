@@ -43,14 +43,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | new-pass |  | same state | A new character update pass starts, so the limit of three footstep voices per pass is reset. The latch byte +0x100 is not touched. | `voices = 0`<br>`sample = 0` |  | `ch_Update.c:46` |
-| 1 | Waiting for a footfall frame | walk-step | `gated \|\| frame == last` | Waiting for a footfall frame | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound.c:31` |
-| 2 | Footfall frame latched | walk-step | `gated \|\| frame == last` | Footfall frame latched | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound.c:44` |
-| 3 | Footfall frame latched | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The latch keeps the old frame. | `sample = 0` |  | `ch_PlayFootstepSound.c:47` |
-| 4 | Waiting for a footfall frame | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The walk animation is between footfalls, so no sound plays. | `sample = 0` |  | `ch_PlayFootstepSound.c:47` |
-| 5 | any state | walk-step | `audible && voices < 3 && !has_floor` | Footfall frame latched | A foot touches down where no floor surface is known, so the default step sample plays. | `sample = 1`<br>`voices++`<br>`last = frame` | `sb_PrepareVoice` `d3snd_PlayObjectSound` | `ch_PlayFootstepSound.c:73` |
-| 6 | any state | walk-step | `audible && voices < 3` | Footfall frame latched | A foot touches down and the sample is chosen by the floor surface under the character. | `sample = (surface == 6 \|\| surface == 11 \|\| surface == 8) ? 3 : surface == 3 ? 4 : surface == 4 ? 5 : surface == 10 ? 6 : 2`<br>`voices++`<br>`last = frame` | `sb_PrepareVoice` `d3snd_PlayObjectSound` | `ch_PlayFootstepSound.c:50` |
-| 7 | any state | walk-step |  | Footfall frame latched | Inaudible or the voice limit is reached. The frame is latched without a sound. | `sample = 0`<br>`last = frame` |  | `ch_PlayFootstepSound.c:80` |
+| 0 | any state | new-pass |  | same state | A new character update pass starts, so the limit of three footstep voices per pass is reset. The latch byte +0x100 is not touched. | `voices = 0`<br>`sample = 0` |  | `ch_Update:14` |
+| 1 | Waiting for a footfall frame | walk-step | `gated \|\| frame == last` | Waiting for a footfall frame | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound:9` |
+| 2 | Footfall frame latched | walk-step | `gated \|\| frame == last` | Footfall frame latched | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound:22` |
+| 3 | Footfall frame latched | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The latch keeps the old frame. | `sample = 0` |  | `ch_PlayFootstepSound:25` |
+| 4 | Waiting for a footfall frame | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The walk animation is between footfalls, so no sound plays. | `sample = 0` |  | `ch_PlayFootstepSound:25` |
+| 5 | any state | walk-step | `audible && voices < 3 && !has_floor` | Footfall frame latched | A foot touches down where no floor surface is known, so the default step sample plays. | `sample = 1`<br>`voices++`<br>`last = frame` | `sb_PrepareVoice` `d3snd_PlayObjectSound` | `ch_PlayFootstepSound:51` |
+| 6 | any state | walk-step | `audible && voices < 3` | Footfall frame latched | A foot touches down and the sample is chosen by the floor surface under the character. | `sample = (surface == 6 \|\| surface == 11 \|\| surface == 8) ? 3 : surface == 3 ? 4 : surface == 4 ? 5 : surface == 10 ? 6 : 2`<br>`voices++`<br>`last = frame` | `sb_PrepareVoice` `d3snd_PlayObjectSound` | `ch_PlayFootstepSound:28` |
+| 7 | any state | walk-step |  | Footfall frame latched | Inaudible or the voice limit is reached. The frame is latched without a sound. | `sample = 0`<br>`last = frame` |  | `ch_PlayFootstepSound:58` |
 
 ## Events
 
@@ -81,6 +81,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The voice counter only grows when sb_PrepareVoice returned a voice (ch_PlayFootstepSound.c:75).
+- The voice counter only grows when sb_PrepareVoice returned a voice (ch_PlayFootstepSound:53).
 - The sound plays at volume 0x28 with range 500.0.
 - ch_WalkOnPath58 contains an inlined copy of this logic (0x0040ae09 onward).

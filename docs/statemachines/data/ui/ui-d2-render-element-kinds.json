@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RenderAllElements",
-      "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",
       "module": "GOLDTL",
       "va": "0x0046a110",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "d2_RenderFormToTextures",
-      "file": "src/Develop/Units/d2.v1/d2_RenderFormToTextures.c",
       "module": "GOLDTL",
       "va": "0x00471490",
       "status": "RELOC",

@@ -41,9 +41,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-any | `(uiFlags & 0x200) != 0` | In d2_RunWorkerTrainingDialog | The player clicked ob_ZIELSCHEIBE, contact_NACHT or contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view. | `opened = 1` | `d2_RunWorkerTrainingDialog` | `d2_RunWachhofRegenMenu.c:35` |
-| 1 | In d2_RunWorkerTrainingDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachhofRegenMenu.c:35` |
-| 2 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWachhofRegenMenu.c:27` |
+| 0 | Frame loop: hotspots registered | click-any | `(uiFlags & 0x200) != 0` | In d2_RunWorkerTrainingDialog | The player clicked ob_ZIELSCHEIBE, contact_NACHT or contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view. | `opened = 1` | `d2_RunWorkerTrainingDialog` | `d2_RunWachhofRegenMenu:19` |
+| 1 | In d2_RunWorkerTrainingDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachhofRegenMenu:19` |
+| 2 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWachhofRegenMenu:11` |
 
 ## Events
 

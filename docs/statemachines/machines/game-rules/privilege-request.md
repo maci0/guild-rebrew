@@ -59,18 +59,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | request |  | Read mode | A new query or use request arrives for this privilege. | `tooltip = 0`<br>`executed = 0` |  | `gm_HandleAbbittePrivilege.c:13` |
-| 1 | Read mode | automatic | `mode == 3 \|\| mode == 1` | Own office path | Query or use in the person's own right. The local player gets the menu tooltip text before any check. | `tooltip = is_local` |  | `gm_HandleAbbittePrivilege.c:14` |
-| 2 | Read mode | automatic | `mode == 4 \|\| mode == 2` | Proxy path | Query or use through the office of the blackmailed person. |  |  | `gm_HandleAbbittePrivilege.c:29` |
-| 3 | Read mode | automatic |  | 1 Not available | An unknown mode is answered as not available. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:45` |
-| 4 | Own office path | automatic | `!eligible` | 1 Not available | The person does not hold the office this privilege belongs to. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:18` |
-| 5 | Own office path | automatic | `used` | 9 Blocked by blackmail | The person holds the office but is being blackmailed (mask 0x200), so the privilege is reported as blocked (9). | `ret = 9` |  | `gm_HandleAbbittePrivilege.c:21` |
-| 6 | Own office path | automatic | `mode == 3` | 2 Available | The person uses the privilege: its action runs now (here Abbitte, "Beg forgiveness") and the handler returns 2. The action's own result (gm_HandleAbbitte returns 1, 0 on cancel or 0x60 on a rejected AI request) is discarded, so 2 is returned even when nothing was done. | `executed = 1`<br>`ret = 2` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:24` |
-| 7 | Own office path | automatic |  | 2 Available | Query only: the privilege is available and the menu can offer it. | `ret = 2` |  | `gm_HandleAbbittePrivilege.c:27` |
-| 8 | Proxy path | automatic | `!proxy_flag \|\| !proxy_present` | 1 Not available | The person is blackmailing nobody, or no victim was passed along. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:30` |
-| 9 | Proxy path | automatic | `!proxy_eligible` | 1 Not available | The blackmailed person does not hold the required office. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:33` |
-| 10 | Proxy path | automatic | `mode == 4` | 10 Available by proxy | The person uses the privilege of its victim: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded. | `executed = 1`<br>`ret = 10` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:36` |
-| 11 | Proxy path | automatic |  | 10 Available by proxy | Query only: the menu can offer the privilege as one available through the blackmailed person, with its tooltip. | `tooltip = is_local`<br>`ret = 10` |  | `gm_HandleAbbittePrivilege.c:40` |
+| 0 | any state | request |  | Read mode | A new query or use request arrives for this privilege. | `tooltip = 0`<br>`executed = 0` |  | `gm_HandleAbbittePrivilege:5` |
+| 1 | Read mode | automatic | `mode == 3 \|\| mode == 1` | Own office path | Query or use in the person's own right. The local player gets the menu tooltip text before any check. | `tooltip = is_local` |  | `gm_HandleAbbittePrivilege:6` |
+| 2 | Read mode | automatic | `mode == 4 \|\| mode == 2` | Proxy path | Query or use through the office of the blackmailed person. |  |  | `gm_HandleAbbittePrivilege:21` |
+| 3 | Read mode | automatic |  | 1 Not available | An unknown mode is answered as not available. | `ret = 1` |  | `gm_HandleAbbittePrivilege:37` |
+| 4 | Own office path | automatic | `!eligible` | 1 Not available | The person does not hold the office this privilege belongs to. | `ret = 1` |  | `gm_HandleAbbittePrivilege:10` |
+| 5 | Own office path | automatic | `used` | 9 Blocked by blackmail | The person holds the office but is being blackmailed (mask 0x200), so the privilege is reported as blocked (9). | `ret = 9` |  | `gm_HandleAbbittePrivilege:13` |
+| 6 | Own office path | automatic | `mode == 3` | 2 Available | The person uses the privilege: its action runs now (here Abbitte, "Beg forgiveness") and the handler returns 2. The action's own result (gm_HandleAbbitte returns 1, 0 on cancel or 0x60 on a rejected AI request) is discarded, so 2 is returned even when nothing was done. | `executed = 1`<br>`ret = 2` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege:16` |
+| 7 | Own office path | automatic |  | 2 Available | Query only: the privilege is available and the menu can offer it. | `ret = 2` |  | `gm_HandleAbbittePrivilege:19` |
+| 8 | Proxy path | automatic | `!proxy_flag \|\| !proxy_present` | 1 Not available | The person is blackmailing nobody, or no victim was passed along. | `ret = 1` |  | `gm_HandleAbbittePrivilege:22` |
+| 9 | Proxy path | automatic | `!proxy_eligible` | 1 Not available | The blackmailed person does not hold the required office. | `ret = 1` |  | `gm_HandleAbbittePrivilege:25` |
+| 10 | Proxy path | automatic | `mode == 4` | 10 Available by proxy | The person uses the privilege of its victim: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded. | `executed = 1`<br>`ret = 10` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege:28` |
+| 11 | Proxy path | automatic |  | 10 Available by proxy | Query only: the menu can offer the privilege as one available through the blackmailed person, with its tooltip. | `tooltip = is_local`<br>`ret = 10` |  | `gm_HandleAbbittePrivilege:32` |
 
 ## Events
 
@@ -129,7 +129,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Line references use gm_HandleAbbittePrivilege.c (table slot 43, office 0x18 Grand Inquisitor, tooltip 0x1de9 "Beg forgiveness", action gm_HandleAbbitte). The handlers below share this flow with other tests, texts and actions.
+- Line references use gm_HandleAbbittePrivilege (table slot 43, office 0x18 Grand Inquisitor, tooltip 0x1de9 "Beg forgiveness", action gm_HandleAbbitte). The handlers below share this flow with other tests, texts and actions.
 - Slot 28 gm_HandleBecircenPrivilege: office 0x16 Privy Councillor, 0x19 Court Councillor or 0x12 Deacon, tooltip 0x1dad "Bewitch", action gm_HandleBecircen.
 - Slot 29 gm_HandleGegenspionagePrivilege: office 0x13 Prefect, 0x14 Inquisitor, 0x18 Grand Inquisitor or 0x1a Archbishop, tooltip 0x1db6 "Counter-espionage", action gm_HandleGegenspionage.
 - Slot 39 gm_HandleDrainTargetApPrivilege: office 0x17 Colonel, 0x13 Prefect, 0x14 Inquisitor or 0x0d Judge, tooltip 0x1dd6 "Interrogate someone" (key _PA_UNIQUE_VERHOER), action gm_HandleDrainTargetAP.

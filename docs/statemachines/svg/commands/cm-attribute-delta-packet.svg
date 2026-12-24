@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 669 598" width="669" height="598" role="img" aria-labelledby="t d" data-machine="cm-attribute-delta-packet" data-body="0 74 669 524">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 669 598" width="669" height="598" role="img" aria-labelledby="t d" data-machine="cm-attribute-delta-packet" data-key="c94771fa993f" data-body="0 74 669 524">
 <title id="t">Attribute packet builder</title><desc id="d">Builds the payload of a CHANGE_ATTRIBUTE (0x16) or SET_ATTRIBUTE (0x17) command in a global buffer. Begin clears it, each append adds one field descriptor while the payload stays under 0x77 bytes, and a send call copies it into a packet.</desc>
 <style>
 .fa-bg{fill:#0a1130}

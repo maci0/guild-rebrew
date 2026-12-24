@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 1296" width="648" height="1296" role="img" aria-labelledby="t d" data-machine="ch-character-flags" data-body="0 74 648 1222">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 1296" width="648" height="1296" role="img" aria-labelledby="t d" data-machine="ch-character-flags" data-key="8116200f6a9c" data-body="0 74 648 1222">
 <title id="t">Character flag word (+0x8c)</title><desc id="d">The 16 bit word at +0x8c of a character holds independent state bits. Each bit gates part of ch_Update, the action handlers or the renderer. This machine lists every bit and the places in this slice that set or clear it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

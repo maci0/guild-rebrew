@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing attached | sync | `has_char && gear != 0` | Gear model attached | The person equipped gear, so its model is attached to the body. | `swapped = 0` | `ch_SetBodyAttachment` | `ch_UpdateHeldObjectAttachment.c:33` |
-| 1 | Nothing attached | sync |  | Nothing attached | The person has no model or no gear, so nothing is attached. |  |  | `ch_UpdateHeldObjectAttachment.c:36` |
-| 2 | Gear model attached | sync | `has_char && gear != 0 && same` | Gear model attached | The equipped gear is already the one shown. | `swapped = 0` |  | `ch_UpdateHeldObjectAttachment.c:28` |
-| 3 | Gear model attached | sync | `has_char && gear != 0` | Gear model attached | The person equipped different gear, so the shown model is replaced. | `swapped = 1` | `ch_SetBodyAttachment` | `ch_UpdateHeldObjectAttachment.c:31` |
-| 4 | Gear model attached | sync | `has_char && gear == 0` | Nothing attached | The person no longer has gear equipped, so the shown model is removed. | `swapped = 0` | `ch_SetBodyAttachment` | `ch_UpdateHeldObjectAttachment.c:37` |
-| 5 | Gear model attached | sync |  | Gear model attached | The person has no model, so the attachment is left alone. |  |  | `ch_UpdateHeldObjectAttachment.c:22` |
+| 0 | Nothing attached | sync | `has_char && gear != 0` | Gear model attached | The person equipped gear, so its model is attached to the body. | `swapped = 0` | `ch_SetBodyAttachment` | `ch_UpdateHeldObjectAttachment:23` |
+| 1 | Nothing attached | sync |  | Nothing attached | The person has no model or no gear, so nothing is attached. |  |  | `ch_UpdateHeldObjectAttachment:26` |
+| 2 | Gear model attached | sync | `has_char && gear != 0 && same` | Gear model attached | The equipped gear is already the one shown. | `swapped = 0` |  | `ch_UpdateHeldObjectAttachment:18` |
+| 3 | Gear model attached | sync | `has_char && gear != 0` | Gear model attached | The person equipped different gear, so the shown model is replaced. | `swapped = 1` | `ch_SetBodyAttachment` | `ch_UpdateHeldObjectAttachment:21` |
+| 4 | Gear model attached | sync | `has_char && gear == 0` | Nothing attached | The person no longer has gear equipped, so the shown model is removed. | `swapped = 0` | `ch_SetBodyAttachment` | `ch_UpdateHeldObjectAttachment:27` |
+| 5 | Gear model attached | sync |  | Gear model attached | The person has no model, so the attachment is left alone. |  |  | `ch_UpdateHeldObjectAttachment:12` |
 
 ## Events
 
@@ -71,4 +71,4 @@ stateDiagram-v2
 ## Notes
 
 - The object name comes from lpObjektePROT, record size 0x41, name at +1. _strupr converts that table entry to upper case in place.
-- When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment.c:35), so the transitions to attached then end in the empty state; that failure is not modelled.
+- When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment:25), so the transitions to attached then end in the empty state; that failure is not modelled.

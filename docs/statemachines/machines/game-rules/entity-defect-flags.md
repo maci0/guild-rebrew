@@ -49,19 +49,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | All four defects | afflict |  | All four defects | The person already has all four defects. Nothing is added. | `ret = 0` |  | `spiel.c:8920` |
-| 1 | No defect | afflict | `!kind_ok \|\| level == 0` | No defect | The defect table has no record for the chosen kind or the level roll came up 0. The person is spared. | `ret = 0` |  | `spiel.c:8928` |
-| 2 | Some defects | afflict | `!kind_ok \|\| level == 0` | Some defects | The level roll came up 0 or no record exists. The person is spared this time. | `ret = 0` |  | `spiel.c:8932` |
-| 3 | No defect | afflict |  | Some defects | A first defect is set to the rolled level and the person loses level times the record's factor in health. ret stands for the chosen mode 2 to 5. | `defects = 1`<br>`ret = 2` | `gm_RandomMod` `gm_GetKindRecord` `cm_RequestChangeAttribute` `gm_ApplyEntityHealthDelta` | `spiel.c:8951` |
-| 4 | Some defects | afflict | `defects < 3` | Some defects | A further defect of a kind the person does not have yet is added, again with a health loss. | `defects++`<br>`ret = 2` | `gm_RandomMod` `gm_GetKindRecord` `cm_RequestChangeAttribute` `gm_ApplyEntityHealthDelta` | `spiel.c:8951` |
-| 5 | Some defects | afflict |  | All four defects | The fourth and last kind of defect is added. | `defects = 4`<br>`ret = 2` | `gm_RandomMod` `gm_GetKindRecord` `cm_RequestChangeAttribute` `gm_ApplyEntityHealthDelta` | `spiel.c:8951` |
-| 6 | All four defects | cure |  | Some defects | One defect is cured completely; three remain. | `defects = 3` |  | `spiel.c:9187` |
-| 7 | Some defects | cure | `defects == 1` | No defect | The last defect is cured. The person is unimpaired again. | `defects = 0` |  | `spiel.c:9187` |
-| 8 | Some defects | cure |  | Some defects | One of several defects is cured completely. | `defects--` |  | `spiel.c:9187` |
-| 9 | Some defects | age | `defects - faded <= 0` | No defect | Every remaining defect was at level 1 and fades with age. | `defects = 0` |  | `gm_AgeAndUpdateEntity.c:93` |
-| 10 | Some defects | age |  | Some defects | Each defect loses half its level; those at level 1 disappear. | `defects -= faded` |  | `gm_AgeAndUpdateEntity.c:93` |
-| 11 | All four defects | age | `faded >= 4` | No defect | All four defects were at level 1 and fade with age. | `defects = 0` |  | `gm_AgeAndUpdateEntity.c:93` |
-| 12 | All four defects | age | `faded > 0` | Some defects | Each defect loses half its level; those at level 1 disappear. | `defects -= faded` |  | `gm_AgeAndUpdateEntity.c:93` |
+| 0 | All four defects | afflict |  | All four defects | The person already has all four defects. Nothing is added. | `ret = 0` |  | `gm_ApplyRandomEntityDefect:43` |
+| 1 | No defect | afflict | `!kind_ok \|\| level == 0` | No defect | The defect table has no record for the chosen kind or the level roll came up 0. The person is spared. | `ret = 0` |  | `gm_ApplyRandomEntityDefect:51` |
+| 2 | Some defects | afflict | `!kind_ok \|\| level == 0` | Some defects | The level roll came up 0 or no record exists. The person is spared this time. | `ret = 0` |  | `gm_ApplyRandomEntityDefect:55` |
+| 3 | No defect | afflict |  | Some defects | A first defect is set to the rolled level and the person loses level times the record's factor in health. ret stands for the chosen mode 2 to 5. | `defects = 1`<br>`ret = 2` | `gm_RandomMod` `gm_GetKindRecord` `cm_RequestChangeAttribute` `gm_ApplyEntityHealthDelta` | `gm_ApplyRandomEntityDefect:74` |
+| 4 | Some defects | afflict | `defects < 3` | Some defects | A further defect of a kind the person does not have yet is added, again with a health loss. | `defects++`<br>`ret = 2` | `gm_RandomMod` `gm_GetKindRecord` `cm_RequestChangeAttribute` `gm_ApplyEntityHealthDelta` | `gm_ApplyRandomEntityDefect:74` |
+| 5 | Some defects | afflict |  | All four defects | The fourth and last kind of defect is added. | `defects = 4`<br>`ret = 2` | `gm_RandomMod` `gm_GetKindRecord` `cm_RequestChangeAttribute` `gm_ApplyEntityHealthDelta` | `gm_ApplyRandomEntityDefect:74` |
+| 6 | All four defects | cure |  | Some defects | One defect is cured completely; three remain. | `defects = 3` |  | `gm_ConsumeRandomEntitySlotBit:41` |
+| 7 | Some defects | cure | `defects == 1` | No defect | The last defect is cured. The person is unimpaired again. | `defects = 0` |  | `gm_ConsumeRandomEntitySlotBit:41` |
+| 8 | Some defects | cure |  | Some defects | One of several defects is cured completely. | `defects--` |  | `gm_ConsumeRandomEntitySlotBit:41` |
+| 9 | Some defects | age | `defects - faded <= 0` | No defect | Every remaining defect was at level 1 and fades with age. | `defects = 0` |  | `gm_AgeAndUpdateEntity:62` |
+| 10 | Some defects | age |  | Some defects | Each defect loses half its level; those at level 1 disappear. | `defects -= faded` |  | `gm_AgeAndUpdateEntity:62` |
+| 11 | All four defects | age | `faded >= 4` | No defect | All four defects were at level 1 and fade with age. | `defects = 0` |  | `gm_AgeAndUpdateEntity:62` |
+| 12 | All four defects | age | `faded > 0` | Some defects | Each defect loses half its level; those at level 1 disappear. | `defects -= faded` |  | `gm_AgeAndUpdateEntity:62` |
 
 ## Events
 
@@ -92,7 +92,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The kind is chosen with gm_RandomMod(4) and then the next free one in the order 2, 3, 4, 5 with wrap around (lines 58 to 69).
-- Names: the person info dialog shows one text per nonzero field of +0x2c (d2_ShowSpielerInfoDialog.c:267-325, GoldTL RELOC), read from the game's text data (keys _GESUNDHEIT_KRANKHEITEN_*): bits 0..3 0x161e Plague, 4..7 0x161f Dysentery, 8..11 0x1620 Pneumonia, 12..13 0x1621 Cough, 14..16 0x1622 Hair Loss, 17..19 0x1623 Fear of the Dark, 20..22 0x1624 Forgetfulness, 23..24 0x1625 Laughing Fits, 25..28 0x1626 Bone Fracture. The modes index gm_SeasonKindRecords (kind, health factor, maximum level; client_tables.c:1761). gm_GetEntitySkill subtracts per level 1/30 for bits 4..7, 8..11 and 25..28, 1/6 for bits 12..13 and 0.0555 for bits 17..19 and 20..22, each from particular skills (lines 69 to 89); Hair Loss (bits 14..16) costs no skill. Bits 20..22 belong to the second group of four fields at +0x2c (bits 17 to 28), which gm_ApplyRandomAffliction fills.
-- Healing: gm_ConsumeRandomEntitySlotBit (GoldTL 0x00508a20, RELOC) clears one random nonzero field of these four and returns its mode (spiel.c:9187-9206); gm_CureRandomAffliction (GoldTL 0x00508890) does the same over all eight fields for the Medicus dialog (d2_ShowMedicusDialog.c:58, 81); gm_ObjCureFirstAffliction (object 0x17e, offer_tables.c:60) clears the high bits of the first nonzero field; gm_AgeAndUpdateEntity halves every field (gm_AgeAndUpdateEntity.c:93-175). The trigger of gm_AgeAndUpdateEntity was not traced here, so the age event is modelled without its period.
+- The kind is chosen with gm_RandomMod(4) and then the next free one in the order 2, 3, 4, 5 with wrap around (gm_ApplyRandomEntityDefect:34-45).
+- Names: the person info dialog shows one text per nonzero field of +0x2c (d2_ShowSpielerInfoDialog:196-254, GoldTL RELOC), read from the game's text data (keys _GESUNDHEIT_KRANKHEITEN_*): bits 0..3 0x161e Plague, 4..7 0x161f Dysentery, 8..11 0x1620 Pneumonia, 12..13 0x1621 Cough, 14..16 0x1622 Hair Loss, 17..19 0x1623 Fear of the Dark, 20..22 0x1624 Forgetfulness, 23..24 0x1625 Laughing Fits, 25..28 0x1626 Bone Fracture. The modes index gm_SeasonKindRecords (kind, health factor, maximum level; gm_SeasonKindRecords:1). gm_GetEntitySkill subtracts per level 1/30 for bits 4..7, 8..11 and 25..28, 1/6 for bits 12..13 and 0.0555 for bits 17..19 and 20..22, each from particular skills (gm_GetEntitySkill:34-54); Hair Loss (bits 14..16) costs no skill. Bits 20..22 belong to the second group of four fields at +0x2c (bits 17 to 28), which gm_ApplyRandomAffliction fills.
+- Healing: gm_ConsumeRandomEntitySlotBit (GoldTL 0x00508a20, RELOC) clears one random nonzero field of these four and returns its mode (gm_ConsumeRandomEntitySlotBit:41-60); gm_CureRandomAffliction (GoldTL 0x00508890) does the same over all eight fields for the Medicus dialog (d2_ShowMedicusDialog:26,49); gm_ObjCureFirstAffliction (object 0x17e, gm_SpecialObjectOffers:34) clears the high bits of the first nonzero field; gm_AgeAndUpdateEntity halves every field (gm_AgeAndUpdateEntity:62-144). The trigger of gm_AgeAndUpdateEntity was not traced here, so the age event is modelled without its period.
 - gm_ApplyRandomEntityDefect: GOLD 0x005054f0, GOLDDE 0x005054f0, GOLDTL 0x00508540 and GOLDDETL 0x004f36c0.

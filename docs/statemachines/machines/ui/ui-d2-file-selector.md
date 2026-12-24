@@ -41,22 +41,22 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
 | Open, pick mode |  | normal | The player sees a list of files and picks one with a single click. Every caller uses this mode to pick a city INI file for a new game. |  |
-| Open, name field and OK |  | normal | The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (d2_AddStatusTextButton.c:667 and 683, d2_AddStatusTextButton.c:279 and 295) pass mode 1 to pick a city INI file. |  |
+| Open, name field and OK |  | normal | The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (main_Menue:203,219, GOLD.main_Menue:204,220) pass mode 1 to pick a city INI file. |  |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter | `pick_mode` | Open, pick mode | The caller asked for pick mode. The list of files with the requested extension is shown without a name field. |  | `d2_LoadForm` `vfs_ListFilesByExtension` | `d2_OpenFileSelector.c:227` |
-| 1 | Not running | enter |  | Open, name field and OK | The caller asked for name entry. The file list is shown together with an edit field and an OK button. |  | `d2_LoadForm` `vfs_ListFilesByExtension` `d2_GetWindowListItem` | `d2_OpenFileSelector.c:228` |
-| 2 | Open, pick mode | click-file |  | Open, pick mode | The player clicks a file in pick mode. That file's path is returned to the caller and the dialog closes. | `result = 1`<br>`close_requested = 1` | `sprintf` | `d2_OpenFileSelector.c:253` |
-| 3 | Open, name field and OK | click-file |  | Open, name field and OK | The player clicks a file in name mode. Its name is copied into the edit field so it can be reused or edited. | `field_set = 1` | `d2_SetElementValue` | `d2_OpenFileSelector.c:259` |
-| 4 | Open, name field and OK | ok |  | Open, name field and OK | The player presses OK. The text in the name field becomes the returned path and the dialog closes. | `result = 1`<br>`close_requested = 1` | `d2_GetControlValue` `sprintf` | `d2_OpenFileSelector.c:265` |
-| 5 | Open, pick mode | right-click |  | Open, pick mode | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector.c:247` |
-| 6 | Open, name field and OK | right-click |  | Open, name field and OK | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector.c:247` |
-| 7 | Open, pick mode | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenFileSelector.c:246` |
-| 8 | Open, name field and OK | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenFileSelector.c:246` |
+| 0 | Not running | enter | `pick_mode` | Open, pick mode | The caller asked for pick mode. The list of files with the requested extension is shown without a name field. |  | `d2_LoadForm` `vfs_ListFilesByExtension` | `d2_OpenFileSelector:29` |
+| 1 | Not running | enter |  | Open, name field and OK | The caller asked for name entry. The file list is shown together with an edit field and an OK button. |  | `d2_LoadForm` `vfs_ListFilesByExtension` `d2_GetWindowListItem` | `d2_OpenFileSelector:30` |
+| 2 | Open, pick mode | click-file |  | Open, pick mode | The player clicks a file in pick mode. That file's path is returned to the caller and the dialog closes. | `result = 1`<br>`close_requested = 1` | `sprintf` | `d2_OpenFileSelector:55` |
+| 3 | Open, name field and OK | click-file |  | Open, name field and OK | The player clicks a file in name mode. Its name is copied into the edit field so it can be reused or edited. | `field_set = 1` | `d2_SetElementValue` | `d2_OpenFileSelector:61` |
+| 4 | Open, name field and OK | ok |  | Open, name field and OK | The player presses OK. The text in the name field becomes the returned path and the dialog closes. | `result = 1`<br>`close_requested = 1` | `d2_GetControlValue` `sprintf` | `d2_OpenFileSelector:67` |
+| 5 | Open, pick mode | right-click |  | Open, pick mode | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector:49` |
+| 6 | Open, name field and OK | right-click |  | Open, name field and OK | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenFileSelector:49` |
+| 7 | Open, pick mode | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenFileSelector:48` |
+| 8 | Open, name field and OK | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenFileSelector:48` |
 
 ## Events
 
@@ -85,4 +85,4 @@ stateDiagram-v2
 ## Notes
 
 - The loop tests main_RunFrameLoop before the body, so inputs are read one frame after they occur.
-- GOLD (0x005d3600, lines 48-124) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm.
+- GOLD (0x005d3600, GOLD.d2_OpenFileSelector) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm.
