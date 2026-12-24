@@ -210,6 +210,6 @@
   ],
   "notes": [
     "The jump target object is looked up with gm_QueryEntities(list, 1, 0, 0xdd), falling back to gm_FindBuildingPrimarySlot. When it is found the message box gets -1 as the second jump id; when it is null the native code at 0x560c80 still reads its +2 field (comment at he_RunGetier.c:137).",
-    "GOLD has no he_RunGetier entry in functions.tsv; GOLDDETL 0x00546b90 and GOLDTL 0x005609c0 are RELOC."
+    "he_RunGetier: GOLD 0x005587a0, GOLDDE 0x00558550, GOLDTL 0x005609c0 and GOLDDETL 0x00546b90."
   ]
 }

@@ -247,6 +247,6 @@
   "notes": [
     "Nothing in this function writes -2; the cancel event stands for an outside writer.",
     "State -1 is not handled: the action would stay allocated and idle.",
-    "GOLDDETL 0x00561050, same size (308 bytes). No GOLD entry in the function table."
+    "Addresses: GOLD 0x00572ce0, GOLDDE 0x00572a50, GOLDTL 0x0057b1f0 and GOLDDETL 0x00561050."
   ]
 }

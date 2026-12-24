@@ -150,6 +150,6 @@
   "notes": [
     "Create handler registered for action kind 0x6f; the per-step handler is he_RunAction0x6f, which owns the states after this decision.",
     "The owner record (f_ac) is used at line 39 without a null check.",
-    "Not present in the GOLD edition function table; GOLDDETL 0x0053cdd0 is the German twin."
+    "Addresses: GOLD 0x0054e9c0, GOLDDE 0x0054e770, GOLDTL 0x00556a20 and GOLDDETL 0x0053cdd0."
   ]
 }

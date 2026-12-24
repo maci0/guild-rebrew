@@ -160,6 +160,6 @@
   ],
   "notes": [
     "action_state is only tested against -1 and -2; the handler never advances it.",
-    "The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0057dba0 as RELOC."
+    "Addresses: GOLD 0x00575660, GOLDDE 0x005753a0, GOLDTL 0x0057dba0 and GOLDDETL 0x005639d0."
   ]
 }

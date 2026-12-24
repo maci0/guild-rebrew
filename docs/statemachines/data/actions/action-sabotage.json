@@ -767,6 +767,6 @@
     "Only state 4 compares +0x52 with the game time. The other waits rely on the scheduler honoring +0x52, which is outside this function.",
     "States 3 (to 4), 5 and 6 do not test the saboteur's arrival before acting; state 4 uses the time at +0x52 left by state 2.",
     "The handler of the kind 0x4f event record (building damage) is outside this slice part.",
-    "he_ScheduleSabotage carries only a GOLDDETL ADDRESS annotation in its file; functions.tsv lists GOLD 0x005590c0, GOLDTL 0x005612e0 and GOLDDETL 0x005474b0, all RELOC. he_RunSabotage has no GOLD entry."
+    "he_ScheduleSabotage: GOLD 0x005590c0, GOLDDE 0x00558e70, GOLDTL 0x005612e0 and GOLDDETL 0x005474b0. he_RunSabotage: GOLD 0x00559160, GOLDDE 0x00558f10, GOLDTL 0x00561380 and GOLDDETL 0x00547550."
   ]
 }

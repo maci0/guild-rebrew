@@ -105,7 +105,7 @@
     }
   ],
   "notes": [
-    "GOLDTL 0x005505b0 and GOLDDETL 0x00536a10 are RELOC. There is no GOLD row in functions.tsv.",
+    "Addresses: GOLD 0x00548600, GOLDDE 0x005483f0, GOLDTL 0x005505b0 and GOLDDETL 0x00536a10.",
     "A state of -1 is not special here: it runs the event like state 0.",
     "he_InitEvent053 sets +0xb0 = -1, copies the 14-byte time at +0x44 to +0x52, adds gm_RandomMod(4) + 2 to the short at +0x56 and writes action_state = 0 (he_InitEvent053.c:12).",
     "cm_RequestTransferCurrencyNoKill takes the receiver first. The call passes (slot entity id, -1, town, amount), so the dynasties receive the money and nobody is charged."
