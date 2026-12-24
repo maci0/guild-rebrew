@@ -660,6 +660,7 @@ void d2_SetValueGaugeStepLabels(int index, int count, ...);
 void d2_SetElementScale(int id, int scale);
 void d2_SetElementWidth(int index, int width);
 void d2_SetEventLeisteVisibility(int visible);
+void d2_EqualizeWindowButtonWidths(int win);
 void d2_SetFieldEntryText(int index, int text_index);
 void d2_SetFormVisibilityIfAllowed(int k, int flag);
 void d2_SetGroupVisibility(int k, int flag);

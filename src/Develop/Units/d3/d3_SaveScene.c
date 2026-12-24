@@ -22,7 +22,6 @@ void vfs_WriteVec3(void*, VECTOR3*);
 void vfs_WriteByte(void*, char);
 void d3_WriteEventTable(void*, int);
 extern VECTOR3 d3_SceneLightingVec;
-char* d3_GetNextSceneNode(char*);
 #ifdef REBREW_GOLD
 extern float d3_SceneFogDistance;
 extern int d3_SceneBackgroundColor;

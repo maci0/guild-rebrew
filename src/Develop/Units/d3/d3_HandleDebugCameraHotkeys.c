@@ -5,7 +5,6 @@
 /* clang-format on */
 void d3_ClearAuxSlotState(void);
 void d3_SetFogEnabled(char on);
-char* d3_GetNextSceneNode(char* node);
 void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(void));
 void d3_InvalidateSceneRenderCache(unsigned char a);
 extern unsigned char d3_RenderQualityFlags[8];

@@ -29,7 +29,6 @@ char* d3_SelectObjectLod(char* object);
 unsigned char d3_CalcObjectFrustumMask(char* object, char* mesh, char* camera);
 char d3_UpdateObjectLighting(char* object);
 void d3_UpdateObjectShadowMaps(char* object);
-void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix);
 void d3_ProjectObjectVertices(char* object);
 void d3_PrepareObjectMaterialClipPlane(char* object, char* context);
 
