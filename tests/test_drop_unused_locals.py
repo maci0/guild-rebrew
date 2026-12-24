@@ -113,6 +113,35 @@ def test_parse_test_json_rows() -> None:
     assert tool.parse_test_json("not json") is None
 
 
+def _rejected(result: object) -> str:
+    failed = {"error": "target command exited with code 2", "result": result}
+    return json.dumps({"targets": {"A.exe": failed}})
+
+
+def test_parse_test_json_reads_a_rejected_target() -> None:
+    row = {"symbol": "_f", "va": "0x1", "status": "COMPILE_ERROR", "message": "C2065"}
+    expected = {"A.exe:0x1:_f": ("COMPILE_ERROR", "None", "None")}
+    assert tool.parse_test_json(_rejected(row)) == expected
+    assert tool.parse_test_json(_rejected({"results": [row]})) == expected
+    assert tool.parse_test_json(_rejected({"error": "x"})) is None
+    assert tool.parse_test_json(_rejected(None)) is None
+
+
+def test_process_file_skips_a_source_that_does_not_compile(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = "int f(void)\n{\n\tint x;\n\treturn 0;\n}\n"
+    (tmp_path / "a.c").write_text(source)
+    (tmp_path / tool.METADATA).write_text("")
+    rows = {"A.exe:0x1:_f": ("COMPILE_ERROR", "None", "None")}
+    monkeypatch.setattr(tool, "_rows", lambda *_a: rows)
+    report = tool.Report()
+    cand = tool.Candidate("a.c", 3, "x")
+    tool.process_file(tmp_path, "a.c", [cand], report, 1.0)
+    assert (tmp_path / "a.c").read_text() == source
+    assert report.skipped == [(cand, "source does not compile")]
+
+
 def test_process_file_keeps_only_byte_neutral_removals(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

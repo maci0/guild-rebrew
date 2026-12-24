@@ -194,6 +194,21 @@ class Gate(unittest.TestCase):
         assert r["verdict"] == "REJECTED"  # noqa: S101
         assert r["falls"] == ["Europa1400Gold.exe:0x004a4fb0"]  # noqa: S101
 
+    def test_rejects_an_edition_that_does_not_compile(self) -> None:
+        """A rejected edition reports rows under "result"; one broken before is no pass."""
+        gold = "Europa1400Gold.exe"
+        row = {"va": "0x4a4fb0", "status": "COMPILE_ERROR", "message": "C2065"}
+        broken = {"error": "target command exited with code 2", "result": {"results": [row]}}
+        after = tests_doc(**{TL: "RELOC"})
+        after["targets"][gold] = broken
+        before = tests_doc(**{TL: "NEAR_MATCHING", gold: "RELOC"})
+        still_broken = tests_doc(**{TL: "NEAR_MATCHING"})
+        still_broken["targets"][gold] = broken
+        for base in (before, still_broken):
+            r = self.run_gate([base, after])
+            assert r["verdict"] == "REJECTED", r  # noqa: S101
+            assert r["falls"] == [f"{gold}:0x004a4fb0"]  # noqa: S101
+
     def test_incomplete_is_blocked(self) -> None:
         """An unknown status or missing JSON blocks the gate."""
         r = self.run_gate([tests_doc(**{TL: "NEAR_MATCHING"}), tests_doc(**{TL: "NOT_RUN"})])

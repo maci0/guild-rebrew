@@ -7,6 +7,7 @@ hardcoded /usr/bin/clang path; the text assertions still run.
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import sys
@@ -26,6 +27,9 @@ requires_clang = pytest.mark.skipif(
     reason="type_records CLI requires clang on PATH or at /usr/bin/clang",
 )
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/type_records.py"
+sys.path.insert(0, str(SCRIPT.parent))
+
+import type_records  # noqa: E402
 
 
 def _run_tool(args: list[str]) -> subprocess.CompletedProcess[str]:
@@ -992,3 +996,18 @@ def test_unknown_record_and_malformed_seed_locals_rejected(tmp_path: Path) -> No
     assert "invalid records config" in res2.stderr
     assert "Traceback" not in res2.stderr + res2.stdout
     assert src.read_text(encoding="utf-8") == "int f(void) { return 0; }\n"
+
+
+def test_gate_never_keeps_a_source_that_does_not_compile() -> None:
+    row = {"symbol": "_f", "va": "0x1", "status": "COMPILE_ERROR", "message": "C2065"}
+    for result in (row, {"results": [row]}):
+        failed = {"error": "target command exited with code 2", "result": result}
+        rows = type_records.parse_rebrew_test_targets(json.dumps({"targets": {"A.exe": failed}}))
+        assert rows is not None
+        assert [(r.va, r.status) for r in rows["A.exe"]] == [(1, "COMPILE_ERROR")]
+        assert not type_records.verdicts_identical(rows, rows)
+
+    failed = {"error": "target command exited with code 2", "result": {"error": "x"}}
+    rows = type_records.parse_rebrew_test_targets(json.dumps({"targets": {"A.exe": failed}}))
+    assert rows is not None
+    assert rows["A.exe"][0].status == failed["error"]  # the text the retry looks for

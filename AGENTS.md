@@ -157,7 +157,8 @@ for reviewed selected native inventory boundaries, separately from source SIZE.
 
 **Selected byte classifications**, strongest first: `EXACT` (byte-perfect in
 the object or raw link), `RELOC` (match after masking relocations),
-`NEAR_MATCHING` (close), and `STUB` (incomplete).
+`NEAR_MATCHING` (equal length, bytes differ), `SIZE_MISMATCH` (another length),
+and `STUB` (placeholder body).
 
 `PROVEN` records semantic equivalence and ranks below `RELOC`. Exclude it from
 byte-match totals and labels. Proof requires complete modeled return paths for
@@ -405,8 +406,9 @@ state machine atlas records such differences as `findings`.
 Check each checkpoint with
 `uv run --frozen rebrew metadata checkpoint --base REV --exceptions docs/checkpoint-exceptions.txt`.
 The base defaults to `HEAD`. The gate checks stored verdicts, lost bindings,
-and target-sized STUBs across all six targets. Linked EXACT requires current
-image and compile evidence. Record exceptions as `MODULE 0xVA reason`.
+and stored STUBs whose body measures higher across all six targets. Linked
+EXACT requires current image and compile evidence. Record exceptions as
+`MODULE 0xVA reason`.
 Use `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
 
 ## Brevity
