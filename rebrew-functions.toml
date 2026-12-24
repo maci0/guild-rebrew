@@ -1378428,27 +1378428,27 @@ source_hash = "143344b0f2de44110ff453f825ed8a42531986db1b92fc2ab8080fddbbb5dd39"
 evidence = "The German GildeGold.exe body at 0x005a8a20 equals Gold 0x005a8b70 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a8a86. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/script/script.c".evt_AllocVariable.GOLDTL]
-source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
+source_hash = "d14f36cea2d24589d0c7b0dea014f20139b5f782d3481dab996bf4da884324c8"
 evidence = "The native GOLDTL body contains the breakpoint instruction int 3 (0xcc) at 0x427779, inside the function. No C statement of MSVC 6 emits it."
 
 [source.definitions."src/Develop/Units/script/script.c".evt_AllocVariable.GOLD]
-source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
+source_hash = "d14f36cea2d24589d0c7b0dea014f20139b5f782d3481dab996bf4da884324c8"
 evidence = "Native Gold 0x00428eb0 carries a single int3 (0xCC) at 0x00428ee9 in the invalid-kind branch; C has no construct that emits it The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change."
 
 [source.definitions."src/Develop/Units/script/script.c".evt_AllocVariable.GOLDDE]
-source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
+source_hash = "d14f36cea2d24589d0c7b0dea014f20139b5f782d3481dab996bf4da884324c8"
 evidence = "The German GildeGold.exe body at 0x00428eb0 equals Gold 0x00428eb0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
 
 [source.definitions."src/Develop/Units/script/script.c".evt_AllocVariable.GOLDDETL]
-source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
+source_hash = "d14f36cea2d24589d0c7b0dea014f20139b5f782d3481dab996bf4da884324c8"
 evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (0xcc) at 0x4221d9, inside the function. No C statement of MSVC 6 emits it."
 
 [source.definitions."src/Develop/Units/script/script.c".evt_AllocateLocalVariable.GOLD]
-source_hash = "595134d5f1a45f098768bb9b62a66a9c0094176098c94c7b3ea7d714a7a2b7a0"
+source_hash = "d0373afc446e769345f2c4173a845177d06f273d275a827990886a52fdc52211"
 evidence = "Gold 0x004276a0 compares RELOC 277/277 with this body, so the native invalid-mode branch carries the single int 3 (0xCC) breakpoint byte; C has no construct that emits it"
 
 [source.definitions."src/Develop/Units/script/script.c".evt_AllocateLocalVariable.GOLDDE]
-source_hash = "595134d5f1a45f098768bb9b62a66a9c0094176098c94c7b3ea7d714a7a2b7a0"
+source_hash = "d0373afc446e769345f2c4173a845177d06f273d275a827990886a52fdc52211"
 evidence = "The German GildeGold.exe body at 0x004276a0 equals Gold 0x004276a0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_sozial.c".ai_RegisterSocialMethods.GOLD]
