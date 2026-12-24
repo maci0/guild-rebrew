@@ -478,12 +478,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						if (slot_expired && !removed) {
 							ANIM_FRAME* frames;
 
-							/* The second test is inferred: it leaves no instruction, but native's
-							 * registers need it. */
-							frames = 0;
-							if (slot_expired) {
-								frames = FRAMES(slot->anim);
-							}
+							/* The null test is inferred: anim is set here, so it leaves no
+							 * instruction, but native's registers need a test. */
+							frames = anim != 0 ? FRAMES(slot->anim) : 0;
 							morph_frame = (char*) &frames[slot->frame];
 						}
 #endif
