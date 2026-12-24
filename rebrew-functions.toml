@@ -179787,18 +179787,18 @@ similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
 
 ["GOLD.0x004bdaa0".verification]
-source_hash = "62818198b36b3a864a939cd844311ea2c2508a185d98bdd9c8349b6dca0d3227"
+source_hash = "e5aa7bef2c1f0158368e26d29908145fcbea532304c170cfcc036551796f9024"
 reference_hash = "6977f75d8f1aec9a6c2cc740f3e77d6190e605c044e03bbecd8555587d3b0125"
 reference_size = "19"
 headers_hash = "cb3d0af02a60b6ff3ebd230c7b9f4b3df2b2092b84e71e41708f32ad99ab87bd"
-compiler_hash = "5c0ed04e0a3a4fcb22da7359bee188f69b945c4305b6b04409b7d9b24e4800a4"
+compiler_hash = "7b6257cf58b9764aadad30ee1f2d400834c59203be8bb36d88dfec8ce55f4526"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4bdaa0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "647e2647b55a9273e97239ad4b437eebf4b72248aa3a3a89b296a74ecedbb998"
+input_hash = "61edd2ad5042b847b305903939967c53a2e0eda984e59f6888aa9bc4f4fda042"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
@@ -179806,7 +179806,7 @@ hunks = 0
 similarity = 100.0
 status = "EXACT"
 writer = "test"
-measured_at = "2026-12-24T10:18:41+00:00"
+measured_at = "2026-12-24T11:29:59+00:00"
 
 [["GOLD.0x004bdaa0".binding_history]]
 action = "retire"
@@ -180924,18 +180924,18 @@ similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ResetElementTriple.c"
 
 ["GOLD.0x004be930".verification]
-source_hash = "62818198b36b3a864a939cd844311ea2c2508a185d98bdd9c8349b6dca0d3227"
+source_hash = "e5aa7bef2c1f0158368e26d29908145fcbea532304c170cfcc036551796f9024"
 reference_hash = "345ff559fdc3e0dfad8d2a2f61d7051f0ea9b108e10ee192743b7991b05bc141"
 reference_size = "16"
 headers_hash = "cb3d0af02a60b6ff3ebd230c7b9f4b3df2b2092b84e71e41708f32ad99ab87bd"
-compiler_hash = "5c0ed04e0a3a4fcb22da7359bee188f69b945c4305b6b04409b7d9b24e4800a4"
+compiler_hash = "7b6257cf58b9764aadad30ee1f2d400834c59203be8bb36d88dfec8ce55f4526"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4be930"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "66c07b248c0256b7017cb408a62c547e3aba92e6eae2c7d88ad5084206c001cd"
+input_hash = "190134faa2916ad2474b16a89dd52d4940a79f61af12c049177787b44d1c1ff5"
 aligned_pairs = 6
 target_instructions = 6
 candidate_instructions = 6
@@ -180943,7 +180943,7 @@ hunks = 0
 similarity = 100.0
 status = "EXACT"
 writer = "test"
-measured_at = "2026-12-24T10:18:41+00:00"
+measured_at = "2026-12-24T11:30:09+00:00"
 
 [["GOLD.0x004be930".binding_history]]
 action = "retire"
@@ -181019,30 +181019,30 @@ file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 name = "d2_EditRoutePointDialog"
 symbol = "_d2_EditRoutePointDialog"
 kind = "FUNCTION"
-similarity = 99.821746
+similarity = 97.14795
 moved_from = "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c"
 
 ["GOLD.0x004be940".verification]
-source_hash = "62818198b36b3a864a939cd844311ea2c2508a185d98bdd9c8349b6dca0d3227"
+source_hash = "e5aa7bef2c1f0158368e26d29908145fcbea532304c170cfcc036551796f9024"
 reference_hash = "d3a19e7c54f3317c4b85f6405379e297b3e544f36cbc9bab3a096400e06f874f"
 reference_size = "1854"
 headers_hash = "cb3d0af02a60b6ff3ebd230c7b9f4b3df2b2092b84e71e41708f32ad99ab87bd"
-compiler_hash = "5c0ed04e0a3a4fcb22da7359bee188f69b945c4305b6b04409b7d9b24e4800a4"
+compiler_hash = "7b6257cf58b9764aadad30ee1f2d400834c59203be8bb36d88dfec8ce55f4526"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4be940"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "d2ae2a5792a54fc03832eea98c4fad063f042aa5a3c807dd018982b63aafdcd8"
-aligned_pairs = 560
+input_hash = "08fbbbe09ce97a2bc79175b161fd5c4cc67471c09a828f1d75ee9486ca064125"
+aligned_pairs = 545
 target_instructions = 561
 candidate_instructions = 561
-hunks = 2
-similarity = 99.821746
+hunks = 14
+similarity = 97.14795
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-24T10:18:41+00:00"
+measured_at = "2026-12-24T11:30:19+00:00"
 
 [["GOLD.0x004be940".binding_history]]
 action = "retire"
@@ -181634,18 +181634,18 @@ file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 similarity = 100.0
 
 ["GOLD.0x004bf5b0".verification]
-source_hash = "62818198b36b3a864a939cd844311ea2c2508a185d98bdd9c8349b6dca0d3227"
+source_hash = "e5aa7bef2c1f0158368e26d29908145fcbea532304c170cfcc036551796f9024"
 reference_hash = "4ddaef18d27831a2dccf328621ac3426c6926d80e12ac26bb2b1d73f292f2588"
 reference_size = "1158"
 headers_hash = "cb3d0af02a60b6ff3ebd230c7b9f4b3df2b2092b84e71e41708f32ad99ab87bd"
-compiler_hash = "5c0ed04e0a3a4fcb22da7359bee188f69b945c4305b6b04409b7d9b24e4800a4"
+compiler_hash = "7b6257cf58b9764aadad30ee1f2d400834c59203be8bb36d88dfec8ce55f4526"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4bf5b0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "05365a04c20fc835b5d5ef7efc07fa9717b2fb83ff79972fce88ffb8a957e3a5"
+input_hash = "211dc03673a5d0844d4ac3c4f7dba4ccde44c42aef002e6e68cfc21b278e35dc"
 aligned_pairs = 348
 target_instructions = 348
 candidate_instructions = 348
@@ -181653,7 +181653,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-24T10:18:41+00:00"
+measured_at = "2026-12-24T11:30:30+00:00"
 
 [["GOLD.0x004bf5b0".binding_history]]
 action = "retire"
@@ -836076,18 +836076,18 @@ similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
 
 ["GOLDTL.0x004be340".verification]
-source_hash = "62818198b36b3a864a939cd844311ea2c2508a185d98bdd9c8349b6dca0d3227"
+source_hash = "e5aa7bef2c1f0158368e26d29908145fcbea532304c170cfcc036551796f9024"
 reference_hash = "6977f75d8f1aec9a6c2cc740f3e77d6190e605c044e03bbecd8555587d3b0125"
 reference_size = "19"
 headers_hash = "cb3d0af02a60b6ff3ebd230c7b9f4b3df2b2092b84e71e41708f32ad99ab87bd"
-compiler_hash = "5e660cb70d8a979c818bb9cd7c93db5b83ed29a9a05597ea91bee4a270fb62c9"
+compiler_hash = "0549fc06a3d2c71212e530cda6bc04ff1135a9074bf9a2fb264973a4a33ebf3d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4be340"
 context_hash = ""
 defines = "(none)"
-input_hash = "2cd9c50c9cfcbf06775dab9894ef52555f944975a3439b2c2a4f9b2cd0c53274"
+input_hash = "cfb05547c48b478fb1f5ad52f2cf9dca7fb302dc961c468071b5dc78f65a3d82"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
@@ -836095,7 +836095,7 @@ hunks = 0
 similarity = 100.0
 status = "EXACT"
 writer = "test"
-measured_at = "2026-12-24T10:18:37+00:00"
+measured_at = "2026-12-24T11:29:18+00:00"
 
 ["GOLDTL.0x004be360"]
 size = 30
@@ -836488,18 +836488,18 @@ similarity = 100.0
 moved_from = "src/Develop/Units/d2.v1/d2_ResetElementTriple.c"
 
 ["GOLDTL.0x004bf1a0".verification]
-source_hash = "62818198b36b3a864a939cd844311ea2c2508a185d98bdd9c8349b6dca0d3227"
+source_hash = "e5aa7bef2c1f0158368e26d29908145fcbea532304c170cfcc036551796f9024"
 reference_hash = "345ff559fdc3e0dfad8d2a2f61d7051f0ea9b108e10ee192743b7991b05bc141"
 reference_size = "16"
 headers_hash = "cb3d0af02a60b6ff3ebd230c7b9f4b3df2b2092b84e71e41708f32ad99ab87bd"
-compiler_hash = "5e660cb70d8a979c818bb9cd7c93db5b83ed29a9a05597ea91bee4a270fb62c9"
+compiler_hash = "0549fc06a3d2c71212e530cda6bc04ff1135a9074bf9a2fb264973a4a33ebf3d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4bf1a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "ec1e7a161935a16e238bffb2b8cc0aff11dc1f75d4134e8847767421555633e5"
+input_hash = "b90c5b587f5e6614b8ca24a930301f795ee2f199e00c4442f690540527d4eea0"
 aligned_pairs = 6
 target_instructions = 6
 candidate_instructions = 6
@@ -836507,41 +836507,42 @@ hunks = 0
 similarity = 100.0
 status = "EXACT"
 writer = "test"
-measured_at = "2026-12-24T10:18:37+00:00"
+measured_at = "2026-12-24T11:29:28+00:00"
 
 ["GOLDTL.0x004bf1b0"]
 size = 1840
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:18:37+00:00"
+status = "NEAR_MATCHING"
+updated_by = "blocker"
+updated_at = "2026-12-24T11:30:51+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 symbol = "_d2_EditRoutePointDialog"
 name = "d2_EditRoutePointDialog"
 kind = "FUNCTION"
-similarity = 100.0
+similarity = 96.947935
 moved_from = "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c"
+blocker = "NEAR 1268/1840. Merge tried 2026-12-21 (xf-merge): with d2_ResetElementTriple (0x4bf1a0) defined just above this function, the edx loop counter matches but the object shrinks to 1839 bytes (SIZE_MISMATCH, 420 aligned) on GoldTL, Gold (1853/1854) and GoldDETL. Native puts -1 in edx for icons[] while eax still holds the gm_GetStorageSlotCapacity result, then eax for labels[]; the merged build uses eax for both. Orders tried: value before icons[0] (432, 1839 bytes), icons[0..2] before the call (478, 1842), all six stores before the call (472, 1842). The merge stays blocked until the icons/labels stores are solved in the merged TU."
 
 ["GOLDTL.0x004bf1b0".verification]
-source_hash = "62818198b36b3a864a939cd844311ea2c2508a185d98bdd9c8349b6dca0d3227"
+source_hash = "e5aa7bef2c1f0158368e26d29908145fcbea532304c170cfcc036551796f9024"
 reference_hash = "5206216d8c044707c3c08e27b5753f6900593644ba7acc5c26199721c3f34000"
 reference_size = "1840"
 headers_hash = "cb3d0af02a60b6ff3ebd230c7b9f4b3df2b2092b84e71e41708f32ad99ab87bd"
-compiler_hash = "5e660cb70d8a979c818bb9cd7c93db5b83ed29a9a05597ea91bee4a270fb62c9"
+compiler_hash = "0549fc06a3d2c71212e530cda6bc04ff1135a9074bf9a2fb264973a4a33ebf3d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4bf1b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "fa10fdefc57db491a2328b835bc2abaa111ff01e3536cb43c36a4116d8ee9dfc"
-aligned_pairs = 557
+input_hash = "0bbd25910d86b0461f986537d751ade9d1d7d742e5553a96ab6912b9093632a4"
+aligned_pairs = 540
 target_instructions = 557
 candidate_instructions = 557
-hunks = 0
-similarity = 100.0
-status = "RELOC"
+hunks = 16
+similarity = 96.947935
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-24T10:18:37+00:00"
+measured_at = "2026-12-24T11:29:39+00:00"
 
 [["GOLDTL.0x004bf1b0".status_history]]
 old_status = "STUB"
@@ -836571,6 +836572,12 @@ updated_by = "test"
 old_status = "NEAR_MATCHING"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:18:37.025937+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004bf1b0".status_history]]
+old_status = "RELOC"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-24T11:29:39.062803+00:00"
 updated_by = "test"
 ["GOLDTL.0x004bf8e0"]
 size = 734
@@ -836788,18 +836795,18 @@ kind = "FUNCTION"
 similarity = 100.0
 
 ["GOLDTL.0x004bfe00".verification]
-source_hash = "62818198b36b3a864a939cd844311ea2c2508a185d98bdd9c8349b6dca0d3227"
+source_hash = "e5aa7bef2c1f0158368e26d29908145fcbea532304c170cfcc036551796f9024"
 reference_hash = "66935ea093559f66979e3888f0ad0d3515e2f4001a260c249e0efdf99fe4a02d"
 reference_size = "1088"
 headers_hash = "cb3d0af02a60b6ff3ebd230c7b9f4b3df2b2092b84e71e41708f32ad99ab87bd"
-compiler_hash = "5e660cb70d8a979c818bb9cd7c93db5b83ed29a9a05597ea91bee4a270fb62c9"
+compiler_hash = "0549fc06a3d2c71212e530cda6bc04ff1135a9074bf9a2fb264973a4a33ebf3d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4bfe00"
 context_hash = ""
 defines = "(none)"
-input_hash = "f8b70108c26a340651b516d10abcd2109f3b87b625ad2fbd95c22884e4b5fa5f"
+input_hash = "18d73235ab16c6e63858fa8bb651e9c59b39d6ba3b1980d6319334a7a23c0094"
 aligned_pairs = 324
 target_instructions = 324
 candidate_instructions = 324
@@ -836807,7 +836814,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-24T10:18:37+00:00"
+measured_at = "2026-12-24T11:29:49+00:00"
 
 [["GOLDTL.0x004bfe00".status_history]]
 old_status = "STUB"
