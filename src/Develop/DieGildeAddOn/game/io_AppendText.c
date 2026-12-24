@@ -182,7 +182,13 @@ int io_AppendText(char* format_selector, ...)
 					break;
 				}
 				text_index++;
-				value = NEXT_ARG(int);
+				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+				if (digit != -1) {
+					value = NEXT_ARG(int);
+				}
+				else {
+					value = NEXT_ARG(int);
+				}
 				if (value > 0x4800) {
 					source = (char*) value;
 				}
@@ -312,7 +318,13 @@ int io_AppendText(char* format_selector, ...)
 				text_index++;
 				break;
 			case 'w':
-				value = NEXT_ARG(int);
+				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+				if (digit != -1) {
+					value = NEXT_ARG(int);
+				}
+				else {
+					value = NEXT_ARG(int);
+				}
 				strcpy(
 					work,
 					io_SelectDelimitedString(
@@ -385,60 +397,59 @@ int io_AppendText(char* format_selector, ...)
 				}
 				ENTRY_CHILD = -1;
 				/* NOLINTBEGIN(bugprone-branch-clone): identical branches reproduce the native code */
-				if (text[text_index + 1] == 'a') {
-					if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
-						CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
-						ENTRY_CHILD = -1;
-						ENTRY_CHILD_COUNT++;
-						text_index += 2;
+				/* Gold keeps one copy of the 'a' and 'n' arms, the first (0x516516); the early exits select it. */
+				do {
+					if (text[text_index + 1] == 'a') {
+						if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
+							CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
+							ENTRY_CHILD = -1;
+							ENTRY_CHILD_COUNT++;
+							text_index += 2;
+						}
+						else {
+							ENTRY_CHILD = -1;
+							ENTRY_CHILD_COUNT++;
+							text_index += 2;
+						}
+					}
+					else if (text[text_index + 1] == 'n') {
+						if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
+							CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
+							ENTRY_CHILD = -1;
+							ENTRY_CHILD_COUNT++;
+							text_index += 2;
+						}
+						else {
+							ENTRY_CHILD = -1;
+							ENTRY_CHILD_COUNT++;
+							text_index += 2;
+						}
+#if defined(REBREW_GOLD)
+						break;
+#endif
+					}
+					else if (text[text_index + 1] == 't') {
+						if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
+							CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
+							ENTRY_CHILD = IO_SMALL_FONT_ICON;
+							ENTRY_CHILD_COUNT++;
+							text_index += 2;
+						}
+						else {
+							ENTRY_CHILD = 5;
+							ENTRY_CHILD_COUNT++;
+							text_index += 2;
+						}
 					}
 					else {
-						ENTRY_CHILD = -1;
+						ENTRY_CHILD = NEXT_ARG(int);
 						ENTRY_CHILD_COUNT++;
 						text_index += 2;
+#if defined(REBREW_GOLD)
+						break;
+#endif
 					}
-				}
-				else if (text[text_index + 1] == 'n') {
-					if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
-						CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
-						ENTRY_CHILD = -1;
-						ENTRY_CHILD_COUNT++;
-						text_index += 2;
-					}
-					else {
-						ENTRY_CHILD = -1;
-						ENTRY_CHILD_COUNT++;
-						text_index += 2;
-					}
-				}
-				else if (text[text_index + 1] == 't') {
-					if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
-						CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
-						ENTRY_CHILD = IO_SMALL_FONT_ICON;
-						ENTRY_CHILD_COUNT++;
-						text_index += 2;
-					}
-					else {
-						ENTRY_CHILD = 5;
-						ENTRY_CHILD_COUNT++;
-						text_index += 2;
-					}
-				}
-				else if (text[text_index + 1] == 'i') {
-					ENTRY_CHILD = NEXT_ARG(int);
-					ENTRY_CHILD_COUNT++;
-					text_index += 2;
-				}
-				else if (text[text_index + 1] == 'c') {
-					ENTRY_CHILD = NEXT_ARG(int);
-					ENTRY_CHILD_COUNT++;
-					text_index += 2;
-				}
-				else {
-					ENTRY_CHILD = NEXT_ARG(int);
-					ENTRY_CHILD_COUNT++;
-					text_index += 2;
-				}
+				} while (0);
 				/* NOLINTEND(bugprone-branch-clone) */
 				redraw = 1;
 				break;
