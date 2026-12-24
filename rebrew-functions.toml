@@ -30139,13 +30139,13 @@ measured_at = "2026-12-12T00:56:27+00:00"
 size = 451
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:02+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateRain.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateRain"
 symbol = "_d3_CreateRain"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateRain.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateRain.c"
 
 ["GOLD.0x00413b30".verification]
 source_hash = "c8831df21ab027dbfadd485a687024c58f853e8a3814dd86f7f65794b1b2712a"
@@ -30245,13 +30245,13 @@ updated_by = "test"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:20+00:00"
-file = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_DestroyRain"
 symbol = "_d3_DestroyRain"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_DestroyRain.c"
+moved_from = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
 
 ["GOLD.0x00413d00".verification]
 source_hash = "94157e1f5c4892e249a38be6601af5de3e385428855267bb46d0335c9161215d"
@@ -30316,13 +30316,13 @@ kind = "FUNCTION"
 size = 509
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:37+00:00"
-file = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SetRainEffectOptions"
 symbol = "_d3_SetRainEffectOptions"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_SetRainEffectOptions.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
 
 ["GOLD.0x00413d30".verification]
 source_hash = "a5084b6d7f305b6ec9b232b5fff5998421ce83072f84cc129e8026c2f88a05ac"
@@ -30415,13 +30415,14 @@ kind = "FUNCTION"
 ["GOLD.0x00413f30"]
 size = 1627
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T20:56:14+00:00"
-file = "src/Develop/Units/d3/d3_UpdateRain.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateRain"
 symbol = "_d3_UpdateRain"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateRain.c"
 
 ["GOLD.0x00413f30".verification]
 source_hash = "b5a16713d5ac5c46cbbdf9f9d450ee55bfc53567232157b2ffc5672c8b5fb0a8"
@@ -30533,13 +30534,13 @@ updated_by = "test"
 size = 854
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:58+00:00"
-file = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_RenderRainLines"
 symbol = "_d3_RenderRainLines"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RenderRainLines.c"
+moved_from = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
 
 ["GOLD.0x00414590".verification]
 source_hash = "552d5d15dfbbf1ec34553939e85f99ebc54d3bbe9fde1fffbfb4508c102474ed"
@@ -30639,13 +30640,13 @@ updated_by = "test"
 size = 607
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:10+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateSnowEffect"
 symbol = "_d3_CreateSnowEffect"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateSnowEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
 
 ["GOLD.0x004148f0".verification]
 source_hash = "3860866258ed3b8547ad78173cb75ebf2e32d6892e4ac3d2cb45ca89a8945ae8"
@@ -30815,13 +30816,13 @@ updated_by = "test"
 size = 261
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_DestroySnowEffect"
 symbol = "_d3_DestroySnowEffect"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3_tools/d3_ReleaseSceneTexturesAndFree.c"
+moved_from = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
 
 ["GOLD.0x00414b50".verification]
 source_hash = "ff14871d0e1f89e0268c8661a99986751526c7f1d2b0177c7a227355b1ea802a"
@@ -30915,13 +30916,13 @@ kind = "FUNCTION"
 size = 572
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:27+00:00"
-file = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SetSnowEffectOptions"
 symbol = "_d3_SetSnowEffectOptions"
 kind = "FUNCTION"
 similarity = 95.321637
-moved_from = "src/Develop/Units/d3/d3_SetSnowEffectOptions.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
 
 ["GOLD.0x00414c60".verification]
 source_hash = "11376c2667b8e6a30afe33de2858e351573d3992b2948b92085bba95eb8e436c"
@@ -31015,13 +31016,13 @@ kind = "FUNCTION"
 size = 1244
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:33+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateSnowFlakes"
 symbol = "_d3_UpdateSnowFlakes"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateSnowFlakes.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
 
 ["GOLD.0x00414ea0".verification]
 source_hash = "e06e7bb294aa5e89b8004556d30dc7d27e8134a6140ce2a3d19b2baf8287135f"
@@ -31133,13 +31134,13 @@ updated_by = "test"
 size = 793
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:39+00:00"
-file = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_RenderSnowLines"
 symbol = "_d3_RenderSnowLines"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RenderSnowLines.c"
+moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
 
 ["GOLD.0x00415380".verification]
 source_hash = "7790016c6e298d5ae3f31f3ca3c7f5bac1215259bd4087c09eeb14c1b9cec4b8"
@@ -31238,13 +31239,14 @@ updated_by = "test"
 ["GOLD.0x004156a0"]
 size = 1065
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T20:56:29+00:00"
-file = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateParticleSystem"
 symbol = "_d3_UpdateParticleSystem"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
 
 ["GOLD.0x004156a0".verification]
 source_hash = "4950eeffc1da6035e14868e3182bcac2b43463ba82aaead26c4d1269e466e94d"
@@ -31355,13 +31357,14 @@ updated_by = "test"
 ["GOLD.0x00415ad0"]
 size = 222
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T01:53:15+00:00"
-file = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateObjectParticleEffect"
 symbol = "_d3_CreateObjectParticleEffect"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
 
 ["GOLD.0x00415ad0".verification]
 source_hash = "8b94b6851cc527e2ecc301af4718ce290695fc0408e808874c7fc2b90a677239"
@@ -31455,13 +31458,13 @@ kind = "FUNCTION"
 size = 723
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:13+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateBloodSprayParticles"
 kind = "FUNCTION"
 symbol = "_d3_UpdateBloodSprayParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
 
 ["GOLD.0x00415bb0".verification]
 source_hash = "627ca06efe0e7050c162927657af767ed3d5a0b8e4c8f93a7b992c976ffc9d7e"
@@ -31495,13 +31498,13 @@ updated_by = "test"
 size = 152
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:21+00:00"
-file = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_SpawnBlutEffect"
 kind = "FUNCTION"
 name = "d3_SpawnBlutEffect"
 similarity = 96.078431
-moved_from = "src/Develop/Units/d3/d3_SpawnBlutEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
 
 ["GOLD.0x00415e90".verification]
 source_hash = "aeebf2c9065a2200cda99165f0193a26bea255d8fbf908c9f9bde3de403e60fe"
@@ -31529,13 +31532,13 @@ measured_at = "2026-12-12T00:56:27+00:00"
 size = 266
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:30+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateExplosionParticles"
 symbol = "_d3_UpdateExplosionParticles"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateExplosionParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
 
 ["GOLD.0x00415f30".verification]
 source_hash = "2f198b0eb856a80195721dc5428cd36261b2a7fb27db5fd92c7ed7d20b7e7a8c"
@@ -31634,13 +31637,13 @@ updated_by = "test"
 size = 509
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:41+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateExplosionEmitter"
 symbol = "_d3_CreateExplosionEmitter"
 kind = "FUNCTION"
 similarity = 98.717948
-moved_from = "src/Develop/Units/d3/d3_CreateExplosionEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
 
 ["GOLD.0x00416040".verification]
 source_hash = "f7e52a5f45ff98fba1b64d5d04bedb4124f86567213a4cfd3225b106ee717e3d"
@@ -31740,13 +31743,13 @@ updated_by = "test"
 size = 252
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:49+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateSmokeParticles"
 symbol = "_d3_UpdateSmokeParticles"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateSmokeParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
 
 ["GOLD.0x00416240".verification]
 source_hash = "fb60342b4577d27194cfba1f8d91b5291b3364da06b1bcc2a59731e4cdc4ada5"
@@ -31845,13 +31848,13 @@ updated_by = "test"
 size = 527
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:57+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateSmokeEmitter"
 symbol = "_d3_CreateSmokeEmitter"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateSmokeEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
 
 ["GOLD.0x00416340".verification]
 source_hash = "88d776a3b117fee42aab08512539a1fb0d2e2153a0d639880794932636cdf4ef"
@@ -31957,13 +31960,13 @@ updated_by = "test"
 size = 904
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:03+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateRockDebrisParticles"
 name = "d3_UpdateRockDebrisParticles"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
 
 ["GOLD.0x00416550".verification]
 source_hash = "56a80e8bbb8869c23dbd4352d6e3476d4af93569feb512e4a2de3e78320c0878"
@@ -31991,13 +31994,13 @@ measured_at = "2026-12-23T11:05:24+00:00"
 size = 151
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:09+00:00"
-file = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_SpawnRockDebrisEffect"
 kind = "FUNCTION"
 name = "d3_SpawnRockDebrisEffect"
 similarity = 95.833333
-moved_from = "src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
 
 ["GOLD.0x004168e0".verification]
 source_hash = "aa5474b39cbcf7fde77ab94e00f17278631d09bc03e4900ac5b57dcf81619578"
@@ -32024,13 +32027,13 @@ measured_at = "2026-12-12T00:56:27+00:00"
 ["GOLD.0x00416980"]
 size = 1986
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T20:56:45+00:00"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_InitSnowMipMaps"
 symbol = "_d3_InitSnowMipMaps"
 kind = "FUNCTION"
-moved_from = "src/Develop/Units/d3/d3_InitSnowMipMaps.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 similarity = 100.0
 
 ["GOLD.0x00416980".verification]
@@ -384687,13 +384690,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 451
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:02+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateRain.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateRain"
 kind = "FUNCTION"
 symbol = "_d3_CreateRain"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateRain.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateRain.c"
 
 ["GOLDDE.0x00413b30".verification]
 source_hash = "c8831df21ab027dbfadd485a687024c58f853e8a3814dd86f7f65794b1b2712a"
@@ -384721,13 +384724,13 @@ measured_at = "2026-12-22T22:05:57+00:00"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:20+00:00"
-file = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_DestroyRain"
 kind = "FUNCTION"
 symbol = "_d3_DestroyRain"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_DestroyRain.c"
+moved_from = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
 
 ["GOLDDE.0x00413d00".verification]
 source_hash = "94157e1f5c4892e249a38be6601af5de3e385428855267bb46d0335c9161215d"
@@ -384755,13 +384758,13 @@ measured_at = "2026-12-22T22:06:12+00:00"
 size = 509
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:37+00:00"
-file = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SetRainEffectOptions"
 kind = "FUNCTION"
 symbol = "_d3_SetRainEffectOptions"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_SetRainEffectOptions.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
 
 ["GOLDDE.0x00413d30".verification]
 source_hash = "a5084b6d7f305b6ec9b232b5fff5998421ce83072f84cc129e8026c2f88a05ac"
@@ -384788,13 +384791,14 @@ measured_at = "2026-12-22T22:06:57+00:00"
 ["GOLDDE.0x00413f30"]
 size = 1627
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:41:44+00:00"
-file = "src/Develop/Units/d3/d3_UpdateRain.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateRain"
 kind = "FUNCTION"
 symbol = "_d3_UpdateRain"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateRain.c"
 
 ["GOLDDE.0x00413f30".verification]
 source_hash = "b5a16713d5ac5c46cbbdf9f9d450ee55bfc53567232157b2ffc5672c8b5fb0a8"
@@ -384834,13 +384838,13 @@ updated_by = "test"
 size = 854
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:58+00:00"
-file = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_RenderRainLines"
 kind = "FUNCTION"
 symbol = "_d3_RenderRainLines"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RenderRainLines.c"
+moved_from = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
 
 ["GOLDDE.0x00414590".verification]
 source_hash = "552d5d15dfbbf1ec34553939e85f99ebc54d3bbe9fde1fffbfb4508c102474ed"
@@ -384874,13 +384878,13 @@ updated_by = "test"
 size = 607
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:10+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateSnowEffect"
 kind = "FUNCTION"
 symbol = "_d3_CreateSnowEffect"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateSnowEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
 
 ["GOLDDE.0x004148f0".verification]
 source_hash = "3860866258ed3b8547ad78173cb75ebf2e32d6892e4ac3d2cb45ca89a8945ae8"
@@ -384920,13 +384924,13 @@ updated_by = "test"
 size = 261
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_DestroySnowEffect"
 kind = "FUNCTION"
 symbol = "_d3_DestroySnowEffect"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3_tools/d3_ReleaseSceneTexturesAndFree.c"
+moved_from = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
 
 ["GOLDDE.0x00414b50".verification]
 source_hash = "ff14871d0e1f89e0268c8661a99986751526c7f1d2b0177c7a227355b1ea802a"
@@ -384954,13 +384958,13 @@ measured_at = "2026-12-24T10:36:40+00:00"
 size = 572
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:27+00:00"
-file = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SetSnowEffectOptions"
 kind = "FUNCTION"
 symbol = "_d3_SetSnowEffectOptions"
 similarity = 95.321637
-moved_from = "src/Develop/Units/d3/d3_SetSnowEffectOptions.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
 
 ["GOLDDE.0x00414c60".verification]
 source_hash = "11376c2667b8e6a30afe33de2858e351573d3992b2948b92085bba95eb8e436c"
@@ -384988,13 +384992,13 @@ measured_at = "2026-12-22T22:08:55+00:00"
 size = 1244
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:33+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateSnowFlakes"
 kind = "FUNCTION"
 symbol = "_d3_UpdateSnowFlakes"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateSnowFlakes.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
 
 ["GOLDDE.0x00414ea0".verification]
 source_hash = "e06e7bb294aa5e89b8004556d30dc7d27e8134a6140ce2a3d19b2baf8287135f"
@@ -385034,13 +385038,13 @@ updated_by = "test"
 size = 793
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:39+00:00"
-file = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_RenderSnowLines"
 kind = "FUNCTION"
 symbol = "_d3_RenderSnowLines"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RenderSnowLines.c"
+moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
 
 ["GOLDDE.0x00415380".verification]
 source_hash = "7790016c6e298d5ae3f31f3ca3c7f5bac1215259bd4087c09eeb14c1b9cec4b8"
@@ -385073,13 +385077,14 @@ updated_by = "test"
 ["GOLDDE.0x004156a0"]
 size = 1065
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:41:55+00:00"
-file = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateParticleSystem"
 kind = "FUNCTION"
 symbol = "_d3_UpdateParticleSystem"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
 
 ["GOLDDE.0x004156a0".verification]
 source_hash = "30e267ca1ce549eed929ce8e71cef03ff13310bf59ca772b567d7617ca10d3b6"
@@ -385124,13 +385129,14 @@ updated_by = "test"
 ["GOLDDE.0x00415ad0"]
 size = 222
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:24:32+00:00"
-file = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateObjectParticleEffect"
 kind = "FUNCTION"
 symbol = "_d3_CreateObjectParticleEffect"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
 
 ["GOLDDE.0x00415ad0".verification]
 source_hash = "8b94b6851cc527e2ecc301af4718ce290695fc0408e808874c7fc2b90a677239"
@@ -385158,13 +385164,13 @@ measured_at = "2026-12-23T04:24:32+00:00"
 size = 723
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:13+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateBloodSprayParticles"
 kind = "FUNCTION"
 symbol = "_d3_UpdateBloodSprayParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
 
 ["GOLDDE.0x00415bb0".verification]
 source_hash = "627ca06efe0e7050c162927657af767ed3d5a0b8e4c8f93a7b992c976ffc9d7e"
@@ -385198,13 +385204,13 @@ updated_by = "test"
 size = 152
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:21+00:00"
-file = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SpawnBlutEffect"
 kind = "FUNCTION"
 symbol = "_d3_SpawnBlutEffect"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_SpawnBlutEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
 
 ["GOLDDE.0x00415e90".verification]
 source_hash = "02cc2cf5f727252757f61b8fbd5e1cf531b57a79e0e7ec04cfe5591803ee10df"
@@ -385232,13 +385238,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 266
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:30+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateExplosionParticles"
 kind = "FUNCTION"
 symbol = "_d3_UpdateExplosionParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateExplosionParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
 
 ["GOLDDE.0x00415f30".verification]
 source_hash = "afd9efc99453e7affcd3cd4f0774d4ae802ddd1ef24ebb07873de724564bb306"
@@ -385266,13 +385272,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 509
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:41+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateExplosionEmitter"
 kind = "FUNCTION"
 symbol = "_d3_CreateExplosionEmitter"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateExplosionEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
 
 ["GOLDDE.0x00416040".verification]
 source_hash = "e5aad2b9e4ed3ccbb44fc2312df2560d3b44749f18e60160fda0524f45d2a7ad"
@@ -385300,13 +385306,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 252
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:49+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateSmokeParticles"
 kind = "FUNCTION"
 symbol = "_d3_UpdateSmokeParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateSmokeParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
 
 ["GOLDDE.0x00416240".verification]
 source_hash = "7a7b476aa8f42eb4e6536d4526c293c131d92241c096dc94c25b96a42f974f5d"
@@ -385334,13 +385340,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 527
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:57+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateSmokeEmitter"
 kind = "FUNCTION"
 symbol = "_d3_CreateSmokeEmitter"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateSmokeEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
 
 ["GOLDDE.0x00416340".verification]
 source_hash = "88d776a3b117fee42aab08512539a1fb0d2e2153a0d639880794932636cdf4ef"
@@ -385374,13 +385380,13 @@ updated_by = "test"
 size = 904
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:03+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateRockDebrisParticles"
 kind = "FUNCTION"
 symbol = "_d3_UpdateRockDebrisParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
 
 ["GOLDDE.0x00416550".verification]
 source_hash = "56a80e8bbb8869c23dbd4352d6e3476d4af93569feb512e4a2de3e78320c0878"
@@ -385408,13 +385414,13 @@ measured_at = "2026-12-23T12:42:08+00:00"
 size = 151
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:09+00:00"
-file = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SpawnRockDebrisEffect"
 kind = "FUNCTION"
 symbol = "_d3_SpawnRockDebrisEffect"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
 
 ["GOLDDE.0x004168e0".verification]
 source_hash = "1c8d263f3220fa7cc331f7b9cf35b8baede162da622e3e4da5733ad017953e0b"
@@ -385441,14 +385447,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00416980"]
 size = 1986
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:42:06+00:00"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_InitSnowMipMaps"
 kind = "FUNCTION"
 symbol = "_d3_InitSnowMipMaps"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_InitSnowMipMaps.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x00416980".verification]
 source_hash = "c8e7090c8b9b8bae43f04ba18fff81f309ff98a05be77ab80072c316f4621ed5"
@@ -546241,13 +546247,13 @@ measured_at = "2026-12-22T20:08:38+00:00"
 size = 451
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:02+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateRain.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateRain"
 kind = "FUNCTION"
 symbol = "_d3_CreateRain"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateRain.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateRain.c"
 
 ["GOLDDETL.0x00413710".verification]
 source_hash = "c8831df21ab027dbfadd485a687024c58f853e8a3814dd86f7f65794b1b2712a"
@@ -546275,13 +546281,13 @@ measured_at = "2026-12-22T22:06:18+00:00"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:20+00:00"
-file = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_DestroyRain"
 kind = "FUNCTION"
 symbol = "_d3_DestroyRain"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_DestroyRain.c"
+moved_from = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
 
 ["GOLDDETL.0x004138e0".verification]
 source_hash = "94157e1f5c4892e249a38be6601af5de3e385428855267bb46d0335c9161215d"
@@ -546309,13 +546315,13 @@ measured_at = "2026-12-22T22:06:32+00:00"
 size = 509
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:37+00:00"
-file = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SetRainEffectOptions"
 kind = "FUNCTION"
 symbol = "_d3_SetRainEffectOptions"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_SetRainEffectOptions.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
 
 ["GOLDDETL.0x00413910".verification]
 source_hash = "a5084b6d7f305b6ec9b232b5fff5998421ce83072f84cc129e8026c2f88a05ac"
@@ -546348,13 +546354,14 @@ updated_by = "test"
 ["GOLDDETL.0x00413b10"]
 size = 1627
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:51:03+00:00"
-file = "src/Develop/Units/d3/d3_UpdateRain.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateRain"
 kind = "FUNCTION"
 symbol = "_d3_UpdateRain"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateRain.c"
 
 ["GOLDDETL.0x00413b10".verification]
 source_hash = "b5a16713d5ac5c46cbbdf9f9d450ee55bfc53567232157b2ffc5672c8b5fb0a8"
@@ -546400,13 +546407,13 @@ updated_by = "test"
 size = 739
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:58+00:00"
-file = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_RenderRainLines"
 kind = "FUNCTION"
 symbol = "_d3_RenderRainLines"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RenderRainLines.c"
+moved_from = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
 
 ["GOLDDETL.0x00414170".verification]
 source_hash = "552d5d15dfbbf1ec34553939e85f99ebc54d3bbe9fde1fffbfb4508c102474ed"
@@ -546435,13 +546442,13 @@ size = 605
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:10+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateSnowEffect"
 kind = "FUNCTION"
 symbol = "_d3_CreateSnowEffect"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateSnowEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
 
 ["GOLDDETL.0x00414460".verification]
 source_hash = "3860866258ed3b8547ad78173cb75ebf2e32d6892e4ac3d2cb45ca89a8945ae8"
@@ -546469,13 +546476,13 @@ measured_at = "2026-12-23T12:42:02+00:00"
 size = 58
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:21+00:00"
-file = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_DestroySnowEffect"
 kind = "FUNCTION"
 symbol = "_d3_DestroySnowEffect"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_DestroySnowEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
 
 ["GOLDDETL.0x004146c0".verification]
 source_hash = "0768d85292ad1c3cc832cde625bb78ad24f205b560a8225b2d3c97d59630a768"
@@ -546503,13 +546510,13 @@ measured_at = "2026-12-22T22:06:17+00:00"
 size = 572
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:27+00:00"
-file = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SetSnowEffectOptions"
 kind = "FUNCTION"
 symbol = "_d3_SetSnowEffectOptions"
 similarity = 95.882352
-moved_from = "src/Develop/Units/d3/d3_SetSnowEffectOptions.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
 
 ["GOLDDETL.0x00414700".verification]
 source_hash = "11376c2667b8e6a30afe33de2858e351573d3992b2948b92085bba95eb8e436c"
@@ -546561,13 +546568,13 @@ updated_by = "test"
 size = 1244
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:33+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateSnowFlakes"
 kind = "FUNCTION"
 symbol = "_d3_UpdateSnowFlakes"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateSnowFlakes.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
 
 ["GOLDDETL.0x00414940".verification]
 source_hash = "e06e7bb294aa5e89b8004556d30dc7d27e8134a6140ce2a3d19b2baf8287135f"
@@ -546613,13 +546620,13 @@ updated_by = "test"
 size = 815
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:39+00:00"
-file = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_RenderSnowLines"
 kind = "FUNCTION"
 symbol = "_d3_RenderSnowLines"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RenderSnowLines.c"
+moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
 
 ["GOLDDETL.0x00414e20".verification]
 source_hash = "7790016c6e298d5ae3f31f3ca3c7f5bac1215259bd4087c09eeb14c1b9cec4b8"
@@ -546646,13 +546653,14 @@ measured_at = "2026-12-23T11:05:53+00:00"
 ["GOLDDETL.0x00415150"]
 size = 1065
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:51:13+00:00"
-file = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateParticleSystem"
 kind = "FUNCTION"
 symbol = "_d3_UpdateParticleSystem"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
 
 ["GOLDDETL.0x00415150".verification]
 source_hash = "30e267ca1ce549eed929ce8e71cef03ff13310bf59ca772b567d7617ca10d3b6"
@@ -546697,13 +546705,14 @@ updated_by = "test"
 ["GOLDDETL.0x00415580"]
 size = 228
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateObjectParticleEffect"
 kind = "FUNCTION"
 symbol = "_d3_CreateObjectParticleEffect"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
 
 ["GOLDDETL.0x00415580".verification]
 source_hash = "8b94b6851cc527e2ecc301af4718ce290695fc0408e808874c7fc2b90a677239"
@@ -546731,13 +546740,13 @@ measured_at = "2026-12-23T04:24:46+00:00"
 size = 723
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:13+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateBloodSprayParticles"
 kind = "FUNCTION"
 symbol = "_d3_UpdateBloodSprayParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
 
 ["GOLDDETL.0x00415670".verification]
 source_hash = "627ca06efe0e7050c162927657af767ed3d5a0b8e4c8f93a7b992c976ffc9d7e"
@@ -546765,13 +546774,13 @@ measured_at = "2026-12-23T11:06:14+00:00"
 size = 152
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:21+00:00"
-file = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SpawnBlutEffect"
 kind = "FUNCTION"
 symbol = "_d3_SpawnBlutEffect"
 similarity = 96.078431
-moved_from = "src/Develop/Units/d3/d3_SpawnBlutEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
 
 ["GOLDDETL.0x00415950".verification]
 source_hash = "aeebf2c9065a2200cda99165f0193a26bea255d8fbf908c9f9bde3de403e60fe"
@@ -546799,13 +546808,13 @@ measured_at = "2026-12-12T00:57:36+00:00"
 size = 266
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:30+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateExplosionParticles"
 kind = "FUNCTION"
 symbol = "_d3_UpdateExplosionParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateExplosionParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
 
 ["GOLDDETL.0x004159f0".verification]
 source_hash = "2f198b0eb856a80195721dc5428cd36261b2a7fb27db5fd92c7ed7d20b7e7a8c"
@@ -546833,13 +546842,13 @@ measured_at = "2026-12-12T00:57:36+00:00"
 size = 509
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:41+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateExplosionEmitter"
 kind = "FUNCTION"
 symbol = "_d3_CreateExplosionEmitter"
 similarity = 98.717948
-moved_from = "src/Develop/Units/d3/d3_CreateExplosionEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
 
 ["GOLDDETL.0x00415b00".verification]
 source_hash = "f7e52a5f45ff98fba1b64d5d04bedb4124f86567213a4cfd3225b106ee717e3d"
@@ -546873,13 +546882,13 @@ updated_by = "test"
 size = 252
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:49+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateSmokeParticles"
 kind = "FUNCTION"
 symbol = "_d3_UpdateSmokeParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateSmokeParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
 
 ["GOLDDETL.0x00415d00".verification]
 source_hash = "fb60342b4577d27194cfba1f8d91b5291b3364da06b1bcc2a59731e4cdc4ada5"
@@ -546907,13 +546916,13 @@ measured_at = "2026-12-12T00:57:36+00:00"
 size = 527
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:57+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_CreateSmokeEmitter"
 kind = "FUNCTION"
 symbol = "_d3_CreateSmokeEmitter"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateSmokeEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
 
 ["GOLDDETL.0x00415e00".verification]
 source_hash = "88d776a3b117fee42aab08512539a1fb0d2e2153a0d639880794932636cdf4ef"
@@ -546953,13 +546962,13 @@ updated_by = "test"
 size = 904
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:03+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_UpdateRockDebrisParticles"
 kind = "FUNCTION"
 symbol = "_d3_UpdateRockDebrisParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
 
 ["GOLDDETL.0x00416010".verification]
 source_hash = "56a80e8bbb8869c23dbd4352d6e3476d4af93569feb512e4a2de3e78320c0878"
@@ -546993,13 +547002,13 @@ updated_by = "test"
 size = 151
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:09+00:00"
-file = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "d3_SpawnRockDebrisEffect"
 kind = "FUNCTION"
 symbol = "_d3_SpawnRockDebrisEffect"
 similarity = 95.833333
-moved_from = "src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
 
 ["GOLDDETL.0x004163a0".verification]
 source_hash = "aa5474b39cbcf7fde77ab94e00f17278631d09bc03e4900ac5b57dcf81619578"
@@ -735321,13 +735330,13 @@ measured_at = "2026-12-22T19:58:38+00:00"
 size = 451
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:02+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateRain.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_CreateRain"
 name = "d3_CreateRain"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateRain.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateRain.c"
 
 ["GOLDTL.0x00415310".verification]
 source_hash = "c8831df21ab027dbfadd485a687024c58f853e8a3814dd86f7f65794b1b2712a"
@@ -735373,13 +735382,13 @@ updated_by = "test"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:20+00:00"
-file = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_DestroyRain"
 kind = "FUNCTION"
 name = "d3_DestroyRain"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_DestroyRain.c"
+moved_from = "src/Develop/Units/d3_tools/d3_DestroyRain.c"
 
 ["GOLDTL.0x004154e0".verification]
 source_hash = "94157e1f5c4892e249a38be6601af5de3e385428855267bb46d0335c9161215d"
@@ -735407,13 +735416,13 @@ measured_at = "2026-12-22T22:05:29+00:00"
 size = 509
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:37+00:00"
-file = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_SetRainEffectOptions"
 name = "d3_SetRainEffectOptions"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_SetRainEffectOptions.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c"
 
 ["GOLDTL.0x00415510".verification]
 source_hash = "a5084b6d7f305b6ec9b232b5fff5998421ce83072f84cc129e8026c2f88a05ac"
@@ -735458,13 +735467,14 @@ updated_by = "test"
 ["GOLDTL.0x00415710"]
 size = 1627
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:10:29+00:00"
-file = "src/Develop/Units/d3/d3_UpdateRain.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateRain"
 name = "d3_UpdateRain"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateRain.c"
 
 ["GOLDTL.0x00415710".verification]
 source_hash = "b5a16713d5ac5c46cbbdf9f9d450ee55bfc53567232157b2ffc5672c8b5fb0a8"
@@ -735516,13 +735526,13 @@ updated_by = "test"
 size = 739
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:11:58+00:00"
-file = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_RenderRainLines"
 kind = "FUNCTION"
 name = "d3_RenderRainLines"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RenderRainLines.c"
+moved_from = "src/Develop/Units/d3_tools/d3_RenderRainLines.c"
 
 ["GOLDTL.0x00415d70".verification]
 source_hash = "552d5d15dfbbf1ec34553939e85f99ebc54d3bbe9fde1fffbfb4508c102474ed"
@@ -735575,13 +735585,13 @@ size = 605
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:10+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_CreateSnowEffect"
 kind = "FUNCTION"
 name = "d3_CreateSnowEffect"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateSnowEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c"
 
 ["GOLDTL.0x00416060".verification]
 source_hash = "3860866258ed3b8547ad78173cb75ebf2e32d6892e4ac3d2cb45ca89a8945ae8"
@@ -735609,13 +735619,13 @@ measured_at = "2026-12-23T12:41:09+00:00"
 size = 58
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:21+00:00"
-file = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_DestroySnowEffect"
 kind = "FUNCTION"
 name = "d3_DestroySnowEffect"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_DestroySnowEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
 
 ["GOLDTL.0x004162c0".verification]
 source_hash = "0768d85292ad1c3cc832cde625bb78ad24f205b560a8225b2d3c97d59630a768"
@@ -735643,13 +735653,13 @@ measured_at = "2026-12-22T22:06:00+00:00"
 size = 572
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:27+00:00"
-file = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_SetSnowEffectOptions"
 name = "d3_SetSnowEffectOptions"
 kind = "FUNCTION"
 similarity = 95.882352
-moved_from = "src/Develop/Units/d3/d3_SetSnowEffectOptions.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c"
 
 ["GOLDTL.0x00416300".verification]
 source_hash = "11376c2667b8e6a30afe33de2858e351573d3992b2948b92085bba95eb8e436c"
@@ -735719,13 +735729,13 @@ updated_by = "test"
 size = 1244
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:33+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateSnowFlakes"
 name = "d3_UpdateSnowFlakes"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateSnowFlakes.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c"
 
 ["GOLDTL.0x00416540".verification]
 source_hash = "e06e7bb294aa5e89b8004556d30dc7d27e8134a6140ce2a3d19b2baf8287135f"
@@ -735777,13 +735787,13 @@ updated_by = "test"
 size = 815
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:39+00:00"
-file = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_RenderSnowLines"
 name = "d3_RenderSnowLines"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_RenderSnowLines.c"
+moved_from = "src/Develop/Units/d3_tools/d3_RenderSnowLines.c"
 
 ["GOLDTL.0x00416a20".verification]
 source_hash = "7790016c6e298d5ae3f31f3ca3c7f5bac1215259bd4087c09eeb14c1b9cec4b8"
@@ -735852,13 +735862,14 @@ updated_by = "test"
 ["GOLDTL.0x00416d50"]
 size = 1065
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:10:42+00:00"
-file = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateParticleSystem"
 name = "d3_UpdateParticleSystem"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateParticleSystem.c"
 
 ["GOLDTL.0x00416d50".verification]
 source_hash = "70b68a9e467aa4701e39781d6bc3fc843bf17002c25124a7de55fb56606d1c88"
@@ -735916,12 +735927,13 @@ updated_by = "test"
 size = 228
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_CreateObjectParticleEffect"
 kind = "FUNCTION"
 name = "d3_CreateObjectParticleEffect"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c"
 
 ["GOLDTL.0x00417180".verification]
 source_hash = "8b94b6851cc527e2ecc301af4718ce290695fc0408e808874c7fc2b90a677239"
@@ -735949,13 +735961,13 @@ measured_at = "2026-12-23T04:23:58+00:00"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:45+00:00"
-file = "src/Develop/Units/d3_tools/d3_InitLensFlareParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_InitLensFlareParticles"
 kind = "FUNCTION"
 name = "d3_InitLensFlareParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_InitLensFlareParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitLensFlareParticles.c"
 
 ["GOLDTL.0x00417270".verification]
 source_hash = "a9f03edc4e9a883275367f58fcd46fe361c97a1876647dcf0fb3fd35d10751b2"
@@ -735982,13 +735994,14 @@ measured_at = "2026-12-12T00:55:21+00:00"
 ["GOLDTL.0x004172e0"]
 size = 584
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T03:08:45+00:00"
-file = "src/Develop/Units/d3/d3_UpdateLensFlareParticles.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateLensFlareParticles"
 name = "d3_UpdateLensFlareParticles"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateLensFlareParticles.c"
 
 ["GOLDTL.0x004172e0".verification]
 source_hash = "5f9a0ff450aca2cc3db33dc35b359ec90974894ca4853d014c6f83cef152dbc3"
@@ -736046,13 +736059,13 @@ updated_by = "test"
 size = 62
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:12:54+00:00"
-file = "src/Develop/Units/d3_tools/d3_ResetParticleEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_ResetParticleEmitter"
 kind = "FUNCTION"
 name = "d3_ResetParticleEmitter"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ResetParticleEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_ResetParticleEmitter.c"
 
 ["GOLDTL.0x00417530".verification]
 source_hash = "d9094f4729bf59a4fc9b166c58925a510c3843b01c7aa5fe986e7ba877476067"
@@ -736080,13 +736093,13 @@ measured_at = "2026-12-12T00:55:21+00:00"
 size = 593
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:00+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateParticleEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateParticleEmitter"
 name = "d3_UpdateParticleEmitter"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateParticleEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateParticleEmitter.c"
 
 ["GOLDTL.0x00417570".verification]
 source_hash = "0a9356931597551840a2499f4e2ff9906f4bbaed1a5a9a9730dbbd912a63cc8d"
@@ -736126,13 +736139,13 @@ updated_by = "test"
 size = 145
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:08+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateLensFlareEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_CreateLensFlareEmitter"
 kind = "FUNCTION"
 name = "d3_CreateLensFlareEmitter"
 similarity = 94.871794
-moved_from = "src/Develop/Units/d3/d3_CreateLensFlareEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateLensFlareEmitter.c"
 
 ["GOLDTL.0x004177d0".verification]
 source_hash = "6ad3bb7fd3d8cb917090070485ff2e6bd95f974f600baf393490aae1965a71c9"
@@ -736160,13 +736173,13 @@ measured_at = "2026-12-12T00:55:21+00:00"
 size = 723
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:13+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateBloodSprayParticles"
 name = "d3_UpdateBloodSprayParticles"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c"
 
 ["GOLDTL.0x00417870".verification]
 source_hash = "627ca06efe0e7050c162927657af767ed3d5a0b8e4c8f93a7b992c976ffc9d7e"
@@ -736206,13 +736219,13 @@ updated_by = "test"
 size = 152
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:21+00:00"
-file = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_SpawnBlutEffect"
 kind = "FUNCTION"
 name = "d3_SpawnBlutEffect"
 similarity = 96.078431
-moved_from = "src/Develop/Units/d3/d3_SpawnBlutEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c"
 
 ["GOLDTL.0x00417b50".verification]
 source_hash = "aeebf2c9065a2200cda99165f0193a26bea255d8fbf908c9f9bde3de403e60fe"
@@ -736240,13 +736253,13 @@ measured_at = "2026-12-12T00:55:21+00:00"
 size = 266
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:30+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateExplosionParticles"
 kind = "FUNCTION"
 name = "d3_UpdateExplosionParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateExplosionParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c"
 
 ["GOLDTL.0x00417bf0".verification]
 source_hash = "2f198b0eb856a80195721dc5428cd36261b2a7fb27db5fd92c7ed7d20b7e7a8c"
@@ -736274,13 +736287,13 @@ measured_at = "2026-12-12T00:55:21+00:00"
 size = 509
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:41+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_CreateExplosionEmitter"
 name = "d3_CreateExplosionEmitter"
 kind = "FUNCTION"
 similarity = 98.717948
-moved_from = "src/Develop/Units/d3/d3_CreateExplosionEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c"
 
 ["GOLDTL.0x00417d00".verification]
 source_hash = "f7e52a5f45ff98fba1b64d5d04bedb4124f86567213a4cfd3225b106ee717e3d"
@@ -736326,13 +736339,13 @@ updated_by = "test"
 size = 252
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:49+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateSmokeParticles"
 kind = "FUNCTION"
 name = "d3_UpdateSmokeParticles"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateSmokeParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c"
 
 ["GOLDTL.0x00417f00".verification]
 source_hash = "fb60342b4577d27194cfba1f8d91b5291b3364da06b1bcc2a59731e4cdc4ada5"
@@ -736360,13 +736373,13 @@ measured_at = "2026-12-12T00:55:21+00:00"
 size = 527
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:13:57+00:00"
-file = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_CreateSmokeEmitter"
 name = "d3_CreateSmokeEmitter"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CreateSmokeEmitter.c"
+moved_from = "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c"
 
 ["GOLDTL.0x00418000".verification]
 source_hash = "88d776a3b117fee42aab08512539a1fb0d2e2153a0d639880794932636cdf4ef"
@@ -736412,13 +736425,13 @@ updated_by = "test"
 size = 904
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:03+00:00"
-file = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_UpdateRockDebrisParticles"
 name = "d3_UpdateRockDebrisParticles"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c"
+moved_from = "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c"
 
 ["GOLDTL.0x00418210".verification]
 source_hash = "56a80e8bbb8869c23dbd4352d6e3476d4af93569feb512e4a2de3e78320c0878"
@@ -736464,13 +736477,13 @@ updated_by = "test"
 size = 151
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:09+00:00"
-file = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
+updated_at = "2026-12-24T20:13:25+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "_d3_SpawnRockDebrisEffect"
 kind = "FUNCTION"
 name = "d3_SpawnRockDebrisEffect"
 similarity = 95.833333
-moved_from = "src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c"
+moved_from = "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c"
 
 ["GOLDTL.0x004185a0".verification]
 source_hash = "aa5474b39cbcf7fde77ab94e00f17278631d09bc03e4900ac5b57dcf81619578"
@@ -1374690,14 +1374703,6 @@ evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[ed
 source_hash = "cb4101bd03cbf4797e412db6bfbebcedb68bccab07605fc8b9ed9d0e449500f1"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414d93, 0x414dc2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c".d3_InitSnowMipMaps.GOLD]
-source_hash = "e87d7add0b60bf1b2cf4e7640544903852dcb43d065c9ab8675260370727fa9f"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c".d3_InitSnowMipMaps.GOLDDE]
-source_hash = "e87d7add0b60bf1b2cf4e7640544903852dcb43d065c9ab8675260370727fa9f"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_int_io_LoadFloor.c".d3_int_io_LoadFloor.GOLD]
 source_hash = "25dcf76a4655c1efcd89b7fa6ec52b7a82d91020b4afe1da03cc7eff54ff2664"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b955, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1375070,22 +1375075,6 @@ evidence = "The native body stores the first pixel address of each span to the p
 source_hash = "bf7c72d3d43e4865a9ed671e37c6957546be1b869e929e8450a0ffcbfbd6f7ef"
 evidence = "The native body stores the first pixel address of each span to the parameter slot and loads it into edi, loads d3_RasterRowWidth again into ecx, which already holds it, and fills with rep stosb (GOLD 0x45a790) and a lone rep stosw (GOLD 0x45a826; GOLDDE 16 bytes later each). MSVC 6 compiles C fill loops to rep stosd with a tail (docs/handwritten-asm.md, d3_FillFlatTriangleRows)."
 
-[source.definitions."src/Develop/Units/d3_tools/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLDTL]
-source_hash = "6717eb8726a198a4d1fc2e4e7ffa832e566f50b964f7b88461f8888ae1bfb1af"
-evidence = "Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill): native 0x416269 lea ecx,[edi+edi*2], 0x41626c and ecx,3, 0x41626f sub ebx,ecx, 0x416273 rep stosb, 0x41627d rep stosd, 0x416281 rep stosb. Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C. Blocker previously noted same core."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLDDETL]
-source_hash = "6717eb8726a198a4d1fc2e4e7ffa832e566f50b964f7b88461f8888ae1bfb1af"
-evidence = "Shared definition with GOLDTL. GOLDDETL row measures RELOC with same reviewed fixed-EBX inline fill core, native GOLDDETL core at 0x414669 lea ecx,[edi+edi*2] (verified via rebrew binary asm show 0x414460). GOLDTL evidence: Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill). Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLD]
-source_hash = "6717eb8726a198a4d1fc2e4e7ffa832e566f50b964f7b88461f8888ae1bfb1af"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3_tools/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLDDE]
-source_hash = "6717eb8726a198a4d1fc2e4e7ffa832e566f50b964f7b88461f8888ae1bfb1af"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/gm_AllocGebaeude.c".gm_AllocGebaeude.GOLD]
 source_hash = "6321178fdd504e9e543f1745fecf9849a14e77d915808d3caf7ac3c978dd6128"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5016b9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1375185,6 +1375174,31 @@ evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+
 [source.definitions."src/Develop/Units/d3/ts_texture.c".d3_ShutdownTextures.GOLDTL]
 source_hash = "5fc588c8ce4e57bfaa8ad8d65efd88e6afbce1ed3ce30062544b4b60f066da98"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45c165, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateSnowEffect.GOLD]
+source_hash = "6717eb8726a198a4d1fc2e4e7ffa832e566f50b964f7b88461f8888ae1bfb1af"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateSnowEffect.GOLDDE]
+source_hash = "6717eb8726a198a4d1fc2e4e7ffa832e566f50b964f7b88461f8888ae1bfb1af"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateSnowEffect.GOLDDETL]
+source_hash = "6717eb8726a198a4d1fc2e4e7ffa832e566f50b964f7b88461f8888ae1bfb1af"
+evidence = "Shared definition with GOLDTL. GOLDDETL row measures RELOC with same reviewed fixed-EBX inline fill core, native GOLDDETL core at 0x414669 lea ecx,[edi+edi*2] (verified via rebrew binary asm show 0x414460). GOLDTL evidence: Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill). Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_CreateSnowEffect.GOLDTL]
+source_hash = "6717eb8726a198a4d1fc2e4e7ffa832e566f50b964f7b88461f8888ae1bfb1af"
+evidence = "Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill): native 0x416269 lea ecx,[edi+edi*2], 0x41626c and ecx,3, 0x41626f sub ebx,ecx, 0x416273 rep stosb, 0x41627d rep stosd, 0x416281 rep stosb. Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C. Blocker previously noted same core."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_InitSnowMipMaps.GOLD]
+source_hash = "e87d7add0b60bf1b2cf4e7640544903852dcb43d065c9ab8675260370727fa9f"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_InitSnowMipMaps.GOLDDE]
+source_hash = "e87d7add0b60bf1b2cf4e7640544903852dcb43d065c9ab8675260370727fa9f"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 

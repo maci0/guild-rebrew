@@ -43,7 +43,7 @@ def test_scoped_pool_head_extents() -> None:
     assert "gm_RecipeTable[37]" in hp
     # HP_PROD_LOOKUP_ENTRY is 0x15 bytes (3 entries = 63-byte data rows).
     assert re.search(r"char rest\[0x14\]", hp)
-    snow = _read(ROOT / "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c")
+    snow = _read(ROOT / "src/Develop/Units/d3_tools/d3_tools.c")
     assert 0x18 + 0x70 - 0x18 == 0x70  # flake stride region used by loop
     assert "3.051851e-5f" in snow
     assert "2500.0f" in snow

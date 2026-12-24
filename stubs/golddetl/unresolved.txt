@@ -36,7 +36,7 @@ cm_ExGebUpgrade.c.obj : error LNK2001: unresolved external symbol _d3_DaylightPh
 cm_ExGebUpgrade.c.obj : error LNK2001: unresolved external symbol _d3_DaylightPhaseIndex
 d3_ResetWorldSceneState.c.obj : error LNK2001: unresolved external symbol _d3_CurrentSeason
 loadsave.c.obj : error LNK2001: unresolved external symbol _gm_CurrentYear
-d3_CreateRain.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
+d3_tools.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_UpdateBuildStageMeshes.c.obj : error LNK2001: unresolved external symbol _d3_SceneCellTree
 d3_UpdateSoundSourcePan.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_RootDir
@@ -1774,10 +1774,10 @@ d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_Selec
 d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_SelectionBoxStartY
 d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_SelectionBoxEndX
 d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_SelectionBoxStartX
-d3_UpdateSnowFlakes.c.obj : error LNK2001: unresolved external symbol _d3_ViewportBottom
-d3_UpdateSnowFlakes.c.obj : error LNK2001: unresolved external symbol _d3_ViewportTop
-d3_UpdateSnowFlakes.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRight
-d3_UpdateSnowFlakes.c.obj : error LNK2001: unresolved external symbol _d3_ViewportLeft
+d3_tools.c.obj : error LNK2001: unresolved external symbol _d3_ViewportBottom
+d3_tools.c.obj : error LNK2001: unresolved external symbol _d3_ViewportTop
+d3_tools.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRight
+d3_tools.c.obj : error LNK2001: unresolved external symbol _d3_ViewportLeft
 d3_BuildOctreeHistogram.c.obj : error LNK2001: unresolved external symbol _d3_OctreeHeapSize
 d3_BuildOctreeHistogram.c.obj : error LNK2001: unresolved external symbol _d3_OctreeMortonR
 d3_BuildOctreeHistogram.c.obj : error LNK2001: unresolved external symbol _d3_OctreeMortonG
