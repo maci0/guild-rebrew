@@ -42,7 +42,7 @@ SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsi
 #endif
 void d3_ReleaseSceneResource(SCENE_RESOURCE* resource);
 #if defined(REBREW_GOLD)
-void d3_SetSkyLayerTexture(char* owner, const char* name);
+void d3_SetSkyLayerTexture(void* owner, const char* name);
 #endif
 void d3_LoadTexturePaletteBmp(const char* name, void* tex);
 #if defined(REBREW_GOLD)

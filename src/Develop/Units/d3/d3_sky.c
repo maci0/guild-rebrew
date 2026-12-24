@@ -144,6 +144,7 @@ struct SKY_DEVICE {
 	SKY_DEVICE_VTBL* vtbl;
 };
 #define SKY_DEVICE3 ((SKY_DEVICE*) d3d_Device)
+#define SKY_LOAD_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
 
 /* ADDRESS: GOLD 0x0045ce50 */
 /* ADDRESS: GOLDDE 0x0045ce60 */
@@ -291,6 +292,7 @@ struct SKY_DEVICE {
 	SKY_DEVICE_VTBL* vtbl;
 };
 #define SKY_DEVICE8 ((SKY_DEVICE*) d3_Direct3DDevice8)
+#define SKY_LOAD_SURFACE(texture) d3_LoadTextureSurface(texture)
 
 /* ADDRESS: GOLDTL 0x00458e00 */
 /* ADDRESS: GOLDDETL 0x0044e5c0 */
@@ -815,37 +817,24 @@ void d3_SetSkyLayerTransition(SKY_DOME* dome, SKY_LAYER* layer, char target_alph
 	}
 }
 
-#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x0045d9e0 */
-/* ADDRESS: GOLDDE 0x0045d9f0 */
-void d3_SetSkyLayerTexture(char* owner, const char* name)
-{
-	SKY_LAYER* layer = (SKY_LAYER*) owner;
-	SCENE_RESOURCE* resource;
-
-	d3_ReleaseTexture(layer->texture);
-	resource = d3_LoadOrReuseTexture(name, layer->style.value, 0, 0);
-	layer->texture = resource;
-	if (resource != 0) {
-		d3_LoadTextureSurface(resource, 0);
-	}
-}
-#else
 /* ADDRESS: GOLDTL 0x004599d0 */
 /* ADDRESS: GOLDDETL 0x0044f190 */
-void d3_SetSkyLayerTexture(void* owner, int name)
+/* ADDRESS: GOLDDE 0x0045d9f0 */
+void d3_SetSkyLayerTexture(void* owner, const char* name)
 {
 	SKY_LAYER* layer = (SKY_LAYER*) owner;
 	SKY_TEXTURE* texture;
 
 	d3_ReleaseTexture(layer->texture);
-	texture = d3_LoadOrReuseTexture((const char*) name, layer->style.value, 0, 0);
+	texture = d3_LoadOrReuseTexture(name, layer->style.value, 0, 0);
 	layer->texture = texture;
 	if (texture != 0) {
-		d3_LoadTextureSurface(texture);
+		SKY_LOAD_SURFACE(texture);
 	}
 }
 
+#ifndef REBREW_GOLD
 /* ADDRESS: GOLDTL 0x00459a10 */
 /* ADDRESS: GOLDDETL 0x0044f1d0 */
 void d3_CreateSkyDomeBuffers(SKY_DOME* dome)

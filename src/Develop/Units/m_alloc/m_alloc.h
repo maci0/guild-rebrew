@@ -35,7 +35,7 @@ char* d3_LoadCachedModel(char* path, char* name);
 void d3_ReleaseAGFMesh(char* e);
 
 #if !defined(REBREW_GOLD)
-void d3_SetSkyLayerTexture(void* a1, int assetName);
+void d3_SetSkyLayerTexture(void* owner, const char* name);
 #endif
 
 int evt_FreeScript(char* script);

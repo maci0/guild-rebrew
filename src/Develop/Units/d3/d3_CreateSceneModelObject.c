@@ -1,146 +1,103 @@
-#ifdef REBREW_GOLD
-char* d3_SpawnObject(int type, char* name);
-void d3_AttachSceneNode(char* parent, char* child);
-int d3_FindCachedModel(char* name);
-void d3_LoadModel(char* name, char* path);
-void d3_AttachCachedModelParts(char* object, int texture_set_destination, char* asset_name);
-void d3_LoadTextureSurface(char* tex, int flags);
-void d3_SetNodePosition(char* obj, float* pos);
-void d3_SetObjectRotation(char* obj, float* rot);
-void d3_RegisterSceneObject(char* obj);
-void d3_DisposeObject(char* obj);
-
-/* ADDRESS: GOLD 0x00446e10 */
-/* ADDRESS: GOLDDE 0x00446e10 */
-char* d3_CreateSceneModelObject(char* parent, float* pos, float* rot, char* name)
-{
-	char* obj;
-	char* model;
-	char* mesh;
-	char** texList;
-	unsigned int i;
-	unsigned int j;
-	unsigned int count;
-
-	obj = d3_SpawnObject(4, name);
-	if (obj == 0) {
-		return 0;
-	}
-	if (parent != 0) {
-		d3_AttachSceneNode(parent, obj);
-	}
-	if (d3_FindCachedModel(name) == 0) {
-		d3_LoadModel(name, name);
-	}
-	d3_AttachCachedModelParts(obj, 0, name);
-	model = *(char**) (obj + 0x1ec);
-	if (model == 0 || *(int*) (model + 0x104) == 0) {
-		d3_DisposeObject(obj);
-		return 0;
-	}
-	for (i = 0; i < *(unsigned char*) (model + 0x96c); i++) {
-		mesh = *(char**) (model + 0x104 + i * 0x198);
-		if (mesh != 0) {
-			count = *(unsigned int*) (mesh + 0x1e0);
-			texList = *(char***) (model + 0x108 + i * 0x198);
-			for (j = 0; j < count; j++) {
-				if (*texList != 0) {
-					d3_LoadTextureSurface(*texList, 0);
-				}
-				texList++;
-			}
-		}
-		model = *(char**) (obj + 0x1ec);
-	}
-	d3_SetNodePosition(obj, pos);
-	d3_SetObjectRotation(obj, rot);
-	if (parent == 0) {
-		d3_RegisterSceneObject(obj);
-	}
-	return obj;
-}
-#else
 /* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
 /* clang-format on */
 
-typedef struct MODEL_SUBMESH_INFO {
-	char pad0[0x1e4];
-	unsigned int count;
-} MODEL_SUBMESH_INFO;
+/* Offsets of the levels of detail of a model, their size and number, and of the part count of a mesh. */
+#ifdef REBREW_GOLD
+#define MODEL_LODS 0x104
+#define MODEL_LOD_SIZE 0x198
+#define MODEL_LOD_COUNT 0x96c
+#define MESH_PART_COUNT 0x1e0
+#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
+#else
+#define MODEL_LODS 0x40c
+#define MODEL_LOD_SIZE 0x4a4
+#define MODEL_LOD_COUNT 0x163c
+#define MESH_PART_COUNT 0x1e4
+#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture)
+#endif
 
-typedef struct MODEL_LOD_SLOT {
-	MODEL_SUBMESH_INFO* inner;
-	int** tex;
-	char pad8[0x4a4 - 8];
-} MODEL_LOD_SLOT;
-/* SIZE 0x4a4 */
+typedef struct MODEL_MESH {
+	char pad0[MESH_PART_COUNT];
+	unsigned int part_count;
+} MODEL_MESH;
+
+typedef struct MODEL_LOD {
+	MODEL_MESH* mesh;
+	int** textures;
+	char pad8[MODEL_LOD_SIZE - 8];
+} MODEL_LOD;
 
 typedef struct MODEL_LOD_SET {
-	char pad0[0x40c];
-	MODEL_LOD_SLOT slots[3];
-	char pad11f8[0x163c - 0x11f8];
+	char pad0[MODEL_LODS];
+	MODEL_LOD lods[3];
+	char pad1[MODEL_LOD_COUNT - MODEL_LODS - 3 * MODEL_LOD_SIZE];
 	unsigned char count;
 } MODEL_LOD_SET;
 
 typedef struct MODEL_SCENE_OBJ {
 	char pad0[0x1ec];
-	MODEL_LOD_SET* ov;
+	MODEL_LOD_SET* model;
 } MODEL_SCENE_OBJ;
 
-MODEL_SCENE_OBJ* d3_SpawnObject(int kind, int id);
-void d3_AttachSceneNode(MODEL_SCENE_OBJ* parent, MODEL_SCENE_OBJ* o);
-void d3_LoadModel(int a, int b);
-void d3_AttachCachedModelParts(MODEL_SCENE_OBJ* o, int z, int id);
-void d3_LoadTextureSurface(int* t);
-void d3_SetNodePosition(MODEL_SCENE_OBJ* o, int a);
-void d3_SetObjectRotation(MODEL_SCENE_OBJ* o, int a);
-void d3_RegisterSceneObject(MODEL_SCENE_OBJ* o);
-void d3_DisposeObject(MODEL_SCENE_OBJ* o);
+MODEL_SCENE_OBJ* d3_SpawnObject(int kind, const char* name);
+void d3_AttachSceneNode(MODEL_SCENE_OBJ* parent, MODEL_SCENE_OBJ* object);
+void d3_LoadModel(const char* name, const char* path);
+void d3_AttachCachedModelParts(MODEL_SCENE_OBJ* object, int texture_set_destination, const char* name);
+#ifdef REBREW_GOLD
+void d3_LoadTextureSurface(int* texture, int flags);
+#else
+void d3_LoadTextureSurface(int* texture);
+#endif
+void d3_SetNodePosition(MODEL_SCENE_OBJ* object, float* position);
+void d3_SetObjectRotation(MODEL_SCENE_OBJ* object, float* rotation);
+void d3_RegisterSceneObject(MODEL_SCENE_OBJ* object);
+void d3_DisposeObject(MODEL_SCENE_OBJ* object);
 
+/* ADDRESS: GOLD 0x00446e10 */
 /* ADDRESS: GOLDDETL 0x0043ad60 */
-MODEL_SCENE_OBJ* d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, int a, int b, int id)
+/* ADDRESS: GOLDDE 0x00446e10 */
+MODEL_SCENE_OBJ* d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, float* position, float* rotation, const char* name)
 {
-	MODEL_SCENE_OBJ* o;
-	MODEL_LOD_SET* ov;
-	int** t;
+	MODEL_SCENE_OBJ* object;
+	MODEL_LOD_SET* model;
+	int** texture;
 	unsigned int n;
 	unsigned int i;
 
-	o = d3_SpawnObject(4, id);
-	if (o == 0) {
+	object = d3_SpawnObject(4, name);
+	if (object == 0) {
 		return 0;
 	}
 	if (parent != 0) {
-		d3_AttachSceneNode(parent, o);
+		d3_AttachSceneNode(parent, object);
 	}
-	if (d3_FindCachedModel(id) == 0) {
-		d3_LoadModel(id, id);
+	if (d3_FindCachedModel(name) == 0) {
+		d3_LoadModel(name, name);
 	}
-	d3_AttachCachedModelParts(o, 0, id);
-	ov = o->ov;
-	if (ov != 0 && ov->slots[0].inner != 0) {
-		for (i = 0; i < ov->count; i++) {
-			if (ov->slots[i].inner != 0) {
-				n = ov->slots[i].inner->count;
-				t = ov->slots[i].tex;
+	d3_AttachCachedModelParts(object, 0, name);
+	model = object->model;
+	if (model != 0 && model->lods[0].mesh != 0) {
+		for (i = 0; i < model->count; i++) {
+			if (model->lods[i].mesh != 0) {
+				n = model->lods[i].mesh->part_count;
+				texture = model->lods[i].textures;
 				for (; n > 0; n--) {
-					if (*t != 0) {
-						d3_LoadTextureSurface(*t);
+					if (*texture != 0) {
+						LOAD_TEXTURE_SURFACE(*texture);
 					}
-					t++;
+					texture++;
 				}
 			}
-			ov = o->ov;
+			model = object->model;
 		}
-		d3_SetNodePosition(o, a);
-		d3_SetObjectRotation(o, b);
+		d3_SetNodePosition(object, position);
+		d3_SetObjectRotation(object, rotation);
 		if (parent == 0) {
-			d3_RegisterSceneObject(o);
+			d3_RegisterSceneObject(object);
 		}
-		return o;
+		return object;
 	}
-	d3_DisposeObject(o);
+	d3_DisposeObject(object);
 	return 0;
 }
-#endif
