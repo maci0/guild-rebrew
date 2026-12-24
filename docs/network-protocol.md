@@ -134,7 +134,7 @@ Native receive entry points are GoldTL `0x004210a0` and English server
 `0x1000a340`.
 
 Sources: [queue record](../src/Develop/DieGildeAddOn/command/client_queued_packet.h),
-[client enqueue](../src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c),
+[client enqueue](../src/Develop/DieGildeAddOn/command/command.c),
 [client receive](../src/Develop/Units/net/nt_Recv.c),
 [server I/O and routing](../src/Develop/DieGildeAddOnServer/server.c),
 [client dispatch](../src/Develop/DieGildeAddOn/command/command.c).
@@ -242,7 +242,7 @@ staging code accepts up to 1022 attachment bytes, plus the two-byte length.
 Each `07` frame has total length `0x91` and the attachment uses the
 `10..8f` body. [Staging](../src/Develop/DieGildeAddOn/command/cm_StageRawPacketPayload.c),
 [chunk send](../src/Develop/DieGildeAddOn/command/command.c),
-[reassembly](../src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c).
+[reassembly](../src/Develop/DieGildeAddOn/command/command.c).
 
 ### Variable-size commands
 
@@ -260,9 +260,9 @@ counter values. Length `11 00` is 17 bytes.
 ```
 
 Sources: [size routine](../src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c),
-[delta writer](../src/Develop/DieGildeAddOn/command/cm_AppendPacketFieldDelta.c),
-[value writer](../src/Develop/DieGildeAddOn/command/cm_AppendPacketFieldValue.c),
-[desire writer](../src/Develop/DieGildeAddOn/command/cm_AppendDesireDelta.c).
+[delta writer](../src/Develop/DieGildeAddOn/command/command.c),
+[value writer](../src/Develop/DieGildeAddOn/command/command.c),
+[desire writer](../src/Develop/DieGildeAddOn/command/command.c).
 
 ### System message subtypes
 
@@ -451,7 +451,7 @@ opcode length and use the sender or handler for variant-specific meanings.
 | `47`, `48` | Change player action state or set entity level. For `48`, entity ID `i32@10` and level `u8@14`. | [Player layout](../src/Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h), [level layout](../src/Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h) |
 | `4b` | In-game chat, fixed `0x80`-byte body copied at `10`. Lobby chat uses `5f/06`. | [In-game chat writer](../src/Develop/DieGildeAddOn/command/cm_RequestSendChat.c) |
 | `52` | Reduce lifespan record. | [Layout](../src/Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h) |
-| `55` | Cutscene ID `i32@10`, event kind `u8@14`, position words at `15,19,1d`, rotation words at `25,29,2d`. Event data occupies `35..60` and can include an entity ID at `45`. | [Layout](../src/Develop/DieGildeAddOn/command/cm_cut_command55.h), [writer](../src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c) |
+| `55` | Cutscene ID `i32@10`, event kind `u8@14`, position words at `15,19,1d`, rotation words at `25,29,2d`. Event data occupies `35..60` and can include an entity ID at `45`. | [Layout](../src/Develop/DieGildeAddOn/command/cm_cut_command55.h), [writer](../src/Develop/DieGildeAddOn/command/command.c) |
 | `5a` | Entity ID `i32@10`, health delta `i32@14`. | [Layout](../src/Develop/DieGildeAddOn/command/cm_modify_health_cmd.h) |
 | `5b`, `5d` | Block character or modify entity level. | [Block layout](../src/Develop/DieGildeAddOn/command/cm_block_character_cmd.h), [level layout](../src/Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h) |
 
