@@ -1,25 +1,28 @@
+/* Flag bytes of an object: the cache is stale, and the two flags of a valid cache. */
 #ifdef REBREW_GOLD
-/* ADDRESS: GOLD 0x0043b670 */
-/* ADDRESS: GOLDDE 0x0043b670 */
-char d3_InvalidateNodeRenderCacheCallback(char* a, char b)
-{
-	a[0x210] = (a[0x210] | 4);
-	if (b != 0) {
-		a[0x212] = (a[0x212] & 0x7f);
-	}
-	a[0x213] = (a[0x213] & 0xfe);
-	return 1;
-}
+#define OBJECT_FLAGS_OFF 0x210
+#define OBJECT_CACHE_FLAG_OFF 0x212
+#define OBJECT_CACHE_FLAG 0x80
+#define OBJECT_CACHE_FLAG2_OFF 0x213
+#define OBJECT_CACHE_FLAG2 0x01
 #else
+#define OBJECT_FLAGS_OFF 0x214
+#define OBJECT_CACHE_FLAG_OFF 0x216
+#define OBJECT_CACHE_FLAG 0x20
+#define OBJECT_CACHE_FLAG2_OFF 0x216
+#define OBJECT_CACHE_FLAG2 0x40
+#endif
+
+/* ADDRESS: GOLD 0x0043b670 */
 /* ADDRESS: GOLDTL 0x00438a80 */
 /* ADDRESS: GOLDDETL 0x00431c60 */
-char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit)
+/* ADDRESS: GOLDDE 0x0043b670 */
+char d3_InvalidateNodeRenderCacheCallback(char* object, char clearBit)
 {
-	*(unsigned char*) (p + 0x214) |= 4;
+	*(unsigned char*) (object + OBJECT_FLAGS_OFF) |= 4;
 	if (clearBit != 0) {
-		*(unsigned char*) (p + 0x216) &= 0xdf;
+		*(unsigned char*) (object + OBJECT_CACHE_FLAG_OFF) &= ~OBJECT_CACHE_FLAG;
 	}
-	*(unsigned char*) (p + 0x216) &= 0xbf;
+	*(unsigned char*) (object + OBJECT_CACHE_FLAG2_OFF) &= ~OBJECT_CACHE_FLAG2;
 	return 1;
 }
-#endif

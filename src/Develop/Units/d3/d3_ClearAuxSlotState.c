@@ -1,37 +1,35 @@
+/* Flags of an object, and the four auxiliary slots of its draw data. */
 #ifdef REBREW_GOLD
+#define OBJECT_AUX_FLAGS_OFF 0x211
+#define OBJECT_AUX_FLAG 4
+#define AUX_SLOT_OBJECT_OFF 0x754
+#define AUX_SLOT_SIZE 0x80
+#define AUX_SLOT_STATE_OFF 0x18
+#else
+#define OBJECT_AUX_FLAGS_OFF 0x215
+#define OBJECT_AUX_FLAG 1
+#define AUX_SLOT_OBJECT_OFF 0x1384
+#define AUX_SLOT_SIZE 0x9c
+#define AUX_SLOT_STATE_OFF 0x1c
+#endif
+
 /* ADDRESS: GOLD 0x0045cdf0 */
+/* ADDRESS: GOLDTL 0x00456df0 */
+/* ADDRESS: GOLDDETL 0x0044c5b0 */
 /* ADDRESS: GOLDDE 0x0045ce00 */
 void d3_ClearAuxSlotState(char* object)
 {
-	int offset;
-
-	if (object[0x211] & 4) {
-		if (*(int*) (object + 0x1ec) != 0) {
-			for (offset = 0; offset < 0x200; offset += 0x80) {
-				if (*(int*) (*(char**) (object + 0x1ec) + offset + 0x754) != 0) {
-					*(int*) (*(char**) (object + 0x1ec) + offset + 0x76c) = 0;
-					*(int*) (*(char**) (object + 0x1ec) + offset + 0x770) = 0;
-					*(int*) (*(char**) (object + 0x1ec) + offset + 0x774) = 0;
-				}
-			}
-		}
-	}
-}
-#else
-/* ADDRESS: GOLDTL 0x00456df0 */
-/* ADDRESS: GOLDDETL 0x0044c5b0 */
-void d3_ClearAuxSlotState(char* a)
-{
 	int i;
 
-	if ((a[0x215] & 1) != 0 && *(char**) (a + 0x1ec) != 0) {
+	if ((object[OBJECT_AUX_FLAGS_OFF] & OBJECT_AUX_FLAG) != 0 && *(char**) (object + 0x1ec) != 0) {
 		for (i = 0; i < 4; i++) {
-			if (*(int*) (*(char**) (a + 0x1ec) + i * 0x9c + 0x1384) != 0) {
-				*(int*) (*(char**) (a + 0x1ec) + i * 0x9c + 0x13a0) = 0;
-				*(int*) (*(char**) (a + 0x1ec) + i * 0x9c + 0x13a4) = 0;
-				*(int*) (*(char**) (a + 0x1ec) + i * 0x9c + 0x13a8) = 0;
+			if (*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF) != 0) {
+				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF) = 0;
+				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF +
+						 4) = 0;
+				*(int*) (*(char**) (object + 0x1ec) + i * AUX_SLOT_SIZE + AUX_SLOT_OBJECT_OFF + AUX_SLOT_STATE_OFF +
+						 8) = 0;
 			}
 		}
 	}
 }
-#endif
