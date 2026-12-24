@@ -130,6 +130,12 @@ __inline static void copy0(void* dst, void* src, int size)
 	(out)[2] = (x) * *(float*) (d3_ActiveCamera + 0x194) + (y) * *(float*) (d3_ActiveCamera + 0x1a4) +                 \
 			   (z) * *(float*) (d3_ActiveCamera + 0x1b4)
 
+/* Turns a vector into the camera's view space. */
+#define ROTATE(out, v, m)                                                                                              \
+	(out)[0] = (v)[0] * (m)[0] + (v)[1] * (m)[4] + (v)[2] * (m)[8];                                                    \
+	(out)[1] = (v)[0] * (m)[1] + (v)[1] * (m)[5] + (v)[2] * (m)[9];                                                    \
+	(out)[2] = (v)[0] * (m)[2] + (v)[1] * (m)[6] + (v)[2] * (m)[10]
+
 /* ADDRESS: GOLD 0x004439e0 */
 /* ADDRESS: GOLDDE 0x004439e0 */
 void d3_RenderFloor(FLOOR* floor, unsigned char animate)
@@ -229,9 +235,9 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 	dy = floor->position[1] - *(float*) (d3_ActiveCamera + 0x50);
 	dz = floor->position[2] - *(float*) (d3_ActiveCamera + 0x54);
 	TO_VIEW(d3_FloorOrigin, dx, dy, dz);
-	TO_VIEW(d3_FloorAxisX, floor->axis_x[0], floor->axis_x[1], floor->axis_x[2]);
-	TO_VIEW(d3_FloorAxisY, floor->axis_y[0], floor->axis_y[1], floor->axis_y[2]);
-	TO_VIEW(d3_FloorAxisZ, floor->axis_z[0], floor->axis_z[1], floor->axis_z[2]);
+	ROTATE(d3_FloorAxisX, floor->axis_x, (float*) (d3_ActiveCamera + 0x18c));
+	ROTATE(d3_FloorAxisY, floor->axis_y, (float*) (d3_ActiveCamera + 0x18c));
+	ROTATE(d3_FloorAxisZ, floor->axis_z, (float*) (d3_ActiveCamera + 0x18c));
 	if (floor->geometry_changed) {
 		changed = d3_UpdateFloorChunkLods(floor);
 		for (row = 0; row < 8; row++) {
@@ -317,10 +323,10 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 								face[0].vertices[0] = &vertex[(y + 1) * nx + x];
 								face[0].vertices[1] = &vertex[y * nx + x];
 								face[0].vertices[2] = &vertex[y * nx + x + 1];
-								face[0].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 0);
 								face[1].vertices[0] = &vertex[y * nx + x + 1];
 								face[1].vertices[1] = &vertex[(y + 1) * nx + x + 1];
 								face[1].vertices[2] = &vertex[(y + 1) * nx + x];
+								face[0].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 0);
 								face[1].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 24);
 							}
 							else {
