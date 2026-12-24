@@ -357,8 +357,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_CreateMap.c
     src/Develop/Units/d3/d3sm_Destroy.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UnlockSurface.c
-    src/Develop/Units/d3/d3_UpdateAllObjectLods.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSceneModelObject.c
     src/Develop/Units/d3/d3_SpawnObject.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_SetObjectColorRgb.c
@@ -455,8 +453,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_DrawStatusBannerText.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DrawSpriteFromSet.c
     src/Develop/Units/d2.v1/d2_DrawShapeFrameDispatch.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ReleaseSurface.c
-    src/Develop/Units/d2.v1/d2_DispatchAlchemyOrder.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DestroyElement.c
     src/Develop/Units/d2.v1/d2_DestroyHudForm.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_StartScreenFade.c
@@ -532,7 +528,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_TraverseSceneObjects.c
     src/Develop/Units/d3/d3_ProjectObjectVertices.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSkyLayer.c
-    src/Develop/Units/d2.v1/d2_UnlockSurface.c)
+    src/Develop/Units/d3/d3_UpdateAllObjectLods.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_RemoveSkyLayer.c
     src/Develop/Units/d3/d3_CreateSkyLayer.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_RaycastScreenPoint.c
@@ -569,22 +565,12 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BlendSceneLightingPreset.c
     src/Develop/Units/d3/d3_BlendObjectMorphVertices.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateSurface.c
-    src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateWindow.c
     src/Develop/Units/d2.v1/d2_StartScreenFade.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateEntityFlagPennant.c
-    src/Develop/DieGildeAddOn/game/he_GetPoemValue51.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3e_ReadSceneEvents.c
-    src/Develop/Units/d3/d3sm_Rebuild.c)
+    src/Develop/DieGildeAddOn/game/gm_GetGedichtCount.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadSceneAndTerrain.c
     src/Develop/Units/d3/d3_LoadScene.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_BindAnimTrackNodes.c
-    src/Develop/Units/d3/d3_BlendSceneLightingPreset.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetViewport.c
-    src/Develop/Units/d3/d3_CreateEntityFlagPennant.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_DeinitUniverse.c
-    src/Develop/Units/d3/d3_SetViewport.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

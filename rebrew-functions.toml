@@ -122888,13 +122888,14 @@ kind = "FUNCTION"
 ["GOLD.0x00478920"]
 size = 48
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-11-30T23:24:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CompareRgb"
 symbol = "_d2_CompareRgb"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
 
 ["GOLD.0x00478920".verification]
 source_hash = "84f6bc6bcf4294fa52f35c667afcaa7892c05ec14e4be5ae5548de72f987d31c"
@@ -122986,13 +122987,14 @@ kind = "FUNCTION"
 ["GOLD.0x00478950"]
 size = 25
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-11-30T23:25:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_WritePixelRgb"
 symbol = "_d2_WritePixelRgb"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
 
 ["GOLD.0x00478950".verification]
 source_hash = "5cf5b418ce59865b1a3f703e67de1b376465f4452f984e20859258bf8e875e82"
@@ -123085,12 +123087,13 @@ kind = "FUNCTION"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T01:00:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReadBmp24Dimensions"
 symbol = "_d2_ReadBmp24Dimensions"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLD.0x00478970".verification]
 source_hash = "db0df7019a25fd6eeebcfe8813c5b6e3f13a298bf0308452ed1d5fcbebecb740"
@@ -123195,13 +123198,13 @@ kind = "FUNCTION"
 size = 325
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReadBmp24Pixels"
 symbol = "_d2_ReadBmp24Pixels"
 kind = "FUNCTION"
 similarity = 99.173553
-moved_from = "src/Develop/Units/m_alloc/d2_ReadBmp24Pixels.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c"
 
 ["GOLD.0x004789f0".verification]
 source_hash = "dac2678c2b5e75c3217556860dd424515daeb5a1e3ea3c68f2757ef8dd593fa1"
@@ -123294,13 +123297,14 @@ kind = "FUNCTION"
 ["GOLD.0x00478b40"]
 size = 122
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:48:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_LoadBmp24Surface"
 symbol = "_d2_LoadBmp24Surface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLD.0x00478b40".verification]
 source_hash = "db0df7019a25fd6eeebcfe8813c5b6e3f13a298bf0308452ed1d5fcbebecb740"
@@ -123399,13 +123403,14 @@ updated_by = "test"
 ["GOLD.0x00478bc0"]
 size = 122
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CopyRgb24ToSurface16"
 symbol = "_d2_CopyRgb24ToSurface16"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
 
 ["GOLD.0x00478bc0".verification]
 source_hash = "2eb1c79dae7ca3a7e5d09f36f05cd2565dbfa3008f00b4f05fa37e3b98c193bf"
@@ -123522,13 +123527,14 @@ kind = "FUNCTION"
 ["GOLD.0x00478c40"]
 size = 109
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T20:01:43+00:00"
-file = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CopySurface16ToRgb24"
 symbol = "_d2_CopySurface16ToRgb24"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
 
 ["GOLD.0x00478c40".verification]
 source_hash = "2eb1c79dae7ca3a7e5d09f36f05cd2565dbfa3008f00b4f05fa37e3b98c193bf"
@@ -123628,13 +123634,13 @@ updated_by = "test"
 size = 754
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:38:51+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CreateSurface"
 symbol = "_d2_CreateSurface"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gfx_CreateSurface.c"
+moved_from = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
 
 ["GOLD.0x00478cb0".verification]
 source_hash = "574e453e9ff4d5713d33cac9a49eea8766ccf3be99430ab2233e25ad149421b3"
@@ -123734,13 +123740,13 @@ updated_by = "test"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReleaseSurface"
 symbol = "_d2_ReleaseSurface"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_DestroySurface.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
 
 ["GOLD.0x00478fb0".verification]
 source_hash = "ce3fedf523cc21f4a734453ec1fca29929a28d54d081201f967519902d037a9e"
@@ -123839,12 +123845,13 @@ updated_by = "test"
 size = 179
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:33:34+00:00"
-file = "src/Develop/Units/d2.v1/d2_LockSurface.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_LockSurface"
 symbol = "_d2_LockSurface"
 kind = "FUNCTION"
 similarity = 94.915254
+moved_from = "src/Develop/Units/d2.v1/d2_LockSurface.c"
 
 ["GOLD.0x00479010".verification]
 source_hash = "afcbd111c22c9fe6aaf6805be512eb415a2f9c664d50df1b4d59799547cfca75"
@@ -123949,13 +123956,13 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_UnlockSurface"
 symbol = "_d2_UnlockSurface"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c"
+moved_from = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
 
 ["GOLD.0x004790d0".verification]
 source_hash = "228875f3297c6dee5ab81c4622f68a779108f72d7c4df53fe58e89d8d53b75a7"
@@ -124048,12 +124055,13 @@ kind = "FUNCTION"
 size = 40
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_QuerySurfaceDesc.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_QuerySurfaceDesc"
 name = "d2_QuerySurfaceDesc"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_QuerySurfaceDesc.c"
 
 ["GOLD.0x00479110".verification]
 source_hash = "c3b1a1232aa8d58aa57a88388971e9ca1c935e21498433d74aa6a5e2414346e4"
@@ -124080,13 +124088,14 @@ measured_at = "2026-12-23T12:25:20+00:00"
 ["GOLD.0x00479140"]
 size = 808
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T13:50:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurface"
 symbol = "_d2_BlitSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
 
 ["GOLD.0x00479140".verification]
 source_hash = "d6fe0249a4fd7293132d48b3e993da031368c68ba9eba8fae8452cccde73135e"
@@ -124185,13 +124194,14 @@ updated_by = "test"
 ["GOLD.0x00479470"]
 size = 51
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T01:31:54+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurfaceToSurface"
 symbol = "_d2_BlitSurfaceToSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
 
 ["GOLD.0x00479470".verification]
 source_hash = "05ce7398f760c29a221b886d33f581d38f64fb6fadd0014094cb8637d788dbec"
@@ -124284,13 +124294,13 @@ kind = "FUNCTION"
 size = 324
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceClipped.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurfaceClipped"
 symbol = "_d2_BlitSurfaceClipped"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_BlitSurfaceClipped.c"
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceClipped.c"
 
 ["GOLD.0x004794b0".verification]
 source_hash = "ed92ed2fed5aa88b70fa882f78f2374f45a1c3b3fa84477cbbd2acd02eede9d0"
@@ -124383,13 +124393,14 @@ kind = "FUNCTION"
 ["GOLD.0x00479600"]
 size = 176
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-02T19:33:54+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurfaceToTexture"
 symbol = "_d2_BlitSurfaceToTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c"
 
 ["GOLD.0x00479600".verification]
 source_hash = "bf3fd28bd62024d7c09ea2c283d29b69adc71aa89afaefd65beb0794cf6355ce"
@@ -124500,12 +124511,13 @@ kind = "FUNCTION"
 size = 178
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ClearSurface"
 symbol = "_d2_ClearSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
 
 ["GOLD.0x004796b0".verification]
 source_hash = "fa74da94f89a91579b6674607a16c10bfb09b223155145b796f625232d56ae0a"
@@ -124610,12 +124622,13 @@ kind = "FUNCTION"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T15:30:18+00:00"
-file = "src/Develop/Units/d2.v1/d2_CloneSurface.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CloneSurface"
 symbol = "_d2_CloneSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CloneSurface.c"
 
 ["GOLD.0x00479770".verification]
 source_hash = "5056e7351b8227ac27a869ca5761b13fc91d7e2b6e78bd119fd9f3937758f731"
@@ -124708,13 +124721,13 @@ kind = "FUNCTION"
 size = 279
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearSurfaceClippedRect.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ClearSurfaceClippedRect"
 symbol = "_d2_ClearSurfaceClippedRect"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_ClearSurfaceClippedRect.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ClearSurfaceClippedRect.c"
 
 ["GOLD.0x004797c0".verification]
 source_hash = "43a2600904b9b716c0041671b248797a5c60f45405496321525fc853ed5bb07d"
@@ -124807,13 +124820,14 @@ kind = "FUNCTION"
 ["GOLD.0x004798e0"]
 size = 226
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-14T21:38:53+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReadSurfacePixel"
 symbol = "_d2_ReadSurfacePixel"
 kind = "FUNCTION"
 similarity = 86.624203
+moved_from = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
 
 ["GOLD.0x004798e0".verification]
 source_hash = "bd0cfd6ba58bb6c03a04eb7efe914f14656480db3c8adec673f2157cc83cd7f7"
@@ -124913,12 +124927,13 @@ updated_by = "test"
 size = 369
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_WriteSurfacePixel"
 kind = "FUNCTION"
 name = "d2_WriteSurfacePixel"
 similarity = 92.481203
+moved_from = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
 
 ["GOLD.0x004799d0".verification]
 source_hash = "310535ca066ffa407536044b894cf36396adbbdb84c40925282029cb94a42c47"
@@ -124945,13 +124960,14 @@ measured_at = "2026-12-22T17:22:47+00:00"
 ["GOLD.0x00479b50"]
 size = 36
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-11-30T22:19:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_WritePixel16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_WritePixel16"
 symbol = "_d2_WritePixel16"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_WritePixel16.c"
 
 ["GOLD.0x00479b50".verification]
 source_hash = "55fed70e2bd1e6b2033ef2113552993df414541aded833b31c20f79ec6164745"
@@ -125044,12 +125060,13 @@ kind = "FUNCTION"
 size = 82
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-06T15:30:37+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_SetPixel16"
 symbol = "_d2_SetPixel16"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
 
 ["GOLD.0x00479b80".verification]
 source_hash = "2103866202f92fa5919d4a41a66384d58c04d51709cec6ad64248e4a672c03bd"
@@ -125141,13 +125158,14 @@ kind = "FUNCTION"
 ["GOLD.0x00479be0"]
 size = 216
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:08:29+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_DrawSurfaceRect"
 symbol = "_d2_DrawSurfaceRect"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c"
 
 ["GOLD.0x00479be0".verification]
 source_hash = "e91694e82c52dd916089109b1b9523893b39939689a271147a133b6d4e7b2882"
@@ -125239,13 +125257,14 @@ kind = "FUNCTION"
 ["GOLD.0x00479cc0"]
 size = 43
 status = "EXACT"
-updated_by = "rename"
-updated_at = "2026-12-07T09:56:56+00:00"
-file = "src/Develop/Units/d2.v1/shp_BuildLightTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:38+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_SetSurfaceClipRectGold"
 symbol = "_d2_SetSurfaceClipRectGold"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/shp_BuildLightTable.c"
 
 ["GOLD.0x00479cc0".verification]
 source_hash = "dbb931e8d81e159a60c336223c052cca00bd7284984693e3b64aaac649c04f73"
@@ -421222,13 +421241,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00478930"]
 size = 48
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CompareRgb"
 kind = "FUNCTION"
 symbol = "_d2_CompareRgb"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
 
 ["GOLDDE.0x00478930".verification]
 source_hash = "b5a4fbcdb4861baadb6211fef25d4085789a12e95f10d00647074ef80edf31c0"
@@ -421255,13 +421275,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00478960"]
 size = 25
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_WritePixelRgb"
 kind = "FUNCTION"
 symbol = "_d2_WritePixelRgb"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
 
 ["GOLDDE.0x00478960".verification]
 source_hash = "ab606bdbf72cf9073196752ee965a4a2e71552ede066d7af9c35ec3e498b5219"
@@ -421288,13 +421309,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00478980"]
 size = 122
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReadBmp24Dimensions"
 kind = "FUNCTION"
 symbol = "_d2_ReadBmp24Dimensions"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLDDE.0x00478980".verification]
 source_hash = "db0df7019a25fd6eeebcfe8813c5b6e3f13a298bf0308452ed1d5fcbebecb740"
@@ -421322,13 +421344,13 @@ measured_at = "2026-12-23T12:20:58+00:00"
 size = 325
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReadBmp24Pixels"
 kind = "FUNCTION"
 symbol = "_d2_ReadBmp24Pixels"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_ReadBmp24Pixels.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c"
 
 ["GOLDDE.0x00478a00".verification]
 source_hash = "ab420b3b1a1748be75167eae1efdf5934743712e8b10964b74c95f5abe3e44a4"
@@ -421355,13 +421377,14 @@ measured_at = "2026-12-21T08:59:16+00:00"
 ["GOLDDE.0x00478b50"]
 size = 122
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:49:07+00:00"
-file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_LoadBmp24Surface"
 kind = "FUNCTION"
 symbol = "_d2_LoadBmp24Surface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLDDE.0x00478b50".verification]
 source_hash = "db0df7019a25fd6eeebcfe8813c5b6e3f13a298bf0308452ed1d5fcbebecb740"
@@ -421394,13 +421417,14 @@ updated_by = "test"
 ["GOLDDE.0x00478bd0"]
 size = 122
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CopyRgb24ToSurface16"
 kind = "FUNCTION"
 symbol = "_d2_CopyRgb24ToSurface16"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
 
 ["GOLDDE.0x00478bd0".verification]
 source_hash = "2eb1c79dae7ca3a7e5d09f36f05cd2565dbfa3008f00b4f05fa37e3b98c193bf"
@@ -421439,13 +421463,14 @@ updated_by = "test"
 ["GOLDDE.0x00478c50"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CopySurface16ToRgb24"
 kind = "FUNCTION"
 symbol = "_d2_CopySurface16ToRgb24"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c"
 
 ["GOLDDE.0x00478c50".verification]
 source_hash = "2eb1c79dae7ca3a7e5d09f36f05cd2565dbfa3008f00b4f05fa37e3b98c193bf"
@@ -421473,13 +421498,13 @@ measured_at = "2026-12-22T17:50:21+00:00"
 size = 754
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:39:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CreateSurface"
 kind = "FUNCTION"
 symbol = "_d2_CreateSurface"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gfx_CreateSurface.c"
+moved_from = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
 
 ["GOLDDE.0x00478cc0".verification]
 source_hash = "574e453e9ff4d5713d33cac9a49eea8766ccf3be99430ab2233e25ad149421b3"
@@ -421513,13 +421538,13 @@ updated_by = "test"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReleaseSurface"
 kind = "FUNCTION"
 symbol = "_d2_ReleaseSurface"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_DestroySurface.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
 
 ["GOLDDE.0x00478fc0".verification]
 source_hash = "ce3fedf523cc21f4a734453ec1fca29929a28d54d081201f967519902d037a9e"
@@ -421546,13 +421571,14 @@ measured_at = "2026-12-22T22:04:18+00:00"
 ["GOLDDE.0x00479020"]
 size = 179
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_LockSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_LockSurface"
 kind = "FUNCTION"
 symbol = "_d2_LockSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_LockSurface.c"
 
 ["GOLDDE.0x00479020".verification]
 source_hash = "90938b7726a5d5fc853b398331b392687edfa1249506330809a50aba77109b51"
@@ -421580,13 +421606,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_UnlockSurface"
 kind = "FUNCTION"
 symbol = "_d2_UnlockSurface"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c"
+moved_from = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
 
 ["GOLDDE.0x004790e0".verification]
 source_hash = "228875f3297c6dee5ab81c4622f68a779108f72d7c4df53fe58e89d8d53b75a7"
@@ -421613,13 +421639,14 @@ measured_at = "2026-12-22T19:59:31+00:00"
 ["GOLDDE.0x00479120"]
 size = 40
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_QuerySurfaceDesc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_QuerySurfaceDesc"
 kind = "FUNCTION"
 symbol = "_d2_QuerySurfaceDesc"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_QuerySurfaceDesc.c"
 
 ["GOLDDE.0x00479120".verification]
 source_hash = "c3b1a1232aa8d58aa57a88388971e9ca1c935e21498433d74aa6a5e2414346e4"
@@ -421646,13 +421673,14 @@ measured_at = "2026-12-23T12:25:41+00:00"
 ["GOLDDE.0x00479150"]
 size = 808
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurface"
 kind = "FUNCTION"
 symbol = "_d2_BlitSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
 
 ["GOLDDE.0x00479150".verification]
 source_hash = "d6fe0249a4fd7293132d48b3e993da031368c68ba9eba8fae8452cccde73135e"
@@ -421679,13 +421707,14 @@ measured_at = "2026-12-22T19:57:41+00:00"
 ["GOLDDE.0x00479480"]
 size = 51
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurfaceToSurface"
 kind = "FUNCTION"
 symbol = "_d2_BlitSurfaceToSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
 
 ["GOLDDE.0x00479480".verification]
 source_hash = "bb25b375c8c33e19218e6a1052ac023ebb3d658421de117e7967729c26bdb4d2"
@@ -421713,13 +421742,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 324
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceClipped.c"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurfaceClipped"
 kind = "FUNCTION"
 symbol = "_d2_BlitSurfaceClipped"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_BlitSurfaceClipped.c"
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceClipped.c"
 
 ["GOLDDE.0x004794c0".verification]
 source_hash = "ed92ed2fed5aa88b70fa882f78f2374f45a1c3b3fa84477cbbd2acd02eede9d0"
@@ -421746,13 +421775,14 @@ measured_at = "2026-12-22T19:57:04+00:00"
 ["GOLDDE.0x00479610"]
 size = 176
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurfaceToTexture"
 kind = "FUNCTION"
 symbol = "_d2_BlitSurfaceToTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c"
 
 ["GOLDDE.0x00479610".verification]
 source_hash = "648055fa6f5be73ff0dd657977b66fa88565c8256889c2eab8f7d374ad798fcf"
@@ -421779,13 +421809,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004796c0"]
 size = 178
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ClearSurface"
 kind = "FUNCTION"
 symbol = "_d2_ClearSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
 
 ["GOLDDE.0x004796c0".verification]
 source_hash = "fa74da94f89a91579b6674607a16c10bfb09b223155145b796f625232d56ae0a"
@@ -421812,13 +421843,14 @@ measured_at = "2026-12-22T19:57:18+00:00"
 ["GOLDDE.0x00479780"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_CloneSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CloneSurface"
 kind = "FUNCTION"
 symbol = "_d2_CloneSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CloneSurface.c"
 
 ["GOLDDE.0x00479780".verification]
 source_hash = "5056e7351b8227ac27a869ca5761b13fc91d7e2b6e78bd119fd9f3937758f731"
@@ -421846,13 +421878,13 @@ measured_at = "2026-12-22T17:21:19+00:00"
 size = 279
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearSurfaceClippedRect.c"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ClearSurfaceClippedRect"
 kind = "FUNCTION"
 symbol = "_d2_ClearSurfaceClippedRect"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_ClearSurfaceClippedRect.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ClearSurfaceClippedRect.c"
 
 ["GOLDDE.0x004797d0".verification]
 source_hash = "43a2600904b9b716c0041671b248797a5c60f45405496321525fc853ed5bb07d"
@@ -421879,13 +421911,14 @@ measured_at = "2026-12-22T19:57:18+00:00"
 ["GOLDDE.0x004798f0"]
 size = 226
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReadSurfacePixel"
 kind = "FUNCTION"
 symbol = "_d2_ReadSurfacePixel"
 similarity = 87.341772
+moved_from = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
 
 ["GOLDDE.0x004798f0".verification]
 source_hash = "bd0cfd6ba58bb6c03a04eb7efe914f14656480db3c8adec673f2157cc83cd7f7"
@@ -421912,13 +421945,14 @@ measured_at = "2026-12-22T17:22:21+00:00"
 ["GOLDDE.0x004799e0"]
 size = 369
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_WriteSurfacePixel"
 kind = "FUNCTION"
 symbol = "_d2_WriteSurfacePixel"
 similarity = 92.988929
+moved_from = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
 
 ["GOLDDE.0x004799e0".verification]
 source_hash = "310535ca066ffa407536044b894cf36396adbbdb84c40925282029cb94a42c47"
@@ -421945,13 +421979,14 @@ measured_at = "2026-12-22T17:23:03+00:00"
 ["GOLDDE.0x00479b60"]
 size = 36
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_WritePixel16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_WritePixel16"
 kind = "FUNCTION"
 symbol = "_d2_WritePixel16"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_WritePixel16.c"
 
 ["GOLDDE.0x00479b60".verification]
 source_hash = "def7df54ada663b9bee35654cf820cfa23ca383768b23ac781848ca5a87eb0d9"
@@ -421978,13 +422013,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00479b90"]
 size = 82
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_SetPixel16"
 kind = "FUNCTION"
 symbol = "_d2_SetPixel16"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
 
 ["GOLDDE.0x00479b90".verification]
 source_hash = "ad1be5cdb4cc95df9349ce568fd5006aa7a2b6283bb0be87cf36f007174390aa"
@@ -422011,13 +422047,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00479bf0"]
 size = 216
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_DrawSurfaceRect"
 kind = "FUNCTION"
 symbol = "_d2_DrawSurfaceRect"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c"
 
 ["GOLDDE.0x00479bf0".verification]
 source_hash = "70b24369bf9374826a85905f15e1e7658c1a9338e379d471c4cb83c797307ff8"
@@ -422044,13 +422081,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00479cd0"]
 size = 43
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/shp_BuildLightTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:44+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_SetSurfaceClipRectGold"
 kind = "FUNCTION"
 symbol = "_d2_SetSurfaceClipRectGold"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/shp_BuildLightTable.c"
 
 ["GOLDDE.0x00479cd0".verification]
 source_hash = "dbb931e8d81e159a60c336223c052cca00bd7284984693e3b64aaac649c04f73"
@@ -581056,13 +581094,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00467fd0"]
 size = 48
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CompareRgb"
 kind = "FUNCTION"
 symbol = "_d2_CompareRgb"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
 
 ["GOLDDETL.0x00467fd0".verification]
 source_hash = "84f6bc6bcf4294fa52f35c667afcaa7892c05ec14e4be5ae5548de72f987d31c"
@@ -581090,12 +581129,13 @@ measured_at = "2026-12-12T00:57:37+00:00"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:42:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReadBmp24Dimensions"
 kind = "FUNCTION"
 symbol = "_d2_ReadBmp24Dimensions"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLDDETL.0x00468000".verification]
 source_hash = "db0df7019a25fd6eeebcfe8813c5b6e3f13a298bf0308452ed1d5fcbebecb740"
@@ -581122,14 +581162,14 @@ measured_at = "2026-12-23T12:21:12+00:00"
 ["GOLDDETL.0x00468080"]
 size = 521
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:39:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_LoadBmpToSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_LoadBmpToSurface"
 kind = "FUNCTION"
 symbol = "_d2_LoadBmpToSurface"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_LoadBmpToSurface.c"
+moved_from = "src/Develop/Units/d2.v1/d2_LoadBmpToSurface.c"
 
 ["GOLDDETL.0x00468080".verification]
 source_hash = "c120bd4155edfd33f5d513428425640e20386092dbb9a7d288c45145c259645a"
@@ -581168,12 +581208,13 @@ updated_by = "test"
 size = 154
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:42:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_LoadBmp24Surface"
 kind = "FUNCTION"
 symbol = "_d2_LoadBmp24Surface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLDDETL.0x00468290".verification]
 source_hash = "db0df7019a25fd6eeebcfe8813c5b6e3f13a298bf0308452ed1d5fcbebecb740"
@@ -581201,12 +581242,13 @@ measured_at = "2026-12-23T12:21:12+00:00"
 size = 78
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:48:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReleaseSurface"
 kind = "FUNCTION"
 symbol = "_d2_ReleaseSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
 
 ["GOLDDETL.0x00468330".verification]
 source_hash = "d65f336dadc2edf1ef9fdd63e5a39506b1213f056358aa25ed46c0429ccede70"
@@ -581233,13 +581275,14 @@ measured_at = "2026-12-22T22:04:37+00:00"
 ["GOLDDETL.0x00468380"]
 size = 143
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_LockSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_LockSurface"
 kind = "FUNCTION"
 symbol = "_d2_LockSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_LockSurface.c"
 
 ["GOLDDETL.0x00468380".verification]
 source_hash = "afcbd111c22c9fe6aaf6805be512eb415a2f9c664d50df1b4d59799547cfca75"
@@ -581266,13 +581309,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00468410"]
 size = 85
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_UnlockSurface"
 kind = "FUNCTION"
 symbol = "_d2_UnlockSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
 
 ["GOLDDETL.0x00468410".verification]
 source_hash = "579e9819f70de809e8661521e3df8917aeead11f39e5827f5c48ecbe378f3da9"
@@ -581299,13 +581343,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00468470"]
 size = 31
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetSurfaceDesc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_GetSurfaceDesc"
 kind = "FUNCTION"
 symbol = "_d2_GetSurfaceDesc"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetSurfaceDesc.c"
 
 ["GOLDDETL.0x00468470".verification]
 source_hash = "357dc951cde82ace6df8e1f64bcc4ce58d1455df122d7af37a6325b4161fc8d9"
@@ -581332,13 +581377,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00468490"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTextureBytes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_UpdateTextureBytes"
 kind = "FUNCTION"
 symbol = "_d2_UpdateTextureBytes"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTextureBytes.c"
 
 ["GOLDDETL.0x00468490".verification]
 source_hash = "8c4d9c37e1b8ad8895a30c033e4a75c306000e5c97547d144596f9844407b0f9"
@@ -581365,13 +581411,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x004684d0"]
 size = 690
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:16:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceCore.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurfaceCore"
 kind = "FUNCTION"
 symbol = "_d2_BlitSurfaceCore"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceCore.c"
 
 ["GOLDDETL.0x004684d0".verification]
 source_hash = "f9ccb44bd9c18de113449d6fe7535a2dee95a061e06a8361b6aaf1e9dc29607a"
@@ -581416,13 +581463,14 @@ updated_by = "test"
 ["GOLDDETL.0x00468790"]
 size = 570
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurface"
 kind = "FUNCTION"
 symbol = "_d2_BlitSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
 
 ["GOLDDETL.0x00468790".verification]
 source_hash = "d6fe0249a4fd7293132d48b3e993da031368c68ba9eba8fae8452cccde73135e"
@@ -581449,13 +581497,14 @@ measured_at = "2026-12-22T19:58:01+00:00"
 ["GOLDDETL.0x004689d0"]
 size = 51
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitSurfaceToSurface"
 kind = "FUNCTION"
 symbol = "_d2_BlitSurfaceToSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
 
 ["GOLDDETL.0x004689d0".verification]
 source_hash = "05ce7398f760c29a221b886d33f581d38f64fb6fadd0014094cb8637d788dbec"
@@ -581482,13 +581531,14 @@ measured_at = "2026-12-18T01:32:02+00:00"
 ["GOLDDETL.0x00468a10"]
 size = 369
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitBufferToSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_BlitBufferToSurface"
 kind = "FUNCTION"
 symbol = "_d2_BlitBufferToSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitBufferToSurface.c"
 
 ["GOLDDETL.0x00468a10".verification]
 source_hash = "dd672218d70f2630c0fcfb44ceb15b5defbc3908a95f083b8b87f39f7de09c1d"
@@ -581515,13 +581565,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00468b90"]
 size = 141
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ClearSurface"
 kind = "FUNCTION"
 symbol = "_d2_ClearSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
 
 ["GOLDDETL.0x00468b90".verification]
 source_hash = "fa74da94f89a91579b6674607a16c10bfb09b223155145b796f625232d56ae0a"
@@ -581548,13 +581599,14 @@ measured_at = "2026-12-22T19:57:38+00:00"
 ["GOLDDETL.0x00468c20"]
 size = 186
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T05:13:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ReadSurfacePixel"
 kind = "FUNCTION"
 symbol = "_d2_ReadSurfacePixel"
 similarity = 85.294117
+moved_from = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
 
 ["GOLDDETL.0x00468c20".verification]
 source_hash = "bd0cfd6ba58bb6c03a04eb7efe914f14656480db3c8adec673f2157cc83cd7f7"
@@ -581587,13 +581639,14 @@ updated_by = "test"
 ["GOLDDETL.0x00468ce0"]
 size = 349
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_WriteSurfacePixel"
 kind = "FUNCTION"
 symbol = "_d2_WriteSurfacePixel"
 similarity = 90.76923
+moved_from = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
 
 ["GOLDDETL.0x00468ce0".verification]
 source_hash = "310535ca066ffa407536044b894cf36396adbbdb84c40925282029cb94a42c47"
@@ -581620,13 +581673,14 @@ measured_at = "2026-12-22T17:23:26+00:00"
 ["GOLDDETL.0x00468e40"]
 size = 43
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_SetSurfaceClipRect"
 kind = "FUNCTION"
 symbol = "_d2_SetSurfaceClipRect"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c"
 
 ["GOLDDETL.0x00468e40".verification]
 source_hash = "0ee0984b973da337e7ef5361fc07c12ec16874602d7957d3e54551d05baa097b"
@@ -581653,13 +581707,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00468e70"]
 size = 565
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:19:17+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_CreateSurface"
 kind = "FUNCTION"
 symbol = "_d2_CreateSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
 
 ["GOLDDETL.0x00468e70".verification]
 source_hash = "7ffb98ac92832dabf3641ca09009678fa09c26dcc332e83aedd70aec3687f5f5"
@@ -581698,13 +581753,14 @@ updated_by = "test"
 ["GOLDDETL.0x004690b0"]
 size = 302
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearSurfaceRect.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:50+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 name = "d2_ClearSurfaceRect"
 kind = "FUNCTION"
 symbol = "_d2_ClearSurfaceRect"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearSurfaceRect.c"
 
 ["GOLDDETL.0x004690b0".verification]
 source_hash = "2aefaefbb76682e8c89959a96525625650d494c7cd6e0b2e363b36fe504dd40c"
@@ -804946,13 +805002,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 647
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetBMPData.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_GetBMPData"
 name = "d2_GetBMPData"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_GetBMPData.c"
+moved_from = "src/Develop/Units/d2.v1/d2_GetBMPData.c"
 
 ["GOLDTL.0x004754b0".verification]
 source_hash = "cc2c10670f76d610102856e6b4097ac119628dc8b98b05df2af103c14e6f6d12"
@@ -805004,13 +805060,13 @@ updated_by = "test"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_LoadBitmap8.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_LoadBitmap8"
 kind = "FUNCTION"
 name = "d2_LoadBitmap8"
 similarity = 96.296296
-moved_from = "src/Develop/Units/m_alloc/d2_LoadBitmap8.c"
+moved_from = "src/Develop/Units/d2.v1/d2_LoadBitmap8.c"
 
 ["GOLDTL.0x00475740".verification]
 source_hash = "521bedf011f918d465cf49bb749f4a470167809ef9241b78c49e493f2b7ea9dc"
@@ -805038,12 +805094,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 48
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_CompareRgb"
 kind = "FUNCTION"
 name = "d2_CompareRgb"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CompareRgb.c"
 
 ["GOLDTL.0x00475780".verification]
 source_hash = "84f6bc6bcf4294fa52f35c667afcaa7892c05ec14e4be5ae5548de72f987d31c"
@@ -805071,12 +805128,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 25
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_WritePixelRgb"
 kind = "FUNCTION"
 name = "d2_WritePixelRgb"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_WritePixelRgb.c"
 
 ["GOLDTL.0x004757b0".verification]
 source_hash = "5cf5b418ce59865b1a3f703e67de1b376465f4452f984e20859258bf8e875e82"
@@ -805104,12 +805162,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 84
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:48:08+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetBmpBitDepth.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_GetBmpBitDepth"
 kind = "FUNCTION"
 name = "d2_GetBmpBitDepth"
 similarity = 96.875
+moved_from = "src/Develop/Units/d2.v1/d2_GetBmpBitDepth.c"
 
 ["GOLDTL.0x004757d0".verification]
 source_hash = "2ade56ac724692391eb6972f054a2aa02888578cd412456d7fcdc628f5675f6e"
@@ -805137,12 +805196,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 122
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:42:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_ReadBmp24Dimensions"
 kind = "FUNCTION"
 name = "d2_ReadBmp24Dimensions"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLDTL.0x00475830".verification]
 source_hash = "db0df7019a25fd6eeebcfe8813c5b6e3f13a298bf0308452ed1d5fcbebecb740"
@@ -805170,13 +805230,13 @@ measured_at = "2026-12-23T12:20:18+00:00"
 size = 325
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_ReadBmp24Pixels"
 name = "d2_ReadBmp24Pixels"
 kind = "FUNCTION"
 similarity = 99.173553
-moved_from = "src/Develop/Units/m_alloc/d2_ReadBmp24Pixels.c"
+moved_from = "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c"
 
 ["GOLDTL.0x004758b0".verification]
 source_hash = "dac2678c2b5e75c3217556860dd424515daeb5a1e3ea3c68f2757ef8dd593fa1"
@@ -805227,14 +805287,14 @@ updated_by = "test"
 ["GOLDTL.0x00475a00"]
 size = 521
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:56:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_LoadBmpToSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_LoadBmpToSurface"
 name = "d2_LoadBmpToSurface"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d2_LoadBmpToSurface.c"
+moved_from = "src/Develop/Units/d2.v1/d2_LoadBmpToSurface.c"
 
 ["GOLDTL.0x00475a00".verification]
 source_hash = "c120bd4155edfd33f5d513428425640e20386092dbb9a7d288c45145c259645a"
@@ -805279,12 +805339,13 @@ updated_by = "test"
 size = 154
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:42:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_LoadBmp24Surface"
 kind = "FUNCTION"
 name = "d2_LoadBmp24Surface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
 
 ["GOLDTL.0x00475c10".verification]
 source_hash = "db0df7019a25fd6eeebcfe8813c5b6e3f13a298bf0308452ed1d5fcbebecb740"
@@ -805312,12 +805373,13 @@ measured_at = "2026-12-23T12:20:18+00:00"
 size = 366
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_SaveBMP24.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_SaveBMP24"
 kind = "FUNCTION"
 name = "d2_SaveBMP24"
 similarity = 99.122807
+moved_from = "src/Develop/Units/d2.v1/d2_SaveBMP24.c"
 
 ["GOLDTL.0x00475cb0".verification]
 source_hash = "038631664ec91c9e428f3df3eb4ff2666fe7eef3f6955635943639e26132dbc9"
@@ -805345,12 +805407,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 279
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_WriteBmpFile.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_WriteBmpFile"
 name = "d2_WriteBmpFile"
 kind = "FUNCTION"
 similarity = 98.837209
+moved_from = "src/Develop/Units/d2.v1/d2_WriteBmpFile.c"
 
 ["GOLDTL.0x00475e20".verification]
 source_hash = "1847b1f72eea8bba3021a87b93a729927d1d23fd17e74156c5c334984192736a"
@@ -805404,12 +805467,13 @@ kind = "FUNCTION"
 size = 61
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_FillSurfaceConst.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_FillSurfaceConst"
 kind = "FUNCTION"
 name = "d2_FillSurfaceConst"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FillSurfaceConst.c"
 
 ["GOLDTL.0x00475f40".verification]
 source_hash = "0aaadf04c59bd74f80b26c785aa7992b0ba8985c7762783cb72b96b3d8ee3272"
@@ -805437,12 +805501,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 78
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:48:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_ReleaseSurface"
 kind = "FUNCTION"
 name = "d2_ReleaseSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
 
 ["GOLDTL.0x00475f80".verification]
 source_hash = "d65f336dadc2edf1ef9fdd63e5a39506b1213f056358aa25ed46c0429ccede70"
@@ -805470,12 +805535,13 @@ measured_at = "2026-12-22T22:04:15+00:00"
 size = 143
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:33:37+00:00"
-file = "src/Develop/Units/d2.v1/d2_LockSurface.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_LockSurface"
 kind = "FUNCTION"
 name = "d2_LockSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_LockSurface.c"
 
 ["GOLDTL.0x00475fd0".verification]
 source_hash = "afcbd111c22c9fe6aaf6805be512eb415a2f9c664d50df1b4d59799547cfca75"
@@ -805515,12 +805581,13 @@ updated_by = "verify"
 size = 85
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_UnlockSurface"
 kind = "FUNCTION"
 name = "d2_UnlockSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
 
 ["GOLDTL.0x00476060".verification]
 source_hash = "579e9819f70de809e8661521e3df8917aeead11f39e5827f5c48ecbe378f3da9"
@@ -805548,12 +805615,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 31
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetSurfaceDesc.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_GetSurfaceDesc"
 kind = "FUNCTION"
 name = "d2_GetSurfaceDesc"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetSurfaceDesc.c"
 
 ["GOLDTL.0x004760c0".verification]
 source_hash = "357dc951cde82ace6df8e1f64bcc4ce58d1455df122d7af37a6325b4161fc8d9"
@@ -805581,12 +805649,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateTextureBytes.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_UpdateTextureBytes"
 kind = "FUNCTION"
 name = "d2_UpdateTextureBytes"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateTextureBytes.c"
 
 ["GOLDTL.0x004760e0".verification]
 source_hash = "8c4d9c37e1b8ad8895a30c033e4a75c306000e5c97547d144596f9844407b0f9"
@@ -805613,13 +805682,14 @@ measured_at = "2026-12-12T00:55:24+00:00"
 ["GOLDTL.0x00476120"]
 size = 690
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:34:50+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceCore.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_BlitSurfaceCore"
 name = "d2_BlitSurfaceCore"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceCore.c"
 
 ["GOLDTL.0x00476120".verification]
 source_hash = "f9ccb44bd9c18de113449d6fe7535a2dee95a061e06a8361b6aaf1e9dc29607a"
@@ -805671,12 +805741,13 @@ updated_by = "test"
 size = 570
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_BlitSurface"
 name = "d2_BlitSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
 
 ["GOLDTL.0x004763e0".verification]
 source_hash = "d6fe0249a4fd7293132d48b3e993da031368c68ba9eba8fae8452cccde73135e"
@@ -805734,12 +805805,13 @@ updated_by = "match"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_BlitSurfaceToSurface"
 kind = "FUNCTION"
 name = "d2_BlitSurfaceToSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
 
 ["GOLDTL.0x00476620".verification]
 source_hash = "05ce7398f760c29a221b886d33f581d38f64fb6fadd0014094cb8637d788dbec"
@@ -805767,12 +805839,13 @@ measured_at = "2026-12-18T01:31:46+00:00"
 size = 396
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_BlitSurfaceToTexture"
 kind = "FUNCTION"
 name = "d2_BlitSurfaceToTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c"
 
 ["GOLDTL.0x00476660".verification]
 source_hash = "bf3fd28bd62024d7c09ea2c283d29b69adc71aa89afaefd65beb0794cf6355ce"
@@ -805800,12 +805873,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 369
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_BlitBufferToSurface.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_BlitBufferToSurface"
 kind = "FUNCTION"
 name = "d2_BlitBufferToSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BlitBufferToSurface.c"
 
 ["GOLDTL.0x004767f0".verification]
 source_hash = "dd672218d70f2630c0fcfb44ceb15b5defbc3908a95f083b8b87f39f7de09c1d"
@@ -805833,12 +805907,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_ClearSurface"
 kind = "FUNCTION"
 name = "d2_ClearSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearSurface.c"
 
 ["GOLDTL.0x00476970".verification]
 source_hash = "fa74da94f89a91579b6674607a16c10bfb09b223155145b796f625232d56ae0a"
@@ -805866,12 +805941,13 @@ measured_at = "2026-12-22T19:56:36+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_CloneSurface.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_CloneSurface"
 kind = "FUNCTION"
 name = "d2_CloneSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CloneSurface.c"
 
 ["GOLDTL.0x00476a00".verification]
 source_hash = "5056e7351b8227ac27a869ca5761b13fc91d7e2b6e78bd119fd9f3937758f731"
@@ -805898,13 +805974,14 @@ measured_at = "2026-12-22T17:20:43+00:00"
 ["GOLDTL.0x00476a50"]
 size = 186
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T05:11:34+00:00"
-file = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_ReadSurfacePixel"
 name = "d2_ReadSurfacePixel"
 kind = "FUNCTION"
 similarity = 86.764705
+moved_from = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
 
 ["GOLDTL.0x00476a50".verification]
 source_hash = "bd0cfd6ba58bb6c03a04eb7efe914f14656480db3c8adec673f2157cc83cd7f7"
@@ -805944,12 +806021,13 @@ updated_by = "test"
 size = 349
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_WriteSurfacePixel"
 kind = "FUNCTION"
 name = "d2_WriteSurfacePixel"
 similarity = 92.366412
+moved_from = "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c"
 
 ["GOLDTL.0x00476b10".verification]
 source_hash = "310535ca066ffa407536044b894cf36396adbbdb84c40925282029cb94a42c47"
@@ -805989,12 +806067,13 @@ updated_by = "test"
 size = 36
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_WritePixel16.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_WritePixel16"
 kind = "FUNCTION"
 name = "d2_WritePixel16"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_WritePixel16.c"
 
 ["GOLDTL.0x00476c70".verification]
 source_hash = "55fed70e2bd1e6b2033ef2113552993df414541aded833b31c20f79ec6164745"
@@ -806022,12 +806101,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 82
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_SetPixel16"
 kind = "FUNCTION"
 name = "d2_SetPixel16"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
 
 ["GOLDTL.0x00476ca0".verification]
 source_hash = "2103866202f92fa5919d4a41a66384d58c04d51709cec6ad64248e4a672c03bd"
@@ -806055,12 +806135,13 @@ measured_at = "2026-12-12T00:55:24+00:00"
 size = 69
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawVerticalLine.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_DrawVerticalLine"
 kind = "FUNCTION"
 name = "d2_DrawVerticalLine"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawVerticalLine.c"
 
 ["GOLDTL.0x00476d00".verification]
 source_hash = "6868ae0c741d99edd1c96f18c6aa525612aaa619199f77803568deebe0393abd"
@@ -806087,13 +806168,14 @@ measured_at = "2026-12-12T00:55:24+00:00"
 ["GOLDTL.0x00476d50"]
 size = 566
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T17:29:23+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawSurfaceLine.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_DrawSurfaceLine"
 name = "d2_DrawSurfaceLine"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawSurfaceLine.c"
 
 ["GOLDTL.0x00476d50".verification]
 source_hash = "004a777a59b41f2eee5e1bd78ced726f6fa65809ece2f38edc3a419ede07dd48"
@@ -806133,12 +806215,13 @@ updated_by = "test"
 size = 216
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_DrawSurfaceRect"
 name = "d2_DrawSurfaceRect"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c"
 
 ["GOLDTL.0x00476f90".verification]
 source_hash = "e91694e82c52dd916089109b1b9523893b39939689a271147a133b6d4e7b2882"
@@ -806172,12 +806255,13 @@ updated_by = "test"
 size = 43
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_SetSurfaceClipRect"
 kind = "FUNCTION"
 name = "d2_SetSurfaceClipRect"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c"
 
 ["GOLDTL.0x00477070".verification]
 source_hash = "0ee0984b973da337e7ef5361fc07c12ec16874602d7957d3e54551d05baa097b"
@@ -806204,13 +806288,14 @@ measured_at = "2026-12-12T00:55:24+00:00"
 ["GOLDTL.0x004770a0"]
 size = 565
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T06:18:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_CreateSurface"
 name = "d2_CreateSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
 
 ["GOLDTL.0x004770a0".verification]
 source_hash = "7ffb98ac92832dabf3641ca09009678fa09c26dcc332e83aedd70aec3687f5f5"
@@ -806256,12 +806341,13 @@ updated_by = "test"
 size = 302
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearSurfaceRect.c"
+updated_at = "2026-12-24T19:46:57+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
 symbol = "_d2_ClearSurfaceRect"
 kind = "FUNCTION"
 name = "d2_ClearSurfaceRect"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearSurfaceRect.c"
 
 ["GOLDTL.0x004772e0".verification]
 source_hash = "2aefaefbb76682e8c89959a96525625650d494c7cd6e0b2e363b36fe504dd40c"

@@ -3385,3 +3385,43 @@ src/Develop/Units/d3/d3_MoveObjectToScene.c	src/Develop/Units/d3/d3_interface.c	
 src/Develop/Units/d3/d3_ReleaseSceneResource.c	src/Develop/Units/d3/d3_interface.c	moved	proven	d3_ReleaseSceneResource	unit d3_interface.c: contiguous run whose first and last functions cite the file
 src/Develop/Units/d3/d3_CreateSceneResource.c	src/Develop/Units/d3/d3_interface.c	moved	proven	d3_CreateSceneResource	unit d3_interface.c: contiguous run whose first and last functions cite the file
 src/Develop/Units/d3/d3_CreateSceneResource.c	src/Develop/Units/d3/d3_interface.c	moved	proven	d3_DrawRotatedTextureQuad	unit d3_interface.c: contiguous run whose first and last functions cite the file
+src/Develop/Units/d2.v1/d2_GetBMPData.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_GetBMPData	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_LoadBitmap8.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_LoadBitmap8	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_CompareRgb.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_CompareRgb	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_WritePixelRgb.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_WritePixelRgb	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_GetBmpBitDepth.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_GetBmpBitDepth	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_bmp24_loader.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_ReadBmp24Dimensions	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_bmp24_loader.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_LoadBmp24Surface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_ReadBmp24Pixels	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_LoadBmpToSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_LoadBmpToSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_SaveBMP24.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_SaveBMP24	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_WriteBmpFile.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_WriteBmpFile	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_FillSurfaceConst.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_FillSurfaceConst	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_CopyRgb24ToSurface16	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_CopyRgb24ToSurface16.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_CopySurface16ToRgb24	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_CreateSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_CreateSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_ReleaseSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_ReleaseSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_LockSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_LockSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_UnlockSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_UnlockSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_GetSurfaceDesc.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_GetSurfaceDesc	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_QuerySurfaceDesc.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_QuerySurfaceDesc	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_UpdateTextureBytes.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_UpdateTextureBytes	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_BlitSurfaceCore.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_BlitSurfaceCore	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_BlitSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_BlitSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_BlitSurfaceToSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_BlitSurfaceClipped.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_BlitSurfaceClipped	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_BlitSurfaceToTexture.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_BlitSurfaceToTexture	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_BlitBufferToSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_BlitBufferToSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_ClearSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_ClearSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_CloneSurface.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_CloneSurface	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_ClearSurfaceClippedRect.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_ClearSurfaceClippedRect	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_ClearSurfaceRect.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_ClearSurfaceRect	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_ReadSurfacePixel	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_WriteSurfacePixel	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_WritePixel16.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_WritePixel16	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_SetPixel16.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_SetPixel16	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_DrawVerticalLine.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_DrawVerticalLine	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_DrawSurfaceLine.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_DrawSurfaceLine	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_DrawSurfaceRect.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_DrawSurfaceRect	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_SetSurfaceClipRect	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins
+src/Develop/Units/d2.v1/shp_BuildLightTable.c	src/Develop/Units/d2.v1/GFX.c	moved	proven	d2_SetSurfaceClipRectGold	unit GFX.C: run between functions with gfx: tags or citing GFX.C, and their edition twins

@@ -3,19 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
-/* ADDRESS: GOLD 0x00479cc0 */
-/* d2_SetSurfaceClipRectGold: if(e){ e[0x24]=a; e[0x28]=b; e[0x2c]=a+c; e[0x30]=b+d; }. */
-
-/* ADDRESS: GOLDDE 0x00479cd0 */
-void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, char* e)
-{
-	if (e != 0) {
-		*(int*) (e + 0x24) = a;
-		*(int*) (e + 0x28) = b;
-		*(int*) (e + 0x2c) = a + c;
-		*(int*) (e + 0x30) = b + d;
-	}
-}
 
 extern unsigned short* shp_ColorRemapTable16;
 #define shp_LightTable shp_ColorRemapTable16
