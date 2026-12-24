@@ -301,8 +301,9 @@ int d2_AppendPlaceholderMarkup(int text_id)
 							break;
 						}
 						PUT_ICON(-1);
+						wort = haupt_buf + i + 1;
 						/* NOLINTBEGIN(bugprone-branch-clone): native has these equal branches */
-						if (haupt_buf[i + 1] == 'a') {
+						if (*wort == 'a') {
 							if (CURRENT_WINDOW.kind == 0x53 || CURRENT_WINDOW.kind == 0x55) {
 								PUT_ICON(-1);
 							}
@@ -310,7 +311,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 								PUT_ICON(-1);
 							}
 						}
-						else if (haupt_buf[i + 1] == 'n') {
+						else if (*wort == 'n') {
 							if (CURRENT_WINDOW.kind == 0x53 || CURRENT_WINDOW.kind == 0x55) {
 								PUT_ICON(-1);
 							}
@@ -318,7 +319,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 								PUT_ICON(-1);
 							}
 						}
-						else if (haupt_buf[i + 1] == 't') {
+						else if (*wort == 't') {
 							if (CURRENT_WINDOW.kind == 0x53 || CURRENT_WINDOW.kind == 0x55) {
 								PUT_ICON(2);
 							}
