@@ -4,7 +4,7 @@
 extern int g_772f2c;
 extern int g_772e9c;
 extern char* g_772eb4;
-extern int g_67a370;
+extern int d3_ActiveScene;
 
 char* gm_LookupEntityRecordIn32SlotTable(int id);
 unsigned short gm_RandomMod(int code);
@@ -122,7 +122,7 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 
 				int map_y;
 				float height;
-				scene = *(int*) (g_67a370 + 0xb0);
+				scene = *(int*) (d3_ActiveScene + 0xb0);
 				targetPtr = d3_FindNearestEscapeNode(s);
 				d3_TransformPoint(targetPtr, (float*) (targetPtr + 0x4c), point);
 				status = d3sm_3D2SuperMap((float*) scene, point, &ctx, &map_y, &height);

@@ -4,6 +4,7 @@
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_texture_formats.h"
 /* clang-format on */
 
 /* DDPIXELFORMAT, 32 bytes */
@@ -41,7 +42,6 @@ SNOW_SURFACE_DESC d3_SnowMips8[9];
 SNOW_SURFACE_DESC d3_SnowDither[9];
 SNOW_SURFACE_DESC d3_SnowMips16[9];
 SNOW_SURFACE_DESC d3_SnowMips32[9];
-extern SNOW_PIXEL_FORMAT d3d_KeyedTextureFormat;
 
 unsigned char d3_SetTextureColorKey(SCENE_RESOURCE*, unsigned char);
 void* m_alloc(int, const char*);
@@ -236,7 +236,7 @@ source_ready:
 	d3_SnowMips16[8].size = 124;
 	d3_SnowMips16[8].width = 256;
 	d3_SnowMips16[8].height = 256;
-	d3_SnowMips16[8].format = d3d_KeyedTextureFormat;
+	d3_SnowMips16[8].format = *(SNOW_PIXEL_FORMAT*) &d3d_UsedTexFormat.alpha_format;
 	d3_SnowMips16[8].pitch = 512;
 	d3_SnowMips16[8].pixels = m_alloc(131072, "d3t:SnowMipMap16");
 	if (d3_SnowMips16[8].pixels == 0) {

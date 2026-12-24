@@ -3,6 +3,7 @@ extern float gm_CannonShotVelocityY;
 extern float gm_CannonShotVelocityZ;
 extern float gm_CannonShotDirectionY;
 extern float gm_CannonShotDirectionZ;
+#include "Develop/DieGildeAddOn/game/cannon_shot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_50_0;
 extern float flt_neg_3_0;
@@ -98,7 +99,7 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	int p2;
 	int p1;
 
-	if (gm_CachedCannonActorId != *(int*) (actor + 4) || gm_CachedCannonBuildingId != *(int*) (cannon + 1)) {
+	if (gm_CachedCannonActorId != *(int*) (actor + 4) || gm_CannonShot.building_id != *(int*) (cannon + 1)) {
 		return 0;
 	}
 	gm_CalcArtillerySpread(cannon, &spread, &scale);

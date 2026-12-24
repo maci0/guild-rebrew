@@ -154,7 +154,6 @@ extern unsigned char cm_LastCartEscortCount;
 #include "Develop/client_types.h"
 extern Slot_778da0 d2_StockUiSlots[16];
 extern Slot_778da0 d2_TradeCartUiSlots[8];
-extern int d2_InventoryPanelWindowId;
 extern D2_FORM_RECORD d2_Forms[];
 extern char d2_WareOutputLanes[];
 extern Win_1015f40 d2_Windows[0x60];

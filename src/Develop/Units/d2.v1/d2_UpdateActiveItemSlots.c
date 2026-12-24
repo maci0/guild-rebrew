@@ -12,7 +12,6 @@ typedef struct {
 
 extern char* g_6f2f60;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
-extern int d2_InfoPanelChildWindowId;
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 int d2_GetControlValue(int slot);
@@ -96,7 +95,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 							(i / 3) * 0x36 + 0x4a,
 							(int) match->type.u16 + 0xdf,
 							10,
-							d2_InfoPanelChildWindowId
+							d2_InventoryPanelWindowId
 						);
 						d2_InventoryItemButtons[i].btn = handle;
 						*(int*) ((char*) (&((D2_CTRL_2EC*) d2_Controls)[d2_InventoryItemButtons[i].btn]) + 0x1c0) =
@@ -142,7 +141,6 @@ unsigned int d2_UpdateActiveItemSlots(void)
 
 extern char* d2_InventoryPanelEntity;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
-extern int d2_InventoryPanelWindowId;
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 void d2_DestroyElement(int id);

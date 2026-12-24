@@ -157,7 +157,6 @@ extern char* d2_InventoryPanelEntity;
 extern int d2_SelectedEntityUiFlags;
 extern D2_FORM_RECORD d2_Forms[];
 static const float flt_0_008 = 0.008f;
-extern int d2_InfoPanelChildWindowId;
 extern int d2_PendingTradeCartCostDelta;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_ScrollbarDownButtonId;
@@ -167,7 +166,7 @@ extern char* d2_SelectedBuilding;
 #define ADDR_665EE8 ((int) &flt_0_008)
 #define ADDR_68AED0 "RollenKurz_s_01"
 #define TRADE_ITEM_FORMAT "%s~ %li %s"
-#define ADDR_6ABB00 ((int) &d2_InfoPanelChildWindowId)
+#define ADDR_6ABB00 ((int) &d2_InventoryPanelWindowId)
 #define TRADE_MARKET_ENTITY ((int) &gm_MarketEntity)
 #define ADDR_774698 ((int) &d2_PendingTradeCartCostDelta)
 #define ADDR_775318 ((int) &d2_InventoryPanelEntity)
