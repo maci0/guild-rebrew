@@ -309343,13 +309343,14 @@ measured_at = "2026-12-23T12:28:45+00:00"
 ["GOLD.0x005829f0"]
 size = 399
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T13:27:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:43+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 name = "d2_InitGraveyardSelectionList"
 symbol = "_d2_InitGraveyardSelectionList"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c"
 
 ["GOLD.0x005829f0".verification]
 source_hash = "5de657b1a9035183a309bee4d78d243762f8c96921d5b119d826f09b2f9238ea"
@@ -309448,13 +309449,14 @@ updated_by = "test"
 ["GOLD.0x00582b80"]
 size = 635
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-15T13:56:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:49+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 name = "d2_PopulateBuildingSlotList"
 symbol = "_d2_PopulateBuildingSlotList"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c"
 
 ["GOLD.0x00582b80".verification]
 source_hash = "db0a30a9168e755ad9ddacb51881f454518c9df0ca168e9d40fde77f443ebc1c"
@@ -309553,13 +309555,14 @@ updated_by = "test"
 ["GOLD.0x00582e00"]
 size = 1449
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T04:48:29+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 name = "d2_PopulateHireCandidateRows"
 symbol = "_d2_PopulateHireCandidateRows"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c"
 
 ["GOLD.0x00582e00".verification]
 source_hash = "02d687afea854f9c8e807a8a1f536cc027b8c75b2eb554aeb3bbd234534d3700"
@@ -510127,13 +510130,14 @@ measured_at = "2026-12-23T12:29:06+00:00"
 ["GOLDDE.0x00582730"]
 size = 399
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:43+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 name = "d2_InitGraveyardSelectionList"
 kind = "FUNCTION"
 symbol = "_d2_InitGraveyardSelectionList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c"
 
 ["GOLDDE.0x00582730".verification]
 source_hash = "5de657b1a9035183a309bee4d78d243762f8c96921d5b119d826f09b2f9238ea"
@@ -510160,13 +510164,14 @@ measured_at = "2026-12-23T12:25:08+00:00"
 ["GOLDDE.0x005828c0"]
 size = 635
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:49+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 name = "d2_PopulateBuildingSlotList"
 kind = "FUNCTION"
 symbol = "_d2_PopulateBuildingSlotList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c"
 
 ["GOLDDE.0x005828c0".verification]
 source_hash = "db0a30a9168e755ad9ddacb51881f454518c9df0ca168e9d40fde77f443ebc1c"
@@ -510193,13 +510198,14 @@ measured_at = "2026-12-24T07:46:04+00:00"
 ["GOLDDE.0x00582b40"]
 size = 1449
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:46:00+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 name = "d2_PopulateHireCandidateRows"
 kind = "FUNCTION"
 symbol = "_d2_PopulateHireCandidateRows"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c"
 
 ["GOLDDE.0x00582b40".verification]
 source_hash = "02d687afea854f9c8e807a8a1f536cc027b8c75b2eb554aeb3bbd234534d3700"
@@ -672900,13 +672906,14 @@ measured_at = "2026-12-23T12:29:22+00:00"
 ["GOLDDETL.0x00570cf0"]
 size = 433
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T23:56:38+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:43+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 name = "d2_InitGraveyardSelectionList"
 kind = "FUNCTION"
 symbol = "_d2_InitGraveyardSelectionList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c"
 
 ["GOLDDETL.0x00570cf0".verification]
 source_hash = "5de657b1a9035183a309bee4d78d243762f8c96921d5b119d826f09b2f9238ea"
@@ -672945,13 +672952,14 @@ updated_by = "test"
 ["GOLDDETL.0x00570eb0"]
 size = 584
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:46:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:49+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 name = "d2_PopulateBuildingSlotList"
 kind = "FUNCTION"
 symbol = "_d2_PopulateBuildingSlotList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c"
 
 ["GOLDDETL.0x00570eb0".verification]
 source_hash = "db0a30a9168e755ad9ddacb51881f454518c9df0ca168e9d40fde77f443ebc1c"
@@ -672984,13 +672992,14 @@ updated_by = "test"
 ["GOLDDETL.0x00571100"]
 size = 1395
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:53:56+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 name = "d2_PopulateHireCandidateRows"
 kind = "FUNCTION"
 symbol = "_d2_PopulateHireCandidateRows"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c"
 
 ["GOLDDETL.0x00571100".verification]
 source_hash = "02d687afea854f9c8e807a8a1f536cc027b8c75b2eb554aeb3bbd234534d3700"
@@ -926739,13 +926748,14 @@ measured_at = "2026-12-23T12:28:33+00:00"
 ["GOLDTL.0x0058b030"]
 size = 433
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T23:55:52+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:43+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 symbol = "_d2_InitGraveyardSelectionList"
 kind = "FUNCTION"
 name = "d2_InitGraveyardSelectionList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitGraveyardSelectionList.c"
 
 ["GOLDTL.0x0058b030".verification]
 source_hash = "5de657b1a9035183a309bee4d78d243762f8c96921d5b119d826f09b2f9238ea"
@@ -926784,13 +926794,14 @@ updated_by = "test"
 ["GOLDTL.0x0058b1f0"]
 size = 584
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T05:14:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:49+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 symbol = "_d2_PopulateBuildingSlotList"
 name = "d2_PopulateBuildingSlotList"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateBuildingSlotList.c"
 
 ["GOLDTL.0x0058b1f0".verification]
 source_hash = "db0a30a9168e755ad9ddacb51881f454518c9df0ca168e9d40fde77f443ebc1c"
@@ -926829,13 +926840,14 @@ updated_by = "test"
 ["GOLDTL.0x0058b440"]
 size = 1395
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:11:45+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:32:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
 symbol = "_d2_PopulateHireCandidateRows"
 name = "d2_PopulateHireCandidateRows"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c"
 
 ["GOLDTL.0x0058b440".verification]
 source_hash = "02d687afea854f9c8e807a8a1f536cc027b8c75b2eb554aeb3bbd234534d3700"
