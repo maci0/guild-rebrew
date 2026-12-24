@@ -137,7 +137,7 @@ Sources: [queue record](../src/Develop/DieGildeAddOn/command/client_queued_packe
 [client enqueue](../src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c),
 [client receive](../src/Develop/Units/net/net.c),
 [server I/O and routing](../src/Develop/DieGildeAddOnServer/server.c),
-[client dispatch](../src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c).
+[client dispatch](../src/Develop/DieGildeAddOn/command/command.c).
 
 ## Session sequence
 
@@ -172,8 +172,8 @@ scene-init magic `0xa03ef57c` at `10`. The server writes the assigned
 connection ID at `14` and role code 1 for the host or 2 for other clients
 at `18`. The connection then enters lobby mode. This diagram shows the
 major phases. Individual startup messages depend on role and mode.
-[Scene-init writer](../src/Develop/DieGildeAddOn/command/cm_SendCommandQueueInit.c),
-[client parser](../src/Develop/DieGildeAddOn/command/cm_RecvSceneInitPacket.c),
+[Scene-init writer](../src/Develop/DieGildeAddOn/command/command.c),
+[client parser](../src/Develop/DieGildeAddOn/command/command.c),
 [server state machine](../src/Develop/DieGildeAddOnServer/server.c)
 
 ### Lobby opcode `5f`
@@ -241,7 +241,7 @@ The declared attachment length determines the usable bytes. The client
 staging code accepts up to 1022 attachment bytes, plus the two-byte length.
 Each `07` frame has total length `0x91` and the attachment uses the
 `10..8f` body. [Staging](../src/Develop/DieGildeAddOn/command/cm_StageRawPacketPayload.c),
-[chunk send](../src/Develop/DieGildeAddOn/command/cm_FlushPendingDataPackets.c),
+[chunk send](../src/Develop/DieGildeAddOn/command/command.c),
 [reassembly](../src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c).
 
 ### Variable-size commands
@@ -422,7 +422,7 @@ come from the project's address bindings. Other client dispatch table bases
 are Gold `0x0060bd78` and German GoldTL `0x00635030`.
 [Client sizes](../src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c),
 [server sizes](../src/Develop/DieGildeAddOn/game/alchemistry_logic.c),
-[client dispatch bases](../src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c),
+[client dispatch bases](../src/Develop/DieGildeAddOn/command/command.c),
 [English server metadata](../rebrew-data.toml).
 
 ## Gameplay payload layouts
