@@ -4,7 +4,7 @@ extern int d2_DialogButtonAction;
 extern char io_LastKeyScancode;
 extern int d2_DialogCloseRequested;
 extern int d2_CurrentElementId;
-extern signed char gm_SelectedMissionIndex;
+signed char gm_SelectedMissionIndex = -2;
 extern int main_LoopFlags;
 
 int d2_RunChooseMissionDialogGold(void);
