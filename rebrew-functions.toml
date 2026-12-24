@@ -91984,13 +91984,14 @@ updated_by = "test"
 ["GOLD.0x00459d70"]
 size = 204
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T08:41:30+00:00"
-file = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:19:24+00:00"
+file = "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c"
 name = "d3_SetupRightEdgeStep"
 symbol = "_d3_SetupRightEdgeStep"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
 
 ["GOLD.0x00459d70".verification]
 source_hash = "cdaaf68b4998be0be5166edbaf3964d2fbc6536edee96fe7eb2d4649d8a07bdd"
@@ -409056,13 +409057,14 @@ updated_by = "test"
 ["GOLDDE.0x00459d80"]
 size = 204
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T08:41:34+00:00"
-file = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:19:24+00:00"
+file = "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c"
 name = "d3_SetupRightEdgeStep"
 kind = "FUNCTION"
 symbol = "_d3_SetupRightEdgeStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
 
 ["GOLDDE.0x00459d80".verification]
 source_hash = "cdaaf68b4998be0be5166edbaf3964d2fbc6536edee96fe7eb2d4649d8a07bdd"
@@ -567791,13 +567793,14 @@ updated_by = "test"
 ["GOLDDETL.0x0044b450"]
 size = 157
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:19:24+00:00"
+file = "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c"
 name = "d3_SetupRightEdgeStep"
 kind = "FUNCTION"
 symbol = "_d3_SetupRightEdgeStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
 
 ["GOLDDETL.0x0044b450".verification]
 source_hash = "cdaaf68b4998be0be5166edbaf3964d2fbc6536edee96fe7eb2d4649d8a07bdd"
@@ -779216,12 +779219,13 @@ updated_by = "test"
 size = 157
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
+updated_at = "2026-12-24T17:19:24+00:00"
+file = "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c"
 symbol = "_d3_SetupRightEdgeStep"
 kind = "FUNCTION"
 name = "d3_SetupRightEdgeStep"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
 
 ["GOLDTL.0x00455c90".verification]
 source_hash = "cdaaf68b4998be0be5166edbaf3964d2fbc6536edee96fe7eb2d4649d8a07bdd"
