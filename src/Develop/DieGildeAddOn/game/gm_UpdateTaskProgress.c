@@ -63,6 +63,13 @@ typedef struct MsgRec {
 /* Scene object of an entity. */
 #define ENTITY_OBJECT(e) (*(int*) (*(int*) ((e) + 0x184) + 0x34))
 
+/* Owning entity of a scene object. */
+#if defined(REBREW_GOLD)
+#define SCENE_ENTITY_OFFSET 0x200
+#else
+#define SCENE_ENTITY_OFFSET 0x204
+#endif
+
 extern unsigned short* cut_CombatAttackerEntity;
 extern float cut_CombatDamageScale;
 extern void* cut_ActiveBattleContext;
@@ -605,7 +612,7 @@ void gm_UpdateTaskProgress(char* kontext)
 				aufgabe->timer = -1;
 				entity_zeiger = d3_FindSceneObject(0, 0x40, 0, (char*) &aufgabe->f10);
 				if (entity_zeiger) {
-					ziel_entity_oder_null = *(int*) (entity_zeiger + 0x204);
+					ziel_entity_oder_null = *(int*) (entity_zeiger + SCENE_ENTITY_OFFSET);
 					d3_TransformPoint(entity_zeiger, (float*) (entity_zeiger + 0x4c), welt_vec);
 				}
 				if (entity_zeiger &&
@@ -667,7 +674,10 @@ void gm_UpdateTaskProgress(char* kontext)
 				}
 				else {
 					d3_TransformPoint(entity_zeiger, (float*) (entity_zeiger + 0x4c), welt_vec);
-					if (gm_EntitiesDifferByOwnerPtr(ziel_objekt, (char*) *(int*) (entity_zeiger + 0x204))) {
+					if (gm_EntitiesDifferByOwnerPtr(
+							ziel_objekt,
+							(char*) *(int*) (entity_zeiger + SCENE_ENTITY_OFFSET)
+						)) {
 						if (*((unsigned char*) ziel_entity_oder_null + 8) > 0) {
 							if (CompareVector3WithinTolerance(
 									welt_vec,
@@ -677,7 +687,7 @@ void gm_UpdateTaskProgress(char* kontext)
 								aufgabe->timer = cut_ExecuteCombatAttack(
 									(int) kontext,
 									(unsigned int) ziel_objekt,
-									*(int*) (entity_zeiger + 0x204)
+									*(int*) (entity_zeiger + SCENE_ENTITY_OFFSET)
 								);
 								goto after2;
 							}
