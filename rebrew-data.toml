@@ -29875,26 +29875,25 @@ updated_at = "2026-12-19T06:35:27+00:00"
 
 ["GOLDTL.0x0068e020"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:26:34+00:00"
 
 ["GOLD.0x0060f2f0"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:26:28+00:00"
 
 ["GOLD.0x0060f2f0".verification]
 status = "DISPLACED"
@@ -29906,14 +29905,14 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDDETL.0x006385a0"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:26:37+00:00"
 
 ["GOLDTL.0x00690648"]
 name = "gm_WorkerMaleHeadSets"
@@ -149073,7 +149072,8 @@ section = ".data"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:26:31+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 
 ["GOLDDE.0x00611190"]
 name = "str_Avatar_not_found_in_savegame"

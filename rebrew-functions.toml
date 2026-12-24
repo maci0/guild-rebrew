@@ -222712,12 +222712,13 @@ updated_by = "test"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
+updated_at = "2026-12-24T23:26:13+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_gm_PickUnusedPresetCharacter"
 kind = "FUNCTION"
 name = "gm_PickUnusedPresetCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
 ["GOLD.0x004ed170".verification]
 source_hash = "befa99fe71fbb0070b8fbfeb9b99a97209a8a777632096ce2661df30de6df5ec"
@@ -222757,13 +222758,13 @@ updated_by = "test"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T23:26:13+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_ls_SaveAvatarStates"
 kind = "FUNCTION"
 name = "ls_SaveAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
 ["GOLD.0x004ed1e0".verification]
 source_hash = "6fba68dcc8700b7c732d9f8690cbd02938a12708214f3782d6af17c232fd17eb"
@@ -222791,13 +222792,13 @@ measured_at = "2026-12-24T20:27:36+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
+updated_at = "2026-12-24T23:26:13+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_ls_LoadAvatarStates"
 kind = "FUNCTION"
 name = "ls_LoadAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
 ["GOLD.0x004ed270".verification]
 source_hash = "84f02aac929cac170b13130f97a37e390cf5ff584e1a5f1e0a3d7cb81975cca8"
@@ -467548,13 +467549,14 @@ measured_at = "2026-12-24T22:16:24+00:00"
 ["GOLDDE.0x004ed170"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:26:18+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "gm_PickUnusedPresetCharacter"
 kind = "FUNCTION"
 symbol = "_gm_PickUnusedPresetCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
 ["GOLDDE.0x004ed170".verification]
 source_hash = "befa99fe71fbb0070b8fbfeb9b99a97209a8a777632096ce2661df30de6df5ec"
@@ -467582,13 +467584,13 @@ measured_at = "2026-12-24T20:29:34+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T23:26:18+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "ls_SaveAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_SaveAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
 ["GOLDDE.0x004ed1e0".verification]
 source_hash = "6fba68dcc8700b7c732d9f8690cbd02938a12708214f3782d6af17c232fd17eb"
@@ -467616,13 +467618,13 @@ measured_at = "2026-12-24T20:29:34+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
+updated_at = "2026-12-24T23:26:18+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "ls_LoadAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_LoadAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
 ["GOLDDE.0x004ed270".verification]
 source_hash = "84f02aac929cac170b13130f97a37e390cf5ff584e1a5f1e0a3d7cb81975cca8"
@@ -629652,13 +629654,14 @@ measured_at = "2026-12-24T22:16:41+00:00"
 ["GOLDDETL.0x004db340"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:26:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "gm_PickUnusedPresetCharacter"
 kind = "FUNCTION"
 symbol = "_gm_PickUnusedPresetCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
 ["GOLDDETL.0x004db340".verification]
 source_hash = "befa99fe71fbb0070b8fbfeb9b99a97209a8a777632096ce2661df30de6df5ec"
@@ -629686,13 +629689,13 @@ measured_at = "2026-12-24T20:29:54+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T23:26:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "ls_SaveAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_SaveAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
 ["GOLDDETL.0x004db3b0".verification]
 source_hash = "6fba68dcc8700b7c732d9f8690cbd02938a12708214f3782d6af17c232fd17eb"
@@ -629720,13 +629723,13 @@ measured_at = "2026-12-24T20:29:54+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
+updated_at = "2026-12-24T23:26:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "ls_LoadAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_LoadAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
 ["GOLDDETL.0x004db440".verification]
 source_hash = "84f02aac929cac170b13130f97a37e390cf5ff584e1a5f1e0a3d7cb81975cca8"
@@ -869125,12 +869128,13 @@ updated_by = "test"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
+updated_at = "2026-12-24T23:26:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_gm_PickUnusedPresetCharacter"
 kind = "FUNCTION"
 name = "gm_PickUnusedPresetCharacter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 
 ["GOLDTL.0x004eef70".verification]
 source_hash = "befa99fe71fbb0070b8fbfeb9b99a97209a8a777632096ce2661df30de6df5ec"
@@ -869170,12 +869174,13 @@ updated_by = "verify"
 size = 30
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CountUnusedPresetCharacters.c"
+updated_at = "2026-12-24T23:26:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_gm_CountUnusedPresetCharacters"
 kind = "FUNCTION"
 name = "gm_CountUnusedPresetCharacters"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CountUnusedPresetCharacters.c"
 
 ["GOLDTL.0x004eefe0".verification]
 source_hash = "1c5160c9eebee67f005d63dde55b0d7050267b1fd4cb06795f3770637760cfe6"
@@ -869204,12 +869209,13 @@ size = 49
 status = "RELOC"
 note = "Inferred address-only GOLDTL identity for a native inventory start whose only row was the GOLD target's row at the same VA; stub body is an unreconstructed work item, not a match."
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_at = "2026-12-24T23:26:06+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/game/gm_FindSaveFourCCEntry.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 name = "gm_FindSaveFourCCEntry"
 symbol = "_gm_FindSaveFourCCEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindSaveFourCCEntry.c"
 
 [["GOLDTL.0x004ef000".status_history]]
 old_status = "MISSING_SIZE"
@@ -869287,13 +869293,13 @@ kind = "FUNCTION"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T23:26:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_ls_SaveAvatarStates"
 kind = "FUNCTION"
 name = "ls_SaveAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 
 ["GOLDTL.0x004ef040".verification]
 source_hash = "6fba68dcc8700b7c732d9f8690cbd02938a12708214f3782d6af17c232fd17eb"
@@ -869321,13 +869327,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
+updated_at = "2026-12-24T23:26:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 symbol = "_ls_LoadAvatarStates"
 kind = "FUNCTION"
 name = "ls_LoadAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 
 ["GOLDTL.0x004ef0d0".verification]
 source_hash = "84f02aac929cac170b13130f97a37e390cf5ff584e1a5f1e0a3d7cb81975cca8"
