@@ -180,7 +180,7 @@
     }
   ],
   "notes": [
-    "The counter is the number of days the guild seats lie fallow. The only creator is hst_HandleGildensitzeBrach (history command GILDENSITZE_BRACH with a '-' argument, RELOC): it removes the holders of the four Zunft offices 0x1e to 0x21 and requests a kind 0x80 record owned by the town with +0xac = 4, due today at 8:00 (hst_HandleGildensitzeBrach.c:32-56). The readers only test whether such a record exists: the office reconcile pass skips amt_calc_zuenfte for the four guild kinds while it lives (aemter.c:4071, aemter.c:4071), while amt_CheckZunftTaxLaw runs amt_calc_zuenfte for them and returns 0 when such a record exists (aemter.c:4071).",
+    "The counter is the number of days the guild seats lie fallow. The only creator is hst_HandleGildensitzeBrach (history command GILDENSITZE_BRACH with a '-' argument, RELOC): it removes the holders of the four Zunft offices 0x1e to 0x21 and requests a kind 0x80 record owned by the town with +0xac = 4, due today at 8:00 (hst_HandleGildensitzeBrach.c:32-56). The readers only test whether such a record exists: the office reconcile pass skips amt_calc_zuenfte for the four guild kinds while it lives (aemter.c:4024, aemter.c:4024), while amt_CheckZunftTaxLaw runs amt_calc_zuenfte for them and returns 0 when such a record exists (aemter.c:4024).",
     "The handler does not test pending_command_id.",
     "GOLD 0x00552770 and GOLDDETL 0x00540b50 are the same function (119 bytes each)."
   ]
