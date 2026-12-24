@@ -42,7 +42,6 @@ void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
 void ai_ScheduleLevelTraining(void)
 {
 	int flags[ENTITY_SLOT_COUNT];
-	AI_LEVEL_TRAINING_MSG msg;
 	ENTITY_SLOT* candidates[5];
 	int slot;
 	int i;
@@ -136,6 +135,8 @@ void ai_ScheduleLevelTraining(void)
 				}
 			}
 			if (!training_blocked && candidate_count) {
+				AI_LEVEL_TRAINING_MSG msg;
+
 				parent_range_stat_id = gm_MapEntityStatRange(parent->occupation_code.u8);
 				parent_wealth_score = gm_CalcPersonWealth(parent->entity_index.u16) * flt_0_015;
 				related_range_stat_id = gm_MapEntityStatRange(related_entity->occupation_code.u8);
