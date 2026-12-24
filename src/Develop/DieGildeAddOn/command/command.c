@@ -1897,9 +1897,14 @@ void nt_Disconnect(void);
 #endif
 
 #if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_cut_command55.h"
 #include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_recv_scene_init_cmd.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -3268,6 +3273,100 @@ int cm_RequestAllocSpieler(
 	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }
 
+/* ADDRESS: GOLD 0x004c46d0 */
+/* ADDRESS: GOLDTL 0x004c5040 */
+/* ADDRESS: GOLDDETL 0x004b2a50 */
+/* ADDRESS: GOLDDE 0x004c46d0 */
+int cm_SendAllocClientSpieler(
+	int motherId,
+	int fatherId,
+	short look,
+	char face,
+	int seed,
+	char hair,
+	char body,
+	char* name,
+	char* familyName
+)
+{
+	char buf[0x9c];
+	CM_ALLOC_CLIENT_SPIELER_CMD* buf_record = (CM_ALLOC_CLIENT_SPIELER_CMD*) buf;
+
+	buf_record->command_id = cmdt_ALLOC_CLIENT_SPIELER;
+	buf_record->mother_id = motherId;
+	buf_record->father_id = fatherId;
+	buf_record->look.s16 = look;
+	buf_record->face = face;
+	buf_record->random_seed = seed;
+	buf_record->hair = hair;
+	buf_record->body.c = body;
+	strncpy(buf_record->name, name, sizeof(buf_record->name));
+	strncpy(buf_record->family_name, familyName, sizeof(buf_record->family_name));
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c4770 */
+/* ADDRESS: GOLDTL 0x004c50e0 */
+/* ADDRESS: GOLDDETL 0x004b2af0 */
+/* ADDRESS: GOLDDE 0x004c4770 */
+void cm_SendChangePlayerIdentity(int player_id, int identity_id)
+{
+	char buf[0x9c];
+	CM_CHANGE_PLAYER_IDENTITY_CMD* packet = (CM_CHANGE_PLAYER_IDENTITY_CMD*) buf;
+
+	packet->command_id = cmdt_CHANGE_PLAYER_IDENTITY;
+	packet->player_id = player_id;
+	packet->identity_id = identity_id;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c47b0 */
+/* ADDRESS: GOLDTL 0x004c5120 */
+/* ADDRESS: GOLDDETL 0x004b2b30 */
+/* ADDRESS: GOLDDE 0x004c47b0 */
+void cm_RequestFreeEntity(unsigned short entityId)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_FREE;
+	*(unsigned short*) (buf + 0x10) = entityId;
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c47e0 */
+/* ADDRESS: GOLDTL 0x004c5150 */
+/* ADDRESS: GOLDDETL 0x004b2b60 */
+/* ADDRESS: GOLDDE 0x004c47e0 */
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount)
+{
+	char buf[0x9c];
+	CM_MOVE_CREDITS_CMD* packet = (CM_MOVE_CREDITS_CMD*) buf;
+
+	packet->command_id = cmdt_MOVE_CREDITS;
+	packet->destination_entity_id = destination_entity_id;
+	packet->source_entity_id.s32 = source_entity_id;
+	packet->slot_kind.c = slot_kind;
+	packet->amount = amount;
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c4830 */
+/* ADDRESS: GOLDTL 0x004c51a0 */
+/* ADDRESS: GOLDDETL 0x004b2bb0 */
+/* ADDRESS: GOLDDE 0x004c4830 */
+void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount)
+{
+	char buf[0x9c];
+	CM_MOVE_CREDITS_CMD* packet = (CM_MOVE_CREDITS_CMD*) buf;
+
+	packet->command_id = cmdt_TRANSFER_CURRENCY_NO_KILL;
+	packet->destination_entity_id = destination_entity_id;
+	packet->source_entity_id.s32 = source_entity_id;
+	packet->slot_kind.c = slot_kind;
+	packet->amount = amount;
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
 /* ADDRESS: GOLD 0x004c4880 */
 /* ADDRESS: GOLDTL 0x004c51f0 */
 /* ADDRESS: GOLDDETL 0x004b2c00 */
@@ -3286,6 +3385,207 @@ int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsi
 	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }
 
+/* ADDRESS: GOLD 0x004c48e0 */
+/* ADDRESS: GOLDTL 0x004c5250 */
+/* ADDRESS: GOLDDETL 0x004b2c60 */
+/* ADDRESS: GOLDDE 0x004c48e0 */
+int cm_SendProdObjekt(int building_id, unsigned short item_id, int amount)
+{
+	char buf[0x9c];
+	CM_PRODUCTION_ORDER_CMD* buf_record = (CM_PRODUCTION_ORDER_CMD*) buf;
+
+	buf[0] = cmdt_PROD_OBJEKT;
+	buf_record->building_id = building_id;
+	buf_record->item_id = item_id;
+	buf_record->amount = amount;
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c4920 */
+/* ADDRESS: GOLDTL 0x004c5290 */
+/* ADDRESS: GOLDDETL 0x004b2ca0 */
+/* ADDRESS: GOLDDE 0x004c4920 */
+void cm_RequestMoveObjekt(int destination_owner_id, int source_owner_id, int object_id)
+{
+	char buf[0x9c];
+	CLIENT_QUEUED_PACKET* pkt;
+	CM_MOVE_OBJECT_CMD* payload;
+
+	pkt = (CLIENT_QUEUED_PACKET*) buf;
+	payload = (CM_MOVE_OBJECT_CMD*) buf;
+	pkt->type = cmdt_MOVE_OBJEKT;
+	payload->destination_owner_id = destination_owner_id;
+	payload->source_owner_id = source_owner_id;
+	payload->object_id = object_id;
+	cm_EnqueueClientPacket(pkt);
+}
+
+/* ADDRESS: GOLD 0x004c4960 */
+/* ADDRESS: GOLDTL 0x004c52d0 */
+/* ADDRESS: GOLDDETL 0x004b2ce0 */
+/* ADDRESS: GOLDDE 0x004c4960 */
+void cm_RequestClearLagerslot(int entity_id, unsigned short item_id)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_CLEAR_LAGERSLOT;
+	*(int*) (buf + 0x10) = entity_id;
+	*(unsigned short*) (buf + 0x14) = item_id;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#pragma intrinsic(memcpy, memset)
+/* ADDRESS: GOLDTL 0x004c5310 */
+void cm_SendAllocObjekt(int entityId, unsigned short categoryId, char* data)
+{
+	char buf[0x9c];
+	CLIENT_QUEUED_PACKET* pkt;
+
+	pkt = (CLIENT_QUEUED_PACKET*) buf;
+	pkt->type = cmdt_ALLOC_OBJEKT;
+	*(int*) pkt->data = entityId;
+	*(unsigned short*) (pkt->data + 4) = categoryId;
+	memcpy(pkt->data + 6, data, 0x1f);
+	cm_EnqueueClientPacket(pkt);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+#pragma intrinsic(memcpy, memset)
+/* ADDRESS: GOLD 0x004c49a0 */
+/* ADDRESS: GOLDTL 0x004c5360 */
+/* ADDRESS: GOLDDETL 0x004b2d20 */
+/* ADDRESS: GOLDDE 0x004c49a0 */
+void cm_RequestChangeAttribute(void)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_CHANGE_ATTRIBUTE;
+	memcpy(buf + 0x10, &cm_AttributePacketData, sizeof(cm_AttributePacketData));
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+#pragma intrinsic(memcpy, memset)
+/* ADDRESS: GOLD 0x004c49e0 */
+/* ADDRESS: GOLDTL 0x004c53a0 */
+/* ADDRESS: GOLDDETL 0x004b2d60 */
+/* ADDRESS: GOLDDE 0x004c49e0 */
+void cm_SendSetAttribute(void)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_SET_ATTRIBUTE;
+	memcpy(buf + 0x10, &cm_AttributePacketData, sizeof(cm_AttributePacketData));
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+#pragma intrinsic(memcpy, memset)
+/* ADDRESS: GOLD 0x004c4a20 */
+/* ADDRESS: GOLDTL 0x004c53e0 */
+/* ADDRESS: GOLDDETL 0x004b2da0 */
+/* ADDRESS: GOLDDE 0x004c4a20 */
+void cm_SendChangeDesire(void)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_CHANGE_DESIRE;
+	memcpy(buf + 0x10, &cm_SecondaryPacketDelta, sizeof(cm_SecondaryPacketDelta));
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004c4a60 */
+/* ADDRESS: GOLDTL 0x004c5420 */
+/* ADDRESS: GOLDDETL 0x004b2de0 */
+/* ADDRESS: GOLDDE 0x004c4a60 */
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_CHANGE_BITS;
+	*(int*) (buf + 0x10) = entityId;
+	*(int*) (buf + 0x14) = offset;
+	*(int*) (buf + 0x18) = size;
+	*(int*) (buf + 0x1c) = setMask;
+	*(int*) (buf + 0x20) = clearMask;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+/* ADDRESS: GOLDTL 0x004c5480 */
+/* ADDRESS: GOLD 0x004c4ac0 */
+/* ADDRESS: GOLDDETL 0x004b2e40 */
+/* ADDRESS: GOLDDE 0x004c4ac0 */
+void cm_RequestChangeFloat(int entity_id, int offset, int delta)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_CHANGE_FLOAT;
+	*(int*) (buf + 0x10) = entity_id;
+	*(int*) (buf + 0x14) = offset;
+	*(int*) (buf + 0x18) = delta;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#if defined(REBREW_SERVERDE)
+/* g_alchemy_one/g_alchemy_half declared in game_data.h. */
+#define ai_DifficultyRate g_alchemy_half
+#define ai_DifficultyFactor g_alchemy_one
+#else
+extern float ai_DifficultyRate;
+#endif
+/* ADDRESS: GOLD 0x004c4b00 */
+/* ADDRESS: GOLDTL 0x004c54c0 */
+/* ADDRESS: GOLDDETL 0x004b2e80 */
+/* ADDRESS: GOLDDE 0x004c4b00 */
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_COPY_ENTITY_DATA;
+	*(int*) (buf + 0x10) = targetId;
+	*(int*) (buf + 0x14) = sourceId;
+	*(int*) (buf + 0x18) = value;
+	*(int*) (buf + 0x1c) = mode;
+	*(int*) (buf + 0x20) = (*(int*) &ai_DifficultyRate);
+	*(int*) (buf + 0x24) = ai_DifficultyFactor;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+#if defined(REBREW_SERVERDE)
+#undef ai_DifficultyRate
+#undef ai_DifficultyFactor
+#endif
+
+/* ADDRESS: GOLD 0x004c4b70 */
+/* ADDRESS: GOLDTL 0x004c5530 */
+/* ADDRESS: GOLDDETL 0x004b2ef0 */
+/* ADDRESS: GOLDDE 0x004c4b70 */
+void cm_SendCopyEntityData(char* packet)
+{
+	char buf[0x9c];
+	int i;
+	int* cursor;
+
+	buf[0] = cmdt_SET_HE;
+	cursor = (int*) (packet + 0x38);
+	for (i = 8; i != 0; i--) {
+		if (*cursor == 0) {
+			*cursor = -1;
+		}
+		cursor++;
+	}
+	cm_StageRawPacketPayload(0xf8, packet);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x004c5260 */
 /* ADDRESS: GOLDTL 0x004c5d20 */
 /* ADDRESS: GOLDDETL 0x004b35e0 */
@@ -3473,12 +3773,6 @@ int cm_ChkCutsceneReady();
 #if defined(REBREW_SERVERDE)
 /* Keep the German server packet implementations in their native translation-unit order. */
 /* clang-format off */
-#include "cm_RequestChangeAttribute.c"
-#include "cm_SendSetAttribute.c"
-#include "cm_SendChangeDesire.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
-#include "cm_RequestChangeFloat.c"
-#include "cm_RequestCopyEntityData.c"
-#include "cm_SendCopyEntityData.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_SendRawEntityPacket.c"
 #include "cm_RequestUpdateGameTime.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_RequestSysMessage.c"
