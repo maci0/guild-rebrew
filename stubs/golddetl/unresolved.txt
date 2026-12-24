@@ -1741,7 +1741,7 @@ CreateParticle.c.obj : error LNK2001: unresolved external symbol _g_5eb830
 CreateParticle.c.obj : error LNK2001: unresolved external symbol _g_5eb8e0
 CreateParticle.c.obj : error LNK2001: unresolved external symbol _g_5eb8f0
 EvtSensenmann.c.obj : error LNK2001: unresolved external symbol _he_SensenmannMusicActive
-InitColorTable.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingColors
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingColors
 ch_SetLowPolyMode.c.obj : error LNK2001: unresolved external symbol _ch_LeaveLowPolyUnchanged
 d3_AttachCachedModelParts.c.obj : error LNK2001: unresolved external symbol _d3_LODMode
 d3_LoadAGF.c.obj : error LNK2001: unresolved external symbol _d3_TextureBank

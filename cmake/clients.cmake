@@ -287,8 +287,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_SpawnObject.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_SetObjectColorRgb.c
     src/Develop/Units/d3/d3_SetObjectColorBytes.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetSkyLayerTexture.c
-    src/Develop/Units/d3/d3_ResetActionTimers.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ReleaseTexture.c
     src/Develop/Units/d3/d3_ReleaseSceneSlotById.c)
   rebrew_gold_source_before(src/Develop/Units/d3/gv_SpawnIfPending.c
@@ -307,8 +305,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_GetContextIndex.c
     src/Develop/Units/d3/d3_GetScenePresetCount.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_FreeSkyDome.c
-    src/Develop/Units/d3/d3_DestroySkyLayer.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_FreeMeshObject.c
     src/Develop/Units/d3/d3_DestroyEntityWimpelNodes.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CollectEnemyWareNode.c
@@ -461,10 +457,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_VisitSceneObjects.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_TraverseSceneObjects.c
     src/Develop/Units/d3/d3_ProjectObjectVertices.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSkyLayer.c
-    src/Develop/Units/d3/d3_UpdateAllObjectLods.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_RemoveSkyLayer.c
-    src/Develop/Units/d3/d3_CreateSkyLayer.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_RaycastScreenPoint.c
     src/Develop/Units/d3/d3_ScaleNodeIntensityCallback.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_3D2SuperMap.c

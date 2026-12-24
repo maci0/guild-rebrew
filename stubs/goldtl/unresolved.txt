@@ -278,7 +278,7 @@ d3_UpdateCameraFromMouse.c.obj : error LNK2001: unresolved external symbol _d3_U
 d3_BuildBasisMatrixFromDir.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
 d3_ProjectNodeShadows.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
 d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
-d3_RebuildSkyDomeMesh.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
 d3_RenderFloorCellWater.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
 d3_ComputeYawToTarget.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
 d3_StepObjectBasisTransform.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
@@ -358,8 +358,6 @@ d2_DrawValueGauge.c.obj : error LNK2001: unresolved external symbol _flt_0_0
 d2_RenderAllElements.c.obj : error LNK2001: unresolved external symbol _flt_0_0
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _flt_0_0
 ai_SelectEntityMethod.c.obj : error LNK2001: unresolved external symbol _flt_0_0
-d3_SetSkyLayerScrollSpeed.c.obj : error LNK2001: unresolved external symbol _flt_0_0
-d3_SetSkyLayerTransition.c.obj : error LNK2001: unresolved external symbol _flt_0_0
 d3sm_RaycastScreenPoint.c.obj : error LNK2001: unresolved external symbol _flt_0_0
 d2_DrawField.c.obj : error LNK2001: unresolved external symbol _flt_0_0
 d3_UpdateFloorLighting.c.obj : error LNK2001: unresolved external symbol _flt_0_0
@@ -446,7 +444,7 @@ d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _d3_
 d3_ComputeObjectBounds.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_GetObjectEulerRotation.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_ProjectNodeShadows.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
-d3_RebuildSkyDomeMesh.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_UpdateFreeCameraInput.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_RenderPlanarReflections.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_VisitRenderSceneNode.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
@@ -797,14 +795,13 @@ d2_AddRefcount.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 d2_RunMissionBriefingDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 gm_UpdateAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 gm_AllocAmbientAnimalSlot.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
-d3_CreateSky.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
+d3_sky.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 d3_InitTextures.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 d3_ShutdownTextures.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 d3_light_flicker.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 d3_UpdateAndRenderEffect.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
-d3_UpdateAndRenderSky.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 PrepareFloorWater.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 d3_RenderWaterFloorCells.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
@@ -1682,7 +1679,7 @@ d3_FindObjectsAtScreenPoint.c.obj : error LNK2001: unresolved external symbol _d
 d3_UpdateRain.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRect
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRect
 d3_GetObjectScreenRect.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRect
-d3_RenderSkyLayer.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRect
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRect
 d3_RenderRainLines.c.obj : error LNK2001: unresolved external symbol _d3_RainVertexBuffer
 d3_ReleaseRenderVertexBuffers.c.obj : error LNK2001: unresolved external symbol _d3_RainVertexBuffer
 d3_CreateRenderVertexBuffers.c.obj : error LNK2001: unresolved external symbol _d3_RainVertexBuffer
@@ -1721,8 +1718,7 @@ vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _d3_Last
 d3_ReleaseBackBuffer.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount
 d3_SubmitShadowPatch.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount
 d3_RenderProjectedShadow.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount
-d3_CreateSkyDomeBuffers.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount
-d3_ReleaseSkyDomeBuffers.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount
 d3_ReleaseRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount
 d3_ReleaseVertexBufferPtr.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount
 d3_texture_release.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount
@@ -2491,7 +2487,7 @@ d3_ReleaseUnusedAnimations.c.obj : error LNK2001: unresolved external symbol _d3
 d3_UpdateSceneObjectLodAndBounds.c.obj : error LNK2001: unresolved external symbol _d3_CurrentTick
 d3_InitLightBuffers.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
 d3_ResetLightBuffers.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
-d3_UpdateAndRenderSky.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
 d3_RenderSceneCameras.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
 d3_SaveSceneFile.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
 d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
@@ -2550,7 +2546,7 @@ d3_viewport_fog.c.obj : error LNK2001: unresolved external symbol _d3_CachedView
 d3_viewport_fog.c.obj : error LNK2001: unresolved external symbol _d3_CachedViewportX
 d3_viewport_fog.c.obj : error LNK2001: unresolved external symbol _d3_CachedViewportHeight
 d3_viewport_fog.c.obj : error LNK2001: unresolved external symbol _d3_CachedViewportWidth
-d3_UpdateAndRenderSky.c.obj : error LNK2001: unresolved external symbol _d3_WBufferEnabled
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_WBufferEnabled
 d2_OpenJournalBook.c.obj : error LNK2001: unresolved external symbol _d3_WBufferEnabled
 d3_viewport_fog.c.obj : error LNK2001: unresolved external symbol _d3_WBufferEnabled
 d3_BeginScenePass.c.obj : error LNK2001: unresolved external symbol _d3_WBufferEnabled
@@ -2638,8 +2634,7 @@ d3_SetViewport.c.obj : error LNK2001: unresolved external symbol _d3_ViewportZNe
 cut_ExecuteCutscene.c.obj : error LNK2001: unresolved external symbol _d3_ViewportZNear
 d3_view_frustum.c.obj : error LNK2001: unresolved external symbol _d3_FrustumCornerRays
 d3_CalcFloorFogDistance.c.obj : error LNK2001: unresolved external symbol _d3_FrustumCornerRays
-d3_RebuildSkyDomeMesh.c.obj : error LNK2001: unresolved external symbol _d3_FrustumCornerRays
-d3_ResetSkyDomeNormals.c.obj : error LNK2001: unresolved external symbol _d3_FrustumCornerRays
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_FrustumCornerRays
 d3_view_frustum.c.obj : error LNK2001: unresolved external symbol _d3_FrustumHalfFovY
 d3_SetViewport.c.obj : error LNK2001: unresolved external symbol _d3_FrustumHalfFovY
 d3_PickClosestObjectCallback.c.obj : error LNK2001: unresolved external symbol _d3_ProjectionScaleY
@@ -2771,7 +2766,7 @@ d3_DestroySkyLayer.c.obj : error LNK2001: unresolved external symbol _d3_ActiveS
 cut_ExecuteCutscene.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 d3_BlendSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
-d3_DestroySkySystem.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 cut_CleanupCombatScene.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 d3_ResetDeviceObjects.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
@@ -3040,7 +3035,7 @@ d3_RenderSceneCameras.c.obj : error LNK2001: unresolved external symbol _d3_Rend
 d3_SaveSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPaletteIndex
 d3_InterpolateSceneFog.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPaletteIndex
 d3_BlendSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingColors
-InitColorTable.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingColors
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingColors
 d3_scene_slot_scan.c.obj : error LNK2001: unresolved external symbol _d3_ObjectHasActiveSlotFound
 d3_ApplyGraphicsOptions.c.obj : error LNK2001: unresolved external symbol _d3_FogDistanceScale
 d3_InterpolateSceneFog.c.obj : error LNK2001: unresolved external symbol _d3_FogDistanceScale

@@ -76,7 +76,6 @@ default_records = [
     "sbs_set_record",
     "he_message_envelope",
     "d2_surface_record",
-    "d3_sky_record",
     "sb_sample_block_header",
     "d2_book_record",
     "d2_ply_bank",
@@ -2086,15 +2085,6 @@ seed_locals = ["sb_LoadEntry:loaded_block"]
 "0x0" = "type_or_variation_count"
 "0x4" = "sample_size_or_entries"
 "0x8" = "sample_data_or_group_size"
-
-# Allocation extent/header evidenced at the listed constructor sites.
-[records.d3_sky_record]
-struct_name = "D3_SKY_RECORD"
-header = "src/Develop/Units/d3/d3_sky_record.h"
-include = "Develop/Units/d3/d3_sky_record.h"
-stride = 0x390
-producer_functions = ["d3_CreateSky"]
-seed_locals = ["d3_CreateSky:p"]
 
 # Allocation extent/header evidenced at the listed constructor sites.
 [records.d2_surface_record]
