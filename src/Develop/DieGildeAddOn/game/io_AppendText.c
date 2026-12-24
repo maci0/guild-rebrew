@@ -104,6 +104,7 @@ int io_AppendText(char* format_selector, ...)
 	char directive;
 	char c;
 	int next;
+	char* number_text;
 	int digit_count;
 
 	text_index = 0;
@@ -465,9 +466,9 @@ int io_AppendText(char* format_selector, ...)
 						return -1;
 					}
 					text_index++;
-					article = text + (text_index - (result != -1) - 2);
-					memmove(article + strlen(work), text + text_index, strlen(text) + 1 - text_index);
-					memcpy(article, work, strlen(work));
+					number_text = text + (text_index - (result != -1) - 2);
+					memmove(number_text + strlen(work), text + text_index, strlen(text) + 1 - text_index);
+					memcpy(number_text, work, strlen(work));
 				}
 				break;
 			case 'v':
