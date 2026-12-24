@@ -25,6 +25,9 @@ typedef struct D3_VERTEX80 {
 	float z;
 	char pad[0x44];
 } D3_VERTEX80;
+/* A mesh header is 0x1d0 bytes long; its last word points to the corner list. */
+static const int d3_MeshHeaderWords = 116;
+
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 /* Inferred: update character highlight flags inside the active drag rectangle. */
@@ -60,7 +63,7 @@ void d3_UpdateSelectionBoxHighlights(void)
 				continue;
 			}
 			owner = *(char**) (owner + 0x34);
-			if (*(char**) (owner + 0x1cc) == 0) {
+			if (((char**) owner)[d3_MeshHeaderWords - 1] == 0) {
 				continue;
 			}
 			center.x = 0.0f;
@@ -121,7 +124,7 @@ void d3_UpdateControllableBoxHighlights(void)
 				continue;
 			}
 			owner = *(char**) (owner + 0x34);
-			if (*(char**) (owner + 0x1cc) == 0) {
+			if (((char**) owner)[d3_MeshHeaderWords - 1] == 0) {
 				continue;
 			}
 			center.x = 0.0f;

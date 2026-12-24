@@ -1,3 +1,6 @@
+#define MAXV(a, b) ((a) > (b) ? (a) : (b))
+#define MINV(a, b) ((a) < (b) ? (a) : (b))
+
 /* ADDRESS: GOLD 0x004ef000 */
 /* ADDRESS: GOLDTL 0x004f0f60 */
 /* ADDRESS: GOLDDETL 0x004dd1d0 */
@@ -8,20 +11,7 @@ void gm_ComputeCannonShotStats(int value, int* out)
 	int i;
 	int v;
 
-	if (value < 4 && value > 0) {
-		goto keep;
-	}
-	if (value >= 4) {
-		goto big;
-	}
-	v = 0;
-	goto body;
-big:
-	v = 4;
-	goto body;
-keep:
-	v = value;
-body:
+	v = MAXV(MINV(value, 4), 0);
 	out[0] = v;
 	out[1] = v + 2;
 

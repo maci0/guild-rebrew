@@ -105,7 +105,6 @@ void gm_HandleHausbau(char* action_record)
 	int savedContext;
 	float position_delta_or_sphere_center[4];
 	int accumulated_work_minutes;
-	char world_position_or_game_time[16];
 	char lot_geometry[0x54];
 	int lot_scene_objects[33];
 	char object_name_or_message_payload[128];
@@ -281,9 +280,9 @@ void gm_HandleHausbau(char* action_record)
 				position_delta_or_sphere_center[2] =
 					position_delta_or_sphere_center[2] - *(float*) (lot_geometry + 0x48);
 				candidate_distance = sqrt(
-					(position_delta_or_sphere_center[2] * position_delta_or_sphere_center[2]) +
-					position_delta_or_sphere_center[0] * position_delta_or_sphere_center[0] +
-					position_delta_or_sphere_center[1] * position_delta_or_sphere_center[1]
+					position_delta_or_sphere_center[2] * position_delta_or_sphere_center[2] +
+					position_delta_or_sphere_center[1] * position_delta_or_sphere_center[1] +
+					position_delta_or_sphere_center[0] * position_delta_or_sphere_center[0]
 				);
 				if (candidate_distance < nearest_distance_or_sphere_radius &&
 					d3_FindSceneObject(
@@ -371,8 +370,7 @@ void gm_HandleHausbau(char* action_record)
 		return;
 
 	case 9:
-		state_or_stage_result = gm_CalcWorkMinutesBetween((void*) (buildAction + 0x60), (void*) &gm_GameTime);
-		accumulated_work_minutes = state_or_stage_result;
+		accumulated_work_minutes = gm_CalcWorkMinutesBetween((void*) (buildAction + 0x60), (void*) &gm_GameTime);
 		accumulated_work_minutes += ((HE_ACTION_RECORD*) buildAction)->f_b4.s32;
 		if (accumulated_work_minutes < ((HE_ACTION_RECORD*) buildAction)->f_c0) {
 			gm_AddTime((void*) (buildAction + 0x52), 0, 0x1e, 0);
@@ -383,6 +381,8 @@ void gm_HandleHausbau(char* action_record)
 			gm_ResolveEntityById(&construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc == -1 && ((HE_ACTION_RECORD*) buildAction)->f_c8.s32 >= 2) {
+			char world_position_or_game_time[16];
+
 			d3_SelectSceneContext(0, 1);
 			command_id_or_scene_selection = 0;
 			sprintf(object_name_or_message_payload, (char*) HAUSBAU_FORMAT, ((HE_ACTION_RECORD*) buildAction)->serial);
@@ -394,6 +394,7 @@ void gm_HandleHausbau(char* action_record)
 				(float*) world_position_or_game_time
 			);
 			nearest_distance_or_sphere_radius = 1e+35f;
+			candidate_distance = 0.0f;
 			stage_count_or_loop_cursor = 0;
 			do {
 				neighbor_building_or_anchor = &lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9];
@@ -545,12 +546,14 @@ void gm_HandleHausbau(char* action_record)
 			if (((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2) {
 				cm_RequestChangeBits(((BUILDING_RECORD*) construction_building)->entity_id.s32, 0x5a, 2, 0, 1);
 				if (*construction_building >= 4 && *construction_building <= 7) {
-					*(pos14_7f4c00*) world_position_or_game_time = gm_GameTime;
+					pos14_7f4c00 completion_time;
+
+					completion_time = gm_GameTime;
 					cm_BeginPacketFieldDelta(
 						construction_building,
 						((BUILDING_RECORD*) construction_building)->entity_id.s32
 					);
-					cm_AppendPacketFieldDelta(1, 0xe, 0x69, world_position_or_game_time);
+					cm_AppendPacketFieldDelta(1, 0xe, 0x69, &completion_time);
 					cm_RequestChangeAttribute();
 				}
 				if (gm_SlotTableKindView[((BUILDING_RECORD*) construction_building)->slot_index.u16].kind == 6) {
@@ -621,7 +624,7 @@ void gm_HandleHausbau(char* action_record)
 						}
 						prototype_or_entity_id_cursor += sizeof(ENTITY_RECORD);
 					} while (prototype_or_entity_id_cursor <
-							 (int) &((ENTITY_RECORD*) gm_EntitySlotTable)[960].entity_id);
+							 (int) &((ENTITY_RECORD*) gm_EntitySlotTable)[768].entity_id);
 				}
 				for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < 31; stage_count_or_loop_cursor++) {
 					((int*) object_name_or_message_payload)[stage_count_or_loop_cursor] = 0;

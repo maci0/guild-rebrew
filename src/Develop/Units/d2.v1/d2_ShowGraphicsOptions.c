@@ -170,7 +170,7 @@ void d2_ShowGraphicsOptions(void)
 	unsigned int dialog_id, detail_control, texture_detail_control, terrain_detail_control, floor_mipmap_control,
 		lod_control, shadow_quality_control, fog_control, camera_limits_control, frame_flags_or_resolution,
 		resolution_control;
-	int max_resolution_index, accept_button_id, cancel_button_id, clicked_control_id;
+	int max_resolution_index, accept_button_id, cancel_button_id, advanced_button_id, clicked_control_id;
 	apply_settings = 0;
 	frame_flags_or_resolution = *(unsigned int*) GFX_OPTIONS_FRAME_FLAGS & ~0x2000;
 	dialog_id = d2_LoadForm(0, 0, "menu\\options_gfx");
@@ -310,6 +310,7 @@ void d2_ShowGraphicsOptions(void)
 		(char*) GFX_OPTIONS_ADVANCED_TEXT
 	);
 #endif
+	advanced_button_id = button_ids[2];
 	accept_button_id = button_ids[0];
 	cancel_button_id = button_ids[1];
 	if (main_RunFrameLoop((void*) d2_ShowGraphicsOptions, frame_flags_or_resolution)) {
@@ -327,7 +328,7 @@ void d2_ShowGraphicsOptions(void)
 					*(unsigned int*) GFX_OPTIONS_CLOSE_STATE = 1;
 				}
 #if !defined(REBREW_GOLD)
-				else if (clicked_control_id == button_ids[2]) {
+				else if (clicked_control_id == advanced_button_id) {
 					d2_SetFormVisibility(dialog_id, 0);
 					d2_RunAdvancedGfxOptionsDialog();
 					d2_SetFormVisibility(dialog_id, 1);
@@ -353,8 +354,7 @@ void d2_ShowGraphicsOptions(void)
 			d3_ApplyGraphicsOptions();
 		}
 	}
-	frame_flags_or_resolution = d2_GetControlValue(resolution_control);
-	if ((frame_flags_or_resolution != (*(unsigned int*) &main_ResolutionIndex & 0xff)) && (apply_settings)) {
+	if ((d2_GetControlValue(resolution_control) != (*(unsigned int*) &main_ResolutionIndex & 0xff)) && (apply_settings)) {
 		selected_resolution_index = d2_GetControlValue(resolution_control);
 		main_ResolutionIndex = selected_resolution_index;
 		io_SaveIniSettings();

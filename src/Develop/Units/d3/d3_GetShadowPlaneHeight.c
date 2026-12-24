@@ -181,6 +181,7 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size);
 #define SHADOW_BOUNDS_LIMIT 16384.0
 #define SUPERMAP (*(float**) ((char*) d3_TerrainLayerSurfaceTypes + 0x20))
 
+/* ADDRESS: GOLD 0x0045be00 */
 /* ADDRESS: GOLDDE 0x0045be10 */
 void d3_RenderObjectShadowMap(
 	void* obj,
@@ -193,15 +194,14 @@ void d3_RenderObjectShadowMap(
 	int* decal
 )
 {
-	int* rect = decal;
 	int tex;
 	float planeY;
 	float minX, maxX, minZ, maxZ;
 	float pt[4];
 	float* v;
 	int i;
-	double t;
-	double step;
+	float t;
+	float step;
 	int bx0, bx1, by0, by1, bx, by;
 	int maxStep;
 	float scaleX, scaleZ;
@@ -229,10 +229,10 @@ void d3_RenderObjectShadowMap(
 		(*(void (**)(void*, unsigned int*, int))(meshBuf[4] + 0x1f0))(obj, meshBuf, ((int*) obj)[0x7b] + 8);
 		((unsigned char*) obj)[0x210] |= 0x10;
 		if (((unsigned char*) lightObj)[0x211] & 0x10) {
-			step = 1.0f / -lightDir[1];
 			v = (float*) meshBuf[0];
+			step = -lightDir[1];
 			for (i = 0; i < (int) meshBuf[2]; i++, v += 0x14) {
-				t = (v[1] - planeY) * step;
+				t = (v[1] - planeY) * (1.0f / step);
 				v[0] = t * lightDir[0] + v[0];
 				v[1] = t * lightDir[1] + v[1];
 				v[2] = t * lightDir[2] + v[2];
@@ -291,38 +291,29 @@ void d3_RenderObjectShadowMap(
 			decal[0x1a] = (int) ((minZ - ((float*) lodMap)[0x26]) / ((float*) lodMap)[0x2e] + 1.0);
 			if (decal[0x17] < lodMap[0] && decal[0x18] > 0 && decal[0x19] < lodMap[0] && decal[0x1a] > 0) {
 				maxStep = 0;
-				if (rect[0x17] < 0) {
-					bx0 = 0;
-				}
-				else {
-					bx0 = rect[0x17];
-				}
-				bx1 = lodMap[0];
-				bx1 -= 1;
-				bx1 = (bx1 < rect[0x18]) ? bx1 : rect[0x18];
+				bx0 = decal[0x17] < 0 ? 0 : decal[0x17];
+				bx1 = lodMap[0] - 1 < decal[0x18] ? lodMap[0] - 1 : decal[0x18];
 				by0 = decal[0x19] < 0 ? 0 : decal[0x19];
 				by1 = lodMap[0] - 1 < decal[0x1a] ? lodMap[0] - 1 : decal[0x1a];
 				decal[0x1c] = bx0 / lodMap[1];
 				decal[0x1e] = bx1 / lodMap[1];
 				decal[0x1b] = by0 / lodMap[1];
-				decal[0x1d] = by1 / lodMap[1];
-				for (by = decal[0x1b]; by <= decal[0x1d]; by++) {
+				by1 = by1 / lodMap[1];
+				decal[0x1d] = by1;
+				for (i = decal[0x1b]; i <= by1; i++) {
 					for (bx = decal[0x1c]; bx <= decal[0x1e]; bx++) {
-						if (maxStep <= ((unsigned char*) lodMap)[(bx + by * 8) * 100 + 0x13e]) {
-							maxStep = ((unsigned char*) lodMap)[(bx + by * 8) * 100 + 0x13e];
+						if (maxStep <= ((unsigned char*) lodMap)[(bx + i * 8) * 100 + 0x13e]) {
+							maxStep = ((unsigned char*) lodMap)[(bx + i * 8) * 100 + 0x13e];
 						}
 					}
 				}
 				decal[5] = maxStep;
 				if (maxStep > 1) {
-					decal[0x17] &= ~(maxStep - 1);
-					if (decal[0x18] & (maxStep - 1)) {
-						decal[0x18] = (decal[0x18] + maxStep) & ~(maxStep - 1);
-					}
-					decal[0x19] &= ~(maxStep - 1);
-					if (decal[0x1a] & (maxStep - 1)) {
-						decal[0x1a] = (decal[0x1a] + maxStep) & ~(maxStep - 1);
-					}
+					int mask = ~(maxStep - 1);
+					decal[0x17] &= mask;
+					decal[0x18] = (decal[0x18] & (maxStep - 1u)) ? (decal[0x18] + maxStep) & mask : decal[0x18];
+					decal[0x19] &= mask;
+					decal[0x1a] = (decal[0x1a] & (maxStep - 1u)) ? (decal[0x1a] + maxStep) & mask : decal[0x1a];
 				}
 				decal[3] = lodMap[4];
 				decal[4] = lodMap[0];
