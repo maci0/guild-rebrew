@@ -250,7 +250,7 @@ void gm_UpdateTaskProgress(char* kontext)
 						int treffer;
 
 						if (waffe->f_58 == 2) {
-							treffer = 1;
+							treffer = bereit;
 						}
 						else {
 							int trupp = *(int*) (ziel_objekt + 0x16c);
@@ -271,10 +271,7 @@ void gm_UpdateTaskProgress(char* kontext)
 								treffer = 0;
 							}
 						}
-						if (!treffer) {
-							aufgabe->f24 = 0;
-						}
-						else {
+						if (treffer) {
 							if (ziel) {
 								aufgabe->f24 = (cut_RandMod(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) *
 											   ((ENTITY_SLOT*) ziel)->scale.f32 * 0.01;
@@ -282,6 +279,9 @@ void gm_UpdateTaskProgress(char* kontext)
 							else {
 								aufgabe->f24 = (cut_RandMod(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) * 9.0;
 							}
+						}
+						else {
+							aufgabe->f24 = 0;
 						}
 						aufgabe->f20 = treffer;
 						if (treffer && *(int*) (ziel_objekt + 0x16c) &&
