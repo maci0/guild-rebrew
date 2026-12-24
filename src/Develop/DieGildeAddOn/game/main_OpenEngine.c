@@ -255,7 +255,7 @@ void ahm_ReloadAlchemyPrototypes(int);
 void d2_DestroyForm(int);
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 void d2_ReleaseOverlaySprite(unsigned char*);
-void evt_AllocScriptEngineBuffers(void);
+void evt_InitScriptEngine(void);
 void evt_GetLoadAndRunGfxScriptFunc(void);
 int main_PumpWindowMessages(void);
 
@@ -390,7 +390,7 @@ int main_OpenEngine(void)
 	/* clang-format on */
 #endif
 	(*(unsigned char*) &main_WindowActivated) = 1;
-	evt_AllocScriptEngineBuffers();
+	evt_InitScriptEngine();
 	evt_RegisterCoreCommands();
 	evt_RegisterSceneCommands();
 	ch_RegisterScriptCommands();

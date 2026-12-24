@@ -47928,12 +47928,13 @@ measured_at = "2026-12-24T20:27:29+00:00"
 size = 416
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:45:09+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LogScriptError"
 symbol = "_evt_LogScriptError"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
 
 ["GOLD.0x004273d0".verification]
 source_hash = "66ca489a07fcc2d39f72309f5961358f05deef259af42582cc5de99426713152"
@@ -48026,12 +48027,13 @@ kind = "FUNCTION"
 size = 293
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:54:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RegisterVariable.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_RegisterVariable"
 kind = "FUNCTION"
 name = "evt_RegisterVariable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RegisterVariable.c"
 
 ["GOLD.0x00427570".verification]
 source_hash = "eb1215af4757ced69855f3a5c5ba277d79a310d29998449f5b721b5949962aaa"
@@ -48058,13 +48060,14 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x004276a0"]
 size = 277
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:22:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_AllocateLocalVariable"
 symbol = "_evt_AllocateLocalVariable"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
 
 ["GOLD.0x004276a0".verification]
 source_hash = "37eb3910162e4cb87926bdd8da456bca58b8349edb6ff5d5cc7bf4dbe089dfb9"
@@ -48157,13 +48160,14 @@ kind = "FUNCTION"
 ["GOLD.0x004277c0"]
 size = 260
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:38:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseSymbolDeclaration"
 symbol = "_evt_ParseSymbolDeclaration"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c"
 
 ["GOLD.0x004277c0".verification]
 source_hash = "849492a50723d5d6ab6253b566a3d5b461e95f1b93d23e4143e95d3b52766540"
@@ -48256,12 +48260,13 @@ kind = "FUNCTION"
 size = 328
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindSymbol.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindSymbol"
 symbol = "_evt_FindSymbol"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindSymbol.c"
 
 ["GOLD.0x004278d0".verification]
 source_hash = "6ee8ff5f81715bbe420c8fec892c3adbeb566f4bd6b0e1468d186d373097aaf7"
@@ -48366,12 +48371,13 @@ kind = "FUNCTION"
 size = 106
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindChildScript.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindChildScript"
 kind = "FUNCTION"
 name = "evt_FindChildScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindChildScript.c"
 
 ["GOLD.0x00427a20".verification]
 source_hash = "bfe377641d0c8056e31685f8904cac52c05eb2b36a8fca3748d80dc88a5d0072"
@@ -48411,12 +48417,13 @@ updated_by = "test"
 size = 143
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindDefinition.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindDefinition"
 kind = "FUNCTION"
 name = "evt_FindDefinition"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindDefinition.c"
 
 ["GOLD.0x00427a90".verification]
 source_hash = "a90ff077f5416a478c600db586a351dbe2d9a3237a6e860735814c86d708b766"
@@ -48456,12 +48463,13 @@ updated_by = "test"
 size = 100
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SeekSemicolon.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_SeekSemicolon"
 kind = "FUNCTION"
 name = "evt_SeekSemicolon"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SeekSemicolon.c"
 
 ["GOLD.0x00427b20".verification]
 source_hash = "a0f9809b9af43449748d7ae4516b04e5080152f3d8d80984e527169129462a85"
@@ -48501,12 +48509,13 @@ updated_by = "verify"
 size = 219
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SkipBlock.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_SkipBlock"
 kind = "FUNCTION"
 name = "evt_SkipBlock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SkipBlock.c"
 
 ["GOLD.0x00427b90".verification]
 source_hash = "68ab05a58d54d800c56b7dd7a963022a06f38ee9ae96ec5cf4a731628755a846"
@@ -48545,13 +48554,14 @@ updated_by = "test"
 ["GOLD.0x00427c70"]
 size = 339
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:16:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ClassifyScriptType"
 symbol = "_evt_ClassifyScriptType"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c"
 
 ["GOLD.0x00427c70".verification]
 source_hash = "31216f5de0334c1faea31feb215e8d221c746c97d001568798ccd4044e950abd"
@@ -48644,12 +48654,13 @@ kind = "FUNCTION"
 size = 39
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_MatchTokenPrefix"
 symbol = "_evt_MatchTokenPrefix"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c"
 
 ["GOLD.0x00427dd0".verification]
 source_hash = "29523d6509ea1933abf7a91e45a5a3100859d48736369150be78e96cccd342c7"
@@ -48754,12 +48765,13 @@ kind = "FUNCTION"
 size = 95
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindLogicalOp.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindLogicalOp"
 symbol = "_evt_FindLogicalOp"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindLogicalOp.c"
 
 ["GOLD.0x00427e00".verification]
 source_hash = "d139973cd5e9559057560b3964cf64a914d09260f72d2e6cc33535fee1d3daa7"
@@ -48863,13 +48875,14 @@ kind = "FUNCTION"
 ["GOLD.0x00427e60"]
 size = 1084
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:13:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ReadToken"
 symbol = "_evt_ReadToken"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLD.0x00427e60".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -48962,13 +48975,14 @@ kind = "FUNCTION"
 ["GOLD.0x004282a0"]
 size = 507
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T11:28:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_NormalizeScriptSource.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_NormalizeScriptSource"
 symbol = "_evt_NormalizeScriptSource"
 kind = "FUNCTION"
 similarity = 95.717884
+moved_from = "src/Develop/DieGildeAddOn/game/evt_NormalizeScriptSource.c"
 
 ["GOLD.0x004282a0".verification]
 source_hash = "4cdca04528387c2534f7cb71c4f3516bc2cc6b3ae591e2179b32ef8d33d6e818"
@@ -49080,12 +49094,13 @@ updated_by = "test"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:44:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindScriptById"
 kind = "FUNCTION"
 name = "evt_FindScriptById"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
 
 ["GOLD.0x004284a0".verification]
 source_hash = "950e25af7bfaeedf9deed3f8a1f5edd7948a72e604d3d3c5d13d78d48d234853"
@@ -49125,12 +49140,13 @@ updated_by = "test"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptByName.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindScriptByName"
 kind = "FUNCTION"
 name = "evt_FindScriptByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptByName.c"
 
 ["GOLD.0x004284e0".verification]
 source_hash = "47c6a153352066fd82d63ec1c9b61a20afe72ee7cd304fee6740dc74511dcffd"
@@ -49170,13 +49186,13 @@ updated_by = "test"
 size = 639
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadScript.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LoadScript"
 symbol = "_evt_LoadScript"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadScriptFromVfs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadScript.c"
 
 ["GOLD.0x00428530".verification]
 source_hash = "1b388b94e48ffe29291dbfffb507375c04735dca0d7a215e68c81ae84800c93b"
@@ -49276,12 +49292,13 @@ updated_by = "test"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadGfxScript.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LoadGfxScript"
 symbol = "_evt_LoadGfxScript"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadGfxScript.c"
 
 ["GOLD.0x004287b0".verification]
 source_hash = "120b27276eeb4029a678a6134e0f4d76a139307c8860f98ef5bad840a63451ab"
@@ -49379,13 +49396,14 @@ updated_by = "verify"
 ["GOLD.0x004287e0"]
 size = 513
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:39:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseWhile"
 symbol = "_evt_ParseWhile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c"
 
 ["GOLD.0x004287e0".verification]
 source_hash = "1da21e67f562efca92cf7307cb840b9f296fbc88b2f19fde40536a5c571afe76"
@@ -49477,13 +49495,14 @@ kind = "FUNCTION"
 ["GOLD.0x004289f0"]
 size = 511
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T08:58:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseIfHead"
 symbol = "_evt_ParseIfHead"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLD.0x004289f0".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -49583,12 +49602,13 @@ updated_by = "test"
 size = 162
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_IncludeScript"
 kind = "FUNCTION"
 name = "evt_IncludeScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c"
 
 ["GOLD.0x00428bf0".verification]
 source_hash = "1bd76bffc8efd1be13cbc2bb3ef4a948191248cc0076746e025dd731bc867d46"
@@ -49628,12 +49648,13 @@ updated_by = "test"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:45:15+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ReturnFromFunction"
 kind = "FUNCTION"
 name = "evt_ReturnFromFunction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
 
 ["GOLD.0x00428ca0".verification]
 source_hash = "023865c4a0d1652a47db75e3892c6308167cfb8f5143939dbdc51c41d4da42af"
@@ -49660,13 +49681,14 @@ measured_at = "2026-12-24T20:27:29+00:00"
 ["GOLD.0x00428ce0"]
 size = 16
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T03:56:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SetScriptFlowState1"
 symbol = "_evt_SetScriptFlowState1"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c"
 
 ["GOLD.0x00428ce0".verification]
 source_hash = "fd723e92e352f7f16f7ebd2f21a4bec33fb3fb721b405d2c799990f69ae8d36e"
@@ -49742,13 +49764,14 @@ kind = "FUNCTION"
 ["GOLD.0x00428cf0"]
 size = 16
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T03:57:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SetScriptFlowState2"
 symbol = "_evt_SetScriptFlowState2"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c"
 
 ["GOLD.0x00428cf0".verification]
 source_hash = "d0461d5727627e86bd307b4c87c9032c507095d3914bb9751ba350bd29b57490"
@@ -49824,13 +49847,14 @@ kind = "FUNCTION"
 ["GOLD.0x00428d00"]
 size = 16
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:23:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ClearScriptFlowState"
 symbol = "_evt_ClearScriptFlowState"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c"
 
 ["GOLD.0x00428d00".verification]
 source_hash = "56c0d345a73c066ec1aa546ab162036611e77dba77766e8ac43641514b0d1f85"
@@ -49929,12 +49953,13 @@ updated_by = "test"
 size = 94
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_TrySkipIfFalseBlock"
 kind = "FUNCTION"
 name = "evt_TrySkipIfFalseBlock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c"
 
 ["GOLD.0x00428d10".verification]
 source_hash = "958158d076ad6b0d946fa0364ce732cdace1ddc06726a766d5523dff3e3f6ed7"
@@ -49961,13 +49986,14 @@ measured_at = "2026-12-24T20:27:29+00:00"
 ["GOLD.0x00428d70"]
 size = 306
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:52:50+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseFunctionArgs"
 symbol = "_evt_ParseFunctionArgs"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLD.0x00428d70".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -50079,13 +50105,13 @@ updated_by = "test"
 size = 231
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_AllocVariable"
 symbol = "_evt_AllocVariable"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/evt_AllocVariable.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c"
 
 ["GOLD.0x00428eb0".verification]
 source_hash = "3ad1c228f2b2f6e58150a9447fdf1fc8f22caa2c9d9e0094c1d04e86775fb903"
@@ -50186,13 +50212,13 @@ size = 783
 status = "RELOC"
 blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseVarDecl"
 symbol = "_evt_ParseVarDecl"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/evt_ParseVarDecl.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c"
 
 ["GOLD.0x00428fa0".verification]
 source_hash = "1c294ae211823c2f35a3193bd7157799d3237576e2fdea9ae14a4bb2cf825115"
@@ -50286,12 +50312,13 @@ kind = "FUNCTION"
 size = 249
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_PopCallFrame"
 symbol = "_evt_PopCallFrame"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c"
 
 ["GOLD.0x004292b0".verification]
 source_hash = "91ad3776e9575802d9828f2bfcafb37e6f2876e2c7c41720987be38c49381987"
@@ -50384,13 +50411,13 @@ kind = "FUNCTION"
 size = 700
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_EnterFunction"
 symbol = "_evt_EnterFunction"
 kind = "FUNCTION"
 similarity = 93.76344
-moved_from = "src/Develop/DieGildeAddOn/game/evt_BindScriptCallArguments.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c"
 
 ["GOLD.0x004293b0".verification]
 source_hash = "e40a825caff9d04d6cf34f401f355533e6a82ab8aa060dad08cd4168287c9570"
@@ -50490,12 +50517,13 @@ updated_by = "test"
 size = 803
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T09:07:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseScript.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseScript"
 symbol = "_evt_ParseScript"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseScript.c"
 
 ["GOLD.0x00429670".verification]
 source_hash = "19b5afb627c57a8fe57b1b1ee060b8f895f68a97166e020bc3f0092aecfaec1f"
@@ -50588,13 +50616,14 @@ kind = "FUNCTION"
 ["GOLD.0x004299a0"]
 size = 265
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:39:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RunScript"
 symbol = "_evt_RunScript"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScript.c"
 
 ["GOLD.0x004299a0".verification]
 source_hash = "cc6532d9ac0fc86b7c45bd43e5845e4b73a9f4382f70caaaab8f8071dbc72081"
@@ -50686,13 +50715,14 @@ kind = "FUNCTION"
 ["GOLD.0x00429ab0"]
 size = 396
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T16:01:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_CallScriptFunction"
 symbol = "_evt_CallScriptFunction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c"
 
 ["GOLD.0x00429ab0".verification]
 source_hash = "a782adb0fafa44d9d2eae505603a6f0a1dade588dd1bc345c7365fd4cf6fe963"
@@ -50798,13 +50828,13 @@ updated_by = "test"
 size = 592
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RunScriptLine"
 symbol = "_evt_RunScriptLine"
 kind = "FUNCTION"
 similarity = 92.601431
-moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScriptCommandLine.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c"
 
 ["GOLD.0x00429c40".verification]
 source_hash = "4526be4bf2d5e7e533db49423f2f7b5fca61e1b7b003237a7585d73b3e0e0cde"
@@ -50910,12 +50940,13 @@ updated_by = "test"
 size = 160
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_RequestScriptExit"
 kind = "FUNCTION"
 name = "evt_RequestScriptExit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c"
 
 ["GOLD.0x00429e90".verification]
 source_hash = "f832f1fdaf98c6ff0ebe695db09558ae542aec223e36b34d3da56b8fbc130ec2"
@@ -50955,13 +50986,13 @@ updated_by = "test"
 size = 1352
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_EvaluateExpression"
 symbol = "_evt_EvaluateExpression"
 kind = "FUNCTION"
 similarity = 91.065662
-moved_from = "src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c"
 
 ["GOLD.0x00429f30".verification]
 source_hash = "a38aaf39b7531ef0b282be55083a2180a2a7da4903a91af703af5fd4e5008826"
@@ -51060,13 +51091,14 @@ updated_by = "test"
 ["GOLD.0x0042a480"]
 size = 404
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:38:46+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseVariableAssignment"
 symbol = "_evt_ParseVariableAssignment"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c"
 
 ["GOLD.0x0042a480".verification]
 source_hash = "2f02288ec62be593a9b9d50939f9b6df128b6ee80b32c021530fa8796c7e398c"
@@ -51159,12 +51191,13 @@ kind = "FUNCTION"
 size = 720
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ExecuteCommand"
 name = "evt_ExecuteCommand"
 kind = "FUNCTION"
 similarity = 92.975206
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c"
 
 ["GOLD.0x0042a620".verification]
 source_hash = "470d5caf326b23e5f773b7d2854703ea372658edb6ba8db2fdfd222b12b13cd3"
@@ -51192,12 +51225,13 @@ measured_at = "2026-12-24T20:27:29+00:00"
 size = 720
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ExecuteStatements"
 name = "evt_ExecuteStatements"
 kind = "FUNCTION"
 similarity = 93.457943
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c"
 
 ["GOLD.0x0042a8f0".verification]
 source_hash = "5550ffe5c6b10a702f9f9e6b655b3b5f6618b7935b0b05d5e78fe3852b4036f6"
@@ -51224,13 +51258,14 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x0042abc0"]
 size = 476
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:59:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_InvokeExternalCommand"
 symbol = "_evt_InvokeExternalCommand"
 kind = "FUNCTION"
 similarity = 88.737201
+moved_from = "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c"
 
 ["GOLD.0x0042abc0".verification]
 source_hash = "52b0b57f94248cc1be690dd55ad65e069cd7e47a6308cbc72d93c5e3113b3bf3"
@@ -51330,12 +51365,13 @@ updated_by = "test"
 size = 326
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RunGfxScript"
 symbol = "_evt_RunGfxScript"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c"
 
 ["GOLD.0x0042ada0".verification]
 source_hash = "e1f500fcb0aa6ee21ffed346b46f32f0634c5d42d5593b5980c339ea4711dd7e"
@@ -51428,12 +51464,13 @@ kind = "FUNCTION"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T05:35:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_ProcessActiveContexts"
 kind = "FUNCTION"
 name = "ProcessActiveContexts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c"
 
 ["GOLD.0x0042aef0".verification]
 source_hash = "270918593e60dadb067e868d6a83f66a0e8d24ef1fd6162f66f7b4c08fbfc246"
@@ -51473,12 +51510,13 @@ updated_by = "test"
 size = 209
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:54:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ShutdownScripts.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ShutdownScripts"
 kind = "FUNCTION"
 name = "evt_ShutdownScripts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ShutdownScripts.c"
 
 ["GOLD.0x0042af30".verification]
 source_hash = "6162c45ed19a6fb8b7a43b60e84ce557830d1928c109ba3774e9288c30d128f3"
@@ -51506,12 +51544,13 @@ measured_at = "2026-12-24T22:14:47+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_CloseAllScripts"
 kind = "FUNCTION"
 name = "evt_CloseAllScripts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c"
 
 ["GOLD.0x0042b010".verification]
 source_hash = "e906b3c87de4494a181b74f87da4effc208dcaa3b742d9a286132142fbfcd66b"
@@ -51538,13 +51577,14 @@ measured_at = "2026-12-24T22:14:47+00:00"
 ["GOLD.0x0042b050"]
 size = 948
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:24:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_InitScriptEngine.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_InitScriptEngine"
 symbol = "_evt_InitScriptEngine"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_InitScriptEngine.c"
 
 ["GOLD.0x0042b050".verification]
 source_hash = "1e4579c117d99a4460a4e44b88188790eb2cb48060c6fbe98473d6610688815d"
@@ -51674,12 +51714,13 @@ updated_by = "test"
 size = 290
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:53:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FreeScript.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FreeScript"
 symbol = "_evt_FreeScript"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FreeScript.c"
 
 ["GOLD.0x0042b410".verification]
 source_hash = "96f454287cb089840f748ab2e9c29778f50d9e5eaabf5623f8d2afc7090bf160"
@@ -51784,12 +51825,13 @@ kind = "FUNCTION"
 size = 112
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindCommand.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindCommand"
 kind = "FUNCTION"
 name = "evt_FindCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindCommand.c"
 
 ["GOLD.0x0042b540".verification]
 source_hash = "c92d7346d20dd373ad1e5bcfb70d16f1b0ab5bd2afe4dd2e7f0bbd449e757485"
@@ -51816,13 +51858,14 @@ measured_at = "2026-12-24T20:27:29+00:00"
 ["GOLD.0x0042b5b0"]
 size = 257
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:13:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ImportCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ImportCommand"
 symbol = "_evt_ImportCommand"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ImportCommand.c"
 
 ["GOLD.0x0042b5b0".verification]
 source_hash = "73287d1ee28eb3150bd7b6c13fa15756c60bc8a5d18399862a239aacd4794ee3"
@@ -51958,12 +52001,13 @@ kind = "FUNCTION"
 size = 52
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:44:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_LoadAndRunGfxScript"
 kind = "FUNCTION"
 name = "evt_LoadAndRunGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
 
 ["GOLD.0x0042b6c0".verification]
 source_hash = "9d6f67aa2441f901cb0ef7ef1659c239227f6768b07bebe5398967a365d12422"
@@ -52002,13 +52046,14 @@ updated_by = "test"
 ["GOLD.0x0042b700"]
 size = 6
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:22:31+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_GetLoadAndRunGfxScriptFunc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_GetLoadAndRunGfxScriptFunc"
 kind = "FUNCTION"
 symbol = "_evt_GetLoadAndRunGfxScriptFunc"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_GetLoadAndRunGfxScriptFunc.c"
 
 ["GOLD.0x0042b700".verification]
 source_hash = "b1e087f7c50a0e76f1a9925157ceb1890e40c595edb0e7e329ece7b36cd78e10"
@@ -52036,12 +52081,13 @@ measured_at = "2026-12-24T20:27:29+00:00"
 size = 11
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ResetCurrentContextId.c"
+updated_at = "2026-12-24T23:32:44+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ResetCurrentContextId"
 symbol = "_evt_ResetCurrentContextId"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ResetCurrentContextId.c"
 
 ["GOLD.0x0042b710".verification]
 source_hash = "f773c18663e73aa54cdd62cb8c1514f00cbe0d83f59bf8b2c20184c88fd0d88c"
@@ -392372,13 +392418,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x004273d0"]
 size = 416
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LogScriptError"
 kind = "FUNCTION"
 symbol = "_evt_LogScriptError"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
 
 ["GOLDDE.0x004273d0".verification]
 source_hash = "66ca489a07fcc2d39f72309f5961358f05deef259af42582cc5de99426713152"
@@ -392405,13 +392452,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00427570"]
 size = 293
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RegisterVariable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RegisterVariable"
 kind = "FUNCTION"
 symbol = "_evt_RegisterVariable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RegisterVariable.c"
 
 ["GOLDDE.0x00427570".verification]
 source_hash = "eb1215af4757ced69855f3a5c5ba277d79a310d29998449f5b721b5949962aaa"
@@ -392438,13 +392486,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004276a0"]
 size = 277
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_AllocateLocalVariable"
 kind = "FUNCTION"
 symbol = "_evt_AllocateLocalVariable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
 
 ["GOLDDE.0x004276a0".verification]
 source_hash = "37eb3910162e4cb87926bdd8da456bca58b8349edb6ff5d5cc7bf4dbe089dfb9"
@@ -392471,13 +392520,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x004277c0"]
 size = 260
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseSymbolDeclaration"
 kind = "FUNCTION"
 symbol = "_evt_ParseSymbolDeclaration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c"
 
 ["GOLDDE.0x004277c0".verification]
 source_hash = "849492a50723d5d6ab6253b566a3d5b461e95f1b93d23e4143e95d3b52766540"
@@ -392504,13 +392554,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x004278d0"]
 size = 328
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindSymbol.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindSymbol"
 kind = "FUNCTION"
 symbol = "_evt_FindSymbol"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindSymbol.c"
 
 ["GOLDDE.0x004278d0".verification]
 source_hash = "6ee8ff5f81715bbe420c8fec892c3adbeb566f4bd6b0e1468d186d373097aaf7"
@@ -392537,13 +392588,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00427a20"]
 size = 106
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindChildScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindChildScript"
 kind = "FUNCTION"
 symbol = "_evt_FindChildScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindChildScript.c"
 
 ["GOLDDE.0x00427a20".verification]
 source_hash = "bfe377641d0c8056e31685f8904cac52c05eb2b36a8fca3748d80dc88a5d0072"
@@ -392570,13 +392622,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00427a90"]
 size = 143
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindDefinition.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindDefinition"
 kind = "FUNCTION"
 symbol = "_evt_FindDefinition"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindDefinition.c"
 
 ["GOLDDE.0x00427a90".verification]
 source_hash = "a90ff077f5416a478c600db586a351dbe2d9a3237a6e860735814c86d708b766"
@@ -392603,13 +392656,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00427b20"]
 size = 100
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SeekSemicolon.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SeekSemicolon"
 kind = "FUNCTION"
 symbol = "_evt_SeekSemicolon"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SeekSemicolon.c"
 
 ["GOLDDE.0x00427b20".verification]
 source_hash = "a0f9809b9af43449748d7ae4516b04e5080152f3d8d80984e527169129462a85"
@@ -392636,13 +392690,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00427b90"]
 size = 219
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SkipBlock.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SkipBlock"
 kind = "FUNCTION"
 symbol = "_evt_SkipBlock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SkipBlock.c"
 
 ["GOLDDE.0x00427b90".verification]
 source_hash = "68ab05a58d54d800c56b7dd7a963022a06f38ee9ae96ec5cf4a731628755a846"
@@ -392669,13 +392724,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00427c70"]
 size = 339
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ClassifyScriptType"
 kind = "FUNCTION"
 symbol = "_evt_ClassifyScriptType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c"
 
 ["GOLDDE.0x00427c70".verification]
 source_hash = "31216f5de0334c1faea31feb215e8d221c746c97d001568798ccd4044e950abd"
@@ -392702,13 +392758,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00427dd0"]
 size = 39
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_MatchTokenPrefix"
 kind = "FUNCTION"
 symbol = "_evt_MatchTokenPrefix"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c"
 
 ["GOLDDE.0x00427dd0".verification]
 source_hash = "29523d6509ea1933abf7a91e45a5a3100859d48736369150be78e96cccd342c7"
@@ -392735,13 +392792,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00427e00"]
 size = 95
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindLogicalOp.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindLogicalOp"
 kind = "FUNCTION"
 symbol = "_evt_FindLogicalOp"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindLogicalOp.c"
 
 ["GOLDDE.0x00427e00".verification]
 source_hash = "d139973cd5e9559057560b3964cf64a914d09260f72d2e6cc33535fee1d3daa7"
@@ -392768,13 +392826,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00427e60"]
 size = 1084
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ReadToken"
 kind = "FUNCTION"
 symbol = "_evt_ReadToken"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLDDE.0x00427e60".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -392801,13 +392860,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004282a0"]
 size = 507
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_NormalizeScriptSource.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_NormalizeScriptSource"
 kind = "FUNCTION"
 symbol = "_evt_NormalizeScriptSource"
 similarity = 95.717884
+moved_from = "src/Develop/DieGildeAddOn/game/evt_NormalizeScriptSource.c"
 
 ["GOLDDE.0x004282a0".verification]
 source_hash = "4cdca04528387c2534f7cb71c4f3516bc2cc6b3ae591e2179b32ef8d33d6e818"
@@ -392834,13 +392894,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x004284a0"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindScriptById"
 kind = "FUNCTION"
 symbol = "_evt_FindScriptById"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
 
 ["GOLDDE.0x004284a0".verification]
 source_hash = "950e25af7bfaeedf9deed3f8a1f5edd7948a72e604d3d3c5d13d78d48d234853"
@@ -392867,13 +392928,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004284e0"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindScriptByName"
 kind = "FUNCTION"
 symbol = "_evt_FindScriptByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptByName.c"
 
 ["GOLDDE.0x004284e0".verification]
 source_hash = "47c6a153352066fd82d63ec1c9b61a20afe72ee7cd304fee6740dc74511dcffd"
@@ -392901,13 +392963,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 639
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadScript.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LoadScript"
 kind = "FUNCTION"
 symbol = "_evt_LoadScript"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadScriptFromVfs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadScript.c"
 
 ["GOLDDE.0x00428530".verification]
 source_hash = "1b388b94e48ffe29291dbfffb507375c04735dca0d7a215e68c81ae84800c93b"
@@ -392934,13 +392996,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004287b0"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadGfxScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LoadGfxScript"
 kind = "FUNCTION"
 symbol = "_evt_LoadGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadGfxScript.c"
 
 ["GOLDDE.0x004287b0".verification]
 source_hash = "120b27276eeb4029a678a6134e0f4d76a139307c8860f98ef5bad840a63451ab"
@@ -392967,13 +393030,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x004287e0"]
 size = 513
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseWhile"
 kind = "FUNCTION"
 symbol = "_evt_ParseWhile"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c"
 
 ["GOLDDE.0x004287e0".verification]
 source_hash = "1da21e67f562efca92cf7307cb840b9f296fbc88b2f19fde40536a5c571afe76"
@@ -393000,13 +393064,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x004289f0"]
 size = 511
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseIfHead"
 kind = "FUNCTION"
 symbol = "_evt_ParseIfHead"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLDDE.0x004289f0".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -393033,13 +393098,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00428bf0"]
 size = 162
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_IncludeScript"
 kind = "FUNCTION"
 symbol = "_evt_IncludeScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c"
 
 ["GOLDDE.0x00428bf0".verification]
 source_hash = "1bd76bffc8efd1be13cbc2bb3ef4a948191248cc0076746e025dd731bc867d46"
@@ -393066,13 +393132,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00428ca0"]
 size = 51
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ReturnFromFunction"
 kind = "FUNCTION"
 symbol = "_evt_ReturnFromFunction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
 
 ["GOLDDE.0x00428ca0".verification]
 source_hash = "023865c4a0d1652a47db75e3892c6308167cfb8f5143939dbdc51c41d4da42af"
@@ -393099,13 +393166,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00428ce0"]
 size = 16
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SetScriptFlowState1"
 kind = "FUNCTION"
 symbol = "_evt_SetScriptFlowState1"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c"
 
 ["GOLDDE.0x00428ce0".verification]
 source_hash = "fd723e92e352f7f16f7ebd2f21a4bec33fb3fb721b405d2c799990f69ae8d36e"
@@ -393132,13 +393200,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00428cf0"]
 size = 16
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SetScriptFlowState2"
 kind = "FUNCTION"
 symbol = "_evt_SetScriptFlowState2"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c"
 
 ["GOLDDE.0x00428cf0".verification]
 source_hash = "d0461d5727627e86bd307b4c87c9032c507095d3914bb9751ba350bd29b57490"
@@ -393165,13 +393234,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00428d00"]
 size = 16
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ClearScriptFlowState"
 kind = "FUNCTION"
 symbol = "_evt_ClearScriptFlowState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c"
 
 ["GOLDDE.0x00428d00".verification]
 source_hash = "56c0d345a73c066ec1aa546ab162036611e77dba77766e8ac43641514b0d1f85"
@@ -393198,13 +393268,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00428d10"]
 size = 94
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_TrySkipIfFalseBlock"
 kind = "FUNCTION"
 symbol = "_evt_TrySkipIfFalseBlock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c"
 
 ["GOLDDE.0x00428d10".verification]
 source_hash = "958158d076ad6b0d946fa0364ce732cdace1ddc06726a766d5523dff3e3f6ed7"
@@ -393231,13 +393302,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00428d70"]
 size = 306
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseFunctionArgs"
 kind = "FUNCTION"
 symbol = "_evt_ParseFunctionArgs"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLDDE.0x00428d70".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -393265,13 +393337,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 231
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_AllocVariable"
 kind = "FUNCTION"
 symbol = "_evt_AllocVariable"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/evt_AllocVariable.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c"
 
 ["GOLDDE.0x00428eb0".verification]
 source_hash = "3ad1c228f2b2f6e58150a9447fdf1fc8f22caa2c9d9e0094c1d04e86775fb903"
@@ -393300,13 +393372,13 @@ size = 783
 status = "RELOC"
 blocker = "Inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C."
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseVarDecl"
 kind = "FUNCTION"
 symbol = "_evt_ParseVarDecl"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/evt_ParseVarDecl.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c"
 
 ["GOLDDE.0x00428fa0".verification]
 source_hash = "1c294ae211823c2f35a3193bd7157799d3237576e2fdea9ae14a4bb2cf825115"
@@ -393333,13 +393405,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x004292b0"]
 size = 249
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_PopCallFrame"
 kind = "FUNCTION"
 symbol = "_evt_PopCallFrame"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c"
 
 ["GOLDDE.0x004292b0".verification]
 source_hash = "91ad3776e9575802d9828f2bfcafb37e6f2876e2c7c41720987be38c49381987"
@@ -393367,13 +393440,13 @@ measured_at = "2026-12-24T20:29:31+00:00"
 size = 700
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_EnterFunction"
 kind = "FUNCTION"
 symbol = "_evt_EnterFunction"
 similarity = 93.76344
-moved_from = "src/Develop/DieGildeAddOn/game/evt_BindScriptCallArguments.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c"
 
 ["GOLDDE.0x004293b0".verification]
 source_hash = "e40a825caff9d04d6cf34f401f355533e6a82ab8aa060dad08cd4168287c9570"
@@ -393400,13 +393473,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00429670"]
 size = 803
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseScript"
 kind = "FUNCTION"
 symbol = "_evt_ParseScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseScript.c"
 
 ["GOLDDE.0x00429670".verification]
 source_hash = "19b5afb627c57a8fe57b1b1ee060b8f895f68a97166e020bc3f0092aecfaec1f"
@@ -393433,13 +393507,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x004299a0"]
 size = 265
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RunScript"
 kind = "FUNCTION"
 symbol = "_evt_RunScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScript.c"
 
 ["GOLDDE.0x004299a0".verification]
 source_hash = "cc6532d9ac0fc86b7c45bd43e5845e4b73a9f4382f70caaaab8f8071dbc72081"
@@ -393466,13 +393541,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00429ab0"]
 size = 396
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_CallScriptFunction"
 kind = "FUNCTION"
 symbol = "_evt_CallScriptFunction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c"
 
 ["GOLDDE.0x00429ab0".verification]
 source_hash = "a782adb0fafa44d9d2eae505603a6f0a1dade588dd1bc345c7365fd4cf6fe963"
@@ -393506,13 +393582,13 @@ updated_by = "test"
 size = 592
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:56:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RunScriptLine"
 kind = "FUNCTION"
 symbol = "_evt_RunScriptLine"
 similarity = 92.601431
-moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScriptCommandLine.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c"
 
 ["GOLDDE.0x00429c40".verification]
 source_hash = "4526be4bf2d5e7e533db49423f2f7b5fca61e1b7b003237a7585d73b3e0e0cde"
@@ -393539,13 +393615,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00429e90"]
 size = 160
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RequestScriptExit"
 kind = "FUNCTION"
 symbol = "_evt_RequestScriptExit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c"
 
 ["GOLDDE.0x00429e90".verification]
 source_hash = "f832f1fdaf98c6ff0ebe695db09558ae542aec223e36b34d3da56b8fbc130ec2"
@@ -393573,13 +393650,13 @@ measured_at = "2026-12-24T20:29:31+00:00"
 size = 1352
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_EvaluateExpression"
 kind = "FUNCTION"
 symbol = "_evt_EvaluateExpression"
 similarity = 91.065662
-moved_from = "src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c"
 
 ["GOLDDE.0x00429f30".verification]
 source_hash = "a38aaf39b7531ef0b282be55083a2180a2a7da4903a91af703af5fd4e5008826"
@@ -393606,13 +393683,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042a480"]
 size = 404
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseVariableAssignment"
 kind = "FUNCTION"
 symbol = "_evt_ParseVariableAssignment"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c"
 
 ["GOLDDE.0x0042a480".verification]
 source_hash = "2f02288ec62be593a9b9d50939f9b6df128b6ee80b32c021530fa8796c7e398c"
@@ -393639,13 +393717,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042a620"]
 size = 720
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ExecuteCommand"
 kind = "FUNCTION"
 symbol = "_evt_ExecuteCommand"
 similarity = 92.975206
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c"
 
 ["GOLDDE.0x0042a620".verification]
 source_hash = "470d5caf326b23e5f773b7d2854703ea372658edb6ba8db2fdfd222b12b13cd3"
@@ -393672,13 +393751,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042a8f0"]
 size = 720
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ExecuteStatements"
 kind = "FUNCTION"
 symbol = "_evt_ExecuteStatements"
 similarity = 93.457943
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c"
 
 ["GOLDDE.0x0042a8f0".verification]
 source_hash = "5550ffe5c6b10a702f9f9e6b655b3b5f6618b7935b0b05d5e78fe3852b4036f6"
@@ -393705,13 +393785,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042abc0"]
 size = 476
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_InvokeExternalCommand"
 kind = "FUNCTION"
 symbol = "_evt_InvokeExternalCommand"
 similarity = 88.737201
+moved_from = "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c"
 
 ["GOLDDE.0x0042abc0".verification]
 source_hash = "52b0b57f94248cc1be690dd55ad65e069cd7e47a6308cbc72d93c5e3113b3bf3"
@@ -393738,13 +393819,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042ada0"]
 size = 326
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RunGfxScript"
 kind = "FUNCTION"
 symbol = "_evt_RunGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c"
 
 ["GOLDDE.0x0042ada0".verification]
 source_hash = "e1f500fcb0aa6ee21ffed346b46f32f0634c5d42d5593b5980c339ea4711dd7e"
@@ -393771,13 +393853,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042aef0"]
 size = 59
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "ProcessActiveContexts"
 kind = "FUNCTION"
 symbol = "_ProcessActiveContexts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c"
 
 ["GOLDDE.0x0042aef0".verification]
 source_hash = "270918593e60dadb067e868d6a83f66a0e8d24ef1fd6162f66f7b4c08fbfc246"
@@ -393804,13 +393887,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042af30"]
 size = 209
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ShutdownScripts.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ShutdownScripts"
 kind = "FUNCTION"
 symbol = "_evt_ShutdownScripts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ShutdownScripts.c"
 
 ["GOLDDE.0x0042af30".verification]
 source_hash = "6162c45ed19a6fb8b7a43b60e84ce557830d1928c109ba3774e9288c30d128f3"
@@ -393837,13 +393921,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042b010"]
 size = 49
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_CloseAllScripts"
 kind = "FUNCTION"
 symbol = "_evt_CloseAllScripts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c"
 
 ["GOLDDE.0x0042b010".verification]
 source_hash = "e906b3c87de4494a181b74f87da4effc208dcaa3b742d9a286132142fbfcd66b"
@@ -393870,13 +393955,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042b050"]
 size = 948
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:16:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_InitScriptEngine.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_InitScriptEngine"
 kind = "FUNCTION"
 symbol = "_evt_InitScriptEngine"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_InitScriptEngine.c"
 
 ["GOLDDE.0x0042b050".verification]
 source_hash = "1e4579c117d99a4460a4e44b88188790eb2cb48060c6fbe98473d6610688815d"
@@ -393909,13 +393995,14 @@ updated_by = "test"
 ["GOLDDE.0x0042b410"]
 size = 290
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FreeScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FreeScript"
 kind = "FUNCTION"
 symbol = "_evt_FreeScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FreeScript.c"
 
 ["GOLDDE.0x0042b410".verification]
 source_hash = "96f454287cb089840f748ab2e9c29778f50d9e5eaabf5623f8d2afc7090bf160"
@@ -393942,13 +394029,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042b540"]
 size = 112
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindCommand"
 kind = "FUNCTION"
 symbol = "_evt_FindCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindCommand.c"
 
 ["GOLDDE.0x0042b540".verification]
 source_hash = "c92d7346d20dd373ad1e5bcfb70d16f1b0ab5bd2afe4dd2e7f0bbd449e757485"
@@ -393975,13 +394063,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042b5b0"]
 size = 257
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ImportCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ImportCommand"
 kind = "FUNCTION"
 symbol = "_evt_ImportCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ImportCommand.c"
 
 ["GOLDDE.0x0042b5b0".verification]
 source_hash = "73287d1ee28eb3150bd7b6c13fa15756c60bc8a5d18399862a239aacd4794ee3"
@@ -394008,13 +394097,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042b6c0"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LoadAndRunGfxScript"
 kind = "FUNCTION"
 symbol = "_evt_LoadAndRunGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
 
 ["GOLDDE.0x0042b6c0".verification]
 source_hash = "9d6f67aa2441f901cb0ef7ef1659c239227f6768b07bebe5398967a365d12422"
@@ -394041,13 +394131,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042b700"]
 size = 6
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:24:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_GetLoadAndRunGfxScriptFunc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_GetLoadAndRunGfxScriptFunc"
 kind = "FUNCTION"
 symbol = "_evt_GetLoadAndRunGfxScriptFunc"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_GetLoadAndRunGfxScriptFunc.c"
 
 ["GOLDDE.0x0042b700".verification]
 source_hash = "b1e087f7c50a0e76f1a9925157ceb1890e40c595edb0e7e329ece7b36cd78e10"
@@ -394074,13 +394165,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0042b710"]
 size = 11
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ResetCurrentContextId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ResetCurrentContextId"
 kind = "FUNCTION"
 symbol = "_evt_ResetCurrentContextId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ResetCurrentContextId.c"
 
 ["GOLDDE.0x0042b710".verification]
 source_hash = "f773c18663e73aa54cdd62cb8c1514f00cbe0d83f59bf8b2c20184c88fd0d88c"
@@ -554021,13 +554113,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004206c0"]
 size = 416
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LogScriptError"
 kind = "FUNCTION"
 symbol = "_evt_LogScriptError"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
 
 ["GOLDDETL.0x004206c0".verification]
 source_hash = "66ca489a07fcc2d39f72309f5961358f05deef259af42582cc5de99426713152"
@@ -554055,12 +554148,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 293
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:54:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RegisterVariable.c"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RegisterVariable"
 kind = "FUNCTION"
 symbol = "_evt_RegisterVariable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RegisterVariable.c"
 
 ["GOLDDETL.0x00420860".verification]
 source_hash = "eb1215af4757ced69855f3a5c5ba277d79a310d29998449f5b721b5949962aaa"
@@ -554088,13 +554182,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 size = 277
 status = "RELOC"
 blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:13:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_AllocateLocalVariable"
 kind = "FUNCTION"
 symbol = "_evt_AllocateLocalVariable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
 
 ["GOLDDETL.0x00420990".verification]
 source_hash = "37eb3910162e4cb87926bdd8da456bca58b8349edb6ff5d5cc7bf4dbe089dfb9"
@@ -554121,13 +554216,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00420ab0"]
 size = 260
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseSymbolDeclaration"
 kind = "FUNCTION"
 symbol = "_evt_ParseSymbolDeclaration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c"
 
 ["GOLDDETL.0x00420ab0".verification]
 source_hash = "849492a50723d5d6ab6253b566a3d5b461e95f1b93d23e4143e95d3b52766540"
@@ -554154,13 +554250,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00420bc0"]
 size = 328
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindSymbol.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindSymbol"
 kind = "FUNCTION"
 symbol = "_evt_FindSymbol"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindSymbol.c"
 
 ["GOLDDETL.0x00420bc0".verification]
 source_hash = "6ee8ff5f81715bbe420c8fec892c3adbeb566f4bd6b0e1468d186d373097aaf7"
@@ -554187,13 +554284,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00420d10"]
 size = 106
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindChildScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindChildScript"
 kind = "FUNCTION"
 symbol = "_evt_FindChildScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindChildScript.c"
 
 ["GOLDDETL.0x00420d10".verification]
 source_hash = "bfe377641d0c8056e31685f8904cac52c05eb2b36a8fca3748d80dc88a5d0072"
@@ -554220,13 +554318,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00420d80"]
 size = 143
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindDefinition.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindDefinition"
 kind = "FUNCTION"
 symbol = "_evt_FindDefinition"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindDefinition.c"
 
 ["GOLDDETL.0x00420d80".verification]
 source_hash = "a90ff077f5416a478c600db586a351dbe2d9a3237a6e860735814c86d708b766"
@@ -554253,13 +554352,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00420e10"]
 size = 100
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SeekSemicolon.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SeekSemicolon"
 kind = "FUNCTION"
 symbol = "_evt_SeekSemicolon"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SeekSemicolon.c"
 
 ["GOLDDETL.0x00420e10".verification]
 source_hash = "a0f9809b9af43449748d7ae4516b04e5080152f3d8d80984e527169129462a85"
@@ -554286,13 +554386,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00420e80"]
 size = 219
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SkipBlock.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SkipBlock"
 kind = "FUNCTION"
 symbol = "_evt_SkipBlock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SkipBlock.c"
 
 ["GOLDDETL.0x00420e80".verification]
 source_hash = "68ab05a58d54d800c56b7dd7a963022a06f38ee9ae96ec5cf4a731628755a846"
@@ -554319,13 +554420,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00420f60"]
 size = 339
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ClassifyScriptType"
 kind = "FUNCTION"
 symbol = "_evt_ClassifyScriptType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c"
 
 ["GOLDDETL.0x00420f60".verification]
 source_hash = "31216f5de0334c1faea31feb215e8d221c746c97d001568798ccd4044e950abd"
@@ -554352,13 +554454,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004210c0"]
 size = 39
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_MatchTokenPrefix"
 kind = "FUNCTION"
 symbol = "_evt_MatchTokenPrefix"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c"
 
 ["GOLDDETL.0x004210c0".verification]
 source_hash = "29523d6509ea1933abf7a91e45a5a3100859d48736369150be78e96cccd342c7"
@@ -554385,13 +554488,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004210f0"]
 size = 95
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindLogicalOp.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindLogicalOp"
 kind = "FUNCTION"
 symbol = "_evt_FindLogicalOp"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindLogicalOp.c"
 
 ["GOLDDETL.0x004210f0".verification]
 source_hash = "d139973cd5e9559057560b3964cf64a914d09260f72d2e6cc33535fee1d3daa7"
@@ -554418,13 +554522,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00421150"]
 size = 1084
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ReadToken"
 kind = "FUNCTION"
 symbol = "_evt_ReadToken"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLDDETL.0x00421150".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -554451,13 +554556,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00421590"]
 size = 507
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T11:28:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_NormalizeScriptSource.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_NormalizeScriptSource"
 kind = "FUNCTION"
 symbol = "_evt_NormalizeScriptSource"
 similarity = 95.261845
+moved_from = "src/Develop/DieGildeAddOn/game/evt_NormalizeScriptSource.c"
 
 ["GOLDDETL.0x00421590".verification]
 source_hash = "4cdca04528387c2534f7cb71c4f3516bc2cc6b3ae591e2179b32ef8d33d6e818"
@@ -554496,13 +554602,14 @@ updated_by = "test"
 ["GOLDDETL.0x00421790"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindScriptById"
 kind = "FUNCTION"
 symbol = "_evt_FindScriptById"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
 
 ["GOLDDETL.0x00421790".verification]
 source_hash = "950e25af7bfaeedf9deed3f8a1f5edd7948a72e604d3d3c5d13d78d48d234853"
@@ -554529,13 +554636,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x004217d0"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindScriptByName"
 kind = "FUNCTION"
 symbol = "_evt_FindScriptByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptByName.c"
 
 ["GOLDDETL.0x004217d0".verification]
 source_hash = "47c6a153352066fd82d63ec1c9b61a20afe72ee7cd304fee6740dc74511dcffd"
@@ -554563,12 +554671,13 @@ measured_at = "2026-12-24T22:16:38+00:00"
 size = 639
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:56:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadScript.c"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LoadScript"
 kind = "FUNCTION"
 symbol = "_evt_LoadScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadScript.c"
 
 ["GOLDDETL.0x00421820".verification]
 source_hash = "1b388b94e48ffe29291dbfffb507375c04735dca0d7a215e68c81ae84800c93b"
@@ -554595,13 +554704,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00421aa0"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadGfxScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LoadGfxScript"
 kind = "FUNCTION"
 symbol = "_evt_LoadGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadGfxScript.c"
 
 ["GOLDDETL.0x00421aa0".verification]
 source_hash = "120b27276eeb4029a678a6134e0f4d76a139307c8860f98ef5bad840a63451ab"
@@ -554628,13 +554738,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00421ad0"]
 size = 513
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseWhile"
 kind = "FUNCTION"
 symbol = "_evt_ParseWhile"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c"
 
 ["GOLDDETL.0x00421ad0".verification]
 source_hash = "1da21e67f562efca92cf7307cb840b9f296fbc88b2f19fde40536a5c571afe76"
@@ -554661,13 +554772,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00421ce0"]
 size = 511
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-13T12:57:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseIfHead"
 kind = "FUNCTION"
 symbol = "_evt_ParseIfHead"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLDDETL.0x00421ce0".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -554700,13 +554812,14 @@ updated_by = "test"
 ["GOLDDETL.0x00421ee0"]
 size = 162
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_IncludeScript"
 kind = "FUNCTION"
 symbol = "_evt_IncludeScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c"
 
 ["GOLDDETL.0x00421ee0".verification]
 source_hash = "1bd76bffc8efd1be13cbc2bb3ef4a948191248cc0076746e025dd731bc867d46"
@@ -554733,13 +554846,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00421f90"]
 size = 51
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ReturnFromFunction"
 kind = "FUNCTION"
 symbol = "_evt_ReturnFromFunction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
 
 ["GOLDDETL.0x00421f90".verification]
 source_hash = "023865c4a0d1652a47db75e3892c6308167cfb8f5143939dbdc51c41d4da42af"
@@ -554766,13 +554880,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00421fd0"]
 size = 16
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:24:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SetScriptFlowState1"
 kind = "FUNCTION"
 symbol = "_evt_SetScriptFlowState1"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c"
 
 ["GOLDDETL.0x00421fd0".verification]
 source_hash = "fd723e92e352f7f16f7ebd2f21a4bec33fb3fb721b405d2c799990f69ae8d36e"
@@ -554811,13 +554926,14 @@ updated_by = "test"
 ["GOLDDETL.0x00421fe0"]
 size = 16
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:24:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_SetScriptFlowState2"
 kind = "FUNCTION"
 symbol = "_evt_SetScriptFlowState2"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c"
 
 ["GOLDDETL.0x00421fe0".verification]
 source_hash = "d0461d5727627e86bd307b4c87c9032c507095d3914bb9751ba350bd29b57490"
@@ -554856,13 +554972,14 @@ updated_by = "test"
 ["GOLDDETL.0x00421ff0"]
 size = 16
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:23:51+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ClearScriptFlowState"
 kind = "FUNCTION"
 symbol = "_evt_ClearScriptFlowState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c"
 
 ["GOLDDETL.0x00421ff0".verification]
 source_hash = "56c0d345a73c066ec1aa546ab162036611e77dba77766e8ac43641514b0d1f85"
@@ -554901,13 +555018,14 @@ updated_by = "test"
 ["GOLDDETL.0x00422000"]
 size = 94
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_TrySkipIfFalseBlock"
 kind = "FUNCTION"
 symbol = "_evt_TrySkipIfFalseBlock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c"
 
 ["GOLDDETL.0x00422000".verification]
 source_hash = "958158d076ad6b0d946fa0364ce732cdace1ddc06726a766d5523dff3e3f6ed7"
@@ -554934,13 +555052,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00422060"]
 size = 306
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:41:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseFunctionArgs"
 kind = "FUNCTION"
 symbol = "_evt_ParseFunctionArgs"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLDDETL.0x00422060".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -554974,13 +555093,13 @@ updated_by = "test"
 size = 231
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_AllocVariable"
 kind = "FUNCTION"
 symbol = "_evt_AllocVariable"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/evt_AllocVariable.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c"
 
 ["GOLDDETL.0x004221a0".verification]
 source_hash = "3ad1c228f2b2f6e58150a9447fdf1fc8f22caa2c9d9e0094c1d04e86775fb903"
@@ -555021,13 +555140,13 @@ size = 783
 status = "RELOC"
 blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseVarDecl"
 kind = "FUNCTION"
 symbol = "_evt_ParseVarDecl"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/evt_ParseVarDecl.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c"
 
 ["GOLDDETL.0x00422290".verification]
 source_hash = "1c294ae211823c2f35a3193bd7157799d3237576e2fdea9ae14a4bb2cf825115"
@@ -555054,13 +555173,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004225a0"]
 size = 249
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_PopCallFrame"
 kind = "FUNCTION"
 symbol = "_evt_PopCallFrame"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c"
 
 ["GOLDDETL.0x004225a0".verification]
 source_hash = "91ad3776e9575802d9828f2bfcafb37e6f2876e2c7c41720987be38c49381987"
@@ -555087,13 +555207,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004226a0"]
 size = 700
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:48:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_EnterFunction"
 kind = "FUNCTION"
 symbol = "_evt_EnterFunction"
 similarity = 94.782608
+moved_from = "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c"
 
 ["GOLDDETL.0x004226a0".verification]
 source_hash = "e40a825caff9d04d6cf34f401f355533e6a82ab8aa060dad08cd4168287c9570"
@@ -555133,12 +555254,13 @@ updated_by = "test"
 size = 803
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:54:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseScript.c"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseScript"
 kind = "FUNCTION"
 symbol = "_evt_ParseScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseScript.c"
 
 ["GOLDDETL.0x00422960".verification]
 source_hash = "19b5afb627c57a8fe57b1b1ee060b8f895f68a97166e020bc3f0092aecfaec1f"
@@ -555165,13 +555287,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00422c90"]
 size = 265
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RunScript"
 kind = "FUNCTION"
 symbol = "_evt_RunScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScript.c"
 
 ["GOLDDETL.0x00422c90".verification]
 source_hash = "cc6532d9ac0fc86b7c45bd43e5845e4b73a9f4382f70caaaab8f8071dbc72081"
@@ -555198,13 +555321,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00422da0"]
 size = 396
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T16:36:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_CallScriptFunction"
 kind = "FUNCTION"
 symbol = "_evt_CallScriptFunction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c"
 
 ["GOLDDETL.0x00422da0".verification]
 source_hash = "a782adb0fafa44d9d2eae505603a6f0a1dade588dd1bc345c7365fd4cf6fe963"
@@ -555237,13 +555361,14 @@ updated_by = "test"
 ["GOLDDETL.0x00422f30"]
 size = 592
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RunScriptLine"
 kind = "FUNCTION"
 symbol = "_evt_RunScriptLine"
 similarity = 92.822966
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c"
 
 ["GOLDDETL.0x00422f30".verification]
 source_hash = "4526be4bf2d5e7e533db49423f2f7b5fca61e1b7b003237a7585d73b3e0e0cde"
@@ -555270,13 +555395,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00423180"]
 size = 160
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RequestScriptExit"
 kind = "FUNCTION"
 symbol = "_evt_RequestScriptExit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c"
 
 ["GOLDDETL.0x00423180".verification]
 source_hash = "f832f1fdaf98c6ff0ebe695db09558ae542aec223e36b34d3da56b8fbc130ec2"
@@ -555303,13 +555429,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00423220"]
 size = 1352
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:29+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_EvaluateExpression"
 kind = "FUNCTION"
 symbol = "_evt_EvaluateExpression"
 similarity = 90.678941
+moved_from = "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c"
 
 ["GOLDDETL.0x00423220".verification]
 source_hash = "a38aaf39b7531ef0b282be55083a2180a2a7da4903a91af703af5fd4e5008826"
@@ -555342,13 +555469,14 @@ updated_by = "verify"
 ["GOLDDETL.0x00423770"]
 size = 404
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ParseVariableAssignment"
 kind = "FUNCTION"
 symbol = "_evt_ParseVariableAssignment"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c"
 
 ["GOLDDETL.0x00423770".verification]
 source_hash = "2f02288ec62be593a9b9d50939f9b6df128b6ee80b32c021530fa8796c7e398c"
@@ -555375,13 +555503,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00423910"]
 size = 720
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ExecuteCommand"
 kind = "FUNCTION"
 symbol = "_evt_ExecuteCommand"
 similarity = 93.75
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c"
 
 ["GOLDDETL.0x00423910".verification]
 source_hash = "470d5caf326b23e5f773b7d2854703ea372658edb6ba8db2fdfd222b12b13cd3"
@@ -555408,13 +555537,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00423be0"]
 size = 720
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ExecuteStatements"
 kind = "FUNCTION"
 symbol = "_evt_ExecuteStatements"
 similarity = 93.896713
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c"
 
 ["GOLDDETL.0x00423be0".verification]
 source_hash = "5550ffe5c6b10a702f9f9e6b655b3b5f6618b7935b0b05d5e78fe3852b4036f6"
@@ -555441,13 +555571,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00423eb0"]
 size = 476
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_InvokeExternalCommand"
 kind = "FUNCTION"
 symbol = "_evt_InvokeExternalCommand"
 similarity = 89.655172
+moved_from = "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c"
 
 ["GOLDDETL.0x00423eb0".verification]
 source_hash = "52b0b57f94248cc1be690dd55ad65e069cd7e47a6308cbc72d93c5e3113b3bf3"
@@ -555474,13 +555605,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00424090"]
 size = 326
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_RunGfxScript"
 kind = "FUNCTION"
 symbol = "_evt_RunGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c"
 
 ["GOLDDETL.0x00424090".verification]
 source_hash = "e1f500fcb0aa6ee21ffed346b46f32f0634c5d42d5593b5980c339ea4711dd7e"
@@ -555507,13 +555639,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x004241e0"]
 size = 59
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "ProcessActiveContexts"
 kind = "FUNCTION"
 symbol = "_ProcessActiveContexts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c"
 
 ["GOLDDETL.0x004241e0".verification]
 source_hash = "270918593e60dadb067e868d6a83f66a0e8d24ef1fd6162f66f7b4c08fbfc246"
@@ -555541,12 +555674,13 @@ measured_at = "2026-12-24T22:16:38+00:00"
 size = 209
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:54:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ShutdownScripts.c"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ShutdownScripts"
 kind = "FUNCTION"
 symbol = "_evt_ShutdownScripts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ShutdownScripts.c"
 
 ["GOLDDETL.0x00424220".verification]
 source_hash = "6162c45ed19a6fb8b7a43b60e84ce557830d1928c109ba3774e9288c30d128f3"
@@ -555573,13 +555707,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00424300"]
 size = 49
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_CloseAllScripts"
 kind = "FUNCTION"
 symbol = "_evt_CloseAllScripts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c"
 
 ["GOLDDETL.0x00424300".verification]
 source_hash = "e906b3c87de4494a181b74f87da4effc208dcaa3b742d9a286132142fbfcd66b"
@@ -555606,13 +555741,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00424340"]
 size = 948
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c"
-name = "evt_AllocScriptEngineBuffers"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/Units/script/script.c"
+name = "evt_InitScriptEngine"
 kind = "FUNCTION"
-symbol = "_evt_AllocScriptEngineBuffers"
+symbol = "_evt_InitScriptEngine"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c"
 
 ["GOLDDETL.0x00424340".verification]
 source_hash = "11d3d4aa0caac3bf8cecaf3ac1dd667066f596a0557ae092e3da81a19e22474d"
@@ -555652,12 +555788,13 @@ updated_by = "test"
 size = 290
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:53:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FreeScript.c"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FreeScript"
 kind = "FUNCTION"
 symbol = "_evt_FreeScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FreeScript.c"
 
 ["GOLDDETL.0x00424700".verification]
 source_hash = "96f454287cb089840f748ab2e9c29778f50d9e5eaabf5623f8d2afc7090bf160"
@@ -555684,13 +555821,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00424830"]
 size = 112
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_FindCommand"
 kind = "FUNCTION"
 symbol = "_evt_FindCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindCommand.c"
 
 ["GOLDDETL.0x00424830".verification]
 source_hash = "c92d7346d20dd373ad1e5bcfb70d16f1b0ab5bd2afe4dd2e7f0bbd449e757485"
@@ -555717,13 +555855,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004248a0"]
 size = 257
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ImportCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ImportCommand"
 kind = "FUNCTION"
 symbol = "_evt_ImportCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ImportCommand.c"
 
 ["GOLDDETL.0x004248a0".verification]
 source_hash = "73287d1ee28eb3150bd7b6c13fa15756c60bc8a5d18399862a239aacd4794ee3"
@@ -555750,13 +555889,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004249b0"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LoadAndRunGfxScript"
 kind = "FUNCTION"
 symbol = "_evt_LoadAndRunGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
 
 ["GOLDDETL.0x004249b0".verification]
 source_hash = "9d6f67aa2441f901cb0ef7ef1659c239227f6768b07bebe5398967a365d12422"
@@ -555783,13 +555923,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x004249f0"]
 size = 6
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:24:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_GetLoadAndRunGfxScriptFunc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_GetLoadAndRunGfxScriptFunc"
 kind = "FUNCTION"
 symbol = "_evt_GetLoadAndRunGfxScriptFunc"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_GetLoadAndRunGfxScriptFunc.c"
 
 ["GOLDDETL.0x004249f0".verification]
 source_hash = "b1e087f7c50a0e76f1a9925157ceb1890e40c595edb0e7e329ece7b36cd78e10"
@@ -555816,13 +555957,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00424a00"]
 size = 11
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ResetCurrentContextId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:07+00:00"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ResetCurrentContextId"
 kind = "FUNCTION"
 symbol = "_evt_ResetCurrentContextId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ResetCurrentContextId.c"
 
 ["GOLDDETL.0x00424a00".verification]
 source_hash = "f773c18663e73aa54cdd62cb8c1514f00cbe0d83f59bf8b2c20184c88fd0d88c"
@@ -749586,12 +749728,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 416
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:45:09+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_LogScriptError"
 kind = "FUNCTION"
 name = "evt_LogScriptError"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
 
 ["GOLDTL.0x00425bf0".verification]
 source_hash = "66ca489a07fcc2d39f72309f5961358f05deef259af42582cc5de99426713152"
@@ -749619,12 +749762,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 293
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:54:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RegisterVariable.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_RegisterVariable"
 kind = "FUNCTION"
 name = "evt_RegisterVariable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RegisterVariable.c"
 
 ["GOLDTL.0x00425d90".verification]
 source_hash = "eb1215af4757ced69855f3a5c5ba277d79a310d29998449f5b721b5949962aaa"
@@ -749652,13 +749796,14 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 277
 status = "RELOC"
 blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:10:50+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_AllocateLocalVariable"
 name = "evt_AllocateLocalVariable"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
 
 ["GOLDTL.0x00425ec0".verification]
 source_hash = "37eb3910162e4cb87926bdd8da456bca58b8349edb6ff5d5cc7bf4dbe089dfb9"
@@ -749698,12 +749843,13 @@ updated_by = "test"
 size = 260
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ParseSymbolDeclaration"
 kind = "FUNCTION"
 name = "evt_ParseSymbolDeclaration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c"
 
 ["GOLDTL.0x00425fe0".verification]
 source_hash = "849492a50723d5d6ab6253b566a3d5b461e95f1b93d23e4143e95d3b52766540"
@@ -749731,12 +749877,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 328
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindSymbol.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindSymbol"
 kind = "FUNCTION"
 name = "evt_FindSymbol"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindSymbol.c"
 
 ["GOLDTL.0x004260f0".verification]
 source_hash = "6ee8ff5f81715bbe420c8fec892c3adbeb566f4bd6b0e1468d186d373097aaf7"
@@ -749764,12 +749911,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 106
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindChildScript.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindChildScript"
 kind = "FUNCTION"
 name = "evt_FindChildScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindChildScript.c"
 
 ["GOLDTL.0x00426240".verification]
 source_hash = "bfe377641d0c8056e31685f8904cac52c05eb2b36a8fca3748d80dc88a5d0072"
@@ -749809,12 +749957,13 @@ updated_by = "verify"
 size = 143
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindDefinition.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindDefinition"
 kind = "FUNCTION"
 name = "evt_FindDefinition"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindDefinition.c"
 
 ["GOLDTL.0x004262b0".verification]
 source_hash = "a90ff077f5416a478c600db586a351dbe2d9a3237a6e860735814c86d708b766"
@@ -749854,12 +750003,13 @@ updated_by = "verify"
 size = 100
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SeekSemicolon.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_SeekSemicolon"
 kind = "FUNCTION"
 name = "evt_SeekSemicolon"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SeekSemicolon.c"
 
 ["GOLDTL.0x00426340".verification]
 source_hash = "a0f9809b9af43449748d7ae4516b04e5080152f3d8d80984e527169129462a85"
@@ -749899,12 +750049,13 @@ updated_by = "verify"
 size = 219
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SkipBlock.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_SkipBlock"
 kind = "FUNCTION"
 name = "evt_SkipBlock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SkipBlock.c"
 
 ["GOLDTL.0x004263b0".verification]
 source_hash = "68ab05a58d54d800c56b7dd7a963022a06f38ee9ae96ec5cf4a731628755a846"
@@ -749944,12 +750095,13 @@ updated_by = "verify"
 size = 339
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ClassifyScriptType"
 kind = "FUNCTION"
 name = "evt_ClassifyScriptType"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c"
 
 ["GOLDTL.0x00426490".verification]
 source_hash = "31216f5de0334c1faea31feb215e8d221c746c97d001568798ccd4044e950abd"
@@ -749977,12 +750129,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 39
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_MatchTokenPrefix"
 kind = "FUNCTION"
 name = "evt_MatchTokenPrefix"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c"
 
 ["GOLDTL.0x004265f0".verification]
 source_hash = "29523d6509ea1933abf7a91e45a5a3100859d48736369150be78e96cccd342c7"
@@ -750010,12 +750163,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 95
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindLogicalOp.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindLogicalOp"
 kind = "FUNCTION"
 name = "evt_FindLogicalOp"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindLogicalOp.c"
 
 ["GOLDTL.0x00426620".verification]
 source_hash = "d139973cd5e9559057560b3964cf64a914d09260f72d2e6cc33535fee1d3daa7"
@@ -750043,12 +750197,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 1084
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ReadToken"
 name = "evt_ReadToken"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLDTL.0x00426680".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -750199,13 +750354,14 @@ measured_at = "2026-10-23T10:35:49+00:00"
 ["GOLDTL.0x00426ac0"]
 size = 507
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T11:28:15+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_NormalizeScriptSource.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_NormalizeScriptSource"
 name = "evt_NormalizeScriptSource"
 kind = "FUNCTION"
 similarity = 95.717884
+moved_from = "src/Develop/DieGildeAddOn/game/evt_NormalizeScriptSource.c"
 
 ["GOLDTL.0x00426ac0".verification]
 source_hash = "4cdca04528387c2534f7cb71c4f3516bc2cc6b3ae591e2179b32ef8d33d6e818"
@@ -750269,12 +750425,13 @@ updated_by = "test"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:44:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindScriptById"
 kind = "FUNCTION"
 name = "evt_FindScriptById"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
 
 ["GOLDTL.0x00426cc0".verification]
 source_hash = "950e25af7bfaeedf9deed3f8a1f5edd7948a72e604d3d3c5d13d78d48d234853"
@@ -750302,12 +750459,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptByName.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindScriptByName"
 kind = "FUNCTION"
 name = "evt_FindScriptByName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptByName.c"
 
 ["GOLDTL.0x00426d00".verification]
 source_hash = "47c6a153352066fd82d63ec1c9b61a20afe72ee7cd304fee6740dc74511dcffd"
@@ -750335,12 +750493,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 639
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:56:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadScript.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_LoadScript"
 kind = "FUNCTION"
 name = "evt_LoadScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadScript.c"
 
 ["GOLDTL.0x00426d50".verification]
 source_hash = "1b388b94e48ffe29291dbfffb507375c04735dca0d7a215e68c81ae84800c93b"
@@ -750368,12 +750527,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadGfxScript.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_LoadGfxScript"
 kind = "FUNCTION"
 name = "evt_LoadGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadGfxScript.c"
 
 ["GOLDTL.0x00426fd0".verification]
 source_hash = "120b27276eeb4029a678a6134e0f4d76a139307c8860f98ef5bad840a63451ab"
@@ -750402,12 +750562,13 @@ size = 91
 status = "RELOC"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_at = "2026-12-24T23:32:28+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/game/evt_ProcessString.c"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ProcessString"
 symbol = "_evt_ProcessString"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ProcessString.c"
 
 [["GOLDTL.0x00427000".status_history]]
 old_status = "MISSING_SIZE"
@@ -750466,13 +750627,14 @@ kind = "FUNCTION"
 ["GOLDTL.0x00427060"]
 size = 3
 status = "EXACT"
-updated_by = "rename"
-updated_at = "2026-12-01T07:51:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_GetDefaultParseResult.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_GetDefaultParseResult"
 name = "evt_GetDefaultParseResult"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_GetDefaultParseResult.c"
 
 ["GOLDTL.0x00427060".verification]
 source_hash = "cac458f4bd7ed631706a3b6b0ecf022e969a0474eee18664cea023b8600a2838"
@@ -750500,12 +750662,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 513
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ParseWhile"
 kind = "FUNCTION"
 name = "evt_ParseWhile"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c"
 
 ["GOLDTL.0x00427070".verification]
 source_hash = "1da21e67f562efca92cf7307cb840b9f296fbc88b2f19fde40536a5c571afe76"
@@ -750532,13 +750695,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x00427280"]
 size = 511
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-13T12:57:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ParseIfHead"
 name = "evt_ParseIfHead"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLDTL.0x00427280".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -750596,12 +750760,13 @@ updated_by = "test"
 size = 162
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_IncludeScript"
 kind = "FUNCTION"
 name = "evt_IncludeScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c"
 
 ["GOLDTL.0x00427480".verification]
 source_hash = "1bd76bffc8efd1be13cbc2bb3ef4a948191248cc0076746e025dd731bc867d46"
@@ -750641,12 +750806,13 @@ updated_by = "verify"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:45:15+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ReturnFromFunction"
 kind = "FUNCTION"
 name = "evt_ReturnFromFunction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
 
 ["GOLDTL.0x00427530".verification]
 source_hash = "023865c4a0d1652a47db75e3892c6308167cfb8f5143939dbdc51c41d4da42af"
@@ -750673,13 +750839,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x00427570"]
 size = 16
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:24:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_SetScriptFlowState1"
 kind = "FUNCTION"
 name = "evt_SetScriptFlowState1"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c"
 
 ["GOLDTL.0x00427570".verification]
 source_hash = "fd723e92e352f7f16f7ebd2f21a4bec33fb3fb721b405d2c799990f69ae8d36e"
@@ -750712,13 +750879,14 @@ updated_by = "test"
 ["GOLDTL.0x00427580"]
 size = 16
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:24:31+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_SetScriptFlowState2"
 kind = "FUNCTION"
 name = "evt_SetScriptFlowState2"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c"
 
 ["GOLDTL.0x00427580".verification]
 source_hash = "d0461d5727627e86bd307b4c87c9032c507095d3914bb9751ba350bd29b57490"
@@ -750751,13 +750919,14 @@ updated_by = "test"
 ["GOLDTL.0x00427590"]
 size = 16
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:23:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ClearScriptFlowState"
 kind = "FUNCTION"
 name = "evt_ClearScriptFlowState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c"
 
 ["GOLDTL.0x00427590".verification]
 source_hash = "56c0d345a73c066ec1aa546ab162036611e77dba77766e8ac43641514b0d1f85"
@@ -750791,12 +750960,13 @@ updated_by = "test"
 size = 94
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_TrySkipIfFalseBlock"
 kind = "FUNCTION"
 name = "evt_TrySkipIfFalseBlock"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c"
 
 ["GOLDTL.0x004275a0".verification]
 source_hash = "958158d076ad6b0d946fa0364ce732cdace1ddc06726a766d5523dff3e3f6ed7"
@@ -750823,13 +750993,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x00427600"]
 size = 306
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:48:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ParseFunctionArgs"
 name = "evt_ParseFunctionArgs"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 
 ["GOLDTL.0x00427600".verification]
 source_hash = "f6731b40c4c01464b2eaec221eb6d97d923cabc13b9d03cef99935a98cf0a4b3"
@@ -750887,13 +751058,13 @@ updated_by = "test"
 size = 231
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_AllocVariable"
 name = "evt_AllocVariable"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/evt_AllocVariable.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c"
 
 [["GOLDTL.0x00427740".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -750958,13 +751129,13 @@ size = 783
 status = "RELOC"
 blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ParseVarDecl"
 name = "evt_ParseVarDecl"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/evt_ParseVarDecl.c"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c"
 
 ["GOLDTL.0x00427830".verification]
 source_hash = "1c294ae211823c2f35a3193bd7157799d3237576e2fdea9ae14a4bb2cf825115"
@@ -751004,12 +751175,13 @@ updated_by = "test"
 size = 249
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_PopCallFrame"
 kind = "FUNCTION"
 name = "evt_PopCallFrame"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c"
 
 ["GOLDTL.0x00427b40".verification]
 source_hash = "91ad3776e9575802d9828f2bfcafb37e6f2876e2c7c41720987be38c49381987"
@@ -751036,13 +751208,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x00427c40"]
 size = 700
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T06:50:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_EnterFunction"
 name = "evt_EnterFunction"
 kind = "FUNCTION"
 similarity = 94.372294
+moved_from = "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c"
 
 ["GOLDTL.0x00427c40".verification]
 source_hash = "e40a825caff9d04d6cf34f401f355533e6a82ab8aa060dad08cd4168287c9570"
@@ -751088,12 +751261,13 @@ updated_by = "test"
 size = 803
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:54:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseScript.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ParseScript"
 kind = "FUNCTION"
 name = "evt_ParseScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseScript.c"
 
 ["GOLDTL.0x00427f00".verification]
 source_hash = "19b5afb627c57a8fe57b1b1ee060b8f895f68a97166e020bc3f0092aecfaec1f"
@@ -751121,12 +751295,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 265
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunScript.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_RunScript"
 kind = "FUNCTION"
 name = "evt_RunScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScript.c"
 
 ["GOLDTL.0x00428230".verification]
 source_hash = "cc6532d9ac0fc86b7c45bd43e5845e4b73a9f4382f70caaaab8f8071dbc72081"
@@ -751153,13 +751328,14 @@ measured_at = "2026-12-24T22:15:05+00:00"
 ["GOLDTL.0x00428340"]
 size = 396
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T16:02:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_CallScriptFunction"
 name = "evt_CallScriptFunction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c"
 
 ["GOLDTL.0x00428340".verification]
 source_hash = "a782adb0fafa44d9d2eae505603a6f0a1dade588dd1bc345c7365fd4cf6fe963"
@@ -751199,12 +751375,13 @@ updated_by = "test"
 size = 592
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_RunScriptLine"
 name = "evt_RunScriptLine"
 kind = "FUNCTION"
 similarity = 93.719806
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c"
 
 ["GOLDTL.0x004284d0".verification]
 source_hash = "4526be4bf2d5e7e533db49423f2f7b5fca61e1b7b003237a7585d73b3e0e0cde"
@@ -751256,12 +751433,13 @@ updated_by = "test"
 size = 160
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_RequestScriptExit"
 kind = "FUNCTION"
 name = "evt_RequestScriptExit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c"
 
 ["GOLDTL.0x00428720".verification]
 source_hash = "f832f1fdaf98c6ff0ebe695db09558ae542aec223e36b34d3da56b8fbc130ec2"
@@ -751289,12 +751467,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RequestAllScriptsExit.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 kind = "FUNCTION"
 name = "evt_RequestAllScriptsExit"
 symbol = "_evt_RequestAllScriptsExit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RequestAllScriptsExit.c"
 
 ["GOLDTL.0x004287c0".verification]
 source_hash = "77517fb73cafed96881c410bdc661c9462e5a3ddcb8de9241f079cb03b64b1a7"
@@ -751354,13 +751533,14 @@ symbol = "_fcn_004287c0"
 ["GOLDTL.0x00428800"]
 size = 1352
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-14T21:43:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_EvaluateExpression"
 name = "evt_EvaluateExpression"
 kind = "FUNCTION"
 similarity = 89.039548
+moved_from = "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c"
 
 ["GOLDTL.0x00428800".verification]
 source_hash = "a38aaf39b7531ef0b282be55083a2180a2a7da4903a91af703af5fd4e5008826"
@@ -751400,12 +751580,13 @@ updated_by = "test"
 size = 404
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ParseVariableAssignment"
 kind = "FUNCTION"
 name = "evt_ParseVariableAssignment"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c"
 
 ["GOLDTL.0x00428d50".verification]
 source_hash = "2f02288ec62be593a9b9d50939f9b6df128b6ee80b32c021530fa8796c7e398c"
@@ -751433,12 +751614,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 720
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ExecuteCommand"
 kind = "FUNCTION"
 name = "evt_ExecuteCommand"
 similarity = 93.555093
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c"
 
 ["GOLDTL.0x00428ef0".verification]
 source_hash = "470d5caf326b23e5f773b7d2854703ea372658edb6ba8db2fdfd222b12b13cd3"
@@ -751466,12 +751648,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 720
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ExecuteStatements"
 kind = "FUNCTION"
 name = "evt_ExecuteStatements"
 similarity = 93.676814
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c"
 
 ["GOLDTL.0x004291c0".verification]
 source_hash = "5550ffe5c6b10a702f9f9e6b655b3b5f6618b7935b0b05d5e78fe3852b4036f6"
@@ -751499,12 +751682,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 476
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_InvokeExternalCommand"
 name = "evt_InvokeExternalCommand"
 kind = "FUNCTION"
 similarity = 89.041095
+moved_from = "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c"
 
 ["GOLDTL.0x00429490".verification]
 source_hash = "52b0b57f94248cc1be690dd55ad65e069cd7e47a6308cbc72d93c5e3113b3bf3"
@@ -751562,12 +751746,13 @@ updated_by = "verify"
 size = 326
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_RunGfxScript"
 kind = "FUNCTION"
 name = "evt_RunGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c"
 
 ["GOLDTL.0x00429670".verification]
 source_hash = "e1f500fcb0aa6ee21ffed346b46f32f0634c5d42d5593b5980c339ea4711dd7e"
@@ -751595,12 +751780,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T05:35:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_ProcessActiveContexts"
 kind = "FUNCTION"
 name = "ProcessActiveContexts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c"
 
 ["GOLDTL.0x004297c0".verification]
 source_hash = "270918593e60dadb067e868d6a83f66a0e8d24ef1fd6162f66f7b4c08fbfc246"
@@ -751628,12 +751814,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 209
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:54:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ShutdownScripts.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ShutdownScripts"
 kind = "FUNCTION"
 name = "evt_ShutdownScripts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ShutdownScripts.c"
 
 ["GOLDTL.0x00429800".verification]
 source_hash = "6162c45ed19a6fb8b7a43b60e84ce557830d1928c109ba3774e9288c30d128f3"
@@ -751661,12 +751848,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 49
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_CloseAllScripts"
 kind = "FUNCTION"
 name = "evt_CloseAllScripts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c"
 
 ["GOLDTL.0x004298e0".verification]
 source_hash = "e906b3c87de4494a181b74f87da4effc208dcaa3b742d9a286132142fbfcd66b"
@@ -751693,13 +751881,14 @@ measured_at = "2026-12-24T22:15:05+00:00"
 ["GOLDTL.0x00429920"]
 size = 948
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T12:03:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c"
-symbol = "_evt_AllocScriptEngineBuffers"
-name = "evt_AllocScriptEngineBuffers"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/Units/script/script.c"
+symbol = "_evt_InitScriptEngine"
+name = "evt_InitScriptEngine"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c"
 
 ["GOLDTL.0x00429920".verification]
 source_hash = "11d3d4aa0caac3bf8cecaf3ac1dd667066f596a0557ae092e3da81a19e22474d"
@@ -751745,12 +751934,13 @@ updated_by = "test"
 size = 74
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CalcScriptMemSize.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_CalcScriptMemSize"
 kind = "FUNCTION"
 name = "evt_CalcScriptMemSize"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CalcScriptMemSize.c"
 
 ["GOLDTL.0x00429ce0".verification]
 source_hash = "0810bfc5c6d1622185acea3b3046ea793b2634241651e086283291897b9da218"
@@ -751778,12 +751968,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 290
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:53:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FreeScript.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FreeScript"
 kind = "FUNCTION"
 name = "evt_FreeScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FreeScript.c"
 
 ["GOLDTL.0x00429d30".verification]
 source_hash = "96f454287cb089840f748ab2e9c29778f50d9e5eaabf5623f8d2afc7090bf160"
@@ -751811,12 +752002,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 112
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_FindCommand.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_FindCommand"
 kind = "FUNCTION"
 name = "evt_FindCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindCommand.c"
 
 ["GOLDTL.0x00429e60".verification]
 source_hash = "c92d7346d20dd373ad1e5bcfb70d16f1b0ab5bd2afe4dd2e7f0bbd449e757485"
@@ -751844,12 +752036,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 257
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ImportCommand.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ImportCommand"
 kind = "FUNCTION"
 name = "evt_ImportCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ImportCommand.c"
 
 ["GOLDTL.0x00429ed0".verification]
 source_hash = "73287d1ee28eb3150bd7b6c13fa15756c60bc8a5d18399862a239aacd4794ee3"
@@ -751877,12 +752070,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 52
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:44:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_LoadAndRunGfxScript"
 kind = "FUNCTION"
 name = "evt_LoadAndRunGfxScript"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
 
 ["GOLDTL.0x00429fe0".verification]
 source_hash = "9d6f67aa2441f901cb0ef7ef1659c239227f6768b07bebe5398967a365d12422"
@@ -751922,12 +752116,13 @@ updated_by = "verify"
 size = 6
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_GetLoadAndRunGfxScriptFunc.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_GetLoadAndRunGfxScriptFunc"
 name = "evt_GetLoadAndRunGfxScriptFunc"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_GetLoadAndRunGfxScriptFunc.c"
 
 ["GOLDTL.0x0042a020".verification]
 source_hash = "b1e087f7c50a0e76f1a9925157ceb1890e40c595edb0e7e329ece7b36cd78e10"
@@ -751961,12 +752156,13 @@ updated_by = "test"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_CountActiveScripts.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_CountActiveScripts"
 kind = "FUNCTION"
 name = "evt_CountActiveScripts"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_CountActiveScripts.c"
 
 ["GOLDTL.0x0042a030".verification]
 source_hash = "3b4db5c40cf8693be7911b462ff383423bac045a00a62100dfbb9af75bf04dda"
@@ -751994,12 +752190,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 11
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ResetCurrentContextId.c"
+updated_at = "2026-12-24T23:32:28+00:00"
+file = "src/Develop/Units/script/script.c"
 symbol = "_evt_ResetCurrentContextId"
 kind = "FUNCTION"
 name = "evt_ResetCurrentContextId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ResetCurrentContextId.c"
 
 ["GOLDTL.0x0042a070".verification]
 source_hash = "f773c18663e73aa54cdd62cb8c1514f00cbe0d83f59bf8b2c20184c88fd0d88c"
@@ -1376948,14 +1377145,6 @@ evidence = "Native GOLDTL 0x42e120 PushErrorContext carries single int3 (0xCC) a
 source_hash = "9bb19b88ab896e83997bff436ee6ee516c4d17c376349850e2d09a172ac6d5b8"
 evidence = "fill0_42e180 already documented for this file (GOLDTL source.definitions fill0_42e180): Reviewed fixed-EBX inline fill core at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205. PopErrorContext also carries single int3 (0xCC) in else branch mirroring PushErrorContext 0x42e12f family; C has no construct that emits it, and the fill cores are the documented original-assembly family. Only these blocks are assembly; rest is C."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c".evt_AllocateLocalVariable.GOLD]
-source_hash = "595134d5f1a45f098768bb9b62a66a9c0094176098c94c7b3ea7d714a7a2b7a0"
-evidence = "Gold 0x004276a0 compares RELOC 277/277 with this body, so the native invalid-mode branch carries the single int 3 (0xCC) breakpoint byte; C has no construct that emits it"
-
-[source.definitions."src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c".evt_AllocateLocalVariable.GOLDDE]
-source_hash = "595134d5f1a45f098768bb9b62a66a9c0094176098c94c7b3ea7d714a7a2b7a0"
-evidence = "The German GildeGold.exe body at 0x004276a0 equals Gold 0x004276a0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c".ch_WalkOnPath58.GOLD]
 source_hash = "4f0859e4b082d9fca6ccd08096909e576878ffeb63459b0d11a223f1108dc413"
 evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allocation returns 0; the __asm block reproduces that trap in place of the former null dereference. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
@@ -1377230,22 +1377419,6 @@ evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC
 [source.definitions."src/Develop/DieGildeAddOn/game/CreateEmitter.c".CreateEmitter.GOLDDE]
 source_hash = "e0aaa907fb8b9159fb433cbab4f57c182002066a4d2d8d49659daef79a2f354f"
 evidence = "The German GildeGold.exe body at 0x0040ef90 equals Gold 0x0040ef90 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x40efa7. The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/evt_AllocVariable.c".evt_AllocVariable.GOLD]
-source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
-evidence = "Native Gold 0x00428eb0 carries a single int3 (0xCC) at 0x00428ee9 in the invalid-kind branch; C has no construct that emits it The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/evt_AllocVariable.c".evt_AllocVariable.GOLDDE]
-source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
-evidence = "The German GildeGold.exe body at 0x00428eb0 equals Gold 0x00428eb0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/evt_AllocVariable.c".evt_AllocVariable.GOLDDETL]
-source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
-evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (0xcc) at 0x4221d9, inside the function. No C statement of MSVC 6 emits it."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/evt_AllocVariable.c".evt_AllocVariable.GOLDTL]
-source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
-evidence = "The native GOLDTL body contains the breakpoint instruction int 3 (0xcc) at 0x427779, inside the function. No C statement of MSVC 6 emits it."
 
 [source.definitions."src/Develop/Units/Error/tr_AllocTraceBuffer.c".tr_AllocTraceBuffer.GOLD]
 source_hash = "1746b1fbbd4a18bc15f60ecb6752eef077f507f40667ee3665bd87ed75d9838d"
@@ -1378156,6 +1378329,30 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 [source.definitions."src/Develop/DieGildeAddOn/windows/hp.c".ls_LoadProdSettings.GOLDDE]
 source_hash = "143344b0f2de44110ff453f825ed8a42531986db1b92fc2ab8080fddbbb5dd39"
 evidence = "The German GildeGold.exe body at 0x005a8a20 equals Gold 0x005a8b70 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a8a86. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/script/script.c".evt_AllocVariable.GOLDTL]
+source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
+evidence = "The native GOLDTL body contains the breakpoint instruction int 3 (0xcc) at 0x427779, inside the function. No C statement of MSVC 6 emits it."
+
+[source.definitions."src/Develop/Units/script/script.c".evt_AllocVariable.GOLD]
+source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
+evidence = "Native Gold 0x00428eb0 carries a single int3 (0xCC) at 0x00428ee9 in the invalid-kind branch; C has no construct that emits it The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change."
+
+[source.definitions."src/Develop/Units/script/script.c".evt_AllocVariable.GOLDDE]
+source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
+evidence = "The German GildeGold.exe body at 0x00428eb0 equals Gold 0x00428eb0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
+
+[source.definitions."src/Develop/Units/script/script.c".evt_AllocVariable.GOLDDETL]
+source_hash = "aff8cdff354f8af190dffcc4301d33b50621479be60f625afdd0bd8f53b58ac8"
+evidence = "The native GOLDDETL body contains the breakpoint instruction int 3 (0xcc) at 0x4221d9, inside the function. No C statement of MSVC 6 emits it."
+
+[source.definitions."src/Develop/Units/script/script.c".evt_AllocateLocalVariable.GOLD]
+source_hash = "595134d5f1a45f098768bb9b62a66a9c0094176098c94c7b3ea7d714a7a2b7a0"
+evidence = "Gold 0x004276a0 compares RELOC 277/277 with this body, so the native invalid-mode branch carries the single int 3 (0xCC) breakpoint byte; C has no construct that emits it"
+
+[source.definitions."src/Develop/Units/script/script.c".evt_AllocateLocalVariable.GOLDDE]
+source_hash = "595134d5f1a45f098768bb9b62a66a9c0094176098c94c7b3ea7d714a7a2b7a0"
+evidence = "The German GildeGold.exe body at 0x004276a0 equals Gold 0x004276a0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."

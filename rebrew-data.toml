@@ -1289,7 +1289,7 @@ kind = "GLOBAL"
 type = "char[3]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T23:35:37+00:00"
+updated_at = "2026-12-24T23:36:43+00:00"
 size = 3
 storage_kind = "literal"
 link_symbol = "??_C@_02DILL@?$CFs?$AA@"
@@ -1303,14 +1303,14 @@ built_va = "0x5eb1f8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f8430"]
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ActiveContextId"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-24T23:36:43+00:00"
 storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict."
 
@@ -2575,15 +2575,16 @@ built_va = "0x769ab8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006332b4"]
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ScriptSlots"
 kind = "GLOBAL"
 type = "char *"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
+storage_kind = "object"
 
 ["GOLD.0x006332b4".verification]
 status = "DISPLACED"
@@ -2594,16 +2595,16 @@ built_va = "0x6217f9"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006332b8"]
-file = "src/Develop/DieGildeAddOn/game/ch_motion.h"
+file = "src/Develop/Units/script/script.c"
 name = "evt_CurrentScript"
 kind = "GLOBAL"
 type = "char *"
 size = 4
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict."
 updated_by = "data"
-updated_at = "2026-12-19T03:09:51+00:00"
+updated_at = "2026-12-24T23:36:43+00:00"
 
 ["GOLD.0x006332b8".verification]
 status = "DISPLACED"
@@ -2614,14 +2615,14 @@ built_va = "0x621740"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006332dc"]
-file = "src/Develop/DieGildeAddOn/game/ch_motion.h"
+file = "src/Develop/Units/script/script.c"
 name = "evt_WaitingScriptTask"
 kind = "GLOBAL"
 type = "char *"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-19T03:15:27+00:00"
+updated_at = "2026-12-24T23:36:43+00:00"
 storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict."
 
@@ -2634,15 +2635,16 @@ built_va = "0x621824"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006332e0"]
-file = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ReturnValue"
 kind = "GLOBAL"
 type = "int"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
+storage_kind = "object"
 
 ["GOLD.0x006332e0".verification]
 status = "DISPLACED"
@@ -5975,7 +5977,7 @@ kind = "GLOBAL"
 type = "char[3]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T23:35:41+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 size = 3
 storage_kind = "literal"
 link_symbol = "??_C@_02DILL@?$CFs?$AA@"
@@ -5989,14 +5991,16 @@ built_va = "0x6c0c88"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006791d0"]
-file = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
+file = "src/Develop/Units/script/script.c"
 name = "evt_LastGfxScriptId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006791d0".verification]
 status = "DISPLACED"
@@ -7160,14 +7164,16 @@ built_va = "0x87f8f8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b7e94"]
-file = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ScriptSlots"
 kind = "GLOBAL"
 type = "char *"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7e94".verification]
 status = "DISPLACED"
@@ -7178,14 +7184,16 @@ built_va = "0x87f914"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b7ec0"]
-file = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
+file = "src/Develop/Units/script/script.c"
 name = "evt_ReturnValue"
 kind = "GLOBAL"
 type = "int"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7ec0".verification]
 status = "DISPLACED"
@@ -24751,10 +24759,10 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *"
 name = "evt_CurrentScript"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/CreateCharacterAtDummy.c"
+file = "src/Develop/Units/script/script.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (76 of 78 .c files)."
 updated_by = "data"
-updated_at = "2026-12-19T03:08:57+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 size = 4
 storage_kind = "object"
 
@@ -24770,11 +24778,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *"
 name = "evt_WaitingScriptTask"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/play_character.c"
+file = "src/Develop/Units/script/script.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (17 of 18 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x006b7ebc".verification]
 status = "DISPLACED"
@@ -25503,11 +25512,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "void *"
 name = "evt_ScriptErrorLog"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
+file = "src/Develop/Units/script/script.c"
 note = "Type conflict canonicalized: majority .c declaration 'void *' (3 of 4 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c"
+storage_kind = "object"
 
 ["GOLDTL.0x014cb8f0".verification]
 status = "DISPLACED"
@@ -28468,11 +28479,11 @@ storage_kind = "object"
 type = "int"
 name = "evt_GfxScriptStackDepth"
 size = 4
-section = ".data"
+section = ".bss"
 note = "storage object established from GOLD twin 0x0042ada0 xrefs, original owning TU unknown, citing data-evidence2.md. GOLD twin of TL g_6b7ec8: stack depth counter, 4 byte int, 6 xrefs in GOLD twin 0x0042ada0, no source definition, owner unknown"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x006332e8".verification]
 status = "DISPLACED"
@@ -28487,11 +28498,11 @@ storage_kind = "object"
 type = "char *[0x20]"
 name = "evt_GfxScriptStack"
 size = 128
-section = ".data"
+section = ".bss"
 note = "storage object established from GOLD twin 0x0042ada0 xrefs, original owning TU unknown, citing data-evidence2.md. GOLD twin of TL g_14c9320: char pointer stack base 0x0145e1e0, 0x20 elements, 128 bytes, loads at base minus 4 after decrement, no source definition, owner unknown"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x0145e1e0".verification]
 status = "DISPLACED"
@@ -28509,7 +28520,8 @@ size = 4
 section = ".data"
 note = "GOLD twin of TL g_6791d0: int, 13 xrefs, neighbour g_6791c8 at 0x005f8430, no source definition, owner unknown Gold 0x42b6e3 stores script context field +0x100 here and 0x42b6ee stores -1 on a failed lookup. The GoldTL ledger documents the corresponding role at 0x006791d0."
 updated_by = "data"
-updated_at = "2026-12-19T03:18:07+00:00"
+updated_at = "2026-12-24T23:36:43+00:00"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x005f8438".verification]
 status = "DISPLACED"
@@ -28584,8 +28596,9 @@ size = 4
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:48+00:00"
+file = "src/Develop/Units/script/script.c"
+storage_kind = "object"
 
 ["GOLDTL.0x01015ec0"]
 kind = "GLOBAL"
@@ -28894,17 +28907,21 @@ name = "evt_MemberScopeScript"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 size = 4
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x014cb8e0"]
-type = "void *"
+type = "struct EVT_VARIABLE_TABLE"
 name = "evt_GlobalVariables"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
-size = 4
+updated_at = "2026-12-24T23:36:48+00:00"
+size = 12
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x014cb8e4"]
 type = "int"
@@ -28912,19 +28929,22 @@ name = "evt_GlobalVariableCount"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 size = 4
+storage_kind = "alias"
+backing = "evt_GlobalVariables"
 
 ["GOLD.0x006332d8"]
 type = "char *"
 name = "evt_MemberScopeScript"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
 size = 4
 note = "Reviewed name ledger GOLDTL.0x006b7eb8: Temporary member-lookup Script* scope pointer set on token type 0xb in evt_EvaluateExpression.c and evt_FindSymbol.c."
-status = "DISPLACED"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x006332d8".verification]
 status = "DISPLACED"
@@ -28935,14 +28955,15 @@ built_va = "0x6217e0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014607a0"]
-type = "void *"
+type = "struct EVT_VARIABLE_TABLE"
 name = "evt_GlobalVariables"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-size = 4
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+size = 12
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x014607a0".verification]
 status = "DISPLACED"
@@ -28957,10 +28978,11 @@ type = "int"
 name = "evt_GlobalVariableCount"
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
 size = 4
-status = "DISPLACED"
+storage_kind = "alias"
+backing = "evt_GlobalVariables"
 
 ["GOLD.0x014607a4".verification]
 status = "DISPLACED"
@@ -31497,11 +31519,12 @@ updated_at = "2026-12-11T18:26:44+00:00"
 kind = "GLOBAL"
 name = "evt_ScriptErrorLog"
 type = "void *"
-section = ".data"
+section = ".bss"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x014607b0".verification]
 status = "DISPLACED"
@@ -33179,11 +33202,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 kind = "GLOBAL"
 name = "evt_CurrentScript"
 type = "char *"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-19T03:10:23+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x00620b2c"]
 kind = "GLOBAL"
@@ -33198,10 +33222,12 @@ updated_at = "2026-12-19T05:55:57+00:00"
 kind = "GLOBAL"
 name = "evt_ScriptSlots"
 type = "char *"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x00620b58"]
 kind = "GLOBAL"
@@ -33370,9 +33396,10 @@ name = "evt_ActiveContextId"
 size = 4
 type = "int"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/script/script.c"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x00615008"]
 kind = "GLOBAL"
@@ -33901,7 +33928,7 @@ type = "char[3]"
 section = ".data"
 size = 3
 updated_by = "data"
-updated_at = "2026-12-24T23:35:43+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
@@ -33909,10 +33936,12 @@ link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 kind = "GLOBAL"
 name = "evt_ScriptErrorLog"
 type = "void *"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x01470864"]
 kind = "GLOBAL"
@@ -33921,34 +33950,42 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "alias"
+backing = "evt_GlobalVariables"
 
 ["GOLDDETL.0x01470860"]
 kind = "GLOBAL"
 name = "evt_GlobalVariables"
-type = "void *"
-section = ".data"
-size = 4
+type = "struct EVT_VARIABLE_TABLE"
+section = ".bss"
+size = 12
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x006611d8"]
 kind = "GLOBAL"
 name = "evt_MemberScopeScript"
 type = "char *"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x006611e0"]
 kind = "GLOBAL"
 name = "evt_ReturnValue"
 type = "int"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x00623ef8"]
 kind = "GLOBAL"
@@ -33957,7 +33994,9 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x006612b0"]
 kind = "GLOBAL"
@@ -36763,7 +36802,9 @@ name = "str_minus"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01GJD@?9?$AA@"
 
 ["GOLDTL.0x0068be54"]
 type = "char[15]"
@@ -36891,7 +36932,9 @@ name = "str_evt_console"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@NNCI@evt?3console?$AA@"
 
 ["GOLDTL.0x00677c94"]
 type = "char[2]"
@@ -36909,7 +36952,9 @@ name = "str_lbrace"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01PFFB@?$HL?$AA@"
 
 ["GOLDTL.0x00679764"]
 type = "char[2]"
@@ -36917,7 +36962,9 @@ name = "str_semicolon"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01FAJB@?$DL?$AA@"
 
 ["GOLDTL.0x00679680"]
 type = "char[3]"
@@ -36925,7 +36972,9 @@ name = "str_and"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02PDP@?$CG?$CG?$AA@"
 
 ["GOLDTL.0x00679610"]
 type = "char[39]"
@@ -36933,7 +36982,9 @@ name = "str_evt_RunScript_Wrong_parameter_count"
 size = 39
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CH@OGON@evt_RunScript?3Wrong?5parameter?5co@"
 
 ["GOLDTL.0x0067944c"]
 type = "char[17]"
@@ -36941,7 +36992,9 @@ name = "str_Missing_operand"
 size = 17
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BB@KNPM@Missing?5operand?$CB?$AA@"
 
 ["GOLDTL.0x0068be48"]
 type = "char[9]"
@@ -36989,7 +37042,9 @@ name = "str_s_s_2"
 size = 5
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04DCMN@?$CFs?$CFs?$AA@"
 
 ["GOLDTL.0x006a5b08"]
 type = "char[36]"
@@ -37269,15 +37324,19 @@ name = "str_line_comment"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02FCOO@?1?1?$AA@"
 
 ["GOLDTL.0x006b7ea0"]
 type = "int *"
 name = "evt_CommandLineArgs"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x006b8054"]
 type = "int"
@@ -38247,7 +38306,9 @@ name = "str_Could_not_allocate_symbol_out_of_memory"
 size = 43
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CL@IGBK@Could?5not?5allocate?5symbol?4?4?4out?5@"
 
 ["GOLDTL.0x0067a3e4"]
 type = "char[21]"
@@ -39584,7 +39645,9 @@ name = "str_hash_normalstep"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@PHPO@?$CDnormalstep?$AA@"
 
 ["GOLDTL.0x0067971c"]
 type = "char[5]"
@@ -39592,7 +39655,9 @@ name = "str_kw_else"
 size = 5
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04IIAH@else?$AA@"
 
 ["GOLDTL.0x00679788"]
 type = "char[3]"
@@ -39600,7 +39665,9 @@ name = "str_op_plusplus"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02KCBI@?$CL?$CL?$AA@"
 
 ["GOLDTL.0x0067d528"]
 type = "char[3]"
@@ -39746,7 +39813,7 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T23:37:05+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_02JKAF@rb?$AA@"
 
@@ -39804,7 +39871,9 @@ name = "str_evt_EnterFunction_Unknown_function"
 size = 39
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CH@PIGA@evt_EnterFunction?3?5Unknown?5funct@"
 
 ["GOLDTL.0x0068be34"]
 type = "char[10]"
@@ -39925,7 +39994,9 @@ name = "str_evt_command_entry"
 size = 18
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BC@OJDF@evt?3command_entry?$AA@"
 
 ["GOLDTL.0x006797a4"]
 type = "char[14]"
@@ -39933,7 +40004,9 @@ name = "str_evt_errorline"
 size = 14
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@JFPJ@evt?3errorline?$AA@"
 
 ["GOLDTL.0x00679780"]
 type = "char[3]"
@@ -39941,7 +40014,9 @@ name = "str_eq"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02OJEM@?$DN?$DN?$AA@"
 
 ["GOLDTL.0x00679284"]
 type = "char[2]"
@@ -39949,7 +40024,9 @@ name = "str_rbrace"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01KCD@?$HN?$AA@"
 
 ["GOLDTL.0x00679750"]
 type = "char[2]"
@@ -39957,7 +40034,9 @@ name = "str_amp"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01KNJC@?$CG?$AA@"
 
 ["GOLDTL.0x00679608"]
 type = "char[5]"
@@ -39965,7 +40044,9 @@ name = "str_main"
 size = 5
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04HBMH@main?$AA@"
 
 ["GOLDTL.0x006795c0"]
 type = "char[15]"
@@ -39973,7 +40054,9 @@ name = "str_Run_script_s"
 size = 15
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0P@JEEN@Run?5script?3?5?$CFs?$AA@"
 
 ["GOLDTL.0x006a1bdc"]
 type = "char[38]"
@@ -40298,7 +40381,9 @@ name = "str_ge_op"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NCLD@?$DO?$DN?$AA@"
 
 ["GOLDTL.0x0067978c"]
 type = "char[3]"
@@ -40306,7 +40391,9 @@ name = "str_dec_op"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02CKJF@?9?9?$AA@"
 
 ["GOLDTL.0x0066f900"]
 type = "GUID"
@@ -40322,16 +40409,19 @@ name = "evt_ScriptPath"
 size = 256
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:48+00:00"
+file = "src/Develop/Units/script/script.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7ea4"]
 type = "void *"
 name = "evt_ConsoleBuffer"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x006b8064"]
 type = "void *"
@@ -42746,7 +42836,9 @@ name = "str_hash_singlestep"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@ENDM@?$CDsinglestep?$AA@"
 
 ["GOLDTL.0x00679724"]
 type = "char[7]"
@@ -42754,7 +42846,9 @@ name = "str_kw_return"
 size = 7
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_06CGBH@return?$AA@"
 
 ["GOLDTL.0x006798d4"]
 type = "char[4]"
@@ -42999,7 +43093,9 @@ name = "str_evt_EnterFunction_Callstack_overflow"
 size = 41
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CJ@NFK@evt_EnterFunction?3?5Callstack?5ove@"
 
 ["GOLDTL.0x006660e4"]
 type = "float"
@@ -43113,7 +43209,9 @@ name = "str_evt_commandLine"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BA@FBBI@evt?3commandLine?$AA@"
 
 ["GOLDTL.0x00679798"]
 type = "char[11]"
@@ -43121,7 +43219,9 @@ name = "str_evt_script"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0L@KENC@evt?3script?$AA@"
 
 ["GOLDTL.0x0067977c"]
 type = "char[3]"
@@ -43129,7 +43229,9 @@ name = "str_ne"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02GMBL@?$CB?$DN?$AA@"
 
 ["GOLDTL.0x00679770"]
 type = "char[2]"
@@ -43137,7 +43239,9 @@ name = "str_lparen"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01GFI@?$CI?$AA@"
 
 ["GOLDTL.0x0067974c"]
 type = "char[3]"
@@ -43145,7 +43249,9 @@ name = "str_or"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02FKBE@?$HM?$HM?$AA@"
 
 ["GOLDTL.0x006795d0"]
 type = "char[53]"
@@ -43153,7 +43259,9 @@ name = "str_evt_RunScript_No_entrypoint_main_found_in_script"
 size = 53
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DF@HLPK@evt_RunScript?3No?5entrypoint?$CImain@"
 
 ["GOLDTL.0x00679460"]
 type = "char[22]"
@@ -43161,7 +43269,9 @@ name = "str_Dublicate_symbolname"
 size = 22
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BG@CKIF@Dublicate?5symbolname?$CB?$AA@"
 
 ["GOLDTL.0x0068bde4"]
 type = "char[14]"
@@ -43484,7 +43594,9 @@ name = "str_le_op"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02PPOG@?$DM?$DN?$AA@"
 
 ["GOLDTL.0x0067d524"]
 type = "char[3]"
@@ -43515,9 +43627,11 @@ file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 type = "void *"
 name = "evt_CommandEntryTable"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x006b8040"]
 type = "int"
@@ -44507,7 +44621,9 @@ name = "str_evt_ProcessString_Missing"
 size = 29
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:29+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BN@IDML@evt_ProcessString?3?5Missing?5?$CC?$AA@"
 
 ["GOLDTL.0x0067a110"]
 type = "char[33]"
@@ -45921,7 +46037,9 @@ name = "str_hash_multistep"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0L@EMID@?$CDmultistep?$AA@"
 
 ["GOLDTL.0x0067970c"]
 type = "char[9]"
@@ -45929,7 +46047,9 @@ name = "str_hash_include"
 size = 9
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08HOOI@?$CDinclude?$AA@"
 
 ["GOLDTL.0x0067972c"]
 type = "char[3]"
@@ -45937,7 +46057,9 @@ name = "str_kw_do"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NDCA@do?$AA@"
 
 ["GOLDTL.0x0067d520"]
 type = "char[3]"
@@ -46167,9 +46289,10 @@ type = "char[2]"
 name = "str_minus"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01GJD@?9?$AA@"
 
 ["GOLD.0x005f89d8".verification]
 status = "DISPLACED"
@@ -46317,9 +46440,10 @@ type = "char[2]"
 name = "str_lbrace"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01PFFB@?$HL?$AA@"
 
 ["GOLD.0x005f84f0".verification]
 status = "DRIFT"
@@ -46332,9 +46456,10 @@ type = "char[17]"
 name = "str_Missing_operand"
 size = 17
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BB@KNPM@Missing?5operand?$CB?$AA@"
 
 ["GOLD.0x005f8694".verification]
 status = "DISPLACED"
@@ -46400,9 +46525,10 @@ type = "char[5]"
 name = "str_s_s_2"
 size = 5
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04DCMN@?$CFs?$CFs?$AA@"
 
 ["GOLD.0x005f320c".verification]
 status = "DISPLACED"
@@ -46566,9 +46692,10 @@ type = "char[3]"
 name = "str_line_comment"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02FCOO@?1?1?$AA@"
 
 ["GOLD.0x005f89a4".verification]
 status = "DISPLACED"
@@ -46582,10 +46709,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int *"
 name = "evt_CommandLineArgs"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x006332c0".verification]
 status = "DISPLACED"
@@ -49507,9 +49635,10 @@ type = "char[3]"
 name = "str_rb"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLD.0x005f1084".verification]
 status = "DISPLACED"
@@ -49641,9 +49770,10 @@ type = "char[2]"
 name = "str_rbrace"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01KCD@?$HN?$AA@"
 
 ["GOLD.0x005f84ec".verification]
 status = "DRIFT"
@@ -49656,9 +49786,10 @@ type = "char[5]"
 name = "str_main"
 size = 5
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04HBMH@main?$AA@"
 
 ["GOLD.0x005f8850".verification]
 status = "DISPLACED"
@@ -49673,9 +49804,10 @@ type = "char[15]"
 name = "str_Run_script_s"
 size = 15
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0P@JEEN@Run?5script?3?5?$CFs?$AA@"
 
 ["GOLD.0x005f8808".verification]
 status = "DISPLACED"
@@ -49910,8 +50042,9 @@ name = "evt_ScriptPath"
 size = 256
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:43+00:00"
+file = "src/Develop/Units/script/script.c"
+storage_kind = "object"
 
 ["GOLD.0x005f8330".verification]
 status = "DISPLACED"
@@ -49925,10 +50058,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "void *"
 name = "evt_ConsoleBuffer"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x006332c4".verification]
 status = "DISPLACED"
@@ -53700,9 +53834,10 @@ type = "char[53]"
 name = "str_evt_RunScript_No_entrypoint_main_found_in_script"
 size = 53
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DF@HLPK@evt_RunScript?3No?5entrypoint?$CImain@"
 
 ["GOLD.0x005f8818".verification]
 status = "DISPLACED"
@@ -53717,9 +53852,10 @@ type = "char[22]"
 name = "str_Dublicate_symbolname"
 size = 22
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BG@CKIF@Dublicate?5symbolname?$CB?$AA@"
 
 ["GOLD.0x005f86a8".verification]
 status = "DISPLACED"
@@ -53933,10 +54069,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "void *"
 name = "evt_CommandEntryTable"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x006332bc".verification]
 status = "DISPLACED"
@@ -57163,9 +57300,10 @@ type = "char[9]"
 name = "str_hash_include"
 size = 9
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08HOOI@?$CDinclude?$AA@"
 
 ["GOLD.0x005f8954".verification]
 status = "DISPLACED"
@@ -57445,7 +57583,9 @@ name = "str_minus"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01GJD@?9?$AA@"
 
 ["GOLDDETL.0x0063648c"]
 type = "char[15]"
@@ -57573,7 +57713,9 @@ name = "str_evt_console"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@NNCI@evt?3console?$AA@"
 
 ["GOLDDETL.0x00622b84"]
 type = "char[2]"
@@ -57591,7 +57733,9 @@ name = "str_lbrace"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01PFFB@?$HL?$AA@"
 
 ["GOLDDETL.0x0062446c"]
 type = "char[2]"
@@ -57599,7 +57743,9 @@ name = "str_semicolon"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01FAJB@?$DL?$AA@"
 
 ["GOLDDETL.0x00624388"]
 type = "char[3]"
@@ -57607,7 +57753,9 @@ name = "str_and"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02PDP@?$CG?$CG?$AA@"
 
 ["GOLDDETL.0x00624318"]
 type = "char[39]"
@@ -57615,7 +57763,9 @@ name = "str_evt_RunScript_Wrong_parameter_count"
 size = 39
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CH@OGON@evt_RunScript?3Wrong?5parameter?5co@"
 
 ["GOLDDETL.0x00624154"]
 type = "char[17]"
@@ -57623,7 +57773,9 @@ name = "str_Missing_operand"
 size = 17
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BB@KNPM@Missing?5operand?$CB?$AA@"
 
 ["GOLDDETL.0x00636480"]
 type = "char[9]"
@@ -57671,7 +57823,9 @@ name = "str_s_s_2"
 size = 5
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04DCMN@?$CFs?$CFs?$AA@"
 
 ["GOLDDETL.0x0064fd78"]
 type = "char[36]"
@@ -57950,15 +58104,19 @@ name = "str_line_comment"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02FCOO@?1?1?$AA@"
 
 ["GOLDDETL.0x006611c0"]
 type = "int *"
 name = "evt_CommandLineArgs"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x00661374"]
 type = "int"
@@ -58879,7 +59037,9 @@ name = "str_Could_not_allocate_symbol_out_of_memory"
 size = 43
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:42+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CL@IGBK@Could?5not?5allocate?5symbol?4?4?4out?5@"
 
 ["GOLDDETL.0x00624fc4"]
 type = "char[21]"
@@ -59975,7 +60135,9 @@ name = "str_hash_normalstep"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@PHPO@?$CDnormalstep?$AA@"
 
 ["GOLDDETL.0x00624424"]
 type = "char[5]"
@@ -59983,7 +60145,9 @@ name = "str_kw_else"
 size = 5
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04IIAH@else?$AA@"
 
 ["GOLDDETL.0x00624490"]
 type = "char[3]"
@@ -59991,7 +60155,9 @@ name = "str_op_plusplus"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02KCBI@?$CL?$CL?$AA@"
 
 ["GOLDDETL.0x00627d30"]
 type = "char[3]"
@@ -60118,7 +60284,7 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T23:37:09+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_02JKAF@rb?$AA@"
 
@@ -60176,7 +60342,9 @@ name = "str_evt_EnterFunction_Unknown_function"
 size = 39
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CH@PIGA@evt_EnterFunction?3?5Unknown?5funct@"
 
 ["GOLDDETL.0x0063646c"]
 type = "char[10]"
@@ -60296,7 +60464,9 @@ name = "str_evt_command_entry"
 size = 18
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BC@OJDF@evt?3command_entry?$AA@"
 
 ["GOLDDETL.0x006244ac"]
 type = "char[14]"
@@ -60304,7 +60474,9 @@ name = "str_evt_errorline"
 size = 14
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@JFPJ@evt?3errorline?$AA@"
 
 ["GOLDDETL.0x00624488"]
 type = "char[3]"
@@ -60312,7 +60484,9 @@ name = "str_eq"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02OJEM@?$DN?$DN?$AA@"
 
 ["GOLDDETL.0x00623fac"]
 type = "char[2]"
@@ -60320,7 +60494,9 @@ name = "str_rbrace"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01KCD@?$HN?$AA@"
 
 ["GOLDDETL.0x00624458"]
 type = "char[2]"
@@ -60328,7 +60504,9 @@ name = "str_amp"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01KNJC@?$CG?$AA@"
 
 ["GOLDDETL.0x00624310"]
 type = "char[5]"
@@ -60336,7 +60514,9 @@ name = "str_main"
 size = 5
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04HBMH@main?$AA@"
 
 ["GOLDDETL.0x006242c8"]
 type = "char[15]"
@@ -60344,7 +60524,9 @@ name = "str_Run_script_s"
 size = 15
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0P@JEEN@Run?5script?3?5?$CFs?$AA@"
 
 ["GOLDDETL.0x0064c15c"]
 type = "char[38]"
@@ -60669,7 +60851,9 @@ name = "str_ge_op"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NCLD@?$DO?$DN?$AA@"
 
 ["GOLDDETL.0x00624494"]
 type = "char[3]"
@@ -60677,7 +60861,9 @@ name = "str_dec_op"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02CKJF@?9?9?$AA@"
 
 ["GOLDDETL.0x0061cc70"]
 type = "GUID"
@@ -60693,16 +60879,19 @@ name = "evt_ScriptPath"
 size = 256
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:50+00:00"
+file = "src/Develop/Units/script/script.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x006611c4"]
 type = "void *"
 name = "evt_ConsoleBuffer"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x00661384"]
 type = "void *"
@@ -62857,7 +63046,9 @@ name = "str_hash_singlestep"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@ENDM@?$CDsinglestep?$AA@"
 
 ["GOLDDETL.0x0062442c"]
 type = "char[7]"
@@ -62865,7 +63056,9 @@ name = "str_kw_return"
 size = 7
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_06CGBH@return?$AA@"
 
 ["GOLDDETL.0x006245d0"]
 type = "char[4]"
@@ -63099,7 +63292,9 @@ name = "str_evt_EnterFunction_Callstack_overflow"
 size = 41
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CJ@NFK@evt_EnterFunction?3?5Callstack?5ove@"
 
 ["GOLDDETL.0x00618f74"]
 type = "float"
@@ -63213,7 +63408,9 @@ name = "str_evt_commandLine"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BA@FBBI@evt?3commandLine?$AA@"
 
 ["GOLDDETL.0x006244a0"]
 type = "char[11]"
@@ -63221,7 +63418,9 @@ name = "str_evt_script"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0L@KENC@evt?3script?$AA@"
 
 ["GOLDDETL.0x00624484"]
 type = "char[3]"
@@ -63229,7 +63428,9 @@ name = "str_ne"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02GMBL@?$CB?$DN?$AA@"
 
 ["GOLDDETL.0x00624478"]
 type = "char[2]"
@@ -63237,7 +63438,9 @@ name = "str_lparen"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01GFI@?$CI?$AA@"
 
 ["GOLDDETL.0x00624454"]
 type = "char[3]"
@@ -63245,7 +63448,9 @@ name = "str_or"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02FKBE@?$HM?$HM?$AA@"
 
 ["GOLDDETL.0x006242d8"]
 type = "char[53]"
@@ -63253,7 +63458,9 @@ name = "str_evt_RunScript_No_entrypoint_main_found_in_script"
 size = 53
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DF@HLPK@evt_RunScript?3No?5entrypoint?$CImain@"
 
 ["GOLDDETL.0x00624168"]
 type = "char[22]"
@@ -63261,7 +63468,9 @@ name = "str_Dublicate_symbolname"
 size = 22
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BG@CKIF@Dublicate?5symbolname?$CB?$AA@"
 
 ["GOLDDETL.0x0063641c"]
 type = "char[14]"
@@ -63583,7 +63792,9 @@ name = "str_le_op"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02PPOG@?$DM?$DN?$AA@"
 
 ["GOLDDETL.0x00627d2c"]
 type = "char[3]"
@@ -63614,9 +63825,11 @@ file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 type = "void *"
 name = "evt_CommandEntryTable"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x00661360"]
 type = "int"
@@ -65761,7 +65974,9 @@ name = "str_hash_multistep"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0L@EMID@?$CDmultistep?$AA@"
 
 ["GOLDDETL.0x00624414"]
 type = "char[9]"
@@ -65769,7 +65984,9 @@ name = "str_hash_include"
 size = 9
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08HOOI@?$CDinclude?$AA@"
 
 ["GOLDDETL.0x00624434"]
 type = "char[3]"
@@ -65777,7 +65994,9 @@ name = "str_kw_do"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NDCA@do?$AA@"
 
 ["GOLDDETL.0x00627d28"]
 type = "char[3]"
@@ -69187,9 +69406,10 @@ type = "char[3]"
 name = "str_comment_end"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02BOOO@?$CK?1?$AA@"
 
 ["GOLD.0x005f8510".verification]
 status = "DISPLACED"
@@ -69204,9 +69424,10 @@ type = "char[8]"
 name = "str_evt_var"
 size = 8
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07GAPI@evt?3var?$AA@"
 
 ["GOLD.0x005f86c0".verification]
 status = "DISPLACED"
@@ -69221,9 +69442,10 @@ type = "char[14]"
 name = "str_Expecting_semicolon"
 size = 14
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@MGDH@Expecting?5?8?$DL?8?$AA@"
 
 ["GOLD.0x005f86c8".verification]
 status = "DRIFT"
@@ -69236,9 +69458,10 @@ type = "char[13]"
 name = "str_Missing_rbracket"
 size = 13
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0N@LPPA@Missing?5?8?$FN?8?$CB?$AA@"
 
 ["GOLD.0x005f86d8".verification]
 status = "DRIFT"
@@ -69251,9 +69474,10 @@ type = "char[22]"
 name = "str_Illegal_array_size"
 size = 22
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BG@ICJK@Illegal?5array?5size?4?4?4?$AA@"
 
 ["GOLD.0x005f86e8".verification]
 status = "DRIFT"
@@ -69266,9 +69490,10 @@ type = "char[18]"
 name = "str_evt_sc_Functions"
 size = 18
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BC@KCOM@evt?3sc?9?$DOFunctions?$AA@"
 
 ["GOLD.0x005f8788".verification]
 status = "DISPLACED"
@@ -69283,9 +69508,10 @@ type = "char[13]"
 name = "str_evt_sc_Vars"
 size = 13
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0N@JHKF@evt?3sc?9?$DOVars?$AA@"
 
 ["GOLD.0x005f879c".verification]
 status = "DISPLACED"
@@ -69300,9 +69526,10 @@ type = "char[30]"
 name = "str_Syntax_Error_too_many"
 size = 30
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@LEMH@Syntax?5Error?3?5too?5many?5?8?$HN?8?4?4?4?$AA@"
 
 ["GOLD.0x005f87ac".verification]
 status = "DISPLACED"
@@ -69317,9 +69544,10 @@ type = "char[36]"
 name = "str_Syntax_Error_Wrong_braces_count"
 size = 36
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CE@BHOE@Syntax?5Error?3?5Wrong?5braces?9count@"
 
 ["GOLD.0x005f87cc".verification]
 status = "DISPLACED"
@@ -69334,9 +69562,10 @@ type = "char[11]"
 name = "str_evt_t_vars"
 size = 11
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0L@HIOO@evt_t?3vars?$AA@"
 
 ["GOLD.0x005f87f0".verification]
 status = "DISPLACED"
@@ -69351,9 +69580,10 @@ type = "char[12]"
 name = "str_evt_t_funcs"
 size = 12
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@GEIB@evt_t?3funcs?$AA@"
 
 ["GOLD.0x005f87fc".verification]
 status = "DISPLACED"
@@ -79280,10 +79510,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "evt_ScriptErrorCount"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x006332d0".verification]
 status = "DISPLACED"
@@ -79297,10 +79528,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "evt_LastTokenKind"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x006332d4".verification]
 status = "DISPLACED"
@@ -79314,10 +79546,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "evt_BraceDepth"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x006332e4".verification]
 status = "DISPLACED"
@@ -86754,10 +86987,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "evt_LoadedScriptLen"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x014602f0".verification]
 status = "VERIFIED"
@@ -86770,9 +87004,10 @@ type = "unsigned int"
 name = "evt_GlobalVariableCapacity"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "alias"
+backing = "evt_GlobalVariables"
 
 ["GOLD.0x014607a8".verification]
 status = "DISPLACED"
@@ -86786,10 +87021,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "evt_NativeMathResultBits"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x014607ac".verification]
 status = "DISPLACED"
@@ -89258,8 +89494,9 @@ name = "evt_NextScriptId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:48+00:00"
+file = "src/Develop/Units/script/script.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067920c"]
 type = "char[16]"
@@ -89267,7 +89504,9 @@ name = "str_Stack_Overflow"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BA@DMGO@Stack?5Overflow?$CB?$AA@"
 
 ["GOLDTL.0x0067921c"]
 type = "char[17]"
@@ -89275,7 +89514,9 @@ name = "str_Too_many_locals"
 size = 17
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BB@NGHI@Too?5many?5locals?$CB?$AA@"
 
 ["GOLDTL.0x006792a8"]
 type = "char[3]"
@@ -89283,7 +89524,9 @@ name = "str_comment_end"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02BOOO@?$CK?1?$AA@"
 
 ["GOLDTL.0x00679478"]
 type = "char[8]"
@@ -89291,7 +89534,9 @@ name = "str_evt_var"
 size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07GAPI@evt?3var?$AA@"
 
 ["GOLDTL.0x00679480"]
 type = "char[14]"
@@ -89299,7 +89544,9 @@ name = "str_Expecting_semicolon"
 size = 14
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@MGDH@Expecting?5?8?$DL?8?$AA@"
 
 ["GOLDTL.0x00679490"]
 type = "char[13]"
@@ -89307,7 +89554,9 @@ name = "str_Missing_rbracket"
 size = 13
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0N@LPPA@Missing?5?8?$FN?8?$CB?$AA@"
 
 ["GOLDTL.0x006794a0"]
 type = "char[22]"
@@ -89315,7 +89564,9 @@ name = "str_Illegal_array_size"
 size = 22
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BG@ICJK@Illegal?5array?5size?4?4?4?$AA@"
 
 ["GOLDTL.0x00679540"]
 type = "char[18]"
@@ -89323,7 +89574,9 @@ name = "str_evt_sc_Functions"
 size = 18
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BC@KCOM@evt?3sc?9?$DOFunctions?$AA@"
 
 ["GOLDTL.0x00679554"]
 type = "char[13]"
@@ -89331,7 +89584,9 @@ name = "str_evt_sc_Vars"
 size = 13
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0N@JHKF@evt?3sc?9?$DOVars?$AA@"
 
 ["GOLDTL.0x00679564"]
 type = "char[30]"
@@ -89339,7 +89594,9 @@ name = "str_Syntax_Error_too_many"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@LEMH@Syntax?5Error?3?5too?5many?5?8?$HN?8?4?4?4?$AA@"
 
 ["GOLDTL.0x00679584"]
 type = "char[36]"
@@ -89347,7 +89604,9 @@ name = "str_Syntax_Error_Wrong_braces_count"
 size = 36
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CE@BHOE@Syntax?5Error?3?5Wrong?5braces?9count@"
 
 ["GOLDTL.0x006795a8"]
 type = "char[11]"
@@ -89355,7 +89614,9 @@ name = "str_evt_t_vars"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0L@HIOO@evt_t?3vars?$AA@"
 
 ["GOLDTL.0x006795b4"]
 type = "char[12]"
@@ -89363,7 +89624,9 @@ name = "str_evt_t_funcs"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@GEIB@evt_t?3funcs?$AA@"
 
 ["GOLDTL.0x00679964"]
 type = "char[39]"
@@ -95392,25 +95655,31 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "evt_ScriptErrorCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x006b7eb4"]
 type = "int"
 name = "evt_LastTokenKind"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x006b7ec4"]
 type = "int"
 name = "evt_BraceDepth"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x006b7f9c"]
 type = "int"
@@ -99992,17 +100261,21 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int[2048]"
 name = "evt_NormalizeDebugOffsets"
 size = 8192
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x014cb430"]
 type = "int"
 name = "evt_LoadedScriptLen"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x014cb8e8"]
 type = "unsigned int"
@@ -100010,15 +100283,19 @@ name = "evt_GlobalVariableCapacity"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "alias"
+backing = "evt_GlobalVariables"
 
 ["GOLDTL.0x014cb8ec"]
 type = "int"
 name = "evt_NativeMathResultBits"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x014cbc70"]
 type = "short"
@@ -102219,8 +102496,9 @@ name = "evt_NextScriptId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:50+00:00"
+file = "src/Develop/Units/script/script.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00623f34"]
 type = "char[16]"
@@ -102228,7 +102506,9 @@ name = "str_Stack_Overflow"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BA@DMGO@Stack?5Overflow?$CB?$AA@"
 
 ["GOLDDETL.0x00623f44"]
 type = "char[17]"
@@ -102236,7 +102516,9 @@ name = "str_Too_many_locals"
 size = 17
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BB@NGHI@Too?5many?5locals?$CB?$AA@"
 
 ["GOLDDETL.0x00623fd0"]
 type = "char[3]"
@@ -102244,7 +102526,9 @@ name = "str_comment_end"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02BOOO@?$CK?1?$AA@"
 
 ["GOLDDETL.0x00624180"]
 type = "char[8]"
@@ -102252,7 +102536,9 @@ name = "str_evt_var"
 size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07GAPI@evt?3var?$AA@"
 
 ["GOLDDETL.0x00624188"]
 type = "char[14]"
@@ -102260,7 +102546,9 @@ name = "str_Expecting_semicolon"
 size = 14
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@MGDH@Expecting?5?8?$DL?8?$AA@"
 
 ["GOLDDETL.0x00624198"]
 type = "char[13]"
@@ -102268,7 +102556,9 @@ name = "str_Missing_rbracket"
 size = 13
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0N@LPPA@Missing?5?8?$FN?8?$CB?$AA@"
 
 ["GOLDDETL.0x006241a8"]
 type = "char[22]"
@@ -102276,7 +102566,9 @@ name = "str_Illegal_array_size"
 size = 22
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BG@ICJK@Illegal?5array?5size?4?4?4?$AA@"
 
 ["GOLDDETL.0x00624248"]
 type = "char[18]"
@@ -102284,7 +102576,9 @@ name = "str_evt_sc_Functions"
 size = 18
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BC@KCOM@evt?3sc?9?$DOFunctions?$AA@"
 
 ["GOLDDETL.0x0062425c"]
 type = "char[13]"
@@ -102292,7 +102586,9 @@ name = "str_evt_sc_Vars"
 size = 13
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0N@JHKF@evt?3sc?9?$DOVars?$AA@"
 
 ["GOLDDETL.0x0062426c"]
 type = "char[30]"
@@ -102300,7 +102596,9 @@ name = "str_Syntax_Error_too_many"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@LEMH@Syntax?5Error?3?5too?5many?5?8?$HN?8?4?4?4?$AA@"
 
 ["GOLDDETL.0x0062428c"]
 type = "char[36]"
@@ -102308,7 +102606,9 @@ name = "str_Syntax_Error_Wrong_braces_count"
 size = 36
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CE@BHOE@Syntax?5Error?3?5Wrong?5braces?9count@"
 
 ["GOLDDETL.0x006242b0"]
 type = "char[11]"
@@ -102316,7 +102616,9 @@ name = "str_evt_t_vars"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0L@HIOO@evt_t?3vars?$AA@"
 
 ["GOLDDETL.0x006242bc"]
 type = "char[12]"
@@ -102324,7 +102626,9 @@ name = "str_evt_t_funcs"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@GEIB@evt_t?3funcs?$AA@"
 
 ["GOLDDETL.0x006245f8"]
 type = "char[39]"
@@ -108116,25 +108420,31 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "evt_ScriptErrorCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x006611d4"]
 type = "int"
 name = "evt_LastTokenKind"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x006611e4"]
 type = "int"
 name = "evt_BraceDepth"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x006612bc"]
 type = "int"
@@ -112604,17 +112914,21 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int[2048]"
 name = "evt_NormalizeDebugOffsets"
 size = 8192
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x014703b0"]
 type = "int"
 name = "evt_LoadedScriptLen"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x01470868"]
 type = "unsigned int"
@@ -112622,15 +112936,19 @@ name = "evt_GlobalVariableCapacity"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "alias"
+backing = "evt_GlobalVariables"
 
 ["GOLDDETL.0x0147086c"]
 type = "int"
 name = "evt_NativeMathResultBits"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x01470b70"]
 type = "short"
@@ -140365,55 +140683,34 @@ updated_at = "2026-12-21T09:12:32+00:00"
 type = "char[9][16]"
 name = "evt_Keywords"
 size = 144
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-21T09:12:55+00:00"
-
-["GOLDTL.0x014cb845"]
-type = "char[29][5]"
-name = "evt_Delimiters"
-size = 145
-section = ".data"
-kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-21T09:12:55+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x01470320"]
 type = "char[9][16]"
 name = "evt_Keywords"
 size = 144
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-21T09:12:59+00:00"
-
-["GOLDDETL.0x014707c5"]
-type = "char[29][5]"
-name = "evt_Delimiters"
-size = 145
-section = ".data"
-kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-21T09:12:59+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x01460260"]
 type = "char[9][16]"
 name = "evt_Keywords"
 size = 144
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-21T09:13:00+00:00"
-
-["GOLD.0x01460705"]
-type = "char[29][5]"
-name = "evt_Delimiters"
-size = 145
-section = ".data"
-kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-21T09:13:00+00:00"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x005eb000"]
 name = "imp_RegOpenKeyExA"
@@ -144675,7 +144972,9 @@ type = "char[3]"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLDDE.0x005f10f8"]
 name = "nt_BroadcastSocket"
@@ -145663,7 +145962,9 @@ type = "char[5]"
 size = 5
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04DCMN@?$CFs?$CFs?$AA@"
 
 ["GOLDDE.0x005f3234"]
 name = "io_MouseSensitivityLevel"
@@ -146214,7 +146515,7 @@ size = 3
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T23:35:39+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
@@ -146240,8 +146541,9 @@ type = "char[256]"
 size = 256
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:46+00:00"
+file = "src/Develop/Units/script/script.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f8430"]
 name = "evt_ActiveContextId"
@@ -146251,8 +146553,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:46+00:00"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x005f8438"]
 name = "evt_LastGfxScriptId"
@@ -146261,7 +146563,8 @@ size = 4
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x005f84ec"]
 name = "str_rbrace"
@@ -146269,7 +146572,9 @@ type = "char[2]"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01KCD@?$HN?$AA@"
 
 ["GOLDDE.0x005f84f0"]
 name = "str_lbrace"
@@ -146277,7 +146582,9 @@ type = "char[2]"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01PFFB@?$HL?$AA@"
 
 ["GOLDDE.0x005f8510"]
 name = "str_comment_end"
@@ -146285,7 +146592,9 @@ type = "char[3]"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02BOOO@?$CK?1?$AA@"
 
 ["GOLDDE.0x005f8694"]
 name = "str_Missing_operand"
@@ -146293,7 +146602,9 @@ type = "char[17]"
 size = 17
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BB@KNPM@Missing?5operand?$CB?$AA@"
 
 ["GOLDDE.0x005f86a8"]
 name = "str_Dublicate_symbolname"
@@ -146301,7 +146612,9 @@ type = "char[22]"
 size = 22
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BG@CKIF@Dublicate?5symbolname?$CB?$AA@"
 
 ["GOLDDE.0x005f86c0"]
 name = "str_evt_var"
@@ -146309,7 +146622,9 @@ type = "char[8]"
 size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07GAPI@evt?3var?$AA@"
 
 ["GOLDDE.0x005f86c8"]
 name = "str_Expecting_semicolon"
@@ -146317,7 +146632,9 @@ type = "char[14]"
 size = 14
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0O@MGDH@Expecting?5?8?$DL?8?$AA@"
 
 ["GOLDDE.0x005f86d8"]
 name = "str_Missing_rbracket"
@@ -146325,7 +146642,9 @@ type = "char[13]"
 size = 13
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0N@LPPA@Missing?5?8?$FN?8?$CB?$AA@"
 
 ["GOLDDE.0x005f86e8"]
 name = "str_Illegal_array_size"
@@ -146333,7 +146652,9 @@ type = "char[22]"
 size = 22
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BG@ICJK@Illegal?5array?5size?4?4?4?$AA@"
 
 ["GOLDDE.0x005f8788"]
 name = "str_evt_sc_Functions"
@@ -146341,7 +146662,9 @@ type = "char[18]"
 size = 18
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BC@KCOM@evt?3sc?9?$DOFunctions?$AA@"
 
 ["GOLDDE.0x005f879c"]
 name = "str_evt_sc_Vars"
@@ -146349,7 +146672,9 @@ type = "char[13]"
 size = 13
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0N@JHKF@evt?3sc?9?$DOVars?$AA@"
 
 ["GOLDDE.0x005f87ac"]
 name = "str_Syntax_Error_too_many"
@@ -146357,7 +146682,9 @@ type = "char[30]"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@LEMH@Syntax?5Error?3?5too?5many?5?8?$HN?8?4?4?4?$AA@"
 
 ["GOLDDE.0x005f87cc"]
 name = "str_Syntax_Error_Wrong_braces_count"
@@ -146365,7 +146692,9 @@ type = "char[36]"
 size = 36
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CE@BHOE@Syntax?5Error?3?5Wrong?5braces?9count@"
 
 ["GOLDDE.0x005f87f0"]
 name = "str_evt_t_vars"
@@ -146373,7 +146702,9 @@ type = "char[11]"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0L@HIOO@evt_t?3vars?$AA@"
 
 ["GOLDDE.0x005f87fc"]
 name = "str_evt_t_funcs"
@@ -146381,7 +146712,9 @@ type = "char[12]"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0M@GEIB@evt_t?3funcs?$AA@"
 
 ["GOLDDE.0x005f8808"]
 name = "str_Run_script_s"
@@ -146389,7 +146722,9 @@ type = "char[15]"
 size = 15
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0P@JEEN@Run?5script?3?5?$CFs?$AA@"
 
 ["GOLDDE.0x005f8818"]
 name = "str_evt_RunScript_No_entrypoint_main_found_in_script"
@@ -146397,7 +146732,9 @@ type = "char[53]"
 size = 53
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0DF@HLPK@evt_RunScript?3No?5entrypoint?$CImain@"
 
 ["GOLDDE.0x005f8850"]
 name = "str_main"
@@ -146405,7 +146742,9 @@ type = "char[5]"
 size = 5
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_04HBMH@main?$AA@"
 
 ["GOLDDE.0x005f8954"]
 name = "str_hash_include"
@@ -146413,7 +146752,9 @@ type = "char[9]"
 size = 9
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08HOOI@?$CDinclude?$AA@"
 
 ["GOLDDE.0x005f89a4"]
 name = "str_line_comment"
@@ -146421,7 +146762,9 @@ type = "char[3]"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02FCOO@?1?1?$AA@"
 
 ["GOLDDE.0x005f89d8"]
 name = "str_minus"
@@ -146429,7 +146772,9 @@ type = "char[2]"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01GJD@?9?$AA@"
 
 ["GOLDDE.0x005f8ad0"]
 name = "main_IniLanguage"
@@ -155253,105 +155598,126 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "evt_ScriptSlots"
 type = "char *"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332b8"]
 name = "evt_CurrentScript"
 type = "char *"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332bc"]
 name = "evt_CommandEntryTable"
 type = "void *"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332c0"]
 name = "evt_CommandLineArgs"
 type = "int *"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332c4"]
 name = "evt_ConsoleBuffer"
 type = "void *"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332d0"]
 name = "evt_ScriptErrorCount"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332d4"]
 name = "evt_LastTokenKind"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332d8"]
 name = "evt_MemberScopeScript"
 type = "char *"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332dc"]
 name = "evt_WaitingScriptTask"
 type = "char *"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332e0"]
 name = "evt_ReturnValue"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332e4"]
 name = "evt_BraceDepth"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332e8"]
 name = "evt_GfxScriptStackDepth"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x006332f0"]
 name = "msx_WaveDrivers"
@@ -162581,45 +162947,43 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "evt_GfxScriptStack"
 type = "char *[0x20]"
 size = 128
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x01460260"]
 name = "evt_Keywords"
 type = "char[9][16]"
 size = 144
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x014602f0"]
 name = "evt_LoadedScriptLen"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
-
-["GOLDDE.0x01460705"]
-name = "evt_Delimiters"
-type = "char[29][5]"
-size = 145
-section = ".data"
-kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x014607a0"]
 name = "evt_GlobalVariables"
-type = "void *"
-size = 4
-section = ".data"
+type = "struct EVT_VARIABLE_TABLE"
+size = 12
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x014607a4"]
 name = "evt_GlobalVariableCount"
@@ -162628,7 +162992,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "alias"
+backing = "evt_GlobalVariables"
 
 ["GOLDDE.0x014607a8"]
 name = "evt_GlobalVariableCapacity"
@@ -162636,24 +163002,30 @@ type = "unsigned int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "alias"
+backing = "evt_GlobalVariables"
 
 ["GOLDDE.0x014607ac"]
 name = "evt_NativeMathResultBits"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x014607b0"]
 name = "evt_ScriptErrorLog"
 type = "void *"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x014607c0"]
 name = "sb_NullSampleBank"
@@ -165483,6 +165855,12 @@ updated_at = "2026-12-24T21:54:03+00:00"
 ["GOLD.0x005f88c8"]
 name = "g_5f88c8"
 type = "char[]"
+storage_kind = "literal"
+link_symbol = "??_C@_02PDP@?$CG?$CG?$AA@"
+size = 3
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
 
 ["GOLD.0x005f9448"]
 name = "d3d_BlendDisablesZWrite"
@@ -171234,14 +171612,23 @@ type = "char[]"
 
 ["GOLD.0x01460300"]
 name = "evt_StringResult"
-type = "char[]"
+type = "char[256]"
+storage_kind = "object"
+size = 256
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
 
 ["GOLD.0x01460400"]
 name = "evt_StringArguments"
-type = "char[]"
+type = "char[8][96]"
 size = 768
 updated_by = "data"
-updated_at = "2026-12-24T11:14:38+00:00"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLD.0x01460a24"]
 name = "sb_DummyVoice_sample"
@@ -172112,6 +172499,11 @@ size = 4
 name = "evt_GfxScriptStackDepth"
 type = "int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:48+00:00"
 
 ["GOLDTL.0x006b7fb8"]
 name = "g_6b7fb8"
@@ -176433,6 +176825,11 @@ size = 4
 name = "evt_GfxScriptStack"
 type = "char *[32]"
 size = 128
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:48+00:00"
 
 ["GOLDTL.0x014cb3b0"]
 name = "evt_KeywordWhile"
@@ -176484,15 +176881,23 @@ type = "char[]"
 
 ["GOLDTL.0x014cb440"]
 name = "evt_StringResult"
-type = "char[]"
+type = "char[256]"
+storage_kind = "object"
+size = 256
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:48+00:00"
 
 ["GOLDTL.0x014cb540"]
 name = "evt_StringArguments"
-type = "char[]"
+type = "char[8][96]"
 size = 768
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:26+00:00"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDTL.0x014cbbe4"]
 name = "sb_DummyVoice_sample"
@@ -176871,6 +177276,12 @@ updated_at = "2026-12-24T21:54:16+00:00"
 ["GOLDDE.0x005f88c8"]
 name = "g_5f88c8"
 type = "char[]"
+storage_kind = "literal"
+link_symbol = "??_C@_02PDP@?$CG?$CG?$AA@"
+size = 3
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:46+00:00"
 
 ["GOLDDE.0x005f9448"]
 name = "d3d_BlendDisablesZWrite"
@@ -182596,14 +183007,23 @@ type = "char[]"
 
 ["GOLDDE.0x01460300"]
 name = "evt_StringResult"
-type = "char[]"
+type = "char[256]"
+storage_kind = "object"
+size = 256
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:46+00:00"
 
 ["GOLDDE.0x01460400"]
 name = "evt_StringArguments"
-type = "char[]"
+type = "char[8][96]"
 size = 768
 updated_by = "data"
-updated_at = "2026-12-24T11:14:40+00:00"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDE.0x01460a24"]
 name = "sb_DummyVoice_sample"
@@ -183460,11 +183880,21 @@ size = 4
 name = "evt_WaitingScriptTask"
 type = "char *"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:50+00:00"
 
 ["GOLDDETL.0x006611e8"]
 name = "evt_GfxScriptStackDepth"
 type = "int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:50+00:00"
 
 ["GOLDDETL.0x00661270"]
 name = "msx_StreamHandles"
@@ -187959,6 +188389,11 @@ size = 4
 name = "evt_GfxScriptStack"
 type = "char *[32]"
 size = 128
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:50+00:00"
 
 ["GOLDDETL.0x01470330"]
 name = "evt_KeywordWhile"
@@ -188010,15 +188445,23 @@ type = "char[]"
 
 ["GOLDDETL.0x014703c0"]
 name = "evt_StringResult"
-type = "char[]"
+type = "char[256]"
+storage_kind = "object"
+size = 256
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:50+00:00"
 
 ["GOLDDETL.0x014704c0"]
 name = "evt_StringArguments"
-type = "char[]"
+type = "char[8][96]"
 size = 768
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:25+00:00"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
 
 ["GOLDDETL.0x01470ae4"]
 name = "sb_DummyVoice_sample"
@@ -188705,8 +189148,9 @@ name = "evt_NextScriptId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:43+00:00"
+file = "src/Develop/Units/script/script.c"
+storage_kind = "object"
 
 ["GOLD.0x005f942c"]
 type = "unsigned int"
@@ -189659,8 +190103,9 @@ name = "evt_NextScriptId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:36:46+00:00"
+file = "src/Develop/Units/script/script.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f942c"]
 type = "unsigned int"
@@ -191366,3 +191811,140 @@ file = "src/Develop/Units/d3/d3_d3d.c"
 updated_by = "data"
 updated_at = "2026-12-24T23:37:20+00:00"
 type = "unsigned int"
+["GOLD.0x01460700"]
+kind = "GLOBAL"
+name = "evt_Delimiters"
+type = "char[30][5]"
+size = 150
+section = ".bss"
+moved_from = "0x1460705"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
+
+["GOLDDE.0x01460700"]
+kind = "GLOBAL"
+name = "evt_Delimiters"
+type = "char[30][5]"
+size = 150
+section = ".bss"
+moved_from = "0x1460705"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:46+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
+
+["GOLDTL.0x014cb840"]
+kind = "GLOBAL"
+name = "evt_Delimiters"
+type = "char[30][5]"
+size = 150
+section = ".bss"
+moved_from = "0x14cb845"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
+
+["GOLDDETL.0x014707c0"]
+kind = "GLOBAL"
+name = "evt_Delimiters"
+type = "char[30][5]"
+size = 150
+section = ".bss"
+moved_from = "0x14707c5"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:50+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/script/script.c"
+
+["GOLD.0x006332c8"]
+storage_kind = "object"
+name = "evt_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+
+["GOLD.0x006332cc"]
+storage_kind = "object"
+name = "evt_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+
+["GOLD.0x0145e260"]
+storage_kind = "object"
+name = "evt_NormalizeDebugOffsets"
+size = 8192
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:43+00:00"
+
+["GOLDDE.0x006332c8"]
+storage_kind = "object"
+name = "evt_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:46+00:00"
+
+["GOLDDE.0x006332cc"]
+storage_kind = "object"
+name = "evt_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:46+00:00"
+
+["GOLDDE.0x0145e260"]
+storage_kind = "object"
+name = "evt_NormalizeDebugOffsets"
+size = 8192
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:46+00:00"
+
+["GOLDTL.0x006b7ea8"]
+storage_kind = "object"
+name = "evt_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:48+00:00"
+
+["GOLDTL.0x006b7eac"]
+storage_kind = "object"
+name = "evt_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:48+00:00"
+
+["GOLDDETL.0x006611c8"]
+storage_kind = "object"
+name = "evt_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:50+00:00"
+
+["GOLDDETL.0x006611cc"]
+storage_kind = "object"
+name = "evt_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/script/script.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:50+00:00"
