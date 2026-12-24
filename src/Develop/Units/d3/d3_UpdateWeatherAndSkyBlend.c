@@ -126,7 +126,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 			}
 			name = (char*) (ADDR_6A2818 + i * 0x4c);
 		}
-		d3_SetSkyLayerTexture(d3_WeatherSkyLayer, (int) name);
+		d3_SetSkyLayerTexture(d3_WeatherSkyLayer, name);
 		*(int*) d3_WeatherSkyLayer = *(int*) (name + 0x40);
 		((int*) d3_WeatherSkyLayer)[6] = *(int*) (name + 0x44);
 		((int*) d3_WeatherSkyLayer)[5] = *(int*) (name + 0x48);
@@ -154,7 +154,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 			}
 			name = (char*) (ADDR_6A2818 + i * 0x4c);
 		}
-		d3_SetSkyLayerTexture(d3_SkyLayers, (int) name);
+		d3_SetSkyLayerTexture(d3_SkyLayers, name);
 		*(int*) d3_SkyLayers = *(int*) (name + 0x40);
 		((int*) d3_SkyLayers)[6] = *(int*) (name + 0x44);
 		((int*) d3_SkyLayers)[5] = *(int*) (name + 0x48);
