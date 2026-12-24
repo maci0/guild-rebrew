@@ -106,7 +106,7 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_ReloadTextureSurfaces.c)
   # Keep the shared scene reader before the shadow map builder in Gold.
   rebrew_gold_source_before(src/Develop/Units/d3/d3e_ReadSceneEvents.c
-    src/Develop/Units/d3/d3sm_Build.c)
+    src/Develop/Units/d3/d3sm_Rebuild.c)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
   # Unassigned; keep it at the former slot before d3_GetSceneById.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowCenteredText.c
@@ -328,13 +328,13 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_DetachEntitySceneSubtree.c
     src/Develop/Units/d3/d3_ReleaseAnim.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadCityScene.c
-    src/Develop/Units/d3/d3_LoadTexture.c)
+    src/Develop/Units/d3/d3_LoadOrReuseTexture.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSceneRain.c
     src/Develop/Units/d3/d3_CreateSceneCameras.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CollectFackelObjects.c
     src/Develop/DieGildeAddOn/game/he_CollectTransporterDummies.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BindAnimTrackNodes.c
-    src/Develop/Units/d3/d3_BlendLightSet.c)
+    src/Develop/Units/d3/d3_BlendSceneLightingPreset.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c
     src/Develop/Units/d2.v1/d2_SetFormTextures.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_OpenLagerTradeMode2.c
@@ -482,7 +482,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_AddMenuOptionButton.c
     src/Develop/Units/d2.v1/d2_AddDisplayCounter.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_SetViewport.c
-    src/Develop/Units/d3/d3_VisitBuildingScene651c0.c)
+    src/Develop/Units/d3/d3_CreateEntityFlagPennant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ReplaceObjectModel.c
     src/Develop/Units/d3/d3_RestoreItemStates.c)
   rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_DestroySnowEffect.c
@@ -559,6 +559,32 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_CloseBookPagerDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateRightAlignedText.c
     src/Develop/Units/d3/d3_GetSceneEntry.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3sm_Rebuild.c
+    src/Develop/Units/d3/d3sm_CreateMap.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_QuantizeImagePixels.c
+    src/Develop/Units/d3/d3_InitGateNodeFlags.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadOrReuseTexture.c
+    src/Develop/Units/d3/d3_LoadTextureSurface.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateParticleEmitter.c
+    src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_BlendSceneLightingPreset.c
+    src/Develop/Units/d3/d3_BlendObjectMorphVertices.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateSurface.c
+    src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateWindow.c
+    src/Develop/Units/d2.v1/d2_StartScreenFade.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateEntityFlagPennant.c
+    src/Develop/DieGildeAddOn/game/he_GetPoemValue51.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3e_ReadSceneEvents.c
+    src/Develop/Units/d3/d3sm_Rebuild.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadSceneAndTerrain.c
+    src/Develop/Units/d3/d3_LoadScene.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_BindAnimTrackNodes.c
+    src/Develop/Units/d3/d3_BlendSceneLightingPreset.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetViewport.c
+    src/Develop/Units/d3/d3_CreateEntityFlagPennant.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_DeinitUniverse.c
+    src/Develop/Units/d3/d3_SetViewport.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

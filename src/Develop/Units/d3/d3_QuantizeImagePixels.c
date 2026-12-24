@@ -9,6 +9,8 @@ extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 
 /* ADDRESS: GOLDTL 0x0041c470 */
 /* ADDRESS: GOLDDETL 0x0041a110 */
+/* ADDRESS: GOLD 0x00420e70 */
+/* ADDRESS: GOLDDE 0x00420e70 */
 unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int width, int height, int dither)
 {
 	volatile int _t_29;

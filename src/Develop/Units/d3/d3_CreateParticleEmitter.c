@@ -17,8 +17,17 @@ enum {
 	D3_EMITTER_MODE_STEPPED = 2
 };
 
+/* Offset of the emitter settings in a particle system */
+#ifdef REBREW_GOLD
+#define EMITTER_SETTINGS 0x2c
+#else
+#define EMITTER_SETTINGS 0x34
+#endif
+
 /* ADDRESS: GOLDTL 0x00454460 */
 /* ADDRESS: GOLDDETL 0x00449d10 */
+/* ADDRESS: GOLD 0x00457b20 */
+/* ADDRESS: GOLDDE 0x00457b30 */
 int d3_CreateParticleEmitter(
 	int particleParameter,
 	int effectPosition,
@@ -67,7 +76,7 @@ int d3_CreateParticleEmitter(
 	if (s != 0) {
 		d3_SetEffectPosition(s, effectPosition);
 		particleSetting = 0xa4;
-		textureFlags = (int*) ((char*) s + 0x34);
+		textureFlags = (int*) ((char*) s + EMITTER_SETTINGS);
 #ifdef NOASM
 		{
 			char* copy_dst_ = (char*) (textureFlags);
@@ -106,10 +115,10 @@ copy_tail:
 		}
 		/* clang-format on */
 #endif
-		d3_SetEffectDirection(s, (char*) s + 0x74, 0);
-		if (s->f_d5 & 1) {
+		d3_SetEffectDirection(s, (char*) s + EMITTER_SETTINGS + 0x40, 0);
+		if (((char*) s)[EMITTER_SETTINGS + 0xa1] & 1) {
 			s->f_20 = 0;
-			s->f_d5 |= 2;
+			((char*) s)[EMITTER_SETTINGS + 0xa1] |= 2;
 		}
 	}
 	return (int) s;

@@ -175,7 +175,7 @@ aemter.c.obj : error LNK2001: unresolved external symbol _g_office_slots
 amt_TriggerOfficeActionByType.c.obj : error LNK2001: unresolved external symbol _amt_OfficeSlots
 aemter.c.obj : error LNK2001: unresolved external symbol _gm_CurrentHour
 d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeHour
-d3_VisitBuildingScene651c0.c.obj : error LNK2001: unresolved external symbol _gm_SlotTableKindView
+d3_CreateEntityFlagPennant.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 d2_ShowProductionDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeTailWord
 d2_ShowProductionDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeSliceDword
 hp_UpdateProdSetting.c.obj : error LNK2001: unresolved external symbol _gm_RecipeTable
@@ -1489,9 +1489,9 @@ d2_CreateField.c.obj : error LNK2001: unresolved external symbol _d2_UiFields
 d2_CreateGebaeudeListPanel.c.obj : error LNK2001: unresolved external symbol _d2_PlayerStatsBuildingCount
 d2_ResolveResourceData.c.obj : error LNK2001: unresolved external symbol _d2_ResourceOffset
 d2_CreateGuiElement.c.obj : error LNK2001: unresolved external symbol _d2_ResourceCount
-d2_CreateGuiWindow.c.obj : error LNK2001: unresolved external symbol _d2_WinIconsResourceId
-d2_CreateGuiWindow.c.obj : error LNK2001: unresolved external symbol _d2_WinBorderResourceId
-d2_CreateGuiWindow.c.obj : error LNK2001: unresolved external symbol _d2_OpenWindowCount
+d2_CreateWindow.c.obj : error LNK2001: unresolved external symbol _d2_WinIconsResourceId
+d2_CreateWindow.c.obj : error LNK2001: unresolved external symbol _d2_WinBorderResourceId
+d2_CreateWindow.c.obj : error LNK2001: unresolved external symbol _d2_OpenWindowCount
 d2_CreateInfoPanelChild.c.obj : error LNK2001: unresolved external symbol _g_6f2f60
 d2_CreateInfoPanelChild.c.obj : error LNK2001: unresolved external symbol _g_6f3874
 d2_CreateInfoPanelChild.c.obj : error LNK2001: unresolved external symbol _g_6f3844
@@ -1937,8 +1937,8 @@ d2_hud_rect_slots.c.obj : error LNK2001: unresolved external symbol _d2_HudRectS
 d2_hud_rect_slots.c.obj : error LNK2001: unresolved external symbol _d2_HudRectSlotCount
 d2_profession_lobby_dialogs.c.obj : error LNK2001: unresolved external symbol _d2_LobbyChatPrevLineCount
 d2_profession_lobby_dialogs.c.obj : error LNK2001: unresolved external symbol _d2_LobbyChatLineCount
-gfx_CreateSurface.c.obj : error LNK2001: unresolved external symbol _g_631204
-gfx_CreateSurface.c.obj : error LNK2001: unresolved external symbol _DialogArgument1
+d2_CreateSurface.c.obj : error LNK2001: unresolved external symbol _g_631204
+d2_CreateSurface.c.obj : error LNK2001: unresolved external symbol _DialogArgument1
 shp_EncodeSpriteBlock.c.obj : error LNK2001: unresolved external symbol _g_100f1a0
 shp_InitRenderState.c.obj : error LNK2001: unresolved external symbol _g_f8a640
 shp_InitRenderState.c.obj : error LNK2001: unresolved external symbol _g_f8a11c
@@ -1975,7 +1975,7 @@ d3_ReleaseUnusedAnimations.c.obj : error LNK2001: unresolved external symbol _d3
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ModelListSentinel
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ModelListHead
 d3_UpdateAndRenderEffect.c.obj : error LNK2001: unresolved external symbol _g_fc2dc8
-d3sm_Build.c.obj : error LNK2001: unresolved external symbol _g_fc2dcc
+d3sm_Rebuild.c.obj : error LNK2001: unresolved external symbol _g_fc2dcc
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectHeadSentinel
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_PolyList2
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinel
@@ -2003,8 +2003,8 @@ d3_AdjustCameraHeight.c.obj : error LNK2001: unresolved external symbol _d3_Came
 d3_SetCameraHeightFraction.c.obj : error LNK2001: unresolved external symbol _d3_CameraHeightFraction
 d3_view_frustum.c.obj : error LNK2001: unresolved external symbol _d3_FrustumPlaneSets
 d3_AllocOctreeNodes.c.obj : error LNK2001: unresolved external symbol _d3_OctreePaletteCount
-d3_MapImageToOctreePalette.c.obj : error LNK2001: unresolved external symbol _d3_OctreeLevels
-d3_LoadTexture.c.obj : error LNK2001: unresolved external symbol _d3_TextureCount
+d3_QuantizeImagePixels.c.obj : error LNK2001: unresolved external symbol _d3_OctreeLevels
+d3_LoadOrReuseTexture.c.obj : error LNK2001: unresolved external symbol _d3_TextureCount
 d3_AnimateObjectToTransform.c.obj : error LNK2001: unresolved external symbol _g_14ce890
 d3_AppendVfsAssetPath.c.obj : error LNK2001: unresolved external symbol _d3_ResolvedAssetPath
 d3_ApplyLightingVectorsToObject.c.obj : error LNK2001: unresolved external symbol _d3_NightLightVectors
@@ -2024,10 +2024,10 @@ d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_Viewp
 d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_ViewportTop
 d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRight
 d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_ViewportLeft
-d3_BlendLightSet.c.obj : error LNK2001: unresolved external symbol _g_5fbcfc
+d3_BlendSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _g_5fbcfc
 d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _g_633b1c
-d3_BlendLightSet.c.obj : error LNK2001: unresolved external symbol _g_5fcc74
-d3_BlendLightSet.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPalette
+d3_BlendSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _g_5fcc74
+d3_BlendSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPalette
 d3_BlendObjectMorphVertices.c.obj : error LNK2001: unresolved external symbol _d3_FrameMaxDepth
 d3_RenderSceneObject.c.obj : error LNK2001: unresolved external symbol _d3_FrameMinDepth
 d3_BlitFloorTileCells.c.obj : error LNK2001: unresolved external symbol _g_631220
