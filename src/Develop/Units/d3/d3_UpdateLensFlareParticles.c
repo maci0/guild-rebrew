@@ -60,7 +60,7 @@ unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* emitter, unsigned 
 				particle->position_y = (((float) ((((float) rand()) * 3.051851e-5f) * 3.0)) - 1.5f);
 				particle->position_z = (((float) ((((float) rand()) * 3.051851e-5f) * 4.0)) - 2.0f);
 				particle->velocity_x = (((float) ((((float) rand()) * 3.051851e-5f) * 10.0)) - 5.0f);
-				particle->velocity_y = (((4.0f * ((float) rand())) * 3.051851e-5f) + 0.5f);
+				particle->velocity_y = (((((float) rand()) * 3.051851e-5f) * 4.0f) + 0.5f);
 				particle->velocity_z = ((float) ((((float) rand()) * 3.051851e-5f) * dbl_9_6)) - 4.8f;
 				particle->alpha_level = ((rand() & 0x7f) + 0x7f);
 				particle->point_size = ((((float) rand()) * 3.051851e-5f) + 1.0f);
