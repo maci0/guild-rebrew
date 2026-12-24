@@ -139,7 +139,7 @@
     {
       "id": "msg-used",
       "label": "Green message box: already used",
-      "doc": "Texts g_14b59e8 and g_14b59ec."
+      "doc": "Texts txt_TextEntries[0x41b2] and txt_TextEntries[0x41b3]."
     },
     {
       "id": "rejected",

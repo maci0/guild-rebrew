@@ -111,7 +111,7 @@
     {
       "id": "scanning",
       "label": "Scanning the network",
-      "doc": "A message box (text g_14ac5e4) is shown while nt_ListenForServerAnnouncements listens on port 0x3039 for up to 3000 ms and collects at most 8 announcements."
+      "doc": "A message box (text txt_TextEntries[0x1cb1]) is shown while nt_ListenForServerAnnouncements listens on port 0x3039 for up to 3000 ms and collects at most 8 announcements."
     },
     {
       "id": "host-prompt",

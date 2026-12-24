@@ -90,7 +90,7 @@
       "id": "confirmed",
       "label": "Amount returned",
       "kind": "final",
-      "doc": "Message box g_14b5828 (style 4) is shown before the form is destroyed."
+      "doc": "Message box txt_TextEntries[0x4142] (style 4) is shown before the form is destroyed."
     },
     {
       "id": "cancelled",

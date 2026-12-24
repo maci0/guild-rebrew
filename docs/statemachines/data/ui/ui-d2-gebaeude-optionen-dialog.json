@@ -503,7 +503,7 @@
         "gm_CanBuildBuildingType",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player may not own this type of building; message g_14ab294.",
+      "doc": "The player may not own this type of building; message txt_TextEntries[0x17dd].",
       "src": "0x005c4759"
     },
     {

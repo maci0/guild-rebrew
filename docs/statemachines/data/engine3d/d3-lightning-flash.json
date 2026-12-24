@@ -5,7 +5,7 @@
   "parent": "d3-daylight-phase",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.",
+  "summary": "During hours marked as stormy in the hourly table gm_HourlyWeatherSlots.samples.weather_variant_by_hour, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.",
   "sources": [
     {
       "function": "d3_UpdateLightningAndThunder",
@@ -37,7 +37,7 @@
       "init": 0,
       "min": 0,
       "max": 3,
-      "doc": "Entry of g_7e4408 for the current hour: 0 no storm, 3 the heaviest level seen in the code."
+      "doc": "Entry of gm_HourlyWeatherSlots.samples.weather_variant_by_hour for the current hour: 0 no storm, 3 the heaviest level seen in the code."
     },
     {
       "name": "roll300",
@@ -69,7 +69,7 @@
       "init": 8,
       "min": 0,
       "max": 15,
-      "doc": "Flash length g_7e446c in ticks."
+      "doc": "Flash length gm_HourlyWeatherSlots.samples.lightning_times[1] in ticks."
     },
     {
       "name": "thunder",
