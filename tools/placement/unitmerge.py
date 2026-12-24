@@ -3,11 +3,13 @@
 
     uv run --frozen python tools/placement/unitmerge.py plan  UNIT
     uv run --frozen python tools/placement/unitmerge.py merge UNIT [--out FILE]
+    uv run --frozen python tools/placement/unitmerge.py apply UNIT --from FILE
 
 UNIT is a path of docs/placement/units.tsv (columns unit, client, first, last, evidence).
 `plan` lists the files, the common native order and what contradicts it. `merge` writes one
 file: includes, macros, types and declarations once, then the functions in native order. Every
-conflict it had to work around is listed; the owning header has to settle it.
+conflict it had to work around is listed; the owning header has to settle it. `apply` takes the
+finished FILE as the unit: it removes the old files and moves the rows, link order entries and paths.
 """
 
 import argparse
@@ -77,6 +79,14 @@ def load_ranges(unit: str, path: str) -> dict[str, tuple[int, int]]:
     if not ranges:
         sys.exit(f"{unit}: no line in {path}")
     return ranges
+
+
+def load_evidence(unit: str, path: str) -> str:
+    """The evidence of GOLDTL, or of the first client."""
+    with open(path, encoding="utf-8", newline="") as handle:
+        table = csv.DictReader(handle, delimiter="\t")
+        found = {row["client"]: row["evidence"] for row in table if row["unit"] == unit}
+    return found.get("GOLDTL") or next(iter(found.values()))
 
 
 def select(
@@ -928,10 +938,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("command", choices=("plan", "merge"))
+    parser.add_argument("command", choices=("plan", "merge", "apply"))
     parser.add_argument("unit")
     parser.add_argument("--units", default=UNITS)
     parser.add_argument("--out", help="write here instead of src/Develop/UNIT")
+    parser.add_argument("--from", dest="source", help="apply: the finished unit file")
     parser.add_argument(
         "--unused", action="store_true", help="compile functions only GOLDTL kept in every client"
     )
@@ -945,6 +956,22 @@ def main() -> int:
         for function in functions:
             places = " ".join(f"{t}:{a:x}" for t, a in sorted(function.addresses.items()))
             print(f"{function.name}\t{function.path}\t{places}")
+    elif options.command == "apply":
+        import unitapply
+
+        with open(
+            options.source or sys.exit("apply needs --from FILE"), encoding="utf-8"
+        ) as handle:
+            text = handle.read()
+        paths = {f.path for f in functions}
+        names = {(f.path, f.name) for f in functions}
+        left = {key for key in ROWS_ALL if key[0] in paths and key not in names}
+        moved = [(f.name, f.path, f.addresses) for f in functions]
+        for note in unitapply.apply(
+            options.unit, text, moved, left, load_evidence(options.unit, options.units)
+        ):
+            print(note)
+        return 0
     else:
         text = Merger(options.unit, functions, Options(domain, options.unused), report).run()
         target = options.out or "src/Develop/" + options.unit
