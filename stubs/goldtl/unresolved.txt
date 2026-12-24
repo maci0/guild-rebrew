@@ -10940,7 +10940,6 @@ gm_MaintainNpcPopulation.c.obj : error LNK2001: unresolved external symbol _g_85
 main_RundenBeginn.c.obj : error LNK2001: unresolved external symbol _g_85a0a2
 gm_AdvanceTitle.c.obj : error LNK2001: unresolved external symbol _gm_TitleWealthThresholds
 lobbycommands.c.obj : error LNK2001: unresolved external symbol _srv_MaxPlayers
-gm_CheckPrivilege.c.obj : error LNK2001: unresolved external symbol _gm_PrivilegeHandlers
 d2_DrawHistoryGraph.c.obj : error LNK2001: unresolved external symbol _gm_CityPopulation
 d2_RunStadtStatistikDialog.c.obj : error LNK2001: unresolved external symbol _gm_CityPopulation
 gm_GetCityStatsSummary.c.obj : error LNK2001: unresolved external symbol _gm_CityPopulation
