@@ -9162,9 +9162,6 @@ sv_UpdateObjectSelection.c.obj : error LNK2001: unresolved external symbol _sv_E
 main_LoadMessageFilterMask.c.obj : error LNK2001: unresolved external symbol _main_MessageFilterIniPath
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _d3_AnimCacheBudget
 d3_ReleaseAnim.c.obj : error LNK2001: unresolved external symbol _d3_AnimCacheBudget
-main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _d3e_EventHandlerResolver
-d3e_ReadSceneEvents.c.obj : error LNK2001: unresolved external symbol _d3e_EventHandlerResolver
-d3_scene_helpers.c.obj : error LNK2001: unresolved external symbol _d3e_EventHandlerResolver
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _main_WindowActivated
 main_ShutdownSubsystems.c.obj : error LNK2001: unresolved external symbol _main_WindowActivated
 main_WindowProc.c.obj : error LNK2001: unresolved external symbol _main_WindowActivated

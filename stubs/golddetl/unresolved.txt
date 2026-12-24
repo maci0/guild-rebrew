@@ -980,7 +980,6 @@ main_InitComMovieState.c.obj : error LNK2001: unresolved external symbol _main_N
 main_InitFrameProfile.c.obj : error LNK2001: unresolved external symbol _sv_EntityGreyTintFlags
 main_LoadMessageFilterMask.c.obj : error LNK2001: unresolved external symbol _main_MessageFilterIniPath
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _d3_AnimCacheBudget
-main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _d3e_EventHandlerResolver
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _main_WindowActivated
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _ahm_ReloadProtoFlag
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _ahm_ReloadProtoParam

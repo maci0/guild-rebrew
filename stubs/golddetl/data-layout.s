@@ -149,7 +149,6 @@ VAR _d3_CachedProjAspect, 0x624f0c
 VAR _d3_DefaultRenderStateFlags, 0x624f54
 VAR _g_67a37c, 0x624f5c
 VAR _g_67a380, 0x624f60
-VAR _d3e_EventHandlerResolver, 0x625170
 VAR _d3_ActiveFogPaletteIndex, 0x625540
 VAR _d3_FogDistanceScale, 0x625544
 VAR _d3_ModelDetailMode, 0x625700

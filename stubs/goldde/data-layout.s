@@ -149,7 +149,6 @@ VAR _evt_NextScriptId, 0x5f8434
 VAR _main_IniLanguage, 0x5f8ad0
 VAR _d3_AnimCacheBudget, 0x5f927c
 VAR _d3_DefaultRenderStateFlags, 0x5fb5b4
-VAR _d3e_EventHandlerResolver, 0x5fb920
 VAR _d3_BlitWeightedFloorRowsProc, 0x5fb970
 VAR _g_5fbcfc, 0x5fbcfc
 VAR _d3_ActiveFogPaletteIndex, 0x5fbd00
