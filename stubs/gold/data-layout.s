@@ -163,10 +163,7 @@ VAR _evt_ScriptPath, 0x5f8330
 VAR _evt_ActiveContextId, 0x5f8430
 VAR _evt_NextScriptId, 0x5f8434
 VAR _main_IniLanguage, 0x5f8ad0
-VAR _vfs_GzipMagic1f, 0x5f9004
-VAR _vfs_GzipMagic8b, 0x5f9008
 VAR _d3_AnimCacheBudget, 0x5f927c
-VAR _g_5fb5b0, 0x5fb5b0
 VAR _d3_DefaultRenderStateFlags, 0x5fb5b4
 VAR _d3e_EventHandlerResolver, 0x5fb920
 VAR _d3_BlitWeightedFloorRowsProc, 0x5fb970
@@ -262,7 +259,6 @@ VAR _d3snd_WindSoundVol, 0x602b8c
 VAR _g_681820, 0x602bb8
 VAR _msx_MusicFrequency, 0x602d48
 VAR _msx_PauseStartTime, 0x60b0b8
-VAR _cm_GameSpeedSetting, 0x60bd64
 VAR _cm_LastEntityId, 0x60bd68
 VAR _cm_LastBuildingId, 0x60bd6c
 VAR _g_60bd6c, 0x60bd6c
@@ -314,8 +310,6 @@ VAR _g_622eec, 0x622eec
 VAR _g_622f00, 0x622f00
 VAR _g_62359c, 0x62359c
 VAR _main_LanguageId, 0x623654
-VAR _g_623658, 0x623658
-VAR _ls_SaveVersion, 0x623658
 VAR _main_FrameRate, 0x623794
 VAR _main_FrameCounter, 0x623798
 VAR _d2_StatusBannerStartTick, 0x6237cc
@@ -448,7 +442,6 @@ VAR _d2_BuildMenuSelectedCategory, 0x62af98
 VAR _g_62c170, 0x62c170
 VAR _d2_CityScrollMapDragEnabled, 0x62c26c
 VAR _flt_5_33, 0x62c270
-VAR _d2_InfoPanelChildWindowId, 0x62c418
 VAR _d2_SelectionDialogTabs, 0x62d148
 VAR _main_ScreenWidth, 0x62d7d0
 VAR _main_ScreenHeight, 0x62d7d4
@@ -778,7 +771,6 @@ VAR _d2_LastTextMinY, 0x6ed974
 VAR _g_6ed974, 0x6ed974
 VAR _d2_SuppressTextOutput, 0x6ed978
 VAR _d2_PlotRadius, 0x6ed97c
-VAR _d2_PlotStyle, 0x6ed97c
 VAR _d2_CurrentWindow, 0x6ed980
 VAR _g_6ed980, 0x6ed980
 VAR _d2_LoadFormDirectFlag, 0x6ed984
@@ -1665,7 +1657,6 @@ VAR _g_91b690, 0x91b690
 VAR _g_91b694, 0x91b694
 VAR _g_91b6d0, 0x91b6d0
 VAR _g_99f7f0, 0x91b6d0
-VAR _g_9a3825, 0x91f725
 VAR _d2_ActiveCannonUiState, 0x925100
 VAR _g_9a9208, 0x925108
 VAR _g_9a920c, 0x92510c
@@ -1725,7 +1716,6 @@ VAR _lb_LobbySessionParam, 0x9367d4
 VAR _cm_LastSyncCount, 0xa687e0
 VAR _cm_NextLocalTickDeadline, 0xa687e4
 VAR _cm_LastRequCount, 0xa68d1c
-VAR _g_a68d2c, 0xa68d2c
 VAR _ai_SysMessageRoundFlag, 0xf31144
 VAR _d3snd_RainLastUpdateTime, 0xf81240
 VAR _d3snd_RainLastUpdateHour, 0xf81244
@@ -2064,7 +2054,6 @@ VAR _d3_FloorRedTable, 0xfbb460
 VAR _g_fbb870, 0xfbb870
 VAR _d3_FloorOutputPitch, 0xfbb874
 VAR _d3_FloorBlendWeights16, 0xfbb900
-VAR _g_fbb900, 0xfbb900
 VAR _d3_FloorSourcePitch, 0xfbbd10
 VAR _d3_FloorBlendWeights32, 0xfbbd40
 VAR _g_fbbd40, 0xfbbd40
@@ -2202,7 +2191,6 @@ VAR _d3d_CapsMaxTextureHeight, 0xfe799c
 VAR _g_fe79a0, 0xfe79a0
 VAR _d3d_UsedTexFormat, 0xfe79c0
 VAR _g_fe79c4, 0xfe79c4
-VAR _d3d_KeyedTextureFormat, 0xfe79ec
 VAR _g_fe79fc, 0xfe79fc
 VAR _g_fe7a00, 0xfe7a00
 VAR _g_fe7a04, 0xfe7a04
@@ -2223,13 +2211,6 @@ VAR _txt_TextBanks, 0x1431fc0
 VAR _txt_TextBankBuffers, 0x1432028
 VAR _txt_LabelDepths, 0x14359c0
 VAR _g_14a5310, 0x143a1b0
-VAR _g_14400d8, 0x14400d8
-VAR _g_14ad0d4, 0x1441f74
-VAR _g_14b5280, 0x144a120
-VAR _g_14b546c, 0x144a30c
-VAR _g_14b5470, 0x144a310
-VAR _g_14b5674, 0x144a514
-VAR _g_14b59e0, 0x144a880
 VAR _txt_LabelEntryIndices, 0x144c1e0
 VAR _evt_GfxScriptStack, 0x145e1e0
 VAR _evt_Keywords, 0x1460260
@@ -2246,7 +2227,6 @@ VAR _evt_LoadedScriptLen, 0x14602f0
 VAR _evt_StringResult, 0x1460300
 VAR _g_1460300, 0x1460300
 VAR _evt_StringArguments, 0x1460400
-VAR _g_1460400, 0x1460400
 VAR _evt_GlobalVariables, 0x14607a0
 VAR _evt_GlobalVariableCount, 0x14607a4
 VAR _evt_GlobalVariableCapacity, 0x14607a8
@@ -2298,9 +2278,7 @@ VAR _dd_ComResult, 0x146356c
 VAR _dd_RedBits, 0x1463570
 VAR _dd_Window, 0x1463574
 VAR _dd_GreenShift, 0x1463578
-VAR _g_1463578, 0x1463578
 VAR _dd_RedShift, 0x1463579
-VAR _g_1463579, 0x1463579
 VAR _g_146357c, 0x146357c
 VAR _dd_GreenBits, 0x1463580
 VAR _dd_GreenLoss, 0x1463581
@@ -2332,7 +2310,6 @@ VAR _dd_GreenMask, 0x1464fb0
 VAR _g_1464fb4, 0x1464fb4
 VAR _dd_HalfMaskPair, 0x1464fb8
 VAR _dd_BlueShift, 0x1464fbc
-VAR _g_1464fbc, 0x1464fbc
 VAR _dd_BlueBits, 0x1464fbd
 VAR _dd_BlueLoss, 0x1464fc4
 VAR _g_1464fc4, 0x1464fc4
@@ -2345,12 +2322,8 @@ VAR _dd_SurfacePitchPixels, 0x14661a0
 VAR _g_14661a0, 0x14661a0
 VAR _d3d_LastResult, 0x14661a4
 VAR _g_14661a4, 0x14661a4
-VAR _d3t_SnowMipMaps8, 0x14661c0
 VAR _d3_CameraTargetPos, 0x1466620
 VAR _g_14ce890, 0x1466630
-VAR _d3t_SnowMipMaps, 0x1466640
-VAR _d3t_SnowMipMaps16, 0x1466aa0
-VAR _d3t_SnowMipMaps32, 0x1466f00
 VAR _g_146735c, 0x146735c
 VAR _io_InputHwnd, 0x146735c
 VAR _g_1467360, 0x1467360

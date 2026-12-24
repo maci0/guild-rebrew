@@ -145,8 +145,6 @@ VAR _evt_ScriptPath, 0x623df0
 VAR _evt_ActiveContextId, 0x623ef0
 VAR _evt_NextScriptId, 0x623ef4
 VAR _main_IniLanguage, 0x624590
-VAR _vfs_GzipMagic1f, 0x624ac4
-VAR _vfs_GzipMagic8b, 0x624ac8
 VAR _d3_AnimCacheBudget, 0x624d3c
 VAR _d3_CachedViewportWidth, 0x624ef0
 VAR _d3_CachedViewportHeight, 0x624ef4
@@ -248,7 +246,6 @@ VAR _d3snd_WindSoundVol, 0x62be44
 VAR _g_681820, 0x62be70
 VAR _msx_MusicFrequency, 0x62c000
 VAR _msx_PauseStartTime, 0x634370
-VAR _cm_GameSpeedSetting, 0x63501c
 VAR _cm_LastEntityId, 0x635020
 VAR _cm_LastBuildingId, 0x635024
 VAR _cm_LastObjectId, 0x635028
@@ -294,7 +291,6 @@ VAR _d3_FloorDetailStep, 0x644088
 VAR _d3snd_AmbientVolumeScale, 0x64408c
 VAR _evt_ShopIntroScriptId, 0x644090
 VAR _main_LanguageId, 0x64c8dc
-VAR _ls_SaveVersion, 0x64c8e0
 VAR _d2_HudTopBarXOffsets, 0x64ca10
 VAR _main_FrameRate, 0x64ca1c
 VAR _main_FrameCounter, 0x64ca20
@@ -1521,7 +1517,6 @@ VAR _g_91b690, 0x947850
 VAR _g_91b694, 0x947854
 VAR _g_91b6d0, 0x947890
 VAR _g_99f7f0, 0x947890
-VAR _g_9a3825, 0x94b8e5
 VAR _d2_ActiveCannonUiState, 0x9512c0
 VAR _g_9a9208, 0x9512c8
 VAR _g_9a920c, 0x9512cc
@@ -1944,7 +1939,6 @@ VAR _txt_TextBanks, 0x1442080
 VAR _txt_TextBankBuffers, 0x14420e8
 VAR _txt_LabelDepths, 0x1445a80
 VAR _g_14a5310, 0x144a270
-VAR _txt_SellBuildingConfirmMsg, 0x1450198
 VAR _txt_LabelEntryIndices, 0x145c2a0
 VAR _evt_GfxScriptStack, 0x146e2a0
 VAR _evt_NormalizeDebugOffsets, 0x146e320

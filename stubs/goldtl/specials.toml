@@ -148,10 +148,6 @@ impl = "int g_6791c8 = -1;"
 [specials.evt_LastGfxScriptId]
 impl = "int evt_LastGfxScriptId = -1;"
 
-# Native initial value measured at reference row g_67a370 (first bytes: c0 32 04 01).
-[specials.g_67a370]
-impl = "int g_67a370 = 17052352;"
-
 # Native initial value measured at reference row g_67bbe0 (first bytes: 00 00 48 43).
 [specials.g_67bbe0]
 impl = "float g_67bbe0 = 200.0;"
@@ -171,10 +167,6 @@ impl = "float g_67db54 = 0.5;"
 # Native initial value measured at reference row g_699368 (first bytes: 01 00 00 00).
 [specials.g_699368]
 impl = "int g_699368 = 1;"
-
-# Native initial value measured at reference row ls_SaveVersion (first bytes: 5a 00 01 00).
-[specials.ls_SaveVersion]
-impl = "int ls_SaveVersion = 65626;"
 
 # Native initial value measured at reference row g_6a2598 (first bytes: ff ff ff ff).
 [specials.g_6a2598]

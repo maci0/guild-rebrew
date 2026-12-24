@@ -23,15 +23,6 @@ int cm_NextCrimeId = 0;
 int cut_CmdEntryTable[1] = {0};
 int cut_ServerNextCutsceneId = 0;
 int g_1038580 = 0;
-unsigned g_1052be4 = 0;
-unsigned g_1052bec = 0;
-char* g_14a5450[1] = {0};
-char* g_14a7bb0[1] = {0};
-int g_14ac5ec = 0;
-int g_14b546c = 0;
-int g_14b5470 = 0;
-int g_14b5674 = 0;
-int g_14b59e0 = 0;
 unsigned char g_city_records[1] = {0};
 double g_const_0_2 = 0;
 double g_const_half = 0;
@@ -56,30 +47,21 @@ unsigned int gm_MarketSeedDst = 0;
 unsigned int gm_MarketSeedSrc = 0;
 char gm_ObjektNr2MinimalHersteller[1] = {0};
 float gv_WorkerStatSeedStep = 0;
-char* io_DirectivePrefixB[1] = {0};
-char* io_DirectivePrefixE[1] = {0};
-char* io_DirectivePrefixU[1] = {0};
 char ls_SaveSessionState[1] = {0};
 int plt_NextDynamicMapEntryId = 0;
 unsigned char srv_ConnectionSlots[22566276] = {0};
 int srv_DownloadState = 0;
 int srv_MaxPlayers = 0;
 unsigned int srv_OverflowConnectionFlags = 0;
-char str_67d43c[1] = {0};
-char str_67d444[1] = {0};
 
 /* String literal globals */
-char s_675504[1] = "";
 char s_67d7a0[1] = "";
-char s_68b0d8[1] = "";
-char s_68b300[1] = "";
 char s_68d580[1] = "";
 char s_699760[1] = "";
 char s_699770[1] = "";
 char s_699784[1] = "";
 char s_699820[1] = "";
 char s_69982c[1] = "";
-char s_69983c[1] = "";
 char s_699858[1] = "";
 char s_6a23e0[1] = "";
 char s_6a2430[1] = "";
@@ -117,8 +99,6 @@ const float flt_inches_per_meter = 39.370079f;
 
 const float flt_neg_1_0 = -1.0f;
 
-int g_67a370 = 17052352;
-
 unsigned char gm_FilterBuildingCategory = 255;
 
 int gm_FilterBuildingId = -1;
@@ -130,8 +110,6 @@ unsigned char gm_FilterBuildingType = 255;
 short gm_FilterOwnerSlot = 32767;
 
 int int_67769c[] = {0};
-
-int ls_SaveVersion = 65626;
 
 #include "Develop/Units/m_alloc/group_node.h"
 
