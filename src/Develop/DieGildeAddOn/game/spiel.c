@@ -1431,8 +1431,14 @@ int gm_InitGameData(char* dir)
 #endif
 #if !defined(REBREW_SERVER)
 /* The registers of gm_InitGameData depend on the number of names declared above it: new declarations go here. */
+#include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 void* ahm_GetWorkshopOwner(unsigned char* e);
+int gm_CheckPrivilege(int, unsigned short*, unsigned int*);
+int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
+void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 int gm_SumQueryEntryValues(int list, unsigned char town);
+void he_PostEntityMessage(int, int, int, int, int, char*);
 #endif
 #include "spiel.h"
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
@@ -5997,7 +6003,7 @@ typedef struct {
 } Figure;
 
 void gm_UpdateResidenceOwnerDecor(unsigned char* building);
-Figure* gm_FindBuildingOwner(Estate*);
+char* gm_FindBuildingOwner(int building);
 int d3_GetContextIndex(int);
 void ch_EnsureCharacterMeshes(char*);
 void d3_DestroyEntityWimpelNodes(char* e);
@@ -6110,7 +6116,7 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 		}
 	}
 	if (((Entity*) gm_EntitySlotTable)[slot].type == 6 || ((Entity*) gm_EntitySlotTable)[slot].type == 7) {
-		fig = gm_FindBuildingOwner(building);
+		fig = (Figure*) gm_FindBuildingOwner((int) building);
 		if (fig != 0) {
 			fig->busy = 0;
 			fig->flags &= ~1;
@@ -10212,7 +10218,6 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	int gm_CalcPersonWealth(unsigned short);
 	void cm_RequestChangeAttribute(void);
 	void io_FormatTextBuffer(char*, int, ...);
-	void he_PostEntityMessage(int, int, int, int, int, char*);
 	BUILDING_RECORD* ent;
 	int cnt;
 	void* found;
@@ -12159,7 +12164,7 @@ int gm_AmountToTradeUnits(int a, int b)
 
 /* ADDRESS: GOLDDETL 0x004f6830 */
 /* ADDRESS: GOLDDE 0x00508660 */
-int gm_QueryEntitySum(int entity, unsigned int obj_type)
+int gm_QueryEntitySum(int entity, unsigned char obj_type)
 {
 	short* ent;
 	int total;
@@ -12168,7 +12173,7 @@ int gm_QueryEntitySum(int entity, unsigned int obj_type)
 	ent = gm_QueryEntities(entity, 1, 4, 9);
 	if (ent != (short*) 0) {
 		do {
-			if ((short) g_entity_slot_table[(obj_type & 0xff) * 189] == *ent) {
+			if ((short) g_entity_slot_table[obj_type * 189] == *ent) {
 				total = total + *(int*) (ent + 7);
 			}
 			ent = gm_NextEntityQueryMatch();
@@ -13966,13 +13971,46 @@ int gm_SumContainerCredits(int containerId)
 #endif /* !REBREW_SERVER */
 
 #if defined(REBREW_SERVER)
-#define gm_EntitySlotTable ((char (*)[0x21c]) g_slot_table)
-#include "gm_CalcOwnerAndStockValue.c"
+#include "object_instance.h"
+#define gm_EntitySlotTable g_slot_table
+#endif
+/* ADDRESS: GOLD 0x00509cb0 */
+/* ADDRESS: GOLDTL 0x0050d0c0 */
+/* ADDRESS: GOLDDETL 0x004f7e50 */
+/* ADDRESS: GOLDDE 0x00509c80 */
+int gm_CalcOwnerAndStockValue(char* bld, int flag)
+{
+	OBJECT_INSTANCE* slot;
+	unsigned int i;
+	int val;
+
+	val = 0;
+	if (*(unsigned short*) (bld + 0x27) != 0xffff) {
+		i = *(unsigned short*) (bld + 0x27);
+		if ((unsigned char) ((char (*)[0x21c]) gm_EntitySlotTable)[i][2] < 0xa) {
+			val = gm_AccumulateTyped2(((char (*)[0x21c]) gm_EntitySlotTable)[i]);
+		}
+	}
+	if (flag != 0) {
+		slot = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (bld + 0x5d), 2, 6, 0, 0x2a);
+		if (slot != 0) {
+			slot = (OBJECT_INSTANCE*) gm_QueryEntities(slot->children, 1, 5);
+			if (slot != 0) {
+				do {
+					val = (gm_GetSeasonPrice(slot->type.u16, gm_ActiveTownIndex) + (float) val);
+					slot = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+				} while (slot != 0);
+			}
+		}
+	}
+	return val;
+}
+#if defined(REBREW_SERVER)
 #undef gm_QueryEntities
 #undef gm_EntitySlotTable
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 /* Client-only (TL 0x50d170, discarded): a building type's +0x249 count times 0xf00 plus the production
  * value of each of its products flagged 0x8000. */
 int gm_GetTypeProductValue(int type_index)
@@ -13997,7 +14035,51 @@ int gm_GetTypeProductValue(int type_index)
 	}
 	return total;
 }
+#else
+/* ADDRESS: GOLDDETL 0x004f7f00 */
+/* ADDRESS: GOLDDE 0x00509d30 */
+int gm_GetTypeProductValue(int k)
+{
+	unsigned char* t;
+	int total;
+	int i;
+	unsigned short w;
+	int rec;
+
+	t = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[k];
+	total = *(int*) (t + 0x249) * 0xf00;
+	for (i = 0; i < 0x40; i++) {
+		w = ((unsigned short*) (t + 0x23))[i];
+		if (w == 0) {
+			break;
+		}
+		rec = (int) &((OBJECT_PROTOTYPE*) (*(int*) &lpObjektePROT))[w & 0x7fff];
+		if (w & 0x8000) {
+			total = (eval_ObjektPreis2Credits(*(unsigned char*) rec, 100) + total);
+		}
+	}
+	return total;
+}
 #endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDDETL 0x004f7f90 */
+/* ADDRESS: GOLDDE 0x00509dc0 */
+int gm_CalcBuildingCost(unsigned char* p, int k)
+{
+	GM_LAW_ENTRY info;
+	int total;
+	float m;
+
+	total = gm_GetTypeProductValue(k);
+	m = 0.85f;
+	if (p[0x166] != 0xe) {
+		m = 1.0f;
+	}
+	gm_GetLawEntry(6, &info);
+	return (((4 - info.value) * 0.1f + 0.8f) * total * m);
+}
+#endif /* !REBREW_SERVER */
 
 /* ADDRESS: GOLDDETL 0x004f8030 */
 /* ADDRESS: SERVERDE 0x10018080 */
@@ -14043,7 +14125,7 @@ int gm_SumTreasury(char* entity)
 	return sum;
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_GetSeasonTreasury(char* entity, char season)
 {
 	char* r;
@@ -14056,6 +14138,26 @@ int gm_GetSeasonTreasury(char* entity, char season)
 		gm_QueryEntities(*(int*) (entity + 0x178), 1, result, (int) (unsigned short) g_entity_slot_table[season * 189]);
 	if (r) {
 		result = *(int*) (r + 0xe);
+	}
+	return result;
+}
+#else
+/* ADDRESS: GOLDDETL 0x004f80b0 */
+/* ADDRESS: GOLDDE 0x00509ee0 */
+int gm_GetSeasonTreasury(char* entity, char season)
+{
+	int result;
+	OBJECT_INSTANCE* r;
+
+	result = 0;
+	r = (OBJECT_INSTANCE*) gm_QueryEntities(
+		*(int*) (entity + 0x178),
+		1,
+		result,
+		(int) (unsigned short) ((int*) gm_TownRegionTable)[season * 189]
+	);
+	if (r) {
+		result = r->quantity;
 	}
 	return result;
 }
@@ -14120,7 +14222,7 @@ int gm_EntityQuerySum(int entity)
 	return sum;
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 /* Client-only: the simulation record behind an entity reference (discarded). */
 short* gm_ResolveEntityRecord(short* entity)
 {
@@ -14132,6 +14234,22 @@ short* gm_ResolveEntityRecord(short* entity)
 	if (entity == (short*) 0) {
 		if (dynamic_ent != (void*) 0 && *(unsigned short*) ((char*) dynamic_ent + 0x25) != 0xffff) {
 			return (short*) (g_slot_table + *(unsigned short*) ((char*) dynamic_ent + 0x25) * 0x21c);
+		}
+		entity = (short*) 0;
+	}
+	return entity;
+}
+#else
+/* ADDRESS: GOLDDETL 0x004f81c0 */
+/* ADDRESS: GOLDDE 0x00509ff0 */
+short* gm_ResolveEntityOwnerBuilding(short* entity)
+{
+	BUILDING_RECORD* dynamic_ent;
+
+	gm_ResolveEntityById((void**) (&dynamic_ent), (void**) 0, (void**) &entity, *(int*) (entity + 5));
+	if (entity == (short*) 0) {
+		if (dynamic_ent != 0 && dynamic_ent->owner_slot_index.u16 != 0xffff) {
+			return (short*) (gm_EntitySlotTable + (unsigned int) dynamic_ent->owner_slot_index.u16 * 0x21c);
 		}
 		entity = (short*) 0;
 	}
@@ -14234,6 +14352,213 @@ int gm_EntityAccumulate(void* entity)
 	return 0;
 }
 
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x0050a150 */
+/* ADDRESS: GOLDTL 0x0050d5d0 */
+/* ADDRESS: GOLDDETL 0x004f8320 */
+/* ADDRESS: GOLDDE 0x0050a150 */
+int he_GetActiveKrediteByBorrower(int id, char* owner, char** out)
+{
+	char* action;
+	int count;
+
+	count = 0;
+	action = (char*) he_StartHandlungSearch(1, count, 0x23);
+	while (action != 0) {
+		if (count >= 9) {
+			break;
+		}
+		if (((HE_ACTION_RECORD*) action)->f_b0 ==
+				*(int*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id] + 4)) &&
+			(owner == 0 || ((HE_ACTION_RECORD*) action)->f_ac.s32 == *(int*) (owner + 1))) {
+			out[count++] = action;
+		}
+		action = (char*) he_fn_Handlung();
+	}
+	return count;
+}
+
+/* ADDRESS: GOLD 0x0050a1c0 */
+/* ADDRESS: GOLDTL 0x0050d640 */
+/* ADDRESS: GOLDDETL 0x004f8390 */
+/* ADDRESS: GOLDDE 0x0050a1c0 */
+int he_GetActiveKrediteByLender(int key, char* obj, unsigned int id, char** out)
+{
+	char* action;
+	char* lender;
+	int count;
+
+	count = 0;
+	action = (char*) he_StartHandlungSearch(1, count, 0x23);
+	while (action != 0) {
+		if (count >= 9) {
+			break;
+		}
+		lender = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+		if (lender != 0 && ((BUILDING_RECORD*) lender)->slot_index.u16 == key && (obj == 0 || obj == lender) &&
+			(id == 0xffff || *(int*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id] + 4)) ==
+								 ((HE_ACTION_RECORD*) action)->f_b0)) {
+			out[count++] = action;
+		}
+		action = (char*) he_fn_Handlung();
+	}
+	return count;
+}
+
+typedef struct {
+	int principal_amount;
+	int term_days;
+	int interest_rate_percent;
+} LOAN_OFFER;
+
+/* ADDRESS: GOLDTL 0x0050d6d0 */
+/* ADDRESS: GOLDDETL 0x004f8420 */
+/* ADDRESS: GOLDDE 0x0050a250 */
+unsigned int gm_GenerateLoanOffers(
+	BUILDING_RECORD* bank,
+	unsigned short* borrower,
+	unsigned int maxOffers,
+	int* outOffers
+)
+{
+	char active_loan_actions[36];
+	unsigned int privilege_context[136];
+	int cached_principal;
+	int bank_slot;
+	int term_days;
+	unsigned int credit_transfer_amount;
+	int* output_offer_cursor;
+	unsigned int offer_index;
+	int* cached_offers;
+	int available_bank_credits;
+	int borrower_wealth;
+	int principal;
+	int found_cached_offers;
+	int cache_index;
+	int interest_rate_percent;
+	int offers_to_copy;
+	char lender_entity_kind;
+	double interest_floor;
+	double balance_limit;
+	float credit_top_up;
+	float wealth_limit;
+	float bank_balance;
+	float principal_limit_float;
+	int discount_percent_delta;
+	double discount;
+	int principal_limit;
+	float favor;
+
+	found_cached_offers = 0;
+	if (borrower && bank && bank->slot_index.u16 != 0xffff && maxOffers) {
+		available_bank_credits = gm_QueryEntitySum(bank->object_list_head.s32, gm_ActiveTownIndex);
+		if ((char) borrower[1] == 6) {
+			if (gm_GameTime.a < 6) {
+				bank_slot = bank->slot_index.u16;
+				lender_entity_kind = *((unsigned int) bank_slot * 0x21c + (char*) gm_SlotTableKindView);
+				if (lender_entity_kind != 6 && lender_entity_kind != 7) {
+					credit_top_up = gm_CalcPersonWealth(*borrower) * 0.2;
+					bank_balance = available_bank_credits;
+					if (bank_balance < credit_top_up) {
+						if (!(credit_top_up < 64000.0f)) {
+							credit_top_up = 64000.0f;
+						}
+						available_bank_credits = (bank_balance + credit_top_up);
+						credit_transfer_amount = (int) credit_top_up;
+						cm_RequestMoveCredits(
+							bank->entity_id.s32,
+							0xffffffff,
+							gm_ActiveTownIndex,
+							credit_transfer_amount
+						);
+					}
+				}
+			}
+			cached_offers = (int*) (((int) bank) + 0x71);
+			output_offer_cursor = outOffers;
+			for (cache_index = 0; cache_index < 3; cache_index++, output_offer_cursor += 3) {
+				cached_principal = *(cached_offers + 3 * cache_index);
+				if (cached_principal > 0) {
+					if (cached_principal < available_bank_credits) {
+						*(LOAN_OFFER*) output_offer_cursor = *(LOAN_OFFER*) (cached_offers + 3 * cache_index);
+						found_cached_offers = -1;
+					}
+					else {
+						found_cached_offers = -1;
+						*output_offer_cursor = -1;
+					}
+				}
+				else if (cached_principal == -1) {
+					found_cached_offers = -1;
+					*output_offer_cursor = -1;
+				}
+				else {
+					*output_offer_cursor = -1;
+				}
+			}
+			if (found_cached_offers == -1) {
+				return 3;
+			}
+		}
+		if (he_GetActiveKrediteByLender(bank->slot_index.u16, 0, 0xffff, (char**) active_loan_actions) < 9) {
+			memset(outOffers, 0, maxOffers * 12);
+			borrower_wealth = gm_CalcPersonWealth(*borrower);
+			memset(privilege_context, 0, 0x220);
+			wealth_limit = 0.3f;
+			privilege_context[0] = 1;
+			if (gm_CheckPrivilege(0xf, borrower, privilege_context) & 2) {
+				wealth_limit = 0.6f;
+			}
+			else if (gm_CheckPrivilege(0xb, borrower, privilege_context) & 2) {
+				/* Preserve the native 0x3ee66667 coefficient. */
+				wealth_limit = 0.45000002f;
+			}
+			wealth_limit = (float) borrower_wealth * wealth_limit;
+			balance_limit = (double) available_bank_credits * 0.5;
+			principal_limit = (wealth_limit < balance_limit ? wealth_limit : balance_limit);
+
+			for (offer_index = 0; offer_index < maxOffers; offer_index++) {
+				principal_limit_float = (float) principal_limit;
+				discount_percent_delta = -gm_RandomMod(0x1e);
+				discount = discount_percent_delta * 0.01;
+				principal = ((discount + 1.0) * principal_limit_float);
+				if (offer_index == 0) {
+					principal = ((double) principal * 0.25);
+				}
+				else if (offer_index == 1) {
+					principal = ((double) principal * 0.5);
+				}
+				term_days = gm_RandomMod(6) + 2;
+				interest_floor = bank->f_65.s32 * 0.7;
+				interest_rate_percent =
+					(interest_floor + (bank->f_65.s32 * 1.5 - interest_floor) * ((float) term_days * 0.16666667f));
+				lender_entity_kind = *((unsigned int) bank->slot_index.u16 * 0x21c + (char*) gm_SlotTableKindView);
+				if (lender_entity_kind != 6 && lender_entity_kind != 7 &&
+					((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
+					favor = (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - 50.0f) * 0.01;
+					interest_rate_percent = interest_rate_percent - favor * 5.0f;
+				}
+				((LOAN_OFFER*) outOffers)[offer_index].interest_rate_percent = interest_rate_percent;
+				((LOAN_OFFER*) outOffers)[offer_index].principal_amount = principal;
+				((LOAN_OFFER*) outOffers)[offer_index].term_days = term_days;
+			}
+			if ((char) borrower[1] == 6) {
+				LOAN_OFFER* src;
+				LOAN_OFFER* dst;
+				offers_to_copy = 3;
+				src = (LOAN_OFFER*) outOffers;
+				dst = (LOAN_OFFER*) (((int) bank) + 0x71);
+				do {
+					*dst++ = *src++;
+				} while (--offers_to_copy);
+			}
+			return 3;
+		}
+	}
+	return 0;
+}
+#endif /* !REBREW_SERVER */
+
 /* Runs an entity query and sums a field across all results.
  * Combines query iteration with field accumulation. */
 
@@ -14266,9 +14591,51 @@ int gm_CalcPersonWealth(unsigned short raw_idx)
 	return total;
 }
 
+#if !defined(REBREW_SERVER)
+typedef struct {
+	short slot;
+	unsigned char type;
+	char pad3;
+	int id;
+} DEBT_ENTITY;
+
+/* ADDRESS: GOLDDETL 0x004f8890 */
+/* ADDRESS: GOLDDE 0x0050a6c0 */
+int gm_CheckAndCollectEntityDebt(DEBT_ENTITY* e, int extra)
+{
+	char msg[0x800];
+	float v;
+	float d;
+	int amount;
+	int got;
+
+	v = (gm_AccumulateTyped2((char*) e) + extra);
+	if (v > flt_0_0) {
+		return 0;
+	}
+	d = -v;
+	d += gm_CalcPersonWealth(e->slot);
+	if (e->type != 6 && e->type != 7) {
+		if (abs(v) / d > 0.2) {
+			return 1;
+		}
+		return 0;
+	}
+	amount = (0.07f * d);
+	if (!(abs(v) / d > 0.07)) {
+		return 0;
+	}
+	io_FormatTextBuffer(msg, 0x42c3);
+	got = gm_CollectPaymentOrLiquidate(e->id, (char*) e, amount, msg);
+	he_PostEntityMessage(e->id, e->id, (int) msg, 1, 0x5ff, "_NACHRICHTEN_HS_69");
+	return got <= amount / 2;
+}
+#endif /* !REBREW_SERVER */
+
 /* Accumulates values along an entity chain. Walks linked
  * entities and sums a specified field. */
 
+#if defined(REBREW_SERVER)
 /* The walk is a pointer sweep bounded by the end address, with the
  * index carried alongside only to build the result; an indexed loop
  * emits the address recomputation inside the body instead.  The result
@@ -14300,8 +14667,67 @@ char* gm_FindEntityByOwner(int arg1)
 	}
 	return record;
 }
+#else
+/* ADDRESS: GOLDDETL 0x004f89e0 */
+/* ADDRESS: GOLD 0x0050a810 */
+/* ADDRESS: GOLDTL 0x0050dc90 */
+/* ADDRESS: GOLDDE 0x0050a810 */
+char* gm_FindBuildingOwner(int building)
+{
+	int i;
+	int cursor;
+	char* record;
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+	record = 0;
+	if (building == 0) {
+		return record;
+	}
+	i = 0;
+	cursor = (int) (gm_EntitySlotTable + 2);
+	while (cursor < (int) (gm_EntitySlotTable + 2 + 768 * (int) sizeof(ENTITY_RECORD))) {
+		if (*(char*) (cursor + 0x162) != 0 && *(int*) (cursor + 0x16a) == building) {
+			if (*(char*) cursor == 6 || *(char*) cursor == 7 || *(char*) cursor == 1 || *(char*) cursor == 2) {
+				record = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
+				break;
+			}
+		}
+		cursor += (int) sizeof(ENTITY_RECORD);
+		i++;
+	}
+	return record;
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDDETL 0x004f8a50 */
+/* ADDRESS: GOLDDE 0x0050a880 */
+void gm_SortEntitiesByName(int n, int* arr, int flag)
+{
+	char b[0x80];
+	char a[0x80];
+	int i;
+	int j;
+	int t;
+
+	if (flag) {
+		return;
+	}
+	for (i = 0; i < n - 1; i++) {
+		for (j = i + 1; j < n; j++) {
+			gm_FormatEntityTitleAndName(arr[i], 1, 1, a);
+			gm_FormatEntityTitleAndName(arr[j], 1, 1, b);
+			/* NOLINTNEXTLINE(bugprone-suspicious-string-compare): native compares with 1 */
+			if (strcmp(a, b) == 1) {
+				t = arr[i];
+				arr[i] = arr[j];
+				arr[j] = t;
+			}
+		}
+	}
+}
+#endif /* !REBREW_SERVER */
+
+#if defined(REBREW_SERVER)
 /* Client-only: the tax on a fortune at rate 1-3 (discarded). */
 int gm_CalcFortuneTax(int fortune, int rate)
 {
@@ -14329,9 +14755,36 @@ int gm_CalcFortuneTax(int fortune, int rate)
 	}
 	return (int) (tax + 0.5);
 }
+#else
+/* ADDRESS: GOLDDETL 0x004f8b40 */
+/* ADDRESS: GOLDDE 0x0050a970 */
+int gm_CalcEscortCost(int v, int mode)
+{
+	int r;
+
+	r = 0;
+	if (v > flt_0_0) {
+		if (v < 32000) {
+			v = 32000;
+		}
+		else if (v > 256000) {
+			v = 256000;
+		}
+	}
+	if (mode == 1) {
+		r = (v * 0.05f);
+	}
+	else if (mode == 2) {
+		r = (v * 0.1f);
+	}
+	else if (mode == 3) {
+		r = (v * 0.15f);
+	}
+	return (r + 0.5);
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 /* Client-only (TL 0x50de80, discarded): a building's workshop store (0x1dd): its +0x1c capacity and per
  * item the count, the stored amount, the id and the summed production value. */
 int gm_GetWorkshopStock(char* building, void* stock)
@@ -14372,6 +14825,46 @@ int gm_GetWorkshopStock(char* building, void* stock)
 	out->store = store;
 	return 1;
 }
+#else
+typedef struct {
+	int slot_limit;
+	int item_count;
+	int capacities[16];
+	unsigned short goods_ids[16];
+	int quantities[16];
+	int total_capacity;
+	int total_quantity;
+	int total_value;
+	char* inventory;
+} WORKSHOP_STOCK; /* 0xb8 bytes */
+
+/* ADDRESS: GOLDDETL 0x004f8bd0 */
+/* ADDRESS: GOLDDE 0x0050aa00 */
+int gm_CalcEntityInventoryStats(char* e, WORKSHOP_STOCK* s)
+{
+	char* q;
+	OBJECT_INSTANCE* r;
+
+	memset(s, 0, sizeof(WORKSHOP_STOCK));
+	q = (char*) gm_QueryEntities(*(int*) (e + 0x14), 1, 0, 0x1dd);
+	if (q == 0) {
+		return 0;
+	}
+	r = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) q)->children, 1, 5);
+	s->slot_limit = ((OBJECT_INSTANCE*) q)->f_1c.u8[0];
+	while (r != 0) {
+		s->quantities[s->item_count] = r->quantity;
+		s->capacities[s->item_count] = gm_GetStorageSlotCapacity(q, r->type.u16);
+		s->total_capacity += s->capacities[s->item_count];
+		s->total_quantity += r->quantity;
+		s->goods_ids[s->item_count] = r->type.u16;
+		s->item_count++;
+		s->total_value = (eval_ObjektPreis2Credits(r->type.u16, 100) * r->quantity + s->total_value);
+		r = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+	}
+	s->inventory = q;
+	return 1;
+}
 #endif
 
 /* Finds an entity by its owner. Searches for an entity
@@ -14391,7 +14884,7 @@ int gm_GetMsgField(char* msg, char* pkt)
 	return *(int*) (pkt + 0xe);
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 /* Client-only: a store's field for one item (discarded). */
 int gm_GetStoreItemField(char* store, int item)
 {
@@ -14409,6 +14902,19 @@ int gm_GetStoreItemField(char* store, int item)
 		return 0;
 	}
 	return gm_GetMsgField(store, entry);
+}
+#else
+/* ADDRESS: GOLDDETL 0x004f8cf0 */
+/* ADDRESS: GOLDDE 0x0050ab20 */
+int gm_GetMsgObjektField(void* msg, int obj_id)
+{
+	int r;
+
+	r = (int) gm_QueryEntities(*(int*) ((char*) msg + 0x14), 1, 0, obj_id);
+	if (r == 0) {
+		return 0;
+	}
+	return gm_GetMsgField((char*) msg, (char*) r);
 }
 #endif
 
@@ -15237,6 +15743,65 @@ float gm_GetHireWage(unsigned char* p, int k, int a, int b)
 		return gm_GetTypeWageBase(p, k, a, b) * 3.0f;
 	}
 	return gm_GetTypeWageBase(p, k, a, b) * 9.0f;
+}
+
+/* ADDRESS: GOLDTL 0x00510260 */
+/* ADDRESS: GOLDDETL 0x004faf30 */
+/* ADDRESS: GOLD 0x0050cdc0 */
+/* ADDRESS: GOLDDE 0x0050cdc0 */
+float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int idsAddress)
+{
+	float a;
+	float avg;
+	float f;
+	float sum;
+	float bonus;
+	int count;
+	int i;
+	char* typePrototype;
+	char* e;
+	char* ent;
+
+	avg = 0.0f;
+	i = 0;
+	count = 0;
+	sum = 0.0f;
+	bonus = 0.0f;
+	typePrototype = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(int) *buildingData];
+	a = gm_GetBuildingTechEffect(buildingData, 1, 1) * 0.01 + 1.0;
+	e = gm_FindBuildingOwner((int) buildingData);
+	if (e == 0) {
+		e = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(int) *(unsigned short*) (buildingData + 0x27)];
+	}
+	a += (((ENTITY_SLOT*) e)->entity_state.u8 == 6 || ((ENTITY_SLOT*) e)->entity_state.u8 == 7)
+			 ? (float) (((ENTITY_SLOT*) e)->slot_name.u8[1] * 0.000992063492063492)
+			 : 0.0f;
+	if (countArg > 0) {
+		do {
+			if (((int*) idsAddress)[i] != -1) {
+				ent = (char*) gm_LookupEntityRecordById(((int*) idsAddress)[i]);
+				if (ent != 0) {
+					sum = (gm_GetEntityHealthRatio(ent) + sum);
+					if (typePrototype[0x22f] == ent[0x165]) {
+						bonus = (bonus + 0.3);
+					}
+					count++;
+				}
+			}
+			i++;
+		} while (i < countArg);
+	}
+	if (count != 0) {
+		avg = sum * (1.0f / count);
+		bonus = (1.0f / count) * bonus;
+	}
+	f = (gm_CalcAvgEntityFavor(*(unsigned short*) (buildingData + 0x27), countArg, (int*) idsAddress) - 0.5);
+	f = (f * 0.25);
+	if (*(unsigned short*) (buildingData + 0x5a) & 0x1000) {
+		a = a + 0.1f;
+	}
+	f = (f + a + (*(int*) (buildingData + 0x41) - 2) * 0.1);
+	return (bonus + avg) * f;
 }
 #endif /* !REBREW_SERVER */
 #undef DIAGRAM_FORM_STRIDE
