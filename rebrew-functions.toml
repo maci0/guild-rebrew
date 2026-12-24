@@ -45101,12 +45101,13 @@ updated_by = "test"
 size = 37
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:53:20+00:00"
-file = "src/Develop/Units/net/nt_packet_stats.c"
+updated_at = "2026-12-24T20:41:35+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_ResetPacketStats"
 kind = "FUNCTION"
 name = "nt_ResetPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_packet_stats.c"
 
 ["GOLD.0x004247e0".verification]
 source_hash = "3b2cd8d714a7025b055fd887a06db7af60db1a8ac17723d2bc4b7dda3785fec0"
@@ -45152,12 +45153,13 @@ updated_by = "test"
 size = 80
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:53:39+00:00"
-file = "src/Develop/Units/net/nt_packet_stats.c"
+updated_at = "2026-12-24T20:41:35+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_RecordPacketStats"
 kind = "FUNCTION"
 name = "nt_RecordPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_packet_stats.c"
 
 ["GOLD.0x00424810".verification]
 source_hash = "3b2cd8d714a7025b055fd887a06db7af60db1a8ac17723d2bc4b7dda3785fec0"
@@ -45184,13 +45186,14 @@ measured_at = "2026-12-24T20:27:29+00:00"
 ["GOLD.0x00424860"]
 size = 302
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:15:24+00:00"
-file = "src/Develop/Units/net/nt_FormatPacketStats.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:35+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_FormatPacketStats"
 symbol = "_nt_FormatPacketStats"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_FormatPacketStats.c"
 
 ["GOLD.0x00424860".verification]
 source_hash = "33bbe09e460f6c592755d3879c6e2231e73f1738514f31c8ea356e5a1465c12e"
@@ -45283,13 +45286,14 @@ kind = "FUNCTION"
 ["GOLD.0x00424990"]
 size = 667
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T08:47:09+00:00"
-file = "src/Develop/Units/net/nt_ConnectTcp.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:35+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ConnectTcp"
 symbol = "_nt_ConnectTcp"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_ConnectTcp.c"
 
 ["GOLD.0x00424990".verification]
 source_hash = "267ffb5ee0da65c0c03472f7379f71ef65df5ff5a50c2fb81f6291624d36f6ba"
@@ -45395,12 +45399,13 @@ updated_by = "test"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:49:00+00:00"
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+updated_at = "2026-12-24T20:41:28+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_CloseClientConnection"
 kind = "FUNCTION"
 name = "nt_CloseClientConnection"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLD.0x00424c30".verification]
 source_hash = "07fce3e71b5f3dae36b211b2d6e67d1e78c4720502af7defbdfa626a4846ec6f"
@@ -45427,13 +45432,14 @@ measured_at = "2026-12-24T20:27:29+00:00"
 ["GOLD.0x00424c80"]
 size = 488
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:17:27+00:00"
-file = "src/Develop/Units/net/nt_Recv.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:35+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_Recv"
 symbol = "_nt_Recv"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_Recv.c"
 
 ["GOLD.0x00424c80".verification]
 source_hash = "b820f5b152fe4fb0a51af89e735308b8946937d0581dbea14a14492b0e7374ae"
@@ -45594,12 +45600,13 @@ updated_by = "test"
 size = 183
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/net/nt_FlushSend.c"
+updated_at = "2026-12-24T20:41:35+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_FlushSend"
 kind = "FUNCTION"
 name = "nt_FlushSend"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_FlushSend.c"
 
 ["GOLD.0x00424e70".verification]
 source_hash = "a3af1cfeee4d0cdb286dbf5b9f94cbe189a0f4751c25ce3553c7623ff886f45c"
@@ -390333,13 +390340,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x004247e0"]
 size = 37
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/net/nt_packet_stats.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:40+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ResetPacketStats"
 kind = "FUNCTION"
 symbol = "_nt_ResetPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_packet_stats.c"
 
 ["GOLDDE.0x004247e0".verification]
 source_hash = "3b2cd8d714a7025b055fd887a06db7af60db1a8ac17723d2bc4b7dda3785fec0"
@@ -390366,13 +390374,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x00424810"]
 size = 80
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/net/nt_packet_stats.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:40+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_RecordPacketStats"
 kind = "FUNCTION"
 symbol = "_nt_RecordPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_packet_stats.c"
 
 ["GOLDDE.0x00424810".verification]
 source_hash = "3b2cd8d714a7025b055fd887a06db7af60db1a8ac17723d2bc4b7dda3785fec0"
@@ -390399,13 +390408,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x00424860"]
 size = 302
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/net/nt_FormatPacketStats.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:40+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_FormatPacketStats"
 kind = "FUNCTION"
 symbol = "_nt_FormatPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_FormatPacketStats.c"
 
 ["GOLDDE.0x00424860".verification]
 source_hash = "33bbe09e460f6c592755d3879c6e2231e73f1738514f31c8ea356e5a1465c12e"
@@ -390432,13 +390442,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x00424990"]
 size = 667
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/net/nt_ConnectTcp.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:40+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ConnectTcp"
 kind = "FUNCTION"
 symbol = "_nt_ConnectTcp"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_ConnectTcp.c"
 
 ["GOLDDE.0x00424990".verification]
 source_hash = "267ffb5ee0da65c0c03472f7379f71ef65df5ff5a50c2fb81f6291624d36f6ba"
@@ -390465,13 +390476,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x00424c30"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:28+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_CloseClientConnection"
 kind = "FUNCTION"
 symbol = "_nt_CloseClientConnection"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLDDE.0x00424c30".verification]
 source_hash = "07fce3e71b5f3dae36b211b2d6e67d1e78c4720502af7defbdfa626a4846ec6f"
@@ -390498,13 +390510,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x00424c80"]
 size = 488
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:18:01+00:00"
-file = "src/Develop/Units/net/nt_Recv.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:40+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_Recv"
 symbol = "_nt_Recv"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_Recv.c"
 
 ["GOLDDE.0x00424c80".verification]
 source_hash = "b820f5b152fe4fb0a51af89e735308b8946937d0581dbea14a14492b0e7374ae"
@@ -390592,13 +390605,14 @@ kind = "FUNCTION"
 ["GOLDDE.0x00424e70"]
 size = 183
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/net/nt_FlushSend.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:40+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_FlushSend"
 kind = "FUNCTION"
 symbol = "_nt_FlushSend"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_FlushSend.c"
 
 ["GOLDDE.0x00424e70".verification]
 source_hash = "a3af1cfeee4d0cdb286dbf5b9f94cbe189a0f4751c25ce3553c7623ff886f45c"
@@ -551515,12 +551529,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 37
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:53:20+00:00"
-file = "src/Develop/Units/net/nt_packet_stats.c"
+updated_at = "2026-12-24T20:41:46+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ResetPacketStats"
 kind = "FUNCTION"
 symbol = "_nt_ResetPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_packet_stats.c"
 
 ["GOLDDETL.0x0041dad0".verification]
 source_hash = "3b2cd8d714a7025b055fd887a06db7af60db1a8ac17723d2bc4b7dda3785fec0"
@@ -551548,12 +551563,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 80
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:53:39+00:00"
-file = "src/Develop/Units/net/nt_packet_stats.c"
+updated_at = "2026-12-24T20:41:46+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_RecordPacketStats"
 kind = "FUNCTION"
 symbol = "_nt_RecordPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_packet_stats.c"
 
 ["GOLDDETL.0x0041db00".verification]
 source_hash = "3b2cd8d714a7025b055fd887a06db7af60db1a8ac17723d2bc4b7dda3785fec0"
@@ -551580,13 +551596,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x0041db50"]
 size = 302
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/net/nt_FormatPacketStats.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:46+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_FormatPacketStats"
 kind = "FUNCTION"
 symbol = "_nt_FormatPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_FormatPacketStats.c"
 
 ["GOLDDETL.0x0041db50".verification]
 source_hash = "33bbe09e460f6c592755d3879c6e2231e73f1738514f31c8ea356e5a1465c12e"
@@ -551613,13 +551630,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x0041dc80"]
 size = 667
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T01:00:40+00:00"
-file = "src/Develop/Units/net/nt_ConnectTcp.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:46+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ConnectTcp"
 kind = "FUNCTION"
 symbol = "_nt_ConnectTcp"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_ConnectTcp.c"
 
 ["GOLDDETL.0x0041dc80".verification]
 source_hash = "267ffb5ee0da65c0c03472f7379f71ef65df5ff5a50c2fb81f6291624d36f6ba"
@@ -551652,13 +551670,14 @@ updated_by = "test"
 ["GOLDDETL.0x0041df20"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:28+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_CloseClientConnection"
 kind = "FUNCTION"
 symbol = "_nt_CloseClientConnection"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLDDETL.0x0041df20".verification]
 source_hash = "07fce3e71b5f3dae36b211b2d6e67d1e78c4720502af7defbdfa626a4846ec6f"
@@ -551685,13 +551704,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x0041df70"]
 size = 488
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T22:15:37+00:00"
-file = "src/Develop/Units/net/nt_Recv.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:46+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_Recv"
 kind = "FUNCTION"
 symbol = "_nt_Recv"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_Recv.c"
 
 ["GOLDDETL.0x0041df70".verification]
 source_hash = "b820f5b152fe4fb0a51af89e735308b8946937d0581dbea14a14492b0e7374ae"
@@ -551730,13 +551750,14 @@ updated_by = "test"
 ["GOLDDETL.0x0041e160"]
 size = 183
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/net/nt_FlushSend.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:46+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_FlushSend"
 kind = "FUNCTION"
 symbol = "_nt_FlushSend"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_FlushSend.c"
 
 ["GOLDDETL.0x0041e160".verification]
 source_hash = "a3af1cfeee4d0cdb286dbf5b9f94cbe189a0f4751c25ce3553c7623ff886f45c"
@@ -744015,12 +744036,13 @@ kind = "FUNCTION"
 size = 37
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:53:20+00:00"
-file = "src/Develop/Units/net/nt_packet_stats.c"
+updated_at = "2026-12-24T20:41:52+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_ResetPacketStats"
 kind = "FUNCTION"
 name = "nt_ResetPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_packet_stats.c"
 
 ["GOLDTL.0x00420b70".verification]
 source_hash = "3b2cd8d714a7025b055fd887a06db7af60db1a8ac17723d2bc4b7dda3785fec0"
@@ -744072,12 +744094,13 @@ updated_by = "test"
 size = 80
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:53:39+00:00"
-file = "src/Develop/Units/net/nt_packet_stats.c"
+updated_at = "2026-12-24T20:41:52+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_RecordPacketStats"
 kind = "FUNCTION"
 name = "nt_RecordPacketStats"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_packet_stats.c"
 
 ["GOLDTL.0x00420ba0".verification]
 source_hash = "3b2cd8d714a7025b055fd887a06db7af60db1a8ac17723d2bc4b7dda3785fec0"
@@ -744105,12 +744128,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 302
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/net/nt_FormatPacketStats.c"
+updated_at = "2026-12-24T20:41:52+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_FormatPacketStats"
 name = "nt_FormatPacketStats"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_FormatPacketStats.c"
 
 ["GOLDTL.0x00420bf0".verification]
 source_hash = "33bbe09e460f6c592755d3879c6e2231e73f1738514f31c8ea356e5a1465c12e"
@@ -744168,12 +744192,13 @@ updated_by = "test"
 size = 131
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
-file = "src/Develop/Units/net/nt_GetLocalIp.c"
+updated_at = "2026-12-24T20:41:52+00:00"
+file = "src/Develop/Units/net/net.c"
 name = "nt_GetLocalIp"
 kind = "FUNCTION"
 symbol = "_nt_GetLocalIp"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_GetLocalIp.c"
 
 ["GOLDTL.0x00420d20".verification]
 source_hash = "d203e8cf692c5225b807fed4a8435fa0d012151c24d50765eab46b4c8e5527c6"
@@ -744200,13 +744225,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x00420db0"]
 size = 667
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-13T21:27:03+00:00"
-file = "src/Develop/Units/net/nt_ConnectTcp.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:52+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_ConnectTcp"
 kind = "FUNCTION"
 name = "nt_ConnectTcp"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_ConnectTcp.c"
 
 ["GOLDTL.0x00420db0".verification]
 source_hash = "267ffb5ee0da65c0c03472f7379f71ef65df5ff5a50c2fb81f6291624d36f6ba"
@@ -744270,12 +744296,13 @@ updated_by = "test"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:49:00+00:00"
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+updated_at = "2026-12-24T20:41:28+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_CloseClientConnection"
 kind = "FUNCTION"
 name = "nt_CloseClientConnection"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLDTL.0x00421050".verification]
 source_hash = "07fce3e71b5f3dae36b211b2d6e67d1e78c4720502af7defbdfa626a4846ec6f"
@@ -744303,13 +744330,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 488
 status = "RELOC"
 note = "Goal63 native mapping. Attested diagnostic identifier; role confirmed against native/Kuna. Accumulates socket packet fragments, checks command/sync counts and dispatches complete packets. Evidence: 0x421236 -> 0x678b18: nt_Recv(): Lost a Command, cmd->Count is %li, nt_LastRequCount is %li; 0x421218 -> 0x678b60: nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li. Gold diagnostic candidates 0x00424c80; shared-body/provider proof remains open. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-23T22:15:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:52+00:00"
 name = "nt_Recv"
-file = "src/Develop/Units/net/nt_Recv.c"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_Recv"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_Recv.c"
 
 ["GOLDTL.0x004210a0".verification]
 source_hash = "b820f5b152fe4fb0a51af89e735308b8946937d0581dbea14a14492b0e7374ae"
@@ -744355,12 +744383,13 @@ updated_by = "test"
 size = 183
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/net/nt_FlushSend.c"
+updated_at = "2026-12-24T20:41:52+00:00"
+file = "src/Develop/Units/net/net.c"
 symbol = "_nt_FlushSend"
 kind = "FUNCTION"
 name = "nt_FlushSend"
 similarity = 100.0
+moved_from = "src/Develop/Units/net/nt_FlushSend.c"
 
 ["GOLDTL.0x00421290".verification]
 source_hash = "a3af1cfeee4d0cdb286dbf5b9f94cbe189a0f4751c25ce3553c7623ff886f45c"

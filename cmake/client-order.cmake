@@ -481,6 +481,7 @@ function(rebrew_client_path_order sources)
       "Units/d3_tools/d3_UpdateSmokeParticles.c|Units/d3/d3_UpdateSmokeParticles.c"
       "Units/d3_tools/d3_UpdateSnowFlakes.c|Units/d3/d3_UpdateSnowFlakes.c"
       "Units/m_alloc/m_FreeTrackedGold.c|Unassigned/m_FreeTrackedGold.c"
+      "Units/net/net.c|Units/net/nt_GetLocalIp.c"
       "Units/vfs/bio_rd_array_debug.c|Units/m_alloc/bio_rd_array_debug.c"
       "Units/vfs/bio_rd_array_quick.c|Units/m_alloc/bio_rd_array_quick.c"
       "Units/vfs/bio_rd_block_quick.c|Units/m_alloc/bio_rd_block_quick.c"
