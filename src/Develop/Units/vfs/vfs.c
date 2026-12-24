@@ -1557,13 +1557,12 @@ char vfs_RemoveFile(char* path, VFS_DIR* root)
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1052, "vfs_RemoveFile(): file not found", 1);
 	return 0;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 extern int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
 extern int unzOpenCurrentFile(char* file);
+#if defined(REBREW_SERVER)
 /* Opens path below root (TL client 0x42ff50; its messages name it vfs:Open and vfs_Tfopen). mode letters:
  * R or W read or write, B or T binary or text, Z or N gzip or plain. A file inside a zip archive opens as
  * the archive member; a loose or new file through gzopen or fopen. */
-/* ADDRESS: GOLDDE 0x00430470 */
 void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 {
 	char* stream;
@@ -1746,59 +1745,37 @@ done:
 	return stream;
 }
 #endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-typedef struct VFS_FILE_42ff50 {
-	char* name;
-	unsigned int offset;
-	struct VFS_DIR* source;
-	int packed;
-	int stamp;
-	unsigned int archive;
-} VFS_FILE_42ff50;
-
-typedef struct {
-	unsigned char read : 1;
-	unsigned char b1 : 1;
-	unsigned char b2 : 1;
-	unsigned char compressed : 1;
-	unsigned char b4 : 1;
-	unsigned char b5 : 1;
-	unsigned char b6 : 1;
-	unsigned char b7 : 1;
-} VFS_MODE_BITS_42ff50;
-
-int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
-int unzOpenCurrentFile(char* file);
-void ReportMessage(const char*);
-
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x0042ff50 */
 /* ADDRESS: GOLDDETL 0x00429760 */
-void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
+/* ADDRESS: GOLD 0x00430470 */
+/* ADDRESS: GOLDDE 0x00430470 */
+void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 {
 	char* stream;
 	unsigned char packed;
 	unsigned char binary;
 	unsigned char read;
-	struct VFS_DIR* dir;
+	VFS_DIR* dir;
 	char* modes[2];
 	char* p;
-	VFS_FILE_42ff50* file;
+	VFS_FILE* file;
 	char* zip;
 	void* h;
 	int err;
 	char name[0x100];
-	char entry[0x100];
-	char arch[0x100];
 	unsigned long info[0x14];
+	char arch[0x100];
+	char entry[0x100];
 
 	stream = 0;
-	if (!path || !*path || !root || !mode) {
-		return stream;
+	if (path == 0 || *path == 0 || mode == 0 || root == 0) {
+		goto done;
 	}
 	binary = 1;
 	read = 1;
 	packed = 1;
-	for (p = mode; *p; p++) {
+	for (p = mode; *p != 0; p++) {
 		switch (toupper(*p)) {
 		case 'B':
 			binary = 1;
@@ -1821,70 +1798,110 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 		}
 	}
 	if (read) {
-		file = (VFS_FILE_42ff50*) vfs_LookupPath(path, root, &dir);
-		if (!file) {
+		file = vfs_LookupPath(path, root, &dir);
+		if (file == 0) {
 			goto not_found;
 		}
-		if (file->source) {
+		if (file->source != 0) {
 			if (!binary) {
 				ReportMessage("Unsupported Read-Mode in vfs:Open (textfile inside zip)");
 				return 0;
 			}
-			vfs_FormatFilePath(0, (VFS_DIR*) file->source, 0, arch);
+			vfs_FormatFilePath(0, file->source, 0, arch);
 			strcat(arch, vfs_ArchiveExtensions + file->archive * 6);
 			vfs_ToBackslashes(arch);
 			zip = unzOpen(arch);
-			if (!zip) {
+			if (zip == 0) {
 				goto not_found;
 			}
-			vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) dir, (VFS_DIR*) file->source, entry);
-			strupr(entry);
+			vfs_FormatFilePath(file, dir, file->source, entry);
+			_strupr(entry);
 			if ((unsigned long) file->stamp > 0) {
 				err = unzGoToFilePos(zip, file->stamp, file->packed);
-				if (unzGetCurrentFileInfo(zip, info, name, 0x100, 0, 0, 0, 0) == 0) {
-					strupr(name);
-					vfs_ToSlashes(name);
-					if (info[8] > 0 && strcmp(entry, name) == 0) {
-						if (unzOpenCurrentFile(zip) != 0) {
-							goto close_zip;
-						}
-					allocate_member:
-						stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
-						((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b2 = 1;
-						((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b4 = 1;
-						*(char**) (stream + 0x100) = zip;
-						goto opened;
-					}
+				if (unzGetCurrentFileInfo(zip, info, name, 0x100, 0, 0, 0, 0) != 0) {
+					goto close;
 				}
-				else {
-					goto close_zip;
+				_strupr(name);
+				vfs_ToSlashes(name);
+				/* info[7]: uncompressed size, 0 for a directory */
+				if (info[7] > 0 && strcmp(entry, name) == 0) {
+				open_member:
+					err = unzOpenCurrentFile(zip);
 				}
 				if (err != 0) {
-					goto close_zip;
+					goto close;
 				}
-				goto allocate_member;
+				stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+				((vfs_mode_bits*) (stream + 0x13c))->b2 = 1;
+				((vfs_mode_bits*) (stream + 0x13c))->b4 = 1;
+				*(char**) (stream + 0x100) = zip;
+				goto opened;
 			}
 			do {
 				if (unzGetCurrentFileInfo(zip, info, name, 0x100, 0, 0, 0, 0) == 0) {
-					strupr(name);
+					_strupr(name);
 					vfs_ToSlashes(name);
-					if (info[8] > 0 && strcmp(entry, name) == 0) {
-						if (unzOpenCurrentFile(zip) == 0) {
-							goto allocate_member;
-						}
-						break;
+					if (info[7] > 0 && strcmp(entry, name) == 0) {
+						goto open_member;
 					}
 				}
 			} while (unzGoToNextFile(zip) == 0);
-		close_zip:
+		close:
 			unzClose(zip);
-		not_found:
-			sprintf(entry, "vfs_Tfopen: Could not find \"%s\"!!", path);
-			return stream;
 		}
-		modes[0] = "rt";
-		modes[1] = "rb";
-		vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) dir, 0, arch);
+		else {
+			modes[0] = "rt";
+			modes[1] = "rb";
+			vfs_FormatFilePath(file, dir, 0, arch);
+			vfs_ToBackslashes(arch);
+			if (packed) {
+				h = gzopen(arch, modes[binary]);
+			}
+			else {
+				h = fopen(arch, modes[binary]);
+			}
+			if (h != 0) {
+				stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+				*(void**) (stream + 0x100) = h;
+				((vfs_mode_bits*) (stream + 0x13c))->b4 = 0;
+			opened:
+				strcpy(stream, path);
+				((vfs_mode_bits*) (stream + 0x13c))->b5 = 0;
+				((vfs_mode_bits*) (stream + 0x13c))->read = 1;
+				((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
+				((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
+				vfs_OpenStreamCount++;
+			done:
+				return stream;
+			}
+		}
+	not_found:
+		sprintf(entry, "vfs_Tfopen: Could not find \"%s\"!!", path);
+		goto done;
+	}
+	for (p = path; *p != 0 && (*p == '\\' || *p == '/'); p++) {
+	}
+	strcpy(name, p);
+	vfs_ToSlashes(name);
+	strcpy(entry, name);
+	vfs_NormalizeCase(name);
+	file = vfs_LookupPath(name, root, &dir);
+	if (file == 0 || file->source != 0) {
+		if (!vfs_MakeDirs(entry, root)) {
+			return 0;
+		}
+		if (file == 0) {
+			vfs_AddFilePath(name, root, 0, 0, 0, 0, -1);
+			file = vfs_LookupPath(name, root, &dir);
+		}
+	}
+	if (file != 0) {
+		modes[0] = "wt";
+		modes[1] = "wb";
+		file->offset = -1;
+		file->source = 0;
+		file->stamp = 0;
+		vfs_FormatFilePath(file, dir, 0, arch);
 		vfs_ToBackslashes(arch);
 		if (packed) {
 			h = gzopen(arch, modes[binary]);
@@ -1893,66 +1910,20 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 			h = fopen(arch, modes[binary]);
 		}
 		if (h == 0) {
-			goto not_found;
+			goto done;
 		}
 		stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
 		*(void**) (stream + 0x100) = h;
-		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b4 = 0;
-	opened:
 		strcpy(stream, path);
-		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b5 = 0;
-		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->read = 1;
-		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b1 = binary;
-		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->compressed = packed;
-		vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
+		((vfs_mode_bits*) (stream + 0x13c))->read = 0;
+		((vfs_mode_bits*) (stream + 0x13c))->b5 = 0;
+		((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
+		((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
+		vfs_OpenStreamCount++;
+		goto done;
 	}
-	else {
-		for (p = path; *p && (*p == '\\' || *p == '/'); p++) {
-		}
-		strcpy(name, p);
-		vfs_ToSlashes(name);
-		strcpy(entry, name);
-		vfs_NormalizeCase(name);
-		file = (VFS_FILE_42ff50*) vfs_LookupPath(name, root, &dir);
-		if (!file || file->source) {
-			if (!vfs_MakeDirs(entry, root)) {
-				return 0;
-			}
-			if (!file) {
-				vfs_AddFilePath(name, root, 0, 0, 0, 0, -1);
-				file = (VFS_FILE_42ff50*) vfs_LookupPath(name, root, &dir);
-			}
-		}
-		if (file) {
-			modes[0] = "wt";
-			modes[1] = "wb";
-			file->offset = -1;
-			file->source = 0;
-			file->stamp = 0;
-			vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) dir, 0, arch);
-			vfs_ToBackslashes(arch);
-			if (packed) {
-				h = gzopen(arch, modes[binary]);
-			}
-			else {
-				h = fopen(arch, modes[binary]);
-			}
-			if (h == 0) {
-				return stream;
-			}
-			stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
-			*(void**) (stream + 0x100) = h;
-			strcpy(stream, path);
-			((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->read = 0;
-			((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b5 = 0;
-			((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b1 = binary;
-			((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->compressed = packed;
-			vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
-			return stream;
-		}
-		sprintf(entry, "vfs_Tfopen: Could write to \"%s\"!!", path);
-		ReportMessage(entry);
-	}
+	sprintf(entry, "vfs_Tfopen: Could write to \"%s\"!!", path);
+	ReportMessage(entry);
 	return stream;
 }
 #endif
