@@ -502,22 +502,20 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					kind = d3_OBJECT_CAMERA;
 					break;
 				case 3:
+				case 4:
 					kind = d3_OBJECT_MODEL;
 					break;
-				case 4:
+				case 5:
 					kind = 5;
 					break;
-				case 5:
+				case 6:
 					kind = 6;
 					break;
-				case 6:
+				case 7:
 					kind = 7;
 					break;
-				case 7:
+				case 8:
 					kind = 8;
-					break;
-				case 8: /* NOLINT(bugprone-branch-clone): preserve the native switch layout. */
-					kind = 2;
 					break;
 				default:
 					kind = 2;
