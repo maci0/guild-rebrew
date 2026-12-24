@@ -48,7 +48,6 @@ extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char* d2_InteriorBuilding;
 #include "Develop/Units/vfs/txt_text_ids.h"
-extern int g_14ad0d4;
 
 int gm_GetEntityMood(unsigned char* s);
 #ifdef REBREW_GOLD
@@ -141,7 +140,7 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, (int) txt_TextEntries[8043]);
 			}
 			else {
-				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0d4);
+				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, (int) txt_TextEntries[8045]);
 			}
 			if ((kind == 1 || kind == 2 || kind == 4 || kind == 7 || kind == 8 || *t == 0x10 || *t == 0x1e ||
 				 *t == 0x1f || *t == 0x1d) &&

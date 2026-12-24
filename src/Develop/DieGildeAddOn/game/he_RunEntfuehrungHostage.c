@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern int g_14b5280;
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern char* cm_PacketDeltaBase;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -86,7 +86,7 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 		if ((((HE_ACTION_RECORD*) eventTrack)->flags.u8 & 2) == 0) {
 			return;
 		}
-		he_RegisterApEvent(gebaeude_slot->entity_index.u16, (char*) g_14b5280, -2, 0);
+		he_RegisterApEvent(gebaeude_slot->entity_index.u16, txt_TextEntries[16344], -2, 0);
 		io_FormatTextBuffer(text, (char*) 0x19c2, eventTrack + 0xb4);
 		he_PostEntityMessage(geisel->entity_id.s32, geisel->entity_id.s32, text, 0, 0x5f0, 0);
 		if (besitzer == 0) {

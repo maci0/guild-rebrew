@@ -38,7 +38,6 @@ typedef struct {
 /* clang-format on */
 extern unsigned char g_slot_table[];
 #include "Develop/Units/vfs/txt_text_ids.h"
-extern int g_14b5674;
 extern int he_GraveSlotTextIds[];
 
 GV_SLOT_ENTRY* gv_FindSlotEntryFiltered(int, char*, unsigned char*, void*, int);
@@ -104,6 +103,6 @@ void d2_RunSeanceAction(char* e)
 		d3_EndCameraAndUiMode();
 	}
 	else {
-		d2_ShowModalMessageBox(g_14b5674, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[16597], 0);
 	}
 }

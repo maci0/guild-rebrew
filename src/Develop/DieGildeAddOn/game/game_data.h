@@ -1434,6 +1434,9 @@ extern int cut_TacticalCombatPaused;
 extern char cut_TrialVoteRecord1Field84[];
 extern char cut_TrialVoteRecord2Field84[];
 extern int cut_TurnDurationTicks;
+extern unsigned char d3_OptLodHandling;
+extern unsigned char d3_OptShadowDetail;
+extern unsigned char d3_OptTextureScale;
 extern int evt_BraceDepth;
 extern int* evt_CommandLineArgs;
 extern unsigned int evt_GlobalVariableCapacity;
@@ -1565,9 +1568,10 @@ extern int hst_DueEventEndOffset;
 extern int hst_DueHistoryScrollActive;
 extern int hst_HistoricalEntryCount;
 extern int hst_HistoricalRulerEntryCount;
-extern char* io_DirectivePrefixB[];
-extern char* io_DirectivePrefixE[];
-extern char* io_DirectivePrefixU[];
+/* Text entries with the prefixes of the numbers in a text directive, one per kind. */
+#define io_DirectivePrefixB (&txt_TextEntries[56])
+#define io_DirectivePrefixU (&txt_TextEntries[59])
+#define io_DirectivePrefixE (&txt_TextEntries[62])
 extern unsigned short io_KeyTranslateTable[];
 extern int io_LeftButtonDragLock;
 extern int io_MessageBoxClickPending;

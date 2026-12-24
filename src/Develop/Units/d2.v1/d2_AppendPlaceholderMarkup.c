@@ -47,11 +47,11 @@ typedef struct TEXT_PERSON {
 extern int hst_CommandlineErrorFlag;
 extern char* txt_TextEntries[];
 extern int txt_EntryVariantKinds[];
-extern char* io_DirectivePrefixB[];
-extern char* io_DirectivePrefixU[];
-extern char* io_DirectivePrefixE[];
-extern char* g_14a5450[];
-extern char* g_14a7bb0[];
+/* Text entries with the prefixes of the numbers, one per kind, and the names of the seasons. */
+#define io_DirectivePrefixB (&txt_TextEntries[56])
+#define io_DirectivePrefixU (&txt_TextEntries[59])
+#define io_DirectivePrefixE (&txt_TextEntries[62])
+#define TXT_SEASON_NAMES (&txt_TextEntries[76])
 
 int sprintf(char*, const char*, ...);
 int printf(const char*, ...);
@@ -277,7 +277,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					i++;
 					break;
 				case 'w':
-					strcpy(zwischen_buf, io_SelectDelimitedString(g_14a7bb0[0], 1, 8));
+					strcpy(zwischen_buf, io_SelectDelimitedString(txt_TextEntries[2596], 1, 8));
 					memmove(BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					break;
@@ -531,7 +531,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					break;
 				case 'D':
 					gm_PackGameTime(&spielzeit, datum);
-					sprintf(zwischen_buf, "%s %i", g_14a5450[gm_GetSeasonFromDate(datum)], datum[1]);
+					sprintf(zwischen_buf, "%s %i", TXT_SEASON_NAMES[gm_GetSeasonFromDate(datum)], datum[1]);
 					memmove(haupt_buf + i - 2 + strlen(zwischen_buf), haupt_buf + i, strlen(haupt_buf) + 2 - i);
 					memcpy(haupt_buf + i - 1, zwischen_buf, strlen(zwischen_buf));
 					break;

@@ -529,9 +529,6 @@ extern int d2_MouseX;         /* 0x0100f1e8 */
 #include "Develop/Units/d2.v1/d2_surface.h"
 /* clang-format on */
 
-extern char str_67d43c[];
-extern char str_67d444[];
-
 char* d2_GetBankEntry(char* p, int i);
 void d2_SetClipRect(int, int, int, int);
 int d2_DrawSpriteFromSet(int, int, int, char*, int);
@@ -561,8 +558,6 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 /* German operands paired with the native TL body; raw ones have no GOLDDETL
  * owner yet. */
 #define d2_DefaultFont d2_DefaultFontId
-#define str_67d43c "%i%%"
-#define str_67d444 ((char*) "%i")
 #endif
 #define SURF ((int*) surface)
 	typedef struct {
@@ -890,13 +885,13 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				tx = e->x + (cap->w - knob->w / 2 + pos);
 				ty = e->y + knob->h / 2 - d2_FontHeight / 2 + 2;
 				if (flags & 0x1000) {
-					sprintf(buf, str_67d43c, value);
+					sprintf(buf, "%i%%", value);
 				}
 				else if (flags & 0x800) {
-					sprintf(buf, str_67d43c, (int) (value * 100.0f / max + 0.5));
+					sprintf(buf, "%i%%", (int) (value * 100.0f / max + 0.5));
 				}
 				else {
-					sprintf(buf, str_67d444, value);
+					sprintf(buf, "%i", value);
 				}
 				d2_DrawWordWrappedText(tx, ty, knob->w, knob->h, surface, (int) buf, 8);
 			}
@@ -919,10 +914,10 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				d2_SetClipRect(0, 0, *(int*) &d2_ViewportWidth, *(int*) &d2_ScreenHeight);
 				d2_DrawDefaultFontText(e->x + (int) fill, e->y - 0x10, surface, num, 0);
 			}
-			sprintf(num, str_67d444, min);
+			sprintf(num, "%i", min);
 			n = (d2_FontHeight - cap->h) / 2 - 1;
 			d2_DrawDefaultFontText(e->x - d2_MeasureTextWidth(num, d2_CurrentFont) - 4, e->y - n, surface, num, 0);
-			sprintf(num, str_67d444, max);
+			sprintf(num, "%i", max);
 			d2_DrawDefaultFontText(e->x + e->width + 4, e->y - n, surface, num, 0);
 		}
 
@@ -1001,8 +996,6 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 #undef d2_Controls
 #undef d2_CurrentElementId
 #undef d2_DefaultFont
-#undef str_67d43c
-#undef str_67d444
 #endif
 }
 #endif
