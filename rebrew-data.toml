@@ -23999,13 +23999,13 @@ name = "hp_ProdEntryList"
 section = ".data"
 kind = "GLOBAL"
 note = "Existing reconstructed g_774a78 spelling, original identifier unknown. List-head DIR32 proven by shared lookup and other HP_PROD_ENTRY-pointer users. Identity only in virtual .data tail; complete allocation, backing, type and storage owner withheld. No new C storage or library provider. Evidence: .scratch/goal89-tu-wrapper/shared-proof.json."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
 storage_kind = "object"
 type = "HP_PROD_ENTRY *"
 size = 4
-file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
 
 ["GOLD.0x006f26c0".verification]
 status = "DISPLACED"
@@ -26468,11 +26468,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int"
 name = "msx_SavedTrackState"
 section = ".bss"
-file = "src/Develop/Units/Msx/msx_OverrideMusicTrack.c"
+file = "src/Develop/DieGildeAddOn/game/msx_OverrideMusicTrack.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (2 of 3 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
 size = 4
+moved_from = "src/Develop/Units/Msx/msx_OverrideMusicTrack.c"
 
 ["GOLDTL.0x00772d14".verification]
 status = "DISPLACED"
@@ -27303,11 +27304,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "unsigned char[4]"
 name = "msx_AudioVolumeSettings"
 section = ".bss"
-file = "src/Develop/Units/Msx/msx_ApplyAudioSettings.c"
+file = "src/Develop/DieGildeAddOn/game/msx_ApplyAudioSettings.c"
 note = "Type conflict canonicalized: majority .c declaration 'unsigned char[4]' (2 of 3 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
 size = 4
+moved_from = "src/Develop/Units/Msx/msx_ApplyAudioSettings.c"
 
 ["GOLDTL.0x007766a0".verification]
 status = "DISPLACED"
@@ -27448,12 +27450,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "HP_PROD_ENTRY *"
 name = "hp_ProdEntryList"
 section = ".bss"
-file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 note = "Type conflict canonicalized: majority .c declaration 'HP_PROD_ENTRY *' (4 of 5 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
 size = 4
 kind = "DATA"
+moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
 
 ["GOLDTL.0x00774a78".verification]
 status = "DISPLACED"
@@ -36320,9 +36323,10 @@ name = "hp_ProdEntryList"
 type = "HP_PROD_ENTRY *"
 section = ".data"
 size = 4
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
-file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
 
 ["GOLDDETL.0x0071dba0"]
 kind = "GLOBAL"
@@ -128497,10 +128501,11 @@ type = "char[3][50]"
 name = "d3snd_WindNames"
 size = 150
 section = ".data"
-file = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
+file = "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c"
 note = "Three 50-byte wind gust sample names (Boehe_Leicht_s, Boehe_Mittel_s, Boehe_Stark_s) indexed by d3snd_UpdateRainSoundTier; followed by the wind probability/volume/interval rows."
-updated_by = "data"
-updated_at = "2026-12-07T01:00:37+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
+moved_from = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
 
 ["GOLDDETL.0x0062bda8"]
 storage_kind = "object"
@@ -128508,10 +128513,11 @@ type = "char[3][50]"
 name = "d3snd_WindNames"
 size = 150
 section = ".data"
-file = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
+file = "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c"
 note = "Three 50-byte wind gust sample names (Boehe_Leicht_s, Boehe_Mittel_s, Boehe_Stark_s) indexed by d3snd_UpdateRainSoundTier; followed by the wind probability/volume/interval rows."
-updated_by = "data"
-updated_at = "2026-12-07T01:00:42+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
+moved_from = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
 
 ["GOLD.0x00602af0"]
 storage_kind = "object"
@@ -128519,11 +128525,11 @@ type = "char[3][50]"
 name = "d3snd_WindNames"
 size = 150
 section = ".data"
-file = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
+file = "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c"
 note = "Three 50-byte wind gust sample names (Boehe_Leicht_s, Boehe_Mittel_s, Boehe_Stark_s) indexed by d3snd_UpdateRainSoundTier; followed by the wind probability/volume/interval rows."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
+moved_from = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
 
 ["GOLD.0x00602af0".verification]
 status = "DISPLACED"
@@ -128681,16 +128687,16 @@ section = ".data"
 kind = "STRING"
 
 ["GOLD.0x0062c284"]
-file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 name = "str_hp_AddProdSetting"
 kind = "DATA"
 type = "char[18]"
 storage_kind = "literal"
 size = 18
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
 section = ".data"
-status = "DISPLACED"
+moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
 
 ["GOLD.0x0062c284".verification]
 status = "DISPLACED"
@@ -128701,26 +128707,28 @@ built_va = "0x1cf0428"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDTL.0x006ab3f4"]
-file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 name = "str_hp_AddProdSetting"
 kind = "DATA"
 type = "char[18]"
 storage_kind = "literal"
 size = 18
-updated_by = "data"
-updated_at = "2026-12-14T12:30:45+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
 section = ".data"
+moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
 
 ["GOLDDETL.0x0065553c"]
-file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 name = "str_hp_AddProdSetting"
 kind = "DATA"
 type = "char[18]"
 storage_kind = "literal"
 size = 18
-updated_by = "data"
-updated_at = "2026-12-14T12:31:12+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:13:21+00:00"
 section = ".data"
+moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
 
 ["GOLD.0x005fcde0"]
 file = "src/Develop/Units/d3/d3s_CreateCache.c"

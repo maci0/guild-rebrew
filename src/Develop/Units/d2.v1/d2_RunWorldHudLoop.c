@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
+#include "Develop/DieGildeAddOn/game/sound.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/sound/sound.h"
 extern int g_677508;
 extern int d3_FloorGeometryDirty;
 extern int d3_CurrentFloor;

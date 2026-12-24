@@ -50,7 +50,7 @@ skip_header_symbols = [
 "Develop/Units/dd_vesa" = "Develop/Units/dd_vesa/dd_vesa.h"
 "Develop/Units/m_alloc" = "Develop/Units/m_alloc/m_alloc.h"
 "Develop/Units/net" = "Develop/Units/net/net.h"
-"Develop/Units/sound" = "Develop/Units/sound/sound.h"
+"Develop/Units/sound" = "Develop/DieGildeAddOn/game/sound.h"
 "Develop/Units/vfs" = "Develop/Units/vfs/vfs.h"
 
 [prefix_modules]

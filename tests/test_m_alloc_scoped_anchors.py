@@ -71,7 +71,7 @@ EXPECTED = {
             ("GOLDDETL", "0x004507c0"),
         ]
     },
-    "Units/d3/d3snd_StopTrackedVoices.c": {
+    "DieGildeAddOn/game/d3snd_StopTrackedVoices.c": {
         "d3snd_StopTrackedVoices": [
             ("GOLD", "0x004c01b0"),
             ("GOLDTL", "0x004c09b0"),
@@ -106,7 +106,7 @@ EXPECTED = {
             ("GOLDDE", "0x004bb810"),
         ]
     },
-    "Units/m_alloc/hp_UpdateProdSetting.c": {
+    "DieGildeAddOn/game/hp_UpdateProdSetting.c": {
         "ls_FreeProdNodes": [
             ("GOLD", "0x005a84e0"),
             ("GOLDTL", "0x005b1960"),
@@ -126,7 +126,7 @@ EXPECTED = {
             ("GOLDDE", "0x005a84d0"),
         ],
     },
-    "Units/m_alloc/hp_prod_setting_lookup.c": {
+    "DieGildeAddOn/game/hp_prod_setting_lookup.c": {
         "hp_FindProdSettingNode": [
             ("GOLD", "0x005a8600"),
             ("GOLDTL", "0x005b1a80"),
@@ -154,7 +154,7 @@ EXPECTED = {
             ("GOLDDE", "0x00531ba0"),
         ]
     },
-    "Units/m_alloc/hmt_CreateBinaryFile.c": {
+    "DieGildeAddOn/game/hmt_CreateBinaryFile.c": {
         "hmt_CreateBinaryFile": [
             ("GOLD", "0x004ac440"),
             ("GOLDTL", "0x004ac560"),
@@ -191,7 +191,7 @@ EXPECTED = {
             ("GOLDDE", "0x0040f4f0"),
         ]
     },
-    "Units/m_alloc/hp_SetProdSettingScale.c": {
+    "DieGildeAddOn/game/hp_SetProdSettingScale.c": {
         "hp_SetProdSettingScale": [
             ("GOLD", "0x005a8a50"),
             ("GOLDTL", "0x005b1ed0"),
@@ -218,7 +218,7 @@ EXPECTED = {
             ("GOLDTL", "0x00424270"),
         ]
     },
-    "Unassigned/rt_AllocRoutePoint.c": {
+    "DieGildeAddOn/game/rt_AllocRoutePoint.c": {
         "rt_AllocRoutePoint": [
             ("GOLD", "0x004bd950"),
             ("GOLDTL", "0x004be1f0"),
@@ -367,12 +367,12 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
         "Units/d3/d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
         "Units/d3/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
         "DieGildeAddOn/game/evt_AllocVariable.c": ("#include <string.h>", "memset("),
-        "Units/m_alloc/hmt_CreateBinaryFile.c": (
+        "DieGildeAddOn/game/hmt_CreateBinaryFile.c": (
             "#include <windows.h>",
             "GetPrivateProfileStringA(",
         ),
         "DieGildeAddOn/game/main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
-        "Unassigned/rt_AllocRoutePoint.c": ("#include <string.h>", "memset("),
+        "DieGildeAddOn/game/rt_AllocRoutePoint.c": ("#include <string.h>", "memset("),
     }
     for name, (include, call) in expectations.items():
         text = (DEVELOP / name).read_text(encoding="latin-1")

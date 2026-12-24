@@ -38,7 +38,7 @@ def test_scoped_pool_head_extents() -> None:
     # char[4] pool heads (one pointer) in data rows; allocator call sites
     # pass the array decay / &head. Ambient allocation: 0x2480 = 32 * 0x124.
     assert 0x2480 == 32 * 0x124
-    hp = _read(ROOT / "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c")
+    hp = _read(ROOT / "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c")
     assert "HP_PROD_LOOKUP_ENTRY hp_SpecialProdEntries[]" in hp
     assert "gm_RecipeTable[37]" in hp
     # HP_PROD_LOOKUP_ENTRY is 0x15 bytes (3 entries = 63-byte data rows).

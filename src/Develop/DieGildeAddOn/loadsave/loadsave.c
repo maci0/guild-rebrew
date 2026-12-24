@@ -1107,7 +1107,7 @@ int ls_SaveEntities(void* s)
 }
 
 #if defined(REBREW_SERVERDE)
-#include "../../Units/vfs/vfs_WriteFigure.c"
+#include "vfs_WriteFigure.c"
 #endif
 
 /* Client-only (TL 0x520310, discarded): writes the five town tables and four city records that
