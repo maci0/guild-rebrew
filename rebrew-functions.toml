@@ -232033,13 +232033,14 @@ kind = "FUNCTION"
 ["GOLD.0x004f6f10"]
 size = 236
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T00:22:50+00:00"
-file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
-name = "lb_ExPlayerRecordBroadcast"
-symbol = "_lb_ExPlayerRecordBroadcast"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:38:55+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
+name = "gm_HandleIncitingHatredPrivilege"
+symbol = "_gm_HandleIncitingHatredPrivilege"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLD.0x004f6f10".verification]
 source_hash = "309a64b10ddb4d0243c60d1732c5ad566c357954cde5654110098fba9859f02a"
@@ -471973,13 +471974,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004f6f10"]
 size = 236
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
-name = "lb_ExPlayerRecordBroadcast"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:39:01+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
+name = "gm_HandleIncitingHatredPrivilege"
 kind = "FUNCTION"
-symbol = "_lb_ExPlayerRecordBroadcast"
+symbol = "_gm_HandleIncitingHatredPrivilege"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDE.0x004f6f10".verification]
 source_hash = "309a64b10ddb4d0243c60d1732c5ad566c357954cde5654110098fba9859f02a"
@@ -633867,13 +633869,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004e50e0"]
 size = 236
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
-name = "lb_ExPlayerRecordBroadcast"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:39:07+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
+name = "gm_HandleIncitingHatredPrivilege"
 kind = "FUNCTION"
-symbol = "_lb_ExPlayerRecordBroadcast"
+symbol = "_gm_HandleIncitingHatredPrivilege"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDDETL.0x004e50e0".verification]
 source_hash = "309a64b10ddb4d0243c60d1732c5ad566c357954cde5654110098fba9859f02a"
@@ -874680,13 +874683,14 @@ measured_at = "2026-12-12T00:55:27+00:00"
 ["GOLDTL.0x004f9300"]
 size = 236
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-20T07:25:47+00:00"
-file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
-symbol = "_lb_ExPlayerRecordBroadcast"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:38:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
+symbol = "_gm_HandleIncitingHatredPrivilege"
 kind = "FUNCTION"
-name = "lb_ExPlayerRecordBroadcast"
+name = "gm_HandleIncitingHatredPrivilege"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 
 ["GOLDTL.0x004f9300".verification]
 source_hash = "309a64b10ddb4d0243c60d1732c5ad566c357954cde5654110098fba9859f02a"
