@@ -102,57 +102,58 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	rec = &prototypes[(unsigned char) type];
 	geb->type.c = geb_type;
 	{
-		char buf[0x100];
+		char buf[0x400];
 
 		sprintf(buf, s_699858, gm_NextEntityId, (unsigned char) type);
-		geb->entity_id.s32 = gm_NextEntityId;
-		gm_NextEntityId = gm_NextEntityId + 1;
-		geb->owner_slot_index.u16 = owner;
-		geb->slot_index.u16 = owner;
-		geb->interior_object_id = 0;
-		geb->f_2b = 0;
-		geb->f_2f = 0;
-		geb->object_list_head.s32 = 0;
-		geb->scene_object.s32 = 0;
-		geb->f_30 = 0;
-		geb->ai_budget_allowance = 0x7d00;
-		geb->wage_percent = 0x64;
-		geb->work_intensity_level = 2;
-		geb->goods_price_percent = 0x64;
-		geb->trade_price_multiplier.s32 = 0x3f800000;
-		geb->condition_percent.c = 0x64;
-		geb->smoke_script_id = -1;
-		if (owner != 0xffff) {
-			if (((ENTITY_RECORD*) gm_EntitySlotTable)[owner].entity_state == 6) {
-				hp_AddProdSetting((char*) geb);
-			}
+	}
+	geb->entity_id.s32 = gm_NextEntityId;
+	gm_NextEntityId = gm_NextEntityId + 1;
+	geb->owner_slot_index.u16 = owner;
+	geb->slot_index.u16 = owner;
+	geb->interior_object_id = 0;
+	geb->f_2b = 0;
+	geb->f_2f = 0;
+	geb->object_list_head.s32 = 0;
+	geb->scene_object.s32 = 0;
+	geb->f_30 = 0;
+	geb->ai_budget_allowance = 0x7d00;
+	geb->wage_percent = 0x64;
+	geb->work_intensity_level = 2;
+	geb->goods_price_percent = 0x64;
+	geb->trade_price_multiplier.s32 = 0x3f800000;
+	geb->condition_percent.c = 0x64;
+	geb->smoke_script_id = -1;
+	if (owner != 0xffff) {
+		if (((ENTITY_RECORD*) gm_EntitySlotTable)[owner].entity_state == 6) {
+			hp_AddProdSetting((char*) geb);
 		}
-		memset(((char*) geb) + 0x99, 0, 0x10);
-		geb->f_a5 = -1;
-		geb->f_99 |= 1;
-		{
-			int fill_len = 0x30;
-			char* fill_dst = ((char*) geb) + 0x65;
+	}
+	memset(((char*) geb) + 0x99, 0, 0x10);
+	geb->f_a5 = -1;
+	geb->f_99 |= 1;
+	{
+		int fill_len = 0x30;
+		char* fill_dst = ((char*) geb) + 0x65;
 
 #ifdef NOASM
-			{
-				char* fill_dst_ = (char*) (fill_dst);
-				int fill_len_ = (int) (fill_len);
+		{
+			char* fill_dst_ = (char*) (fill_dst);
+			int fill_len_ = (int) (fill_len);
 
-				while (fill_len_-- > 0) {
-					*fill_dst_++ = 0;
-				}
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
 			}
+		}
 #else
-			/* Block fill: zero (or, for the value variant, fill with the low
-			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
-			 * boundary, then dwords, then the tail. Inputs: edi destination,
-			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
-			 * saves the ebx and edi it sees used. Asm because the original
-			 * likely used an inline asm fill macro, and no MSVC 6 memset
-			 * spelling emits this sequence (docs/handwritten-asm.md). */
-			/* clang-format off */
-			__asm {
+		/* Block fill: zero (or, for the value variant, fill with the low
+		 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
+		 * boundary, then dwords, then the tail. Inputs: edi destination,
+		 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
+		 * saves the ebx and edi it sees used. Asm because the original
+		 * likely used an inline asm fill macro, and no MSVC 6 memset
+		 * spelling emits this sequence (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
 		mov edi, fill_dst    ; edi = destination
 		mov ebx, fill_len    ; ebx = byte count
 		xor eax, eax         ; fill value 0
@@ -168,42 +169,41 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	fill_end:
 		add ecx, ebx         ; ecx = remaining bytes
 		rep stosb            ; fill one byte at a time
-			}
-			/* clang-format on */
-#endif
 		}
-		n = 0;
-		if (*BUILDING_NAMES[(unsigned char) type].alias[0] != 0) {
-			strcpy(((char*) geb) + 5, BUILDING_NAMES[(unsigned char) type].name);
+		/* clang-format on */
+#endif
+	}
+	n = 0;
+	if (*BUILDING_NAMES[(unsigned char) type].alias[0] != 0) {
+		strcpy(((char*) geb) + 5, BUILDING_NAMES[(unsigned char) type].name);
+	}
+	else {
+		geb->name_first_byte.c = str_empty;
+	}
+	for (i = 0; i < 12; i++) {
+		if (*BUILDING_NAMES[(unsigned char) type].alias[i] == 0) {
+			continue;
+		}
+		strcpy(tmp, BUILDING_NAMES[(unsigned char) type].alias[i]);
+		for (j = 0; j < 0x100; j++) {
+			if (lpGebaeudeINST[j * 0xa9] != 0 && strcmp(lpGebaeudeINST + j * 0xa9 + 5, tmp) == 0) {
+				break;
+			}
+		}
+		if (j < 0x100) {
+			continue;
+		}
+		if (strlen(tmp) < 0x20) {
+			strcpy(names[n++], tmp);
 		}
 		else {
-			geb->name_first_byte.c = str_empty;
-		}
-		for (i = 0; i < 12; i++) {
-			if (*BUILDING_NAMES[(unsigned char) type].alias[i] == 0) {
-				continue;
-			}
-			strcpy(tmp, BUILDING_NAMES[(unsigned char) type].alias[i]);
-			for (j = 0; j < 0x100; j++) {
-				if (lpGebaeudeINST[j * 0xa9] != 0 && strcmp(lpGebaeudeINST + j * 0xa9 + 5, tmp) == 0) {
-					break;
-				}
-			}
-			if (j < 0x100) {
-				continue;
-			}
-			if (strlen(tmp) < 0x20) {
-				strcpy(names[n++], tmp);
-			}
-			else {
-				char msg[0x200];
+			char msg[0x200];
 
-				sprintf(msg, s_69983c, tmp);
-			}
+			sprintf(msg, s_69983c, tmp);
 		}
-		if (n != 0) {
-			strcpy(((char*) geb) + 5, names[gm_RandomMod(n) & 0xffff]);
-		}
+	}
+	if (n != 0) {
+		strcpy(((char*) geb) + 5, names[gm_RandomMod(n) & 0xffff]);
 	}
 	for (i = 0; i < 0x40; i++) {
 		comp = rec->components[i];
