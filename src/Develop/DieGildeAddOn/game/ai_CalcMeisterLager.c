@@ -47,7 +47,6 @@ extern int g_100b0f4;
 extern float g_100b0e0;
 extern int g_100d10c;
 extern float g_100d0f4;
-extern LightState ai_MeisterDebugState;
 
 char* gm_QueryEntities(int, int, int, int, int, ...);
 void gm_TryAutoUpgradeBuildingSlots(char*, char*, int);
@@ -153,9 +152,9 @@ void ai_CalcMeisterLager(char* meister)
 			ai_RebalanceCityStock(meister, warehouse);
 		}
 		if (ai_MeisterDebugState.owner == *(char**) (meister + 0x16c)) {
-			for (i = 0; ai_MeisterDebugState.count < 4 && i < ai_ResourceRequestCount; i++) {
-				ai_MeisterDebugState.lights[ai_MeisterDebugState.count] = ai_ResourceRequests[i];
-				ai_MeisterDebugState.count++;
+			for (i = 0; ai_MeisterDebugState.tracked_count < 4 && i < ai_ResourceRequestCount; i++) {
+				ai_MeisterDebugState.entries[ai_MeisterDebugState.tracked_count] = ai_ResourceRequests[i];
+				ai_MeisterDebugState.tracked_count++;
 			}
 		}
 	}

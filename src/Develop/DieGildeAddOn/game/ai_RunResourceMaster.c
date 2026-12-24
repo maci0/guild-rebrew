@@ -46,19 +46,6 @@ typedef struct {
 	int used;                     /* +0x20 */
 } MEISTER_REQUEST;                /* SIZE 0x24 */
 
-/* The 0xb00-byte debug block behind ai_MeisterDebugState. */
-typedef struct {
-	char* owner;                           /* +0x000 */
-	char pad_4[0x10];                      /* +0x004 */
-	int helper_count;                      /* +0x014 */
-	int tracked_count;                     /* +0x018 */
-	int dispatched_count;                  /* +0x01c */
-	int entry_counts[8];                   /* +0x020 */
-	PRODUCTION_GOODS_RECORD tracked[4];    /* +0x040 */
-	PRODUCTION_GOODS_RECORD dispatched[4]; /* +0x1a0 */
-	GOODS_PLAN_ENTRY entries[32];          /* +0x300 */
-} MEISTER_DEBUG_BLOCK;
-
 /* Building interior: a square tile map and eight named layers. */
 typedef struct {
 	int size;             /* +0x0000 */
@@ -73,7 +60,6 @@ typedef struct {
 } INTERIOR_SCENE;
 
 extern pos14_7f4c00 gm_GameTime;
-extern LightState ai_MeisterDebugState;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d3_Universes[];
@@ -118,7 +104,6 @@ int plt_CheckZoneAvailability(int, unsigned int, unsigned int, int);
 #define ENTITIES ((ENTITY_SLOT*) gm_EntitySlotTable)
 #define HOME ((BUILDING_RECORD*) meister->home_building.p)
 #define HOME_CATEGORY (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[HOME->type.u8].category)
-#define MEISTER_DEBUG (*(MEISTER_DEBUG_BLOCK*) &ai_MeisterDebugState)
 
 #if defined(REBREW_GOLD)
 #define INTERIOR(slot) (*(INTERIOR_SCENE**) (d3_Universes + 0xac + (slot) * 0x3e0))
@@ -374,8 +359,8 @@ planned:
 			request.workers++;
 		}
 	}
-	if (MEISTER_DEBUG.owner == meister->home_building.p) {
-		MEISTER_DEBUG.helper_count = request.workers;
+	if (ai_MeisterDebugState.owner == meister->home_building.p) {
+		ai_MeisterDebugState.helper_count = request.workers;
 	}
 	request.jobs = 0;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
@@ -451,18 +436,24 @@ planned:
 					request.kind = 3;
 					request.rec = &PLANS[i];
 					ai_DispatchMeisterAction(&request);
-					if (MEISTER_DEBUG.owner == meister->home_building.p && MEISTER_DEBUG.dispatched_count < 4) {
-						MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *request.rec;
-						MEISTER_DEBUG.dispatched_count++;
+					if (ai_MeisterDebugState.owner == meister->home_building.p &&
+						ai_MeisterDebugState.dispatched_count < 4) {
+						*(
+							 PRODUCTION_GOODS_RECORD*
+						) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] = *request.rec;
+						ai_MeisterDebugState.dispatched_count++;
 					}
 				}
 				else {
 					request.kind = 0x28;
 					request.rec = &PLANS[i];
 					ai_DispatchMeisterAction(&request);
-					if (MEISTER_DEBUG.owner == meister->home_building.p && MEISTER_DEBUG.dispatched_count < 4) {
-						MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *request.rec;
-						MEISTER_DEBUG.dispatched_count++;
+					if (ai_MeisterDebugState.owner == meister->home_building.p &&
+						ai_MeisterDebugState.dispatched_count < 4) {
+						*(
+							 PRODUCTION_GOODS_RECORD*
+						) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] = *request.rec;
+						ai_MeisterDebugState.dispatched_count++;
 					}
 				}
 			}
@@ -470,9 +461,11 @@ planned:
 				request.kind = 4;
 				request.rec = &PLANS[i];
 				ai_DispatchMeisterAction(&request);
-				if (MEISTER_DEBUG.owner == meister->home_building.p && MEISTER_DEBUG.dispatched_count < 4) {
-					MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *request.rec;
-					MEISTER_DEBUG.dispatched_count++;
+				if (ai_MeisterDebugState.owner == meister->home_building.p &&
+					ai_MeisterDebugState.dispatched_count < 4) {
+					*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] =
+						*request.rec;
+					ai_MeisterDebugState.dispatched_count++;
 				}
 			}
 		}
