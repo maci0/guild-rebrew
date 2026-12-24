@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/client_types.h"
 
 #include <string.h>
@@ -10,8 +11,7 @@ extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
-extern float g_100a0a0;
-extern float g_100a0c0[];
+extern AM_METHOD am_Methods[];
 
 char* gm_FindPublicTreasury(int k);
 void cm_SendLogAction(char* s);
@@ -52,7 +52,8 @@ int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order)
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd("upgr_brunnen");
 		if (*(int*) (primary_order + 0x10) > 0 && *(int*) (primary_order + 0x10) < 4) {
-			g_100a0c0[*(int*) (primary_order + 0x10) * 2] = g_100a0a0 + g_100a0a0;
+			am_Methods[am_METHOD_BAUMEISTER].saved_effects[*(int*) (primary_order + 0x10)].value =
+				am_Methods[am_METHOD_BAUMEISTER].effects[0].value + am_Methods[am_METHOD_BAUMEISTER].effects[0].value;
 		}
 		return 0x2f;
 	}
@@ -68,7 +69,9 @@ int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order)
 			);
 			cm_SendTraceEnd("bau_brunnen");
 			if (*(int*) (primary_order + 0x10) > 0 && *(int*) (primary_order + 0x10) < 4) {
-				g_100a0c0[*(int*) (primary_order + 0x10) * 2] = g_100a0a0 + g_100a0a0;
+				am_Methods[am_METHOD_BAUMEISTER].saved_effects[*(int*) (primary_order + 0x10)].value =
+					am_Methods[am_METHOD_BAUMEISTER].effects[0].value +
+					am_Methods[am_METHOD_BAUMEISTER].effects[0].value;
 			}
 			return 0x2f;
 		}
