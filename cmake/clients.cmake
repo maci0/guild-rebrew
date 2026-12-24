@@ -140,12 +140,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_InflateObject.c)
   # GOLD.* edition twins folded into shared files; keep each contribution
   # at the former GOLD.* slot (apply later slots first).
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c
-    src/Develop/DieGildeAddOn/loadsave/loadsave.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunCourtship.c
     src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/loadsave/ls_RebindSavedSceneRefs.c
-    src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c
     src/Develop/DieGildeAddOn/game/GetCharacterHandle.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c
@@ -380,7 +376,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CollectEnemyWareNode.c
     src/Develop/Units/d3/d3_CollectObjectCallback.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ClearAuxSlotState.c
-    src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c)
+    src/Develop/Units/d3/d3_ClearSceneObjectCache.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c
     src/Develop/Units/d3/d3_CalcObjectWorldBounds.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ApplyObjectAnimation.c
@@ -553,8 +549,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_StartScreenFade.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateEntityFlagPennant.c
     src/Develop/DieGildeAddOn/game/gm_GetGedichtCount.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadSceneAndTerrain.c
-    src/Develop/Units/d3/d3_LoadScene.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
