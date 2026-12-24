@@ -1543,7 +1543,7 @@ void* d3_CreateObjectParticleEffect(
 	return s;
 }
 
-#ifndef REBREW_GOLD
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 static const double dbl_9_6 = 9.6f;
 static const double dbl_2_div_9 = 0.2222222222222222;
 static const double dbl_2_div_7 = 0.2857142857142857;
