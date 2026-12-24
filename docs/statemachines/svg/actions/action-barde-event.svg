@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 913 1036" width="913" height="1036" role="img" aria-labelledby="t d" data-machine="action-barde-event" data-body="0 74 913 962">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 913 1036" width="913" height="1036" role="img" aria-labelledby="t d" data-machine="action-barde-event" data-key="fb46cb45d1a0" data-body="0 74 913 962">
 <title id="t">Barde (bard) event (kind 0x6b)</title><desc id="d">Runs the Barde (bard) town event, kind 0x6b. It picks a Gedicht (poem), waits some days, announces the performance to every player entity, keeps the bard scene script alive until hour 20, then cleans up and starts the next cycle. The cycle repeats until the record is cancelled. Kind 0x6b is HE_BARDE (bard) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

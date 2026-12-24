@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1067 552" width="1067" height="552" role="img" aria-labelledby="t d" data-machine="plant-slot-lifecycle" data-body="0 74 1067 478">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1067 552" width="1067" height="552" role="img" aria-labelledby="t d" data-machine="plant-slot-lifecycle" data-key="79ee4440a61e" data-body="0 74 1067 478">
 <title id="t">Plant slot lifecycle (Pflanzen map)</title><desc id="d">One of the 64 plant slots (0x18 bytes each) in a garden building's Pflanzen map (plant map). The byte at +0xd is 0xff for a free slot and otherwise the growth stage. The stage starts at 1 when a plant is set, rises by one per round update up to the plant's maximum, and returns to 0xff when the slot is cleared.</desc>
 <style>
 .fa-bg{fill:#0a1130}

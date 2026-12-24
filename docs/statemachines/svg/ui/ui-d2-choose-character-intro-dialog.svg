@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 572" width="552" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-character-intro-dialog" data-body="0 74 552 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 572" width="552" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-character-intro-dialog" data-key="27059fb3a697" data-body="0 74 552 498">
 <title id="t">Character creation mode dialog</title><desc id="d">New game step that shows two radio options for how the character is created. The radio choice is never read: the result depends only on the button, 1 on accept or Enter, 0 on the cancel button and -1 on Esc or right click.</desc>
 <style>
 .fa-bg{fill:#0a1130}

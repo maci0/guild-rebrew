@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "gm_HandleCannonAimInput",
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c",
       "module": "GOLDTL",
       "va": "0x00536740",
       "basis": "source"
@@ -118,7 +117,7 @@
         "cut_UpdateActiveBombs"
       ],
       "doc": "The player presses Right Shift and the aiming cursor appears.",
-      "src": "gm_HandleCannonAimInput.c:24"
+      "src": "gm_HandleCannonAimInput:10"
     },
     {
       "from": "idle",
@@ -128,7 +127,7 @@
         "cut_UpdateActiveBombs"
       ],
       "doc": "Nothing to aim. Running bombs are still updated.",
-      "src": "gm_HandleCannonAimInput.c:23"
+      "src": "gm_HandleCannonAimInput:9"
     },
     {
       "from": "aiming",
@@ -139,7 +138,7 @@
         "cut_UpdateActiveBombs"
       ],
       "doc": "The player keeps aiming; this frame's mouse buttons are checked.",
-      "src": "gm_HandleCannonAimInput.c:24"
+      "src": "gm_HandleCannonAimInput:10"
     },
     {
       "from": "aiming",
@@ -149,7 +148,7 @@
         "cut_UpdateActiveBombs"
       ],
       "doc": "The player let go of Right Shift. The function stops setting cursor 0x21 and ignores the mouse buttons; it does not reset the cursor itself.",
-      "src": "gm_HandleCannonAimInput.c:24"
+      "src": "gm_HandleCannonAimInput:10"
     },
     {
       "from": "shoot",
@@ -164,7 +163,7 @@
         "cut_PlayHitReaction"
       ],
       "doc": "The shot is heard and the character under the mouse reacts to being hit. The selected person is cleared.",
-      "src": "gm_HandleCannonAimInput.c:26"
+      "src": "gm_HandleCannonAimInput:12"
     },
     {
       "from": "shoot",
@@ -177,13 +176,13 @@
         "sb_PlayVoice"
       ],
       "doc": "The shot is heard but nobody is under the mouse. The selected person is cleared.",
-      "src": "gm_HandleCannonAimInput.c:26"
+      "src": "gm_HandleCannonAimInput:12"
     },
     {
       "from": "shoot",
       "to": "bomb",
       "doc": "The left button was not pressed, so no shot is fired.",
-      "src": "gm_HandleCannonAimInput.c:26"
+      "src": "gm_HandleCannonAimInput:12"
     },
     {
       "from": "bomb",
@@ -199,7 +198,7 @@
         "io_ClearInputButtonFlags"
       ],
       "doc": "A bomb appears on the ground where the player pointed, and the click is consumed.",
-      "src": "gm_HandleCannonAimInput.c:33"
+      "src": "gm_HandleCannonAimInput:19"
     },
     {
       "from": "bomb",
@@ -211,13 +210,13 @@
         "io_ClearInputButtonFlags"
       ],
       "doc": "The ray met no ground, or the hit point has no grid position. The click is consumed without effect.",
-      "src": "gm_HandleCannonAimInput.c:33"
+      "src": "gm_HandleCannonAimInput:19"
     },
     {
       "from": "bomb",
       "to": "aiming",
       "doc": "The right button was not released, so no bomb is placed.",
-      "src": "gm_HandleCannonAimInput.c:33"
+      "src": "gm_HandleCannonAimInput:19"
     }
   ],
   "notes": [

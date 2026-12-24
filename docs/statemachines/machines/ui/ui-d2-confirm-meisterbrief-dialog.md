@@ -51,15 +51,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Build entries by mode | The request window appears centered over the workshop view. | `request_sent = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_SetForm` `d2_InitWindowBounds` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` | `d2_ConfirmMeisterbrief.c:84` |
-| 1 | Build entries by mode | automatic | `mode == 0x20` | Dialog loop | The player does not yet meet the listed level: the text explains this and offers to request anyway or to leave. |  | `io_AppendText` `d2_GetWindowListItem` | `d2_ConfirmMeisterbrief.c:91` |
-| 2 | Build entries by mode | automatic | `mode == 0x10` | Dialog loop | The player meets the level: two text lines and a single confirm entry are shown. |  | `io_AppendText` `d2_GetWindowListItem` | `d2_ConfirmMeisterbrief.c:96` |
-| 3 | Build entries by mode | automatic |  | Unknown mode | Any other mode has no layout here, so the window is removed again without a loop. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief.c:101` |
-| 4 | Dialog loop | right-click |  | Dialog loop | A right click leaves the dialog without a request. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief.c:106` |
-| 5 | Dialog loop | confirm | `!action_queued` | Dialog loop | No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown. | `request_sent = 1`<br>`close_requested = 1` | `he_StartHandlungSearch` `gm_CheckEntityType` `cm_SendCopyEntityData` `io_FormatTextBuffer` `d2_ResetSelectionAndInput` `d2_ShowModalMessageBox` | `d2_ConfirmMeisterbrief.c:116` |
-| 6 | Dialog loop | confirm | `action_queued` | Dialog loop | A request for this building is already pending, so the dialog closes without a second packet and without the notice. | `close_requested = 1` | `he_StartHandlungSearch` | `d2_ConfirmMeisterbrief.c:140` |
-| 7 | Dialog loop | decline | `mode == 0x20` | Dialog loop | The player chooses the decline entry, which exists only in the two entry layout. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief.c:142` |
-| 8 | Dialog loop | frame | `close_requested` | Closed | The request window is removed. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief.c:147` |
+| 0 | Not running | enter |  | Build entries by mode | The request window appears centered over the workshop view. | `request_sent = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_SetForm` `d2_InitWindowBounds` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` | `d2_ConfirmMeisterbrief:12` |
+| 1 | Build entries by mode | automatic | `mode == 0x20` | Dialog loop | The player does not yet meet the listed level: the text explains this and offers to request anyway or to leave. |  | `io_AppendText` `d2_GetWindowListItem` | `d2_ConfirmMeisterbrief:19` |
+| 2 | Build entries by mode | automatic | `mode == 0x10` | Dialog loop | The player meets the level: two text lines and a single confirm entry are shown. |  | `io_AppendText` `d2_GetWindowListItem` | `d2_ConfirmMeisterbrief:24` |
+| 3 | Build entries by mode | automatic |  | Unknown mode | Any other mode has no layout here, so the window is removed again without a loop. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief:29` |
+| 4 | Dialog loop | right-click |  | Dialog loop | A right click leaves the dialog without a request. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief:34` |
+| 5 | Dialog loop | confirm | `!action_queued` | Dialog loop | No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown. | `request_sent = 1`<br>`close_requested = 1` | `he_StartHandlungSearch` `gm_CheckEntityType` `cm_SendCopyEntityData` `io_FormatTextBuffer` `d2_ResetSelectionAndInput` `d2_ShowModalMessageBox` | `d2_ConfirmMeisterbrief:44` |
+| 6 | Dialog loop | confirm | `action_queued` | Dialog loop | A request for this building is already pending, so the dialog closes without a second packet and without the notice. | `close_requested = 1` | `he_StartHandlungSearch` | `d2_ConfirmMeisterbrief:68` |
+| 7 | Dialog loop | decline | `mode == 0x20` | Dialog loop | The player chooses the decline entry, which exists only in the two entry layout. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief:70` |
+| 8 | Dialog loop | frame | `close_requested` | Closed | The request window is removed. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief:75` |
 
 ## Events
 

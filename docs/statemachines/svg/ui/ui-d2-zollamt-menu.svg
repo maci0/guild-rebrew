@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1545 464" width="1545" height="464" role="img" aria-labelledby="t d" data-machine="ui-d2-zollamt-menu" data-body="0 74 1545 390">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1545 464" width="1545" height="464" role="img" aria-labelledby="t d" data-machine="ui-d2-zollamt-menu" data-key="4f90ed306702" data-body="0 74 1545 390">
 <title id="t">Zollamt (customs office) menu</title><desc id="d">Frame loop of the customs office. All hotspots and the click test need UI flag 0x200. The customs cash box hotspot exists only when the building has upgrade 0x147 or 0x148.</desc>
 <style>
 .fa-bg{fill:#0a1130}

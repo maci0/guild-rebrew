@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) event)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitEntlassen.c",
       "function": "he_InitEntlassen",
       "module": "GOLDTL",
       "va": "0x005660d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_HandleEntlassen.c",
       "function": "he_HandleEntlassen",
       "module": "GOLDTL",
       "va": "0x00566110",
@@ -118,13 +116,13 @@
         "gm_AddTime"
       ],
       "doc": "The dismissal is queued to happen almost at once (one smallest time step later).",
-      "src": "he_InitEntlassen.c:8"
+      "src": "he_InitEntlassen:3"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0x31 is not checked for a dead owner."
     },
     {
@@ -133,7 +131,7 @@
       "event": "tick",
       "guard": "!worker_ok",
       "doc": "The worker no longer exists or is dead, so there is nobody to dismiss. The action marks itself ended and is removed on the next dispatch.",
-      "src": "he_HandleEntlassen.c:34"
+      "src": "he_HandleEntlassen:15"
     },
     {
       "from": "s0",
@@ -157,7 +155,7 @@
         "he_FreeAction"
       ],
       "doc": "The worker loses the job. Clears the worker's home_building (+0x16c) by attribute command. If the relation to the employer is above -30 it requests the difference down to -30. Then clears the assigned action, cancels the entity event and starts the walk tagged 'Entlassen'.",
-      "src": "he_HandleEntlassen.c:38"
+      "src": "he_HandleEntlassen:19"
     },
     {
       "from": "s0",
@@ -175,7 +173,7 @@
         "he_FreeAction"
       ],
       "doc": "The worker has no workplace on record, so only the current task is cancelled and the worker walks off to a public building.",
-      "src": "he_HandleEntlassen.c:62"
+      "src": "he_HandleEntlassen:43"
     },
     {
       "from": "sm1",
@@ -184,7 +182,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleEntlassen.c:76",
+      "src": "he_HandleEntlassen:57",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     },
     {
@@ -194,7 +192,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleEntlassen.c:76",
+      "src": "he_HandleEntlassen:57",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     }
   ],

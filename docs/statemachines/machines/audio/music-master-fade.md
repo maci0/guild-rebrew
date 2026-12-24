@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Steady | fade | `!driver` | Steady | Ignored without a track driver. A target outside 0.0 to 1.0 is ignored the same way. |  |  | `msx.c:491` |
-| 1 | Fading | fade | `!driver` | Fading | A fade request without an open music driver is ignored while an earlier fade keeps running. |  |  | `msx.c:491` |
-| 2 | Steady | fade | `duration == 0` | Steady | A request with duration 0 changes the overall music loudness at once, with no ramp. | `scale = req` | `SetMasterVolume` | `msx.c:495` |
-| 3 | Fading | fade | `duration == 0` | Fading | The scale jumps, but the armed ramp is not cancelled and overwrites it on the next update. | `scale = req` | `SetMasterVolume` | `msx.c:495` |
-| 4 | any state | fade |  | Fading | A ramp toward the requested loudness is armed. It starts from the current loudness so the change is smooth. | `target = req`<br>`start = scale`<br>`dur = duration` |  | `msx.c:501` |
+| 0 | Steady | fade | `!driver` | Steady | Ignored without a track driver. A target outside 0.0 to 1.0 is ignored the same way. |  |  | `FadeMasterVolume:4` |
+| 1 | Fading | fade | `!driver` | Fading | A fade request without an open music driver is ignored while an earlier fade keeps running. |  |  | `FadeMasterVolume:4` |
+| 2 | Steady | fade | `duration == 0` | Steady | A request with duration 0 changes the overall music loudness at once, with no ramp. | `scale = req` | `SetMasterVolume` | `FadeMasterVolume:8` |
+| 3 | Fading | fade | `duration == 0` | Fading | The scale jumps, but the armed ramp is not cancelled and overwrites it on the next update. | `scale = req` | `SetMasterVolume` | `FadeMasterVolume:8` |
+| 4 | any state | fade |  | Fading | A ramp toward the requested loudness is armed. It starts from the current loudness so the change is smooth. | `target = req`<br>`start = scale`<br>`dur = duration` |  | `FadeMasterVolume:14` |
 | 5 | Fading | tick | `elapsed < dur` | Fading | The ramp is running: the overall music loudness moves a little closer to the requested value. | `scale = start + (target - start) * elapsed / dur` | `SetMasterVolume` | `0x004204c6` |
 | 6 | Fading | tick |  | Steady | The ramp time is over. The loudness is set exactly to the requested value and the fade ends. | `scale = target`<br>`target = -1` | `SetMasterVolume` | `0x004204fc` |
 

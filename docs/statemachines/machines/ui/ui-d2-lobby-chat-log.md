@@ -48,23 +48,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | reset |  | Empty | The ring is emptied; the record contents stay in memory. | `write = 0`<br>`count = 0` |  | `lobbycommands.c:684` |
-| 1 | Empty | append |  | Filling | The first line goes into record 0. | `write = 1`<br>`count = 1` |  | `lobbycommands.c:627` |
-| 2 | Filling | append | `count < 14` | Filling | Another line is stored at the write index. | `write++`<br>`count++` |  | `lobbycommands.c:627` |
-| 3 | Filling | append | `count == 14` | Full | The 15th line fills record 14 and the write index wraps to 0. | `write = 0`<br>`count = 15` |  | `lobbycommands.c:628` |
-| 4 | Full | append |  | Full | The oldest line is overwritten and the count stays at 15. | `write = write == 14 ? 0 : write + 1` |  | `lobbycommands.c:628` |
-| 5 | Empty | first |  | Empty | Returns 0 and leaves the cursor alone. |  |  | `lobbycommands.c:649` |
-| 6 | Filling | first |  | Filling | write - count is 0, so reading starts at record 0, the oldest line. | `cursor = 0` |  | `lobbycommands.c:643` |
-| 7 | Full | first |  | Full | write - 15 is negative, so reading starts one past the write index, which skips the oldest line at the write index. With write 14 the cursor becomes 15, one record past the 15 record array. | `cursor = write + 1` |  | `lobbycommands.c:645` |
-| 8 | Filling | next | `cursor != write` | Filling | Moves to the next record and returns it, or returns 0 when the cursor reached the write index. | `cursor++` |  | `lobbycommands.c:666` |
-| 9 | Full | next | `cursor != write` | Full | Moves to the next record, wrapping from 15 to 0. The stop test runs before the wrap, so with write 0 the cursor passes 15, wraps and returns record 0 as a last line. | `cursor = cursor + 1 == 15 ? 0 : cursor + 1` |  | `lobbycommands.c:666` |
-| 10 | any state | next | `cursor == write` | same state | The reader has reached the write index and gets 0. |  |  | `lobbycommands.c:663` |
+| 0 | any state | reset |  | Empty | The ring is emptied; the record contents stay in memory. | `write = 0`<br>`count = 0` |  | `lb_ResetChatLog:3` |
+| 1 | Empty | append |  | Filling | The first line goes into record 0. | `write = 1`<br>`count = 1` |  | `lb_AppendChatLog:15` |
+| 2 | Filling | append | `count < 14` | Filling | Another line is stored at the write index. | `write++`<br>`count++` |  | `lb_AppendChatLog:15` |
+| 3 | Filling | append | `count == 14` | Full | The 15th line fills record 14 and the write index wraps to 0. | `write = 0`<br>`count = 15` |  | `lb_AppendChatLog:16` |
+| 4 | Full | append |  | Full | The oldest line is overwritten and the count stays at 15. | `write = write == 14 ? 0 : write + 1` |  | `lb_AppendChatLog:16` |
+| 5 | Empty | first |  | Empty | Returns 0 and leaves the cursor alone. |  |  | `lb_GetFirstChatRecord:10` |
+| 6 | Filling | first |  | Filling | write - count is 0, so reading starts at record 0, the oldest line. | `cursor = 0` |  | `lb_GetFirstChatRecord:4` |
+| 7 | Full | first |  | Full | write - 15 is negative, so reading starts one past the write index, which skips the oldest line at the write index. With write 14 the cursor becomes 15, one record past the 15 record array. | `cursor = write + 1` |  | `lb_GetFirstChatRecord:6` |
+| 8 | Filling | next | `cursor != write` | Filling | Moves to the next record and returns it, or returns 0 when the cursor reached the write index. | `cursor++` |  | `lb_GetNextChatRecord:11` |
+| 9 | Full | next | `cursor != write` | Full | Moves to the next record, wrapping from 15 to 0. The stop test runs before the wrap, so with write 0 the cursor passes 15, wraps and returns record 0 as a last line. | `cursor = cursor + 1 == 15 ? 0 : cursor + 1` |  | `lb_GetNextChatRecord:11` |
+| 10 | any state | next | `cursor == write` | same state | The reader has reached the write index and gets 0. |  |  | `lb_GetNextChatRecord:8` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | lb_ResetChatLog() | Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:104). |
+| `reset` | lb_ResetChatLog() | Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup:12). |
 | `append` | lb_AppendChatLog(scene_id, target, text) | A chat line arrives through lb_ExLobbyClientCommand. The sender's two name fields are formatted from the scene entry, or ??????? when it is missing. |
 | `first` | lb_GetFirstChatRecord() | The lobby chat refresh starts reading. |
 | `next` | lb_GetNextChatRecord() | The lobby chat refresh asks for the following line. |

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 646" width="684" height="646" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-search" data-body="0 74 684 572">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 646" width="684" height="646" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-search" data-key="202153b5aab9" data-body="0 74 684 572">
 <title id="t">Handel suchen (raw material search) dialog</title><desc id="d">Modal dialog (form HANDEL\HANDEL_SUCHEN) that sends selected workers to search for one of two or three raw goods, action 0x8c. Each frame it recounts the running searches per good and rewrites the button labels.</desc>
 <style>
 .fa-bg{fill:#0a1130}

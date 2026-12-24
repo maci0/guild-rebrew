@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunCityScrollMapDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunCityScrollMapDialog.c",
    "module": "GOLDTL",
    "va": "0x005bdc30",
    "status": "RELOC",
@@ -119,7 +118,7 @@
     "d2_BuildCityScrollMap"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunCityScrollMapDialog.c:80"
+   "src": "d2_RunCityScrollMapDialog:18"
   },
   {
    "from": "map",
@@ -135,7 +134,7 @@
     "cb"
    ],
    "doc": "The map is hidden while the callback runs.",
-   "src": "d2_RunCityScrollMapDialog.c:93"
+   "src": "d2_RunCityScrollMapDialog:31"
   },
   {
    "from": "map",
@@ -146,7 +145,7 @@
     "ret = has_object ? value : 0"
    ],
    "doc": "The clicked marker has no target or no callback exists, so the map closes with that result.",
-   "src": "d2_RunCityScrollMapDialog.c:101"
+   "src": "d2_RunCityScrollMapDialog:39"
   },
   {
    "from": "map",
@@ -157,7 +156,7 @@
     "ret = value"
    ],
    "doc": "The player picks a building or object on the map.",
-   "src": "d2_RunCityScrollMapDialog.c:111"
+   "src": "d2_RunCityScrollMapDialog:49"
   },
   {
    "from": "map",
@@ -168,7 +167,7 @@
     "ret = value"
    ],
    "doc": "The player picks a list entry and the map closes with it.",
-   "src": "d2_RunCityScrollMapDialog.c:137"
+   "src": "d2_RunCityScrollMapDialog:75"
   },
   {
    "from": "map",
@@ -183,8 +182,8 @@
     "d2_SetSlotVisibility",
     "cb"
    ],
-   "doc": "With bit 2 also set the callback is skipped (line 130).",
-   "src": "d2_RunCityScrollMapDialog.c:145"
+   "doc": "With bit 2 also set the callback is skipped (d2_RunCityScrollMapDialog:78).",
+   "src": "d2_RunCityScrollMapDialog:83"
   },
   {
    "from": "map",
@@ -198,7 +197,7 @@
     "d2_DispatchLawTargetDialog"
    ],
    "doc": "The nested law dialog produced a target and the map closes with it.",
-   "src": "d2_RunCityScrollMapDialog.c:129"
+   "src": "d2_RunCityScrollMapDialog:67"
   },
   {
    "from": "map",
@@ -213,21 +212,21 @@
     "d2_SetSlotVisibility",
     "d2_DispatchLawTargetDialog"
    ],
-   "doc": "The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (line 130).",
-   "src": "d2_RunCityScrollMapDialog.c:129"
+   "doc": "The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (d2_RunCityScrollMapDialog:78).",
+   "src": "d2_RunCityScrollMapDialog:67"
   },
   {
    "from": "map",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog. The return value is the current v, which may still hold the result of an earlier callback or law dialog click.",
-   "src": "d2_RunCityScrollMapDialog.c:83"
+   "src": "d2_RunCityScrollMapDialog:21"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "The queue item loop runs in the same frame as the special and object tests, so one click can match in both.",
-  "A queue item click with neither mask 1 nor mask 2 set only resets v to 0 (line 109).",
+  "A queue item click with neither mask 1 nor mask 2 set only resets v to 0 (d2_RunCityScrollMapDialog:57).",
   "Loop flags 0x677c7. GoldTL and GoldDETL only."
  ]
 }

@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
 	unsigned short* special_object_slot;
@@ -8,8 +10,7 @@ typedef struct Req {
 } Req;
 /* SIZE 0x14 */
 
-extern float am_MethodEffectValues[];
-extern float g_10099d0[8];
+extern AM_METHOD am_Methods[];
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 float* gm_LookupSpecialObject(int id);
@@ -35,17 +36,25 @@ int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData)
 		req.callback_arg1 = animData[2];
 		if (gm_UseSpecialObject(actor, &req) == 1) {
 			if (req.effect_direction == 1) {
-				g_10099d0[0] = am_MethodEffectValues[animData[4] * 37 + 0] * props[3];
-				g_10099d0[2] = am_MethodEffectValues[animData[4] * 37 + 2] * props[3];
-				g_10099d0[4] = am_MethodEffectValues[animData[4] * 37 + 4] * props[3];
-				g_10099d0[6] = am_MethodEffectValues[animData[4] * 37 + 6] * props[3];
+				am_Methods[am_METHOD_USE_PARFUEM].saved_effects[0].value =
+					am_Methods[animData[4]].effects[0].value * props[3];
+				am_Methods[am_METHOD_USE_PARFUEM].saved_effects[1].value =
+					am_Methods[animData[4]].effects[1].value * props[3];
+				am_Methods[am_METHOD_USE_PARFUEM].saved_effects[2].value =
+					am_Methods[animData[4]].effects[2].value * props[3];
+				am_Methods[am_METHOD_USE_PARFUEM].saved_effects[3].value =
+					am_Methods[animData[4]].effects[3].value * props[3];
 				return 0x23;
 			}
 			if (req.effect_direction == -1) {
-				g_10099d0[0] = -(am_MethodEffectValues[animData[4] * 37 + 0] * props[3] * 0.5f);
-				g_10099d0[2] = -(am_MethodEffectValues[animData[4] * 37 + 2] * props[3] * 0.5f);
-				g_10099d0[4] = -(am_MethodEffectValues[animData[4] * 37 + 4] * props[3] * 0.5f);
-				g_10099d0[6] = -(am_MethodEffectValues[animData[4] * 37 + 6] * props[3] * 0.5f);
+				am_Methods[am_METHOD_USE_PARFUEM].saved_effects[0].value =
+					-(am_Methods[animData[4]].effects[0].value * props[3] * 0.5f);
+				am_Methods[am_METHOD_USE_PARFUEM].saved_effects[1].value =
+					-(am_Methods[animData[4]].effects[1].value * props[3] * 0.5f);
+				am_Methods[am_METHOD_USE_PARFUEM].saved_effects[2].value =
+					-(am_Methods[animData[4]].effects[2].value * props[3] * 0.5f);
+				am_Methods[am_METHOD_USE_PARFUEM].saved_effects[3].value =
+					-(am_Methods[animData[4]].effects[3].value * props[3] * 0.5f);
 			}
 			return 0x23;
 		}

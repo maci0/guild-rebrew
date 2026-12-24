@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 641 682" width="641" height="682" role="img" aria-labelledby="t d" data-machine="he-update-event0a0" data-body="0 74 641 608">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 641 682" width="641" height="682" role="img" aria-labelledby="t d" data-machine="he-update-event0a0" data-key="471e115d6d23" data-body="0 74 641 608">
 <title id="t">Zigeuner event 0xa0: circus theatre performance</title><desc id="d">Run handler of action kind 0xa0. State 0 announces the performance at the Zirkuszelt (circus tent) and starts its gfx script, state 1 awards the bonus and asks for the end of the action.</desc>
 <style>
 .fa-bg{fill:#0a1130}

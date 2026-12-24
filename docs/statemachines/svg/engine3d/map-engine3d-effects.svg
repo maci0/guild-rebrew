@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 1012" width="972" height="1012" role="img" aria-labelledby="t d" data-machine="map-engine3d-effects" data-body="0 74 972 938">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 1012" width="972" height="1012" role="img" aria-labelledby="t d" data-machine="map-engine3d-effects" data-key="c1bcd0c61526" data-body="0 74 972 938">
 <title id="t">Effects and battle objects</title><desc id="d">Effects and battle objects: the 10 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.</desc>
 <style>
 .fa-bg{fill:#0a1130}

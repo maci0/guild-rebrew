@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunRoundSummaryDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunRoundSummaryDialog.c",
       "module": "GOLDTL",
       "va": "0x00541620",
       "status": "RELOC",

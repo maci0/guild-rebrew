@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 340" width="545" height="340" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-unit-select-toggle" data-body="0 74 545 266">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 340" width="545" height="340" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-unit-select-toggle" data-key="938ce9d9c259" data-body="0 74 545 266">
 <title id="t">Combat unit card selection toggle</title><desc id="d">One bit per combat unit card: whether the unit is part of the selected group. A click on the card icon copies the icon control's toggle value into the unit; every frame the bit drives the icon state and the selected unit count.</desc>
 <style>
 .fa-bg{fill:#0a1130}

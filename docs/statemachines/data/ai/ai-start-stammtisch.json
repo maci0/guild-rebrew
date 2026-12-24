@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_StartStammtisch",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartStammtisch.c",
       "module": "GOLDTL",
       "va": "0x0049f290",
       "status": "RELOC",
@@ -187,7 +186,7 @@
         "op = 0"
       ],
       "doc": "The character now has a seat at the regulars' table. The model applies the selected 'join' request at once.",
-      "src": "ai_StartStammtisch.c:151"
+      "src": "ai_StartStammtisch:114"
     },
     {
       "from": "seated-st",
@@ -199,7 +198,7 @@
         "op = 0"
       ],
       "doc": "The character has given up its seat at the regulars' table. The model applies the selected 'leav' request at once.",
-      "src": "ai_StartStammtisch.c:116"
+      "src": "ai_StartStammtisch:79"
     },
     {
       "from": "away",
@@ -212,7 +211,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartStammtisch.c:38",
+      "src": "ai_StartStammtisch:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -226,7 +225,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartStammtisch.c:38",
+      "src": "ai_StartStammtisch:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -234,7 +233,7 @@
       "to": "c-back",
       "guard": "flag_25 || busy != 0 || pending != 0",
       "returns": "0",
-      "src": "ai_StartStammtisch.c:59",
+      "src": "ai_StartStammtisch:22",
       "doc": "The actor is barred or the call is nested, so nothing is offered."
     },
     {
@@ -243,7 +242,7 @@
       "calls": [
         "gm_QueryEntities"
       ],
-      "src": "ai_StartStammtisch.c:71",
+      "src": "ai_StartStammtisch:34",
       "doc": "The actor may think about the Stammtisch and samples up to four taverns."
     },
     {
@@ -259,21 +258,21 @@
       ],
       "returns": "0x35",
       "doc": "No table: 'noop' with probability about 0.67.",
-      "src": "ai_StartStammtisch.c:158"
+      "src": "ai_StartStammtisch:121"
     },
     {
       "from": "c-tables",
       "to": "c-back",
       "guard": "tables == 0",
       "returns": "0",
-      "src": "ai_StartStammtisch.c:88",
+      "src": "ai_StartStammtisch:51",
       "doc": "No tavern with a table was found and the roll for doing nothing failed."
     },
     {
       "from": "c-tables",
       "to": "c-seated",
       "guard": "seated",
-      "src": "ai_StartStammtisch.c:101",
+      "src": "ai_StartStammtisch:64",
       "doc": "The actor sits at one of the sampled tables."
     },
     {
@@ -282,7 +281,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartStammtisch.c:134",
+      "src": "ai_StartStammtisch:97",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -300,7 +299,7 @@
       ],
       "returns": "0x35",
       "doc": "Alone at the table: leave with chance 1 in 4.",
-      "src": "ai_StartStammtisch.c:114"
+      "src": "ai_StartStammtisch:77"
     },
     {
       "from": "c-seated",
@@ -308,7 +307,7 @@
       "guard": "others == 0 || favor_pct <= 66",
       "returns": "0",
       "doc": "Mean favor at most 0.666 (or the division result for an empty table): no action.",
-      "src": "ai_StartStammtisch.c:132"
+      "src": "ai_StartStammtisch:95"
     },
     {
       "from": "c-seated",
@@ -323,7 +322,7 @@
       ],
       "returns": "0x35",
       "doc": "'leav' when random + 0.166667 < mean favor.",
-      "src": "ai_StartStammtisch.c:122"
+      "src": "ai_StartStammtisch:85"
     },
     {
       "from": "c-seated",
@@ -333,7 +332,7 @@
         "ret = 0x35"
       ],
       "returns": "0x35",
-      "src": "ai_StartStammtisch.c:127",
+      "src": "ai_StartStammtisch:90",
       "doc": "The roll keeps the actor at the table. A 'noop' request is returned so the method still counts as chosen."
     },
     {
@@ -341,7 +340,7 @@
       "to": "c-back",
       "guard": "!free_table",
       "returns": "0",
-      "src": "ai_StartStammtisch.c:146",
+      "src": "ai_StartStammtisch:109",
       "doc": "No sampled table has a free seat."
     },
     {
@@ -357,7 +356,7 @@
       ],
       "returns": "0x35",
       "doc": "The character will take a free seat at the regulars' table. out = {type 4, tavern id, 'join'}, out2 = {type 0x12, tavern owner entity id, 0}.",
-      "src": "ai_StartStammtisch.c:149"
+      "src": "ai_StartStammtisch:112"
     },
     {
       "from": "c-join",
@@ -367,26 +366,26 @@
         "ret = 0x35"
       ],
       "returns": "0x35",
-      "src": "ai_StartStammtisch.c:158",
+      "src": "ai_StartStammtisch:121",
       "doc": "The roll failed. A 'noop' request is returned."
     },
     {
       "from": "c-back",
       "to": "seated-st",
       "guard": "seated",
-      "src": "ai_StartStammtisch.c:161",
+      "src": "ai_StartStammtisch:124",
       "doc": "The actor is still a member of a table."
     },
     {
       "from": "c-back",
       "to": "away",
-      "src": "ai_StartStammtisch.c:161",
+      "src": "ai_StartStammtisch:124",
       "doc": "The actor is not a member of any sampled table."
     }
   ],
   "notes": [
-    "The code leaves a table when the mean favor is high (line 119..124) and does nothing when it is 0.666 or lower. This is the comparison as written in the matched code.",
-    "With others == 0 and no leave roll, line 118 divides by zero in float; the result is not greater than 0.666, so the function returns 0.",
+    "The code leaves a table when the mean favor is high (ai_StartStammtisch:83-88) and does nothing when it is 0.666 or lower. This is the comparison as written in the matched code.",
+    "With others == 0 and no leave roll, ai_StartStammtisch:82 divides by zero in float; the result is not greater than 0.666, so the function returns 0.",
     "Seat membership is only visible for the up to four tables sampled in this call. The seat arrays are written by code outside this slice part; the two server events model that effect.",
     "Percent inputs approximate the float comparisons 0.33, 0.666, 0.166667 and 0.75."
   ]

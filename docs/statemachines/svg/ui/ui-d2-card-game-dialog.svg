@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 773 1150" width="773" height="1150" role="img" aria-labelledby="t d" data-machine="ui-d2-card-game-dialog" data-body="0 74 773 1076">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 773 1150" width="773" height="1150" role="img" aria-labelledby="t d" data-machine="ui-d2-card-game-dialog" data-key="24f5fe042c10" data-body="0 74 773 1076">
 <title id="t">Tavern card game dialog</title><desc id="d">Entry point of the tavern card game. A random roll, the time of day and the player's wealth decide whether the host plays. If so, the poker form runs one round driven by gm_StepCardGameRound; otherwise a refusal box is shown.</desc>
 <style>
 .fa-bg{fill:#0a1130}

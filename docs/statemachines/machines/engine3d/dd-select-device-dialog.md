@@ -48,14 +48,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not set up | init | `device_only` | Choosing device only | The devices of the existing Direct3D object are listed. The last device with mask 4 of its flag byte clear is preselected. |  | `GetDlgItem` `SetWindowTextA` `EnableWindow` `ShowCursor` `EnumDevices` `SendMessageA` `BringWindowToTop` | `Dd_vesa.c:1923` |
-| 1 | Not set up | init |  | Choosing driver and device | All enumerated drivers are listed as description (name), the first is selected, and a driver change for index 0 is sent to the dialog itself to fill the device list (the driver-changed transition). dd_LastDriver starts at -1 in the image and nothing resets it, so on a later opening whose previous choice was driver 0 that message returns at once and the device list stays empty until the player picks another driver. |  | `GetDlgItem` `SetWindowTextA` `SendMessageA` `BringWindowToTop` | `Dd_vesa.c:1959` |
-| 2 | Choosing driver and device | driver-changed | `sel != last` | Choosing driver and device | Another graphics card was picked. A temporary DirectDraw object is created for it, its Direct3D devices are enumerated into the device list, and the object is released. | `last = sel` | `DirectDrawCreate` `QueryInterface` `EnumDevices` `Release` `SendMessageA` | `Dd_vesa.c:1851` |
-| 3 | Choosing driver and device | ok |  | Choosing driver and device | OK only posts a close request to the dialog. |  | `PostMessageA` | `Dd_vesa.c:1911` |
-| 4 | Choosing device only | ok |  | Choosing device only | OK only posts a close request to the dialog. |  | `PostMessageA` | `Dd_vesa.c:1911` |
-| 5 | Choosing driver and device | close | `key_ok` | Closed | The driver GUID is stored as dd_Guid and the device GUID as d3d_Guid. A driver or device without a GUID is stored as all zeros. | `saved = 1` | `io_OpenRegistryKey` `d3_FormatGuid` `io_WriteRegistryString` `io_CloseRegistryKey` `ShowCursor` `EndDialog` | `Dd_vesa.c:1981` |
-| 6 | Choosing device only | close | `key_ok` | Closed | Only the device GUID is stored as d3d_Guid. The driver entry is left alone. | `saved = 1` | `io_OpenRegistryKey` `d3_FormatGuid` `io_WriteRegistryString` `io_CloseRegistryKey` `ShowCursor` `EndDialog` | `Dd_vesa.c:1995` |
-| 7 | any state | close |  | Closed | Key handle 0: the dialog closes without writing. io_OpenRegistryKey never returns 0 (failure is -1), so this path is not reached in practice. |  | `ShowCursor` `EndDialog` | `Dd_vesa.c:2011` |
+| 0 | Not set up | init | `device_only` | Choosing device only | The devices of the existing Direct3D object are listed. The last device with mask 4 of its flag byte clear is preselected. |  | `GetDlgItem` `SetWindowTextA` `EnableWindow` `ShowCursor` `EnumDevices` `SendMessageA` `BringWindowToTop` | `dd_SelectDeviceDialogProc:94` |
+| 1 | Not set up | init |  | Choosing driver and device | All enumerated drivers are listed as description (name), the first is selected, and a driver change for index 0 is sent to the dialog itself to fill the device list (the driver-changed transition). dd_LastDriver starts at -1 in the image and nothing resets it, so on a later opening whose previous choice was driver 0 that message returns at once and the device list stays empty until the player picks another driver. |  | `GetDlgItem` `SetWindowTextA` `SendMessageA` `BringWindowToTop` | `dd_SelectDeviceDialogProc:130` |
+| 2 | Choosing driver and device | driver-changed | `sel != last` | Choosing driver and device | Another graphics card was picked. A temporary DirectDraw object is created for it, its Direct3D devices are enumerated into the device list, and the object is released. | `last = sel` | `DirectDrawCreate` `QueryInterface` `EnumDevices` `Release` `SendMessageA` | `dd_SelectDeviceDialogProc:22` |
+| 3 | Choosing driver and device | ok |  | Choosing driver and device | OK only posts a close request to the dialog. |  | `PostMessageA` | `dd_SelectDeviceDialogProc:82` |
+| 4 | Choosing device only | ok |  | Choosing device only | OK only posts a close request to the dialog. |  | `PostMessageA` | `dd_SelectDeviceDialogProc:82` |
+| 5 | Choosing driver and device | close | `key_ok` | Closed | The driver GUID is stored as dd_Guid and the device GUID as d3d_Guid. A driver or device without a GUID is stored as all zeros. | `saved = 1` | `io_OpenRegistryKey` `d3_FormatGuid` `io_WriteRegistryString` `io_CloseRegistryKey` `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc:152` |
+| 6 | Choosing device only | close | `key_ok` | Closed | Only the device GUID is stored as d3d_Guid. The driver entry is left alone. | `saved = 1` | `io_OpenRegistryKey` `d3_FormatGuid` `io_WriteRegistryString` `io_CloseRegistryKey` `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc:166` |
+| 7 | any state | close |  | Closed | Key handle 0: the dialog closes without writing. io_OpenRegistryKey never returns 0 (failure is -1), so this path is not reached in practice. |  | `ShowCursor` `EndDialog` | `dd_SelectDeviceDialogProc:182` |
 
 ## Events
 
@@ -88,8 +88,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The device preselection picks the last listed device whose flag byte (+0x30d) has bit 0x04 clear (line 161). dd_EnumDevicesCallback sets that bit for devices taken from the software description and clears it for hardware devices (GOLD 0x0041c6a5 and 0x0041c58a); dd_ExtractDeviceCaps keeps it. So the dialog preselects the last hardware accelerated device.
-- A driver change to the already listed driver returns at once (line 106).
+- The device preselection picks the last listed device whose flag byte (+0x30d) has bit 0x04 clear (dd_SelectDeviceDialogProc:74). dd_EnumDevicesCallback sets that bit for devices taken from the software description and clears it for hardware devices (GOLD 0x0041c6a5 and 0x0041c58a); dd_ExtractDeviceCaps keeps it. So the dialog preselects the last hardware accelerated device.
+- A driver change to the already listed driver returns at once (dd_SelectDeviceDialogProc:19).
 - Error strings name the original file D:\develop\Units\dd_vesa\Dd_vesa.c, lines 889 to 947.
 - The TL builds use Direct3D 8 and have no such dialog. See d3-display-adapter-enumeration.
 - The driver list comes from dd-driver-enumeration.

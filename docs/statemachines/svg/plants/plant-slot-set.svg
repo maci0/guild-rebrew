@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 778 840" width="778" height="840" role="img" aria-labelledby="t d" data-machine="plant-slot-set" data-body="0 74 778 766">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 778 840" width="778" height="840" role="img" aria-labelledby="t d" data-machine="plant-slot-set" data-key="5cc2781b6a2d" data-body="0 74 778 766">
 <title id="t">plt_SetPlantMapSlot slot search and write</title><desc id="d">One call of plt_SetPlantMapSlot. It looks for a used slot at the map cell, falls back to the first free slot, then writes the plant id and applies the mode. The result is the slot pointer or 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

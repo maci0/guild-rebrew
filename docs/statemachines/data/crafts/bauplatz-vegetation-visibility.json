@@ -9,14 +9,12 @@
   "stateVar": "visible flag of the site's vegetation objects",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c",
       "function": "lc_UpdateBuildingVegetation",
       "module": "GOLDTL",
       "va": "0x005983d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c",
       "function": "lc_SetVegetationVisible",
       "module": "GOLDTL",
       "va": "0x00598330",
@@ -98,7 +96,7 @@
         "lc_SetVegetationVisible"
       ],
       "doc": "A building was found on the site, so the vegetation is hidden.",
-      "src": "lc_UpdateBuildingVegetation.c:44"
+      "src": "lc_UpdateBuildingVegetation:21"
     },
     {
       "from": "*",
@@ -111,7 +109,7 @@
         "lc_SetVegetationVisible"
       ],
       "doc": "No building is on the site. The vegetation is shown as far as the detail setting allows: detail 2 shows every object, detail 1 only the first, detail 0 none.",
-      "src": "lc_UpdateBuildingVegetation.c:69"
+      "src": "lc_UpdateBuildingVegetation:46"
     }
   ],
   "notes": [

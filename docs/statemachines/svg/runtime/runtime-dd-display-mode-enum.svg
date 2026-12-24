@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1134 530" width="1134" height="530" role="img" aria-labelledby="t d" data-machine="runtime-dd-display-mode-enum" data-body="0 74 1134 456">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1134 530" width="1134" height="530" role="img" aria-labelledby="t d" data-machine="runtime-dd-display-mode-enum" data-key="533e3b273a9a" data-body="0 74 1134 456">
 <title id="t">GOLD DirectDraw display mode probe</title><desc id="d">GOLD edition only. dd_EnumerateDisplayModes clears three flags, makes sure a DirectDraw object exists, and lets DirectDraw call dd_EnumVideoModesCallback once per display mode. The callback sets a flag for each of the sizes 800x600, 1024x768 and 1152x864 that exists as an RGB mode with the requested colour depth.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -41,12 +41,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Showing current room | update |  | Any room request? | A new frame of the interior UI looks for room change requests. |  |  | `d3_UpdateBuildingInteriorState.c:34` |
-| 1 | Any room request? | automatic | `clicked_room` | Showing current room | The player clicked a door or room object that may be entered: the view moves into that room and the frame loop depth is recorded as the new base. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:39` |
-| 2 | Any room request? | automatic | `pending && !pending_is_current` | Showing current room | An entry was requested earlier, for example by a script or by entering from the map, and the room is not the current one yet: switch to it. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:49` |
-| 3 | Any room request? | automatic | `pending` | Showing current room | The requested room is already on screen, so the pending entry is cleared. |  |  | `d3_UpdateBuildingInteriorState.c:54` |
-| 4 | Any room request? | automatic | `item_selected` | Showing current room | An interior item was selected without a person: the view goes to the room that holds it. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:61` |
-| 5 | Any room request? | automatic |  | Showing current room | The player asked for no other room, so the same room stays on screen. |  | `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:65` |
+| 0 | Showing current room | update |  | Any room request? | A new frame of the interior UI looks for room change requests. |  |  | `d3_UpdateBuildingInteriorState:7` |
+| 1 | Any room request? | automatic | `clicked_room` | Showing current room | The player clicked a door or room object that may be entered: the view moves into that room and the frame loop depth is recorded as the new base. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState:12` |
+| 2 | Any room request? | automatic | `pending && !pending_is_current` | Showing current room | An entry was requested earlier, for example by a script or by entering from the map, and the room is not the current one yet: switch to it. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState:22` |
+| 3 | Any room request? | automatic | `pending` | Showing current room | The requested room is already on screen, so the pending entry is cleared. |  |  | `d3_UpdateBuildingInteriorState:27` |
+| 4 | Any room request? | automatic | `item_selected` | Showing current room | An interior item was selected without a person: the view goes to the room that holds it. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState:34` |
+| 5 | Any room request? | automatic |  | Showing current room | The player asked for no other room, so the same room stays on screen. |  | `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState:38` |
 
 ## Events
 
@@ -73,5 +73,5 @@ stateDiagram-v2
 ## Notes
 
 - The three checks are separate if statements, so more than one can run in the same call; the simulator takes the first.
-- d2_OpenContactEinkaufPanel runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (line 70).
+- d2_OpenContactEinkaufPanel runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (d3_UpdateBuildingInteriorState:40).
 - GOLD 0x005913a0 and GOLDDETL 0x0057f400 are RELOC twins.

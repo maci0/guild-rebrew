@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunLoesegeldDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunLoesegeldDialog.c",
       "module": "GOLDTL",
       "va": "0x005aeab0",
       "status": "RELOC",
@@ -171,14 +170,14 @@
         "close_requested = 0",
         "weight_permille = 0"
       ],
-      "src": "d2_RunLoesegeldDialog.c:91",
+      "src": "d2_RunLoesegeldDialog:20",
       "doc": "The player clicked the ransom hotspot in the cell."
     },
     {
       "from": "precheck",
       "to": "rejected",
       "guard": "owner_blocked",
-      "src": "d2_RunLoesegeldDialog.c:92",
+      "src": "d2_RunLoesegeldDialog:21",
       "calls": [
         "d2_CheckOwnerBlocked"
       ],
@@ -191,7 +190,7 @@
       "actions": [
         "msgbox = 1"
       ],
-      "src": "d2_RunLoesegeldDialog.c:97",
+      "src": "d2_RunLoesegeldDialog:26",
       "calls": [
         "d2_ShowModalMessageBox"
       ],
@@ -204,7 +203,7 @@
       "actions": [
         "msgbox = 2"
       ],
-      "src": "d2_RunLoesegeldDialog.c:104",
+      "src": "d2_RunLoesegeldDialog:33",
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
@@ -219,7 +218,7 @@
       "actions": [
         "msgbox = 3"
       ],
-      "src": "d2_RunLoesegeldDialog.c:117",
+      "src": "d2_RunLoesegeldDialog:46",
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
@@ -233,7 +232,7 @@
       "actions": [
         "weight_permille = cls >= 4 ? 100 : cls == 3 ? 60 : cls == 2 ? 40 : cls == 1 ? 20 : 0"
       ],
-      "src": "d2_RunLoesegeldDialog.c:120",
+      "src": "d2_RunLoesegeldDialog:49",
       "calls": [
         "gm_CalcPersonWealth",
         "gm_RandomFloat01",
@@ -250,7 +249,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunLoesegeldDialog.c:159",
+      "src": "d2_RunLoesegeldDialog:88",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -262,7 +261,7 @@
         "msgbox = 4",
         "close_requested = 1"
       ],
-      "src": "d2_RunLoesegeldDialog.c:163",
+      "src": "d2_RunLoesegeldDialog:92",
       "calls": [
         "cm_SendCopyEntityData",
         "d2_ShowModalMessageBox"
@@ -278,7 +277,7 @@
         "msgbox = 5",
         "close_requested = 1"
       ],
-      "src": "d2_RunLoesegeldDialog.c:177",
+      "src": "d2_RunLoesegeldDialog:106",
       "calls": [
         "cm_BeginPacketFieldDelta",
         "cm_AppendPacketFieldDelta",
@@ -296,7 +295,7 @@
         "msgbox = 6",
         "close_requested = 1"
       ],
-      "src": "d2_RunLoesegeldDialog.c:187",
+      "src": "d2_RunLoesegeldDialog:116",
       "calls": [
         "d2_ShowModalMessageBox"
       ],
@@ -307,7 +306,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunLoesegeldDialog.c:193",
+      "src": "d2_RunLoesegeldDialog:122",
       "calls": [
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
@@ -318,7 +317,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunLoesegeldDialog.c:193",
+      "src": "d2_RunLoesegeldDialog:122",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

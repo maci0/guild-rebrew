@@ -11,15 +11,13 @@
       "function": "cm_ExUpdateRelationMatrix",
       "module": "GOLDTL",
       "va": "0x004c8de0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExCopyEntityData",
       "module": "SERVER",
       "va": "0x1000ec00",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -186,7 +184,7 @@
       "calls": [
         "cm_ResolveSpecialEntityId"
       ],
-      "doc": "The periodic fading of all relations. The four numbers say above which value sympathy shrinks, below which value antipathy shrinks, and by how much. Thresholds as in the server body, command.c:9684-9718. Both ids at +0x10 and +0x14 are first rewritten by cm_ResolveSpecialEntityId.",
+      "doc": "The periodic fading of all relations. The four numbers say above which value sympathy shrinks, below which value antipathy shrinks, and by how much. Thresholds as in the server body, cm_ExUpdateRelationMatrix:28-62. Both ids at +0x10 and +0x14 are first rewritten by cm_ResolveSpecialEntityId.",
       "src": "0x004c8e0a"
     },
     {

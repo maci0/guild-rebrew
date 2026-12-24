@@ -8,7 +8,6 @@
   "summary": "Options page for resolution, detail levels, shadows, fog distance and camera limits. Accept stores the values, saves the ini file and applies them; a changed resolution additionally schedules a display restart. GOLDTL has a third button that opens the advanced graphics dialog.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowGraphicsOptions.c",
       "function": "d2_ShowGraphicsOptions",
       "module": "GOLDTL",
       "va": "0x005e2b60",

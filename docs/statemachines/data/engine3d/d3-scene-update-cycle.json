@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3_UpdateScene",
-      "file": "src/Develop/Units/d3/d3_UpdateScene.c",
       "module": "GOLDTL",
       "va": "0x0043b170",
       "status": "RELOC",

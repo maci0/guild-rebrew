@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 574 664" width="574" height="664" role="img" aria-labelledby="t d" data-machine="lb-ready-protocol" data-body="0 74 574 590">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 574 664" width="574" height="664" role="img" aria-labelledby="t d" data-machine="lb-ready-protocol" data-key="5a928adfcd82" data-body="0 74 574 590">
 <title id="t">Ready and game start protocol</title><desc id="d">How a click on 'ready' travels: the client sends lobby request 1 with its id, the server validates and stores it and broadcasts the change, every client updates the player's row, and the server's lobby loop starts the game once all seats are taken and all players are ready.</desc>
 <style>
 .fa-bg{fill:#0a1130}

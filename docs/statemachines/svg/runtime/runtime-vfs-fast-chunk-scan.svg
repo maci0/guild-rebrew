@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 590" width="710" height="590" role="img" aria-labelledby="t d" data-machine="runtime-vfs-fast-chunk-scan" data-body="0 74 710 516">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 590" width="710" height="590" role="img" aria-labelledby="t d" data-machine="runtime-vfs-fast-chunk-scan" data-key="7b9068d0dd0a" data-body="0 74 710 516">
 <title id="t">Fast chunk scan in an asset file</title><desc id="d">Asset files are a list of tagged chunks. vfs_OpenFastChunk and vfs_SeekFastChunkOffset open such a file and step from chunk to chunk until they meet the chunk with id 0xfab50005, the precomputed (fast) form of the asset. The first function returns the stream positioned inside that chunk, the second returns the file position of the chunk and closes the file.</desc>
 <style>
 .fa-bg{fill:#0a1130}

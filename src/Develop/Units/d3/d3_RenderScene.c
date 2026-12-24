@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_d3d_device.h"
 extern void* d3_RenderNodePool;
 
 float d3_CalcFloorFogDistance();
@@ -29,7 +30,7 @@ void d3_FlushRenderQueues(void);
 
 extern unsigned char g_633450, g_6334a2, d3_FogEnabled, d3_FloorFogClampEnabled;
 extern char d3_Initialized;
-extern unsigned char g_fe7670, g_fe7671, g_fb9928;
+extern unsigned char g_fb9928;
 extern char* d3_SceneRenderListHead;
 extern int d3_ActiveScene;
 extern void *g_633448, *g_63344c;
@@ -94,7 +95,7 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	g_633494 = 0;
 	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderSceneObject, 0);
 	object = g_633448;
-	if (*(int*) (*(char**) (object + 0x1ec) + 0x100) > 0 && (g_fe7671 & 7)) {
+	if (*(int*) (*(char**) (object + 0x1ec) + 0x100) > 0 && d3d_AppliedOptions.shadows) {
 		d3_RenderSceneObject(object, 0);
 	}
 	p = d3_SceneRenderListHead;
@@ -111,7 +112,7 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	if ((unsigned char) overlay) {
 		d3_UpdateSceneOverlayObjects();
 	}
-	if ((g_fe7670 & 0x40) == 0x40 && g_63344c && g_fb9904 && g_fb9908 && (g_fb9928 & 1)) {
+	if (d3d_AppliedOptions.mirrors == 1 && g_63344c && g_fb9904 && g_fb9908 && (g_fb9928 & 1)) {
 		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderMirroredObject, g_fb9900);
 	}
 	if (d3_FrameMinDepth == 10000000000.0f) {
@@ -184,7 +185,6 @@ extern int d3_ActiveSky, d3_FrameUpdatedObjectCount, d3_RenderedFaceCount, d3_Fr
 	d3_AuxiliaryFrameStat;
 extern void* d3_AlphaRenderListHead;
 extern char* d3_VisibleObjectListHead;
-extern char d3_RenderQualityFlags[1];
 extern unsigned char d3_CullDisabled;
 #define DEV_43ad20 ((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
 
@@ -217,11 +217,11 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 			d3_UpdateFloorVisibility(*(int*) &d3_CurrentFloor);
 		}
 		*(int*) &d3_PlanarReflectionTarget = 0;
-		d3_CollectSceneLights(*(int*) &d3_ActiveCamera, ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) != 0);
+		d3_CollectSceneLights(*(int*) &d3_ActiveCamera, d3_RenderQualityFlags.shadows != 0);
 		if ((char) update_animated_materials) {
 			d3_UpdateSceneLightFlickers();
 		}
-		if ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) {
+		if (d3_RenderQualityFlags.shadows) {
 			d3_BuildSceneShadows();
 		}
 		if (*(int*) &d3_CurrentFloor) {
@@ -299,7 +299,7 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 		}
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, (d3_CullDisabled == 0) * 2 + 1);
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 0);
-		if ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) {
+		if (d3_RenderQualityFlags.shadows) {
 			d3_RenderShadowPatches(*(int*) &d3_ActiveCamera);
 		}
 		if (*(int*) &d3_CurrentFloor) {

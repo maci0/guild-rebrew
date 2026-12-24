@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 877 460" width="877" height="460" role="img" aria-labelledby="t d" data-machine="network-overview" data-body="0 74 877 386">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 877 460" width="877" height="460" role="img" aria-labelledby="t d" data-machine="network-overview" data-key="00c67164fbdc" data-body="0 74 877 386">
 <title id="t">Network overview</title><desc id="d">Connections between client and server, the search for servers on the local network and the buffer that moves the savegame.</desc>
 <style>
 .fa-bg{fill:#0a1130}

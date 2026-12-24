@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1474 849" width="1474" height="849" role="img" aria-labelledby="t d" data-machine="amt-zunft-privileges" data-body="0 74 1474 775">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1474 849" width="1474" height="849" role="img" aria-labelledby="t d" data-machine="amt-zunft-privileges" data-key="0af413b29463" data-body="0 74 1474 775">
 <title id="t">Guild master privileges (three tiers)</title><desc id="d">A guild master (council offices 0x1e to 0x21) has three privileges of rising strength. Each has an eligibility check that the menus and the AI call first, and an execution function that marks the privilege as used. This machine routes a request to the tier and shows the check result.</desc>
 <style>
 .fa-bg{fill:#0a1130}

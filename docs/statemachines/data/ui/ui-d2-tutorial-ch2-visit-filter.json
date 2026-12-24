@@ -9,14 +9,12 @@
   "stateVar": "d2_TutorialState[1]",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c",
       "function": "d2_UpdateTutCh2Cat0dStep",
       "module": "GOLDTL",
       "va": "0x0057f220",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c",
       "function": "d2_UpdateTutCh2Node13Step",
       "module": "GOLDTL",
       "va": "0x0057f310",
@@ -82,7 +80,7 @@
         "ret = 1"
       ],
       "doc": "The player entered the place the lesson asks for.",
-      "src": "d2_UpdateTutCh2Cat0dStep.c:14"
+      "src": "d2_UpdateTutCh2Cat0dStep:5"
     },
     {
       "from": "*",
@@ -93,11 +91,11 @@
         "ret = 1"
       ],
       "doc": "The player left the place. This ends the lesson from any state.",
-      "src": "d2_UpdateTutCh2Cat0dStep.c:24"
+      "src": "d2_UpdateTutCh2Cat0dStep:15"
     }
   ],
   "notes": [
-    "d2_UpdateTutCh2Node13Step.c:10 and :17 are the same two writes for room type 0x13.",
+    "d2_UpdateTutCh2Node13Step:5,12 are the same two writes for room type 0x13.",
     "Event ids are confirmed by their raisers: 0x19 in d2_UpdateBuildingGroundplan (room click), 0x1a and 0x1c in d2_UpdateBuildingCameraAndUi (right click leaves room or building). Of the 60 GOLDTL calls to d2_DispatchTutorialInput, the only raiser of 0x1b is d2_RunSchmiedeInteriorHud (RELOC), (0x1b, building, 0, 0) at 0x0059c822 when the smithy interior HUD opens; the same function also raises 0x1c at 0x0059c987 when its loop ends.",
     "An enter event in a state other than 4 falls through to the leave test in the C, which cannot match because the event id differs."
   ]

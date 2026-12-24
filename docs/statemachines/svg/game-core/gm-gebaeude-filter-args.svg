@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1064 716" width="1064" height="716" role="img" aria-labelledby="t d" data-machine="gm-gebaeude-filter-args" data-body="0 74 1064 642">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1064 716" width="1064" height="716" role="img" aria-labelledby="t d" data-machine="gm-gebaeude-filter-args" data-key="472fe4731c64" data-body="0 74 1064 642">
 <title id="t">Building filter tag dispatcher</title><desc id="d">gm_StartFilteredEntitySearch reads arg_count tagged arguments. Each tag selects one filter global. Tags 0 to 5 consume one more argument word.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -8,7 +8,6 @@
   "summary": "Sells a Waldstueck (piece of forest), a Mine or a Steinbruch (quarry) to the highest bidder. Every bidder names one price per round, for at most five rounds. The machine that hosts the event moves the money and the property.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunAuction.c",
       "function": "cut_RunAuction",
       "module": "GOLDTL",
       "va": "0x004e33a0",

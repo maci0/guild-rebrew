@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 742" width="800" height="742" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-notice" data-body="0 74 800 668">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 742" width="800" height="742" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-notice" data-key="e3bd2a0f8438" data-body="0 74 800 668">
 <title id="t">Meisterpruefung training notice (action 0x25)</title><desc id="d">Action kind 0x25. When the time at +0x52 is reached it opens a popup (text 0x159a) with a spoken line that tells the player a character can train for the next job level. Accept enters the character's current building (object 0x13); decline closes the popup. Kind 0x25 is HE_MEISTER_PRUEFUNG_MSG (master's exam message) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

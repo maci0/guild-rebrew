@@ -51,14 +51,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No node | open | `open_ok` | Opened | The movie is loaded into a new list node and gets the next id. With flag 8 the graph will post message 0x9021 to the window for its events. | `id = id + 1` | `AllocVideoListNode` `CoCreateInstance` `RegisterClassExA` `CreateWindowExA` | `0x0041ebca` |
 | 1 | No node | open | `!open_ok` | No node | A missing file, invalid window or failing DirectShow step releases what was built and returns 0; the movie is skipped. | `id = 0` | `ReleaseVideoInterfaces` `FreeVideoListNode` | `0x0041ebaf` |
-| 2 | Opened | play |  | Running | The movie window comes to the front and the graph starts. |  | `ShowWindow` `BringWindowToTop` `SetWindowPos` `UpdateWindow` | `PlayVideo.c:64` |
-| 3 | Paused or stopped | play |  | Running | Run resumes a paused or stopped graph. |  |  | `PlayVideo.c:64` |
-| 4 | Running | pause |  | Paused or stopped | Playback is held. |  |  | `PauseVideo.c:14` |
-| 5 | Running | stop |  | Paused or stopped | Playback is stopped without freeing the node. |  |  | `StopVideo.c:14` |
-| 6 | Running | end |  | No node | The movie reached its end: the client is closed and its window destroyed, which ends a modal PlayVideo loop. |  | `PollVideoEvents` `CloseVideo` `DestroyWindow` | `VideoWindowProc.c:53` |
-| 7 | Running | skip |  | No node | The player skips: the graph is stopped, the client closed and the window destroyed. |  | `CloseVideo` `DestroyWindow` | `VideoWindowProc.c:44` |
-| 8 | any state | close |  | No node | All DirectShow and DirectDraw interfaces of the node are released and the node leaves the list. |  | `ReleaseVideoInterfaces` `FreeVideoListNode` | `CloseVideo.c:16` |
-| 9 | any state | shutdown |  | No node | At client shutdown every remaining movie node is released. |  | `ReleaseVideoInterfaces` `FreeVideoListNode` `CoUninitialize` | `ShutdownVideo.c:20` |
+| 2 | Opened | play |  | Running | The movie window comes to the front and the graph starts. |  | `ShowWindow` `BringWindowToTop` `SetWindowPos` `UpdateWindow` | `PlayVideo:14` |
+| 3 | Paused or stopped | play |  | Running | Run resumes a paused or stopped graph. |  |  | `PlayVideo:14` |
+| 4 | Running | pause |  | Paused or stopped | Playback is held. |  |  | `PauseVideo:9` |
+| 5 | Running | stop |  | Paused or stopped | Playback is stopped without freeing the node. |  |  | `StopVideo:9` |
+| 6 | Running | end |  | No node | The movie reached its end: the client is closed and its window destroyed, which ends a modal PlayVideo loop. |  | `PollVideoEvents` `CloseVideo` `DestroyWindow` | `VideoWindowProc:31` |
+| 7 | Running | skip |  | No node | The player skips: the graph is stopped, the client closed and the window destroyed. |  | `CloseVideo` `DestroyWindow` | `VideoWindowProc:22` |
+| 8 | any state | close |  | No node | All DirectShow and DirectDraw interfaces of the node are released and the node leaves the list. |  | `ReleaseVideoInterfaces` `FreeVideoListNode` | `CloseVideo:7` |
+| 9 | any state | shutdown |  | No node | At client shutdown every remaining movie node is released. |  | `ReleaseVideoInterfaces` `FreeVideoListNode` `CoUninitialize` | `ShutdownVideo:8` |
 
 ## Events
 

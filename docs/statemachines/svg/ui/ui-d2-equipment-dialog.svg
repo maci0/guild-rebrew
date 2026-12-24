@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1141 670" width="1141" height="670" role="img" aria-labelledby="t d" data-machine="ui-d2-equipment-dialog" data-body="0 74 1141 596">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1141 670" width="1141" height="670" role="img" aria-labelledby="t d" data-machine="ui-d2-equipment-dialog" data-key="869bd0eb673e" data-body="0 74 1141 596">
 <title id="t">Worker equipment dialog</title><desc id="d">Hands weapons from a building's store to its workers and takes them back. The left side shows the store grid, the right side one row per worker. A right click first clears pending selections and only then closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

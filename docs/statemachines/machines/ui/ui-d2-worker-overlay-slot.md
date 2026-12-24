@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | init | `elsewhere` | Overlay element exists | The book opens and this cart is somewhere other than the building: its label and the clickable overlay for that place are created. |  | `gm_CollectEntityCarts` `gm_FindHeadIconIndex` `d2_AddElementToWindow` `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_ShowTxt` `d2_SetElementFont` `d2_SetControlText` | `d2_gauge_controls.c:405` |
-| 1 | any state | init |  | -1 No overlay | The book opens: the slot's ids are reset to -1. A cart in the building itself gets only its label; slots past the cart count stay empty. |  | `gm_CollectEntityCarts` `gm_FindHeadIconIndex` `d2_AddElementToWindow` `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_ShowTxt` `d2_SetElementFont` | `d2_gauge_controls.c:405` |
-| 2 | -1 No overlay | refresh | `has_label && elsewhere` | Overlay element exists | The worker is somewhere else: create the clickable overlay for that place. |  | `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_SetLabelText` `d2_AddElementToWindow` `d2_SetElementFont` `d2_SetControlText` | `d2_gauge_controls.c:450` |
-| 3 | Overlay element exists | refresh | `has_label` | Overlay element exists | Refresh the label and the overlay text. |  | `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_SetLabelText` `d2_SetControlText` | `d2_gauge_controls.c:450` |
-| 4 | Overlay element exists | click | `page2` | Overlay element exists | The player clicks the place name and goes to the building where the worker or cart is. d2_EnterBuildingObjekt is called with the overlay's associated object, -1 and an empty string. | `entered++` | `d2_EnterBuildingObjekt` | `d2_gauge_controls.c:451` |
+| 0 | any state | init | `elsewhere` | Overlay element exists | The book opens and this cart is somewhere other than the building: its label and the clickable overlay for that place are created. |  | `gm_CollectEntityCarts` `gm_FindHeadIconIndex` `d2_AddElementToWindow` `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_ShowTxt` `d2_SetElementFont` `d2_SetControlText` | `d2_WorkerOverlay:1` |
+| 1 | any state | init |  | -1 No overlay | The book opens: the slot's ids are reset to -1. A cart in the building itself gets only its label; slots past the cart count stay empty. |  | `gm_CollectEntityCarts` `gm_FindHeadIconIndex` `d2_AddElementToWindow` `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_ShowTxt` `d2_SetElementFont` | `d2_WorkerOverlay:1` |
+| 2 | -1 No overlay | refresh | `has_label && elsewhere` | Overlay element exists | The worker is somewhere else: create the clickable overlay for that place. |  | `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_SetLabelText` `d2_AddElementToWindow` `d2_SetElementFont` `d2_SetControlText` | `d2_UpdateWorkerOverlaySlots:40` |
+| 3 | Overlay element exists | refresh | `has_label` | Overlay element exists | Refresh the label and the overlay text. |  | `gm_StartFilteredEntitySearch` `gm_EntityAccumulate` `io_FormatTextBuffer` `d2_SetLabelText` `d2_SetControlText` | `d2_UpdateWorkerOverlaySlots:40` |
+| 4 | Overlay element exists | click | `page2` | Overlay element exists | The player clicks the place name and goes to the building where the worker or cart is. d2_EnterBuildingObjekt is called with the overlay's associated object, -1 and an empty string. | `entered++` | `d2_EnterBuildingObjekt` | `d2_UpdateWorkerOverlaySlots:41` |
 
 ## Events
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 ## Notes
 
 - The overlay is never destroyed here, also not when the worker returns to the current building. d2_InitWorkerOverlaySlots resets the ids on every book open without destroying old elements; it formats both label kinds with text 0x1a3e, while the refresh uses 0x1a3f for the unassigned kind.
-- Place resolution (lines 62 to 77): a worker with an assignment (+0x24) uses gm_StartFilteredEntitySearch(1, 1, assignment+0xb4) and text id 0x1a3e; otherwise gm_EntityAccumulate(worker) with text id 0x1a3f, replaced by gm_MarketEntity when its first byte is 0x44.
-- When the assignment search returns nothing the label buffer is not formatted but still written to the label (line 81).
+- Place resolution (d2_UpdateWorkerOverlaySlots:9-22): a worker with an assignment (+0x24) uses gm_StartFilteredEntitySearch(1, 1, assignment+0xb4) and text id 0x1a3e; otherwise gm_EntityAccumulate(worker) with text id 0x1a3f, replaced by gm_MarketEntity when its first byte is 0x44.
+- When the assignment search returns nothing the label buffer is not formatted but still written to the label (d2_UpdateWorkerOverlaySlots:24).
 - GOLDTL is RELOC. The GOLDDETL twin (0x00598930) uses the addresses 0x720264, 0x720270 and 0x72027c for the three arrays.
-- When the assignment search returns nothing, the place pointer is 0, which differs from the building, so an overlay is created with associated object 0 (lines 82 to 88; same in d2_InitWorkerOverlaySlots).
+- When the assignment search returns nothing, the place pointer is 0, which differs from the building, so an overlay is created with associated object 0 (d2_UpdateWorkerOverlaySlots:25-32; same in d2_InitWorkerOverlaySlots).

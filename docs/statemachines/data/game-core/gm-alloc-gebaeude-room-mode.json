@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "gm_AllocGebaeude",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x100174d0",
       "basis": "source"
     },
     {
       "function": "gm_AllocGebaeude",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005043d0",
       "status": "RELOC",
@@ -112,7 +110,7 @@
       "event": "component",
       "guard": "comp_end || i >= 0x40",
       "doc": "A zero entry or the 64th entry ends the prototype's component list.",
-      "src": "spiel.c:5119"
+      "src": "gm_AllocGebaeude:393"
     },
     {
       "from": "no-room",
@@ -123,7 +121,7 @@
         "i++"
       ],
       "doc": "A 0xffff entry is an unused slot in the prototype and is skipped.",
-      "src": "spiel.c:5122"
+      "src": "gm_AllocGebaeude:396"
     },
     {
       "from": "no-room",
@@ -138,7 +136,7 @@
         "gm_AllocRaum"
       ],
       "doc": "The first room of the building. If it is flagged for automatic creation it is built now, and all later furnishings fall under rooms.",
-      "src": "spiel.c:5130"
+      "src": "gm_AllocGebaeude:404"
     },
     {
       "from": "no-room",
@@ -152,7 +150,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "A plain furnishing or good in a building without rooms so far. If flagged, it is created directly in the building.",
-      "src": "spiel.c:5140"
+      "src": "gm_AllocGebaeude:414"
     },
     {
       "from": "room-seen",
@@ -160,7 +158,7 @@
       "event": "component",
       "guard": "comp_end || i >= 0x40",
       "doc": "A zero entry or the 64th entry ends the prototype's component list.",
-      "src": "spiel.c:5119"
+      "src": "gm_AllocGebaeude:393"
     },
     {
       "from": "room-seen",
@@ -171,7 +169,7 @@
         "i++"
       ],
       "doc": "A 0xffff entry is an unused slot in the prototype and is skipped.",
-      "src": "spiel.c:5122"
+      "src": "gm_AllocGebaeude:396"
     },
     {
       "from": "room-seen",
@@ -185,10 +183,10 @@
         "gm_AllocRaum"
       ],
       "doc": "A further room is built when flagged. Plain components are passed over here: gm_AllocRaum creates the flagged ones that follow a flagged room, and those after an unflagged room are not created at all.",
-      "src": "spiel.c:5134"
+      "src": "gm_AllocGebaeude:408"
     }
   ],
   "notes": [
-    "Client lines: spiel.c:4861..4893 (room_mode). Native GOLDTL: the loop is at 0x005046db..0x00504735."
+    "Client lines: gm_AllocGebaeude:135-167 (room_mode). Native GOLDTL: the loop is at 0x005046db..0x00504735."
   ]
 }

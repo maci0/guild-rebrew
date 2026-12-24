@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_ConfirmMeisterbrief",
-      "file": "src/Develop/Units/d2.v1/d2_ConfirmMeisterbrief.c",
       "module": "GOLDTL",
       "va": "0x005ceb20",
       "basis": "source"
@@ -124,7 +123,7 @@
         "d2_SetOverlayAnimation"
       ],
       "doc": "The request window appears centered over the workshop view.",
-      "src": "d2_ConfirmMeisterbrief.c:84"
+      "src": "d2_ConfirmMeisterbrief:12"
     },
     {
       "from": "setup",
@@ -135,7 +134,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player does not yet meet the listed level: the text explains this and offers to request anyway or to leave.",
-      "src": "d2_ConfirmMeisterbrief.c:91"
+      "src": "d2_ConfirmMeisterbrief:19"
     },
     {
       "from": "setup",
@@ -146,7 +145,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player meets the level: two text lines and a single confirm entry are shown.",
-      "src": "d2_ConfirmMeisterbrief.c:96"
+      "src": "d2_ConfirmMeisterbrief:24"
     },
     {
       "from": "setup",
@@ -155,7 +154,7 @@
         "d2_DestroyForm"
       ],
       "doc": "Any other mode has no layout here, so the window is removed again without a loop.",
-      "src": "d2_ConfirmMeisterbrief.c:101"
+      "src": "d2_ConfirmMeisterbrief:29"
     },
     {
       "from": "open",
@@ -165,7 +164,7 @@
         "close_requested = 1"
       ],
       "doc": "A right click leaves the dialog without a request.",
-      "src": "d2_ConfirmMeisterbrief.c:106"
+      "src": "d2_ConfirmMeisterbrief:34"
     },
     {
       "from": "open",
@@ -185,7 +184,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown.",
-      "src": "d2_ConfirmMeisterbrief.c:116"
+      "src": "d2_ConfirmMeisterbrief:44"
     },
     {
       "from": "open",
@@ -199,7 +198,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "A request for this building is already pending, so the dialog closes without a second packet and without the notice.",
-      "src": "d2_ConfirmMeisterbrief.c:140"
+      "src": "d2_ConfirmMeisterbrief:68"
     },
     {
       "from": "open",
@@ -210,7 +209,7 @@
         "close_requested = 1"
       ],
       "doc": "The player chooses the decline entry, which exists only in the two entry layout.",
-      "src": "d2_ConfirmMeisterbrief.c:142"
+      "src": "d2_ConfirmMeisterbrief:70"
     },
     {
       "from": "open",
@@ -221,7 +220,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The request window is removed.",
-      "src": "d2_ConfirmMeisterbrief.c:147"
+      "src": "d2_ConfirmMeisterbrief:75"
     }
   ],
   "notes": [

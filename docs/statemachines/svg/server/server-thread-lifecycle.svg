@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 553 738" width="553" height="738" role="img" aria-labelledby="t d" data-machine="server-thread-lifecycle" data-body="0 74 553 664">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 553 738" width="553" height="738" role="img" aria-labelledby="t d" data-machine="server-thread-lifecycle" data-key="ff85a9c0da08" data-body="0 74 553 664">
 <title id="t">Server thread lifecycle (Init, Exit)</title><desc id="d">Creation and shutdown of the server thread in server.dll. Init starts ServerMainThread and keeps the handle. Exit raises srv_ShutdownRequested, waits until the thread clears it, then terminates the thread and closes the handle.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -8,7 +8,6 @@
   "summary": "Decides whether a computer character bids in an auction round and how much. He spends at most 30 to about 47 percent of his wealth (cut_RandFloat() / 6 + 0.3).",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c",
       "function": "cut_HandleAuctionEvent",
       "module": "GOLDTL",
       "va": "0x004e3ff0",
@@ -157,14 +156,14 @@
       "actions": [
         "bid = 0"
       ],
-      "src": "cut_HandleAuctionEvent.c:19",
+      "src": "cut_HandleAuctionEvent:10",
       "doc": "A new round begins."
     },
     {
       "from": "may-bid",
       "to": "passes",
       "guard": "listed == 0 || dropped_out || !record_found",
-      "src": "cut_HandleAuctionEvent.c:24",
+      "src": "cut_HandleAuctionEvent:15",
       "doc": "He is not a bidder, has already given up, or his record cannot be found."
     },
     {
@@ -176,21 +175,21 @@
       "calls": [
         "gm_AccumulateTyped2"
       ],
-      "src": "cut_HandleAuctionEvent.c:37",
+      "src": "cut_HandleAuctionEvent:28",
       "doc": "He works out his limit."
     },
     {
       "from": "budget-check",
       "to": "passes",
       "guard": "budget < price",
-      "src": "cut_HandleAuctionEvent.c:42",
+      "src": "cut_HandleAuctionEvent:33",
       "doc": "The price is above his limit."
     },
     {
       "from": "budget-check",
       "to": "passes",
       "guard": "roll <= price / max(1, budget / 100)",
-      "src": "cut_HandleAuctionEvent.c:45",
+      "src": "cut_HandleAuctionEvent:36",
       "doc": "The price is close to his limit and he loses interest."
     },
     {
@@ -199,12 +198,12 @@
       "actions": [
         "bid = price + (min(budget, price * 2) - price) / 100 * spread * counter / 10"
       ],
-      "src": "cut_HandleAuctionEvent.c:53",
+      "src": "cut_HandleAuctionEvent:44",
       "doc": "He raises the price, but never to more than about double."
     }
   ],
   "notes": [
-    "The result is raised by its remainder modulo 32 (line 53); the model leaves this out.",
-    "The wealth share is rolled twice (lines 38 and 39), once for the comparison and once for the value, so the final limit can differ a little from the compared one."
+    "The result is raised by its remainder modulo 32 (cut_HandleAuctionEvent:45); the model leaves this out.",
+    "The wealth share is rolled twice (cut_HandleAuctionEvent:30,31), once for the comparison and once for the value, so the final limit can differ a little from the compared one."
   ]
 }

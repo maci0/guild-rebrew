@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) event)->f_d0.u8[2]",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunTaschendieb.c",
       "function": "he_RunTaschendieb",
       "module": "GOLDTL",
       "va": "0x00552a60",
@@ -60,7 +59,7 @@
     {
       "id": "scan",
       "label": "Scanning",
-      "doc": "Loop at lines 79 to 91."
+      "doc": "Loop at he_RunTaschendieb:33-45."
     },
     {
       "id": "found",
@@ -70,7 +69,7 @@
     {
       "id": "wrapped",
       "label": "No thief, cursor reset",
-      "doc": "The call returned at line 83."
+      "doc": "The call returned at he_RunTaschendieb:37."
     }
   ],
   "transitions": [
@@ -83,7 +82,7 @@
         "cursor = 0",
         "picked = -1"
       ],
-      "src": "he_RunTaschendieb.c:81",
+      "src": "he_RunTaschendieb:36",
       "doc": "All six places were looked at without finding a living thief: start again from the first place next time, nobody acts now."
     },
     {
@@ -95,7 +94,7 @@
         "picked = cursor",
         "cursor = (cursor + 1) % 6"
       ],
-      "src": "he_RunTaschendieb.c:94",
+      "src": "he_RunTaschendieb:49",
       "doc": "A living thief sits at this place: it is this call's actor, and the next call starts with the place after it."
     },
     {
@@ -105,21 +104,21 @@
       "actions": [
         "cursor++"
       ],
-      "src": "he_RunTaschendieb.c:89",
+      "src": "he_RunTaschendieb:44",
       "doc": "This place is empty or the thief is gone: look at the next place."
     },
     {
       "from": "found",
       "to": "scan",
       "event": "next-call",
-      "src": "he_RunTaschendieb.c:78",
+      "src": "he_RunTaschendieb:33",
       "doc": "Six minutes later the next call picks the next thief."
     },
     {
       "from": "wrapped",
       "to": "scan",
       "event": "next-call",
-      "src": "he_RunTaschendieb.c:78",
+      "src": "he_RunTaschendieb:33",
       "doc": "The next call scans again from the first place."
     }
   ]

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 392" width="439" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-frame-rate-counter" data-body="0 74 439 318">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 392" width="439" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-frame-rate-counter" data-key="ba4a14e4e118" data-body="0 74 439 318">
 <title id="t">Rendered frame counter</title><desc id="d">d2_RenderAllElements counts every rendered 2D frame in d2_RenderedFrameCounter (0x77251c). The timer callback d2_FrameTimerCallback copies that count into 0x772520 and starts counting again from 0, so 0x772520 holds the number of frames drawn during the last timer period.</desc>
 <style>
 .fa-bg{fill:#0a1130}

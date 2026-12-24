@@ -61,18 +61,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Version | step | `!read_ok` | Read failed | The file is empty or unreadable. | `ret = 0` | `m_alloc` | `loadsave.c:2798` |
-| 1 | Version | step |  | Basic fields | The format version is known. |  | `m_alloc` | `loadsave.c:2801` |
-| 2 | Basic fields | step | `!read_ok` | Read failed | The file ends inside the basic fields. | `ret = 0` |  | `loadsave.c:2802` |
-| 3 | Basic fields | step | `version >= 0x10028` | Session fields | The file is new enough to hold session fields and a preview. |  |  | `loadsave.c:2819` |
-| 4 | Basic fields | step |  | Tail fields | A very old file has neither session fields nor a preview. |  | `m_FreeTracked` | `loadsave.c:2887` |
-| 5 | Session fields | step | `!read_ok` | Read failed | The file ends inside the session fields. | `ret = 0` |  | `loadsave.c:2820` |
-| 6 | Session fields | step |  | Preview picture | The session fields are read. |  |  | `loadsave.c:2874` |
-| 7 | Preview picture | step | `!read_ok` | Read failed | The file ends inside the preview picture. | `ret = 0` |  | `loadsave.c:2874` |
-| 8 | Preview picture | step |  | Tail fields | The preview is stored in ls_SavePreviewPixels (client only). |  | `d2_PackColorForPixelFormat` `m_FreeTracked` | `loadsave.c:2887` |
-| 9 | Tail fields | step | `version < 0x10025` | Version too old | The game no longer reads this format. | `ret = 0` |  | `loadsave.c:2890` |
-| 10 | Tail fields | step | `!read_ok` | Read failed | The file ends inside the tail fields. | `ret = 0` |  | `loadsave.c:2894` |
-| 11 | Tail fields | step |  | Header read | Everything about the savegame is known: version, title, options and preview picture. | `ret = 1` |  | `loadsave.c:2910` |
+| 0 | Version | step | `!read_ok` | Read failed | The file is empty or unreadable. | `ret = 0` | `m_alloc` | `ls_LoadSavegameHeader:18` |
+| 1 | Version | step |  | Basic fields | The format version is known. |  | `m_alloc` | `ls_LoadSavegameHeader:21` |
+| 2 | Basic fields | step | `!read_ok` | Read failed | The file ends inside the basic fields. | `ret = 0` |  | `ls_LoadSavegameHeader:22` |
+| 3 | Basic fields | step | `version >= 0x10028` | Session fields | The file is new enough to hold session fields and a preview. |  |  | `ls_LoadSavegameHeader:39` |
+| 4 | Basic fields | step |  | Tail fields | A very old file has neither session fields nor a preview. |  | `m_FreeTracked` | `ls_LoadSavegameHeader:107` |
+| 5 | Session fields | step | `!read_ok` | Read failed | The file ends inside the session fields. | `ret = 0` |  | `ls_LoadSavegameHeader:40` |
+| 6 | Session fields | step |  | Preview picture | The session fields are read. |  |  | `ls_LoadSavegameHeader:94` |
+| 7 | Preview picture | step | `!read_ok` | Read failed | The file ends inside the preview picture. | `ret = 0` |  | `ls_LoadSavegameHeader:94` |
+| 8 | Preview picture | step |  | Tail fields | The preview is stored in ls_SavePreviewPixels (client only). |  | `d2_PackColorForPixelFormat` `m_FreeTracked` | `ls_LoadSavegameHeader:107` |
+| 9 | Tail fields | step | `version < 0x10025` | Version too old | The game no longer reads this format. | `ret = 0` |  | `ls_LoadSavegameHeader:110` |
+| 10 | Tail fields | step | `!read_ok` | Read failed | The file ends inside the tail fields. | `ret = 0` |  | `ls_LoadSavegameHeader:114` |
+| 11 | Tail fields | step |  | Header read | Everything about the savegame is known: version, title, options and preview picture. | `ret = 1` |  | `ls_LoadSavegameHeader:130` |
 
 ## Events
 
@@ -98,5 +98,5 @@ stateDiagram-v2
 ## Notes
 
 - Field meanings named here come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. The flag byte at +4 is tested with 2 and 4 by srv_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread. Other fields are not named.
-- Every early return 0 before loadsave.c:2887 leaves the 0xe100 byte scratch buffer allocated.
-- The server build allocates with the tag "ls:tmp" and has no pixel conversion (loadsave.c:2783). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function.
+- Every early return 0 before ls_LoadSavegameHeader:107 leaves the 0xe100 byte scratch buffer allocated.
+- The server build allocates with the tag "ls:tmp" and has no pixel conversion (ls_LoadSavegameHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function.

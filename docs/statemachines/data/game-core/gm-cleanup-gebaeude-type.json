@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "gm_FreeGebaeude",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10017240",
       "basis": "source"
@@ -105,7 +104,7 @@
         "ret = -1"
       ],
       "doc": "No building was named, so there is nothing to remove.",
-      "src": "spiel.c:4476"
+      "src": "SERVER.gm_FreeGebaeude:5"
     },
     {
       "from": "entry",
@@ -116,7 +115,7 @@
         "ret = -2"
       ],
       "doc": "The building was already removed; its record is free.",
-      "src": "spiel.c:4479"
+      "src": "SERVER.gm_FreeGebaeude:8"
     },
     {
       "from": "entry",
@@ -127,7 +126,7 @@
         "m_FreeTracked"
       ],
       "doc": "A prototype 0x1e building gives back its plant map.",
-      "src": "spiel.c:4483"
+      "src": "SERVER.gm_FreeGebaeude:12"
     },
     {
       "from": "entry",
@@ -138,7 +137,7 @@
         "d3sm_Destroy"
       ],
       "doc": "A graveyard gives back its grave field data.",
-      "src": "spiel.c:4490"
+      "src": "SERVER.gm_FreeGebaeude:19"
     },
     {
       "from": "entry",
@@ -149,38 +148,38 @@
         "m_FreeTracked"
       ],
       "doc": "A prototype 0x4b to 0x4d building gives back its alchemist data block.",
-      "src": "spiel.c:4495"
+      "src": "SERVER.gm_FreeGebaeude:24"
     },
     {
       "from": "entry",
       "to": "unlink",
       "event": "dispatch",
       "doc": "Other buildings own no extra heap data.",
-      "src": "spiel.c:4500"
+      "src": "SERVER.gm_FreeGebaeude:29"
     },
     {
       "from": "c-1e",
       "to": "unlink",
       "doc": "The plant map is gone, continue with the common part.",
-      "src": "spiel.c:4489"
+      "src": "SERVER.gm_FreeGebaeude:18"
     },
     {
       "from": "c-48",
       "to": "clear-f65",
       "doc": "The graves of the removed graveyard are released.",
-      "src": "spiel.c:4494"
+      "src": "SERVER.gm_FreeGebaeude:23"
     },
     {
       "from": "c-4b",
       "to": "clear-f65",
       "doc": "The laboratory record of the removed building is released.",
-      "src": "spiel.c:4499"
+      "src": "SERVER.gm_FreeGebaeude:28"
     },
     {
       "from": "clear-f65",
       "to": "unlink",
       "doc": "Continue with the common part.",
-      "src": "spiel.c:4503"
+      "src": "SERVER.gm_FreeGebaeude:32"
     },
     {
       "from": "unlink",
@@ -192,7 +191,7 @@
         "gm_FreeObjectListRecursive"
       ],
       "doc": "No character lives or works here any more, everything stored in the building is discarded and the record is marked free.",
-      "src": "spiel.c:4505"
+      "src": "SERVER.gm_FreeGebaeude:34"
     }
   ],
   "notes": [

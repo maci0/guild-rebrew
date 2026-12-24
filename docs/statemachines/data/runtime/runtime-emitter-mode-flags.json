@@ -10,28 +10,24 @@
   "sources": [
     {
       "function": "SetEmitterFlags",
-      "file": "src/Develop/DieGildeAddOn/game/SetEmitterFlags.c",
       "module": "GOLDTL",
       "va": "0x004104e0",
       "basis": "source"
     },
     {
       "function": "SetEmitterTextureMode",
-      "file": "src/Develop/DieGildeAddOn/game/SetEmitterTextureMode.c",
       "module": "GOLDTL",
       "va": "0x00410660",
       "basis": "source"
     },
     {
       "function": "SetEmitterIsTrigger",
-      "file": "src/Develop/DieGildeAddOn/game/SetEmitterIsTrigger.c",
       "module": "GOLDTL",
       "va": "0x004106b0",
       "basis": "source"
     },
     {
       "function": "SetEmitterTriggerOnce",
-      "file": "src/Develop/DieGildeAddOn/game/SetEmitterTriggerOnce.c",
       "module": "GOLDTL",
       "va": "0x00410710",
       "basis": "source"
@@ -183,7 +179,7 @@
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterFlags.c:29"
+      "src": "SetEmitterFlags:15"
     },
     {
       "from": "emitter",
@@ -198,7 +194,7 @@
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterTextureMode.c:31"
+      "src": "SetEmitterTextureMode:7"
     },
     {
       "from": "emitter",
@@ -213,7 +209,7 @@
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterIsTrigger.c:28"
+      "src": "SetEmitterIsTrigger:9"
     },
     {
       "from": "emitter",
@@ -228,7 +224,7 @@
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterTriggerOnce.c:21"
+      "src": "SetEmitterTriggerOnce:7"
     },
     {
       "from": "emitter",
@@ -244,7 +240,7 @@
         "script_error = 0"
       ],
       "doc": "The script sets the emitter scale (percent times 0.01) and all mode bits in one call. The emitter is a trigger afterwards.",
-      "src": "SetEmitterFlags.c:40"
+      "src": "SetEmitterFlags:26"
     },
     {
       "from": "emitter",
@@ -259,7 +255,7 @@
         "script_error = 0"
       ],
       "doc": "The script sets the emitter scale and all mode bits in one call. The emitter is not a trigger afterwards.",
-      "src": "SetEmitterFlags.c:40"
+      "src": "SetEmitterFlags:26"
     },
     {
       "from": "emitter",
@@ -270,7 +266,7 @@
         "script_error = 0"
       ],
       "doc": "Only the 5 bit texture mode changes.",
-      "src": "SetEmitterTextureMode.c:38"
+      "src": "SetEmitterTextureMode:14"
     },
     {
       "from": "emitter",
@@ -281,7 +277,7 @@
         "script_error = 0"
       ],
       "doc": "The script turns the trigger bit on.",
-      "src": "SetEmitterIsTrigger.c:31"
+      "src": "SetEmitterIsTrigger:12"
     },
     {
       "from": "emitter",
@@ -291,7 +287,7 @@
         "script_error = 0"
       ],
       "doc": "The script turns the trigger bit off.",
-      "src": "SetEmitterIsTrigger.c:31"
+      "src": "SetEmitterIsTrigger:12"
     },
     {
       "from": "emitter",
@@ -302,7 +298,7 @@
         "script_error = 0"
       ],
       "doc": "Only the trigger-once bit changes.",
-      "src": "SetEmitterTriggerOnce.c:28"
+      "src": "SetEmitterTriggerOnce:14"
     },
     {
       "from": "trigger",
@@ -317,7 +313,7 @@
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterFlags.c:29"
+      "src": "SetEmitterFlags:15"
     },
     {
       "from": "trigger",
@@ -332,7 +328,7 @@
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterTextureMode.c:31"
+      "src": "SetEmitterTextureMode:7"
     },
     {
       "from": "trigger",
@@ -347,7 +343,7 @@
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterIsTrigger.c:28"
+      "src": "SetEmitterIsTrigger:9"
     },
     {
       "from": "trigger",
@@ -362,7 +358,7 @@
         "evt_LogScriptError"
       ],
       "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
-      "src": "SetEmitterTriggerOnce.c:21"
+      "src": "SetEmitterTriggerOnce:7"
     },
     {
       "from": "trigger",
@@ -378,7 +374,7 @@
         "script_error = 0"
       ],
       "doc": "The script sets the emitter scale (percent times 0.01) and all mode bits in one call. The emitter is a trigger afterwards.",
-      "src": "SetEmitterFlags.c:40"
+      "src": "SetEmitterFlags:26"
     },
     {
       "from": "trigger",
@@ -393,7 +389,7 @@
         "script_error = 0"
       ],
       "doc": "The script sets the emitter scale and all mode bits in one call. The emitter is not a trigger afterwards.",
-      "src": "SetEmitterFlags.c:40"
+      "src": "SetEmitterFlags:26"
     },
     {
       "from": "trigger",
@@ -404,7 +400,7 @@
         "script_error = 0"
       ],
       "doc": "Only the 5 bit texture mode changes.",
-      "src": "SetEmitterTextureMode.c:38"
+      "src": "SetEmitterTextureMode:14"
     },
     {
       "from": "trigger",
@@ -415,7 +411,7 @@
         "script_error = 0"
       ],
       "doc": "The script turns the trigger bit on.",
-      "src": "SetEmitterIsTrigger.c:31"
+      "src": "SetEmitterIsTrigger:12"
     },
     {
       "from": "trigger",
@@ -425,7 +421,7 @@
         "script_error = 0"
       ],
       "doc": "The script turns the trigger bit off.",
-      "src": "SetEmitterIsTrigger.c:31"
+      "src": "SetEmitterIsTrigger:12"
     },
     {
       "from": "trigger",
@@ -436,13 +432,13 @@
         "script_error = 0"
       ],
       "doc": "Only the trigger-once bit changes.",
-      "src": "SetEmitterTriggerOnce.c:28"
+      "src": "SetEmitterTriggerOnce:14"
     }
   ],
   "notes": [
     "m_is_tracked(0) returns 1, so a null handle passes the check and the write goes to a small address.",
     "All four commands return 0 in every case.",
-    "SetEmitterMaxTrigger (GOLDTL 0x00410760, RELOC) writes the same float at +0xb4 from its integer argument without the 0.01 factor (SetEmitterMaxTrigger.c:26), so scale_percent is also overwritten by that command. Which meaning the field has for the particle code was not established here. TriggerEmitter sets mask 2 of +0xd5, the byte that holds trigger-once.",
+    "SetEmitterMaxTrigger (GOLDTL 0x00410760, RELOC) writes the same float at +0xb4 from its integer argument without the 0.01 factor (SetEmitterMaxTrigger:14), so scale_percent is also overwritten by that command. Which meaning the field has for the particle code was not established here. TriggerEmitter sets mask 2 of +0xd5, the byte that holds trigger-once.",
     "GOLD keeps the same bits 8 bytes lower. evt_SetEmitterFlags (0x0040f5d0, RELOC) writes the scale at +0xac and the five fields at +0xcc, SetEmitterTextureMode (0x0040f750) the texture mode at +0xcc, evt_SetEmitterTriggerOnce (0x0040f800, RELOC) bit 0 of +0xcd and d3_TriggerEmitter (0x0040f8a0, RELOC) bit 1 of +0xcd. SetEmitterIsTrigger, read natively at 0x0040f7a0, checks the handle and writes bit 7 of +0xcc (0x0040f7ea).",
     "A new emitter gets its bits from the settings block that CreateEmitter (GOLDTL 0x0040fea0, RELOC) builds and d3_CreateParticleEmitter copies to the system at +0x34: the block is zeroed and only its flag byte (block +0xa0, system +0xd4) gets 0x20. So a script emitter starts with flag5 set (the bit that d3-particle-emitter-lifecycle calls prewarm), texture mode 0, flag6, is-trigger, trigger-once and the trigger bit clear."
   ]

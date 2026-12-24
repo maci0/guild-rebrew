@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 818 555" width="818" height="555" role="img" aria-labelledby="t d" data-machine="d3-building-slot-visibility" data-body="0 74 818 481">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 818 555" width="818" height="555" role="img" aria-labelledby="t d" data-machine="d3-building-slot-visibility" data-key="76dc0f8a8537" data-body="0 74 818 481">
 <title id="t">Building furniture slot visibility</title><desc id="d">Callback run for every node of a building scene. Nodes tagged with an Objekt (item) prototype id are furniture or equipment slots: they are shown when the building owns the matching item or room, hidden otherwise, and made clickable when the player may enter them. Nodes named no_... are placeholders shown only while the item is missing, and pfl_ / vg_ nodes (plants, vegetation) get the texture set of the season.</desc>
 <style>
 .fa-bg{fill:#0a1130}

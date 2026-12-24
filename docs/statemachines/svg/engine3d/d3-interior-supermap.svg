@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 839 374" width="839" height="374" role="img" aria-labelledby="t d" data-machine="d3-interior-supermap" data-body="0 74 839 300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 839 374" width="839" height="374" role="img" aria-labelledby="t d" data-machine="d3-interior-supermap" data-key="eb9868887dc4" data-body="0 74 839 300">
 <title id="t">Interior supermap presence</title><desc id="d">The interior supermap (shadow height map used when the selected context has no floor) is created, rebuilt or freed on every non-quiet context switch and after every scene load, depending on whether the scene has a floor. Engine shutdown frees it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

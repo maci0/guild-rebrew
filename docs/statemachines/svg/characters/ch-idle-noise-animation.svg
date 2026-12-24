@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1316 604" width="1316" height="604" role="img" aria-labelledby="t d" data-machine="ch-idle-noise-animation" data-body="0 74 1316 530">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1316 604" width="1316" height="604" role="img" aria-labelledby="t d" data-machine="ch-idle-noise-animation" data-key="494a91fe521e" data-body="0 74 1316 530">
 <title id="t">Idle noise animation</title><desc id="d">ch_Update plays a looping idle animation on a character that has no action and no animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.</desc>
 <style>
 .fa-bg{fill:#0a1130}

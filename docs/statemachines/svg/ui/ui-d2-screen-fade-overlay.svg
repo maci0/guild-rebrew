@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 576" width="658" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-screen-fade-overlay" data-body="0 74 658 502">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 576" width="658" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-screen-fade-overlay" data-key="eaa701ebfcc2" data-body="0 74 658 502">
 <title id="t">Full screen fade overlay</title><desc id="d">A textured rectangle that fades in or out over the picture, normally a black screen wipe between views. Up to 32 can exist. The flag word on each overlay says which way it fades, whether it has finished and whether it removes itself.</desc>
 <style>
 .fa-bg{fill:#0a1130}

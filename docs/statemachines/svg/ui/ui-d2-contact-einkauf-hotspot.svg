@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 747 297" width="747" height="297" role="img" aria-labelledby="t d" data-machine="ui-d2-contact-einkauf-hotspot" data-body="0 74 747 223">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 747 297" width="747" height="297" role="img" aria-labelledby="t d" data-machine="ui-d2-contact-einkauf-hotspot" data-key="d694eb35c09f" data-body="0 74 747 223">
 <title id="t">Einkauf (purchase) hotspot of foreign buildings</title><desc id="d">Called every frame inside a building. In a building of another dynasty it labels the purchase counter, whichever of five counter objects the room has, and opens the transport panel when the player clicks it. In the player's own building it does nothing.</desc>
 <style>
 .fa-bg{fill:#0a1130}

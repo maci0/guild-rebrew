@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "gs_AddBeweis",
-      "file": "src/Develop/DieGildeAddOn/game/gs_AddBeweis.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5770",
@@ -18,7 +17,6 @@
     },
     {
       "function": "gs_AllocEvidenceSlot",
-      "file": "src/Develop/DieGildeAddOn/game/gs_AllocEvidenceSlot.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f58b0",
@@ -26,7 +24,6 @@
     },
     {
       "function": "gs_RemoveStraftat",
-      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5940",
@@ -34,7 +31,6 @@
     },
     {
       "function": "cm_ExLinkEvidence",
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004c9c70",
@@ -42,7 +38,6 @@
     },
     {
       "function": "cm_ExClearEvidenceLink",
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004c9cb0",
@@ -50,7 +45,6 @@
     },
     {
       "function": "gm_KillSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x00506ab0",
@@ -58,7 +52,6 @@
     },
     {
       "function": "cm_InitCrimeRecords",
-      "file": "src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f6740",
@@ -66,7 +59,6 @@
     },
     {
       "function": "gs_CollectEvidenceForTarget",
-      "file": "src/Develop/DieGildeAddOn/game/gs_CollectEvidenceForTarget.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f6470",
@@ -74,7 +66,6 @@
     },
     {
       "function": "gs_CollectEvidenceIndicesForTarget",
-      "file": "src/Develop/DieGildeAddOn/game/gs_CollectEvidenceIndicesForTarget.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f63d0",
@@ -155,7 +146,7 @@
       ],
       "returns": "0",
       "doc": "The witness already has this evidence. The scan returns -2 and nothing is stored.",
-      "src": "gs_AllocEvidenceSlot.c:30"
+      "src": "gs_AllocEvidenceSlot:19"
     },
     {
       "from": "free",
@@ -167,7 +158,7 @@
       ],
       "returns": "0",
       "doc": "All 2048 pairs are in use, so the witness gets no evidence.",
-      "src": "gs_AllocEvidenceSlot.c:36"
+      "src": "gs_AllocEvidenceSlot:25"
     },
     {
       "from": "free",
@@ -178,7 +169,7 @@
       ],
       "returns": "1",
       "doc": "The first free pair is filled with the witness and the crime id.",
-      "src": "gs_AddBeweis.c:20"
+      "src": "gs_AddBeweis:8"
     },
     {
       "from": "linked",
@@ -188,28 +179,28 @@
         "he_NotifyStraftatExpired"
       ],
       "doc": "The evidence is destroyed with its crime. The local player is told when it was his, the culprit record still exists and the removal was not forced.",
-      "src": "gs_RemoveStraftat.c:56"
+      "src": "gs_RemoveStraftat:33"
     },
     {
       "from": "linked",
       "to": "free",
       "event": "evidence-spent",
       "doc": "The first pair with this owner and crime id is released. The crime record itself stays.",
-      "src": "command.c:10799"
+      "src": "cm_ExClearEvidenceLink:7"
     },
     {
       "from": "linked",
       "to": "free",
       "event": "culprit-killed",
       "doc": "The evidence disappears together with the crimes of the dead culprit.",
-      "src": "spiel.c:6982"
+      "src": "gm_KillSpieler:48"
     },
     {
       "from": "*",
       "to": "free",
       "event": "reset",
       "doc": "Owner and key of every pair are set to -1.",
-      "src": "cm_InitCrimeRecords.c:24"
+      "src": "cm_InitCrimeRecords:13"
     }
   ],
   "notes": [

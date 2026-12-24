@@ -41,12 +41,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | pamphlet-done |  | Marked by an earlier deed | The character is remembered as a pamphleteer. | `bits \|= 0x100` | `cm_RequestChangeBits` | `ai_RunPamphlete.c:13` |
-| 1 | any state | denounce-done |  | Marked by an earlier deed | The character is remembered as a denouncer. | `bits \|= 0x200` | `cm_RequestChangeBits` | `ai_RunAnschwaerzen.c:11` |
-| 2 | any state | bribe-done |  | Marked by an earlier deed | The character is remembered as a briber. | `bits \|= 0x400` | `cm_RequestChangeBits` | `ai_RunBestechung.c:53` |
-| 3 | any state | plan-pamphlet |  | same state | A recent pamphleteer goes on only when the roll is 0 (1 in 4). | `allowed = (bits & 0x100) == 0 \|\| roll4 == 0` | `gm_RandomMod` | `ai_StartPamphlete.c:36` |
-| 4 | any state | plan-denounce |  | same state | A denouncer tries again only when the roll is 0 (1 in 8). | `allowed = (bits & 0x200) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_SelectBestMethod.c:259` |
-| 5 | any state | plan-bribe |  | same state | A briber who is inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and is handed to ai_SelectBestMethod(9) instead. | `allowed = no_home \|\| (bits & 0x400) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_StartBestechung.c:50` |
+| 0 | any state | pamphlet-done |  | Marked by an earlier deed | The character is remembered as a pamphleteer. | `bits \|= 0x100` | `cm_RequestChangeBits` | `ai_RunPamphlete:4` |
+| 1 | any state | denounce-done |  | Marked by an earlier deed | The character is remembered as a denouncer. | `bits \|= 0x200` | `cm_RequestChangeBits` | `ai_RunAnschwaerzen:4` |
+| 2 | any state | bribe-done |  | Marked by an earlier deed | The character is remembered as a briber. | `bits \|= 0x400` | `cm_RequestChangeBits` | `ai_RunBestechung:34` |
+| 3 | any state | plan-pamphlet |  | same state | A recent pamphleteer goes on only when the roll is 0 (1 in 4). | `allowed = (bits & 0x100) == 0 \|\| roll4 == 0` | `gm_RandomMod` | `ai_StartPamphlete:13` |
+| 4 | any state | plan-denounce |  | same state | A denouncer tries again only when the roll is 0 (1 in 8). | `allowed = (bits & 0x200) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_StartAnschwaerzen:8` |
+| 5 | any state | plan-bribe |  | same state | A briber who is inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and is handed to ai_SelectBestMethod(9) instead. | `allowed = no_home \|\| (bits & 0x400) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_StartBestechung:31` |
 
 ## Events
 
@@ -83,4 +83,4 @@ stateDiagram-v2
 ## Notes
 
 - No code that clears these bits was found. The round change (gm_RunRoundUpdate) resets the words at +0x1c8 and +0x1cc but not +0x1e8, and no cm_RequestChangeBits call clears bits there, so the bits appear to last for the rest of the character's life. A write through another view of the record was not ruled out.
-- ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower.c:81).
+- ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower:39).

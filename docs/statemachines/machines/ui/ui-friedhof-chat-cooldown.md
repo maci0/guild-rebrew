@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting | frame | `elapsed < 4500` | Waiting | The cooldown is still running. |  |  | `d3_TriggerFriedhofChatScript.c:33` |
-| 1 | Waiting | frame | `elapsed >= 4500` | Attempt | The cooldown is over; the current tick is stored so the next attempt is 4500 ticks away whatever happens now. | `elapsed = 0` |  | `d3_TriggerFriedhofChatScript.c:36` |
-| 2 | Attempt | automatic | `!all_controllable && roll_skip` | Waiting | The random roll skips this attempt. |  |  | `d3_TriggerFriedhofChatScript.c:37` |
-| 3 | Attempt | automatic | `speakers == 0` | Waiting | No suitable character stands in the scene, so nobody talks. |  |  | `d3_TriggerFriedhofChatScript.c:47` |
-| 4 | Attempt | automatic |  | Waiting | One or two different speakers are drawn at random and the chat script runs. A speaker with byte +9 equal to 1 gets voice code 3 or 4 from bit 0 of its id; others get id modulo 3. The second code is -1 when only one speaker exists. When evt_LoadGfxScript returns 0 the speakers are still drawn but no script function runs. |  | `gm_RandomMod` `evt_LoadGfxScript` `evt_CallScriptFunction(s, 3, object, va, vb)` | `d3_TriggerFriedhofChatScript.c:76` |
+| 0 | Waiting | frame | `elapsed < 4500` | Waiting | The cooldown is still running. |  |  | `d3_TriggerFriedhofChatScript:18` |
+| 1 | Waiting | frame | `elapsed >= 4500` | Attempt | The cooldown is over; the current tick is stored so the next attempt is 4500 ticks away whatever happens now. | `elapsed = 0` |  | `d3_TriggerFriedhofChatScript:21` |
+| 2 | Attempt | automatic | `!all_controllable && roll_skip` | Waiting | The random roll skips this attempt. |  |  | `d3_TriggerFriedhofChatScript:22` |
+| 3 | Attempt | automatic | `speakers == 0` | Waiting | No suitable character stands in the scene, so nobody talks. |  |  | `d3_TriggerFriedhofChatScript:32` |
+| 4 | Attempt | automatic |  | Waiting | One or two different speakers are drawn at random and the chat script runs. A speaker with byte +9 equal to 1 gets voice code 3 or 4 from bit 0 of its id; others get id modulo 3. The second code is -1 when only one speaker exists. When evt_LoadGfxScript returns 0 the speakers are still drawn but no script function runs. |  | `gm_RandomMod` `evt_LoadGfxScript` `evt_CallScriptFunction(s, 3, object, va, vb)` | `d3_TriggerFriedhofChatScript:61` |
 
 ## Events
 
@@ -69,5 +69,5 @@ stateDiagram-v2
 ## Notes
 
 - The script is locations\friedhof\gespraeche.esc (push 0x00653b68 at 0x005762ca in GOLDDETL). Counterparts (RELOC): GOLD 0x00587f60, GOLDTL 0x00590500.
-- The 4500 tick compare is unsigned (d3_TriggerFriedhofChatScript.c:33).
+- The 4500 tick compare is unsigned (d3_TriggerFriedhofChatScript:18).
 - Both menu loops pass an argument that the function does not take; the C body has no parameters. The function is cdecl and ends with a plain ret (GOLDDETL 0x005762f9), so the caller removes the extra argument and it is ignored.

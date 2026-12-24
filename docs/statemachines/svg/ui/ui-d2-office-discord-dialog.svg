@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 562" width="714" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-office-discord-dialog" data-body="0 74 714 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 562" width="714" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-office-discord-dialog" data-key="fe632d9972e2" data-body="0 74 714 488">
 <title id="t">Office discord dialog</title><desc id="d">Modal confirmation for sowing discord against an office (Amt). Accept sends office action 4 with the office kind and closes with code 2. Cancel, button 1 or a right click closes with code 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

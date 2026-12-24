@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunKraeuter.c",
       "function": "he_RunKraeuter",
       "module": "GOLDTL",
       "va": "0x00560290",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartKraeuter.c",
       "function": "he_StartKraeuter",
       "module": "GOLDTL",
       "va": "0x005601e0",
@@ -434,7 +432,7 @@
     }
   ],
   "notes": [
-    "Transitions were read from the GOLDTL disassembly at 0x00560290 (jump table at 0x00560918 indexed by action_state + 2). The C body in he_RunKraeuter.c shows the same states.",
+    "Transitions were read from the GOLDTL disassembly at 0x00560290 (jump table at 0x00560918 indexed by action_state + 2). The C body in he_RunKraeuter shows the same states.",
     "action_state 0 has no case: the table entry for 0 is the plain return at 0x0056090c. he_StartKraeuter starts the action in state 1.",
     "In state 4, when the goods id at +0xae is 0 the record is freed after gm_eval_SlotVoll without storing or reporting (0x00560756).",
     "The tech effect index is 0x1e when the building prototype category is 0x20 and 0xb otherwise (0x0056067e).",

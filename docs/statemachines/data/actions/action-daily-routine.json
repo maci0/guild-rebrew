@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c",
       "function": "he_RunDailyRoutine",
       "module": "GOLDTL",
       "va": "0x00567590",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c",
       "function": "he_StartSimPersonal",
       "module": "GOLDTL",
       "va": "0x00566fa0",
@@ -162,20 +160,20 @@
         "sim_SetSyncParams"
       ],
       "doc": "A new working day is prepared; the first workers leave home from 06:15. +0xb0 = 3, +0xac = 0, start time +0x44 = now, due = today at sim_SetSyncParams(6, 0xf, 0).",
-      "src": "he_GetEntityReturnTarget.c:21"
+      "src": "he_StartSimPersonal:8"
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x3a is not checked for a dead owner."
     },
     {
       "from": "s1",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x3a is not checked for a dead owner."
     },
     {

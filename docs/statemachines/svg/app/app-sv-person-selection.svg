@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 874 710" width="874" height="710" role="img" aria-labelledby="t d" data-machine="app-sv-person-selection" data-body="0 74 874 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 874 710" width="874" height="710" role="img" aria-labelledby="t d" data-machine="app-sv-person-selection" data-key="43695cbf7731" data-body="0 74 874 636">
 <title id="t">Selected people, selection box and move orders</title><desc id="d">Keeps the set of selected characters inside a building (selected flag per entity slot, sv_SelectedPersonCount) and turns clicks into orders for them: walk to a floor point, use a gate, or redirect a Streife (patrol). A left drag pulls a selection box. A right click clears the selection. The count is rebuilt from the slot flags every frame.</desc>
 <style>
 .fa-bg{fill:#0a1130}

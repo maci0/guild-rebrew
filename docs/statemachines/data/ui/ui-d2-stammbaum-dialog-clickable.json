@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunStammbaumDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c",
       "module": "GOLDTL",
       "va": "0x005d0660",
       "status": "RELOC",

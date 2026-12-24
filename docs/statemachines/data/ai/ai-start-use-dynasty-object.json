@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartUseDynastyObject",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseDynastyObject.c",
       "module": "GOLDTL",
       "va": "0x0049adb0",
       "status": "RELOC",
@@ -187,7 +186,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseDynastyObject.c:41",
+      "src": "ai_StartUseDynastyObject:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -197,7 +196,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseDynastyObject.c:41",
+      "src": "ai_StartUseDynastyObject:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -207,7 +206,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseDynastyObject.c:41",
+      "src": "ai_StartUseDynastyObject:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -215,7 +214,7 @@
       "to": "rejected",
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
-      "src": "ai_StartUseDynastyObject.c:62",
+      "src": "ai_StartUseDynastyObject:22",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -224,7 +223,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "ai_StartUseDynastyObject.c:78",
+      "src": "ai_StartUseDynastyObject:38",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -236,7 +235,7 @@
         "object = 0x162"
       ],
       "doc": "There is a young child (or a fifth child, see young_child), so the three child objects are candidates for use on that child.",
-      "src": "ai_StartUseDynastyObject.c:87"
+      "src": "ai_StartUseDynastyObject:47"
     },
     {
       "from": "c-family",
@@ -244,7 +243,7 @@
       "guard": "!single",
       "returns": "0",
       "doc": "A married actor without a young child has no use for family objects.",
-      "src": "ai_StartUseDynastyObject.c:114"
+      "src": "ai_StartUseDynastyObject:74"
     },
     {
       "from": "c-family",
@@ -256,7 +255,7 @@
       ],
       "returns": "0",
       "doc": "The first courtship action naming the actor points to a person that no longer exists; the search stops there.",
-      "src": "ai_StartUseDynastyObject.c:98"
+      "src": "ai_StartUseDynastyObject:58"
     },
     {
       "from": "c-family",
@@ -272,7 +271,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The actor is courting someone (action 0x41), so the courting object is the candidate.",
-      "src": "ai_StartUseDynastyObject.c:100"
+      "src": "ai_StartUseDynastyObject:60"
     },
     {
       "from": "c-family",
@@ -286,7 +285,7 @@
         "he_fn_Handlung"
       ],
       "doc": "The actor is single and not courting, so the partner search object is the candidate.",
-      "src": "ai_StartUseDynastyObject.c:108"
+      "src": "ai_StartUseDynastyObject:68"
     },
     {
       "from": "c-slots",
@@ -297,7 +296,7 @@
       ],
       "returns": "0",
       "doc": "No room for the object, or all candidates are blocked.",
-      "src": "ai_StartUseDynastyObject.c:119"
+      "src": "ai_StartUseDynastyObject:79"
     },
     {
       "from": "c-slots",
@@ -308,7 +307,7 @@
         "gm_RandomMod"
       ],
       "doc": "The actor owns none of the candidates and has a free slot.",
-      "src": "ai_StartUseDynastyObject.c:129"
+      "src": "ai_StartUseDynastyObject:89"
     },
     {
       "from": "c-slots",
@@ -318,7 +317,7 @@
         "gm_RandomMod"
       ],
       "doc": "The actor owns a candidate and picks one at random.",
-      "src": "ai_StartUseDynastyObject.c:156"
+      "src": "ai_StartUseDynastyObject:116"
     },
     {
       "from": "c-buy",
@@ -331,21 +330,21 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A purchase method takes the request and is returned in place of 0x20.",
-      "src": "ai_StartUseDynastyObject.c:140"
+      "src": "ai_StartUseDynastyObject:100"
     },
     {
       "from": "c-buy",
       "to": "rejected",
       "returns": "0",
       "doc": "No method can buy the object now.",
-      "src": "ai_StartUseDynastyObject.c:143"
+      "src": "ai_StartUseDynastyObject:103"
     },
     {
       "from": "c-use",
       "to": "c-search",
       "guard": "object == 0x170",
       "doc": "The partner search object has no target and is handed to a sub-method with request code 3.",
-      "src": "ai_StartUseDynastyObject.c:188"
+      "src": "ai_StartUseDynastyObject:148"
     },
     {
       "from": "c-use",
@@ -356,14 +355,14 @@
       ],
       "returns": "0x20",
       "doc": "The object is used on the courted person or on the child (record type 7).",
-      "src": "ai_StartUseDynastyObject.c:197"
+      "src": "ai_StartUseDynastyObject:157"
     },
     {
       "from": "c-use",
       "to": "rejected",
       "returns": "0",
       "doc": "Default case for an unexpected object id.",
-      "src": "ai_StartUseDynastyObject.c:183"
+      "src": "ai_StartUseDynastyObject:143"
     },
     {
       "from": "c-search",
@@ -376,19 +375,19 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A method takes the use request.",
-      "src": "ai_StartUseDynastyObject.c:189"
+      "src": "ai_StartUseDynastyObject:149"
     },
     {
       "from": "c-search",
       "to": "rejected",
       "returns": "0",
       "doc": "No method takes the use request.",
-      "src": "ai_StartUseDynastyObject.c:191"
+      "src": "ai_StartUseDynastyObject:151"
     }
   ],
   "notes": [
-    "Because the second child loop keeps its last lookup when no child matches (lines 78..85), an actor whose fifth child id (+0x78) resolves always takes the child branch with that child as target, even when no child has word +0xa below 0x28.",
-    "The first loop at lines 71..76 tests the age word +0xa and its result is overwritten by the second loop.",
+    "Because the second child loop keeps its last lookup when no child matches (ai_StartUseDynastyObject:39-46), an actor whose fifth child id (+0x78) resolves always takes the child branch with that child as target, even when no child has word +0xa below 0x28.",
+    "The first loop at ai_StartUseDynastyObject:32-37 tests the age word +0xa and its result is overwritten by the second loop.",
     "Object names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8): 0x162 Spinning Top, 0x163 Stone Soldier, 0x164 Slate Board, 0x167 Poem, 0x170 Musk Scent, all of class 32. They match the targets the code assigns."
   ]
 }

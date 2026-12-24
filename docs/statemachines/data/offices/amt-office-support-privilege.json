@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "amt_HandleOfficeSupport",
-      "file": "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x005dac90",
@@ -17,7 +16,6 @@
     },
     {
       "function": "amt_ApplyOfficeSupportEffect",
-      "file": "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x005dab30",
@@ -129,7 +127,7 @@
       "to": "gate",
       "event": "invoke",
       "doc": "The privilege handler starts for one character.",
-      "src": "amt_HandleOfficeSupport.c:47"
+      "src": "amt_HandleOfficeSupport:12"
     },
     {
       "from": "gate",
@@ -140,7 +138,7 @@
       ],
       "returns": "0x20",
       "doc": "An AI character already used the privilege.",
-      "src": "amt_HandleOfficeSupport.c:49"
+      "src": "amt_HandleOfficeSupport:14"
     },
     {
       "from": "gate",
@@ -151,7 +149,7 @@
       ],
       "returns": "0x60",
       "doc": "The AI's chosen target is gone or holds no city office.",
-      "src": "amt_HandleOfficeSupport.c:53"
+      "src": "amt_HandleOfficeSupport:18"
     },
     {
       "from": "gate",
@@ -166,7 +164,7 @@
       ],
       "returns": "0x10",
       "doc": "The AI character backs its target at once.",
-      "src": "amt_HandleOfficeSupport.c:58"
+      "src": "amt_HandleOfficeSupport:23"
     },
     {
       "from": "gate",
@@ -180,7 +178,7 @@
       ],
       "returns": "0x81",
       "doc": "The player is told in a message box that the privilege was already used.",
-      "src": "amt_HandleOfficeSupport.c:65"
+      "src": "amt_HandleOfficeSupport:30"
     },
     {
       "from": "gate",
@@ -189,7 +187,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is asked to pick the office holder to support.",
-      "src": "amt_HandleOfficeSupport.c:70"
+      "src": "amt_HandleOfficeSupport:35"
     },
     {
       "from": "picker",
@@ -200,7 +198,7 @@
       ],
       "returns": "2",
       "doc": "No target was picked, so nothing happens.",
-      "src": "amt_HandleOfficeSupport.c:72"
+      "src": "amt_HandleOfficeSupport:37"
     },
     {
       "from": "picker",
@@ -213,7 +211,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The confirmation dialog opens for the picked character.",
-      "src": "amt_HandleOfficeSupport.c:74"
+      "src": "amt_HandleOfficeSupport:39"
     },
     {
       "from": "dialog",
@@ -229,7 +227,7 @@
       ],
       "returns": "0x91",
       "doc": "The player confirms and the support takes effect.",
-      "src": "amt_HandleOfficeSupport.c:85"
+      "src": "amt_HandleOfficeSupport:50"
     },
     {
       "from": "dialog",
@@ -243,7 +241,7 @@
       ],
       "returns": "2",
       "doc": "The player cancels with the second entry or the right mouse button.",
-      "src": "amt_HandleOfficeSupport.c:90"
+      "src": "amt_HandleOfficeSupport:55"
     }
   ],
   "notes": [

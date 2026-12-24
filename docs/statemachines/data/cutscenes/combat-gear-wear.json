@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "gm_CheckCombatGearWear",
-      "file": "src/Develop/DieGildeAddOn/game/gm_CheckCombatGearWear.c",
       "module": "GOLDTL",
       "va": "0x004ce740",
       "basis": "source"
     },
     {
       "function": "cut_ExecuteCombatAttack",
-      "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteCombatAttack.c",
       "module": "GOLDTL",
       "basis": "native",
       "va": "0x004d89c0"
     },
     {
       "function": "gm_UpdateTaskProgress",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
       "module": "GOLDTL",
       "basis": "native",
       "va": "0x004d8d00"
@@ -66,7 +63,7 @@
     {
       "id": "combat-end",
       "label": "gm_CheckCombatGearWear(fighter)",
-      "doc": "Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene.c:225-234)."
+      "doc": "Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene:137-146)."
     }
   ],
   "initial": "idle",
@@ -111,7 +108,7 @@
       "event": "combat-end",
       "returns": "0",
       "doc": "A fighter who did not attack keeps his gear and his wear counter.",
-      "src": "gm_CheckCombatGearWear.c:40"
+      "src": "gm_CheckCombatGearWear:16"
     },
     {
       "from": "fought",
@@ -130,7 +127,7 @@
       ],
       "returns": "1",
       "doc": "The gear breaks: every weapon item is removed from the inventory and the counter is reset. A player owner gets message 0x1bca naming the broken weapon. The fought bit stays set.",
-      "src": "gm_CheckCombatGearWear.c:44"
+      "src": "gm_CheckCombatGearWear:20"
     },
     {
       "from": "fought",
@@ -146,7 +143,7 @@
       ],
       "returns": "0",
       "doc": "The gear holds but wears a little more, and the fighter is marked as not having fought.",
-      "src": "gm_CheckCombatGearWear.c:74"
+      "src": "gm_CheckCombatGearWear:50"
     }
   ],
   "notes": [

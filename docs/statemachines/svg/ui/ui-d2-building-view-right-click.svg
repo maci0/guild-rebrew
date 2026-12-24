@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2464 566" width="2464" height="566" role="img" aria-labelledby="t d" data-machine="ui-d2-building-view-right-click" data-body="0 74 2464 492">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2464 566" width="2464" height="566" role="img" aria-labelledby="t d" data-machine="ui-d2-building-view-right-click" data-key="36f93e814a62" data-body="0 74 2464 492">
 <title id="t">Right click and Enter handling in the world and building views</title><desc id="d">Per frame input handler shared by the world HUD and building interiors. It decides what a right click or the Enter key means: confirm or dismiss the open action popup, leave a room for the building overview, leave the building for the town, or just clear the selection. Clicking a door inside a building changes the room.</desc>
 <style>
 .fa-bg{fill:#0a1130}

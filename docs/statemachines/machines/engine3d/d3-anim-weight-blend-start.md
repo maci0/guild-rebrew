@@ -43,10 +43,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start | `valid && when == 2` | Past end | The requested end tick is already over: the animation jumps to its end weight. |  |  | `d3_StartAnimWeightBlend.c:27` |
-| 1 | any state | start | `valid && when == 0` | Before start | The ramp starts in the future: the animation holds the start weight until then. |  |  | `d3_StartAnimWeightBlend.c:19` |
-| 2 | any state | start | `valid && when == 1` | Inside ramp | The current tick lies inside the ramp: the weight starts at the matching point between a and b, so the blend is seamless. |  |  | `d3_StartAnimWeightBlend.c:22` |
-| 3 | No ramp stored | start |  | No ramp stored | Invalid arguments: nothing is written. |  |  | `d3_StartAnimWeightBlend.c:11` |
+| 0 | any state | start | `valid && when == 2` | Past end | The requested end tick is already over: the animation jumps to its end weight. |  |  | `d3_StartAnimWeightBlend:23` |
+| 1 | any state | start | `valid && when == 0` | Before start | The ramp starts in the future: the animation holds the start weight until then. |  |  | `d3_StartAnimWeightBlend:15` |
+| 2 | any state | start | `valid && when == 1` | Inside ramp | The current tick lies inside the ramp: the weight starts at the matching point between a and b, so the blend is seamless. |  |  | `d3_StartAnimWeightBlend:18` |
+| 3 | No ramp stored | start |  | No ramp stored | Invalid arguments: nothing is written. |  |  | `d3_StartAnimWeightBlend:7` |
 
 ## Events
 

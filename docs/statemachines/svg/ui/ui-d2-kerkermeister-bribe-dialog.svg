@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 670" width="930" height="670" role="img" aria-labelledby="t d" data-machine="ui-d2-kerkermeister-bribe-dialog" data-body="0 74 930 596">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 670" width="930" height="670" role="img" aria-labelledby="t d" data-machine="ui-d2-kerkermeister-bribe-dialog" data-key="07be9ba4df19" data-body="0 74 930 596">
 <title id="t">Kerkermeister bribe dialog</title><desc id="d">Modal dialog that bribes the Kerkermeister (jailer, office type 0x11). Two prechecks can end it with a message box. In the loop the confirm button sends the money transfer and an action packet of type 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer), then closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

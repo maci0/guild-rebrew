@@ -9,28 +9,24 @@
   "sources": [
     {
       "function": "ai_SelectBestMethod",
-      "file": "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c",
       "module": "GOLDTL",
       "va": "0x00495400",
       "basis": "source"
     },
     {
       "function": "ai_IsMethodActive",
-      "file": "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c",
       "module": "GOLDTL",
       "va": "0x00495150",
       "basis": "source"
     },
     {
       "function": "ai_PushActiveMethod",
-      "file": "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c",
       "module": "GOLDTL",
       "va": "0x00495120",
       "basis": "source"
     },
     {
       "function": "ai_PopActiveMethod",
-      "file": "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c",
       "module": "GOLDTL",
       "va": "0x00495140",
       "basis": "source"
@@ -189,7 +185,7 @@
       ],
       "returns": "0",
       "doc": "The caller is itself in the middle of being asked: refuse, otherwise two methods could ask each other forever.",
-      "src": "ai_SelectBestMethod.c:45"
+      "src": "ai_SelectBestMethod:34"
     },
     {
       "from": "idle",
@@ -204,7 +200,7 @@
         "res2 = 0"
       ],
       "doc": "The search starts with empty bests.",
-      "src": "ai_SelectBestMethod.c:48"
+      "src": "ai_SelectBestMethod:37"
     },
     {
       "from": "scanning",
@@ -218,7 +214,7 @@
         "ai_IsMethodActive"
       ],
       "doc": "Unregistered, already stored or currently active methods are not asked.",
-      "src": "ai_SelectBestMethod.c:53"
+      "src": "ai_SelectBestMethod:42"
     },
     {
       "from": "scanning",
@@ -233,7 +229,7 @@
         "ai_PopActiveMethod"
       ],
       "doc": "The helper scores below both bests; it is popped without being asked for a plan.",
-      "src": "ai_SelectBestMethod.c:63"
+      "src": "ai_SelectBestMethod:52"
     },
     {
       "from": "scanning",
@@ -248,7 +244,7 @@
         "ai_PopActiveMethod"
       ],
       "doc": "The helper cannot satisfy the need.",
-      "src": "ai_SelectBestMethod.c:67"
+      "src": "ai_SelectBestMethod:56"
     },
     {
       "from": "scanning",
@@ -267,7 +263,7 @@
         "ai_PopActiveMethod"
       ],
       "doc": "The helper can satisfy the need and is remembered as best in one or both channels.",
-      "src": "ai_SelectBestMethod.c:68"
+      "src": "ai_SelectBestMethod:57"
     },
     {
       "from": "scanning",
@@ -279,7 +275,7 @@
       ],
       "returns": "res1",
       "doc": "The first channel has a real winner; its plan is handed back.",
-      "src": "ai_SelectBestMethod.c:85"
+      "src": "ai_SelectBestMethod:74"
     },
     {
       "from": "scanning",
@@ -290,18 +286,18 @@
       ],
       "returns": "res2",
       "doc": "Otherwise the best of the second channel is handed back, or 0.",
-      "src": "ai_SelectBestMethod.c:90"
+      "src": "ai_SelectBestMethod:79"
     },
     {
       "from": "answered",
       "to": "idle",
       "event": "next",
       "doc": "The caller copies the records and returns to its own caller.",
-      "src": "ai_SelectBestMethod.c:92"
+      "src": "ai_SelectBestMethod:81"
     }
   ],
   "notes": [
-    "If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod.c:59); the model treats them as inputs.",
+    "If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod:48); the model treats them as inputs.",
     "Addresses: GOLD 0x00495a40, GOLDDE 0x00495a50, GOLDTL 0x00495400 and GOLDDETL 0x00483ec0.",
     "The file also contains ai_StartBeatUp and ai_StartAnschwaerzen, which belong to part 2 machines."
   ]

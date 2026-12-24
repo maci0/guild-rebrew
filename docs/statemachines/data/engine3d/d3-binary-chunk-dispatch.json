@@ -9,7 +9,6 @@
   "stateVar": "d3_BinaryChunkDepth",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_DispatchBinaryChunks.c",
       "function": "d3_DispatchBinaryChunks",
       "module": "GOLDTL",
       "va": "0x0044d7e0",
@@ -17,7 +16,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_AdvanceMatSlot.c",
       "function": "d3_AdvanceMatSlot",
       "module": "GOLDTL",
       "va": "0x0044d8d0",
@@ -25,7 +23,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_FinalizeBinMeshSection.c",
       "function": "d3_FinalizeBinMeshSection",
       "module": "GOLDTL",
       "va": "0x0044df20",
@@ -102,7 +99,7 @@
         "depth -= 1"
       ],
       "doc": "Token 0x27 ends the block normally.",
-      "src": "d3_DispatchBinaryChunks.c:53"
+      "src": "d3_DispatchBinaryChunks:45"
     },
     {
       "from": "reading",
@@ -113,7 +110,7 @@
         "depth -= 1"
       ],
       "doc": "Tokens 0x2f and 0x2b stop the block without any handler. Their meaning in the file format was not established.",
-      "src": "d3_DispatchBinaryChunks.c:18"
+      "src": "d3_DispatchBinaryChunks:10"
     },
     {
       "from": "reading",
@@ -124,7 +121,7 @@
         "depth -= 1"
       ],
       "doc": "Token 0x28 closes the block and first runs the table's handler for 0x28 if there is one. The material table uses it to step to the next material slot (d3_AdvanceMatSlot) and the mesh table to fold pending section counts into the totals (d3_FinalizeBinMeshSection).",
-      "src": "d3_DispatchBinaryChunks.c:28"
+      "src": "d3_DispatchBinaryChunks:20"
     },
     {
       "from": "reading",
@@ -132,7 +129,7 @@
       "event": "token-read",
       "guard": "known && leaf",
       "doc": "A data token: its handler reads the payload from the stream.",
-      "src": "d3_DispatchBinaryChunks.c:37"
+      "src": "d3_DispatchBinaryChunks:29"
     },
     {
       "from": "reading",
@@ -143,14 +140,14 @@
         "d3_DispatchBinaryChunks"
       ],
       "doc": "A block token: the depth counter goes up and a nested call reads the block, with the entry's own sub table when it has one and with the current table otherwise. The nested call lowers the counter again when it returns.",
-      "src": "d3_DispatchBinaryChunks.c:45"
+      "src": "d3_DispatchBinaryChunks:37"
     },
     {
       "from": "reading",
       "to": "reading",
       "event": "token-read",
       "doc": "A token the table does not know is skipped without consuming a payload.",
-      "src": "d3_DispatchBinaryChunks.c:34"
+      "src": "d3_DispatchBinaryChunks:26"
     }
   ],
   "notes": [

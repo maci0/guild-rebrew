@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartUsePrivs",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartUsePrivs.c",
       "module": "GOLDTL",
       "va": "0x0049d180",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunUsePrivs",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUsePrivs.c",
       "module": "GOLDTL",
       "va": "0x0049d200",
       "status": "RELOC",
@@ -25,7 +23,6 @@
     },
     {
       "function": "ai_SelectPrivTarget",
-      "file": "src/Develop/DieGildeAddOn/game/ai_SelectPrivTarget.c",
       "module": "GOLDTL",
       "va": "0x004aa240",
       "status": "RELOC",
@@ -145,7 +142,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:26",
+      "src": "ai_StartUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -156,7 +153,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:26",
+      "src": "ai_StartUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -167,7 +164,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:26",
+      "src": "ai_StartUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -178,7 +175,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:26",
+      "src": "ai_StartUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -189,14 +186,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:26",
+      "src": "ai_StartUsePrivs:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-dispatch",
       "event": "run",
-      "src": "ai_RunUsePrivs.c:5",
+      "src": "ai_RunUsePrivs:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -204,13 +201,13 @@
       "to": "rejected",
       "guard": "action_kind != 0 || busy != 0",
       "returns": "0",
-      "src": "ai_StartUsePrivs.c:31",
+      "src": "ai_StartUsePrivs:6",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-target",
-      "src": "ai_StartUsePrivs.c:37",
+      "src": "ai_StartUsePrivs:12",
       "doc": "The call is top-level, so the actor looks for a privilege it holds and a target for it."
     },
     {
@@ -221,7 +218,7 @@
         "ai_SelectPrivTarget"
       ],
       "returns": "0",
-      "src": "ai_StartUsePrivs.c:41",
+      "src": "ai_StartUsePrivs:16",
       "doc": "The actor holds no usable privilege or no target fits, so the method is dropped."
     },
     {
@@ -235,7 +232,7 @@
       ],
       "returns": "0x2d",
       "doc": "Both 0x18 byte records are copied to the outputs.",
-      "src": "ai_StartUsePrivs.c:45"
+      "src": "ai_StartUsePrivs:20"
     },
     {
       "from": "r-dispatch",
@@ -248,7 +245,7 @@
         "ai_DispatchPrivilege"
       ],
       "returns": "0x2d",
-      "src": "ai_RunUsePrivs.c:7",
+      "src": "ai_RunUsePrivs:3",
       "doc": "The privilege was carried out. The method counts as executed."
     },
     {
@@ -258,7 +255,7 @@
         "ai_DispatchPrivilege"
       ],
       "returns": "0",
-      "src": "ai_RunUsePrivs.c:7",
+      "src": "ai_RunUsePrivs:3",
       "doc": "The dispatcher refused the stored request, so nothing happens."
     }
   ],

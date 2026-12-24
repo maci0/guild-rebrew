@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunAmtsbewerbungDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunAmtsbewerbungDialog.c",
       "module": "GOLDTL",
       "va": "0x005a96a0",
       "status": "RELOC",
@@ -17,21 +16,18 @@
     },
     {
       "function": "cut_RunOfficeSessions",
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c",
       "module": "GOLDTL",
       "va": "0x004da690",
       "basis": "native"
     },
     {
       "function": "d2_RunHighOfficePrivilegeDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunHighOfficePrivilegeDialog.c",
       "module": "GOLDTL",
       "va": "0x005aac20",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowTitleAward.c",
       "function": "d2_ShowTitleAward",
       "module": "GOLDTL",
       "va": "0x0055b020",

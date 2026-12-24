@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 594" width="615" height="594" role="img" aria-labelledby="t d" data-machine="ui-d2-hud-rect-slots" data-body="0 74 615 520">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 594" width="615" height="594" role="img" aria-labelledby="t d" data-machine="ui-d2-hud-rect-slots" data-key="79a3ced6b341" data-body="0 74 615 520">
 <title id="t">HUD click rectangle slots</title><desc id="d">Counter-based allocator for d2_HudRectSlots, screen rectangles that d2_ProcessMouseInput hit-tests each frame to report a hovered or pressed HUD area. The only allocation in the reconstruction is the 48x48 clock rectangle created with the HUD panels and freed when they are destroyed. Allocation always uses the slot numbered count + 1; freeing clears the given slot and decrements the count without checking that it was the last one.</desc>
 <style>
 .fa-bg{fill:#0a1130}

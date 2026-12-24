@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "cut_InitShufflePool",
-      "file": "src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c",
       "module": "GOLDTL",
       "va": "0x004dfef0",
       "basis": "source"
     },
     {
       "function": "gm_NextCyclicShuffledIndex",
-      "file": "src/Develop/DieGildeAddOn/game/gm_NextCyclicShuffledIndex.c",
       "module": "GOLDTL",
       "va": "0x004dff20",
       "basis": "source"
     },
     {
       "function": "cut_InitShufflePool",
-      "file": "src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c",
       "module": "GOLD",
       "va": "0x004de5e0",
       "basis": "source"
@@ -94,7 +91,7 @@
       "calls": [
         "gm_GenerateShuffledIndices"
       ],
-      "src": "cut_InitShufflePool.c:13",
+      "src": "cut_InitShufflePool:2",
       "doc": "The first duel fills the table with a shuffle of 0..9 and resets the cursor."
     },
     {
@@ -108,7 +105,7 @@
       "calls": [
         "gm_GenerateShuffledIndices"
       ],
-      "src": "cut_InitShufflePool.c:13",
+      "src": "cut_InitShufflePool:2",
       "doc": "A new duel reshuffles the table and starts handing out values from the first entry."
     },
     {
@@ -119,7 +116,7 @@
         "slot = pos % count",
         "pos++"
       ],
-      "src": "gm_NextCyclicShuffledIndex.c:12",
+      "src": "gm_NextCyclicShuffledIndex:4",
       "doc": "The next shuffled value is taken and reduced to the requested range; after count draws the order repeats."
     }
   ],

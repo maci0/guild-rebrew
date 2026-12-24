@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005 558" width="1005" height="558" role="img" aria-labelledby="t d" data-machine="server-host-selection" data-body="0 74 1005 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005 558" width="1005" height="558" role="img" aria-labelledby="t d" data-machine="server-host-selection" data-key="14f7965f2265" data-body="0 74 1005 484">
 <title id="t">Host selection</title><desc id="d">Which connection is the host. Flag 0x400 is given to the connection accepted into slot index 0. If the host asks to leave during the lobby the server ends. After the lobby the first slot with 0x400 gets flag 8 and uploads the savegame.</desc>
 <style>
 .fa-bg{fill:#0a1130}

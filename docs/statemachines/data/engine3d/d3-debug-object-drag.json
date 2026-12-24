@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3_HandleDebugObjectInput",
-      "file": "src/Develop/Units/d3/d3_debug_object_input.c",
       "module": "GOLDTL",
       "va": "0x00449630",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "d3_SelectDebugLightAxis",
-      "file": "src/Develop/Units/d3/d3_debug_object_input.c",
       "module": "GOLDTL",
       "va": "0x00449600",
       "basis": "source"
@@ -162,7 +160,7 @@
         "d3_SetObjectRotation"
       ],
       "doc": "While the left button is still held, the cursor delta, scaled to pi per screen width or height, rotates the node; a frame with the flag set but the button up applies nothing. The three fixed view cameras and nodes without the field +0x218 cannot be rotated.",
-      "src": "d3_debug_object_input.c:101"
+      "src": "d3_HandleDebugObjectInput:51"
     },
     {
       "from": "moving",
@@ -177,7 +175,7 @@
         "d3_SetNodePosition"
       ],
       "doc": "While the right button is still held, the cursor delta moves the node; a frame with the flag set but the button up applies nothing. Faster mouse movement is amplified up to three times.",
-      "src": "d3_debug_object_input.c:131"
+      "src": "d3_HandleDebugObjectInput:81"
     },
     {
       "from": "both",
@@ -190,7 +188,7 @@
         "d3_SetObjectRotation"
       ],
       "doc": "Rotation and movement are applied in one transform step.",
-      "src": "d3_debug_object_input.c:216"
+      "src": "d3_HandleDebugObjectInput:166"
     },
     {
       "from": "settle",
@@ -242,13 +240,13 @@
         "d3_HandleDebugCameraHotkeys"
       ],
       "doc": "Both buttons are still down.",
-      "src": "d3_debug_object_input.c:237"
+      "src": "d3_HandleDebugObjectInput:187"
     }
   ],
   "notes": [
-    "Read from GoldTL 0x00449630 in full: the four flag writes, both UpdateSceneLighting(1) calls and the transform math agree with d3_debug_object_input.c lines 70 to 226: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).",
+    "Read from GoldTL 0x00449630 in full: the four flag writes, both UpdateSceneLighting(1) calls and the transform math agree with d3_HandleDebugObjectInput: rotation delta = cursor delta / screen size * pi (0x006628fc), move scale = min(3.0, (|delta| + 1) * 30 / screen size) times 256 horizontally and -256 vertically (0x00662d00, 0x00662cfc), and the same axis selection by Shift (0x014cf72a) and Control (0x014cf71d). GOLDTL never calls this function (no reference or stored pointer to 0x00449630 in the image).",
     "A drag flag is cleared only by the release event of its button, not by the button no longer being held.",
-    "Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (C lines 171 to 198).",
+    "Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (d3_HandleDebugObjectInput:113-128).",
     "d3_DebugMouseAxisXEnabled and d3_DebugMouseAxisYEnabled can lock one cursor axis.",
     "d3_SelectDebugLightAxis maps mode 1, 2, 3 to the top, front and side view cameras and anything else to d3_MegaCamera.",
     "Without a selected node the function returns 0 before any of this and also skips the camera hotkeys.",

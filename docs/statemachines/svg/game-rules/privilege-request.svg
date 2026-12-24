@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1219 802" width="1219" height="802" role="img" aria-labelledby="t d" data-machine="privilege-request" data-body="0 74 1219 728">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1219 802" width="1219" height="802" role="img" aria-labelledby="t d" data-machine="privilege-request" data-key="c734505fd842" data-body="0 74 1219 728">
 <title id="t">Privileg request protocol</title><desc id="d">Shared flow of a Privileg handler. The request mode selects a query or an execution, on the entity's own office or through the office of a person it is blackmailing. The handler returns 1 (not available), 2 (available), 9 (blocked, because the entity itself is being blackmailed) or 10 (available by proxy, the blackmailed person).</desc>
 <style>
 .fa-bg{fill:#0a1130}

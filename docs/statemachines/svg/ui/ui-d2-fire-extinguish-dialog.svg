@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 647 600" width="647" height="600" role="img" aria-labelledby="t d" data-machine="ui-d2-fire-extinguish-dialog" data-body="0 74 647 526">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 647 600" width="647" height="600" role="img" aria-labelledby="t d" data-machine="ui-d2-fire-extinguish-dialog" data-key="32e2df6dbce8" data-body="0 74 647 526">
 <title id="t">Fire extinguish dialog</title><desc id="d">Offered on a burning Gebaeude (building). Three efforts cost 1, 2 or 4 action points and put the fire out with a chance of 20, 50 or 80 percent. The dialog closes by itself when the fire ends or the building is gone.</desc>
 <style>
 .fa-bg{fill:#0a1130}

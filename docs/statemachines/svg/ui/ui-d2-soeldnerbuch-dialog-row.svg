@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 614" width="512" height="614" role="img" aria-labelledby="t d" data-machine="ui-d2-soeldnerbuch-dialog-row" data-body="0 74 512 540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 614" width="512" height="614" role="img" aria-labelledby="t d" data-machine="ui-d2-soeldnerbuch-dialog-row" data-key="6606745cfcbb" data-body="0 74 512 540">
 <title id="t">Soeldnerbuch row state</title><desc id="d">State byte +0x20 of each of the twelve row records in the Soeldnerbuch dialog. The per frame refill assigns building staff to rows, and the repaint pass creates or destroys the row's portrait, name label and relation gauge to match.</desc>
 <style>
 .fa-bg{fill:#0a1130}

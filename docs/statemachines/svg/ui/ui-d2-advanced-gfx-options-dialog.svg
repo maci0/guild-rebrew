@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1126 544" width="1126" height="544" role="img" aria-labelledby="t d" data-machine="ui-d2-advanced-gfx-options-dialog" data-body="0 74 1126 470">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1126 544" width="1126" height="544" role="img" aria-labelledby="t d" data-machine="ui-d2-advanced-gfx-options-dialog" data-key="41e164dc44d6" data-body="0 74 1126 470">
 <title id="t">Advanced graphics options dialog</title><desc id="d">Options sub dialog with twelve sliders: offset, scale and gamma for three color channels plus one master each. Dragging previews the gamma ramp. OK stores the values and saves the ini file, every exit reapplies the graphics options.</desc>
 <style>
 .fa-bg{fill:#0a1130}

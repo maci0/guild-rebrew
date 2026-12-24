@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 462" width="1016" height="462" role="img" aria-labelledby="t d" data-machine="ui-d2-office-list-dialog-row-status" data-body="0 74 1016 388">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 462" width="1016" height="462" role="img" aria-labelledby="t d" data-machine="ui-d2-office-list-dialog-row-status" data-key="0c018a64bb13" data-body="0 74 1016 388">
 <title id="t">Office list row status icons</title><desc id="d">For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by gm_GetEntityHealth thresholds.</desc>
 <style>
 .fa-bg{fill:#0a1130}

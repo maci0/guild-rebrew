@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenInputIcon",
-      "file": "src/Develop/Units/d2.v1/d2_OpenInputIcon.c",
       "module": "GOLDTL",
       "va": "0x00467240",
       "status": "RELOC",
@@ -101,7 +100,7 @@
       "to": "slot",
       "event": "enter",
       "doc": "The game looks for an unused entry in the field table.",
-      "src": "d2_OpenInputIcon.c:128"
+      "src": "d2_OpenInputIcon:79"
     },
     {
       "from": "slot",
@@ -114,7 +113,7 @@
         "ReportMessage"
       ],
       "doc": "All 127 usable slots are taken. An error message is reported.",
-      "src": "d2_OpenInputIcon.c:135"
+      "src": "d2_OpenInputIcon:86"
     },
     {
       "from": "slot",
@@ -128,10 +127,10 @@
         "d2_MeasureTextWidth"
       ],
       "doc": "The slot gets its defaults: three digits, step 1, default font, no default value. A number field is made as wide as its largest number. A new control is bound to the field.",
-      "src": "d2_OpenInputIcon.c:189"
+      "src": "d2_OpenInputIcon:140"
     }
   ],
   "notes": [
-    "Line numbers are for the GOLDTL body (lines 133-194)."
+    "References are for the GOLDTL body."
   ]
 }

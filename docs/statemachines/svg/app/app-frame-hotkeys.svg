@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1435 612" width="1435" height="612" role="img" aria-labelledby="t d" data-machine="app-frame-hotkeys" data-body="0 74 1435 538">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1435 612" width="1435" height="612" role="img" aria-labelledby="t d" data-machine="app-frame-hotkeys" data-key="3f55d6ca309a" data-body="0 74 1435 538">
 <title id="t">Frame loop key dispatch</title><desc id="d">Routes io_LastKeyScancode (a DirectInput scan code) to its handler at the end of a frame. The keys are spread over main_RunFrameLoop, main_HandleHotkeyAction and main_ProcessGameHotkeys; several handlers can match in one frame, the machine shows them one at a time.</desc>
 <style>
 .fa-bg{fill:#0a1130}

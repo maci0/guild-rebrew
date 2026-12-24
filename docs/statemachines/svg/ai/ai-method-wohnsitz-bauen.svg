@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2287 1562" width="2287" height="1562" role="img" aria-labelledby="t d" data-machine="ai-method-wohnsitz-bauen" data-body="0 74 2287 1488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2287 1562" width="2287" height="1562" role="img" aria-labelledby="t d" data-machine="ai-method-wohnsitz-bauen" data-key="8f509e04a93b" data-body="0 74 2287 1488">
 <title id="t">AI method 0x11 Wohnsitz bauen</title><desc id="d">Computer player method 0x11: build or enlarge the residence (Wohnsitz). The pick callback chooses between enlarging the current home, building a new house of type 6 or 4, or serving a build request from another method. It compares the price with 66% of the actor's treasury and asks the loan method when less than a quarter is missing. The run callback sends the upgrade order and pays 30% of the type value, or starts a new construction.</desc>
 <style>
 .fa-bg{fill:#0a1130}

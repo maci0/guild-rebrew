@@ -9,7 +9,6 @@
   "stateVar": "d2_AnimationSlots[control.value_088].running",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetControlAnimationState.c",
       "function": "d2_SetControlAnimationState",
       "module": "GOLDTL",
       "va": "0x00473030",
@@ -77,7 +76,7 @@
       "actions": [
         "frame = 0"
       ],
-      "src": "d2_SetControlAnimationState.c:33",
+      "src": "d2_SetControlAnimationState:12",
       "doc": "A caller resets an animated UI control to its first frame and stops it. No caller of this function is present in the recovered C."
     },
     {
@@ -88,7 +87,7 @@
       "actions": [
         "frame = lastFrame"
       ],
-      "src": "d2_SetControlAnimationState.c:37",
+      "src": "d2_SetControlAnimationState:16",
       "doc": "A caller puts an animated UI control on its last frame and marks it running."
     }
   ],

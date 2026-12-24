@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 742" width="1104" height="742" role="img" aria-labelledby="t d" data-machine="ui-d2-zigeuner-blutrache-dialog" data-body="0 74 1104 668">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 742" width="1104" height="742" role="img" aria-labelledby="t d" data-machine="ui-d2-zigeuner-blutrache-dialog" data-key="8f62bfac5a72" data-body="0 74 1104 668">
 <title id="t">Zigeuner Blutrache (gypsy blood feud) dialog</title><desc id="d">Lets the player name a victim (card 0) and up to four people to set against the victim (cards 1 to 4). The action point cost grows with the role level of each chosen person. The form redraws when a card changes and every 140 game ticks.</desc>
 <style>
 .fa-bg{fill:#0a1130}

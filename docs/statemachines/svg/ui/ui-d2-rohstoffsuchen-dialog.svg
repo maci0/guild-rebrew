@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1013 868" width="1013" height="868" role="img" aria-labelledby="t d" data-machine="ui-d2-rohstoffsuchen-dialog" data-body="0 74 1013 794">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1013 868" width="1013" height="868" role="img" aria-labelledby="t d" data-machine="ui-d2-rohstoffsuchen-dialog" data-key="8a512a14ca63" data-body="0 74 1013 794">
 <title id="t">Rohstoffsuchen dialog</title><desc id="d">Modal dialog HANDEL_SUCHEN that sends workers out to search for a raw material (Rohstoff). It offers two or three goods buttons, relabels them every frame with the number of workers already out searching for each good, and on a click sends action 0x8c and waits for the command status before the loop continues.</desc>
 <style>
 .fa-bg{fill:#0a1130}

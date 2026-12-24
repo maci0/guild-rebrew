@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1518 562" width="1518" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-zigeuner-interior-hud" data-body="0 74 1518 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1518 562" width="1518" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-zigeuner-interior-hud" data-key="3774a104061d" data-body="0 74 1518 488">
 <title id="t">Zigeuner (gypsy camp) interior HUD</title><desc id="d">Frame loop of the gypsy camp. Flag 0x200 registers ingredient search, transport, production, storage and begging; flag 0x400 registers staff book and master certificate. All clicks except the staff book are tested only while flag 0x200 is set.</desc>
 <style>
 .fa-bg{fill:#0a1130}

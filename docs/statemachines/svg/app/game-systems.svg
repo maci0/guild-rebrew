@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1555 1288" width="1555" height="1288" role="img" aria-labelledby="t d" data-machine="game-systems" data-body="0 74 1555 1214">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1555 1288" width="1555" height="1288" role="img" aria-labelledby="t d" data-machine="game-systems" data-key="5bba5c27bb80" data-body="0 74 1555 1214">
 <title id="t">All systems of the game</title><desc id="d">Map of the whole client: the frame loop in the middle and the subsystems it calls. Open a subsystem to see its machines. The server runs in its own thread and has its own machine.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -47,17 +47,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Empty | learn | `!capacity` | 0 Empty | The alchemist cannot hold more recipes: the third essence limits how many of the six slots may be used. The request is not even sent. |  |  | `alchemistry_logic.c:1541` |
-| 1 | 0 Empty | learn | `start_pct >= 100` | Recipe fully researched | A recipe is learned that needs no research. It is added to the laboratory's product list at once. | `progress = start_pct` | `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:1601` |
-| 2 | 0 Empty | learn |  | Recipe in research | The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed. | `progress = start_pct` | `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:1600` |
-| 3 | Recipe in research | set-progress | `new_pct >= 100` | Recipe fully researched | Research finished: the recipe reaches full progress. | `progress = new_pct` |  | `alchemistry_logic.c:1705` |
-| 4 | Recipe in research | set-progress |  | Recipe in research | Research advanced. The new fraction replaces the old one. | `progress = new_pct` |  | `alchemistry_logic.c:1705` |
-| 5 | Recipe fully researched | set-progress | `new_pct < 100` | Recipe in research | The handler stores whatever fraction is sent, so progress can also be lowered. No caller that does this was identified. | `progress = new_pct` |  | `alchemistry_logic.c:1705` |
-| 6 | Recipe fully researched | set-progress |  | Recipe fully researched | Full progress is written again. Nothing changes for the player. | `progress = new_pct` |  | `alchemistry_logic.c:1705` |
-| 7 | Recipe in research | forget |  | 0 Empty | The recipe is dropped while still in research. Its product leaves the laboratory's product list and the slot is free again. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:1658` |
-| 8 | Recipe fully researched | forget |  | 0 Empty | A finished recipe is dropped. Its product leaves the laboratory's product list and the slot is free again. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:1658` |
-| 9 | Recipe in research | fire |  | 0 Empty | The alchemist is dismissed and takes the unfinished recipe along. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:1784` |
-| 10 | Recipe fully researched | fire |  | 0 Empty | The alchemist is dismissed and the laboratory loses the finished recipe. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:1784` |
+| 0 | 0 Empty | learn | `!capacity` | 0 Empty | The alchemist cannot hold more recipes: the third essence limits how many of the six slots may be used. The request is not even sent. |  |  | `ahm_UnlockSlotRecipe:10` |
+| 1 | 0 Empty | learn | `start_pct >= 100` | Recipe fully researched | A recipe is learned that needs no research. It is added to the laboratory's product list at once. | `progress = start_pct` | `gm_AddObjekt` `gm_ObjectsAvailble` | `ahm_AllocateEntitySlot:13` |
+| 2 | 0 Empty | learn |  | Recipe in research | The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed. | `progress = start_pct` | `gm_AddObjekt` `gm_ObjectsAvailble` | `ahm_AllocateEntitySlot:12` |
+| 3 | Recipe in research | set-progress | `new_pct >= 100` | Recipe fully researched | Research finished: the recipe reaches full progress. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue:7` |
+| 4 | Recipe in research | set-progress |  | Recipe in research | Research advanced. The new fraction replaces the old one. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue:7` |
+| 5 | Recipe fully researched | set-progress | `new_pct < 100` | Recipe in research | The handler stores whatever fraction is sent, so progress can also be lowered. No caller that does this was identified. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue:7` |
+| 6 | Recipe fully researched | set-progress |  | Recipe fully researched | Full progress is written again. Nothing changes for the player. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue:7` |
+| 7 | Recipe in research | forget |  | 0 Empty | The recipe is dropped while still in research. Its product leaves the laboratory's product list and the slot is free again. | `progress = 0` | `gm_RemoveObjectByType` | `ahm_SlotClearMatch:23` |
+| 8 | Recipe fully researched | forget |  | 0 Empty | A finished recipe is dropped. Its product leaves the laboratory's product list and the slot is free again. | `progress = 0` | `gm_RemoveObjectByType` | `ahm_SlotClearMatch:23` |
+| 9 | Recipe in research | fire |  | 0 Empty | The alchemist is dismissed and takes the unfinished recipe along. | `progress = 0` | `gm_RemoveObjectByType` | `ahm_HandleFireCommand:20` |
+| 10 | Recipe fully researched | fire |  | 0 Empty | The alchemist is dismissed and the laboratory loses the finished recipe. | `progress = 0` | `gm_RemoveObjectByType` | `ahm_HandleFireCommand:20` |
 
 ## Events
 

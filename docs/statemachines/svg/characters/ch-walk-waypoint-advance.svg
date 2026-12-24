@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1714 410" width="1714" height="410" role="img" aria-labelledby="t d" data-machine="ch-walk-waypoint-advance" data-body="0 74 1714 336">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1714 410" width="1714" height="410" role="img" aria-labelledby="t d" data-machine="ch-walk-waypoint-advance" data-key="2bded90fffc6" data-body="0 74 1714 336">
 <title id="t">Waypoint advance (ch_UpdateWalkOnPath)</title><desc id="d">Advances the waypoint index (+0xf8) of a walk entry when the animation reached the current waypoint, replans around other walkers first, and decides how the walk ends when the index reaches the waypoint count (+0xf0).</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 406" width="534" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-weinkeller-dialog" data-body="0 74 534 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 406" width="534" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-weinkeller-dialog" data-key="3cf8155068e2" data-body="0 74 534 332">
 <title id="t">Weinkeller (wine cellar) money dialog</title><desc id="d">Slider dialog that moves money between the local player and the selected building. Button 2 compares the slider amount with the current building stock and requests a transfer in the needed direction.</desc>
 <style>
 .fa-bg{fill:#0a1130}

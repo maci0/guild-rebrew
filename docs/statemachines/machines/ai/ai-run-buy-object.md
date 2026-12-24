@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `!(o2_kind == 1 \|\| o2_kind == 4 \|\| o2_kind == 7) \|\| !recipient_ok \|\| o1_kind != 2` | Rejected | No recipient or not a goods order. | `ret = 0`<br>returns `0` | `gm_FindRecordById` `gm_SearchTable67` `gm_LookupEntityRecordById` | `ai_RunBuyObject.c:58` |
-| 1 | any state | run | `requester == 0x39 && !home_ok` | Rejected | The guild purchase has nobody to pay for it. | `ret = 0`<br>returns `0` | `gm_GetSeasonPrice` `gm_ResolveEntityById` | `ai_RunBuyObject.c:67` |
-| 2 | any state | run | `requester == 0x39` | Bought with guild money | The purchase is part of a guild house upgrade. | `ret = 0x39`<br>returns `0x39` | `gm_GetSeasonPrice` `gm_ResolveEntityById` `cm_RequestMoveCredits` `cm_SendSellObjekt` | `ai_RunBuyObject.c:64` |
-| 3 | any state | run |  | Bought at season price | The character buys the item it needs. | `ret = 0x0b`<br>returns `0x0b` | `gm_GetSeasonPrice` `cm_SendSellObjekt` | `ai_RunBuyObject.c:74` |
+| 0 | any state | run | `!(o2_kind == 1 \|\| o2_kind == 4 \|\| o2_kind == 7) \|\| !recipient_ok \|\| o1_kind != 2` | Rejected | No recipient or not a goods order. | `ret = 0`<br>returns `0` | `gm_FindRecordById` `gm_SearchTable67` `gm_LookupEntityRecordById` | `ai_RunBuyObject:30` |
+| 1 | any state | run | `requester == 0x39 && !home_ok` | Rejected | The guild purchase has nobody to pay for it. | `ret = 0`<br>returns `0` | `gm_GetSeasonPrice` `gm_ResolveEntityById` | `ai_RunBuyObject:39` |
+| 2 | any state | run | `requester == 0x39` | Bought with guild money | The purchase is part of a guild house upgrade. | `ret = 0x39`<br>returns `0x39` | `gm_GetSeasonPrice` `gm_ResolveEntityById` `cm_RequestMoveCredits` `cm_SendSellObjekt` | `ai_RunBuyObject:36` |
+| 3 | any state | run |  | Bought at season price | The character buys the item it needs. | `ret = 0x0b`<br>returns `0x0b` | `gm_GetSeasonPrice` `cm_SendSellObjekt` | `ai_RunBuyObject:46` |
 
 ## Events
 

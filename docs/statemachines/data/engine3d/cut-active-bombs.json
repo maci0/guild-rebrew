@@ -9,7 +9,6 @@
   "stateVar": "d3_ActiveBombs[i].object",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c",
       "function": "cut_UpdateActiveBombs",
       "module": "GOLDTL",
       "va": "0x004cf180",
@@ -17,7 +16,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_SpawnBombObject.c",
       "function": "d3_SpawnBombObject",
       "module": "GOLDTL",
       "va": "0x004cf110",
@@ -78,7 +76,7 @@
         "d3_CreateSceneModelObject"
       ],
       "doc": "A bomb model is created at the given place in the first free slot and the current tick is stored as fuse start.",
-      "src": "d3_SpawnBombObject.c:24"
+      "src": "d3_SpawnBombObject:11"
     },
     {
       "from": "armed",
@@ -89,7 +87,7 @@
         "alive += 1"
       ],
       "doc": "The fuse of 0x15e (350) ticks has not run out; the bomb is counted as alive.",
-      "src": "cut_UpdateActiveBombs.c:82"
+      "src": "cut_UpdateActiveBombs:23"
     },
     {
       "from": "armed",
@@ -109,19 +107,19 @@
         "d3_DestroyObject"
       ],
       "doc": "The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed.",
-      "src": "cut_UpdateActiveBombs.c:147"
+      "src": "cut_UpdateActiveBombs:88"
     },
     {
       "from": "empty",
       "to": "empty",
       "event": "update",
       "doc": "No bomb lies here, so nothing can explode.",
-      "src": "cut_UpdateActiveBombs.c:80"
+      "src": "cut_UpdateActiveBombs:21"
     }
   ],
   "notes": [
     "The GOLDTL C text of cut_UpdateActiveBombs was used.",
-    "d3_SpawnBombObject returns 0 when all 32 slots are used. The slot table is zeroed in main_InitFrameProfile.c:15 (seen by grep only).",
+    "d3_SpawnBombObject returns 0 when all 32 slots are used. The slot table is zeroed in main_InitFrameProfile:5 (seen by grep only).",
     "The damage timer argument is 1 when the fighter belongs to the defender's side and 2 otherwise."
   ]
 }

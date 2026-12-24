@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1345 368" width="1345" height="368" role="img" aria-labelledby="t d" data-machine="sb-sample-bank" data-body="0 74 1345 294">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1345 368" width="1345" height="368" role="img" aria-labelledby="t d" data-machine="sb-sample-bank" data-key="37e03e165cb8" data-body="0 74 1345 294">
 <title id="t">Sound effect sample bank</title><desc id="d">One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one. The sound data of each sample is read on demand by sb_LoadEntry and evicted oldest first by sb_EnsureSampleMemory when sb_MaxSampleMemory would be exceeded.</desc>
 <style>
 .fa-bg{fill:#0a1130}

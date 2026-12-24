@@ -9,28 +9,24 @@
   "stateVar": "((HE_ACTION_RECORD*) event)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDeathPact.c",
       "function": "he_RunDeathPact",
       "module": "GOLDTL",
       "va": "0x00578ed0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartDeathPact.c",
       "function": "he_StartDeathPact",
       "module": "GOLDTL",
       "va": "0x00578e10",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c",
       "function": "he_AcceptDeathPactPayment",
       "module": "GOLDTL",
       "va": "0x00579390",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_DeclineDeathPactPayment.c",
       "function": "he_DeclineDeathPactPayment",
       "module": "GOLDTL",
       "va": "0x00579410",
@@ -289,35 +285,35 @@
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
     },
     {
       "from": "s1",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
     },
     {
       "from": "s2",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
     },
     {
       "from": "s3",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
     },
     {
       "from": "s4",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
     },
     {

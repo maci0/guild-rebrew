@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartAlchemistryItems",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartAlchemistryItems.c",
       "module": "GOLDTL",
       "va": "0x0048eba0",
       "status": "RELOC",
@@ -209,7 +208,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartAlchemistryItems.c:63",
+      "src": "ai_StartAlchemistryItems:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -219,7 +218,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartAlchemistryItems.c:63",
+      "src": "ai_StartAlchemistryItems:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -229,7 +228,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartAlchemistryItems.c:63",
+      "src": "ai_StartAlchemistryItems:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -237,13 +236,13 @@
       "to": "rejected",
       "guard": "busy != 0 || (kind != 0x48 && kind != 0)",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems.c:70",
+      "src": "ai_StartAlchemistryItems:8",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-slots",
-      "src": "ai_StartAlchemistryItems.c:70",
+      "src": "ai_StartAlchemistryItems:8",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -254,20 +253,20 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartAlchemistryItems.c:93",
+      "src": "ai_StartAlchemistryItems:31",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-slots",
       "to": "c-own",
-      "src": "ai_StartAlchemistryItems.c:94",
+      "src": "ai_StartAlchemistryItems:32",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
       "from": "c-own",
       "to": "c-acquire",
       "guard": "cnt_total < 6 && cnt_free == 0",
-      "src": "ai_StartAlchemistryItems.c:95",
+      "src": "ai_StartAlchemistryItems:33",
       "doc": "The actor owns none and has a free slot, so it considers acquiring one."
     },
     {
@@ -276,7 +275,7 @@
       "guard": "cnt_total >= 6 && cnt_free == 0",
       "returns": "0",
       "doc": "The inventory holds 6 or more items (kind 9 not counted) and none is a usable alchemy object. The earlier check only rejects exactly 6; this one also catches more than 6. Whether an inventory can hold more than 6 such items was not checked.",
-      "src": "ai_StartAlchemistryItems.c:122"
+      "src": "ai_StartAlchemistryItems:60"
     },
     {
       "from": "c-own",
@@ -284,7 +283,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartAlchemistryItems.c:124",
+      "src": "ai_StartAlchemistryItems:62",
       "doc": "The actor owns at least one usable alchemy object and picks one at random to use."
     },
     {
@@ -292,7 +291,7 @@
       "to": "rejected",
       "guard": "game_time < 0x14",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems.c:97",
+      "src": "ai_StartAlchemistryItems:35",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -300,7 +299,7 @@
       "to": "rejected",
       "guard": "xd <= 4",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems.c:100",
+      "src": "ai_StartAlchemistryItems:38",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -308,7 +307,7 @@
       "to": "rejected",
       "guard": "!slot_match",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems.c:103",
+      "src": "ai_StartAlchemistryItems:41",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -316,7 +315,7 @@
       "to": "rejected",
       "guard": "flag_30",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems.c:106",
+      "src": "ai_StartAlchemistryItems:44",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -332,7 +331,7 @@
       ],
       "returns": "0x48",
       "doc": "The character will get itself an alchemy object it does not have yet. a = {type 2, id of a random slot with availability 0, count 1, f 0.05, d 1}.",
-      "src": "ai_StartAlchemistryItems.c:108"
+      "src": "ai_StartAlchemistryItems:46"
     },
     {
       "from": "c-use",
@@ -348,7 +347,7 @@
         "gm_RandomMod"
       ],
       "returns": "0x48",
-      "src": "ai_StartAlchemistryItems.c:141",
+      "src": "ai_StartAlchemistryItems:79",
       "doc": "The first six objects are used against a disliked rival, who becomes the target."
     },
     {
@@ -356,7 +355,7 @@
       "to": "rejected",
       "guard": "idx < 6",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems.c:177",
+      "src": "ai_StartAlchemistryItems:115",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -373,7 +372,7 @@
         "gm_RandomMod"
       ],
       "returns": "0x48",
-      "src": "ai_StartAlchemistryItems.c:162",
+      "src": "ai_StartAlchemistryItems:100",
       "doc": "Object 0x2bd is used on a building: that of the feud target, or one found through the favor filter."
     },
     {
@@ -381,7 +380,7 @@
       "to": "rejected",
       "guard": "idx == 6",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems.c:168",
+      "src": "ai_StartAlchemistryItems:106",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -389,7 +388,7 @@
       "to": "rejected",
       "guard": "idx == 7 && x194 < 3",
       "returns": "0",
-      "src": "ai_StartAlchemistryItems.c:171",
+      "src": "ai_StartAlchemistryItems:109",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -401,12 +400,12 @@
         "ret = 0x48"
       ],
       "returns": "0x48",
-      "src": "ai_StartAlchemistryItems.c:173",
+      "src": "ai_StartAlchemistryItems:111",
       "doc": "The remaining objects need no target and are simply used."
     }
   ],
   "notes": [
     "Slot order: 0x2b8, 0x2bb, 0x2bc, 0x2bf, 0x2c2, 0x2c3 (slots 0..5, need a victim), 0x2bd (slot 6, favor target), 0x2c1 (slot 7, needs 3 action points, +0x194), 0x2c4, 0x2c5, 0x2c6, 0x2ba, 0x2c0, 0x2be, 0x2b9.",
-    "The header comment in the C file (execution scene slot chooser) describes a different routine; the body is the alchemy pick callback registered in ai_RegisterDomizilMethods.c:279."
+    "The header comment in the C file (execution scene slot chooser) describes a different routine; the body is the alchemy pick callback registered in ai_RegisterDomizilMethods:269."
   ]
 }

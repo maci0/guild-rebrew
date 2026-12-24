@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_LockSurface",
-      "file": "src/Develop/Units/d2.v1/GFX.c",
       "module": "GOLDTL",
       "va": "0x00475fd0",
       "status": "EXACT",
@@ -18,7 +17,6 @@
     },
     {
       "function": "d2_UnlockSurface",
-      "file": "src/Develop/Units/d2.v1/GFX.c",
       "module": "GOLDTL",
       "va": "0x00476060",
       "status": "EXACT",
@@ -101,7 +99,7 @@
         "ret = 0"
       ],
       "doc": "The surface does not exist or was never created. The caller must not draw.",
-      "src": "GFX.c:1007"
+      "src": "d2_LockSurface:6"
     },
     {
       "from": "unlocked",
@@ -112,7 +110,7 @@
         "ret = 1"
       ],
       "doc": "A texture backed surface is locked and its pixel pointer and size are stored.",
-      "src": "GFX.c:1013"
+      "src": "d2_LockSurface:12"
     },
     {
       "from": "unlocked",
@@ -123,7 +121,7 @@
         "ret = 0"
       ],
       "doc": "The device refuses the lock of a plain surface, for example because it is lost. The caller must not draw.",
-      "src": "GFX.c:1020"
+      "src": "d2_LockSurface:19"
     },
     {
       "from": "unlocked",
@@ -133,7 +131,7 @@
         "ret = 1"
       ],
       "doc": "A plain surface is locked, or the surface has no device object at all and is only marked ready.",
-      "src": "GFX.c:1026"
+      "src": "d2_LockSurface:25"
     },
     {
       "from": "locked",
@@ -144,7 +142,7 @@
         "ret = 0"
       ],
       "doc": "The open test comes before the ready test, so a locked surface whose open field was cleared also refuses the call.",
-      "src": "GFX.c:1006"
+      "src": "d2_LockSurface:5"
     },
     {
       "from": "locked",
@@ -154,7 +152,7 @@
         "ret = 1"
       ],
       "doc": "The surface is already locked. The call succeeds without locking twice, so one unlock is enough.",
-      "src": "GFX.c:1010"
+      "src": "d2_LockSurface:9"
     },
     {
       "from": "locked",
@@ -164,7 +162,7 @@
         "ret = 1"
       ],
       "doc": "The device object is unlocked and the pixel pointer and sizes are cleared.",
-      "src": "GFX.c:1066"
+      "src": "d2_UnlockSurface:18"
     },
     {
       "from": "unlocked",
@@ -174,10 +172,10 @@
         "ret = 0"
       ],
       "doc": "Nothing is locked, so there is nothing to release.",
-      "src": "GFX.c:1052"
+      "src": "d2_UnlockSurface:4"
     }
   ],
   "notes": [
-    "Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (GFX.c:964-997, GOLD RELOC)."
+    "References to d2_LockSurface are for the GOLDTL body. The GOLD body (GOLD.d2_LockSurface) uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (GOLD.d2_LockSurface:7-40, GOLD RELOC)."
   ]
 }

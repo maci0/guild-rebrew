@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 714" width="566" height="714" role="img" aria-labelledby="t d" data-machine="action-event-0x84-rumors" data-body="0 74 566 640">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 714" width="566" height="714" role="img" aria-labelledby="t d" data-machine="action-event-0x84-rumors" data-key="0363afa37e53" data-body="0 74 566 640">
 <title id="t">Event 0x84: rumor hint messages</title><desc id="d">Posts the 27 hint texts (indices 0 to 0x1a of the shuffled order in he_RumorMessageOrder) to the local player, one every 8 to 11 hours (gm_RandomMod(4) + 8), while the hints option is on. With hints off it only checks once per hour. After the last text the action parks in state 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

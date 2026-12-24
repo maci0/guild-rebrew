@@ -8,7 +8,6 @@
   "summary": "Lets the player pull a frame around his fighters, gives an order with a left click and drops the selection with a right click. Selected fighters are tinted.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatSelectionBox.c",
       "function": "cut_UpdateCombatSelectionBox",
       "module": "GOLDTL",
       "va": "0x004d1790",
@@ -102,7 +101,7 @@
         "cut_ClearStatusOverlaySlots",
         "d3_BeginSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:32",
+      "src": "cut_UpdateCombatSelectionBox:14",
       "doc": "The player starts a frame."
     },
     {
@@ -117,7 +116,7 @@
         "cut_ClearStatusOverlaySlots",
         "d3_BeginSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:31",
+      "src": "cut_UpdateCombatSelectionBox:13",
       "doc": "A new frame replaces the old selection."
     },
     {
@@ -131,7 +130,7 @@
       "calls": [
         "d3_ClearSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:26",
+      "src": "cut_UpdateCombatSelectionBox:8",
       "doc": "The fighters inside the frame are selected."
     },
     {
@@ -141,7 +140,7 @@
       "calls": [
         "d3_ClearSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:26",
+      "src": "cut_UpdateCombatSelectionBox:8",
       "doc": "The frame was empty."
     },
     {
@@ -158,14 +157,14 @@
         "d3snd_PlaySoundEffect",
         "d3_SetObjectGreyTint"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:54",
+      "src": "cut_UpdateCombatSelectionBox:36",
       "doc": "All selected fighters take the order, acknowledge it and become deselected. In GoldTL the colour can stay grey when the mesh flag is clear."
     },
     {
       "from": "chosen",
       "to": "chosen",
       "event": "click",
-      "src": "cut_UpdateCombatSelectionBox.c:55",
+      "src": "cut_UpdateCombatSelectionBox:37",
       "doc": "The target makes no sense, so the selection stays."
     },
     {
@@ -178,7 +177,7 @@
       "calls": [
         "cut_ClearStatusOverlaySlots"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:109",
+      "src": "cut_UpdateCombatSelectionBox:91",
       "doc": "The player drops the selection."
     }
   ],

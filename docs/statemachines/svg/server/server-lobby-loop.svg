@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 1130" width="608" height="1130" role="img" aria-labelledby="t d" data-machine="server-lobby-loop" data-body="0 74 608 1056">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 1130" width="608" height="1130" role="img" aria-labelledby="t d" data-machine="server-lobby-loop" data-key="157ef72ca62e" data-body="0 74 608 1056">
 <title id="t">Server lobby loop pass</title><desc id="d">One pass of the lobby loop in ServerMainThread. It counts connected slots, accepts a new connection, tests whether all players are ready, broadcasts the session record, moves network data and closes slots that asked to leave. The loop ends when the slot count equals srv_MaxPlayers and every connected slot has flag 0x800.</desc>
 <style>
 .fa-bg{fill:#0a1130}

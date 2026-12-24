@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Scheduled | tick |  | Freed | The time picked for the random event has come. The prepared message is delivered to its entity and the record is removed. | `dispatched = 1` | `gm_DispatchEntityMessage` `he_FreeAction` | `he_RunAction0x42EntityMsg.c:12` |
-| 1 | 0 Scheduled | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x42 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x42EntityMsg.c:14` |
+| 0 | 0 Scheduled | tick |  | Freed | The time picked for the random event has come. The prepared message is delivered to its entity and the record is removed. | `dispatched = 1` | `gm_DispatchEntityMessage` `he_FreeAction` | `he_RunAction0x42EntityMsg:4` |
+| 1 | 0 Scheduled | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x42 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 2 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x42EntityMsg:6` |
 
 ## Events
 

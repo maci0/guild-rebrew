@@ -65,20 +65,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Reset state | step | `!host_given` | No host | No server is wanted, so nothing is opened. | `ret = -1` | `nt_ResetPacketStats` | `net.c:713` |
-| 1 | Reset state | step |  | Start winsock, create socket | A server name was given and the network start up begins. |  | `nt_ResetPacketStats` | `net.c:716` |
-| 2 | Start winsock, create socket | step | `socket_ok` | Socket options | A TCP socket exists and gets its options next. |  | `WSAStartup` `socket` | `net.c:718` |
-| 3 | Start winsock, create socket | step |  | Failed | No socket could be created. Only WSACleanup runs on this path. | `ret = -1` | `WSACleanup` | `net.c:720` |
-| 4 | Socket options | step | `options_ok` | Resolve host | All five settings were accepted. |  | `setsockopt` `ioctlsocket` | `net.c:723` |
-| 5 | Socket options | step |  | Failed | One setting was refused, so the attempt is abandoned without a log line. | `ret = -1` | `shutdown` `closesocket` `WSACleanup` | `net.c:724` |
-| 6 | Resolve host | step | `dotted \|\| resolve_ok` | connect() | The server address is known. |  | `inet_addr` `gethostbyname` `htons` | `net.c:743` |
-| 7 | Resolve host | step |  | Failed | The server's name leads to no address, so the player cannot connect. | `ret = -1` | `shutdown` `closesocket` `WSACleanup` | `net.c:747` |
-| 8 | connect() | step | `connect_error` | Failed | The connect was refused outright and the winsock error text is logged. | `ret = -1` | `nt_LogWinsockError` `shutdown` `closesocket` `WSACleanup` | `net.c:755` |
-| 9 | connect() | step |  | Wait for connect | The connect is under way and the client starts waiting for it. | `polls = 0` | `connect` | `net.c:759` |
-| 10 | Wait for connect | select | `select_result > 0` | Connected | The socket became writable, which means the server accepted the connection. | `ret = 1` | `getsockopt` | `net.c:776` |
-| 11 | Wait for connect | select | `select_result == -1` | Failed | The wait itself failed and the winsock error text is logged. | `ret = -1` | `nt_LogWinsockError` `shutdown` `closesocket` `WSACleanup` | `net.c:767` |
-| 12 | Wait for connect | select | `polls + 1 < 16` | Wait for connect | Half a second passed without an answer and the client waits again. | `polls++` |  | `net.c:770` |
-| 13 | Wait for connect | select |  | Failed | The server did not answer within 16 rounds, so the client gives up. | `polls++`<br>`ret = -1` | `nt_LogWinsockError` `shutdown` `closesocket` `WSACleanup` | `net.c:774` |
+| 0 | Reset state | step | `!host_given` | No host | No server is wanted, so nothing is opened. | `ret = -1` | `nt_ResetPacketStats` | `nt_ConnectTcp:24` |
+| 1 | Reset state | step |  | Start winsock, create socket | A server name was given and the network start up begins. |  | `nt_ResetPacketStats` | `nt_ConnectTcp:27` |
+| 2 | Start winsock, create socket | step | `socket_ok` | Socket options | A TCP socket exists and gets its options next. |  | `WSAStartup` `socket` | `nt_ConnectTcp:29` |
+| 3 | Start winsock, create socket | step |  | Failed | No socket could be created. Only WSACleanup runs on this path. | `ret = -1` | `WSACleanup` | `nt_ConnectTcp:31` |
+| 4 | Socket options | step | `options_ok` | Resolve host | All five settings were accepted. |  | `setsockopt` `ioctlsocket` | `nt_ConnectTcp:34` |
+| 5 | Socket options | step |  | Failed | One setting was refused, so the attempt is abandoned without a log line. | `ret = -1` | `shutdown` `closesocket` `WSACleanup` | `nt_ConnectTcp:35` |
+| 6 | Resolve host | step | `dotted \|\| resolve_ok` | connect() | The server address is known. |  | `inet_addr` `gethostbyname` `htons` | `nt_ConnectTcp:54` |
+| 7 | Resolve host | step |  | Failed | The server's name leads to no address, so the player cannot connect. | `ret = -1` | `shutdown` `closesocket` `WSACleanup` | `nt_ConnectTcp:58` |
+| 8 | connect() | step | `connect_error` | Failed | The connect was refused outright and the winsock error text is logged. | `ret = -1` | `nt_LogWinsockError` `shutdown` `closesocket` `WSACleanup` | `nt_ConnectTcp:66` |
+| 9 | connect() | step |  | Wait for connect | The connect is under way and the client starts waiting for it. | `polls = 0` | `connect` | `nt_ConnectTcp:70` |
+| 10 | Wait for connect | select | `select_result > 0` | Connected | The socket became writable, which means the server accepted the connection. | `ret = 1` | `getsockopt` | `nt_ConnectTcp:87` |
+| 11 | Wait for connect | select | `select_result == -1` | Failed | The wait itself failed and the winsock error text is logged. | `ret = -1` | `nt_LogWinsockError` `shutdown` `closesocket` `WSACleanup` | `nt_ConnectTcp:78` |
+| 12 | Wait for connect | select | `polls + 1 < 16` | Wait for connect | Half a second passed without an answer and the client waits again. | `polls++` |  | `nt_ConnectTcp:81` |
+| 13 | Wait for connect | select |  | Failed | The server did not answer within 16 rounds, so the client gives up. | `polls++`<br>`ret = -1` | `nt_LogWinsockError` `shutdown` `closesocket` `WSACleanup` | `nt_ConnectTcp:85` |
 
 ## Events
 
@@ -110,6 +110,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (net.c:760).
+- The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_ConnectTcp:71).
 - net.c holds one body for all four clients: GOLD 0x00424990, GOLDDE 0x00424990, GOLDTL 0x00420db0 and GOLDDETL 0x0041dc80.
-- The server build's nt_Connect (net.c:319) writes the wait as a for loop with the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. That code is discarded at link time.
+- The server build's nt_Connect (nt_Connect:1) writes the wait as a for loop with the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. That code is discarded at link time.

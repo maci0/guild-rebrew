@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699 512" width="699" height="512" role="img" aria-labelledby="t d" data-machine="music-group-score" data-body="0 74 699 438">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699 512" width="699" height="512" role="img" aria-labelledby="t d" data-machine="music-group-score" data-key="88fae0b881e1" data-body="0 74 699 438">
 <title id="t">Track group active flag and score</title><desc id="d">Each entry of msx_LocationTrackGroups has an active byte (+0x112) and a score. The score is the chance out of 128 that a location change interrupts the group's running track. Starts add to it and stops subtract from it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

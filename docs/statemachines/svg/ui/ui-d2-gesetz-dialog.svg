@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1833 642" width="1833" height="642" role="img" aria-labelledby="t d" data-machine="ui-d2-gesetz-dialog" data-body="0 74 1833 568">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1833 642" width="1833" height="642" role="img" aria-labelledby="t d" data-machine="ui-d2-gesetz-dialog" data-key="a06745407d6a" data-body="0 74 1833 568">
 <title id="t">Gesetz (law change) dialog</title><desc id="d">Privilege action that changes one law value. An AI actor validates the requested value and applies it directly. A player actor gets a form whose control depends on the law category and confirms with button 2; the result code 0x80 reports an accepted change.</desc>
 <style>
 .fa-bg{fill:#0a1130}

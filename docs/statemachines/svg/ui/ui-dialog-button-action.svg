@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 633 346" width="633" height="346" role="img" aria-labelledby="t d" data-machine="ui-dialog-button-action" data-body="0 74 633 272">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 633 346" width="633" height="346" role="img" aria-labelledby="t d" data-machine="ui-dialog-button-action" data-key="574f94518156" data-body="0 74 633 272">
 <title id="t">Dialog button action latch</title><desc id="d">d2_DialogButtonAction holds the action code of the control clicked in the current frame. d2_ProcessMouseInput rewrites it once per frame: -1 when the left button was not pressed, the hit test code when a clickable control was pressed. Dialog bodies compare it with -1, 0, 1 or 2.</desc>
 <style>
 .fa-bg{fill:#0a1130}
