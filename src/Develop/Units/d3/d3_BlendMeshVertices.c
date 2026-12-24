@@ -10,6 +10,8 @@
 
 #include "Develop/Units/d3/d3_mesh.h"
 
+#include <stddef.h>
+
 /* SIZE 0xc0 */
 typedef struct MORPH_FRAME {
 	char unbekannt_00[8];
@@ -61,6 +63,9 @@ typedef struct MORPH_POINT {
 #define OBJ_MESH(o) (*(D3_MESH**) ((char*) (o) + 0x318))
 #define OBJ_LAYERS(o) ((MORPH_LAYER*) ((char*) (o) + 0x328))
 
+/* The native walk keeps its pointer at the next_frame field of the layer. */
+#define LAYER ((MORPH_LAYER*) (next_frame - offsetof(MORPH_LAYER, next_frame)))
+
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 MORPH_LAYER* d3_SelectBaseMorphSlot(int object);
@@ -76,7 +81,7 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 	float weight[3][2];
 	unsigned char* position[3][2];
 	MORPH_LAYER* base;
-	MORPH_LAYER* layer;
+	char* next_frame;
 	D3_MESH* mesh;
 	int* uv;
 	int count;
@@ -96,9 +101,9 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 	mesh = OBJ_MESH(object);
 	uv = (int*) mesh->vertexIdPairs;
 	count = 1;
-	for (i = 0; i < 3; i++) {
-		layer = &OBJ_LAYERS(object)[i];
-		if (layer->anim != 0 && layer->weight != 0.0f) {
+	next_frame = (char*) &OBJ_LAYERS(object)->next_frame;
+	for (i = 0; i < 3; i++, next_frame += sizeof(MORPH_LAYER)) {
+		if (LAYER->anim != 0 && LAYER->weight != 0.0f) {
 			int index;
 			float f;
 			float s0x, s0y, s0z;
@@ -108,46 +113,51 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 			MORPH_FRAME* frame;
 			MORPH_FRAME* next;
 
-			index = layer != base ? count : 0;
-			frame = &layer->anim->frames[layer->frame];
-			f = layer->weight;
+			if (base == LAYER) {
+				index = 0;
+			}
+			else {
+				index = count;
+			}
+			frame = &LAYER->anim->frames[LAYER->frame];
+			f = LAYER->weight;
 			s0x = f * frame->scale[0];
 			scale[index][0][0] = s0x;
-			f = layer->weight;
+			f = LAYER->weight;
 			s0y = f * frame->scale[1];
 			scale[index][0][1] = s0y;
-			f = layer->weight;
+			f = LAYER->weight;
 			s0z = f * frame->scale[2];
 			scale[index][0][2] = s0z;
-			f = layer->weight;
+			f = LAYER->weight;
 			o0x = f * frame->offset[0];
 			offset[index][0][0] = o0x;
-			f = layer->weight;
+			f = LAYER->weight;
 			o0y = f * frame->offset[1];
 			offset[index][0][1] = o0y;
-			f = layer->weight;
+			f = LAYER->weight;
 			o0z = f * frame->offset[2];
 			offset[index][0][2] = o0z;
-			next = &layer->anim->frames[layer->next_frame];
-			f = layer->weight;
+			next = &LAYER->anim->frames[LAYER->next_frame];
+			f = LAYER->weight;
 			s1x = f * next->scale[0];
 			scale[index][1][0] = s1x;
-			f = layer->weight;
+			f = LAYER->weight;
 			s1y = f * next->scale[1];
 			scale[index][1][1] = s1y;
-			f = layer->weight;
+			f = LAYER->weight;
 			s1z = f * next->scale[2];
 			scale[index][1][2] = s1z;
-			f = layer->weight;
+			f = LAYER->weight;
 			o1x = f * next->offset[0];
 			offset[index][1][0] = o1x;
-			f = layer->weight;
+			f = LAYER->weight;
 			o1y = f * next->offset[1];
 			offset[index][1][1] = o1y;
-			f = layer->weight;
+			f = LAYER->weight;
 			o1z = f * next->offset[2];
 			offset[index][1][2] = o1z;
-			d3_CalcMorphFrameWeights(layer, &weight[index][1], &weight[index][0]);
+			d3_CalcMorphFrameWeights(LAYER, &weight[index][1], &weight[index][0]);
 			f = weight[index][0];
 			scale[index][0][0] = f * s0x;
 			f = weight[index][0];
@@ -199,15 +209,15 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 				 offset[1][1][0] + offset[2][0][0] + offset[2][1][0];
 			y = &vertex->y;
 			*y = ((MORPH_POINT*) mesh->vertexPositions)[i].y + scale[0][0][1] * (float) position[0][0][o1] +
-				 scale[0][1][1] * (float) position[0][1][o1] + scale[1][0][1] * (float) position[1][0][o1] +
-				 scale[1][1][1] * (float) position[1][1][o1] + scale[2][0][1] * (float) position[2][0][o1] +
-				 scale[2][1][1] * (float) position[2][1][o1] + offset[0][0][1] + offset[0][1][1] + offset[1][0][1] +
+				 scale[0][1][1] * (float) position[0][1][o1] + scale[2][0][1] * (float) position[2][0][o1] +
+				 scale[2][1][1] * (float) position[2][1][o1] + scale[1][0][1] * (float) position[1][0][o1] +
+				 scale[1][1][1] * (float) position[1][1][o1] + offset[0][0][1] + offset[0][1][1] + offset[1][0][1] +
 				 offset[1][1][1] + offset[2][0][1] + offset[2][1][1];
 			z = &vertex->z;
-			*z = ((MORPH_POINT*) mesh->vertexPositions)[i].z + scale[0][0][2] * (float) position[0][0][o2] +
-				 scale[0][1][2] * (float) position[0][1][o2] + scale[1][0][2] * (float) position[1][0][o2] +
-				 scale[1][1][2] * (float) position[1][1][o2] + scale[2][0][2] * (float) position[2][0][o2] +
-				 scale[2][1][2] * (float) position[2][1][o2] + offset[0][0][2] + offset[0][1][2] + offset[1][0][2] +
+			*z = ((MORPH_POINT*) mesh->vertexPositions)[i].z + scale[2][0][2] * (float) position[2][0][o2] +
+				 scale[2][1][2] * (float) position[2][1][o2] + scale[1][0][2] * (float) position[1][0][o2] +
+				 scale[1][1][2] * (float) position[1][1][o2] + scale[0][0][2] * (float) position[0][0][o2] +
+				 scale[0][1][2] * (float) position[0][1][o2] + offset[0][0][2] + offset[0][1][2] + offset[1][0][2] +
 				 offset[1][1][2] + offset[2][0][2] + offset[2][1][2];
 			nx = &vertex->nx;
 			*nx = (((float) normal[0][0][i * 3] - 128.0f) * weight[0][0] +
