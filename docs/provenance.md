@@ -42734,3 +42734,4 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
   - `ai_SpawnRoundImmigrants` had only the first of five thresholds by difficulty (4.0, 3.0, 2.5, 1.5, 1.0).
   - `d3_GetFormatBpp` (T&L) had no bits-per-pixel values.
 - 2026-12-25. Ten more functions with small differences have one body for all four clients, and `stubs/*/unresolved.txt` lists the names the current sources leave open. Decision owner: user (one source per function). Verification: every row of the changed files measured, none changed; the lists come from links without stubs.
+- 2026-12-25. Status graphs refreshed by the pre-push hook after the four table faults. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
