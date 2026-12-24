@@ -44,7 +44,6 @@ extern int gm_AllEntitiesControllable;
 extern pos14_7f4c00 gm_GameTime;
 
 int gm_GetBuildingTypeCategory(int);
-int gm_CanBuildBuildingType(int, int);
 void io_FormatTextBuffer(char*, int, ...);
 int d2_ShowModalMessageBox(void*, int);
 int gm_CheckEntityStock(void*, int, char);

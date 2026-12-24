@@ -49,10 +49,6 @@ int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_ACCEPT 2
 #endif
 
-#if defined(REBREW_GOLD)
-extern unsigned char gm_EntitySlotTable[414720];
-#endif
-
 /* ADDRESS: GOLD 0x0059bc20 */
 /* ADDRESS: GOLDTL 0x005a4e00 */
 /* ADDRESS: GOLDDETL 0x00589b10 */

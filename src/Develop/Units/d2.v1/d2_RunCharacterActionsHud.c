@@ -58,13 +58,13 @@ void d2_RunCharacterActionsHud(char* e, int mode)
 				d2_RunOwnBeweiseSichtenDialog(e);
 			}
 			else if (sv_ClickedObjekt == meister) {
-				d2_RunMeisterpruefungDialog(e);
+				((void (*)(char*)) d2_RunMeisterpruefungDialog)(e);
 			}
 			else if (sv_ClickedObjekt == spionage) {
-				d2_OpenSpionageTargetPicker(e);
+				((void (*)(char*)) d2_OpenSpionageTargetPicker)(e);
 			}
 			else if (sv_ClickedObjekt == suicide) {
-				d2_ShowWeinkellerDialog(e);
+				((void (*)(char*)) d2_ShowWeinkellerDialog)(e);
 			}
 		}
 		else if (main_DebugHotkeysEnabled != 0 && io_LastKeyScancode == 0x2d) {

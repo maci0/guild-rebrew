@@ -136,5 +136,5 @@ void d2_ShowLoadingScreen(void)
 	d2_SetForm(d2_LoadingScreenFormId, 1);
 	d2_AddWindowValueGauge(0, 0, 0x246, 0, 0x246, 0x83, 0x42, d2_CurrentWindowId);
 	d2_RenderAndPresentFrame();
-	tb_OpenFunction(d2_LoadingScreenTimerCallback, 7);
+	tb_OpenFunction((TIMER_CALLBACK) d2_LoadingScreenTimerCallback, 7);
 }

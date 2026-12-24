@@ -31,12 +31,12 @@ void d2_RunRhetoricActionsHud(int entity, int mode)
 				d2_OpenDuelTargetPicker(entity);
 			}
 			if (io_LastKeyScancode == 0x20) {
-				d2_OpenStraftatAccusePicker(entity);
+				((void (*)(int)) d2_OpenStraftatAccusePicker)(entity);
 			}
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
-				d2_OpenStraftatAccusePicker(entity);
+				((void (*)(int)) d2_OpenStraftatAccusePicker)(entity);
 				d3_EndCameraAndUiMode();
 			}
 			else if (sv_ClickedObjekt == y) {

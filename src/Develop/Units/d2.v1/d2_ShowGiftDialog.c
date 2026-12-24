@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-int gm_CalcPersonWealth(int);
 int gm_AccumulateTyped2(char*);
 int io_AppendText(char*, ...);
 int d2_LoadForm(int, int, char*);
@@ -10,8 +9,6 @@ void d2_SetForm(int, int);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetElementValue(int, ...);
 int gm_AmountToUnits(int, unsigned char);
-int gm_ConvertUnitsToAmount(int, int);
-int gm_CheckEntityStock(void*, int, int);
 void cm_RequestMoveCredits(int, int, char, int);
 void cm_BeginPacketFieldDelta(void*, int);
 int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);

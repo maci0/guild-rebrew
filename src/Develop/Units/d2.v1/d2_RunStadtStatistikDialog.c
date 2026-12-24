@@ -290,7 +290,7 @@ void d2_RunStadtStatistikDialog(void)
 	for (row = 0; row < 5; row++) {
 		mask = (1 << row) & (unsigned short) *(int*) &d2_CityStatsSeriesMask;
 		mask = mask != 0;
-		n = d2_AddElementToWindow(5, row * 30 + 5, 2, d2_CurrentWindowId);
+		n = (int) d2_AddElementToWindow(5, row * 30 + 5, 2, d2_CurrentWindowId);
 		items[row] = n;
 		io_FormatTextBuffer(buf, row + 0x1f25);
 		d2_ShowTxt(0x19, row * 30 + 4, buf, d2_CurrentWindowId);

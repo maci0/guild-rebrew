@@ -66,7 +66,7 @@ void d2_RunRathausCouncilMenu(int building)
 					d2_RunGesetzbuchDialog(0x113);
 				}
 				else if (sv_ClickedObjekt == d) {
-					d2_RunBuergerrechtDialog(building);
+					d2_RunBuergerrechtDialog((char*) building);
 				}
 				else if (sv_ClickedObjekt == e) {
 					d2_ShowOfficeApplicationDialog();

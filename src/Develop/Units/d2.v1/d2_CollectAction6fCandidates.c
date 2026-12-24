@@ -49,7 +49,7 @@ int d2_CollectAction6fCandidates(unsigned short* who, unsigned int max, Action6f
 		for (i = 0; i < (max < (unsigned int) count ? max : count); i++, out++) {
 			out->house = ps[i];
 			d2_BuildPersonStatusDesc(out);
-			out->value = gm_MatchesTargetFilter(*who, *out->house, kind, 0);
+			out->value = gm_MatchesTargetFilter(*who, *out->house, (unsigned char*) kind, 0);
 		}
 	}
 	return count;

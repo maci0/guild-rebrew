@@ -71,7 +71,6 @@ extern char gm_EntityIdField[];
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
-void d2_SetBackgroundTexture(const char*, int);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_DestroyForm(int);
@@ -140,8 +139,8 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 	hwnd = d2_CurrentWindowId;
 	d2_CreateItemRowControls(0, 0x762, out, hwnd);
 	d2_CreateItemRowControls(1, 0x763, out + 3, hwnd);
-	_t925 = out + 6;
-	d2_CreateItemRowControls(2, 0x764, _t925, hwnd);
+	_t925 = (int) (out + 6);
+	d2_CreateItemRowControls(2, 0x764, (int*) _t925, hwnd);
 	d2_SetForm(dlg, 1);
 	if (!((*t).category != 4 && t->category != 0x10)) {
 		d2_SetBackgroundTexture("Training_DIEB", *(int*) d2_CurrentWindow);

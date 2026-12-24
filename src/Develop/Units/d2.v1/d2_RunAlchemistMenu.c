@@ -70,7 +70,7 @@ void d2_RunAlchemistMenu(char* a, char* b)
 				}
 			}
 			else if (sv_ClickedObjekt == alch) {
-				d2_ShowAlchemyFormulaBook(a);
+				d2_ShowAlchemyFormulaBook((int) a);
 			}
 			else if (sv_ClickedObjekt == alchcontract) {
 				d2_RunAlchemistryWorkshopDialog(a);

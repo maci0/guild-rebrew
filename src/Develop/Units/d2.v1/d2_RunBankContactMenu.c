@@ -41,7 +41,7 @@ void d2_RunBankContactMenu(char* subject)
 				obj = *(char**) &sv_ClickedObjekt;
 			}
 			else if (obj == s4) {
-				d2_SelectWealthOverviewTarget(subject);
+				((void (*)(char*)) d2_SelectWealthOverviewTarget)(subject);
 				obj = *(char**) &sv_ClickedObjekt;
 			}
 			if (obj) {

@@ -110,22 +110,22 @@ void d2_EnterObjektInterior(void* objMessage)
 		d2_RunWacheInteriorHud(*(void**) &d2_InteriorBuilding);
 		break;
 	case 0x2c:
-		d2_RunUpgradeTechTreeHud(*(void**) &d2_InteriorBuilding);
+		d2_RunUpgradeTechTreeHud((int) *(void**) &d2_InteriorBuilding);
 		break;
 	case 0x37:
-		d2_RunMineInteriorHud(*(void**) &d2_InteriorBuilding);
+		d2_RunMineInteriorHud((int) *(void**) &d2_InteriorBuilding);
 		break;
 	case 0x107:
-		d2_RunGildeInfoHud(*(void**) &d2_InteriorBuilding);
+		d2_RunGildeInfoHud((int) *(void**) &d2_InteriorBuilding);
 		break;
 	case 0x109:
-		d2_RunUpgradeTechTreeHud(*(void**) &d2_InteriorBuilding);
+		d2_RunUpgradeTechTreeHud((int) *(void**) &d2_InteriorBuilding);
 		break;
 	case 0x205:
 		d2_RunFriedhofKapelleMenu(*(void**) &d2_InteriorBuilding);
 		break;
 	case 0x211:
-		d2_RunFriedhofInteriorHud(*(void**) &d2_InteriorBuilding);
+		d2_RunFriedhofInteriorHud((int) *(void**) &d2_InteriorBuilding);
 		break;
 	case 0x21b:
 		d2_RunFriedhofSeanceMenu(*(void**) &d2_InteriorBuilding);
@@ -134,10 +134,10 @@ void d2_EnterObjektInterior(void* objMessage)
 		d2_RunContactMenu(*(void**) &d2_InteriorBuilding);
 		break;
 	case 0x28a:
-		d2_RunFortuneTellerHud(*(void**) &d2_InteriorBuilding);
+		d2_RunFortuneTellerHud((int) *(void**) &d2_InteriorBuilding);
 		break;
 	case 0x27f:
-		d2_RunTheaterInteriorHud(*(void**) &d2_InteriorBuilding);
+		d2_RunTheaterInteriorHud((int) *(void**) &d2_InteriorBuilding);
 		break;
 	default:
 		d2_RunDefaultBuildingInterior(objMessage);

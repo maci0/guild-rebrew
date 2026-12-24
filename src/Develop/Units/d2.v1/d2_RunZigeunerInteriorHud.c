@@ -53,7 +53,7 @@ void d2_RunZigeunerInteriorHud(int a)
 		if (sv_ClickedObjekt != 0) {
 			if (d2_SelectedEntityUiFlags & 0x200) {
 				if (sv_ClickedObjekt == zig) {
-					d2_RunRohstoffsuchenDialog(a);
+					d2_RunRohstoffsuchenDialog((unsigned char*) a);
 				}
 				else if (sv_ClickedObjekt == trans) {
 					d2_OpenTransportPanel(a);
@@ -62,7 +62,7 @@ void d2_RunZigeunerInteriorHud(int a)
 					d2_RunProduktionDialog(a);
 				}
 				else if (sv_ClickedObjekt == lager) {
-					d2_ShowLagerOptions(a, 0);
+					d2_ShowLagerOptions((unsigned char*) a, 0);
 				}
 				else if (sv_ClickedObjekt == meister) {
 					d2_OpenMeisterbriefDialog(a);

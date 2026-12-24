@@ -70,7 +70,6 @@ int d2_CreateRadioGroup(int, ...);
 void d2_AddToRadioGroup(int, int);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-int d2_ShowTxt(int, int, char*, int);
 void d2_SetElementFont(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_SetElementValue(int, ...);
@@ -219,7 +218,8 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 																	  d2_CurrentWindowId);
 						}
 						((int (*)(int, char, int)) io_FormatTextBuffer)((int) text, (int) "%1N3", slots[i].id);
-						name = d2_ShowTxt(0x96 - (0xa0 - width) / 2, y + dy - 0x46, text, d2_CurrentWindowId);
+						name = ((int (*)(int, int, char*, int))
+									d2_ShowTxt)(0x96 - (0xa0 - width) / 2, y + dy - 0x46, text, d2_CurrentWindowId);
 						slots[i].name = name;
 						((D2_GUI_CONTROL*) (d2_Controls))[name].value_06c = 1;
 						(((D2_GUI_CONTROL*) (d2_Controls))[name]).width = 0xa0;

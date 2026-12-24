@@ -93,7 +93,7 @@ void d2_RunRaeuberInteriorHud(char* e)
 					d2_SelectSchutzgeldTarget(e);
 				}
 				else if (sv_ClickedObjekt == l) {
-					d2_SelectBriberyTarget(e);
+					d2_SelectBriberyTarget((int) e);
 				}
 				else if (sv_ClickedObjekt == m) {
 					d2_StartRaubzugTargetSelect(e);

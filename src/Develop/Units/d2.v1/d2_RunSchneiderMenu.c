@@ -67,7 +67,7 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 				d2_ShowHandelSearch(obj, arg);
 			}
 			else if (sv_ClickedObjekt == build) {
-				d2_SelectPlauschTarget(obj, arg);
+				((void (*)(char*, int)) d2_SelectPlauschTarget)(obj, arg);
 			}
 		}
 		d2_OpenContactEinkaufPanel(obj);

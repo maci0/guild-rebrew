@@ -62,7 +62,7 @@ void d2_LoadCityMapImage(void)
 	int* img;
 
 	if (d2_CityMapPreviewSurface != 0) {
-		d2_ReleaseSurfaceGroup(d2_CityMapPreviewSurface, 0);
+		((void (*)(void*, int)) d2_ReleaseSurfaceGroup)((void*) d2_CityMapPreviewSurface, 0);
 		d2_CityMapPreviewSurface = 0;
 	}
 	sprintf(path, "%sbmp\\maps\\%s.bmp", d2_ResourceBaseDir, gm_TownTable + gm_ActiveTownIndex * 756);

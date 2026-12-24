@@ -29,7 +29,7 @@ void d2_RunGildeInfoHud(int a)
 				d2_ShowPersonalbuch(a, "ob_PERSONALBUCH");
 			}
 			else if (sv_ClickedObjekt == z) {
-				d2_RunDiebesgildeInfoDialog(a);
+				d2_RunDiebesgildeInfoDialog((char*) a);
 			}
 		}
 	}

@@ -37,6 +37,6 @@ void d2_ShowMissionDialog(int arg)
 	} while (main_RunFrameLoop(d2_ShowMissionDialog, arg | 0x80) != 0);
 	d2_DestroyForm(h);
 	if (mode == 2) {
-		main_ExitToGameLoop(arg);
+		main_ExitToGameLoop((void*) arg);
 	}
 }

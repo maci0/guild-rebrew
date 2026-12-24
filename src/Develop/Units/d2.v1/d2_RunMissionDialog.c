@@ -281,7 +281,7 @@ void d2_RunMissionDialog(int flags)
 		return;
 	}
 	if (cancel) {
-		main_ExitToGameLoop(flags);
+		main_ExitToGameLoop((void*) flags);
 	}
 }
 #endif

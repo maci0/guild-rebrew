@@ -145,7 +145,7 @@ void d2_ShowPrivilegien(void)
 		count = 0;
 		if (now <= (unsigned) gm_GameTicks || changed) {
 			now = (unsigned) gm_GameTicks + 500;
-			prev = ptr;
+			prev = (char*) ptr;
 			if (((((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f1c8) & 0x100) != 0 || ptr != 0) {
 				e = he_StartHandlungSearch(1, 0, 0x45);
 				while (e != 0) {

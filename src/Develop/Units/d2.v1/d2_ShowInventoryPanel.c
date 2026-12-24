@@ -79,7 +79,7 @@ void d2_ShowInventoryPanel(void)
 					if (d2_InventoryItemButtons[i].item != 0 && d2_CurrentElementId == d2_InventoryItemButtons[i].btn) {
 						if (gm_LookupSpecialObject(*(unsigned short*) d2_InventoryItemButtons[i].item) != 0) {
 							d2_SetFormVisibility(dlg, 0);
-							d2_ConfirmUseObjekt(d2_InventoryItemButtons[i].item);
+							d2_ConfirmUseObjekt((unsigned short*) d2_InventoryItemButtons[i].item);
 							d2_SetElementValue(d2_InventoryItemButtons[i].btn, 0, 0x3e7, 0);
 							ResetDisplayCounters();
 							d2_SetFormVisibility(dlg, 1);

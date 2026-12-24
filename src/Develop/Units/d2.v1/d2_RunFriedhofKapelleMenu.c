@@ -44,7 +44,7 @@ void d2_RunFriedhofKapelleMenu(char* e)
 	r5 = 0;
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunFriedhofKapelleMenu, 0x67fff) != 0) {
-		d3_TriggerFriedhofChatScript(e);
+		((void (*)(char*)) d3_TriggerFriedhofChatScript)(e);
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			r1 = RegisterStatusText("contact_PRODUKTION_FRIEDHOFSKAPELLE", (int) txt_TextEntries[16725], 0x13);
 			r2 = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);

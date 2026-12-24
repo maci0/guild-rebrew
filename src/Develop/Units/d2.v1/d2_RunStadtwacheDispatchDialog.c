@@ -122,7 +122,7 @@ int d2_RunStadtwacheDispatchDialog(int unused, char* param)
 					}
 					if (count > 6) {
 						io_FormatTextBuffer(buf, 0x19ef, 6);
-						d2_ShowModalMessageBox(buf, 0);
+						d2_ShowModalMessageBox((int) buf, 0);
 					}
 				}
 				d2_DialogCloseRequested = 2;

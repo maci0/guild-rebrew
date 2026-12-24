@@ -47,15 +47,15 @@ void d2_DestroyAllHudPanels(void)
 	}
 #else
 	if (d2_HudRightBarSurface != 0) {
-		d2_ReleaseSurfaceGroup(d2_HudRightBarSurface, 0);
+		((void (*)(void*, int)) d2_ReleaseSurfaceGroup)((void*) d2_HudRightBarSurface, 0);
 		d2_HudRightBarSurface = 0;
 	}
 	if (d2_HudBottomRightSurface != 0) {
-		d2_ReleaseSurfaceGroup(d2_HudBottomRightSurface, 0);
+		((void (*)(void*, int)) d2_ReleaseSurfaceGroup)((void*) d2_HudBottomRightSurface, 0);
 		d2_HudBottomRightSurface = 0;
 	}
 	if (d2_HudTopBarSurface != 0) {
-		d2_ReleaseSurfaceGroup(d2_HudTopBarSurface, 0);
+		((void (*)(void*, int)) d2_ReleaseSurfaceGroup)((void*) d2_HudTopBarSurface, 0);
 		d2_HudTopBarSurface = 0;
 	}
 #endif

@@ -43,7 +43,7 @@ void d2_RunRentAGraveMenu(char* input, Req* s)
 		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ok) {
 				d2_SetFormVisibility(s->x0, 0);
-				if (d2_ShowGraveyardConfirm(input, s->x20, s->x24) == 1) {
+				if (d2_ShowGraveyardConfirm((int) input, s->x20, s->x24) == 1) {
 					d2_DialogCloseRequested = 1;
 				}
 				d2_SetFormVisibility(s->x0, 1);

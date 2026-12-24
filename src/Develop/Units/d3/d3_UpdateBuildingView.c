@@ -8,7 +8,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_7f3b24;
-extern char* d2_InteriorBuilding;
 extern unsigned char d3_GfxDetails;
 extern char d3_CurrentSeason;
 #include "Develop/DieGildeAddOn/game/ch_action.h"

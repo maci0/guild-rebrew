@@ -93,7 +93,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 	memset(q, 0, sizeof(q));
 	q[0] = 1;
 	d2_SetForm(dlg, 3);
-	if (gm_CheckPrivilege(0x16, other, q) & 2) {
+	if (gm_CheckPrivilege(0x16, (char*) other, (int) q) & 2) {
 		io_AppendText((char*) (0x174a));
 	}
 	else {
@@ -109,7 +109,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == sel) {
-				gs_StartCourtTrial(entity, other, n, 0);
+				gs_StartCourtTrial((char*) entity, (char*) other, n, 0);
 				d2_DialogCloseRequested = 3;
 			}
 		}

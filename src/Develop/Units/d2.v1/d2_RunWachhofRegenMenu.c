@@ -32,7 +32,7 @@ void d2_RunWachhofRegenMenu(int building)
 		}
 		if ((d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt != 0 &&
 			(sv_ClickedObjekt == x || sv_ClickedObjekt == y || sv_ClickedObjekt == z)) {
-			d2_RunWorkerTrainingDialog(building);
+			d2_RunWorkerTrainingDialog((unsigned char*) building);
 		}
 	}
 }
