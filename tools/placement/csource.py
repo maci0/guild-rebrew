@@ -47,8 +47,14 @@ class Item:
         return replace(self, targets=targets)
 
 
+# strings, characters and comments
+_TOKENS = re.compile(r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+'|/\*.*?\*/""", re.S)
+_TOKENS_B = re.compile(_TOKENS.pattern.encode(), re.S)
+
+
 def strip_comments(text: str) -> str:
-    return re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+    """Blank for each comment; a /* inside a string is text."""
+    return _TOKENS.sub(lambda m: " " if m[0][0] == "/" else m[0], text)
 
 
 def squeeze(text: str) -> str:
@@ -63,6 +69,10 @@ def mask(source: bytes) -> bytes:
     def blank(match: re.Match[bytes]) -> bytes:
         return re.sub(rb"[^\n]", b" ", match[0])
 
+    # the grammar ends the body of a macro at /*, even inside a string
+    source = _TOKENS_B.sub(
+        lambda m: m[0] if m[0][:1] == b"/" else m[0].replace(b"/*", b"  "), source
+    )
     source = re.sub(rb"__asm\s*\{[^}]*\}", blank, source)
     source = re.sub(rb"__asm\b[^\n]*", blank, source)
     return re.sub(rb"\b(?:%s)" % _CALLING, blank, source)
