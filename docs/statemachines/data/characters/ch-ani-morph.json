@@ -354,7 +354,7 @@
         "d3_ApplyAnimDelta",
         "d3_RemoveObjectAnimation"
       ],
-      "src": "ch_FinishAni:59",
+      "src": "ch_FinishAni:55",
       "doc": "The clip is ended early. The character keeps the position it reached and the clip is removed."
     },
     {
@@ -379,7 +379,7 @@
         "d3_ApplyAnimDelta",
         "d3_RemoveObjectAnimation"
       ],
-      "src": "ch_FinishAni:59",
+      "src": "ch_FinishAni:55",
       "doc": "The clip is ended while a motion waits and no morph could be made, so the waiting motion is attached on the next check."
     },
     {
