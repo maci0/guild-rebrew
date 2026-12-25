@@ -440,12 +440,7 @@ void he_RunAbbau(char* self)
 	if (node == 0) {
 		for (i = 0; i < 768; i++) {
 			if (*(char**) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i]) + 0x17c) == self) {
-				((void (*)(char*, int, int, int)) he_AssignActionSlot)(
-					0,
-					0,
-					*(unsigned short*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i])),
-					0
-				);
+				he_AssignActionSlot(0, 0, *(unsigned short*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i])), 0);
 			}
 		}
 		he_FreeAction(self);
@@ -576,12 +571,7 @@ void he_RunAbbau(char* self)
 	case -1:
 		for (i = 0; i < 768; i++) {
 			if (*(char**) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i]) + 0x17c) == self) {
-				((void (*)(char*, int, int, int)) he_AssignActionSlot)(
-					0,
-					0,
-					*(unsigned short*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i])),
-					0
-				);
+				he_AssignActionSlot(0, 0, *(unsigned short*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i])), 0);
 			}
 		}
 		he_FreeAction(self);
@@ -1079,8 +1069,7 @@ void he_RunProduktion(char* action)
 				 (int) arbeiter < (int) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[768]);
 				 arbeiter += sizeof(ENTITY_RECORD)) {
 				if (*(char**) (arbeiter + 0x17c) == action) {
-					((void (*)(char* objekt, int a, int besitzer, char* ereignis))
-						 he_AssignActionSlot)(0, 0, *(unsigned short*) arbeiter, 0);
+					he_AssignActionSlot(0, 0, *(unsigned short*) arbeiter, 0);
 				}
 			}
 			break;
@@ -1175,8 +1164,7 @@ void he_RunSuchen(char* e)
 	case -1:
 		for (i = 0; i < 768; i++) {
 			if ((*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].assigned_action) == e) {
-				((void (*)(char*, int, int, int))
-					 he_AssignActionSlot)(0, 0, (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index), 0);
+				he_AssignActionSlot(0, 0, (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index), 0);
 			}
 		}
 		break;
@@ -1307,7 +1295,7 @@ void he_RunResourceSuchen(char* obj)
 	case -1:
 		for (p = (unsigned short*) ((int) &gm_GameTime + 0xa0); (int) p < ((int) &gm_GameTime + 0x654a0); p += 0x10e) {
 			if (*(int*) ((char*) p + 0x17c) == (int) obj) {
-				((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *p, 0);
+				he_AssignActionSlot(0, 0, *p, 0);
 			}
 		}
 		break;

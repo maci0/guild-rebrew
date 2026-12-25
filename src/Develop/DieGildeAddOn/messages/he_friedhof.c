@@ -459,7 +459,7 @@ void he_StartAction0x88(char* u)
 			o->f_b0 == ((HE_ACTION_RECORD*) u)->f_b0) {
 			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			io_FormatTextBuffer(text, 0x4096, ((HE_ACTION_RECORD*) u)->f_b0);
-			((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)(
+			he_PostEntityMessage(
 				(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_id,
 				-1,
 				text,
@@ -889,7 +889,7 @@ void he_RunDeathPact(char* event)
 				}
 				ref =
 					gm_CalcScaledWealthValue((char*) ((found & 0xffff) * 0x21c + (unsigned long) &gm_EntitySlotTable));
-				k = gm_AmountToUnits(((int (*)(int)) gm_CalcPersonWealth)(found), gm_ActiveTownIndex);
+				k = gm_AmountToUnits(gm_CalcPersonWealth(found), gm_ActiveTownIndex);
 				*(unsigned short*) (event + 0xc8 + ((HE_ACTION_RECORD*) event)->f_b0 * 2) = (unsigned short) found;
 				if (k > ref && (*(unsigned char*) ((found & 0xffff) * 0x21c + ADDR_7F4E6C) & 1) == 0) {
 					if (*(unsigned char*) ((found & 0xffff) * 0x21c + (unsigned long) &gm_SlotTableKindView) == 6 ||
@@ -1459,7 +1459,7 @@ void he_RunGrabpflege(char* action)
 		}
 	}
 	if (entity) {
-		((void (*)(int a, int b, int id, int d)) he_AssignActionSlot)(0, 0, entity->entity_index.u16, 0);
+		he_AssignActionSlot(0, 0, entity->entity_index.u16, 0);
 	}
 end:
 	he_FreeAction(action);
@@ -2196,7 +2196,7 @@ void he_RunAction0x93(char* e)
 				}
 				for (k = 0; k < count; k++) {
 					Msg5 m;
-					r = ((float (*)(void)) gm_RandomFloat01)();
+					r = gm_RandomFloat01();
 					if (r > lim + 0.75f) {
 						s = list[k];
 						if (!(*(unsigned char*) (s + 0x1b4) & 1) &&

@@ -216,7 +216,7 @@ void he_RunAhmRefineRecipe(char* u)
 					((HE_ACTION_RECORD*) u)->f_b0,
 					((HE_ACTION_RECORD*) u)->f_b4.f32 + *(float*) (s + 4)
 				);
-				((void (*)(char*, int, int, char*)) he_AssignActionSlot)(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
+				he_AssignActionSlot(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
 				he_FreeAction(u);
 				return;
 			}
@@ -295,7 +295,7 @@ void he_RunAhmBoostEssence(char* u)
 					he_NotifyAlchemistEssence(o, h, q, ((HE_ACTION_RECORD*) u)->f_b0);
 				}
 				ahm_RequestApplyColorComponent(h, ((HE_ACTION_RECORD*) u)->f_b0, f + ((HE_ACTION_RECORD*) u)->f_b4.f32);
-				((void (*)(char*, int, int, char*)) he_AssignActionSlot)(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
+				he_AssignActionSlot(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
 				he_FreeAction(u);
 				return;
 			}

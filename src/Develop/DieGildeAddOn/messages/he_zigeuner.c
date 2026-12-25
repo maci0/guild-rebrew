@@ -359,7 +359,7 @@ void he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b)
 	}
 	io_FormatTextBuffer(text1, 0x41df);
 	io_FormatTextBuffer(text2, id, text1);
-	((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)(b->entity_id, -1, text2, 1, 0x5fb, 0);
+	he_PostEntityMessage(b->entity_id, -1, text2, 1, 0x5fb, 0);
 }
 
 /* ADDRESS: GOLDDETL 0x00561fa0 */
@@ -404,7 +404,7 @@ void he_ApplyZigeunerBetrothal(struct house* a, struct house* b)
 	}
 	io_FormatTextBuffer(text1, 0x41e0, h->id, h->site);
 	io_FormatTextBuffer(text2, id, text1);
-	((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)(b->owner, -1, text2, 1, 0x5fb, name);
+	he_PostEntityMessage(b->owner, -1, text2, 1, 0x5fb, name);
 }
 
 /* ADDRESS: GOLDDETL 0x00562110 */
@@ -450,7 +450,7 @@ void he_SwapZigeunerMoods(struct house_he_SwapZigeunerMoods* a, struct house_he_
 	}
 	io_FormatTextBuffer(text1, 0x41e1, loi + 0x16b7, hii + 0x16b7);
 	io_FormatTextBuffer(text2, id, text1);
-	((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)(b->owner, -1, text2, 1, 0x5fb, name);
+	he_PostEntityMessage(b->owner, -1, text2, 1, 0x5fb, name);
 }
 
 /* ADDRESS: GOLDDETL 0x00562250 */
@@ -482,7 +482,7 @@ void he_SendZigeunerMsg9e(struct house_he_SendZigeunerMsg9e* a, struct house_he_
 	}
 	io_FormatTextBuffer(text1, 0x41e2);
 	io_FormatTextBuffer(text2, id, text1);
-	((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)(b->owner, -1, text2, 1, 0x5fb, name);
+	he_PostEntityMessage(b->owner, -1, text2, 1, 0x5fb, name);
 }
 
 /* ADDRESS: GOLDDETL 0x00562360 */
@@ -932,8 +932,7 @@ void he_AwardEvent0a1Yield(char* entity)
 done_format:
 	cm_RequestTransferCurrencyNoKill(ownerRec->entity_id.s32, -1, gm_ActiveTownIndex, *(unsigned int*) (entity + 0xac));
 	io_FormatTextBuffer(message, 0x41f0, resolvedTarget, yield_text);
-	((int (*)(int, int, char*, unsigned char, int, char*))
-		 he_PostEntityMessage)(ownerRec->entity_id.s32, -1, message, 0, 0x5ff, 0);
+	he_PostEntityMessage(ownerRec->entity_id.s32, -1, message, 0, 0x5ff, 0);
 }
 
 /* ADDRESS: GOLDTL 0x0057d0d0 */
@@ -976,7 +975,7 @@ void he_UpdateEvent0a1(char* entity)
 		v = ((HE_ACTION_RECORD*) entity)->action_state;
 		if (v == -1 || v == -2 || n == 0) {
 			for (i = 0; i < n; i++) {
-				((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) objs[i], 0);
+				he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
 			}
 			he_FreeAction(entity);
 			return;
@@ -1006,7 +1005,7 @@ void he_UpdateEvent0a1(char* entity)
 			((HE_ACTION_RECORD*) entity)->f_d0.s32 = *(int*) (found + 1);
 			for (i = 0; i < n; i++) {
 				o = (char*) objs[i];
-				((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) o, entity);
+				he_AssignActionSlot(0, 0, *(unsigned short*) o, entity);
 				cm_SendCancelCharacterActions(*(int*) (o + 4));
 				ch_StartMovement(*(int*) (o + 4), *(int*) (found + 1), mode, 0, flag, "Bettler");
 			}
@@ -1045,7 +1044,7 @@ void he_UpdateEvent0a1(char* entity)
 			}
 			if (((HE_ACTION_RECORD*) entity)->f_b0 <= 0) {
 				for (i = 0; i < n; i++) {
-					((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) objs[i], 0);
+					he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
 				}
 				he_AwardEvent0a1Yield(entity);
 				((HE_ACTION_RECORD*) entity)->action_state = -1;
@@ -1062,8 +1061,8 @@ void he_UpdateEvent0a1(char* entity)
 					do {
 						((void (*)(int, char*, int)) cm_RequestPlayAnimation)(
 							*(int*) (o + 4),
-							anim[((int (*)(int)) gm_RandomMod)(10) & 0xffff],
-							(((int (*)(int)) gm_RandomMod)(2) & 0xffff) + 1
+							anim[gm_RandomMod(10) & 0xffff],
+							(gm_RandomMod(2) & 0xffff) + 1
 						);
 						k--;
 					} while (k != 0);
@@ -1172,9 +1171,7 @@ void he_UpdateEvent0a3(char* a)
 	((HE_ACTION_RECORD*) a)->action_state = ((HE_ACTION_RECORD*) a)->action_state + 1;
 	gm_AddTime(a + 0x52, ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) + 3, 0, 0);
 	if (e->f_194.s32 >= 1) {
-		v = ((((unsigned short (*)(unsigned short)) gm_RandomMod)(2) + 1) < e->f_194.s32)
-				? (((unsigned short (*)(unsigned short)) gm_RandomMod)(2) + 1)
-				: e->f_194.s32;
+		v = ((gm_RandomMod(2) + 1) < e->f_194.s32) ? (gm_RandomMod(2) + 1) : e->f_194.s32;
 		gm_ModifyHealth(e->entity_id.s32, -v);
 		if (e->entity_state.c == 6 || e->entity_state.c == 7) {
 			io_FormatTextBuffer((int) buf, 0x1008, v);
@@ -1259,7 +1256,7 @@ void he_RewardRandomItemOrGold0a4(ENTITY_SLOT* h)
 /* ADDRESS: GOLDDE 0x00575540 */
 void he_GrantSmallSkillOrFavor0a4(ENTITY_SLOT* entry)
 {
-	gm_ModifyHealth(entry->entity_id.s32, (((int (*)(int)) gm_RandomMod)(4) & 0xffff) + 3);
+	gm_ModifyHealth(entry->entity_id.s32, (gm_RandomMod(4) & 0xffff) + 3);
 }
 
 static const float flt_1_0 = 1.0f;
@@ -1275,6 +1272,6 @@ void he_GrantScaledGold0a4(ENTITY_SLOT* e)
 		e->entity_id.s32,
 		-1,
 		(*(char*) &gm_ActiveTownIndex),
-		((((double (*)(void)) gm_RandomFloat01)() * 2.0 + flt_1_0) * v)
+		((gm_RandomFloat01() * 2.0 + flt_1_0) * v)
 	);
 }
