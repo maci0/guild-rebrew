@@ -889,7 +889,7 @@ Tex* d3_LoadOrReuseTexture(Cell* name, int style, int flags, int control);
 void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(void*, int), int arg);
+void d3_VisitSceneObjects(int scene, int node, int mask, void* fn, void* arg);
 #endif
 extern VECTOR3 d3_SceneLightingVec;
 extern Pal_1041d20 d3_ActiveFogPalette[6];
@@ -1323,7 +1323,7 @@ char d3_SetSubObjectVisibleCallback(char* o, char on)
 char d3_SetSubtreeVisible(int a, unsigned char b)
 {
 	if (a != 0) {
-		d3_VisitSceneObjects(d3_ActiveScene, a, 0x3ff, d3_SetSubObjectVisibleCallback, b);
+		d3_VisitSceneObjects(d3_ActiveScene, a, 0x3ff, d3_SetSubObjectVisibleCallback, (void*) b);
 		return 1;
 	}
 	return 0;
@@ -2272,9 +2272,6 @@ char d3_TransferObjectSceneCallback(char* node, char** moveCtx)
 #if !defined(REBREW_GOLD)
 #define d3_InitSceneLevel ((void (*)(void*)) d3_InitSceneLevel)
 #endif
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(D3_SCENE_CTX*, D3_SCENE_OBJ*, int, void*, void*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLD 0x00447fd0 */
 /* ADDRESS: GOLDTL 0x00443900 */
 /* ADDRESS: GOLDDETL 0x0043bd50 */
@@ -2324,7 +2321,7 @@ char d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
 	}
 	ctx.from = from;
 	ctx.to = to;
-	d3_VisitSceneObjects(from, o, 0x3ff, (void*) d3_TransferObjectSceneCallback, &ctx);
+	d3_VisitSceneObjects((int) from, (int) o, 0x3ff, (void*) d3_TransferObjectSceneCallback, &ctx);
 	if (to == ((D3_SCENE_CTX*) d3_ActiveScene)) {
 		to->head = (*(D3_SCENE_OBJ**) &d3_ObjectListHead);
 		to->tail = (*(D3_SCENE_OBJ**) &d3_SceneRootSentinelTail);
@@ -2350,9 +2347,6 @@ char d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 #if !defined(REBREW_GOLD)
 #undef d3_InitSceneLevel
 #endif
@@ -2644,9 +2638,6 @@ char d3_PickClosestObjectCallback(char* scene_object, char* pick_context)
 		(void*) (context)                                                                                              \
 	)
 #endif
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(int, int, int, void*, void*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLDDETL 0x0043c040 */
 /* ADDRESS: GOLDDE 0x00448630 */
 char* d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)
@@ -2674,17 +2665,11 @@ char* d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)
 	}
 	return r;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 #if defined(REBREW_GOLD)
 #undef d3_VisitSceneObjects
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define d3_VisitSceneObjects ((void (*)(int, int, int, void*, void*)) d3_VisitSceneObjects)
-#endif
 Ctx_d3_FindObjectsAtScreenPoint* d3_FindObjectsAtScreenPoint(float a, float b, int flags, int mask, int cam)
 {
 	unsigned int i;
@@ -2700,13 +2685,7 @@ Ctx_d3_FindObjectsAtScreenPoint* d3_FindObjectsAtScreenPoint(float a, float b, i
 	d3_VisitSceneObjects(d3_ActiveScene, 0, flags, d3_PickClosestObjectCallback, &d3_ScreenPickContext);
 	return &d3_ScreenPickContext;
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef d3_VisitSceneObjects
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define d3_VisitSceneObjects ((void (*)(int, int, int, void*, void*)) d3_VisitSceneObjects)
-#endif
 char* d3_PickObject(int cam, float a, float b, int flags)
 {
 	float best;
@@ -2738,9 +2717,6 @@ char* d3_PickObject(int cam, float a, float b, int flags)
 	}
 	return r;
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef d3_VisitSceneObjects
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x004486e0 */
@@ -3258,8 +3234,8 @@ done:
 #endif
 #if defined(REBREW_GOLD)
 #define d3_CollectPolyScreenCorners ((int (*)(int, int*)) d3_CollectPolyScreenCorners)
-#endif
 #define d3_VisitSceneObjects ((void (*)(int, int, int, void*, void*)) d3_VisitSceneObjects)
+#endif
 /* ADDRESS: GOLDTL 0x00444860 */
 /* ADDRESS: GOLDDETL 0x0043c5f0 */
 /* ADDRESS: GOLD 0x00448e60 */
@@ -3457,8 +3433,8 @@ unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float
 	}
 	return 0;
 }
-#undef d3_VisitSceneObjects
 #if defined(REBREW_GOLD)
+#undef d3_VisitSceneObjects
 #undef d3_CollectPolyScreenCorners
 #endif
 #if !defined(REBREW_GOLD)
@@ -4072,9 +4048,6 @@ void d3_SaveSceneLightingPreset(int idx)
 #endif
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define d3_VisitSceneObjects ((int (*)(int, int, int, int, int)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLDTL 0x00445ec0 */
 void d3_CaptureSceneLightingPreset(unsigned presetIndex, int visitFilter, char savePreset)
 {
@@ -4085,7 +4058,7 @@ void d3_CaptureSceneLightingPreset(unsigned presetIndex, int visitFilter, char s
 	if (presetIndex >= 7) {
 		return;
 	}
-	d3_VisitSceneObjects(d3_ActiveScene, 0, visitFilter, (int) d3_SaveObjectKeyframe, presetIndex);
+	d3_VisitSceneObjects(d3_ActiveScene, 0, visitFilter, (void*) d3_SaveObjectKeyframe, (void*) presetIndex);
 	base = presetIndex * 96;
 	t1 = *(int*) &d3_SceneAmbientColor.x;
 	t2 = *(int*) &d3_SceneAmbientColor.y;
@@ -4103,12 +4076,11 @@ void d3_CaptureSceneLightingPreset(unsigned presetIndex, int visitFilter, char s
 		d3_SaveSceneLightingPreset(presetIndex);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef d3_VisitSceneObjects
-#endif
 
 #endif
+#if defined(REBREW_GOLD)
 #define d3_VisitSceneObjects ((void (*)(int, int, int, void*, void*)) d3_VisitSceneObjects)
+#endif
 /* ADDRESS: GOLD 0x00449de0 */
 /* ADDRESS: GOLDTL 0x00445f50 */
 /* ADDRESS: GOLDDETL 0x0043daf0 */
@@ -4187,7 +4159,9 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 	}
 	return 1;
 }
+#if defined(REBREW_GOLD)
 #undef d3_VisitSceneObjects
+#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004462b0 */
@@ -4226,7 +4200,7 @@ char d3_HasAnySceneObjectSlot(unsigned int n)
 {
 	d3_ObjectHasActiveSlotFound = 0;
 	if (n < 7) {
-		d3_VisitSceneObjects(d3_ActiveScene, 0, 0x1e, d3_CheckObjectHasActiveSlot, n);
+		d3_VisitSceneObjects(d3_ActiveScene, 0, 0x1e, d3_CheckObjectHasActiveSlot, (void*) n);
 		return d3_ObjectHasActiveSlotFound;
 	}
 	return 0;
