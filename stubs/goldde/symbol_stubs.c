@@ -8,7 +8,7 @@
 
 /* Stub bodies ignore their parameters; bcc would stop at its 100-warning limit. */
 #ifdef __BORLANDC__
-#pragma warn -par
+#pragma warn - par
 #endif
 
 /* Global variable stubs */
@@ -16,7 +16,6 @@
 
 int cut_DuelTurnPhase = 0;
 int g_6333fc = 0;
-int g_92cac0 = 0;
 int g_entity_ref_table = 0;
 char g_gap_10035410[28] = {0};
 int gm_DefaultBuildingItems[1] = {0};
@@ -91,4 +90,3 @@ void __cdecl d3_SetInteriorLightingDefaults(void)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
-
