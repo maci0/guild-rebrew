@@ -6398,18 +6398,6 @@ ret0_5988b0:
 #if defined(REBREW_GOLD)
 #define d2_Windows (*(Win_1015f40(*)[0x60]) d2_Windows)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
-#endif
 /* ADDRESS: GOLDTL 0x00599350 */
 /* ADDRESS: GOLDDETL 0x0057eb00 */
 /* ADDRESS: GOLDDE 0x005909a0 */
@@ -6665,18 +6653,6 @@ void d2_ShowBuildingMenu(void)
 	d2_HudTreasuryCitySlot = flag;
 	d2_DispatchTutorialInput(0xe, flag, i, flag);
 }
-#if !defined(REBREW_GOLD)
-#undef d2_SetElementFont
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_CreateWindowScrollbar
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetElementFont
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_CreateWindowScrollbar
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_Windows
 #endif
@@ -14485,9 +14461,6 @@ void d2_RunKreditFreigabeDialog(char* o)
 #undef FREIGABE_CONTROL
 #endif
 
-#if !defined(REBREW_GOLD)
-#define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
-#endif
 /* ADDRESS: GOLD 0x0059bc20 */
 /* ADDRESS: GOLDTL 0x005a4e00 */
 /* ADDRESS: GOLDDETL 0x00589b10 */
@@ -14609,9 +14582,6 @@ void d2_RunKreditGeberDialog(char* building)
 	d2_DestroyForm(h);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
-#undef d2_CreateWindowScrollbar
-#endif
 
 /* Sorts the used rows by object name (the active town's own key first, empty
  * keys last) and stacks their icon and label controls down the window. */

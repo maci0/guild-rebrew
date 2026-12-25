@@ -220,7 +220,7 @@ void gm_ModifyHealth(int, int);
 PERSON* fcn_005c1280(void*, int, int, int);
 static void d2_ShowCabinetSpyDialog_2(char*);
 extern int d2_WindowMetricsView[1];
-void* d2_OpenTargetPicker(void*, int, int, int);
+void* d2_OpenTargetPicker(void*, void*, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
@@ -583,7 +583,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	q.f0 = 1;
 	q.f4 = 0x400;
 	q.f10 = 6;
-	selectedEntity = d2_OpenTargetPicker(&q, (int) txt_TextEntries[0x400d], 0, 0);
+	selectedEntity = d2_OpenTargetPicker(&q, (void*) txt_TextEntries[0x400d], 0, 0);
 	if (selectedEntity == 0) {
 		return;
 	}
@@ -719,7 +719,6 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 }
 
 #if defined(REBREW_GOLD)
-#define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */
@@ -846,12 +845,10 @@ void d2_RunSpyCabinetDialog(int a0)
 	d3_EndCameraAndUiMode();
 }
 #undef d3snd_PlaySoundEffect
-#undef d2_OpenTargetPicker
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */
@@ -981,7 +978,6 @@ void d2_RunSpyCabinetDialog(int a0)
 	d3_EndCameraAndUiMode();
 }
 #undef d3snd_PlaySoundEffect
-#undef d2_OpenTargetPicker
 
 #endif
 #if defined(REBREW_GOLD)
@@ -1018,7 +1014,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 	query.kind = 1;
 	query.mask = 0x400;
 	query.mode = 6;
-	sel = d2_OpenTargetPicker(&query.kind, D2_LAEHMUNG_PICKER_TITLE, 0, 0);
+	sel = d2_OpenTargetPicker(&query.kind, (void*) D2_LAEHMUNG_PICKER_TITLE, 0, 0);
 	if (he_HasNoActiveAction0x9b(sel) == 0) {
 		io_FormatTextBuffer(text, 0x4030, ((ENTITY_SLOT*) sel)->entity_index.u16);
 		d2_ShowModalMessageBox(text, 0);

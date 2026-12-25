@@ -880,7 +880,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #endif
 
 #if !defined(REBREW_GOLD)
-#define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
 #define vfs_ListFilesByExtension ((int (*)(int, int, Rec*)) vfs_ListFilesByExtension)
 /* ADDRESS: GOLDDETL 0x005c10d0 */
 int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out)
@@ -961,7 +960,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 	return result;
 }
 #undef vfs_ListFilesByExtension
-#undef d2_CreateWindowScrollbar
 
 #endif
 /* ADDRESS: GOLDDETL 0x005c1410 */
@@ -1374,7 +1372,6 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 /* Gold native hover test: window stride 0x3c4/id +0x26c, control stride 0x2ec/parent +0x30. */
 #define d2_Controls ((char*) d2_Controls)
 #endif
-#define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
 /* ADDRESS: GOLDDETL 0x005c1c60 */
 /* ADDRESS: GOLD 0x005d41d0 */
 /* ADDRESS: GOLDDE 0x005d4080 */
@@ -1474,12 +1471,6 @@ int d2_ShowLoadGameMenu(void)
 	return result;
 #endif
 }
-#if !defined(REBREW_GOLD)
-#undef d2_CreateWindowScrollbar
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_CreateWindowScrollbar
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_Controls
 #endif

@@ -131,7 +131,7 @@ int he_PostEntityMessage(int, int, char*, int, int, char*);
 extern char str_empty[];
 void d2_ShowModalMessageBox(int, int);
 int d2_CheckActionBlocker(ENTITY_RECORD*, int);
-int d2_OpenTargetPicker(Req*, char*, char*, void*);
+int d2_OpenTargetPicker(void*, void*, int, void*);
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
@@ -307,7 +307,7 @@ void d2_SelectPlauschTarget(void)
 		req.a = 1;
 		req.size = 0x400;
 		req.kind = 6;
-		d2_OpenTargetPicker(&req, txt_TextEntries[16938], str_empty, d2_ShowSchneidereiPlauschDialog);
+		d2_OpenTargetPicker(&req, txt_TextEntries[16938], (int) str_empty, d2_ShowSchneidereiPlauschDialog);
 	}
 	d3_EndCameraAndUiMode();
 }
@@ -530,7 +530,7 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 						request.enabled = 1;
 						request.size = 0x400;
 						request.kind = 6;
-						p = d2_OpenTargetPicker(&request, txt_TextEntries[16820 + (i != 0)], 0, 0);
+						p = (char*) d2_OpenTargetPicker(&request, txt_TextEntries[16820 + (i != 0)], 0, 0);
 						items[i].entity = p;
 						cache[i] = p ? ((ENTITY_SLOT*) p)->entity_id.s32 : -1;
 						refresh = 1;
@@ -583,7 +583,7 @@ void d2_RunBlutracheDialog(char* entity)
 	query[2] = *(int*) &gm_TargetPersonTypeMask;
 	query[4] = 6;
 	query[3] = ((int*) &gm_TargetPersonTypeMask)[1];
-	target = d2_OpenTargetPicker(query, (int) txt_TextEntries[16835], 0, 0);
+	target = (char*) d2_OpenTargetPicker(query, (void*) txt_TextEntries[16835], 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -816,7 +816,6 @@ void d2_ShowBlutracheDialog(char* participant)
 }
 
 #if defined(REBREW_GOLD)
-#define d2_OpenTargetPicker ((char* (*)(void*, int, int, int) ) d2_OpenTargetPicker)
 #define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
 /* ADDRESS: GOLD 0x005d96f0 */
@@ -855,7 +854,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	query.flags = 0x400;
 	query.type = 6;
 	query.filter = ((int*) &gm_TargetPersonTypeMask)[1];
-	target = d2_OpenTargetPicker(&query, (int) txt_TextEntries[16905], 0, 0);
+	target = (char*) d2_OpenTargetPicker(&query, (void*) txt_TextEntries[16905], 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -912,12 +911,10 @@ void d2_RunEhrerbietungDialog(char* entity)
 }
 #undef main_RunFrameLoop
 #undef d2_CheckActionBlocker
-#undef d2_OpenTargetPicker
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#define d2_OpenTargetPicker ((int (*)(char*, int, int, void*)) d2_OpenTargetPicker)
 #define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
 /* ADDRESS: GOLDTL 0x005e6360 */
 /* ADDRESS: GOLDDETL 0x005c7620 */
@@ -955,7 +952,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	query.flags = 0x400;
 	query.type = 6;
 	query.filter = ((int*) &gm_TargetPersonTypeMask)[1];
-	target = (char*) d2_OpenTargetPicker((char*) &query, (int) txt_TextEntries[16905], 0, 0);
+	target = (char*) d2_OpenTargetPicker((char*) &query, (void*) txt_TextEntries[16905], 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -1019,7 +1016,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 	d3_EndCameraAndUiMode();
 }
 #undef d2_CheckActionBlocker
-#undef d2_OpenTargetPicker
 
 #endif
 /* ADDRESS: GOLDDETL 0x005c7910 */
