@@ -167665,14 +167665,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:40+00:00"
 
 ["GOLD.0x00633470"]
-name = "g_633470"
+name = "d3_LastRenderedFaceCount"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:12:32+00:00"
 
 ["GOLD.0x00633474"]
-name = "g_633474"
+name = "d3_LastFrameFaceCount"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:12:35+00:00"
 
 ["GOLD.0x00633478"]
 name = "g_633478"
@@ -167680,14 +167684,18 @@ type = "int"
 size = 4
 
 ["GOLD.0x00633480"]
-name = "g_633480"
+name = "d3_LastFrameTextureBytes"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:12:37+00:00"
 
 ["GOLD.0x00633484"]
-name = "g_633484"
+name = "d3_LastFrameVertexCount"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:12:39+00:00"
 
 ["GOLD.0x00633488"]
 name = "g_633488"
@@ -179186,14 +179194,18 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:43+00:00"
 
 ["GOLDDE.0x00633470"]
-name = "g_633470"
+name = "d3_LastRenderedFaceCount"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:12:41+00:00"
 
 ["GOLDDE.0x00633474"]
-name = "g_633474"
+name = "d3_LastFrameFaceCount"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:12:43+00:00"
 
 ["GOLDDE.0x00633478"]
 name = "g_633478"
@@ -179201,14 +179213,18 @@ type = "int"
 size = 4
 
 ["GOLDDE.0x00633480"]
-name = "g_633480"
+name = "d3_LastFrameTextureBytes"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:12:45+00:00"
 
 ["GOLDDE.0x00633484"]
-name = "g_633484"
+name = "d3_LastFrameVertexCount"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T16:12:48+00:00"
 
 ["GOLDDE.0x00633488"]
 name = "g_633488"
