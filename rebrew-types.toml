@@ -548,30 +548,30 @@ saved_effects = 80
 other_effects = 112
 flags = 144
 [types."d3.universe-view".GOLDTL]
-file = "src/Develop/DieGildeAddOn/game/init_EnsureObjektSceneContext.c"
+file = "src/Develop/DieGildeAddOn/init/scene.c"
 symbol = "D3_UNIVERSE_VIEW"
 size = 988
 native_size = 988
 extent = "allocation"
-evidence = "Reviewed current D3_UNIVERSE_VIEW after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current D3_UNIVERSE_VIEW; size, native extent and modeled offsets unchanged. Rebound 2026-12-25 after unit consolidation moved D3_UNIVERSE_VIEW to src/Develop/DieGildeAddOn/init/scene.c."
 cflags = "/O2 /Gd"
-source_hash = "db7cd8997037b9754770f8259658b3ef6076b040e52a25d64c899a971cc33f5b"
-headers_hash = "fe115edf33a5154da2092e9c253be9320dd74f429eaf319134ae3bd6f404f160"
+source_hash = "c5aa244ca1743eb4a351efcccdfa52ed07ee6232a2f8c1d1d9f0fe8c13d67fd6"
+headers_hash = "6b648759532be5939acaa8c4a7a534bab4fa2e8661b9f35e3570c475ea0409c6"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.universe-view".GOLDTL.offsets]
 
 [types."d3.universe-view".GOLD]
-file = "src/Develop/DieGildeAddOn/game/init_EnsureObjektSceneContext.c"
+file = "src/Develop/DieGildeAddOn/init/scene.c"
 symbol = "D3_UNIVERSE_VIEW"
 size = 992
 native_size = 992
 extent = "allocation"
-evidence = "Reviewed current D3_UNIVERSE_VIEW after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; headers and files moved with the unit files Rebound 2026-12-25: only comments changed."
+evidence = "Reviewed current D3_UNIVERSE_VIEW; size, native extent and modeled offsets unchanged. Rebound 2026-12-25 after unit consolidation moved D3_UNIVERSE_VIEW to src/Develop/DieGildeAddOn/init/scene.c."
 cflags = "/O2 /Gd"
-source_hash = "db7cd8997037b9754770f8259658b3ef6076b040e52a25d64c899a971cc33f5b"
-headers_hash = "fe115edf33a5154da2092e9c253be9320dd74f429eaf319134ae3bd6f404f160"
+source_hash = "c5aa244ca1743eb4a351efcccdfa52ed07ee6232a2f8c1d1d9f0fe8c13d67fd6"
+headers_hash = "6b648759532be5939acaa8c4a7a534bab4fa2e8661b9f35e3570c475ea0409c6"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -1185,15 +1185,15 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types.entity_defect_word.GOLDDETL.offsets]
 [types."d3.flight_keyframe".GOLD]
-file = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 symbol = "D3_FLIGHT_KEYFRAME"
 size = 88
 native_size = 88
 extent = "stride"
-evidence = "Gold413a46/413a8a advance frame rotation pointer by0x58,413a59 addresses position4 and413a79 writes prior duration0. Gold413960 allocates/zeros64 frames1600B; unobserved tail20..57 is a byte view. Definition, native extent and offsets unchanged; rebound after merging GOLDTL/GOLDDETL twin into same TU under REBREW_GOLD guard. Rebound after d3_CreateFlightAnimation was rebuilt on 2026-12-25; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Rebound 2026-12-25: only comments changed."
+evidence = "Gold413a46/413a8a advance frame rotation pointer by 0x58, 413a59 addresses position 4 and 413a79 writes prior duration 0. Gold413960 allocates/zeros 64 frames 1600B; unobserved tail 20..57 is a byte view. Rebound 2026-12-25 after unit consolidation moved D3_FLIGHT_KEYFRAME to src/Develop/Units/d3_tools/d3_tools.c."
 cflags = "/O2 /Gd"
-source_hash = "027a26557c1809a55afbae2d4c2fbbbd120e23bc17c81bfb4698cb2d1f6be4de"
-headers_hash = "0d118bf40ec5ffb4fd3738a2856c13daf6313d57be54c56262eb81861f62e091"
+source_hash = "be216612869e527d5acc9d1c665a668a06ecac090672330f3981c804d0266f41"
+headers_hash = "d6566e507dfd28fe067b416266acfd8f9c7ed4bbd02ea2d495d3b31a831fcd77"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

@@ -1469,7 +1469,7 @@ seed_params = [
     "d2_GetShapeListEntry:0",
 ]
 skip_files = [
-    "src/Develop/Units/d2.v1/d2_BuildShapeBank.c",
+    "src/Develop/Units/d2.v1/shp_surface.c",
 ]
 
 [records.d2_shape_bank.field_records]
@@ -2335,7 +2335,7 @@ access_views = true
 seed_locals = ["d3_StepParticleEmitter:particle", "d3_UpdateDriftEmitter:particle"]
 
 [[records.d3_emitter_particle.name_sources]]
-header = "src/Develop/Units/d3/d3_particle_emitters.c"
+header = "src/Develop/Units/d3/d3_particle.c"
 struct = "EMITTER_PARTICLE"
 
 [records.d3_emitter_particle.field_names]
@@ -2391,7 +2391,7 @@ seed_locals = ["d3_SubmitShadowPatch:s", "d3_DrawObjectShadowPatches:e"]
 "0x94" = "vertex_count"
 
 [[records.d3_shadow_patch.name_sources]]
-header = "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c"
+header = "src/Develop/Units/d3/d3_shadow.c"
 struct = "D3_SHADOW_MAP_ITEM"
 
 [[records.d3_shadow_patch.consumer_params]]
