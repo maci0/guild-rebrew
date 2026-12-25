@@ -104,8 +104,8 @@ int d2_GetControlValue(int handle);
 
 /* Entity value accessors. cm_RequestTransferCurrencyNoKill also returns int. */
 void cm_BeginPacketFieldDelta(char* base, int entity_id);
-void cm_AppendPacketFieldDelta(int a, int b, int off, void* value);
-void cm_AppendPacketFieldValue(int a, int b, int off, void* value);
+int cm_AppendPacketFieldDelta(int a, int b, int off, void* value);
+int cm_AppendPacketFieldValue(int a, int b, int off, void* value);
 void cm_RequestChangeAttribute(void);
 void cm_RequestCopyEntityData(int a, int b, int value, int flag);
 int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char kind, int amount);
@@ -115,7 +115,17 @@ int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char kind, int amoun
 void io_FormatTextBuffer(char* out, int id, ...);
 
 /* inferred: seven stack arguments counted at row 0x00549c50 */
-void he_MessageBoxQuickjump(int handle, int arg, char* text, int a, int b, int c, int d);
+int he_MessageBoxQuickjump(
+	int id,
+	int arg,
+	char* text1,
+	unsigned char flags,
+	int value,
+	int x,
+	int y,
+	char* name,
+	char* text2
+);
 
 /* Dialog line with two text slots. */
 int he_PostEntityMessage(int id, int arg, char* text1, int flags, int value, char* text2);

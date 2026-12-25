@@ -1282,7 +1282,7 @@ void he_RunRohstoffsuchen(char* event)
 				row = (char*) ((int*) gm_SlotTableKindView) + i;
 				if ((*row == 6 || *row == 7) &&
 					(yield_contributor_count == 0 || (*(unsigned char*) (yield_contributor_count + 0x1b4) & 1) == 0)) {
-					((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+					he_MessageBoxQuickjump(
 						*(int*) ((char*) gm_EntityIdField + i),
 						-1,
 						text,
@@ -1308,7 +1308,7 @@ void he_RunRohstoffsuchen(char* event)
 				row = (char*) ((int*) gm_SlotTableKindView) + i;
 				if ((*row == 6 || *row == 7) &&
 					(yield_contributor_count == 0 || (*(unsigned char*) (yield_contributor_count + 0x1b4) & 1) == 0)) {
-					((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+					he_MessageBoxQuickjump(
 						*(int*) ((char*) gm_EntityIdField + i),
 						-1,
 						text,
@@ -1445,7 +1445,7 @@ void he_RunGrabpflege(char* action)
 		row = (int) (((HE_ACTION_RECORD*) action)->house) * 0x21c;
 		if ((gm_EntitySlotTable[row + 2] == 6 || gm_EntitySlotTable[row + 2] == 7) &&
 			(!fig || !(((ENTITY_SLOT*) fig)->f_1b4.u8 & 1))) {
-			((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+			he_MessageBoxQuickjump(
 				*(int*) (gm_EntitySlotTable + row + 4),
 				-1,
 				text,
@@ -1621,7 +1621,7 @@ void he_RunUpgraden(char* e)
 			}
 			if (s != 0) {
 				io_FormatTextBuffer(buf, 0x1bc8, ((ENTITY_SLOT*) who)->entity_index.u16, q);
-				((void (*)(int, int, char*, int, int, int, int, char*, char*)) he_MessageBoxQuickjump)(
+				he_MessageBoxQuickjump(
 					((struct house_he_RunUpgraden*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].handle,
 					((HE_ACTION_RECORD*) e)->f_10,
 					buf,
@@ -2361,7 +2361,7 @@ void he_RunFriedhofStealAction(char* action_record)
 					);
 					break;
 				}
-				((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				he_MessageBoxQuickjump(
 					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action_record)->house].entity_id,
 					-1,
 					message,

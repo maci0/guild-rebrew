@@ -15548,8 +15548,7 @@ void d2_AcceptLoanOffer(char* building, char* offer)
 	}
 	if (slot->entity_state.c != 5) {
 		io_FormatTextBuffer(txt, 0x18d8, *g, building, ((HE_ACTION_RECORD*) offer)->f_b4.s32);
-		((void (*)(int, int, char*, int, int, int, int, int, int))
-			 he_MessageBoxQuickjump)(slot->entity_id.s32, -1, txt, 0, 0x5ec, *(int*) (building + 1), -1, 0, 0);
+		he_MessageBoxQuickjump(slot->entity_id.s32, -1, txt, 0, 0x5ec, *(int*) (building + 1), -1, 0, 0);
 	}
 	he_FreeAction(offer);
 }
@@ -20366,8 +20365,7 @@ void d2_RunChurchSermonDialog(char* building)
 					v12 = 1;
 					gm_ModifyHealth(SERMON_PLAYER_ID, -1);
 					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
-					((int (*)(unsigned char, unsigned char, unsigned short, char*))
-						 cm_AppendPacketFieldDelta)(1, 1, 0x22, &v12);
+					cm_AppendPacketFieldDelta(1, 1, 0x22, &v12);
 					rc = ((int (*)(void)) cm_RequestChangeAttribute)();
 					flag = 1;
 					state = 1;
@@ -20392,16 +20390,13 @@ void d2_RunChurchSermonDialog(char* building)
 					v15 = ((int (*)(unsigned short)) gm_RandomMod)(8);
 					v16 = ((int (*)(unsigned short)) gm_RandomMod)(8);
 					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
-					((int (*)(unsigned char, unsigned char, unsigned short, char*))
-						 cm_AppendPacketFieldDelta)(4, 1, 0x1e, info + 4);
+					cm_AppendPacketFieldDelta(4, 1, 0x1e, info + 4);
 					cm_RequestChangeAttribute();
 					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
-					((int (*)(unsigned char, unsigned char, unsigned short, char*))
-						 cm_AppendPacketFieldDelta)(1, 1, 0x1c, &v15);
+					cm_AppendPacketFieldDelta(1, 1, 0x1c, &v15);
 					cm_RequestChangeAttribute();
 					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
-					((int (*)(unsigned char, unsigned char, unsigned short, char*))
-						 cm_AppendPacketFieldDelta)(1, 1, 0x1d, &v16);
+					cm_AppendPacketFieldDelta(1, 1, 0x1d, &v16);
 					rc = ((int (*)(void)) cm_RequestChangeAttribute)();
 					state = 2;
 					flag = 1;
@@ -20419,16 +20414,13 @@ void d2_RunChurchSermonDialog(char* building)
 				c2 = -1;
 				id = -1;
 				cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
-				((int (*)(unsigned char, unsigned char, unsigned short, char*))
-					 cm_AppendPacketFieldDelta)(4, 1, 0x1e, (char*) &id);
+				cm_AppendPacketFieldDelta(4, 1, 0x1e, (char*) &id);
 				cm_RequestChangeAttribute();
 				cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
-				((int (*)(unsigned char, unsigned char, unsigned short, char*))
-					 cm_AppendPacketFieldDelta)(1, 1, 0x1c, &c1);
+				cm_AppendPacketFieldDelta(1, 1, 0x1c, &c1);
 				cm_RequestChangeAttribute();
 				cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
-				((int (*)(unsigned char, unsigned char, unsigned short, char*))
-					 cm_AppendPacketFieldDelta)(1, 1, 0x1d, &c2);
+				cm_AppendPacketFieldDelta(1, 1, 0x1d, &c2);
 				rc = ((int (*)(void)) cm_RequestChangeAttribute)();
 				flag = 1;
 				state = 1;

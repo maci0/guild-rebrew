@@ -1244,7 +1244,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 		}
 		if (p[2] == 0x14) {
 			io_FormatTextBuffer(buf, 0x414a, *(unsigned short*) p, home);
-			((int (*)(int, int, char*, int, int, int, int, int, void*)) he_MessageBoxQuickjump)(
+			he_MessageBoxQuickjump(
 				*(int*) (owner + 4),
 				*(int*) (home + 1),
 				buf,
@@ -1258,7 +1258,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 		}
 		else {
 			io_FormatTextBuffer(buf, 0x1bb0, *(unsigned short*) p, home);
-			((int (*)(int, int, char*, int, int, int, int, int, void*)) he_MessageBoxQuickjump)(
+			he_MessageBoxQuickjump(
 				*(int*) (owner + 4),
 				*(int*) (home + 1),
 				buf,
@@ -1293,7 +1293,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 					return;
 				}
 				io_FormatTextBuffer(buf, 0x1baf, *(unsigned short*) p, home);
-				((int (*)(int, int, char*, int, int, int, int, int, void*)) he_MessageBoxQuickjump)(
+				he_MessageBoxQuickjump(
 					*(int*) (owner + 4),
 					*(int*) (home + 1),
 					buf,
@@ -1313,7 +1313,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 	}
 	if (p[2] == 0x14) {
 		io_FormatTextBuffer(buf, 0x4149, *(unsigned short*) p, home);
-		((int (*)(int, int, char*, int, int, int, int, int, void*)) he_MessageBoxQuickjump)(
+		he_MessageBoxQuickjump(
 			*(int*) (owner + 4),
 			*(int*) (home + 1),
 			buf,
@@ -1327,7 +1327,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 	}
 	else {
 		io_FormatTextBuffer(buf, 0x1bae, *(unsigned short*) p, home);
-		((int (*)(int, int, char*, int, int, int, int, int, void*)) he_MessageBoxQuickjump)(
+		he_MessageBoxQuickjump(
 			*(int*) (owner + 4),
 			*(int*) (home + 1),
 			buf,
@@ -1354,8 +1354,7 @@ void he_ResolveAccidentOutcome(char* a1, char* entity, char* a3, char* a4, int a
 	if (value <= 0.0f) {
 		if (a3[2] == 6 || a3[2] == 7) {
 			io_FormatTextBuffer(buf, 0x1632, *(unsigned short*) entity, a4);
-			((void (*)(int, int, char*, int, int, int, int, int, int))
-				 he_MessageBoxQuickjump)(*(int*) (a3 + 4), *(int*) (a4 + 1), buf, 0, 0x5ed, *(int*) (a4 + 1), -1, 0, 0);
+			he_MessageBoxQuickjump(*(int*) (a3 + 4), *(int*) (a4 + 1), buf, 0, 0x5ed, *(int*) (a4 + 1), -1, 0, 0);
 		}
 		memset(&m, 0, sizeof(m));
 		m.type = 0x71;
@@ -1386,24 +1385,13 @@ void he_ResolveAccidentOutcome(char* a1, char* entity, char* a3, char* a4, int a
 			}
 			if (a3[2] == 6 || a3[2] == 7) {
 				io_FormatTextBuffer(buf, 0x1631, *(unsigned short*) entity, a4, a5 + 0x1626);
-				((void (*)(int, int, char*, int, int, int, int, int, int)) he_MessageBoxQuickjump)(
-					*(int*) (a3 + 4),
-					*(int*) (a4 + 1),
-					buf,
-					0,
-					0x5ed,
-					*(int*) (a4 + 1),
-					-1,
-					0,
-					0
-				);
+				he_MessageBoxQuickjump(*(int*) (a3 + 4), *(int*) (a4 + 1), buf, 0, 0x5ed, *(int*) (a4 + 1), -1, 0, 0);
 			}
 			return;
 		}
 		if (a3[2] == 6 || a3[2] == 7) {
 			io_FormatTextBuffer(buf, 0x1630, *(unsigned short*) entity, a4, a5 + 0x1626);
-			((void (*)(int, int, char*, int, int, int, int, int, int))
-				 he_MessageBoxQuickjump)(*(int*) (a3 + 4), *(int*) (a4 + 1), buf, 0, 0x5ed, *(int*) (a4 + 1), -1, 0, 0);
+			he_MessageBoxQuickjump(*(int*) (a3 + 4), *(int*) (a4 + 1), buf, 0, 0x5ed, *(int*) (a4 + 1), -1, 0, 0);
 		}
 	}
 }
@@ -4060,7 +4048,7 @@ void he_UpdateRobberyAction(char* action)
 		if (hits != 0) {
 			dmg = gm_ConvertUnitsToAmount(damage, gm_ActiveTownIndex);
 			io_FormatTextBuffer(buf, 0x1a6a, dmg);
-			((void (*)(int, int, char*, int, int, int, int, int, int)) he_MessageBoxQuickjump)(
+			he_MessageBoxQuickjump(
 				*(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) action)->house * 0x21c),
 				-1,
 				buf,
@@ -4486,7 +4474,7 @@ void he_RunRazzia(char* e)
 				if (((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 6 ||
 					((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 7) {
 					io_FormatTextBuffer(text, 0x1c54, own, m);
-					((void (*)(int, int, char*, int, int, int, int, char*, char*)) he_MessageBoxQuickjump)(
+					he_MessageBoxQuickjump(
 						((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_id,
 						-1,
 						text,
@@ -4529,7 +4517,7 @@ void he_RunRazzia(char* e)
 			if (((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 6 ||
 				((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 7) {
 				io_FormatTextBuffer(text, 0x1c56, own);
-				((void (*)(int, int, char*, int, int, int, int, char*, char*)) he_MessageBoxQuickjump)(
+				he_MessageBoxQuickjump(
 					((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_id,
 					-1,
 					text,
@@ -5221,7 +5209,7 @@ void he_RunHireJourneymanAction(char* action)
 				role_str,
 				target_id
 			);
-			((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+			he_MessageBoxQuickjump(
 				((HE_ACTION_RECORD*) action)->f_ac.s32,
 				((HE_ACTION_RECORD*) action)->f_ac.s32,
 				buf,
@@ -5753,7 +5741,7 @@ void cm_RequestSellObjekt(char* e)
 				if (((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state == 6 &&
 					amt != 0) {
 					io_FormatTextBuffer(msg, 0x10b7, sel, amt);
-					((void (*)(int, int, char*, int, int, int, int, int, int)) he_MessageBoxQuickjump)(
+					he_MessageBoxQuickjump(
 						((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
 						((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
 						msg,
@@ -5819,7 +5807,7 @@ void he_RunBuildingDamageEvent(char* u)
 			}
 			if (((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_state == 6) {
 				io_FormatTextBuffer(text, 0x10b8, e);
-				((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				he_MessageBoxQuickjump(
 					((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id,
 					((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id,
 					text,
@@ -7565,8 +7553,7 @@ void he_RunBetriebsPruefung(char* event)
 			he_PostEntityMessage(a, a, buf, 0, 0x5f0, "_NACHRICHTEN_HS_88");
 			io_FormatTextBuffer(buf, 0x1a78, ((HE_ACTION_RECORD*) event)->house, e);
 			b = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[e->slot_index.u16].entity_id);
-			((void (*)(int, int, char*, int, int, int, int, int, char*))
-				 he_MessageBoxQuickjump)(b, b, buf, 0, 0x5f0, e->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_86");
+			he_MessageBoxQuickjump(b, b, buf, 0, 0x5f0, e->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_86");
 			((HE_ACTION_RECORD*) event)->action_state = 2;
 			return;
 		}
@@ -7587,8 +7574,7 @@ void he_RunBetriebsPruefung(char* event)
 		if (type == 6 || type == 7) {
 			io_FormatTextBuffer(buf, 0x1a77, ((HE_ACTION_RECORD*) event)->house, e, x);
 			b = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[e->slot_index.u16].entity_id);
-			((void (*)(int, int, char*, int, int, int, int, int, char*))
-				 he_MessageBoxQuickjump)(b, b, buf, 0, 0x5f0, e->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_86");
+			he_MessageBoxQuickjump(b, b, buf, 0, 0x5f0, e->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_86");
 		}
 		((HE_ACTION_RECORD*) event)->action_state = 2;
 		return;
@@ -9766,7 +9752,7 @@ void he_RunDunkleEcke(char* dlg)
 			}
 			if (((HE_ACTION_RECORD*) dlg_local)->f_c0 != 0) {
 				io_FormatTextBuffer(text, 0x18a9);
-				((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				he_MessageBoxQuickjump(
 					*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
 					-1,
 					text,
@@ -9780,7 +9766,7 @@ void he_RunDunkleEcke(char* dlg)
 			}
 			else {
 				io_FormatTextBuffer(text, 0x18aa);
-				((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				he_MessageBoxQuickjump(
 					*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
 					-1,
 					text,
@@ -9866,7 +9852,7 @@ void he_RunDunkleEcke(char* dlg)
 			}
 			if (((HE_ACTION_RECORD*) dlg_local)->f_c0 != 0) {
 				io_FormatTextBuffer(text, 0x18a9);
-				((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				he_MessageBoxQuickjump(
 					*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
 					-1,
 					text,
@@ -9881,7 +9867,7 @@ void he_RunDunkleEcke(char* dlg)
 			}
 			else {
 				io_FormatTextBuffer(text, 0x18aa);
-				((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				he_MessageBoxQuickjump(
 					*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
 					-1,
 					text,
