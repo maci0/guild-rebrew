@@ -292862,14 +292862,12 @@ measured_at = "2026-12-24T20:27:38+00:00"
 
 ["GOLD.0x0055ce60"]
 size = 45
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T08:58:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_SetActionDeadlineToCurrentTime.c"
-name = "he_SetActionDeadlineToCurrentTime"
-symbol = "_he_SetActionDeadlineToCurrentTime"
+updated_at = "2026-12-24T23:40:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungNotice.c"
+name = "he_InitMeisterpruefungNotice"
+symbol = "_he_InitMeisterpruefungNotice"
 kind = "FUNCTION"
-similarity = 100.0
 
 ["GOLD.0x0055ce60".verification]
 source_hash = "7e4e68b18d0592c7a8cb4326f001cdc3d08db61748dbbb11ffc96d3a026b8cb1"
@@ -292950,6 +292948,7 @@ measured_at = "2026-10-22T08:35:59+00:00"
 
 ["GOLD.0x0055ce60".binding_history.replacement]
 
+
 [["GOLD.0x0055ce60".binding_history]]
 action = "rebind"
 reason = "Rebinds a row retired at an earlier date (0x55ce60 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row); this source now matches it byte-for-byte. Replayed from the swarm/wave-0 branch (ba6d7a964) onto upstream main: Gold-only source from wave-0 src/Develop/Unassigned/GOLD.fcn_0055ce60.c, identifiers renamed to upstream's names; re-measured on this tree with rebrew 6.95.0 before binding."
@@ -292982,6 +292981,49 @@ name = "fcn_0055ce60"
 symbol = "_fcn_0055ce60"
 kind = "FUNCTION"
 
+
+[["GOLD.0x0055ce60".binding_history]]
+action = "rebind"
+reason = "the linker folded equal functions; the place in the image between its native neighbours is that of this function"
+changed_at = "2026-12-24T23:40:34.322273+00:00"
+counterpart_va = 0
+
+["GOLD.0x0055ce60".binding_history.previous]
+size = 45
+status = "RELOC"
+file = "src/Develop/DieGildeAddOn/game/he_SetActionDeadlineToCurrentTime.c"
+name = "he_SetActionDeadlineToCurrentTime"
+symbol = "_he_SetActionDeadlineToCurrentTime"
+kind = "FUNCTION"
+similarity = 100.0
+
+["GOLD.0x0055ce60".binding_history.previous.verification]
+source_hash = "7e4e68b18d0592c7a8cb4326f001cdc3d08db61748dbbb11ffc96d3a026b8cb1"
+reference_hash = "9220000d54d84988b8649c3045ab3a8581219190cbcadea79d77b899c7139cf5"
+reference_size = "45"
+headers_hash = "d6eec51c2008359f67f2a697dd939fc519f5ec534f79d49de37989aa5a7c0a8a"
+compiler_hash = "a7b2c56886dee939003d5a36f4e5b07b1371ef60eebdf05b268edbe017dab2b4"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x55ce60"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "dd2b0978e6b4ec6ceb998528340d96251a984d9c4a532dd3d7d93fa2d989b951"
+aligned_pairs = 11
+target_instructions = 11
+candidate_instructions = 11
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-24T22:14:54+00:00"
+
+["GOLD.0x0055ce60".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungNotice.c"
+name = "he_InitMeisterpruefungNotice"
+symbol = "_he_InitMeisterpruefungNotice"
+kind = "FUNCTION"
 ["GOLD.0x0055ce90"]
 size = 492
 status = "RELOC"
@@ -502800,14 +502842,12 @@ updated_by = "verify"
 
 ["GOLDDE.0x0055e3a0"]
 size = 35
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_ResetActionEndTime.c"
-name = "he_ResetActionEndTime"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:40:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_StartWorkerStealAction.c"
+name = "he_StartWorkerStealAction"
+symbol = "_he_StartWorkerStealAction"
 kind = "FUNCTION"
-symbol = "_he_ResetActionEndTime"
-similarity = 100.0
 
 ["GOLDDE.0x0055e3a0".verification]
 source_hash = "6447f20613d47eba486819f0e26949fb6c56776d62b85ff66cf9625b9eb9c91d"
@@ -502831,6 +502871,48 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-24T20:29:35+00:00"
 
+[["GOLDDE.0x0055e3a0".binding_history]]
+action = "rebind"
+reason = "the linker folded equal functions; the place in the image between its native neighbours is that of this function"
+changed_at = "2026-12-24T23:40:04.078566+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x0055e3a0".binding_history.previous]
+size = 35
+status = "EXACT"
+file = "src/Develop/DieGildeAddOn/game/he_ResetActionEndTime.c"
+name = "he_ResetActionEndTime"
+kind = "FUNCTION"
+symbol = "_he_ResetActionEndTime"
+similarity = 100.0
+
+["GOLDDE.0x0055e3a0".binding_history.previous.verification]
+source_hash = "6447f20613d47eba486819f0e26949fb6c56776d62b85ff66cf9625b9eb9c91d"
+reference_hash = "c5b4884caa2dc3eb0784c765335f202662a1b9c9955e8601420340df8a3379d1"
+reference_size = "35"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "a7b2c56886dee939003d5a36f4e5b07b1371ef60eebdf05b268edbe017dab2b4"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x55e3a0"
+context_hash = ""
+defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
+input_hash = "c3da7301ee1418d34a8a2f77d2fd3ce6974eff891df73ee5c4aefe4d236fd1c5"
+aligned_pairs = 12
+target_instructions = 12
+candidate_instructions = 12
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-12-24T20:29:35+00:00"
+
+["GOLDDE.0x0055e3a0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_StartWorkerStealAction.c"
+name = "he_StartWorkerStealAction"
+symbol = "_he_StartWorkerStealAction"
+kind = "FUNCTION"
 ["GOLDDE.0x0055e3d0"]
 size = 486
 status = "RELOC"
@@ -503358,14 +503440,12 @@ updated_by = "test"
 
 ["GOLDDE.0x00561470"]
 size = 79
-status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_StartCaptiveReleaseOffer.c"
-name = "he_StartCaptiveReleaseOffer"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:39:53+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_StartLoesegeld.c"
+name = "he_StartLoesegeld"
+symbol = "_he_StartLoesegeld"
 kind = "FUNCTION"
-symbol = "_he_StartCaptiveReleaseOffer"
-similarity = 100.0
 
 ["GOLDDE.0x00561470".verification]
 source_hash = "26fe4dcf1b0931b8f4252fc9cd07ddee700848ff47a62d53e64a761a6ab0529e"
@@ -503389,6 +503469,48 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T20:29:35+00:00"
 
+[["GOLDDE.0x00561470".binding_history]]
+action = "rebind"
+reason = "the linker folded equal functions; the place in the image between its native neighbours is that of this function"
+changed_at = "2026-12-24T23:39:53.987838+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00561470".binding_history.previous]
+size = 79
+status = "RELOC"
+file = "src/Develop/DieGildeAddOn/game/he_StartCaptiveReleaseOffer.c"
+name = "he_StartCaptiveReleaseOffer"
+kind = "FUNCTION"
+symbol = "_he_StartCaptiveReleaseOffer"
+similarity = 100.0
+
+["GOLDDE.0x00561470".binding_history.previous.verification]
+source_hash = "26fe4dcf1b0931b8f4252fc9cd07ddee700848ff47a62d53e64a761a6ab0529e"
+reference_hash = "b59c075a57d7cdb3c3f88f33f4e1904aea12d92645a8a647f989f282cd287d9d"
+reference_size = "79"
+headers_hash = "e4a670cb10f22f683e89624f922630c86ba39fbb4e9285c159de9b1007f4e1a1"
+compiler_hash = "a7b2c56886dee939003d5a36f4e5b07b1371ef60eebdf05b268edbe017dab2b4"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x561470"
+context_hash = ""
+defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
+input_hash = "e9eb5510ddf185bb130b383d0c2b8ba22c9006f93050c9c24b5610febda5c785"
+aligned_pairs = 25
+target_instructions = 25
+candidate_instructions = 25
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-24T20:29:35+00:00"
+
+["GOLDDE.0x00561470".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_StartLoesegeld.c"
+name = "he_StartLoesegeld"
+symbol = "_he_StartLoesegeld"
+kind = "FUNCTION"
 ["GOLDDE.0x005614c0"]
 size = 1248
 status = "RELOC"
@@ -503625,14 +503747,12 @@ updated_by = "test"
 
 ["GOLDDE.0x00563980"]
 size = 62
-status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_InitGebSpionage.c"
-name = "he_InitGebSpionage"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:39:20+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_InitAngriff.c"
+name = "he_InitAngriff"
+symbol = "_he_InitAngriff"
 kind = "FUNCTION"
-symbol = "_he_InitGebSpionage"
-similarity = 100.0
 
 ["GOLDDE.0x00563980".verification]
 source_hash = "e2d9aec265c7e606837d35fa96a713637df5c4f0c8e21cc0a7df439aeecf70b8"
@@ -503656,6 +503776,48 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T20:29:35+00:00"
 
+[["GOLDDE.0x00563980".binding_history]]
+action = "rebind"
+reason = "the linker folded equal functions; the place in the image between its native neighbours is that of this function"
+changed_at = "2026-12-24T23:39:20.028878+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00563980".binding_history.previous]
+size = 62
+status = "RELOC"
+file = "src/Develop/DieGildeAddOn/game/he_InitGebSpionage.c"
+name = "he_InitGebSpionage"
+kind = "FUNCTION"
+symbol = "_he_InitGebSpionage"
+similarity = 100.0
+
+["GOLDDE.0x00563980".binding_history.previous.verification]
+source_hash = "e2d9aec265c7e606837d35fa96a713637df5c4f0c8e21cc0a7df439aeecf70b8"
+reference_hash = "1079ba88fb994e59aa4906fa71f2382123c710c4eb1bc5d6300b7cb70e6a1b2e"
+reference_size = "62"
+headers_hash = "e4a670cb10f22f683e89624f922630c86ba39fbb4e9285c159de9b1007f4e1a1"
+compiler_hash = "a7b2c56886dee939003d5a36f4e5b07b1371ef60eebdf05b268edbe017dab2b4"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x563980"
+context_hash = ""
+defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
+input_hash = "2b08dd713168454abfd2d4e9ff1de94c83a7ea4b3020f19fa8a8d2b5e1af76a0"
+aligned_pairs = 18
+target_instructions = 18
+candidate_instructions = 18
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-24T20:29:35+00:00"
+
+["GOLDDE.0x00563980".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_InitAngriff.c"
+name = "he_InitAngriff"
+symbol = "_he_InitAngriff"
+kind = "FUNCTION"
 ["GOLDDE.0x005639c0"]
 size = 2324
 status = "RELOC"
@@ -664171,14 +664333,12 @@ measured_at = "2026-12-24T22:16:42+00:00"
 
 ["GOLDDETL.0x00542950"]
 size = 54
-status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_InitAction0x07Kugel.c"
-name = "he_InitAction0x07Kugel"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:40:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_StartHireWorkerJob.c"
+name = "he_StartHireWorkerJob"
+symbol = "_he_StartHireWorkerJob"
 kind = "FUNCTION"
-symbol = "_he_InitAction0x07Kugel"
-similarity = 100.0
 
 ["GOLDDETL.0x00542950".verification]
 source_hash = "f54c6918475731eefdf661a136bac96f7f5d38c51a707b8bc14e325b590dd103"
@@ -664202,6 +664362,48 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T20:29:56+00:00"
 
+[["GOLDDETL.0x00542950".binding_history]]
+action = "rebind"
+reason = "the linker folded equal functions; the place in the image between its native neighbours is that of this function"
+changed_at = "2026-12-24T23:40:17.989782+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00542950".binding_history.previous]
+size = 54
+status = "RELOC"
+file = "src/Develop/DieGildeAddOn/game/he_InitAction0x07Kugel.c"
+name = "he_InitAction0x07Kugel"
+kind = "FUNCTION"
+symbol = "_he_InitAction0x07Kugel"
+similarity = 100.0
+
+["GOLDDETL.0x00542950".binding_history.previous.verification]
+source_hash = "f54c6918475731eefdf661a136bac96f7f5d38c51a707b8bc14e325b590dd103"
+reference_hash = "203d4b725d414d061c006a3c49644d0fa80ceb0ac9f6e0c80630d59417cf2f81"
+reference_size = "54"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "9925cd31485b54abd5d562e6c473a452dc0432ccfc67057d9ff6816ebfc9c88f"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDETL"
+va = "0x542950"
+context_hash = ""
+defines = "REBREW_GOLDDETL"
+input_hash = "f5e34fee3c880cccac79c5ed34b8f023ad7a2a9587c73d4e7acebbe321a77783"
+aligned_pairs = 21
+target_instructions = 21
+candidate_instructions = 21
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-24T20:29:56+00:00"
+
+["GOLDDETL.0x00542950".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_StartHireWorkerJob.c"
+name = "he_StartHireWorkerJob"
+symbol = "_he_StartHireWorkerJob"
+kind = "FUNCTION"
 ["GOLDDETL.0x00542990"]
 size = 1272
 status = "RELOC"
