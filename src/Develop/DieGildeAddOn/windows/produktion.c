@@ -2203,7 +2203,7 @@ int he_fn_Handlung(void);
 int cm_SendCopyEntityData(void*);
 int cm_GetCommandResult(int);
 void gm_CollectTradeItemsByKind(char*);
-int gm_GetMsgField(int, int);
+int gm_GetMsgField(void*, void*);
 void d2_SetLabelText(int, char*);
 int d2_SyncWareProduktionSlotGrid(char* building, char* a1);
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -2999,16 +2999,17 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 							else {
 								PANEL_ROW(p).producible =
 									(PANEL_ROW(p).producible <
-									 gm_GetMsgField(entry, got) / PANEL_PROTO(p).ingredient_amounts[k])
+									 gm_GetMsgField((void*) entry, (void*) got) / PANEL_PROTO(p).ingredient_amounts[k])
 										? PANEL_ROW(p).producible
-										: gm_GetMsgField(entry, got) / PANEL_PROTO(p).ingredient_amounts[k];
+										: gm_GetMsgField((void*) entry, (void*) got) /
+											  PANEL_PROTO(p).ingredient_amounts[k];
 							}
 						}
 					}
 					PANEL_ROW(p).producible = PANEL_PROTO(p).value_036 * PANEL_ROW(p).producible;
 					got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, PANEL_ROW(p).product_id);
 					if (got) {
-						PANEL_ROW(p).stock = gm_GetMsgField(entry, got);
+						PANEL_ROW(p).stock = gm_GetMsgField((void*) entry, (void*) got);
 					}
 					else {
 						PANEL_ROW(p).stock = 0;
@@ -3752,9 +3753,6 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 #endif
 
 #if defined(REBREW_GOLD)
-#define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
-#define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
-#define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
 /* ADDRESS: GOLD 0x0058d800 */
 /* ADDRESS: GOLDDE 0x0058d720 */
 int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
@@ -3775,7 +3773,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 		d2_WareOutputLanes[i].x4 = tbl2[*(unsigned char*) (a1 + 0x1d)][i];
 	}
 
-	ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 5);
+	ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 5);
 	while (ent != 0) {
 		if ((cat == 2 && ((OBJECT_PROTOTYPE*) lpObjektePROT)[ent->type.u16].kind == 0x17) ||
 			(cat != 2 && (((OBJECT_PROTOTYPE*) lpObjektePROT)[ent->type.u16].kind == 0x17 ||
@@ -3868,7 +3866,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			if (d2_StockUiSlots[i].x20 == -1 || d2_StockUiSlots[i].x20 != d2_CurrentElementId) {
 				continue;
 			}
-			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_StockUiSlots[i].x0);
+			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_StockUiSlots[i].x0);
 			if (ent == 0) {
 				break;
 			}
@@ -3878,7 +3876,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			else {
 				cat = ent->f_1c.u32 + 1;
 			}
-			cm_BeginPacketFieldDelta((int) ent, ent->entity_id.s32);
+			cm_BeginPacketFieldDelta((char*) ent, ent->entity_id.s32);
 			cm_AppendCommandSyncField(4, 1, (((char*) ent) - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
 			ent->f_1c.s32 = cat;
@@ -3887,7 +3885,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			if (d2_TradeCartUiSlots[i].x20 == -1 || d2_TradeCartUiSlots[i].x20 != d2_CurrentElementId) {
 				continue;
 			}
-			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_TradeCartUiSlots[i].x0);
+			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_TradeCartUiSlots[i].x0);
 			if (ent == 0) {
 				break;
 			}
@@ -3897,7 +3895,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			else {
 				cat = ent->f_1c.u32 + 1;
 			}
-			cm_BeginPacketFieldDelta((int) ent, ent->entity_id.s32);
+			cm_BeginPacketFieldDelta((char*) ent, ent->entity_id.s32);
 			cm_AppendCommandSyncField(4, 1, (((char*) ent) - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
 			ent->f_1c.s32 = cat;
@@ -3905,16 +3903,10 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 	}
 	return found;
 }
-#undef cm_BeginPacketFieldDelta
-#undef gm_GetMsgField
-#undef gm_QueryEntities
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
-#define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
-#define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
 /* ADDRESS: GOLDTL 0x00595e20 */
 /* ADDRESS: GOLDDETL 0x0057b8e0 */
 int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
@@ -3935,7 +3927,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 		d2_WareOutputLanes[i].x4 = tbl2[*(unsigned char*) (a1 + 0x1d)][i];
 	}
 
-	ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 5);
+	ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 5);
 	while (ent != 0) {
 		if ((cat == 2 && ((OBJECT_PROTOTYPE*) lpObjektePROT)[ent->type.u16].kind == 0x17) ||
 			(cat != 2 && (((OBJECT_PROTOTYPE*) lpObjektePROT)[ent->type.u16].kind == 0x17 ||
@@ -4028,7 +4020,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			if (d2_StockUiSlots[i].x20 == -1 || d2_StockUiSlots[i].x20 != d2_CurrentElementId) {
 				continue;
 			}
-			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_StockUiSlots[i].x0);
+			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_StockUiSlots[i].x0);
 			if (ent == 0) {
 				break;
 			}
@@ -4038,7 +4030,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			else {
 				cat = ent->f_1c.u32 + 1;
 			}
-			cm_BeginPacketFieldDelta((int) ent, ent->entity_id.s32);
+			cm_BeginPacketFieldDelta((char*) ent, ent->entity_id.s32);
 			cm_AppendCommandSyncField(4, 1, (((char*) ent) - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
 			ent->f_1c.s32 = cat;
@@ -4047,7 +4039,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			if (d2_TradeCartUiSlots[i].x20 == -1 || d2_TradeCartUiSlots[i].x20 != d2_CurrentElementId) {
 				continue;
 			}
-			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_TradeCartUiSlots[i].x0);
+			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_TradeCartUiSlots[i].x0);
 			if (ent == 0) {
 				break;
 			}
@@ -4057,7 +4049,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			else {
 				cat = ent->f_1c.u32 + 1;
 			}
-			cm_BeginPacketFieldDelta((int) ent, ent->entity_id.s32);
+			cm_BeginPacketFieldDelta((char*) ent, ent->entity_id.s32);
 			cm_AppendCommandSyncField(4, 1, (((char*) ent) - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
 			ent->f_1c.s32 = cat;
@@ -4065,9 +4057,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 	}
 	return found;
 }
-#undef cm_BeginPacketFieldDelta
-#undef gm_GetMsgField
-#undef gm_QueryEntities
 
 #endif
 #if !defined(REBREW_GOLD)
@@ -4875,9 +4864,6 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 #endif
 
 #if defined(REBREW_GOLD)
-#define gm_QueryEntities ((unsigned short* (*)(int, int, ...)) gm_QueryEntities)
-#define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
-#define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
 #define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
 #define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
@@ -4900,7 +4886,7 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 		g_778d4c[i].kind = layoutValues[i + layoutIndex * 4];
 	}
 
-	slot_object = gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 5);
+	slot_object = (unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 5);
 	if (slot_object != 0) {
 		do {
 			existingSlot = 0;
@@ -4938,7 +4924,8 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	}
 
 	for (j = 0; j < 16; j++) {
-		slot_object = gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
+		slot_object =
+			(unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
 		if (slot_object != 0) {
 			if (*(short*) storage_panel == 0x1db || *(short*) storage_panel == 0x1dc) {
 				storage_record = gm_FindSlotById(*(int*) (market_context + 0x65), *slot_object);
@@ -4964,7 +4951,8 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	if ((d2_SelectedEntityUiFlags & 0x200) && io_LeftButtonPressed && !CountDisplayCounters()) {
 		for (j = 0; j < 16; j++) {
 			if (d2_StockUiSlots[j].fillElementId != -1 && d2_StockUiSlots[j].fillElementId == d2_CurrentElementId) {
-				slot_object = gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
+				slot_object = (unsigned short*)
+					gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
 				if (slot_object == 0) {
 					break;
 				}
@@ -4974,7 +4962,7 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 				else {
 					next_slot_fill_level = *(unsigned int*) (slot_object + 0xe) + 1;
 				}
-				cm_BeginPacketFieldDelta(slot_object, *(int*) (slot_object + 1));
+				cm_BeginPacketFieldDelta((char*) slot_object, *(int*) (slot_object + 1));
 				cm_AppendCommandSyncField(4, 1, (char*) slot_object - cm_PacketDeltaBase + 0x1c, &next_slot_fill_level);
 				cm_SendSetAttribute();
 				*(unsigned int*) (slot_object + 0xe) = next_slot_fill_level;
@@ -4998,16 +4986,10 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #undef d2_StockUiSlots
 #undef g_778d4c
 #undef cm_AppendCommandSyncField
-#undef cm_BeginPacketFieldDelta
-#undef gm_GetMsgField
-#undef gm_QueryEntities
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((unsigned short* (*)(int, int, ...)) gm_QueryEntities)
-#define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
-#define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
 #define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
 #define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
@@ -5030,7 +5012,7 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 		g_778d4c[i].kind = layoutValues[i + layoutIndex * 4];
 	}
 
-	slot_object = gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 5);
+	slot_object = (unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 5);
 	if (slot_object != 0) {
 		do {
 			existingSlot = 0;
@@ -5068,7 +5050,8 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	}
 
 	for (j = 0; j < 16; j++) {
-		slot_object = gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
+		slot_object =
+			(unsigned short*) gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
 		if (slot_object != 0) {
 			if (*(short*) storage_panel == 0x1db || *(short*) storage_panel == 0x1dc) {
 				storage_record = gm_FindSlotById(*(int*) (market_context + 0x65), *slot_object);
@@ -5094,7 +5077,8 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	if ((d2_SelectedEntityUiFlags & 0x200) && io_LeftButtonPressed && !CountDisplayCounters()) {
 		for (j = 0; j < 16; j++) {
 			if (d2_StockUiSlots[j].fillElementId != -1 && d2_StockUiSlots[j].fillElementId == d2_CurrentElementId) {
-				slot_object = gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
+				slot_object = (unsigned short*)
+					gm_QueryEntities(*(int*) (storage_panel + 0x14), 1, 0, d2_StockUiSlots[j].itemType);
 				if (slot_object == 0) {
 					break;
 				}
@@ -5104,7 +5088,7 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 				else {
 					next_slot_fill_level = *(unsigned int*) (slot_object + 0xe) + 1;
 				}
-				cm_BeginPacketFieldDelta(slot_object, *(int*) (slot_object + 1));
+				cm_BeginPacketFieldDelta((char*) slot_object, *(int*) (slot_object + 1));
 				cm_AppendCommandSyncField(4, 1, (char*) slot_object - cm_PacketDeltaBase + 0x1c, &next_slot_fill_level);
 				cm_SendSetAttribute();
 				*(unsigned int*) (slot_object + 0xe) = next_slot_fill_level;
@@ -5128,9 +5112,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #undef d2_StockUiSlots
 #undef g_778d4c
 #undef cm_AppendCommandSyncField
-#undef cm_BeginPacketFieldDelta
-#undef gm_GetMsgField
-#undef gm_QueryEntities
 
 #endif
 
@@ -8122,7 +8103,7 @@ int d2_RunProductionTradeDialog(char* building)
 				}
 				m = gm_QueryEntities(*(unsigned int*) (r + 0x14), 1, 0, d2_ProductionPanels[i].product_id);
 				if (m) {
-					d2_ProductionPanels[i].x54 = gm_GetMsgField(r, m);
+					d2_ProductionPanels[i].x54 = gm_GetMsgField((void*) r, (void*) m);
 				}
 				else {
 					d2_ProductionPanels[i].x54 = 0;
@@ -8450,9 +8431,10 @@ int d2_RunMetalProduktionDialog(char* building)
 					else {
 						d2_ProductionPanels[k].x50 =
 							(d2_ProductionPanels[k].x50 <
-							 gm_GetMsgField(q, m) / d2_ProductionPanels[k].ingredient_quantities[j])
+							 gm_GetMsgField((void*) q, (void*) m) / d2_ProductionPanels[k].ingredient_quantities[j])
 								? d2_ProductionPanels[k].x50
-								: gm_GetMsgField(q, m) / d2_ProductionPanels[k].ingredient_quantities[j];
+								: gm_GetMsgField((void*) q, (void*) m) /
+									  d2_ProductionPanels[k].ingredient_quantities[j];
 					}
 				}
 			}
@@ -8461,7 +8443,7 @@ int d2_RunMetalProduktionDialog(char* building)
 				d2_ProductionPanels[k].x50;
 			m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, d2_ProductionPanels[k].product_id);
 			if (m) {
-				d2_ProductionPanels[k].x54 = gm_GetMsgField(q, m);
+				d2_ProductionPanels[k].x54 = gm_GetMsgField((void*) q, (void*) m);
 			}
 			else {
 				d2_ProductionPanels[k].x54 = 0;
@@ -9897,7 +9879,6 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 
 #if defined(REBREW_GOLD)
 #define d2_Controls (*(D2_CONTROL**) &d2_Controls)
-#define gm_QueryEntities ((unsigned short* (*)(int, int, ...)) gm_QueryEntities)
 #define d2_CheckOwnerBlocked ((int (*)(void*)) d2_CheckOwnerBlocked)
 #define he_StartHandlungSearch ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(int, ...)) he_StartHandlungSearch)
 #define he_fn_Handlung ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(void) ) he_fn_Handlung)
@@ -10069,7 +10050,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #undef he_fn_Handlung
 #undef he_StartHandlungSearch
 #undef d2_CheckOwnerBlocked
-#undef gm_QueryEntities
 #undef d2_Controls
 
 #endif
@@ -12541,7 +12521,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 
 #if defined(REBREW_GOLD)
 #define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
-#define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
 /* ADDRESS: GOLD 0x00598ea0 */
@@ -12706,14 +12685,12 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 }
 #undef cm_SendTraceEnd
 #undef cm_SendLogAction
-#undef gm_QueryEntities
 #undef gm_StartFilteredEntitySearch
 
 #endif
 
 #if !defined(REBREW_GOLD)
 #define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
-#define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
 /* ADDRESS: GOLDTL 0x005a2080 */
@@ -12876,7 +12853,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 }
 #undef cm_SendTraceEnd
 #undef cm_SendLogAction
-#undef gm_QueryEntities
 #undef gm_StartFilteredEntitySearch
 
 #endif

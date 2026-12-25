@@ -659,7 +659,7 @@ void gm_SetEntityAge(void* p, unsigned short h);
 int gm_GetRangeStatId(int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);
-OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+void* gm_QueryEntities(int, int, int, ...);
 Estate* gm_FindNextFilteredEntity(void);
 extern char* g_entity_type_table;
 void* gm_NextEntityQueryMatch(void);
@@ -2758,7 +2758,7 @@ void init_Betrieb(unsigned char* building)
 	if (ent == 0) {
 		return;
 	}
-	obj = ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)(ent->children, 1, 5);
+	obj = gm_QueryEntities(ent->children, 1, 5);
 	while (obj != 0) {
 		if (((init_Betrieb_Item*) g_item_def_table)[obj->type.u16].type != '%') {
 			break;
@@ -4385,7 +4385,6 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 #if defined(REBREW_GOLD)
 #define lpGebaeudePROT (*(char**) &lpGebaeudePROT)
 #define d2_InteriorBuilding (*(char**) &d2_InteriorBuilding)
-#define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
 /* ADDRESS: GOLD 0x00511f50 */
 void d3_UpdateBuildingSlotVisibility(char* record)
 {
@@ -4605,14 +4604,12 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		SelectTextureSet(record, *(int*) (record + 0x1ec) + 0xf4, d3_CurrentSeason, 1);
 	}
 }
-#undef gm_QueryEntities
 #undef d2_InteriorBuilding
 #undef lpGebaeudePROT
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
 /* ADDRESS: GOLDTL 0x005156a0 */
 /* ADDRESS: GOLDDE 0x00511f20 */
 /* ADDRESS: GOLDDETL 0x00500110 */
@@ -4846,7 +4843,6 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		SelectTextureSet(record, ((SLOT_RECORD_VIEW*) record)->zeichendaten.s32 + 0xf4, d3_CurrentSeason, 1);
 	}
 }
-#undef gm_QueryEntities
 
 #endif
 /* ADDRESS: GOLDDETL 0x005006b0 */
