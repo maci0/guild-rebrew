@@ -2433,14 +2433,6 @@ d3_ReleaseRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _
 d3_AllocRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _tp_d3_RenderVertexBuffer
 d3_UpdateAndRenderEffect.c.obj : error LNK2001: unresolved external symbol _tp_d3_RenderVertexBuffer
 d3_InitRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _d3d_CapsFVFCaps
-d3_FreeQuadtreeNode.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
-d3_quadtree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
-d3_BuildSceneQuadtree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
-d3_RemoveObjectFromCellTree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeNodePool
-d3_FreeQuadtreeNode.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeLinkPool
-d3_CollectActiveMeshObjects.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeLinkPool
-d3_RemoveObjectFromCellTree.c.obj : error LNK2001: unresolved external symbol _d3_QuadtreeLinkPool
-d3_TransformBoundsCorners.c.obj : error LNK2001: unresolved external symbol _d3_TransformedBoundsCorners
 d3_RasterizeHeightTriangle.c.obj : error LNK2001: unresolved external symbol _d3_RasterRightX
 d3_RasterizeHeightTriangle.c.obj : error LNK2001: unresolved external symbol _d3_RasterRightXStep
 d3_RasterizeHeightTriangle.c.obj : error LNK2001: unresolved external symbol _d3_RasterVertexX
