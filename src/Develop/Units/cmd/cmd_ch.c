@@ -609,9 +609,6 @@ int GiveObject(int* character, int* model_name)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((int (*)(int, int, char*, int)) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDDETL 0x0040c390 */
 /* ADDRESS: GOLD 0x0040c660 */
 /* ADDRESS: GOLDDE 0x0040c660 */
@@ -636,13 +633,7 @@ int DropObject(char** character, char** name, int* param, char** scene_object_na
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((int (*)(int, int, char*, int)) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDDETL 0x0040c450 */
 /* ADDRESS: GOLD 0x0040c720 */
 /* ADDRESS: GOLDDE 0x0040c720 */
@@ -671,9 +662,6 @@ int DropObjectLeft(char** character, char** name, int* param, char** scene_objec
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
 /* ADDRESS: GOLDDETL 0x0040c510 */
 /* ADDRESS: GOLD 0x0040c7e0 */
@@ -1055,14 +1043,6 @@ int CharacterSitting(char** object)
 	return 0;
 }
 
-#if defined(REBREW_GOLD)
-/* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((int (*)(int, int, int, int)) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDDETL 0x0040cd40 */
 /* ADDRESS: GOLD 0x0040d010 */
 /* ADDRESS: GOLDDE 0x0040d010 */
@@ -1079,14 +1059,8 @@ int GetCharacterSubObjectHandle(char** character, int* selector)
 		);
 		return 0;
 	}
-	return (int) d3_FindSceneObject(*(int*) (p + 0x34), 0x140, 0, *selector);
+	return (int) d3_FindSceneObject((char*) *(int*) (p + 0x34), 0x140, 0, (char*) *selector);
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
 /* ADDRESS: GOLDDETL 0x0040cd90 */
 /* ADDRESS: GOLDDE 0x0040d060 */

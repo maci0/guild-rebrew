@@ -336,7 +336,7 @@ typedef struct {
 } H_4106b0;
 
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(int scene, int node, int flags, void (*cb)(void), Query* context);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* cb, void* context);
 #endif
 
 #if defined(REBREW_GOLD)
@@ -396,9 +396,6 @@ void CreateObject(int* x, int* y, int* z, int* nameRef);
 
 EMITTER_CONFIG evt_DefaultEmitterConfig;
 
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((int (*)(int, int, int, int)) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDDETL 0x0040d3b0 */
 /* ADDRESS: GOLDDE 0x0040d680 */
 int GetObjectHandle(int* id)
@@ -406,7 +403,7 @@ int GetObjectHandle(int* id)
 	char buf[0x200];
 	int r;
 
-	r = (int) d3_FindSceneObject(0, 0x140, 0, *id);
+	r = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *id);
 	if (r == 0) {
 		sprintf(buf, "GetObjectHandle: Could not find object '%s'", *id);
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
@@ -414,9 +411,6 @@ int GetObjectHandle(int* id)
 	}
 	return r;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
 /* ADDRESS: GOLDDETL 0x0040d410 */
 /* ADDRESS: GOLDDE 0x0040d6e0 */
@@ -495,9 +489,6 @@ int GetRndSubObjectHandle(int* a, char** name)
 #undef d3_VisitSceneObjects
 #endif
 
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((int (*)(int, int, int, char*)) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDDETL 0x0040d590 */
 /* ADDRESS: GOLDDE 0x0040d860 */
 int ecmd_GetSubObjectHandle(int* parent, char** name)
@@ -505,16 +496,13 @@ int ecmd_GetSubObjectHandle(int* parent, char** name)
 	char buf[0x200];
 	int handle;
 
-	handle = (int) d3_FindSceneObject(*parent, 0x140, 0, *name);
+	handle = (int) d3_FindSceneObject((char*) *parent, 0x140, 0, *name);
 	if (handle == 0) {
 		sprintf(buf, "GetSubObjectHandle: Could not find object '%s'", *name);
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
 	}
 	return handle;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0040d8d0 */
@@ -1074,9 +1062,6 @@ char d3_AttachMatchingAnimation(char* scene_object, char* motion_record)
 		(void*) (context)                                                                                              \
 	)
 #endif
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(int, int, int, void*, Query_AttachAnimLoopedToAll*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLDDETL 0x0040e140 */
 /* ADDRESS: GOLDDE 0x0040e430 */
 int AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
@@ -1092,9 +1077,6 @@ int AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 #if defined(REBREW_GOLD)
 #undef d3_VisitSceneObjects
 #endif
@@ -1120,9 +1102,6 @@ char d3_RemoveAnimationIfNameContains(int a, int b)
 		(void*) (context)                                                                                              \
 	)
 #endif
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(char*, int, int, void*, struct query_40f400*)) d3_VisitSceneObjects)
-#endif
 /* Script command: runs the name query callback over every object of the
  * current room. */
 /* ADDRESS: GOLD 0x0040e4f0 */
@@ -1138,13 +1117,10 @@ int DetachAnimFromAll(char** args)
 	q.count = 0;
 	q.result = 0;
 	if (q.name[0] != 0) {
-		d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0xc0, d3_RemoveAnimationIfNameContains, &q);
+		d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0xc0, d3_RemoveAnimationIfNameContains, &q);
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 #if defined(REBREW_GOLD)
 #undef d3_VisitSceneObjects
 #endif
@@ -1306,13 +1282,6 @@ int NewCameraFlight(
 #endif
 }
 
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#define d3_FindSceneObject(a, b, c, d) ((int) d3_FindSceneObject((char*) (a), (b), (char*) (c), (char*) (d)))
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((int (*)(int, int, int, int)) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDTL 0x0040f7c0 */
 /* ADDRESS: GOLDDETL 0x0040e5c0 */
 /* ADDRESS: GOLDDE 0x0040e8b0 */
@@ -1355,11 +1324,11 @@ int ObjectFlight(
 		);
 		return 0;
 	}
-	waypoint_objects[0] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_1);
-	waypoint_objects[1] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_2);
-	waypoint_objects[2] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_3);
-	waypoint_objects[3] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_4);
-	waypoint_objects[4] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_5);
+	waypoint_objects[0] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_1);
+	waypoint_objects[1] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_2);
+	waypoint_objects[2] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_3);
+	waypoint_objects[3] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_4);
+	waypoint_objects[4] = (int) d3_FindSceneObject(0, 0x140, 0, (char*) *waypoint_name_5);
 	for (waypoint_index = 0; waypoint_index < 5; waypoint_index++) {
 		if (waypoint_objects[waypoint_index] != 0) {
 			waypoint_count++;
@@ -1368,22 +1337,7 @@ int ObjectFlight(
 	d3_CreateFlightAnimation(*animated_object, *script_duration / 0xe, waypoint_count, waypoint_objects);
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
-#endif
 
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#define d3_FindSceneObject(a, b, c, d) ((int) d3_FindSceneObject((char*) (a), (b), (char*) (c), (char*) (d)))
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((int (*)(int, int, int, int)) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDTL 0x0040f910 */
 /* ADDRESS: GOLDDETL 0x0040e710 */
 /* ADDRESS: GOLDDE 0x0040ea00 */
@@ -1401,20 +1355,12 @@ int ecmd_ZoomOnObject(int* duration, int* object_name)
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(int*) (evt_CurrentScript + 0xc60) = (int) ecmd_ZoomOnObject;
 	}
-	handle = d3_FindSceneObject(0, 0x160, 0, *object_name);
+	handle = (int) d3_FindSceneObject(0, 0x160, 0, (char*) *object_name);
 	if (handle != 0) {
 		d3_AnimateCameraToNode(handle, *duration / 17);
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
-#endif
 
 /* ADDRESS: GOLDTL 0x0040f9a0 */
 /* ADDRESS: GOLDDETL 0x0040e7a0 */

@@ -5454,14 +5454,6 @@ int d2_UpdateProduktionSlotGrid(char* ep)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-/* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((int (*)(int, int, int, char*)) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDDETL 0x0057d670 */
 /* ADDRESS: GOLDDE 0x0058f510 */
 void d2_OpenContactEinkaufPanel(char* e)
@@ -5490,12 +5482,6 @@ void d2_OpenContactEinkaufPanel(char* e)
 		d2_OpenTransportPanel(e);
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058f700 */
@@ -5713,7 +5699,6 @@ char lc_CollectVegetationObjects(char* obj, void* list)
 	return ((LC_OBJECT_LIST*) list)->count < 0x20;
 }
 
-#define d3_VisitSceneObjects ((char (*)(char*, char*, unsigned int, void*, void*)) d3_VisitSceneObjects)
 /* ADDRESS: GOLDDETL 0x0057dae0 */
 /* ADDRESS: GOLDDE 0x0058f980 */
 void lc_SetVegetationVisible(char* node, int flag)
@@ -5734,12 +5719,6 @@ void lc_SetVegetationVisible(char* node, int flag)
 		}
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 
 /* ADDRESS: GOLDTL 0x005983d0 */
 /* ADDRESS: GOLDDETL 0x0057db80 */
@@ -13582,14 +13561,6 @@ void d2_ShowCityTradeInfoDialog(char* building)
 #endif
 
 #if !defined(REBREW_GOLDDETL)
-#if defined(REBREW_GOLD)
-/* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define d3_FindSceneObject ((char* (*)(int, int, int, char*) ) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLD 0x0059a3a0 */
 /* ADDRESS: GOLDDE 0x0059a2c0 */
 char* d3_SpawnCityMarkerObject(char* name)
@@ -13634,12 +13605,6 @@ char* d3_SpawnCityMarkerObject(char* name)
 	d3_ApplyObjectAnimation(o, MARKER_ANIMATION, 1);
 	return (char*) o;
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
 #endif
 #if defined(REBREW_GOLDDETL)
@@ -19843,14 +19808,6 @@ void d2_ShowTaschendiebstahlDialog(char* obj)
 	d3_EndCameraAndUiMode();
 }
 
-#if defined(REBREW_GOLD)
-/* Gold 0x449690 saves the sibling at +0x1f0. TL uses +0x1f4. */
-#define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
-	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((int (*)(int, int, int, char*)) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDDETL 0x00592cc0 */
 /* ADDRESS: GOLDDE 0x005a4d40 */
 void d2_RunRaeuberlagerMenu(unsigned char* building)
@@ -19927,12 +19884,6 @@ void d2_RunRaeuberlagerMenu(unsigned char* building)
 		} while (main_RunFrameLoop((void*) d2_RunRaeuberlagerMenu, 0x67fff) != 0);
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
 /* ADDRESS: GOLDDETL 0x00592ed0 */
 /* ADDRESS: GOLD 0x005a50a0 */
