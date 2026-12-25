@@ -10385,9 +10385,6 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 #define he_fn_Handlung ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(void) ) he_fn_Handlung)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_InitPlayerBar ((void (*)(int, char)) d2_InitPlayerBar)
 #endif
 #if defined(REBREW_GOLD)
@@ -10611,9 +10608,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #undef d2_InitPlayerBar
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
 #undef he_fn_Handlung
 #endif
 #if defined(REBREW_GOLD)
@@ -10664,9 +10658,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #endif
 #if defined(REBREW_GOLD)
 #define he_fn_Handlung ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(void) ) he_fn_Handlung)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_InitPlayerBar ((void (*)(int, char)) d2_InitPlayerBar)
@@ -10889,9 +10880,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_InitPlayerBar
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef he_fn_Handlung
@@ -12152,9 +12140,6 @@ int d2_ShowWirtshausRoundResult(char* a0, int window)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)()) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
 #endif
 #if defined(REBREW_GOLD)
@@ -12174,9 +12159,6 @@ int d2_ShowWirtshausRoundResult(char* a0, int window)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)()) d2_SetForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
@@ -12652,9 +12634,6 @@ destroy_tavern_dialog:
 #undef d2_SetOverlayAnimation
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
 #endif
 #if defined(REBREW_GOLD)
@@ -12676,9 +12655,6 @@ destroy_tavern_dialog:
 #undef d2_SetOverlayAnimation
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
 #endif
 
@@ -12687,9 +12663,6 @@ destroy_tavern_dialog:
 #if !defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)()) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
@@ -12711,9 +12684,6 @@ destroy_tavern_dialog:
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)()) d2_SetForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
@@ -13166,9 +13136,6 @@ destroy_tavern_dialog:
 #undef d2_SetOverlayAnimation
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
 #endif
 #if defined(REBREW_GOLD)
@@ -13188,9 +13155,6 @@ destroy_tavern_dialog:
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetOverlayAnimation
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
@@ -15070,9 +15034,6 @@ void d2_RunWeinschrankMenu(void)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, char, int)) cm_RequestTransferCurrencyNoKill)
 #endif
 #if defined(REBREW_GOLD)
@@ -15188,16 +15149,10 @@ void d2_ChooseNewLoan(char* p)
 #if defined(REBREW_GOLD)
 #undef cm_RequestTransferCurrencyNoKill
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 #if defined(REBREW_GOLD)
 #define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, char, int)) cm_RequestTransferCurrencyNoKill)
 #endif
@@ -15313,9 +15268,6 @@ void d2_ChooseNewLoan(char* p)
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_RequestTransferCurrencyNoKill
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 
 #endif
@@ -19652,9 +19604,6 @@ void d2_RunTaufeDialog(char* e, int unused)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_BuildPersonStatusDesc ((void (*)(Item*)) d2_BuildPersonStatusDesc)
 #endif
 #if defined(REBREW_GOLD)
@@ -19748,16 +19697,10 @@ void d2_ShowKircheTop5(void)
 #if defined(REBREW_GOLD)
 #undef d2_BuildPersonStatusDesc
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_BuildPersonStatusDesc ((void (*)(Item*)) d2_BuildPersonStatusDesc)
 #endif
@@ -19850,9 +19793,6 @@ void d2_ShowKircheTop5(void)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_BuildPersonStatusDesc
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 
 #endif

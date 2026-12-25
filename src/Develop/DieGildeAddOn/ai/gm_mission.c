@@ -186,7 +186,7 @@ extern int g_10069a4;
 extern int g_10069a8;
 extern char g_10069c0;
 int d2_LoadForm(int, int, char*);
-void d2_SetForm(int, int);
+int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 int main_RunFrameLoop(void*, int);
@@ -769,16 +769,10 @@ int d2_RunChooseMissionDialog(void)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_CreateRadioGroup ((int (*)(int, int, int, int, int, int, int, int)) d2_CreateRadioGroup)
 #endif
 #if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 /* ADDRESS: GOLD 0x004b4280 */
 /* ADDRESS: GOLDDE 0x004b4280 */
@@ -875,33 +869,21 @@ int d2_RunChooseHistoryLevelDialog(int n)
 	d2_DestroyForm(dlg);
 	return r;
 }
-#if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_CreateRadioGroup
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_CreateRadioGroup ((int (*)(int, int, int, int, int, int, int, int)) d2_CreateRadioGroup)
 #endif
 #if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 /* ADDRESS: GOLDTL 0x004b43f0 */
 /* ADDRESS: GOLDDETL 0x004a26e0 */
@@ -998,17 +980,11 @@ int d2_RunChooseHistoryLevelDialog(int n)
 	d2_DestroyForm(dlg);
 	return r;
 }
-#if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_CreateRadioGroup
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 
 #endif
@@ -2016,9 +1992,6 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 #define d2_RunMissionBriefingDialog ((void (*)(Spec_d2_RunMissionDialog*, int)) d2_RunMissionBriefingDialog)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
 #endif
 #if defined(REBREW_GOLD)
@@ -2029,9 +2002,6 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_RunMissionBriefingDialog ((void (*)(Spec_d2_RunMissionDialog*, int)) d2_RunMissionBriefingDialog)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
@@ -2138,9 +2108,6 @@ void d2_RunMissionDialog(int flags)
 #undef cm_RequestSysMessage
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_RunMissionBriefingDialog
 #endif
 #if !defined(REBREW_GOLD)
@@ -2153,9 +2120,6 @@ void d2_RunMissionDialog(int flags)
 #undef cm_RequestSysMessage
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_RunMissionBriefingDialog
 #endif
 #if defined(REBREW_GOLD)
@@ -2172,9 +2136,6 @@ void d2_RunMissionDialog(int flags)
 #define d2_RunMissionBriefingDialog ((void (*)(Spec_d2_RunMissionDialog*, int)) d2_RunMissionBriefingDialog)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
 #endif
 #if defined(REBREW_GOLD)
@@ -2185,9 +2146,6 @@ void d2_RunMissionDialog(int flags)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_RunMissionBriefingDialog ((void (*)(Spec_d2_RunMissionDialog*, int)) d2_RunMissionBriefingDialog)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
@@ -2294,9 +2252,6 @@ void d2_RunMissionDialog(int flags)
 #undef cm_RequestSysMessage
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_RunMissionBriefingDialog
 #endif
 #if !defined(REBREW_GOLD)
@@ -2307,9 +2262,6 @@ void d2_RunMissionDialog(int flags)
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_RequestSysMessage
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_RunMissionBriefingDialog

@@ -796,9 +796,6 @@ int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* output_slot)
 #define d2_Controls (*(char**) &d2_Controls)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define vfs_ListFilesByExtension ((int (*)(char*, char*, FileSlot_d2_OpenFileSelector*)) vfs_ListFilesByExtension)
 #endif
 #if defined(REBREW_GOLD)
@@ -908,9 +905,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #undef vfs_ListFilesByExtension
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_Controls
 #endif
 
@@ -919,9 +913,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #if !defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define d2_Controls (*(char**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
 #define vfs_ListFilesByExtension ((int (*)(char*, char*, FileSlot_d2_OpenFileSelector*)) vfs_ListFilesByExtension)
@@ -1030,9 +1021,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 #endif
 #if defined(REBREW_GOLD)
 #undef vfs_ListFilesByExtension
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_Controls
@@ -1206,9 +1194,6 @@ done:
 #define ls_AssignSavegameSlot ((int (*)(int, void*, int, void*)) ls_AssignSavegameSlot)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
 #endif
 #if !defined(REBREW_GOLD)
@@ -1225,9 +1210,6 @@ done:
 #endif
 #if !defined(REBREW_GOLD)
 #define ls_AssignSavegameSlot ((int (*)(int, void*, int, void*)) ls_AssignSavegameSlot)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
@@ -1343,9 +1325,6 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #undef d2_SetElementFont
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef ls_AssignSavegameSlot
 #endif
 #if !defined(REBREW_GOLD)
@@ -1362,9 +1341,6 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef ls_AssignSavegameSlot
@@ -1399,9 +1375,6 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #endif
 #if defined(REBREW_GOLD)
 #define ls_AssignSavegameSlot ((int (*)(int, void*, int, void*)) ls_AssignSavegameSlot)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
@@ -1423,9 +1396,6 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #endif
 #if !defined(REBREW_GOLD)
 #define ls_AssignSavegameSlot ((int (*)(int, void*, int, void*)) ls_AssignSavegameSlot)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
@@ -1565,9 +1535,6 @@ void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* rec
 #undef d2_SetElementFont
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef ls_AssignSavegameSlot
 #endif
 #if !defined(REBREW_GOLD)
@@ -1587,9 +1554,6 @@ void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* rec
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef ls_AssignSavegameSlot
@@ -3696,16 +3660,10 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 #define g_766320 (*(unsigned char (*)[1]) g_766320)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define msx_SetAmbientVolume ((void (*)(void*)) msx_SetAmbientVolume)
@@ -3857,17 +3815,11 @@ void d2_RunPauseOptionsMenu(void)
 #if !defined(REBREW_GOLD)
 #undef msx_SetAmbientVolume
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_RunSaveGameDialog
 #endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef g_766320
@@ -3877,16 +3829,10 @@ void d2_RunPauseOptionsMenu(void)
 
 #if !defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define msx_SetAmbientVolume ((void (*)(void*)) msx_SetAmbientVolume)
@@ -4038,17 +3984,11 @@ void d2_RunPauseOptionsMenu(void)
 #if !defined(REBREW_GOLD)
 #undef msx_SetAmbientVolume
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_RunSaveGameDialog
 #endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 
 #endif

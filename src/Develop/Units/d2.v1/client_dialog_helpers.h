@@ -94,7 +94,7 @@ int d2_LoadForm(short a, short b, char* name);
 #else
 int d2_LoadForm(int a, int b, char* name);
 #endif
-void d2_SetForm(int dlg, int stage);
+int d2_SetForm(int dlg, int stage);
 int d2_GetWindowListItem(int dlg, int a, int b);
 void d2_CreateWindow(int a, int b, int c, int d, int e);
 int io_AppendText(char*, ...);

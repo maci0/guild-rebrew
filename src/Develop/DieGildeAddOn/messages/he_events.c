@@ -2526,9 +2526,6 @@ void he_StartSkillDuelEvent(char* entry)
 #if defined(REBREW_GOLD)
 #define he_PostEntityMessage ((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
 #endif
@@ -2539,9 +2536,6 @@ void he_StartSkillDuelEvent(char* entry)
 #endif
 #if !defined(REBREW_GOLD)
 #define io_FormatTextBuffer ((void (*)(int, int, ...)) io_FormatTextBuffer)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 /* ADDRESS: GOLD 0x00543530 */
 /* ADDRESS: GOLDDE 0x005432f0 */
@@ -2651,9 +2645,6 @@ void he_RunSkillDuelEvent(char* action_record)
 	}
 }
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef io_FormatTextBuffer
 #endif
 #if !defined(REBREW_GOLD)
@@ -2663,9 +2654,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef he_PostEntityMessage
@@ -2683,9 +2671,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #if defined(REBREW_GOLD)
 #define he_PostEntityMessage ((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
 #endif
@@ -2696,9 +2681,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #endif
 #if !defined(REBREW_GOLD)
 #define io_FormatTextBuffer ((void (*)(int, int, ...)) io_FormatTextBuffer)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 /* ADDRESS: GOLDTL 0x0054b450 */
 /* ADDRESS: GOLDDETL 0x00531910 */
@@ -2818,9 +2800,6 @@ void he_RunSkillDuelEvent(char* action_record)
 	}
 }
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef io_FormatTextBuffer
 #endif
 #if !defined(REBREW_GOLD)
@@ -2830,9 +2809,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef he_PostEntityMessage
@@ -11601,9 +11577,6 @@ void he_InitTitleAward(char* o)
 #if defined(REBREW_GOLD)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_GameTime (*(int*) &gm_GameTime)
 #endif
@@ -11617,9 +11590,6 @@ void he_InitTitleAward(char* o)
 #endif
 #if !defined(REBREW_GOLD)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 /* ADDRESS: GOLD 0x00552ef0 */
 /* ADDRESS: GOLDDE 0x00552ca0 */
@@ -11798,9 +11768,6 @@ void d2_ShowTitleAward(char* o)
 	((HE_ACTION_RECORD*) o)->action_state = 1;
 }
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef d3snd_QueueSound
 #endif
 #if !defined(REBREW_GOLD)
@@ -11813,9 +11780,6 @@ void d2_ShowTitleAward(char* o)
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_GameTime
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef d3snd_QueueSound
@@ -11845,9 +11809,6 @@ void d2_ShowTitleAward(char* o)
 #if defined(REBREW_GOLD)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_GameTime (*(int*) &gm_GameTime)
 #endif
@@ -11861,9 +11822,6 @@ void d2_ShowTitleAward(char* o)
 #endif
 #if !defined(REBREW_GOLD)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 /* ADDRESS: GOLDTL 0x0055b020 */
 /* ADDRESS: GOLDDETL 0x005412d0 */
@@ -12042,9 +12000,6 @@ void d2_ShowTitleAward(char* o)
 	((HE_ACTION_RECORD*) o)->action_state = 1;
 }
 #if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef d3snd_QueueSound
 #endif
 #if !defined(REBREW_GOLD)
@@ -12057,9 +12012,6 @@ void d2_ShowTitleAward(char* o)
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_GameTime
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
 #undef d3snd_QueueSound

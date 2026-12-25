@@ -155,7 +155,7 @@ extern int d2_CardGameBetGaugeId;
 extern CARD_ROW_WIN d2_CardGameRowWindows[];
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
-void d2_SetForm(int dlg, int stage);
+int d2_SetForm(int dlg, int stage);
 void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...);
 
 #if defined(REBREW_GOLD)
@@ -294,9 +294,6 @@ int d2_OpenPokerDialog(void)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 /* ADDRESS: GOLD 0x005da0a0 */
 /* ADDRESS: GOLDDE 0x005d9f50 */
 void d2_UpdateCardGameBetGauge(int param_1)
@@ -327,16 +324,10 @@ void d2_UpdateCardGameBetGauge(int param_1)
 		}
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 /* ADDRESS: GOLDDETL 0x005c7fd0 */
 void d2_UpdateCardGameBetGauge(int show)
 {
@@ -366,9 +357,6 @@ void d2_UpdateCardGameBetGauge(int show)
 		}
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 
 #endif
 
@@ -849,13 +837,7 @@ void d2_LayoutCardGameRow(int row, int count, int* list)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 /* ADDRESS: GOLD 0x005db260 */
 /* ADDRESS: GOLDDE 0x005db110 */
@@ -1005,27 +987,15 @@ void d2_ShowPokerHandsDialog(void)
 	} while (main_RunFrameLoop((void*) d2_ShowPokerHandsDialog, 0x777c7));
 	d2_DestroyForm(window_id);
 }
-#if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 /* ADDRESS: GOLDTL 0x005e7e30 */
 /* ADDRESS: GOLDDETL 0x005c90e0 */
@@ -1176,14 +1146,8 @@ void d2_ShowPokerHandsDialog(void)
 	} while (main_RunFrameLoop((void*) d2_ShowPokerHandsDialog, 0x777c7));
 	d2_DestroyForm(dialog_id);
 }
-#if !defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
 #endif
 
 #endif
