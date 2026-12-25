@@ -72,6 +72,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_CalcEntityFlatDistance and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
 - In the two visible states mask 2 of the node byte +0x212 is cleared before the transparency call and set again after it (0x004cf141, 0x004cf22b, 0x004cf258).
 - The meaning of gear kind 0x172 is not named in the code.

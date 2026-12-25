@@ -633,7 +633,7 @@ instruction, and edition differences.
 - cm_SendSetHE(-1, action) is a network command; the machine applies the state at once and folds the wait into blocked.
 - When the building is not found in state 0 on the master instance with stage 1, the helper search still runs with a null building pointer (he_RunHausbrand:117-121). gm_FindNearestBuildingByKind (RELOC, GOLDTL 0x00504c90) then returns 0 at once, so the loop is skipped and no helper is stored.
 - he_StartHausbrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.
-- GOLD 0x00564c50 (2304 bytes) was compared with GOLDTL 0x0056cfc0 (2300 bytes): the instructions agree apart from addresses, d3_FindSceneObject in place of d3_FindSceneObject, the CRT helpers, 4 bytes of trailing nop padding, and the looped fire voice read from scene object +0x20c (0x00565515) instead of +0x210 (0x0056d885), which the C source already selects with HAUSBRAND_VOICE_FIELD. GOLDDETL 0x00552fc0 is RELOC.
+- GOLD 0x00564c50 (2304 bytes) was compared with GOLDTL 0x0056cfc0 (2300 bytes): the instructions agree apart from addresses, the CRT helpers, 4 bytes of trailing nop padding, and the looped fire voice read from scene object +0x20c (0x00565515) instead of +0x210 (0x0056d885), which the C source already selects with HAUSBRAND_VOICE_FIELD. GOLDDETL 0x00552fc0 is RELOC.
 
 ### [Hausbrand fire stage counter](machines/actions/action-hausbrand-stage.md)
 
@@ -2578,14 +2578,14 @@ instruction, and edition differences.
 
 ### [Context character counter (+8)](machines/characters/ch-context-counter-e8.md)
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_CalcEntityFlatDistance and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown.
 - The request amount is (rand(spec[6] - spec[5]) + spec[5]) * float at +0x1c of the character * the constant at 0x005ece60, with spec = gm_LookupWeaponSpec(0x16e). The third argument is the new counter value.
 - The counter is the poison countdown: weapon spec 0x16e is the Poison Dagger (A_Obj.dat Giftdolch, text 0xc84 "Poison Dagger"), the hit sets the byte to 4 and each step requests a lifespan reduction.
 - The start value 4 is written when a Poison Dagger (object 0x16e, A_Obj.dat Giftdolch) hit lands: GOLD 0x004d38d9 stores 4 at byte +8 of the hit character right after cmp [esi], 0x16e and pushes text 0x1188 "%1s %1N1 is poisoned!" (Text_K_Kampf.res). The function is gm_ResolveDuelHit (GOLD 0x004d3550, GOLDTL 0x004d4950, gm_ResolveDuelHit:117). No other writer of value 4 was found; the set event keeps any value for the other cases.
 
 ### [Context character update (Gold combat scene)](machines/characters/ch-context-characters-update.md)
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_CalcEntityFlatDistance and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.
 - Native evidence: Europa1400Gold.exe 0x004cf000, 877 bytes, decompiler output plus the call list of the disassembly. Its GOLDTL and GOLDDETL counterpart is cut_UpdateCombatEffects at another address.
 - The table spans 0x007603a0 to 0x00760420 in GOLD, 32 pointers.
 
@@ -2617,7 +2617,7 @@ instruction, and edition differences.
 
 ### [Gear 0x172 visibility](machines/characters/ch-context-stealth-visibility.md)
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_CalcEntityFlatDistance and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
 - In the two visible states mask 2 of the node byte +0x212 is cleared before the transparency call and set again after it (0x004cf141, 0x004cf22b, 0x004cf258).
 - The meaning of gear kind 0x172 is not named in the code.
 
