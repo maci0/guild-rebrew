@@ -273337,13 +273337,13 @@ kind = "FUNCTION"
 size = 1
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:22+00:00"
-file = "src/Develop/DieGildeAddOn/messages/he_events.c"
+updated_at = "2026-12-25T18:13:32+00:00"
+file = "src/Develop/DieGildeAddOn/messages/d2_NoOp.c"
 name = "d2_NoOp"
 symbol = "_d2_NoOp"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_NoOp.c"
+moved_from = "src/Develop/DieGildeAddOn/messages/he_events.c"
 
 [["GOLD.0x00541cb0".binding_history]]
 action = "retire"
@@ -400686,13 +400686,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 1
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:24+00:00"
-file = "src/Develop/DieGildeAddOn/messages/he_events.c"
+updated_at = "2026-12-25T18:13:38+00:00"
+file = "src/Develop/DieGildeAddOn/messages/d2_NoOp.c"
 name = "d2_NoOp"
 kind = "FUNCTION"
 symbol = "_d2_NoOp"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_NoOp.c"
+moved_from = "src/Develop/DieGildeAddOn/messages/he_events.c"
 
 ["GOLDDE.0x0044ee40".verification]
 source_hash = "b8dbe2fcc3ec9818cde35bc0fbfce5c43920c6b69170a8dea31dd84f890dc766"
@@ -533279,13 +533279,13 @@ measured_at = "2026-12-24T22:16:38+00:00"
 size = 3
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:28+00:00"
-file = "src/Develop/DieGildeAddOn/messages/he_core.c"
+updated_at = "2026-12-25T18:14:50+00:00"
+file = "src/Develop/DieGildeAddOn/messages/he_ShutdownCoreActionHandlers.c"
 name = "he_ShutdownCoreActionHandlers"
 kind = "FUNCTION"
 symbol = "_he_ShutdownCoreActionHandlers"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/he_ShutdownCoreActionHandlers.c"
+moved_from = "src/Develop/DieGildeAddOn/messages/he_core.c"
 
 ["GOLDDETL.0x00402da0".verification]
 source_hash = "bea1851b50ca3a5acad33d54d43a351a0f0a79926b28c8a4dbe70c108137c2fd"
@@ -543232,13 +543232,13 @@ updated_by = "test"
 size = 1
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:27+00:00"
-file = "src/Develop/Units/d2.v1/shp.c"
+updated_at = "2026-12-25T18:14:50+00:00"
+file = "src/Develop/Units/d2.v1/vfs_ResourceShutdownNoop.c"
 name = "vfs_ResourceShutdownNoop"
 kind = "FUNCTION"
 symbol = "_vfs_ResourceShutdownNoop"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/vfs_ResourceShutdownNoop.c"
+moved_from = "src/Develop/Units/d2.v1/shp.c"
 
 ["GOLDDETL.0x00413700".verification]
 source_hash = "703526b95cbfc5a9ae63ead36108ec76bb5d00374bd56a020b1b49fb37971afe"
@@ -807614,13 +807614,13 @@ updated_by = "test"
 size = 1
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:15+00:00"
-file = "src/Develop/Units/d2.v1/shp.c"
+updated_at = "2026-12-25T18:14:44+00:00"
+file = "src/Develop/Units/d2.v1/vfs_ResourceShutdownNoop.c"
 name = "vfs_ResourceShutdownNoop"
 kind = "FUNCTION"
 symbol = "_vfs_ResourceShutdownNoop"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/vfs_ResourceShutdownNoop.c"
+moved_from = "src/Develop/Units/d2.v1/shp.c"
 
 [["GOLDTL.0x00477550".status_history]]
 old_status = "MISSING_SIZE"
@@ -922279,13 +922279,13 @@ updated_by = "test"
 size = 3
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-25T08:03:17+00:00"
-file = "src/Develop/DieGildeAddOn/messages/he_core.c"
+updated_at = "2026-12-25T18:14:44+00:00"
+file = "src/Develop/DieGildeAddOn/messages/he_ShutdownCoreActionHandlers.c"
 symbol = "_he_ShutdownCoreActionHandlers"
 name = "he_ShutdownCoreActionHandlers"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/he_ShutdownCoreActionHandlers.c"
+moved_from = "src/Develop/DieGildeAddOn/messages/he_core.c"
 
 ["GOLDTL.0x005758e0".verification]
 source_hash = "bea1851b50ca3a5acad33d54d43a351a0f0a79926b28c8a4dbe70c108137c2fd"

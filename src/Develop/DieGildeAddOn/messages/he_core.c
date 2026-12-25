@@ -2956,16 +2956,6 @@ int he_RegisterCoreActionHandlers(void)
 #undef he_RunFreieArbeit
 #endif
 
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x005758e0 */
-/* ADDRESS: GOLDDETL 0x00402da0 */
-int he_ShutdownCoreActionHandlers(void)
-{
-	return 0;
-}
-
-#endif
-
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x005758f0 */
 void gm_PlayerActionCleanupNoop(void)

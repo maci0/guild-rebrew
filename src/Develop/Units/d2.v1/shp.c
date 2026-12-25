@@ -738,15 +738,6 @@ void d2_FreeSpriteRemapLut(void)
 
 #endif
 
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x00477550 */
-/* ADDRESS: GOLDDETL 0x00413700 */
-void vfs_ResourceShutdownNoop(void)
-{
-}
-
-#endif
-
 #if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLD 0x00479f00 */
 /* ADDRESS: GOLDTL 0x00477560 */
