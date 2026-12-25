@@ -31,6 +31,16 @@
 #endif
 /* compile with -Dlocal if your debugger can't find static symbols */
 
+/* The server links place the constant tables with /ORDER, which takes COMDATs
+ * only. The clients hold them as zlib defines them. */
+#if defined(REBREW_SERVER)
+#define ZLIB_TABLE __declspec(selectany)
+#define ZLIB_GLOBAL_TABLE __declspec(selectany)
+#else
+#define ZLIB_TABLE local
+#define ZLIB_GLOBAL_TABLE
+#endif
+
 typedef unsigned char  uch;
 typedef uch FAR uchf;
 typedef unsigned short ush;
