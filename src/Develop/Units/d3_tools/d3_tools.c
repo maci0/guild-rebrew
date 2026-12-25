@@ -3021,6 +3021,10 @@ void d3_InflateObjectTree(void)
 void vfs_ResourceShutdownNoop(void)
 {
 }
+
+void ch_EnsureCharacterMeshes(char* character)
+{
+}
 #endif
 
 /* ADDRESS: GOLD 0x00413b30 */

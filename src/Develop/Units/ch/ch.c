@@ -272,7 +272,7 @@ void ch_EnsureCharacterMeshes(char* character)
 		d3_InflateObject(object);
 	}
 }
-#else
+#elif !defined(REBREW_GOLDDETL)
 /* Prevent MSVC 6 from eliminating calls to this empty stub in later callers. */
 #pragma optimize("g", off)
 #ifdef NOASM
