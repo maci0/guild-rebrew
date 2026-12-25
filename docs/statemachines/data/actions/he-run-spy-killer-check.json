@@ -5,7 +5,7 @@
   "parent": "action-assassin",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Helper of the assassin action state 7 (he_RunAssassinAction:224). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.",
+  "summary": "Helper of the assassin action state 7 (he_RunAssassinAction:218). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.",
   "stateVar": "((HE_ACTION_RECORD*) action)->f_c4.u32",
   "sources": [
     {
@@ -173,12 +173,12 @@
         "ch_StartMovement"
       ],
       "doc": "Too far: if the spy's target (Spionage f_b4) differs from the assassin's f_ac, the assassin is sent there.",
-      "src": "he_RunSpyKillerCheck:53"
+      "src": "he_RunSpyKillerCheck:51"
     }
   ],
   "notes": [
     "The caller treats 0 as keep hunting (state 7 again) and both 1 and -1 as go to assassin state 6.",
-    "The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction:223, he_RunSpyKillerCheck:20).",
+    "The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction:217, he_RunSpyKillerCheck:20).",
     "After a catch the caller leaves state 7, so the final state stands for the end of the hunt, not for a stored value."
   ]
 }

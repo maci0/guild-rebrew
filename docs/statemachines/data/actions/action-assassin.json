@@ -323,7 +323,7 @@
         "he_FreeAction"
       ],
       "doc": "With flags & 2: removes the assassin character if it exists and posts the stored end message (txt_TextEntries[0x3ff9]) to the owner.",
-      "src": "he_RunAssassinAction:257"
+      "src": "he_RunAssassinAction:251"
     },
     {
       "from": "sm2",
@@ -338,7 +338,7 @@
         "he_FreeAction"
       ],
       "doc": "Same cleanup without the message.",
-      "src": "he_RunAssassinAction:257"
+      "src": "he_RunAssassinAction:251"
     },
     {
       "from": "s0",
@@ -567,7 +567,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The assassin attacks the victim. Both sides learn how it went. Mode 1: gm_ApplyAssassinDamage(owner, victim, +0xc0). Success: texts 0x4004 to the owner and 0x4006 to the victim. Failure: 0x4005 and 0x400a.",
-      "src": "he_RunAssassinAction:123"
+      "src": "he_RunAssassinAction:117"
     },
     {
       "from": "s3",
@@ -583,7 +583,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The assassin gathers evidence against the victim and only his employer is told the result. Mode 2: gm_RecordAssassinEvidence. Text 0x4019 on success, 0x401a on failure, to the owner.",
-      "src": "he_RunAssassinAction:123"
+      "src": "he_RunAssassinAction:117"
     },
     {
       "from": "s3",
@@ -594,7 +594,7 @@
         "cm_SendSetHE"
       ],
       "doc": "An assassin hired to hunt spies has nothing to do here and is sent home. Mode 3: +0xc4 = -1, +0xc8 = 0, cm_SendSetHE(6), then the common cm_SendSetHE(4) after the inner switch. Both packets are sent; the later one sets 4.",
-      "src": "he_RunAssassinAction:123"
+      "src": "he_RunAssassinAction:117"
     },
     {
       "from": "s3",
@@ -609,7 +609,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The assassin tries to weaken the victim, whose skills count only half for two days if it works (follow-up action 0x9b). Both sides are told whether it worked, unless the victim already has a 0x9b record or the home building is gone; then nothing happens. Mode 4: he_TryTriggerAction0x9b(home building id, victim).",
-      "src": "he_RunAssassinAction:123"
+      "src": "he_RunAssassinAction:117"
     },
     {
       "from": "s3",
@@ -619,7 +619,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Owner, victim (+0xb4) or home building (+0xb0) missing: nothing is done. cm_SendSetHE(4).",
-      "src": "he_RunAssassinAction:123"
+      "src": "he_RunAssassinAction:117"
     },
     {
       "from": "s4",
@@ -629,7 +629,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunAssassinAction:129",
+      "src": "he_RunAssassinAction:123",
       "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
     },
     {
@@ -641,7 +641,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Walks the assassin back to the home building (+0xb0). cm_SendSetHE(5).",
-      "src": "he_RunAssassinAction:134"
+      "src": "he_RunAssassinAction:128"
     },
     {
       "from": "s5",
@@ -651,7 +651,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunAssassinAction:140",
+      "src": "he_RunAssassinAction:134",
       "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
     },
     {
@@ -663,7 +663,7 @@
         "gm_AddTime"
       ],
       "doc": "The assassin is still on his way home. The action looks again in 4 minutes (due time = now + 4 minutes).",
-      "src": "he_RunAssassinAction:145"
+      "src": "he_RunAssassinAction:139"
     },
     {
       "from": "s5",
@@ -679,7 +679,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Due time = now + max(limit - elapsed minutes, 5), limit 0x5a0 for modes 1 and 3, 0x21c for mode 2, 0xb40 for mode 4. Removes the assassin character, cm_SendSetHE(-1). The record is freed at that later due time.",
-      "src": "he_RunAssassinAction:171"
+      "src": "he_RunAssassinAction:165"
     },
     {
       "from": "s6",
@@ -690,7 +690,7 @@
         "cm_SendSetHE"
       ],
       "doc": "More than 0x5a0 minutes since the start: give up and go home.",
-      "src": "he_RunAssassinAction:177"
+      "src": "he_RunAssassinAction:171"
     },
     {
       "from": "s6",
@@ -700,7 +700,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunAssassinAction:183",
+      "src": "he_RunAssassinAction:177",
       "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
     },
     {
@@ -716,7 +716,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The assassin has found someone spying on his employer and walks to the building being spied on. he_FindNearestAction0x18 found a kind 0x18 (Spionage) record: +0xac = its +0xb4, +0xc4 = its serial, +0xc8 = 1. Due time = now + 5 minutes, cm_SendSetHE(7).",
-      "src": "he_RunAssassinAction:195"
+      "src": "he_RunAssassinAction:189"
     },
     {
       "from": "s6",
@@ -730,7 +730,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No spy found: picks a place with ai_FindEntityInFavorRange, walks there, due time = now + 15 minutes, cm_SendSetHE(6).",
-      "src": "he_RunAssassinAction:208"
+      "src": "he_RunAssassinAction:202"
     },
     {
       "from": "s7",
@@ -740,7 +740,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunAssassinAction:215",
+      "src": "he_RunAssassinAction:209",
       "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
     },
     {
@@ -751,7 +751,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunAssassinAction:220",
+      "src": "he_RunAssassinAction:214",
       "doc": "A full day (0x5a0 minutes) has passed since the contract began. The spy hunt ends and the assassin goes home."
     },
     {
@@ -768,7 +768,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The spy is still too far away to be caught, so the assassin keeps after him and is redirected when the spy's target building changed. he_RunSpyKillerCheck returned 0 (it also added 1 to +0xc4): the 6 minutes added by gm_AddTime are overwritten, due time = now, cm_SendSetHE(7).",
-      "src": "he_RunAssassinAction:228"
+      "src": "he_RunAssassinAction:222"
     },
     {
       "from": "s7",
@@ -781,14 +781,14 @@
         "he_PostEntityMessage"
       ],
       "doc": "Result 1: the spy was caught; his Spionage action is cancelled with cm_SendSetHE(-1), text 0x4028 goes to the spy's employer and 0x4029 to the assassin's employer. Result -1: no catch. Either way the assassin goes back to the search with cm_SendSetHE(6).",
-      "src": "he_RunAssassinAction:233"
+      "src": "he_RunAssassinAction:227"
     }
   ],
   "notes": [
     "No code path writes state 2.",
     "Every state change goes through cm_SendSetHE, so the new state is visible only after the command round-trip. In states 0 (to 1) and the mode branches the command id is not always stored in pending_command_id.",
-    "Mode 3 in state 3 sends cm_SendSetHE(6) and then cm_SendSetHE(4) in the same call (he_RunAssassinAction:116,123). The machine follows the later packet. In practice mode 3 leaves state 0 directly for state 6 and does not pass state 3.",
-    "he_RunSpyKillerCheck treats +0xc4 as a check counter: it checks only while +0xc4 < 0x14 and adds 1 to it (he_RunSpyKillerCheck:19-20), but state 6 stores the spy record's serial there (he_RunAssassinAction:189). Serials come from the global he_NextEventSerial, so once a game has created 20 actions every check returns -1 at once and the spy killer never catches a spy. With a lower serial the increment makes the next state 7 lookup search for serial + 1. In state 6, he_FindNearestAction0x18 skips the record whose serial equals +0xc4, so the assassin alternates between spies or roams.",
+    "Mode 3 in state 3 sends cm_SendSetHE(6) and then cm_SendSetHE(4) in the same call (he_RunAssassinAction:110,117). The machine follows the later packet. In practice mode 3 leaves state 0 directly for state 6 and does not pass state 3.",
+    "he_RunSpyKillerCheck treats +0xc4 as a check counter: it checks only while +0xc4 < 0x14 and adds 1 to it (he_RunSpyKillerCheck:19-20), but state 6 stores the spy record's serial there (he_RunAssassinAction:183). Serials come from the global he_NextEventSerial, so once a game has created 20 actions every check returns -1 at once and the spy killer never catches a spy. With a lower serial the increment makes the next state 7 lookup search for serial + 1. In state 6, he_FindNearestAction0x18 skips the record whose serial equals +0xc4, so the assassin alternates between spies or roams.",
     "On a replica the handler returns before the switch; the state follows the driving peer's packets.",
     "All clients pass the movement label \"Spy Killer\" (ADDR_6A7E3C in the C file)."
   ]
