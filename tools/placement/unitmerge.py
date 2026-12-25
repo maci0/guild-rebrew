@@ -20,7 +20,7 @@ import os
 import re
 import sys
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import tree_sitter
 
@@ -30,6 +30,7 @@ from csource import CLIENTS, DEFINES, TARGETS, Item, Signature, squeeze  # noqa:
 
 UNITS = "docs/placement/units.tsv"
 ROWS = "rebrew-functions.toml"
+SIGNATURES = "tools/placement/signatures.tsv"
 BASE = "src/Develop/"
 
 
@@ -188,6 +189,101 @@ def composes(a: Signature, b: Signature) -> bool:
     return all(register_class(p) not in ("narrow", "float") and p != "..." for p in full)
 
 
+# measured declarations -------------------------------------------------------------------------------------------------
+
+# names of the C library that files declared by hand: their header gives the same code in all 295 files
+LIBRARY = {
+    name: header
+    for header, names in {
+        "<string.h>": "memcmp memcpy memmove memset strcat strchr strcmp strcmpi strcpy strdup stricmp strlen strlwr "
+        "strncat strncmp strncpy strnicmp strrchr strstr strtok strupr _strcmpi _stricmp _strlwr _strnicmp _strupr",
+        "<stdlib.h>": "abs atof atoi atol calloc exit free itoa malloc qsort rand realloc srand _itoa",
+        "<stdio.h>": "fclose fgets fopen fprintf fputs fread fseek ftell fwrite printf sprintf sscanf vsprintf",
+        "<math.h>": "acos asin atan atan2 ceil cos fabs floor fmod log log10 pow sin sqrt tan",
+        "<ctype.h>": "isdigit tolower toupper",
+    }.items()
+    for name in names.split()
+}
+_TYPES = {"uchar": "unsigned char", "ushort": "unsigned short", "signedchar": "signed char"}
+
+
+def code_class(kind: str) -> str:
+    """Types with one class are passed and returned by the same code."""
+    if kind == "...":
+        return kind
+    return "int" if register_class(kind) in ("word", "pointer") else plain(kind)
+
+
+def classes(sig: Signature) -> tuple[str, ...]:
+    if not sig.params:
+        return (code_class(sig.returns), "?")
+    return (
+        code_class(sig.returns),
+        *(code_class(p) for p in sig.params if p != "void"),
+    )
+
+
+@dataclass
+class Settled:
+    """The declaration of a function that keeps the code of its callers, measured over the whole tree."""
+
+    sig: Signature
+    definition: str  # same; adapt: the definition takes the types without a change of code; own: it does not
+    own: frozenset[str]  # functions that need the declaration of their file
+
+    def applied(self, sig: Signature) -> Signature:
+        """Keeps the types of the file as far as they are of the same class."""
+        if classes(sig) == classes(self.sig):
+            return sig
+        old = [p for p in sig.params if p != "void"]
+        params = [
+            old[i] if i < len(old) and code_class(old[i]) == code_class(p) else p
+            for i, p in enumerate(self.sig.params)
+        ]
+        same = code_class(sig.returns) == code_class(self.sig.returns)
+        return Signature(sig.name, sig.returns if same else self.sig.returns, tuple(params))
+
+
+def adapted(item: Item) -> Item:
+    """A definition with the types of the table, where that does not change its code."""
+    settled = SETTLED.get(item.name) if item.kind == "func" and item.sig else None
+    if not settled or settled.definition != "adapt":
+        return item
+    mine, wanted = classes(item.sig), classes(settled.sig)
+    if mine == wanted or len(mine) != len(wanted) or "?" in mine + wanted:
+        return item
+    params = {
+        i: settled.sig.params[i]
+        for i, (a, b) in enumerate(zip(mine[1:], wanted[1:], strict=True))
+        if a != b
+    }
+    return csource.retype(item, settled.sig.returns if mine[0] != wanted[0] else "", params)
+
+
+def load_settled(path: str = SIGNATURES) -> dict[str, Settled]:
+    out: dict[str, Settled] = {}
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            params = tuple(p for p in row["parameters"].split(", ") if p)
+            out[row["function"]] = Settled(
+                Signature(row["function"], row["result"], params),
+                row["definition"],
+                frozenset(row["own"].split()),
+            )
+    return out
+
+
+def by_hand(item: Item) -> bool:
+    """A declaration of a library function that its header replaces."""
+    return item.kind == "proto" and item.name in LIBRARY
+
+
+def declaration(sig: Signature) -> str:
+    return f"{sig.returns} {sig.name}({', '.join(sig.params)});"
+
+
 # what the headers say -------------------------------------------------------------------------------------------------
 
 
@@ -253,8 +349,11 @@ def identifiers(text: str) -> set[str]:
 
 
 def rename(text: str, old: str, new: str) -> str:
+    """`struct x` as the old name renames the tag only, not variables or members called x."""
     parts = re.split(r'("(?:\\.|[^"\\\n])*"|/\*.*?\*/)', text, flags=re.S)
-    pattern = re.compile(r"(?<![\w.])(?<!->)%s\b" % re.escape(old))
+    tag, _, name = old.rpartition(" ")
+    head = r"(?<=\b%s )" % tag if tag else r"(?<![\w.])(?<!->)"
+    pattern = re.compile(head + r"%s\b" % re.escape(name))
     return "".join(p if i % 2 else pattern.sub(new, p) for i, p in enumerate(parts))
 
 
@@ -269,6 +368,9 @@ class Local:
     """How one file spells names that the unit declares differently."""
 
     calls: dict[str, tuple[Signature, Signature]] = field(default_factory=dict)
+    settled: dict[str, frozenset[str]] = field(
+        default_factory=dict
+    )  # measured, and who needs his own
     variables: dict[str, tuple[str, str]] = field(default_factory=dict)  # local type, type in force
 
 
@@ -358,7 +460,9 @@ def rewrite(item: Item, local: Local, report: Report) -> str:
                     for n in node.child_by_field_name("arguments").named_children
                     if n.type != "comment"
                 ]
-                if through(mine, other, len(given), parent.type != "expression_statement"):
+                if (name not in local.settled or item.name in local.settled[name]) and through(
+                    mine, other, len(given), parent.type != "expression_statement"
+                ):
                     edits.append(
                         (
                             function.start_byte,
@@ -447,7 +551,7 @@ def condition(targets: frozenset[str], domain: frozenset[str]) -> str:
 @dataclass
 class Options:
     domain: frozenset[str]
-    unused: bool  # GOLDTL functions without a twin stay visible in every client
+    unused: bool  # functions without a Gold row stay visible in every client
 
 
 class Merger:
@@ -470,13 +574,14 @@ class Merger:
             list
         )  # and the files that had them
         self.helpers: dict[str, list[tuple[str, frozenset[str]]]] = collections.defaultdict(list)
+        self.written: dict[tuple[str, str], frozenset[str]] = collections.defaultdict(frozenset)
         self.top: dict[str, list[Item]] = {"define": [], "type": [], "name": []}
         self.blocks: list[tuple[int, int, str, frozenset[str]]] = (
             []
         )  # rank, position, text, targets
 
     def run(self) -> str:
-        items = {p: [i for i in parsed(p) if i.targets & self.domain] for p in self.files}
+        items = {p: [adapted(i) for i in parsed(p) if i.targets & self.domain] for p in self.files}
         self.order_headers(items)
         seen: dict[str, frozenset[str]] = {}
         for header in self.headers:
@@ -504,6 +609,10 @@ class Merger:
         for path, content in items.items():
             self.file(path, content, items)
         self.forward(items)
+        for function in self.functions:
+            if lost := set(function.addresses) - self.written[function.path, function.name]:
+                text = f"no body for {' '.join(sorted(lost))}: {function.path}"
+                self.report.add("LOST", function.name, text)
         return self.write()
 
     def forward(self, items: dict[str, list[Item]]) -> None:
@@ -533,6 +642,9 @@ class Merger:
         for path, content in items.items():
             line: list[str] = []
             for item in content:
+                if by_hand(item):
+                    name = LIBRARY[item.name]
+                    targets[name] = targets.get(name, frozenset()) | (item.targets & self.domain)
                 if item.kind != "include":
                     continue
                 name = item.name
@@ -576,9 +688,11 @@ class Merger:
                 *(identifiers(i.text) for i in content if i.kind != "include"), set()
             )
             for name in sorted(words & macros):
-                if not own.table.get(("define", name)) and not any(
+                undone = any(i.kind == "undef" and i.name == name for i in content)
+                if (undone or not own.table.get(("define", name))) and not any(
                     i.kind == "define" and i.name == name for i in content
                 ):
+                    own.table.pop(("define", name), None)
                     origin = self.known.table["define", name][0]
                     if not origin.path.startswith("<"):
                         self.removed[name] = frozenset().union(
@@ -663,11 +777,12 @@ class Merger:
                 )
             elif clash:
                 bare = item.name.split()[-1]
-                names[bare] = f"{bare}_{suffix}"
+                tag = item.name.startswith(("struct ", "union "))
+                names[item.name if tag else bare] = f"{bare}_{suffix}"
                 self.report.add(
                     "TYPE",
                     item.name,
-                    f"{path} differs from {clash[0].path}; written as {names[bare]}",
+                    f"{path} differs from {clash[0].path}; written as {bare}_{suffix}",
                 )
 
         def fixed(text: str) -> str:
@@ -702,7 +817,7 @@ class Merger:
                 item.kind == "undef" and any(m.name == item.name for m in scoped)
             ):
                 continue
-            if item.kind == "include":
+            if item.kind == "include" or (item.kind == "undef" and self.idle(item, content)):
                 continue
             if (
                 item.name.split()
@@ -725,16 +840,23 @@ class Merger:
                     fixed(item.text),
                     here,
                     item.lead,
-                    item.sig,
+                    item.sig
+                    and Signature(
+                        item.sig.name,
+                        fixed(item.sig.returns),
+                        tuple(fixed(p) for p in item.sig.params),
+                    ),
                     item.start,
                     item.body,
                     path,
                     item.pack,
-                    item.type,
+                    fixed(item.type),
                 )
             if item.kind in ("type", "define"):
                 if not self.covered(item):
                     self.keep(item)
+            elif by_hand(item):
+                continue
             elif item.kind == "proto":
                 self.prototype(item, local)
             elif item.kind == "extern":
@@ -769,8 +891,9 @@ class Merger:
                 rows = frozenset(ROWS_ALL[path, item.name].addresses)
                 # a server compiles its whole file, also the functions it has no row for
                 targets = here & (rows | self.serves[path])
-                if self.options.unused and rows & CLIENTS == {"GOLDTL"}:
+                if self.options.unused and rows & CLIENTS and not rows & {"GOLD", "GOLDDE"}:
                     targets = here & (CLIENTS | self.serves[path])
+                self.written[path, item.name] |= targets
                 text = rewrite(item, local, self.report)
                 head, tail = around(text)
                 for part in pending:
@@ -815,6 +938,19 @@ class Merger:
                 )
             )
 
+    def idle(self, undef: Item, content: list[Item]) -> bool:
+        """The merged file needs no such line: the macro is handled per function, comes again, or is used no more."""
+        if undef.name in self.removed:
+            return True
+        after = content[content.index(undef) + 1 :]
+        known = self.known.get("define", undef.name, undef.targets)
+        for item in after:
+            if item.kind == "define" and item.name == undef.name:
+                return not known or all(squeeze(k.text) == squeeze(item.text) for k in known)
+            if item.kind != "undef" and undef.name in identifiers(item.text):
+                return False
+        return True
+
     @staticmethod
     def stays(path: str, name: str) -> bool:
         return (path, name) in ROWS_ALL
@@ -838,16 +974,27 @@ class Merger:
         self.known.add(item)
 
     def prototype(self, item: Item, local: Local) -> None:
+        mine = item.sig
+        settled = SETTLED.get(item.name)
+        if settled:
+            sig = settled.applied(mine)
+            if sig != mine:
+                item = replace(item, sig=sig, text=declaration(sig))
         found = [o for o in self.known.find(item) if o.sig]
         clash = [o for o in found if not composes(o.sig, item.sig)]
+        used = clash[0].sig if clash else item.sig
+        if settled and classes(used) == classes(settled.sig):
+            local.settled[item.name] = settled.own
+        if not same_signature(mine, used):
+            local.calls[item.name] = (mine, used)
         if clash:
-            other = clash[0]
-            local.calls[item.name] = (item.sig, other.sig)
-            self.report.add(
-                "PROTOTYPE",
-                item.name,
-                f"{show(item.sig)} in {item.path}, {show(other.sig)} in {other.path}",
-            )
+            kind = "POINTER" if classes(mine) == classes(used) else "PROTOTYPE"
+            if item.name not in local.settled:
+                self.report.add(
+                    kind,
+                    item.name,
+                    f"{show(mine)} in {item.path}, {show(used)} in {clash[0].path}",
+                )
             return
         full = [o for o in found if o.sig.params or not item.sig.params]
         headers = [o for o in found if o.path.endswith(".h")]
@@ -948,6 +1095,7 @@ def same_variable(a: str, b: str) -> bool:
 
 
 ROWS_ALL: dict[tuple[str, str], Function] = {}
+SETTLED: dict[str, Settled] = {}
 
 
 def main() -> int:
@@ -960,12 +1108,20 @@ def main() -> int:
     parser.add_argument("--out", help="write here instead of src/Develop/UNIT")
     parser.add_argument("--from", dest="source", help="apply: the finished unit file")
     parser.add_argument(
-        "--unused", action="store_true", help="compile functions only GOLDTL kept in every client"
+        "--rename",
+        action="append",
+        default=[],
+        metavar="OLD=NEW",
+        help="apply: FILE joins the function OLD of some clients with NEW; its rows take the new name",
+    )
+    parser.add_argument(
+        "--unused", action="store_true", help="compile functions without a Gold row in every client"
     )
     options = parser.parse_args()
     report = Report()
     ranges = load_ranges(options.unit, options.units)
     ROWS_ALL.update(load_rows())
+    SETTLED.update(load_settled())
     functions = select(ROWS_ALL, ranges, report)
     domain = frozenset().union(*(f.addresses for f in functions))
     # a server that compiles the present file of this name also compiles the unit
@@ -988,7 +1144,12 @@ def main() -> int:
         left = {key for key in ROWS_ALL if key[0] in paths and key not in names}
         moved = [(f.name, f.path, f.addresses) for f in functions]
         for note in unitapply.apply(
-            options.unit, text, moved, left, load_evidence(options.unit, options.units)
+            options.unit,
+            text,
+            moved,
+            left,
+            load_evidence(options.unit, options.units),
+            dict(pair.split("=") for pair in options.rename),
         ):
             print(note)
         return 0
@@ -1002,7 +1163,7 @@ def main() -> int:
         print(f"{target}: {len(functions)} functions from {files} files")
     for kind, name, text in sorted(report.lines):
         print(f"{kind}\t{name}\t{text}", file=sys.stderr)
-    return 0
+    return int(any(kind == "LOST" for kind, _, _ in report.lines))
 
 
 if __name__ == "__main__":

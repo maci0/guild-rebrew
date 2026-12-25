@@ -1,5 +1,6 @@
 """Bookkeeping of a merged unit: old files, metadata rows, link order entries, moves.tsv, paths in other files."""
 
+import collections
 import os
 import re
 import subprocess
@@ -22,7 +23,7 @@ MOVES = "docs/placement/moves.tsv"
 # written by other tools, or a record of the past
 SKIPPED = re.compile(
     r"^(docs/(statemachines|placement|provenance|goal-history|archive|name-ledger)|rebrew-|db/|goal\.md|build"
-    r"|cmake/client-order\.cmake|stubs/.*/unresolved\.txt)"
+    r"|cmake/client-order\.cmake|stubs/.*/unresolved\.txt|docs/.*-20\d\d-\d\d-\d\d)"
 )
 TEXT = re.compile(r"\.(c|h|cmake|txt|md|py|toml|sh|ts|rsp|tsv|json|yml|yaml)$")
 
@@ -79,7 +80,12 @@ def link_order(gone: list[str], unit: str) -> list[str]:
     return notes
 
 
-def rows(unit: str, moved: list[tuple[str, str, dict[str, int]]], gone: list[str]) -> list[str]:
+def rows(
+    unit: str,
+    moved: list[tuple[str, str, dict[str, int]]],
+    gone: list[str],
+    renamed: dict[str, str],
+) -> list[str]:
     """Function rows and the data rows of the removed files name the unit; written in batches."""
     from rebrew.config import load_config
     from rebrew.metadata.data import data_file_index, set_data_fields_batch
@@ -87,7 +93,11 @@ def rows(unit: str, moved: list[tuple[str, str, dict[str, int]]], gone: list[str
 
     notes = []
     for module, image in IMAGES.items():
-        specs = [f"{a[module]:#x}={unit}" for _, old, a in moved if module in a and old != unit]
+        specs = [
+            f"{a[module]:#x}={unit}" + (f":{renamed[name]}" if name in renamed else "")
+            for name, old, a in moved
+            if module in a and (old != unit or name in renamed)
+        ]
         if specs:
             changed = rehome_functions(load_config(target=image), specs)
             notes.append(f"{module}: {len(changed)} function rows")
@@ -126,6 +136,11 @@ def references(gone: list[str], unit: str) -> list[str]:
         if new != text:
             Path(path).write_text(new, encoding="utf-8", errors="surrogateescape", newline="")
             notes.append(f"path changed in {path}")
+            keys = collections.Counter(re.findall(r'^\s*["\']([^"\']+)["\']\s*:', new, re.M))
+            if path.endswith(".py") and any(
+                n > 1 and unit.removeprefix(BASE) in key for key, n in keys.items()
+            ):
+                notes.append(f"join by hand: two equal keys, Python keeps the last one: {path}")
         notes += [
             f"mentions an old file: {path}: {line.strip()[:110]}"
             for line in new.splitlines()
@@ -152,6 +167,7 @@ def apply(
     moved: list[tuple[str, str, dict[str, int]]],
     left: set[tuple[str, str]],
     evidence: str,
+    renamed: dict[str, str],
 ) -> list[str]:
     """Write the unit and update everything that names its old files. `left` are functions that stay behind."""
     target = BASE + unit
@@ -171,7 +187,7 @@ def apply(
     if gone:
         git("rm", "-q", "--", *gone)
     git("add", "--", target)
-    notes = rows(target, moved, gone)
+    notes = rows(target, moved, gone, renamed)
     notes += link_order(gone, target)
     with Path(MOVES).open("a", encoding="utf-8", newline="\n") as handle:
         for name, path, _ in moved:
