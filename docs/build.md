@@ -41,10 +41,10 @@ sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck
 ```
 
 CMake runs the pinned tools through `unshare`, as configured in
-`rebrew-project.toml`. The configured PE runner handles compilation, archives and
-client links. On the first configure, `REBREW_PE_RUNNER` takes `REBREW_RUNNER` from the
+`rebrew-project.toml`. The configured PE runner handles compilation and archives; the
+client links use Wine, whose clock gives the original's time stamp. On the first configure, `REBREW_PE_RUNNER` takes `REBREW_RUNNER` from the
 environment and defaults to `wibo`. To change an existing build, reconfigure
-with `-DREBREW_PE_RUNNER=<runner>`. GoldTL resources use `llvm-rc` and `llvm-cvtres` to produce a COFF object.
+with `-DREBREW_PE_RUNNER=<runner>`. `RC.EXE` of the Processor Pack image compiles the client resources.
 The clients use `llvm-mc` to assemble their [data layout](../stubs/README.md#placeholder-stubs).
 
 Server export generation and linking use the toolchain image’s Wine with
@@ -75,7 +75,7 @@ hook runs `uvx --offline`, which fails cold), and installs both git hooks.
 It fails before syncing if `uv`, `pre-commit`, `git`, `clang-format`,
 `clang-tidy`, `shellcheck`, `cmake` (3.21+; an older `cmake` is named
 with its parsed version, not only a missing one), Crane, the
-`unshare` backend, `llvm-ar`, `7z`, `cabextract`, `wine` or
+`unshare` backend, `llvm-mc`, `7z`, `cabextract`, `wine` or
 `i686-w64-mingw32-gcc` is missing, naming the install for each.
 `wine` and `gcc-mingw-w64-i686` serve the server-gate loader
 (`apt-get install wine gcc-mingw-w64-i686`, see
@@ -178,8 +178,7 @@ download, extraction and hash steps.
 | English server | none | |
 | German server | Platform SDK import libraries in `references/vs2003-psdk/lib/` | [Platform SDK inputs](platform-sdk-inputs.md) |
 | Gold, German Gold | Miles 6.1c `references/mss-6.1c/mss32.lib` and `references/dxsdk8/lib/ddraw.lib` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md) |
-| GoldTL | Miles 6.1c; `d3dx8.lib` from project config, plus `ddraw.lib`, `dinput8.lib` and `d3d8.lib` added by CMake, in `references/dxsdk8/lib/`; two `d3dx8-xpsp1.lib` objects extracted at build time (`llvm-ar`); and `references/dxsdk8/supp/*.obj` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md) |
-| German GoldTL | no CMake link; library matching reads `mss32.lib` and `d3dx8.lib` | as for GoldTL |
+| GoldTL, German GoldTL | Miles 6.1c; `references/dxsdk8/lib/d3dx8.lib`; the Windows and DirectX libraries in `references/vs2003-psdk/lib/` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md), [Platform SDK inputs](platform-sdk-inputs.md) |
 
 `scripts/gate.sh` screens GoldTL and GoldDETL against
 `references/dxsdk8/lib/d3dx8.lib` and skips that check when the file is missing.
@@ -226,7 +225,8 @@ uv run --frozen rebrew toolchain build msvc-6.0-sp5-crt
 ```
 
 Each build below uses its edition's VC6 compiler image (English server
-`/MT`/LIBCMT; Gold `/ML`/LIBC; see `rebrew-project.toml`).
+`/MT`/LIBCMT; Gold `/ML`/LIBC; see `rebrew-project.toml`) and links with the
+`msvc-6.0-sp5-crt` image, which has [Microsoft's `qsort`](directx-inputs.md#library-order).
 [Build facts](general-knowledge.md#configured-build)
 
 The `-docker.cmake` filename is historical: the driver runs the configured
@@ -252,7 +252,7 @@ The client trees live inside `build/`.
 
 ## Link the German client
 
-Supply `original/de/GildeGold_TL.exe` and prepare the pinned VC6 SP5 Processor Pack image.
+Supply `original/de/GildeGold_TL.exe` and prepare the pinned VC6 SP5 Processor Pack and linker images.
 
 ```sh
 uv run --frozen cmake -G "Unix Makefiles" -S . -B build/golddetl \

@@ -1,35 +1,31 @@
 # DirectX archive inputs
 
-GoldTL selects `references/dxsdk8/lib/d3dx8.lib` in `rebrew-project.toml`
-(`D3DX8`); the file must already be present locally. CMake never fetches
-it, and `cmake/verify-sdk-inputs.cmake` (included at configure) fails when
-a present DirectX or Platform SDK archive mismatches its pinned hash/size.
-An absent archive passes that check; the XP archive below still fails at
-configure when missing. CMake also links the three import
-libraries below, all objects matching `references/dxsdk8/supp/*.obj`, and two
-members extracted from `references/dxsdk8/lib/d3dx8-xpsp1.lib`. Gold and
-German Gold select only `lib/ddraw.lib` (`DDRAW`): the `DDRAW.lib` of the
-compiler image lacks `DirectDrawEnumerateExA`, which both originals import.
+The T&L clients link `d3dx8.lib` of the DirectX 8.1 SDK and the import and GUID
+libraries of the Visual Studio .NET 2003 Platform SDK
+([download](platform-sdk-inputs.md)). `rebrew-project.toml` names them in
+`external_libs`, in the original's order. Gold and German Gold select only
+`references/dxsdk8/lib/ddraw.lib` (`DDRAW`): the `DDRAW.lib` of the compiler image
+lacks `DirectDrawEnumerateExA`, which both originals import.
+
+CMake never fetches these files. A T&L configure fails when one is missing, and
+`cmake/verify-sdk-inputs.cmake` fails when a present archive mismatches its pinned
+hash or size.
 
 ## Local archives
 
 Supply these local inputs under `references/dxsdk8/`; they are not release assets.
-Paths in the tables are relative to that directory.
 
-| Path | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `lib/d3dx8.lib` | 2,150,226 | `39a8e21889a7c1f0b966f04a9e7d392de14ddebb3e091dfa1e5ce3e19564fc28` |
-| `lib/d3dx8-xpsp1.lib` | 3,844,186 | `c02e4fedf3e2e0964a1eed98ca02b28d68a0a7ac184594b04212216253bfbd9d` |
-| `lib/ddraw.lib` | 4,540 | `372bffe705284588bf27eeec4a09eb541336e4c1ca2c78f0ec413f509b05c43f` |
-| `lib/dinput8.lib` | 19,928 | `8492ccaf3e8fdee6777aa21a6b693b3389450c290e3ae1de525956811614c97d` |
-| `lib/d3d8.lib` | 2,466 | `90c3a046e41deef54eb8a68b01b527d1b2639dccee30135f1c7c72b835bc96a4` |
+| Path | Bytes | SHA-256 | Used by |
+| --- | ---: | --- | --- |
+| `lib/d3dx8.lib` | 2,150,226 | `39a8e21889a7c1f0b966f04a9e7d392de14ddebb3e091dfa1e5ce3e19564fc28` | T&L clients |
+| `lib/ddraw.lib` | 4,540 | `372bffe705284588bf27eeec4a09eb541336e4c1ca2c78f0ec413f509b05c43f` | Gold pair |
 
 `lib/d3dx8.lib` comes from the DirectX 8.1 SDK (`dx81sdk_full.exe`,
-archive.org item `dx81sdk_full`, member `DXF/DXSDK/lib/d3dx8.lib`). The other
-four come from the Windows XP SP1 DDK (`en_winxp_sp1_ddk.exe`, archive.org item
-`en_winxp_sp1_ddk.exe`), whose cabinets `COMMON/X86DLIB2.CAB` and
-`COMMON/X86DLIB3.CAB` store them under generic member names. The October 25
-entry records the SDK extraction and link results. [Archive provenance](provenance.md#2026-10-25-session-round-34-d3dx8-provider-replaced-with-directx-81-sdk-archive)
+archive.org item `dx81sdk_full`, member `DXF/DXSDK/lib/d3dx8.lib`). Visual Studio
+.NET 2003 carries the same file as `d3dx8_lib` in the merge module
+`_2759_SDK_DirectX_BLD.common.msm`. `lib/ddraw.lib` comes from the Windows XP SP1
+DDK (`en_winxp_sp1_ddk.exe`, archive.org item `en_winxp_sp1_ddk.exe`), whose cabinet
+`COMMON/X86DLIB3.CAB` stores it under a generic member name.
 
 ### Download and extract
 
@@ -49,81 +45,54 @@ checkout and run nothing from it; `7z` only unpacks the installers. Set
 6f3113bd2d9667fe5a1e2e0c3b84dec75f199d7187e7b730c003a07cf5902b6b  en_winxp_sp1_ddk.exe
 SUMS
   7z e -olib dx81sdk_full.exe 'DXF/DXSDK/lib/d3dx8.lib'
-  7z e -ocab en_winxp_sp1_ddk.exe COMMON/X86DLIB2.CAB COMMON/X86DLIB3.CAB
-  cabextract -d cab -F X86dLIB2_FILE_19 cab/X86DLIB2.CAB
-  cabextract -d cab -F 'X86dLIB3_FILE_1[567]' cab/X86DLIB3.CAB
-  mv cab/X86dLIB2_FILE_19 lib/dinput8.lib
-  mv cab/X86dLIB3_FILE_15 lib/d3d8.lib
-  mv cab/X86dLIB3_FILE_16 lib/d3dx8-xpsp1.lib
+  7z e -ocab en_winxp_sp1_ddk.exe COMMON/X86DLIB3.CAB
+  cabextract -d cab -F X86dLIB3_FILE_17 cab/X86DLIB3.CAB
   mv cab/X86dLIB3_FILE_17 lib/ddraw.lib
   sha256sum -c <<'SUMS'
 39a8e21889a7c1f0b966f04a9e7d392de14ddebb3e091dfa1e5ce3e19564fc28  lib/d3dx8.lib
-c02e4fedf3e2e0964a1eed98ca02b28d68a0a7ac184594b04212216253bfbd9d  lib/d3dx8-xpsp1.lib
 372bffe705284588bf27eeec4a09eb541336e4c1ca2c78f0ec413f509b05c43f  lib/ddraw.lib
-8492ccaf3e8fdee6777aa21a6b693b3389450c290e3ae1de525956811614c97d  lib/dinput8.lib
-90c3a046e41deef54eb8a68b01b527d1b2639dccee30135f1c7c72b835bc96a4  lib/d3d8.lib
 SUMS
   mkdir -p "$checkout/references/dxsdk8/lib"
   cp lib/*.lib "$checkout/references/dxsdk8/lib/"
 )
 ```
 
-Then extract the [supplementary objects](#supplementary-objects) from the
-checkout root.
+Keep these files unchanged.
 
-The archive label and matching bytes do not establish the provider selected by
-the original game linker. Keep these files unchanged.
+## Library order
 
-## XP archive members
+Both T&L originals were linked with
 
-CMake requires `llvm-ar` and extracts these exact members from
-`lib/d3dx8-xpsp1.lib`. Configuration checks the archive hash above and both
-member hashes below.
+`kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 winmm ws2_32 mss32 d3d8 d3dx8 dxguid ddraw strmiids dinput8`
 
-| Member | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `obj\i386\cd3dximage.obj` | 22,584 | `d0c91f1bf7550ae39709f738416a48710e75aba61749203d8c7b03d5a07fe592` |
-| `obj\i386\jerror.obj` | 26,570 | `e1203fbdc8cb43231d4952b24843030fdd4f332c51e858807bdaf6cbda0516ba` |
+and then the default libraries LIBCMT and OLDNAMES that the objects name. The first
+twelve are VC6's project default. The evidence, checked on 2026-12-25 with a link of
+our objects against this list:
 
-## Supplementary objects
+| Part of the image | What it shows | Our link |
+| --- | --- | --- |
+| Import directory | DLL order KERNEL32 to DINPUT8; descriptors follow the first reference to each library | GOLDTL: 11 DLLs with 275 names, order and hints equal |
+| Rich header | libraries in load order; the one 0x5f/2179 object is a `uuid.lib` member (a link without that library has none) and precedes the Miles members, so `uuid.lib` stood before `mss32.lib` | same records in the same order, except the number of C objects |
+| `.text` | import thunks in library order, `d3dx8.lib` before the DDRAW thunk, then `dinput8.lib` | all 1,379 `d3dx8.lib` parts with one possible place are in the original's order |
+| `.rdata` | GUIDs of `dxguid.lib`, `strmiids.lib`, then `dinput8.lib` | equal distances from `dxguid.lib` to LIBCMT |
+| LIBCMT | members in the order the C objects first refer to them | all 179 members with one possible place in the original's order |
 
-From the checkout root, extract these 23 members into an empty `supp/` directory.
-CMake links every `.obj` in that directory. The selection excludes
-`pngpread.obj` and includes both occurrences of `pchintel.obj`.
+Some places rest on less. `winspool`, `comdlg32`, `shell32`, `oleaut32`,
+`odbc32` and `odbccp32` supply nothing; only the default list names them. The place of
+`ddraw.lib` between `dxguid.lib` and `strmiids.lib` is taken from Gold, whose Rich header
+shows it; T&L allows any place after `d3dx8.lib` and before `dinput8.lib`.
 
-```sh
-(
-  set -eu
-  archive="$PWD/references/dxsdk8/lib/d3dx8-xpsp1.lib"
-  out=references/dxsdk8/supp
-  mkdir -p "$out"
-  for member in jcomapi jdapimin jdapistd jdmarker jdmaster jdtrans \
-                png pngerror pngget pngmem pngread pngrio pngrtran pngrutil \
-                pngset pngtrans pngwio pngwrite pngwtran pngwutil; do
-    llvm-ar p "$archive" "obj\\i386\\${member}.obj" > "$out/$member.obj"
-  done
-  llvm-ar p "$archive" 'objd\i386\pchamd.obj' > "$out/pchamd.obj"
-  llvm-ar p "$archive" 'objd\i386\pchintel.obj' > "$out/pchintel.obj"
-  cd "$out"
-  llvm-ar xN 2 "$archive" 'objd\i386\pchintel.obj'
-  mv 'objd\i386\pchintel.obj' pchintel-2.obj
-)
-```
+`GildeGold_TL.exe` has the same Rich records as GOLDTL. GOLDTL's objects linked with
+`/OPT:REF` give the German import directory in every name, order and hint, so both
+clients were linked from one set of sources and libraries. LINK discarded the unused
+parts of the German client, DDRAW among them.
 
-CMake checks the XP archive and the two members it extracts itself, and
-`cmake/verify-sdk-inputs.cmake` checks every present archive above at
-configure. An absent non-XP archive passes that check, so supply it before
-linking GoldTL.
+LINK orders the names inside a DLL with the `qsort` of its C runtime. The clients
+therefore link with the image that has Microsoft's (`msvc-6.0-sp5-crt`).
 
-## Import libraries
-
-CMake links `lib/ddraw.lib`, `lib/dinput8.lib` and `lib/d3d8.lib` directly.
-`llvm-ar t` lists DLL-named members in all three. `dinput8.lib` also contains
-`obj\i386\dilib1.obj` through `obj\i386\dilib5.obj`; these archives contain
-more than import descriptors alone.
-
-Among the imports forced by
-`layout/Europa1400Gold_TL.exe/import-includes.rsp` are the DirectX entries
-`__imp__DirectDrawCreateEx@16` and `__imp__Direct3DCreate8@4`. Selecting these
-inputs does not establish a matching complete import table. See the
-[client comparison commands](../stubs/README.md#compare).
+Functions that the original's sources call by an old runtime name (`itoa`, `strupr`,
+`strcmpi`, `strnicmp`, `stricmp`) reach LIBCMT through OLDNAMES and stand behind the
+members of the first pass. The ten alias records and the late place of `xtoa.obj`,
+`stricmp.obj`, `strnicmp.obj` and `strupr.obj` show that no T&L source calls `_itoa`,
+`_strupr`, `_strcmpi`, `_strnicmp` or `_stricmp`. The servers differ in one name: their
+six alias records leave no room for `strupr`, so their `vfs.c` calls `_strupr`.

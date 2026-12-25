@@ -114,7 +114,6 @@ extern int d2_SuppressTextOutput;
 char* itoa(int, char*, int);
 int printf(const char*, ...);
 int d2_SetForm(int, int);
-char* _itoa(int, char*, int);
 
 /* ADDRESS: GOLDDETL 0x00502600 */
 /* ADDRESS: GOLDDE 0x00514360 */
@@ -2269,7 +2268,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						break;
 					}
 					if (r != -1) {
-						_itoa(r, itoa_buf, 10);
+						itoa(r, itoa_buf, 10);
 						strcpy(zahl_buf, "%0");
 						strcat(zahl_buf, itoa_buf);
 						strcat(zahl_buf, "i");

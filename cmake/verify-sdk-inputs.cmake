@@ -28,56 +28,14 @@ function(_rebrew_verify_sdk_file relpath expected_sha expected_bytes)
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_path}")
 endfunction()
 
-# DirectX 8.1 SDK / XP SP1 DDK archives linked by GoldTL (clients.cmake).
+# DirectX 8.1 SDK archive of the T&L clients, XP SP1 DDK archive of the Gold pair.
 _rebrew_verify_sdk_file("references/dxsdk8/lib/d3dx8.lib"
   "39a8e21889a7c1f0b966f04a9e7d392de14ddebb3e091dfa1e5ce3e19564fc28" 2150226)
-_rebrew_verify_sdk_file("references/dxsdk8/lib/d3dx8-xpsp1.lib"
-  "c02e4fedf3e2e0964a1eed98ca02b28d68a0a7ac184594b04212216253bfbd9d" 3844186)
 _rebrew_verify_sdk_file("references/dxsdk8/lib/ddraw.lib"
   "372bffe705284588bf27eeec4a09eb541336e4c1ca2c78f0ec413f509b05c43f" 4540)
-_rebrew_verify_sdk_file("references/dxsdk8/lib/dinput8.lib"
-  "8492ccaf3e8fdee6777aa21a6b693b3389450c290e3ae1de525956811614c97d" 19928)
-_rebrew_verify_sdk_file("references/dxsdk8/lib/d3d8.lib"
-  "90c3a046e41deef54eb8a68b01b527d1b2639dccee30135f1c7c72b835bc96a4" 2466)
 
-# GoldTL supplementary objects: clients.cmake links every .obj in supp/, so
-# a stray or missing member silently changes the image. Fail when the
-# directory is present but its member set differs from the documented 23
-# (docs/directx-inputs.md#supplementary-objects). Absent dir stays OK:
-# extract-xp-objects.cmake already fails GoldTL configure when the XP
-# archive is missing, and fresh clones without SDK inputs configure the server.
-if(IS_DIRECTORY "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp")
-  # CONFIGURE_DEPENDS is invalid in -P script mode; the include() path
-  # (normal configure) gets the re-glob, script mode gets the check only.
-  if(CMAKE_SCRIPT_MODE_FILE)
-    file(GLOB _rebrew_supp_actual
-      "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp/*.obj")
-  else()
-    file(GLOB _rebrew_supp_actual CONFIGURE_DEPENDS
-      "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp/*.obj")
-  endif()
-  list(SORT _rebrew_supp_actual)
-  set(_rebrew_supp_expected "")
-  foreach(_rebrew_supp_name IN ITEMS
-      jcomapi jdapimin jdapistd jdmarker jdmaster jdtrans
-      png pngerror pngget pngmem pngread pngrio pngrtran pngrutil
-      pngset pngtrans pngwio pngwrite pngwtran pngwutil
-      pchamd pchintel pchintel-2)
-    list(APPEND _rebrew_supp_expected
-      "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp/${_rebrew_supp_name}.obj")
-  endforeach()
-  list(SORT _rebrew_supp_expected)
-  if(NOT _rebrew_supp_actual STREQUAL _rebrew_supp_expected)
-    message(FATAL_ERROR
-      "DX8 supplementary object set mismatch in references/dxsdk8/supp/ "
-      "(expected the 23 documented members, got ${_rebrew_supp_actual}). "
-      "Re-extract per docs/directx-inputs.md#supplementary-objects.")
-  endif()
-  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    ${_rebrew_supp_expected})
-endif()
-
-# VS.NET 2003 Platform SDK import libraries (server_de only when present).
+# Visual Studio .NET 2003 Platform SDK libraries: the T&L clients need them all, server_de.dll
+# uses the import libraries when present.
 _rebrew_verify_sdk_file("references/vs2003-psdk/lib/kernel32.lib"
   "4c6f8667c02e990c496b1054429e01f3d7d1160323ac46b7771013ceaa4cb389" 191866)
 _rebrew_verify_sdk_file("references/vs2003-psdk/lib/user32.lib"
@@ -92,3 +50,23 @@ _rebrew_verify_sdk_file("references/vs2003-psdk/lib/gdi32.lib"
   "52afc34ebfb1ee7b699cf3f36da11b963db1a754a725437c48c4c1f082b5041b" 80910)
 _rebrew_verify_sdk_file("references/vs2003-psdk/lib/ole32.lib"
   "83795e2baf174b00420286efeed81cc775f0305dabbf51f591c43ebcdd420301" 73416)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/winspool.lib"
+  "fbcda33ae99535827373ea8d384e541233a0b1a3e2d982b133be7544d244490e" 46702)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/comdlg32.lib"
+  "e3011fee53038cf3eed973c9fa86c0ed87e85a58694d982c87266b7c7062a0ce" 7220)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/shell32.lib"
+  "79c02c68b7315f5ece8bebcdde88155b448f940f396e3dd9fd031078d8eb78cc" 116044)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/oleaut32.lib"
+  "3dde229ef75816c1b83a8e664dc50afbec091d766374c754c59db4f023231e8c" 84486)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/uuid.lib"
+  "91e2caa3832f1574ee317ca53fe3db8b389856d2da5e138a20805ac1399b4bab" 1371486)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/d3d8.lib"
+  "5f410143bdc4fd43a2de62f03837aae135009952c08a1dfef19dcf2d898e75f7" 2466)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/dxguid.lib"
+  "73a147b9ff6e4527e543e9a436cb244adcdae4ad89b89df51a0634f9a8c13682" 104752)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/ddraw.lib"
+  "6e9e94271645a16f5dee111cf380eaea1dd03bafcfab676d4198cfd7900de036" 4540)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/strmiids.lib"
+  "7026a267078cf2a4b98f6b0abaff33cb9a0f2a65a65f98dcbc829dcd2dc74e55" 262536)
+_rebrew_verify_sdk_file("references/vs2003-psdk/lib/dinput8.lib"
+  "1aefd62d9df8a26aa312817bd98b2fc3340477b238c918fc9edc04f7498a5b34" 19978)

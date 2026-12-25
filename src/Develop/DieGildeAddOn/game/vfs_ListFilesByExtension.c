@@ -47,7 +47,7 @@ int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* output_slot)
 		if (extension_dot != 0) {
 			strncpy(extension_buffer, extension_dot, 0x20);
 		}
-		if (_strcmpi(extension_buffer, ext) == 0) {
+		if (strcmpi(extension_buffer, ext) == 0) {
 			strcpy(output_slot->name, entry->name);
 			sprintf(output_slot->path, "%s/%s", dir, entry->name);
 			extension_dot = strrchr(output_slot->name, '.');

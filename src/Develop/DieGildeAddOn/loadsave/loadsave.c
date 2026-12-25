@@ -4277,7 +4277,7 @@ int ls_LoadCharacter(void* stream)
 				sprintf(name, "holzfaeller_%s", rec + 0x130);
 			}
 			sprintf(path, "*%s.bgf", name);
-			_strupr(path);
+			strupr(path);
 			if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, text) == 0) {
 				p = *(char**) (rec + 0x12c);
 				*(p + 0x1f4) = 0;
@@ -5044,7 +5044,7 @@ int ls_LoadTownData(void* stream)
 	}
 
 	sprintf(town_info_text_key, "_STADTAUSWAHL_%s_INFO+0", gm_TownTable);
-	_strupr(town_info_text_key);
+	strupr(town_info_text_key);
 	season_cursor_or_text_index = txt_FindEntryIndex(town_info_text_key);
 	if (season_cursor_or_text_index != -1) {
 		int delta;

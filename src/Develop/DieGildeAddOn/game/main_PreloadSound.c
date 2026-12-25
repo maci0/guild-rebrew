@@ -42,7 +42,7 @@ int main_PreloadSound(char* path)
 					return 0;
 				}
 				*e = 0;
-				if (_strnicmp(s, "sprache\\", 8) == 0) {
+				if (strnicmp(s, "sprache\\", 8) == 0) {
 					e = strchr(s, '\\');
 					*slot = sb_LoadLocalizedSampleBank(e + 1, 0);
 				}

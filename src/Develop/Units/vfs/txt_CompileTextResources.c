@@ -30,7 +30,7 @@ char* fgets(char* buf, int n, FILE* f);
 int fputs(char* s, FILE* f);
 char* strncat(char* dst, char* src, int n);
 
-char* _itoa(int value, char* buf, int radix);
+char* itoa(int value, char* buf, int radix);
 
 /* The scratch buffer holds 0x4800 texts of 0x1000 bytes each. */
 #define TEXT_TABLE ((char (*)[0x4800][0x1000]) txt_TextBuffer)
@@ -455,7 +455,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				case ';':
 					strcpy(txt_TextRecords[txt_EntryCount], txt_FullLabelNames[label_count - 1]);
 					strcat(txt_TextRecords[txt_EntryCount], "+");
-					_itoa(txt_EntryCount - txt_LabelEntryIndices[label_count - 1], decimal_index_text, 10);
+					itoa(txt_EntryCount - txt_LabelEntryIndices[label_count - 1], decimal_index_text, 10);
 					strcat(txt_TextRecords[txt_EntryCount], decimal_index_text);
 					txt_TextBufferSize++;
 					if (++txt_EntryCount > 0x4800) {
@@ -564,7 +564,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				strcpy(line, "#define ");
 				strcat(line, txt_FullLabelNames[scan_index]);
 				strcat(line, "  ");
-				_itoa(txt_LabelEntryIndices[scan_index], decimal_index_text, 10);
+				itoa(txt_LabelEntryIndices[scan_index], decimal_index_text, 10);
 				strcat(line, decimal_index_text);
 				strcat(line, "\n");
 				fputs(line, fp);

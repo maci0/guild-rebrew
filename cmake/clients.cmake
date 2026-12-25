@@ -21,6 +21,40 @@ function(rebrew_add_client target output source_var)
   set_target_properties(${target} PROPERTIES OUTPUT_NAME "${output}" SUFFIX ".exe")
 endfunction()
 
+# Link a client against LIBRARIES in this order. LINK searches SEARCH, then the
+# Visual Studio .NET 2003 directory, before VC6's. Libraries there go by name: under a
+# second spelling of its path LINK would take the default library that CMake appends
+# for another one and load members from it too late. docs/directx-inputs.md#library-order
+function(rebrew_client_libraries target)
+  cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "SEARCH;LIBRARIES")
+  set(_dirs ${arg_SEARCH} "${PROJECT_SOURCE_DIR}/references/vs2003-psdk/lib")
+  set(_libs)
+  foreach(_lib IN LISTS arg_LIBRARIES)
+    get_filename_component(_dir "${_lib}" DIRECTORY)
+    if(_dir AND NOT EXISTS "${_lib}")
+      message(FATAL_ERROR "${target} links ${_lib}, which is missing. "
+        "Extract it as described in docs/platform-sdk-inputs.md and docs/directx-inputs.md.")
+    elseif(_dir IN_LIST _dirs)
+      get_filename_component(_lib "${_lib}" NAME)
+    endif()
+    list(APPEND _libs "${_lib}")
+  endforeach()
+  target_link_directories(${target} BEFORE PRIVATE ${_dirs})
+  target_link_libraries(${target} PRIVATE ${_libs})
+endfunction()
+
+# Add the text scene parser's files that no address selects. /OPT:REF discarded their
+# functions from the original or folded them, but kept the keyword tables, and with them
+# the functions the tables name.
+function(rebrew_add_text_scene source_var)
+  foreach(_name IN ITEMS FinalizeMeshSection InitMeshFaces LookupParserToken ParseHasShadow ParseMatScrollX
+      ParseMatScrollY ParseMeshFaceNormal ParseObjectName ParseTextBlock ParseTextObjectStream)
+    list(APPEND ${source_var} "${PROJECT_SOURCE_DIR}/src/Develop/Units/d3/d3_${_name}.c")
+  endforeach()
+  list(REMOVE_DUPLICATES ${source_var})
+  set(${source_var} "${${source_var}}" PARENT_SCOPE)
+endfunction()
+
 # Reuse vendored zlib sources in client comparison builds.
 # The helper omits minigzip; GoldTL adds it back below.
 function(rebrew_append_client_zlib source_var)
@@ -525,6 +559,7 @@ if(REBREW_BUILD_GOLD)
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
     target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS} DXGUID.lib)
+    target_link_options(europa1400gold PRIVATE "/OPT:NOREF")
   else()
     message(STATUS "Europa1400Gold: cmake-sources selected no TUs -- skipping")
   endif()
@@ -538,53 +573,14 @@ if(REBREW_BUILD_GOLDTL)
   # Same rule as server.dll: marker-selected, never globbed.
   rebrew_load_target_inputs("Europa1400Gold_TL.exe" GOLDTL)
   list(FILTER GOLDTL_SOURCES EXCLUDE REGEX "/crt_region/")
-  # zlib is compiled here and the archive's zlib members stay out of
-  # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
   rebrew_append_client_zlib(GOLDTL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c ../hourly_weather.c)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
   # (error, gz_uncompress, file_compress, file_uncompress, main), so the TL
   # scaffold compiles minigzip.c even though the helper omits it for the
   # other targets.
   list(APPEND GOLDTL_SOURCES "${PROJECT_SOURCE_DIR}/references/zlib/minigzip.c")
-
-  # The XP image member uses the plain-C JPEG/PNG objects selected below.
-  set(_GOLDTL_XP_D3DX "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/d3dx8-xpsp1.lib")
-  find_program(_GOLDTL_LLVM_AR NAMES llvm-ar)
-  if(NOT _GOLDTL_LLVM_AR)
-    message(FATAL_ERROR
-      "llvm-ar not found (needed to extract d3dx8-xpsp1.lib objects for GoldTL). "
-      "Install it (Debian/Ubuntu: sudo apt-get install llvm; see "
-      "docs/build.md#prerequisites), then re-run cmake.")
-  endif()
-  set(_GOLDTL_XP_IMAGE "${CMAKE_CURRENT_BINARY_DIR}/xp-cd3dximage.obj")
-  set(_GOLDTL_XP_JERROR "${CMAKE_CURRENT_BINARY_DIR}/xp-jerror.obj")
-  set(XP_ARCHIVE "${_GOLDTL_XP_D3DX}")
-  set(XP_AR "${_GOLDTL_LLVM_AR}")
-  set(XP_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}")
-  include("${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake")
-  add_custom_command(
-    OUTPUT "${_GOLDTL_XP_IMAGE}" "${_GOLDTL_XP_JERROR}"
-    COMMAND "${CMAKE_COMMAND}"
-      "-DXP_ARCHIVE=${_GOLDTL_XP_D3DX}" "-DXP_AR=${_GOLDTL_LLVM_AR}"
-      "-DXP_OUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}"
-      -P "${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"
-    DEPENDS "${_GOLDTL_XP_D3DX}" "${_GOLDTL_LLVM_AR}" "${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"
-    COMMENT "Extract and verify XP SP1 D3DX8 objects"
-    VERBATIM)
-  set_source_files_properties("${_GOLDTL_XP_IMAGE}" "${_GOLDTL_XP_JERROR}"
-    PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
-  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_GOLDTL_XP_D3DX}")
-  list(APPEND GOLDTL_SOURCES "${_GOLDTL_XP_IMAGE}" "${_GOLDTL_XP_JERROR}")
-
-  # Supplementary objects include code and PCH records.
-  # First-VA overrides order selected code objects; unknown VAs sort last.
-  file(GLOB GOLDTL_DX8_SUPP CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp/*.obj")
-  # Explicit sort: rebrew_order_sources keeps input order for equal/unknown
-  # VAs, so an unsorted glob would leak readdir order into the link.
-  list(SORT GOLDTL_DX8_SUPP)
-  list(APPEND GOLDTL_SOURCES ${GOLDTL_DX8_SUPP})
 
   # Sort inputs by first-function VA using bindings and explicit overrides.
   # Verify actual linked placement after the link.
@@ -600,111 +596,16 @@ if(REBREW_BUILD_GOLDTL)
     --first-va inftrees.c=0x462200
     --first-va trees.c=0x462da0
     --first-va unzip.c=0x4645a0
-    --first-va minigzip.c=0x462500
-    --first-va xp-cd3dximage.obj=0x0061e196
-    --first-va xp-jerror.obj=0x0062ecc6
-    --first-va jcomapi.obj=0x0063e84b
-    --first-va jdmarker.obj=0x0062d5df
-    --first-va png.obj=0x0062fcce
-    --first-va pngget.obj=0x0062f9df
-    --first-va pngread.obj=0x0062d059
-    --first-va pngrtran.obj=0x0062fd99
-    --first-va pngrutil.obj=0x0063f638
-    --first-va pngset.obj=0x00631aa6
-    --first-va pngtrans.obj=0x00630bfa
-    --first-va pngwrite.obj=0x0062f059)
+    --first-va minigzip.c=0x462500)
 
   if(GOLDTL_SOURCES)
     rebrew_add_client(europa1400gold_tl Europa1400Gold_TL GOLDTL_SOURCES)
 
-    # Move CTLFWR32 to the end: it sits before LIBCMT in the configured list and
-    # its Util.Obj satisfies common CRT symbols for the C++ archive members,
-    # which drags 14 imports the reference does not have.
-    set(_GOLDTL_EXTERNAL_LIBS)
-    set(_GOLDTL_CTL_LIBS)
-    foreach(_lib IN LISTS GOLDTL_EXTERNAL_LIBS)
-      if(_lib MATCHES "CTLFWR32")
-        list(APPEND _GOLDTL_CTL_LIBS "${_lib}")
-      else()
-        list(APPEND _GOLDTL_EXTERNAL_LIBS "${_lib}")
-      endif()
-    endforeach()
-    list(APPEND _GOLDTL_EXTERNAL_LIBS ${_GOLDTL_CTL_LIBS})
-    target_link_libraries(europa1400gold_tl PRIVATE ${_GOLDTL_EXTERNAL_LIBS})
-    # DirectX 8 import libraries the reference imports but the project does
-    # not otherwise reference; see docs/directx-inputs.md for provenance.
-    # Their import descriptors add DDRAW,
-    # DINPUT8 and d3d8 entries to the import table when included.
-    target_link_libraries(europa1400gold_tl PRIVATE
-      "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/ddraw.lib"
-      "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/dinput8.lib"
-      "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/d3d8.lib"
-      DXGUID.lib)
-    # Force the reference's import members; see layout/.../import-includes.rsp.
-    target_link_options(europa1400gold_tl PRIVATE
-      "@${PROJECT_SOURCE_DIR}/layout/Europa1400Gold_TL.exe/import-includes.rsp")
-    # layout/Europa1400Gold_TL.exe/d3dx8-includes.rsp (68 /INCLUDE lines) is
-    # historical evidence for the forced-member list removed on 2026-10-30;
-    # stubs/goldtl/readd-symbols.rsp (762 /INCLUDE lines) still forces archive
-    # symbols. Neither list proves original provider selection.
-    # Compile the C++ CTL globals explicitly with /TP.
-    # Link the resulting object after the archives; the member list is optional.
-    set(_GOLDTL_CTL_STUB "${CMAKE_CURRENT_BINARY_DIR}/ctl_locale_stubs.obj")
-    add_custom_command(
-      OUTPUT "${_GOLDTL_CTL_STUB}"
-      COMMAND "${CMAKE_COMMAND}" -E env ${REBREW_CMAKE_UNTIMED_ENV}
-        "${REBREW_BIN}" build driver cl --
-        /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp /c /TP /MT
-        "/Fo${_GOLDTL_CTL_STUB}"
-        "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp"
-      DEPENDS "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp" "${REBREW_BIN}"
-      DEPENDS_EXPLICIT_ONLY
-      COMMENT "Compile the C++ CTL locale-global displacement (TL only)"
-      VERBATIM)
-    add_custom_target(goldtl_ctl_locale DEPENDS "${_GOLDTL_CTL_STUB}"
-      COMMENT "Build the C++ CTL locale-global displacement stub")
-    add_dependencies(europa1400gold_tl goldtl_ctl_locale)
-    target_link_libraries(europa1400gold_tl PRIVATE "${_GOLDTL_CTL_STUB}")
-    target_link_options(europa1400gold_tl PRIVATE
-      "@${PROJECT_SOURCE_DIR}/stubs/goldtl/readd-symbols.rsp")
-    set_property(TARGET europa1400gold_tl APPEND PROPERTY LINK_DEPENDS
-      "${PROJECT_SOURCE_DIR}/layout/Europa1400Gold_TL.exe/import-includes.rsp"
-      "${PROJECT_SOURCE_DIR}/stubs/goldtl/readd-symbols.rsp")
-
-
-    # Resource section, TL only. The reference .rsrc holds RT_ICON ids 1 and 2
-    # (32x32 and 16x16, 4bpp) under RT_GROUP_ICON id 101 in language 0x407.
-    # Compile the reference icons with the host resource compiler.
-    find_program(_GOLDTL_LLVM_RC llvm-rc REQUIRED)
-    find_program(_GOLDTL_LLVM_CVTRES llvm-cvtres REQUIRED)
-    set(_GOLDTL_RES_DIR "${CMAKE_CURRENT_BINARY_DIR}/goldtl-res")
-    set(_GOLDTL_RES "${_GOLDTL_RES_DIR}/goldtl_app.res")
-    set(_GOLDTL_RES_OBJ "${_GOLDTL_RES_DIR}/goldtl_app.obj")
-    add_custom_command(
-      OUTPUT "${_GOLDTL_RES_OBJ}"
-      BYPRODUCTS "${_GOLDTL_RES}"
-      COMMAND "${CMAKE_COMMAND}" -E make_directory "${_GOLDTL_RES_DIR}"
-      COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-        "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
-        "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
-        "${_GOLDTL_RES_DIR}"
-      COMMAND "${CMAKE_COMMAND}" -E chdir "${_GOLDTL_RES_DIR}"
-        "${_GOLDTL_LLVM_RC}" /fo "${_GOLDTL_RES}" goldtl_app.rc
-      COMMAND "${_GOLDTL_LLVM_CVTRES}" /machine:x86 "/out:${_GOLDTL_RES_OBJ}" "${_GOLDTL_RES}"
-      DEPENDS
-        "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
-        "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
-        "${_GOLDTL_LLVM_RC}" "${_GOLDTL_LLVM_CVTRES}"
-      DEPENDS_EXPLICIT_ONLY
-      COMMENT "Compile Europa1400Gold_TL resources with llvm-rc"
-      VERBATIM)
-    add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES_OBJ}"
-      COMMENT "Build the Europa1400Gold_TL resource file")
-    add_dependencies(europa1400gold_tl goldtl_resource)
-    # Convert .res ahead of LINK so it needs no temporary resource object.
-    target_link_options(europa1400gold_tl PRIVATE "${_GOLDTL_RES_OBJ}")
-    set_property(TARGET europa1400gold_tl APPEND PROPERTY LINK_DEPENDS "${_GOLDTL_RES_OBJ}")
-
+    rebrew_client_libraries(europa1400gold_tl LIBRARIES ${GOLDTL_EXTERNAL_LIBS})
+    # The original was linked with /DEBUG, which implies /OPT:NOREF. Its program
+    # database takes no more than 1,024 objects (LNK1140), so /DEBUG has to wait
+    # for the original's translation units.
+    target_link_options(europa1400gold_tl PRIVATE "/OPT:NOREF")
   else()
     message(STATUS "Europa1400Gold_TL: cmake-sources selected no TUs -- skipping")
   endif()
@@ -721,9 +622,11 @@ if(REBREW_BUILD_GOLDDETL)
   rebrew_client_path_order(GOLDDETL_SOURCES)
   list(FILTER GOLDDETL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDETL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDDETL_SOURCES golddetl symbol_stubs.c ../interface_ids.c)
+  rebrew_add_text_scene(GOLDDETL_SOURCES)
+  rebrew_add_client_scaffolds(GOLDDETL_SOURCES golddetl symbol_stubs.c)
   rebrew_add_client(gildegold_tl GildeGold_TL GOLDDETL_SOURCES)
-  target_link_libraries(gildegold_tl PRIVATE ${GOLDDETL_EXTERNAL_LIBS} DXGUID.lib)
+  rebrew_client_libraries(gildegold_tl LIBRARIES ${GOLDDETL_EXTERNAL_LIBS})
+  target_link_options(gildegold_tl PRIVATE "/OPT:REF")
 endif()
 
 if(REBREW_BUILD_GOLDDE)
@@ -733,6 +636,26 @@ if(REBREW_BUILD_GOLDDE)
   rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
   target_link_libraries(gildegold PRIVATE ${GOLDDE_EXTERNAL_LIBS} DXGUID.lib)
+  target_link_options(gildegold PRIVATE "/OPT:NOREF")
+endif()
+
+# All four originals carry the same resources. LINK gets the .res itself and runs
+# CVTRES 5.00 on it, which the Rich header records.
+if(REBREW_BUILD_GOLD OR REBREW_BUILD_GOLDTL OR REBREW_BUILD_GOLDDE OR REBREW_BUILD_GOLDDETL)
+  set(_client_rc_dir "${PROJECT_SOURCE_DIR}/stubs/res")
+  set(_client_res "${CMAKE_CURRENT_BINARY_DIR}/client.res")
+  add_custom_command(OUTPUT "${_client_res}"
+    # RC.EXE aborts under wibo.
+    COMMAND "${CMAKE_COMMAND}" -E env --unset=SOURCE_DATE_EPOCH ${REBREW_CMAKE_ENV} REBREW_RUNNER=wine
+      "${REBREW_BIN}" build driver rc --
+      /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp /fo "${_client_res}" client.rc
+    WORKING_DIRECTORY "${_client_rc_dir}"
+    DEPENDS "${_client_rc_dir}/client.rc" "${_client_rc_dir}/client.ico" "${REBREW_BIN}"
+    DEPENDS_EXPLICIT_ONLY
+    COMMENT "Compile the client resources"
+    VERBATIM)
+  add_custom_target(client_resource DEPENDS "${_client_res}"
+    COMMENT "Build the client resource file")
 endif()
 
 # The pinned SDK must be the selected input at configure time and at each link.
@@ -778,17 +701,18 @@ foreach(_client europa1400gold europa1400gold_tl gildegold gildegold_tl)
         VERBATIM)
       set_source_files_properties("${_client_data_layout_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
       target_sources(${_client} PRIVATE "${_client_data_layout_obj}")
-      rebrew_use_native_link_time(${_client} "${_client_reference_target}" "${REBREW_PE_RUNNER}")
+      rebrew_use_native_link_time(${_client} "${_client_reference_target}" wine)
+      add_dependencies(${_client} client_resource)
+      set_property(TARGET ${_client} APPEND PROPERTY LINK_DEPENDS "${_client_res}")
       target_include_directories(${_client} PRIVATE
         "${PROJECT_SOURCE_DIR}/src/Develop"
         "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")
       target_compile_options(${_client} PRIVATE
         "/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp")
+      # LINK sorts the import names and equal functions with its C runtime's qsort;
+      # this image has Microsoft's.
       target_link_options(${_client} PRIVATE
-        "/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp"
-        # shortcut: retain the comparison graph until each target's native references are verified.
-        # Gold's WinMain is still a stub; GoldTL has a reconstructed body.
-        "/OPT:NOREF")
+        "/REBREW_TOOLCHAIN:msvc-6.0-sp5-crt" "${_client_res}")
       if(_client STREQUAL "europa1400gold" OR _client STREQUAL "gildegold")
         set_property(TARGET ${_client} PROPERTY MSVC_RUNTIME_LIBRARY "")
         target_compile_options(${_client} PRIVATE "/ML")

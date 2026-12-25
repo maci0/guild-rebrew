@@ -125,7 +125,7 @@ char* vfs_ReadConfigLine(void* stream)
 			p++;
 		}
 		if (*p != 0 && *p != ';') {
-			_strupr(p);
+			strupr(p);
 			return p;
 		}
 	}

@@ -94,7 +94,7 @@ void d2_DrawFieldSliderPopup(char* f, int surf)
 	d2_SliderCaptureY = y;
 	if (*(int*) (f + 0x12c) < 100000 && *(int*) (f + 0x12c) > -100000) {
 		d2_SelectFont(d2_DefaultFontId + 1);
-		_itoa(*(int*) (f + 0x12c), buf, 10);
+		itoa(*(int*) (f + 0x12c), buf, 10);
 		d2_DrawWordWrappedText(d2_SliderCaptureX, d2_SliderCaptureY, g3->w, g3->h, surf, buf, 8);
 	}
 #else
@@ -127,7 +127,7 @@ void d2_DrawFieldSliderPopup(char* f, int surf)
 	d2_SliderCaptureY = y;
 	if (*(int*) (f + 0x12c) < 100000 && *(int*) (f + 0x12c) > -100000) {
 		d2_SelectFont(d2_DefaultFontId + 1);
-		_itoa(*(int*) (f + 0x12c), buf, 10);
+		itoa(*(int*) (f + 0x12c), buf, 10);
 		d2_DrawWordWrappedText(x, y, g3->w, g3->h, surf, buf, 8);
 	}
 #endif

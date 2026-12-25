@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-int _strcmpi(const char*, const char*);
+int strcmpi(const char*, const char*);
 
 void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, void* context);
 int d3_FindSceneObjectMatchCallback(char*, char**);
@@ -16,11 +16,11 @@ int d3_FindSceneObjectMatchCallback(char* s, char** st)
 	if (st[0] != 0) {
 		p = s[0] == '!' ? s + 1 : s;
 		if (st[1] != 0) {
-			if (_strcmpi(p, st[0]) == 0 && st[1] == s) {
+			if (strcmpi(p, st[0]) == 0 && st[1] == s) {
 				st[2] = s;
 			}
 		}
-		else if (_strcmpi(p, st[0]) == 0) {
+		else if (strcmpi(p, st[0]) == 0) {
 			st[2] = s;
 		}
 	}

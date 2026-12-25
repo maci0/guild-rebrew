@@ -213,7 +213,7 @@ int txt_GetCitySelectInfo(char* key, char* out)
 	int r;
 
 	sprintf(buf, "_STADTAUSWAHL_%s_INFO+0", key);
-	_strupr(buf);
+	strupr(buf);
 	r = txt_FindEntryIndex(buf);
 	if (r != -1) {
 		strcpy(out, txt_TextEntries[r]);

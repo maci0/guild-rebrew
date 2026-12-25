@@ -14,20 +14,20 @@ int ls_AssignSavegameSlot(int count, unsigned char* slots, int slot, const void*
 	unsigned char* entry;
 	int index;
 	int r;
-	if (_strcmpi(name, "QUICKSAVE") == 0) {
+	if (strcmpi(name, "QUICKSAVE") == 0) {
 		index = 1;
 	}
-	else if (_strcmpi(name, "AUTOSAVE") == 0) {
+	else if (strcmpi(name, "AUTOSAVE") == 0) {
 		index = 0;
 	}
 	else {
 		index = slot;
 	}
 	if (index == 0) {
-		r = _strcmpi(name, "AUTOSAVE");
+		r = strcmpi(name, "AUTOSAVE");
 	}
 	else if (index == 1) {
-		r = _strcmpi(name, "QUICKSAVE");
+		r = strcmpi(name, "QUICKSAVE");
 	}
 	else {
 		if (index == -1) {

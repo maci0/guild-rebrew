@@ -56,6 +56,11 @@ int gzclose(int);
 
 extern char vfs_ServerStreamPool[];
 #include <string.h>
+#ifdef REBREW_SERVER
+/* Both original servers load strupr.obj without its old name (their Rich headers count six OLDNAMES
+ * members). Both T&L clients load it after LIBCMT's first pass, next to mkdir.obj: through the old name. */
+#define strupr _strupr
+#endif
 
 /* shortcut: unproven historical logs preserve SERVER layout; remove after source recovery. */
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -180,7 +185,7 @@ char* vfs_NormalizeCase(char* name)
 	if (g_vfs_case_sensitive != 0) {
 		return name;
 	}
-	return _strupr(name);
+	return strupr(name);
 }
 
 /* Turns backslashes into slashes. */
@@ -1571,13 +1576,13 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				goto not_found;
 			}
 			vfs_FormatFilePath(file, dir, file->source, entry);
-			_strupr(entry);
+			strupr(entry);
 			if ((unsigned long) file->stamp > 0) {
 				err = unzGoToFilePos(zip, file->stamp, file->packed);
 				if (unzGetCurrentFileInfo(zip, info, name, 0x100, 0, 0, 0, 0) != 0) {
 					goto close;
 				}
-				_strupr(name);
+				strupr(name);
 				vfs_ToSlashes(name);
 				if (info[8] > 0 && strcmp(entry, name) == 0) {
 				open_member:
@@ -1594,7 +1599,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 			}
 			do {
 				if (unzGetCurrentFileInfo(zip, info, name, 0x100, 0, 0, 0, 0) == 0) {
-					_strupr(name);
+					strupr(name);
 					vfs_ToSlashes(name);
 					if (info[8] > 0 && strcmp(entry, name) == 0) {
 						goto open_member;
@@ -1756,13 +1761,13 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				goto not_found;
 			}
 			vfs_FormatFilePath(file, dir, file->source, entry);
-			_strupr(entry);
+			strupr(entry);
 			if ((unsigned long) file->stamp > 0) {
 				err = unzGoToFilePos(zip, file->stamp, file->packed);
 				if (unzGetCurrentFileInfo(zip, info, name, 0x100, 0, 0, 0, 0) != 0) {
 					goto close;
 				}
-				_strupr(name);
+				strupr(name);
 				vfs_ToSlashes(name);
 				/* info[7]: uncompressed size, 0 for a directory */
 				if (info[7] > 0 && strcmp(entry, name) == 0) {
@@ -1780,7 +1785,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 			}
 			do {
 				if (unzGetCurrentFileInfo(zip, info, name, 0x100, 0, 0, 0, 0) == 0) {
-					_strupr(name);
+					strupr(name);
 					vfs_ToSlashes(name);
 					if (info[7] > 0 && strcmp(entry, name) == 0) {
 						goto open_member;

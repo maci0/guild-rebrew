@@ -154,15 +154,15 @@ def test_shell_scripts_select_shellcheck_hook() -> None:
 
 
 def test_cpp_tu_selects_clang_format() -> None:
-    # types: [c] never selected the one C++ TU; types_or [c, c++] must.
-    assert "clang-format" in _selected("stubs/goldtl/ctl_locale_stubs.cpp")
+    # types: [c] never selects a C++ TU; types_or [c, c++] must.
+    assert "clang-format" in _selected("stubs/goldtl/x.cpp")
     assert "clang-format" in _selected("src/x.c")
 
 
 def test_cpp_tu_selects_clang_tidy() -> None:
-    # Same blind spot as clang-format: types: [c] left the one C++ TU
+    # Same blind spot as clang-format: types: [c] leaves a C++ TU
     # outside every enabled clang-tidy check.
-    assert "clang-tidy" in _selected("stubs/goldtl/ctl_locale_stubs.cpp")
+    assert "clang-tidy" in _selected("stubs/goldtl/x.cpp")
     assert "clang-tidy" in _selected("src/x.c")
 
 
@@ -203,9 +203,8 @@ def test_types_store_selects_c89_hygiene() -> None:
     assert "c89-hygiene" in _selected("rebrew-types.toml")
     assert "c89-hygiene" in _selected("src/x.h")
     assert "c89-hygiene" in _selected("src/x.c")
-    # The one .cpp TU is in the checker's scan suffixes; (c|h) alone
-    # left its // comments outside the hook that runs the checker.
-    assert "c89-hygiene" in _selected("stubs/goldtl/ctl_locale_stubs.cpp")
+    # .cpp is in the checker's scan suffixes.
+    assert "c89-hygiene" in _selected("stubs/goldtl/x.cpp")
     assert "c89-hygiene" in _selected("scripts/check_c89_hygiene.py")
     # The checker scans src/ + stubs/ whole-tree (gate/make lint); a
     # stubs-only // comment selected nothing at commit time and only
@@ -282,9 +281,8 @@ def test_build_inputs_select_gate_configs_hook() -> None:
         "layout/server.dll/common-data-order.txt",
         "src/server.def",
         "src/Europa1400Gold_TL.exe.def",
-        "stubs/goldtl/readd-symbols.rsp",
-        "stubs/goldtl/res/goldtl_app.rc",
-        "stubs/goldtl/res/goldtl_app.ico",
+        "stubs/res/client.rc",
+        "stubs/res/client.ico",
         "references/vendor/zlib/0001-zcalloc-malloc.patch",
         "references/vendor/zlib/pristine.sha256",
         # Vendored trees CMake compiles/configure-checks: output

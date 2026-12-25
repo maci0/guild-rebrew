@@ -6,7 +6,7 @@
 
 int vfs_ResolvePath(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);
-char* _strupr(char* s);
+char* strupr(char* s);
 void d3_GetObjectWorldPosition(char* a, int b);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
@@ -25,7 +25,6 @@ int gm_CalcPersonWealth(unsigned short);
 void lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, int*);
 int sprintf(char*, const char*, ...);
-char* strupr(char*);
 
 /* ADDRESS: GOLD 0x004a47c0 */
 /* ADDRESS: GOLDTL 0x004a4200 */
@@ -35,46 +34,46 @@ int amt_GetDesireByName(char* name)
 {
 	char buf[0x80];
 
-	if (_strcmpi(name, "APS") == 0) {
+	if (strcmpi(name, "APS") == 0) {
 		return 0;
 	}
-	if (_strcmpi(name, "UNVERSEHRTHEIT") == 0) {
+	if (strcmpi(name, "UNVERSEHRTHEIT") == 0) {
 		return 1;
 	}
-	if (_strcmpi(name, "WOHNUNG") == 0) {
+	if (strcmpi(name, "WOHNUNG") == 0) {
 		return 2;
 	}
-	if (_strcmpi(name, "GELD") == 0) {
+	if (strcmpi(name, "GELD") == 0) {
 		return 3;
 	}
-	if (_strcmpi(name, "BERUF") == 0) {
+	if (strcmpi(name, "BERUF") == 0) {
 		return 4;
 	}
-	if (_strcmpi(name, "VERGNUEGEN") == 0) {
+	if (strcmpi(name, "VERGNUEGEN") == 0) {
 		return 5;
 	}
-	if (_strcmpi(name, "ANSEHEN") == 0) {
+	if (strcmpi(name, "ANSEHEN") == 0) {
 		return 6;
 	}
-	if (_strcmpi(name, "AMT") == 0) {
+	if (strcmpi(name, "AMT") == 0) {
 		return 7;
 	}
-	if (_strcmpi(name, "BILDUNG") == 0) {
+	if (strcmpi(name, "BILDUNG") == 0) {
 		return 8;
 	}
-	if (_strcmpi(name, "RECHTSCHAFFENHEIT") == 0) {
+	if (strcmpi(name, "RECHTSCHAFFENHEIT") == 0) {
 		return 9;
 	}
-	if (_strcmpi(name, "GEMEINHEIT") == 0) {
+	if (strcmpi(name, "GEMEINHEIT") == 0) {
 		return 10;
 	}
-	if (_strcmpi(name, "SICHERHEIT") == 0) {
+	if (strcmpi(name, "SICHERHEIT") == 0) {
 		return 11;
 	}
-	if (_strcmpi(name, "FORTPFLANZUNG") == 0) {
+	if (strcmpi(name, "FORTPFLANZUNG") == 0) {
 		return 12;
 	}
-	if (_strcmpi(name, "TRAEGHEIT") == 0) {
+	if (strcmpi(name, "TRAEGHEIT") == 0) {
 		return 13;
 	}
 	sprintf(buf, "amt_GetDesireByName(): Unbekanntes Bed\xfcrfnis: %s", name);

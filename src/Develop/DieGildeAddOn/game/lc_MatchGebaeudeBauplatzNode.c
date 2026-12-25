@@ -20,7 +20,7 @@ char lc_MatchGebaeudeBauplatzNode(char* object, void* context)
 	char* name;
 
 	result = context;
-	if (_strnicmp(object, "bk_", 3) == 0 || _strnicmp(object + 1, "bk_", 3) == 0) {
+	if (strnicmp(object, "bk_", 3) == 0 || strnicmp(object + 1, "bk_", 3) == 0) {
 #ifdef REBREW_GOLD
 		d3_TransformPoint(object, (float*) (object + 0x4c), position);
 #else

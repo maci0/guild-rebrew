@@ -55,7 +55,7 @@ int d2_CreateRadioGroup(int n, ...);
 int vfs_Tfopen(char*, int, int);
 int ls_LoadSavegameHeader(void*, char*);
 int CloseVfsStream(int);
-char* _strupr(char*);
+char* strupr(char*);
 int sprintf(char*, const char*, ...);
 int d2_FindResourceByName(char*);
 #if defined(REBREW_GOLD)
@@ -232,7 +232,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 					server_row_controls[row][0] = -1;
 					continue;
 				}
-				_strupr(mapName);
+				strupr(mapName);
 				sprintf(crestName, "_STADTWAPPEN_%s", mapName);
 				element = d2_FindResourceByName(crestName);
 				if (element == -1) {

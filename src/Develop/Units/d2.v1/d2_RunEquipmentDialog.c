@@ -48,7 +48,7 @@ int ch_UpdateHeldObjectAttachment(int);
 int d2_UpdateTrainingRows(int, int);
 int d2_SetLabelText(int, char*);
 int main_RunFrameLoop(int, int);
-char* _itoa(int, char*, int);
+char* itoa(int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #if defined(REBREW_GOLD)
@@ -259,7 +259,7 @@ refresh_equipment_grid:
 			training_row_cursor += 0x10;
 		} while ((int) training_row_cursor < ((int) d2_TrainingRows + 0x800));
 	}
-	_itoa(d2_TrainingRowCount, training_count_text, 10);
+	itoa(d2_TrainingRowCount, training_count_text, 10);
 	d2_SetLabelText(scroll_count_label, training_count_text);
 	if (io_RightButtonReleased != 0) {
 		if (CountDisplayCounters() == 0) {

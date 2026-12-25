@@ -33,7 +33,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 char* d3_int_io_LoadFloor(void* stream, int version);
 void d3sm_Rebuild(char* resource, int mode);
 void d3sm_Destroy(char* object);
-int _strcmpi(const char* a, const char* b);
+int strcmpi(const char* a, const char* b);
 
 #ifdef REBREW_GOLD
 #define d3_GetSceneVersionSlotCount d3_GetScenePresetCount
@@ -197,7 +197,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		}
 		obj = d3_ObjectListHead;
 		while (obj != d3_SceneRootSentinel) {
-			if (*(int*) (obj + 0x218) == 3 && _strcmpi(name, obj) == 0) {
+			if (*(int*) (obj + 0x218) == 3 && strcmpi(name, obj) == 0) {
 				d3_MegaCamera = obj;
 				if ((obj[CAMERA_FLAG_BYTE] & CAMERA_FLAG) != 0) {
 					d3_SetNodePosition(obj, (int*) (obj + 0x5c));

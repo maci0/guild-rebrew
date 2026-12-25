@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -650,7 +651,7 @@ def test_verify_and_format_targets_stay_off_default_build() -> None:
 
 # Custom targets whose output feeds a deliverable stay on the default build
 # (named via add_dependencies); every other custom target is on-request only.
-_DELIVERABLE_CUSTOM_TARGETS = {"goldtl_ctl_locale", "goldtl_resource"}
+_DELIVERABLE_CUSTOM_TARGETS = {"client_resource"}
 
 
 def test_on_request_custom_targets_stay_off_default_build() -> None:
@@ -1088,8 +1089,9 @@ def test_fmt_c_check_tolerates_spaces_renames_and_deletions(tmp_path: Path) -> N
     assert bad.returncode != 0, bad.stdout + bad.stderr
     assert "fmt probe.c" in bad.stdout + bad.stderr
     clients = (ROOT / "cmake" / "clients.cmake").read_text(encoding="utf-8")
-    assert "llvm-ar not found" in clients
-    assert "apt-get install llvm" in clients
+    # A missing SDK library must name its guide at configure, not fail at link.
+    assert "which is missing" in clients
+    assert "docs/platform-sdk-inputs.md" in clients
 
 
 def test_gate_uses_pinned_python3() -> None:
@@ -1170,11 +1172,12 @@ def test_link_launcher_pins_full_hermetic_env() -> None:
 
 def test_custom_driver_commands_use_configured_runner() -> None:
     clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
-    assert "-E env ${REBREW_CMAKE_UNTIMED_ENV}" in clients
-    assert "find_program(_GOLDTL_LLVM_RC llvm-rc REQUIRED)" in clients
-    assert '"${_GOLDTL_LLVM_RC}" /fo "${_GOLDTL_RES}" goldtl_app.rc' in clients
-    assert '"${_GOLDTL_LLVM_CVTRES}" /machine:x86 "/out:${_GOLDTL_RES_OBJ}"' in clients
-    assert 'target_link_options(europa1400gold_tl PRIVATE "${_GOLDTL_RES_OBJ}")' in clients
+    # RC.EXE aborts under wibo; LINK runs CVTRES on the .res it gets, and only
+    # Wine gives it the original's clock.
+    assert "--unset=SOURCE_DATE_EPOCH ${REBREW_CMAKE_ENV} REBREW_RUNNER=wine" in clients
+    assert '/fo "${_client_res}" client.rc' in clients
+    assert '"/REBREW_TOOLCHAIN:msvc-6.0-sp5-crt" "${_client_res}")' in clients
+    assert '"${_client_reference_target}" wine)' in clients
     toolchain = (ROOT / "cmake/toolchain-rebrew-msvc.cmake").read_text(encoding="utf-8")
     assert 'set(_rebrew_default_runner "$ENV{REBREW_RUNNER}")' in toolchain
     assert "set(_rebrew_default_runner wibo)" in toolchain
@@ -1191,11 +1194,8 @@ def test_custom_driver_commands_use_configured_runner() -> None:
 
 def test_custom_commands_depend_on_their_tools() -> None:
     # A custom command that omits its tool from DEPENDS keeps a stale
-    # output after the tool changes: XP extraction (llvm-ar), the CTL
-    # and Rebrew-driven CTL, RC, and export commands must name their tools.
+    # output after the tool changes: the RC and export commands must name theirs.
     clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
-    assert '"${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"' in clients
-    assert '"${_GOLDTL_LLVM_AR}"' in clients
     assert '"${REBREW_BIN}"' in clients
     server = (ROOT / "cmake/server.cmake").read_text(encoding="utf-8")
     assert '"${REBREW_BIN}"' in server
@@ -1282,7 +1282,7 @@ def test_optional_toolchain_recipe_clone_is_release_pinned() -> None:
     ("edition", "profiles"),
     [
         ("all", {"msvc-6.0-sp5", "msvc-6.0-sp5-pp", "msvc-6.0-sp5-crt"}),
-        ("goldtl", {"msvc-6.0-sp5-pp"}),
+        ("goldtl", {"msvc-6.0-sp5-pp", "msvc-6.0-sp5-crt"}),
         ("server", {"msvc-6.0-sp5", "msvc-6.0-sp5-crt"}),
     ],
 )
@@ -1313,9 +1313,9 @@ def test_setup_toolchains_uses_edition_digest_pins(
 
 def test_custom_commands_use_explicit_only_deps() -> None:
     # Without DEPENDS_EXPLICIT_ONLY, implicit deps on command outputs
-    # retrigger the CTL/RC/export stamps on unrelated configures.
+    # retrigger the RC/export stamps on unrelated configures.
     clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
-    assert clients.count("DEPENDS_EXPLICIT_ONLY") >= 2
+    assert "DEPENDS_EXPLICIT_ONLY" in clients
     server = (ROOT / "cmake/server.cmake").read_text(encoding="utf-8")
     assert "DEPENDS_EXPLICIT_ONLY" in server
 
@@ -1348,13 +1348,20 @@ def test_documented_uvx_invocations_are_frozen() -> None:
     assert "uvx --frozen --python 3.14.10" in build
 
 
-def test_supp_object_set_verified_at_configure() -> None:
-    # clients.cmake links every .obj in supp/; a stray file silently
-    # entered the GoldTL image. Configure must fail unless documented set.
+def test_every_client_library_is_pinned() -> None:
+    # The T&L images depend on every library of the link line: each local one
+    # must carry a hash that configure checks.
     sdk = (ROOT / "cmake/verify-sdk-inputs.cmake").read_text(encoding="utf-8")
-    assert "references/dxsdk8/supp" in sdk
-    assert "pchintel-2" in sdk
-    assert "DX8 supplementary object set mismatch" in sdk
+    config = tomllib.loads((ROOT / "rebrew-project.toml").read_text(encoding="utf-8"))
+    for target in ("Europa1400Gold_TL.exe", "GildeGold_TL.exe"):
+        libraries = [
+            path
+            for path in config["targets"][target]["external_libs"].values()
+            if path.startswith(("references/vs2003-psdk/", "references/dxsdk8/"))
+        ]
+        assert len(libraries) == 18, libraries
+        for path in libraries:
+            assert f'"{path}"' in sdk, path
 
 
 def test_gate_timings_name_build_mode_on_every_line() -> None:
@@ -1427,17 +1434,17 @@ def test_setup_rejects_cmake_below_3_21_before_sync(tmp_path: Path) -> None:
 
 
 def test_setup_names_native_tools_when_absent() -> None:
-    # GoldTL configure needs llvm-ar and gate.sh needs wine+mingw; setup
+    # The client links need llvm-mc and gate.sh needs wine+mingw; setup
     # previously never probed them, so a Python-only-complete setup still
     # failed first at configure/gate time naming neither remedy here.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-    assert "for tool in llvm-ar llvm-rc llvm-cvtres llvm-mc 7z cabextract" in makefile
+    assert "for tool in llvm-mc 7z cabextract" in makefile
     assert "sudo apt-get install llvm p7zip-full cabextract" in makefile
-    assert makefile.index("llvm-ar") < makefile.index("sync --frozen --extra dev")
+    assert makefile.index("llvm-mc") < makefile.index("sync --frozen --extra dev")
     # The Python-only target must stay free of the native probes.
     python_target = makefile.split("setup-python:")[1].split("\n\n")[0]
     recipe = "\n".join(line for line in python_target.splitlines() if line.startswith("\t"))
-    assert "llvm-ar" not in recipe
+    assert "llvm-mc" not in recipe
     assert "wine" not in recipe
 
 

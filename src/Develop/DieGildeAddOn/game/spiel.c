@@ -12544,8 +12544,7 @@ float gm_CalcLevelProductionBonus(int idx)
 
 #if defined(REBREW_SERVER)
 /* Client-only (TL 0x50bc10, discarded): formats amount of item type in trade units as
- * "[-]1.234.567<0x11>", grouping thousands with dots. The client calls _itoa; itoa is its old name,
- * which OLDNAMES resolves after xtoa.obj loads for getqloc.obj. */
+ * "[-]1.234.567<0x11>", grouping thousands with dots. */
 void gm_FormatPrice(int amount, unsigned char type, char* out)
 {
 	char digits[0x40];

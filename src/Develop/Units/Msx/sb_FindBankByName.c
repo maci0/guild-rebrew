@@ -13,7 +13,7 @@ int* sb_FindBankByName(int bank_name)
 
 	bank = (SB_SAMPLE_BANK*) sb_BankListHead;
 	while (bank != 0) {
-		if (_strnicmp(bank->bank_name, (const char*) bank_name, sizeof(bank->bank_name)) == 0) {
+		if (strnicmp(bank->bank_name, (const char*) bank_name, sizeof(bank->bank_name)) == 0) {
 			break;
 		}
 		bank = bank->next_bank;

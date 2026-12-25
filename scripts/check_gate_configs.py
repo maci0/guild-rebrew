@@ -45,14 +45,13 @@ EXTRA_TOML_GLOBS = (
 INVENTORY_GLOB = "db/inventory-*.json"
 # Build/link inputs no tool hook selects by type, shown read by CMake or
 # the gate: layout blobs (verify --whole-binary; CMake LINK_DEPENDS/@rsp),
-# module .def files (cmake/server.cmake /DEF + target_sources), stub
-# link/resource inputs (clients.cmake LINK_DEPENDS, RC compile), vendor
+# module .def files (cmake/server.cmake /DEF + target_sources), client
+# resources (clients.cmake RC compile), vendor
 # patches + pristine hashes (rebrew library vendor), the checkpoint
 # exceptions the gate reads, and .python-version (CMake buildinfo hashes
 # it; uv reads it). A malformed one linked/committed clean before.
 LAYOUT_GLOB = "layout/*/*"
 DEF_GLOB = "src/*.def"
-STUB_GLOB = "stubs/*/*.rsp"
 # Stub-generator inputs/outputs (stubs/README.md regen command):
 # SCAFFOLD.txt is the --footer appended to both generated symbol_stubs.c
 # files and unresolved.txt the --log they are generated from; an empty
@@ -66,7 +65,7 @@ STUB_JSON_GLOB = "stubs/*/*.json"
 # the docs/ ownership audit docs/data-ownership.md links. Parse-only:
 # a truncated one committed clean before (no hook selected either).
 EVIDENCE_JSON_GLOBS = ("src/*.json", "docs/data-ownership-evidence.json")
-RESOURCE_GLOBS = ("stubs/*/res/*.rc", "stubs/*/res/*.ico")
+RESOURCE_GLOBS = ("stubs/res/*.rc", "stubs/res/*.ico")
 VENDOR_GLOBS = ("references/vendor/*/*.patch", "references/vendor/*/pristine.sha256")
 # Vendored trees CMake compiles (CMakeLists.txt: references/zlib,
 # references/minizip via references/zlib-1.1.3/contrib/minizip) and the
@@ -376,7 +375,6 @@ def _extra_covered(rel: str) -> bool:
     patterns = (
         LAYOUT_GLOB,
         DEF_GLOB,
-        STUB_GLOB,
         *STUB_TEXT_GLOBS,
         *RESOURCE_GLOBS,
         *VENDOR_GLOBS,
@@ -498,7 +496,7 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
         rel = path.relative_to(root).as_posix()
         if _wanted(rel):
             errors += _check_layout_file(root, rel)
-    for pattern in (DEF_GLOB, STUB_GLOB, *STUB_TEXT_GLOBS, *RESOURCE_GLOBS):
+    for pattern in (DEF_GLOB, *STUB_TEXT_GLOBS, *RESOURCE_GLOBS):
         for path in sorted(root.glob(pattern)):
             rel = path.relative_to(root).as_posix()
             if _wanted(rel):
@@ -597,7 +595,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             "gate configs parse (.clang-format/.clang-tidy/.cmake-format.json/"
             "pyproject/Makefile/TOML stores/script+stub+layout+vendor TOML/"
-            "db inventories/layout blobs/.def/stub rsp+resources+text/json/vendor patches/"
+            "db inventories/layout blobs/.def/client resources/stub text+json/vendor patches/"
             ".python-version/.gitignore/.gitattributes/"
             "checkpoint-exceptions/.pre-commit-config.yaml/shell scripts)"
         )

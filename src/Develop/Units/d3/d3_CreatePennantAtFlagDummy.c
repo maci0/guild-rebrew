@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char g_7f4cf4[];
-int _strcmpi(const char*, const char*);
+int strcmpi(const char*, const char*);
 void d3_TransformPoint(char*, float*, float*);
 int d3_CreateSceneModelObject(void*, void*, void*, const char*);
 void d3_ApplyWorldTransformToObject(void*, void*, void*);
@@ -18,7 +18,7 @@ char d3_CreatePennantAtFlagDummy(char* e, char* o)
 	float m[16];
 	void* obj;
 
-	if (_strcmpi(e, "dummy_FAHNE") != 0) {
+	if (strcmpi(e, "dummy_FAHNE") != 0) {
 		return 1;
 	}
 	rot[0] = 0;

@@ -11,7 +11,7 @@ typedef struct BoxVtx {
 
 typedef BoxVtx* (*BoxFn)(char* name, char* obj, float* m);
 
-int _strnicmp(const char* a, const char* b, int n);
+int strnicmp(const char* a, const char* b, int n);
 int strcmpi(const char* a, const char* b);
 void* realloc(void* p, int size);
 
@@ -24,7 +24,7 @@ char d3_CollectBkBoundingBox(char* name)
 	char* obj;
 	int i;
 
-	if (_strnicmp(name, "bk_", 3) != 0 && _strnicmp(name, "!bk_", 4) != 0) {
+	if (strnicmp(name, "bk_", 3) != 0 && strnicmp(name, "!bk_", 4) != 0) {
 		return 1;
 	}
 	for (i = 0; i < g_aux_entity_count; i++) {

@@ -137,7 +137,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 	strcpy(g_7e25e0, nt_ServerDllPath);
 	p = strrchr(g_7e25e0, 0x5c);
 	*p = 0;
-	_strupr(command);
+	strupr(command);
 
 	main_IniTextureDivider = GetPrivateProfileIntA("Gfx", "TextureDivider", 0, io_GameIniPath);
 	msx_MusicEnabled = GetPrivateProfileIntA("Sound", "msx", 0, io_GameIniPath);
@@ -146,7 +146,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 	main_FrameSkipRenderFlag = GetPrivateProfileIntA("Sound", "weather", 1, io_GameIniPath);
 
 	GetPrivateProfileStringA("General", "Bildmodus", "FULLSCREEN", text, 0x100, io_GameIniPath);
-	_strupr(text);
+	strupr(text);
 #if defined(REBREW_GOLD)
 	windowed = strcmp(text, "DIRECTWINDOW") == 0 ? 1 : 3;
 #else

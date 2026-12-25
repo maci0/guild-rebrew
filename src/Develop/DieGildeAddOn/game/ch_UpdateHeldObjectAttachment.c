@@ -22,7 +22,7 @@ void ch_UpdateHeldObjectAttachment(char* entity)
 		if (*(char**) (entity + 0x184) == 0) {
 			return;
 		}
-		sprintf(buf, "ob_%s", _strupr(name + 1));
+		sprintf(buf, "ob_%s", strupr(name + 1));
 		if (*(char**) (*(char**) (entity + 0x184) + 0x64) != 0 &&
 			strcmpi(*(char**) (*(char**) (entity + 0x184) + 0x64), buf) == 0) {
 			return;

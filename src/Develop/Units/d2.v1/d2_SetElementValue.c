@@ -64,7 +64,7 @@ void d2_SetElementValue(int id, ...)
 			*(int*) (sub + 0x1c) = firstValue;
 			*(int*) (sub + 0x18) = secondValue;
 			*(int*) (sub + 0x12c) = thirdValue;
-			_itoa(thirdValue, sub + 0x2c, 10);
+			itoa(thirdValue, sub + 0x2c, 10);
 			fl = *(int*) (sub + 0x28);
 			if (fl & 0x80) {
 				step = d2_GetValueStep(sub);

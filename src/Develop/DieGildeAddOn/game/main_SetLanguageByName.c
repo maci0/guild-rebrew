@@ -13,7 +13,7 @@ int main_SetLanguageByName(char* s)
 	int i;
 
 	strcpy(buf, s);
-	_strupr(buf);
+	strupr(buf);
 	main_LanguageId = 0xffff;
 	for (i = 0; i < 5; i++) {
 		if (strcmp(main_LanguageNames[i], buf) == 0) {

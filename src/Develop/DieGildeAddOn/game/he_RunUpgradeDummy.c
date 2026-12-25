@@ -173,7 +173,7 @@ void he_RunUpgradeDummy(char* o)
 					}
 				}
 				strcpy(tmp, (char*) src + 1);
-				_strupr(tmp);
+				strupr(tmp);
 				sprintf(name, "ob_%s", tmp);
 				io_FormatTextBuffer(buf, 0x1c2b, e, ((HE_ACTION_RECORD*) o)->f_ac.u16 * 2 + 0x9a8);
 				he_MessageBoxQuickjump(
