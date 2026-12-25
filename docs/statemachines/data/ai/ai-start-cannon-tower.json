@@ -301,7 +301,7 @@
         "gm_ResolveEntityById"
       ],
       "returns": "0",
-      "src": "ai_StartCannonTower:48",
+      "src": "ai_StartCannonTower:47",
       "doc": "No building of another owner passed the filter and the favor test, or its id does not resolve, so the plan is dropped."
     },
     {
@@ -312,7 +312,7 @@
         "gm_RandomMod",
         "gm_ResolveEntityById"
       ],
-      "src": "ai_StartCannonTower:48",
+      "src": "ai_StartCannonTower:47",
       "doc": "A target building is chosen."
     },
     {
@@ -323,7 +323,7 @@
         "gm_ComputeCannonShot"
       ],
       "returns": "0",
-      "src": "ai_StartCannonTower:55",
+      "src": "ai_StartCannonTower:54",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -336,7 +336,7 @@
         "gm_ComputeCannonShot"
       ],
       "doc": "The character will fire its cannon at the chosen building of another owner. first = {type 4, tower id}, second = {type 4, target building id}.",
-      "src": "ai_StartCannonTower:58"
+      "src": "ai_StartCannonTower:57"
     }
   ],
   "notes": [

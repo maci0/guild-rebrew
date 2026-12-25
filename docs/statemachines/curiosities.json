@@ -149,7 +149,7 @@
     "category": "bug",
     "machine": "ai-start-cannon-tower",
     "text": "When a computer player searches for a target within a favour range, for example a building of someone it likes at most 32 to 63 for a cannon tower shot, the search compares each favour with an uninitialised local variable for both bounds. A candidate passes only if its favour equals that stale value.",
-    "evidence": ["ai_FindEntityInFavorRange:38", "GOLDTL 0x004a5f6d", "ai_StartCannonTower:47"],
+    "evidence": ["ai_FindEntityInFavorRange:38", "GOLDTL 0x004a5f6d", "ai_StartCannonTower:46"],
     "basis": "source"
   },
   {
