@@ -424,7 +424,7 @@ static void d2_ShowCabinetSpyDialog_2(char* building)
 		return;
 	}
 	lst += gm_CalcPersonWealth(p->id);
-	count = ((int (*)(unsigned char)) amt_GetRoleLevel)(p->role) / 3 + 2;
+	count = amt_GetRoleLevel(p->role) / 3 + 2;
 	f = (float) count;
 	rolevals[0] = (int) f;
 	rolevals[1] = (int) (f * 1.5f);
@@ -1084,8 +1084,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 	query.mode = 6;
 	sel = d2_OpenTargetPicker(&query.kind, D2_LAEHMUNG_PICKER_TITLE, 0, 0);
 	if (he_HasNoActiveAction0x9b(sel) == 0) {
-		((void (*)(char*, int, unsigned short))
-			 io_FormatTextBuffer)(text, 0x4030, ((ENTITY_SLOT*) sel)->entity_index.u16);
+		io_FormatTextBuffer(text, 0x4030, ((ENTITY_SLOT*) sel)->entity_index.u16);
 		d2_ShowModalMessageBox(text, 0);
 		return;
 	}
