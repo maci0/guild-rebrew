@@ -34,6 +34,10 @@ _rebrew_verify_sdk_file("references/dxsdk8/lib/d3dx8.lib"
 _rebrew_verify_sdk_file("references/dxsdk8/lib/ddraw.lib"
   "372bffe705284588bf27eeec4a09eb541336e4c1ca2c78f0ec413f509b05c43f" 4540)
 
+# DirectInput import library of the DirectX 7.0 SDK (original of German Gold).
+_rebrew_verify_sdk_file("references/dxsdk7/lib/dinput.lib"
+  "ede4f49490d0b3569fb70be3efc967e82b71ad3e03548649f41792cde82c3332" 19022)
+
 # Visual Studio .NET 2003 Platform SDK libraries: the T&L clients need them all, server_de.dll
 # uses the import libraries when present.
 _rebrew_verify_sdk_file("references/vs2003-psdk/lib/kernel32.lib"
