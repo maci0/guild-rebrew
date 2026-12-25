@@ -1,5 +1,5 @@
+/* clang-format off */
 #include "Develop/Units/dd_vesa/dd_vesa.h"
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/client_d3_dialog.h"
@@ -8,39 +8,13 @@
 #include "Develop/Units/dd_vesa/dd_device.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
-
 #include <d3d.h>
 #include <ddraw.h>
 #include <stdio.h>
 #include <string.h>
 #include <windows.h>
-extern char dd_SoftwareClipRect[];
-extern int dd_DisplayMode;
-extern int dd_FlipParity;
-extern int dd_SoftwareBufferSize;
-extern unsigned char dd_BlueLoss;
-extern unsigned char dd_BlueShift;
-extern unsigned char dd_GreenLoss;
-extern unsigned char dd_GreenShift;
-extern unsigned char dd_RedLoss;
-extern unsigned char dd_RedShift;
-extern unsigned char dd_WaitForVsync;
-extern void* dd_FrontBuffer;
-extern void* dd_LockedPixels;
-extern void* dd_SoftwareBuffer;
-extern void* dd_WindowClipper;
-extern int d3_ScreenHeight;
-extern int d3_ScreenWidth;
-
-#ifndef DDERR_EXPIRED
-#define DDERR_EXPIRED MAKE_DDHRESULT(691)
-#endif
-#ifndef DDERR_OVERLAPPINGRECTS
-#define DDERR_OVERLAPPINGRECTS MAKE_DDHRESULT(270)
-#endif
-#ifndef DDERR_INVALIDSTREAM
-#define DDERR_INVALIDSTREAM MAKE_DDHRESULT(521)
-#endif
+#include <time.h>
+/* clang-format on */
 
 /* Direct3D 8 codes, as in d3d8.h. */
 #define D3DERR_WRONGTEXTUREFORMAT MAKE_DDHRESULT(2072)
@@ -63,6 +37,8 @@ extern int d3_ScreenWidth;
 #define D3DERR_INVALIDDEVICE MAKE_DDHRESULT(2155)
 #define D3DERR_INVALIDCALL MAKE_DDHRESULT(2156)
 #define D3DERR_DRIVERINVALIDCALL MAKE_DDHRESULT(2157)
+#define DD_METHOD(type, object, offset) ((type) (*(void***) (object))[(offset) / 4])
+#define DD_SOURCE "D:\\develop\\Units\\dd_vesa\\Dd_vesa.c"
 
 /* SIZE 0x20 */
 typedef struct DD_PIXEL_FORMAT {
@@ -95,19 +71,25 @@ typedef struct DD_CAPS {
 } DD_CAPS;
 
 typedef int(__stdcall* DD_CREATE_CLIPPER)(void*, unsigned int, void**, void*);
+
 typedef int(__stdcall* DD_CREATE_SURFACE)(void*, DD_SURFACE_DESC*, void**, void*);
+
 typedef int(__stdcall* DD_ENUM_DISPLAY_MODES)(void*, unsigned int, void*, int, int(__stdcall*)(int, int));
+
 typedef int(__stdcall* DD_SET_COOPERATIVE_LEVEL)(void*, HWND, unsigned int);
+
 typedef int(__stdcall* DD_SET_DISPLAY_MODE)(void*, unsigned int, unsigned int, int, unsigned int, unsigned int);
+
 typedef int(__stdcall* DD_GET_ATTACHED_SURFACE)(void*, DD_CAPS*, void**);
+
 typedef int(__stdcall* DD_GET_PIXEL_FORMAT)(void*, DD_PIXEL_FORMAT*);
+
 typedef int(__stdcall* DD_SET_CLIPPER)(void*, void*);
+
 typedef int(__stdcall* DD_SET_HWND)(void*, unsigned int, HWND);
 
-#define DD_METHOD(type, object, offset) ((type) (*(void***) (object))[(offset) / 4])
-#define DD_SOURCE "D:\\develop\\Units\\dd_vesa\\Dd_vesa.c"
-
 typedef struct IDirectDraw4 IDirectDraw4;
+
 typedef struct IDirect3D3 IDirect3D3;
 
 typedef int(__stdcall* DD_ENUMDEVICES_CB)(void*, char*, char*, DD_CAPS_DESC*, DD_CAPS_DESC*, int);
@@ -154,17 +136,33 @@ typedef struct {
 } Guid;
 
 typedef int(__stdcall* SurfLock)(void*, void*, unsigned int*, unsigned int, void*);
+
 typedef int(__stdcall* SurfRestore)(void*);
+
 typedef int(__stdcall* DD_PRESENT_BLT)(void*, RECT*, void*, RECT*, unsigned int, void*);
+
 typedef int(__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
 
+extern char dd_SoftwareClipRect[];
+extern int dd_DisplayMode;
+extern int dd_FlipParity;
+extern int dd_SoftwareBufferSize;
+extern unsigned char dd_BlueLoss;
+extern unsigned char dd_BlueShift;
+extern unsigned char dd_GreenLoss;
+extern unsigned char dd_GreenShift;
+extern unsigned char dd_RedLoss;
+extern unsigned char dd_RedShift;
+extern unsigned char dd_WaitForVsync;
+extern void* dd_FrontBuffer;
+extern void* dd_LockedPixels;
+extern void* dd_SoftwareBuffer;
+extern void* dd_WindowClipper;
 extern HWND dd_DriverCombo;
 extern HWND dd_DeviceCombo;
-extern int dd_LastDriver;
 extern DD_DRIVER dd_Drivers[];
-extern int DialogArgument1; /* bits per pixel */
+/* bits per pixel */
 extern unsigned int g_14635a4;
-extern int g_1464fc0;
 extern void* g_631208;
 extern void* g_631210;
 extern unsigned char g_631220;
@@ -196,14 +194,12 @@ extern int g_1463598;
 extern unsigned char g_1464fc4;
 extern unsigned char g_1463581;
 extern unsigned char g_14650e4;
-
 int io_ReadRegistryString(HKEY key, const char* name, char* out);
 int __stdcall DirectDrawEnumerateExA(
 	int(__stdcall* callback)(GUID*, char*, char*, void*, void*),
 	void* context,
 	unsigned int flags
 );
-
 int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, void* context, void* monitor);
 void dd_ExtractDeviceCaps(DD_CAPS_DESC* desc, DD_DEVICE* device);
 int dd_GetBitDepthFlag(int bits_per_pixel);
@@ -224,7 +220,6 @@ void* d3_LockSurface(void* surface, unsigned int flags);
 char dd_LockDrawingBufferWithWait(void);
 char dd_FillSurfaceRect(void* surface, void* rect, unsigned int color);
 void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, unsigned int blue);
-void dd_DrawLine16(int x, int y, int endX, int endY, int color);
 void dd_GetPixelMaskShifts(
 	unsigned int red,
 	unsigned int green,
@@ -236,9 +231,77 @@ void dd_GetPixelMaskShifts(
 	unsigned char* blueLoss,
 	unsigned char* blueShift
 );
-#pragma intrinsic(memset, memcpy, strcpy)
-#pragma optimize("y", off)
 
+int dd_LastDriver = -1;
+HWND dd_DeviceCombo = 0;
+HWND dd_DriverCombo = 0;
+void* dd_DDBase = 0;
+void* dd_DD = 0;
+void* dd_BackBuffer = 0;
+int dd_FlipParity = 0;
+void* dd_FrontBuffer = 0;
+void* dd_WindowClipper = 0;
+int DialogArgument5 = 0;
+int DialogArgument1 = 0;
+unsigned char dd_CpuHasMmx = 0;
+unsigned char dd_WaitForVsync = 0;
+unsigned char dd_BackBufferCleared = 0;
+unsigned char dd_BackBufferPresented = 0;
+char DialogArgument4 = 0;
+unsigned char dd_HasMode800x600 = 0;
+unsigned char dd_HasMode1024x768 = 0;
+unsigned char dd_HasMode1152x864 = 0;
+unsigned int g_1463568;
+int dd_ComResult;
+unsigned char dd_RedBits;
+HWND dd_Window;
+unsigned char dd_GreenShift;
+unsigned char dd_RedShift;
+unsigned int g_146357c;
+unsigned char dd_GreenBits;
+unsigned char dd_GreenLoss;
+void* dd_SoftwareBuffer;
+int dd_SurfacePitch;
+int dd_SoftwareBufferSize;
+void* dd_LockedPixels;
+unsigned int dd_BlueMask;
+void* g_14635a0;
+unsigned int g_14635a4;
+unsigned int dd_HalfMaskHigh;
+int dd_DisplayMode;
+int dd_DriverCount;
+char dd_SoftwareClipRect[16];
+DD_DEVICE dd_Devices[8];
+unsigned int g_1464fa0;
+unsigned int dd_RedMask;
+int dd_DeviceCount;
+int g_1464fac;
+unsigned int dd_GreenMask;
+unsigned int g_1464fb4;
+unsigned int dd_HalfMaskPair;
+unsigned char dd_BlueShift;
+unsigned char dd_BlueBits;
+int g_1464fc0;
+unsigned char dd_BlueLoss;
+unsigned char dd_GlyphIndexTable[256];
+HBITMAP dd_DibSection;
+unsigned char dd_RedLoss;
+int dd_SurfacePitchPixels;
+int d3d_LastResult;
+
+#ifndef DDERR_EXPIRED
+#define DDERR_EXPIRED MAKE_DDHRESULT(691)
+#endif
+
+#ifndef DDERR_OVERLAPPINGRECTS
+#define DDERR_OVERLAPPINGRECTS MAKE_DDHRESULT(270)
+#endif
+
+#ifndef DDERR_INVALIDSTREAM
+#define DDERR_INVALIDSTREAM MAKE_DDHRESULT(521)
+#endif
+
+#pragma optimize("y", off)
 /* ADDRESS: GOLD 0x00418ce0 */
 /* ADDRESS: GOLDDE 0x00418ce0 */
 void dd_BuildGlyphIndexTable(unsigned char* table)
@@ -1532,9 +1595,8 @@ int dd_GetBitDepthFlag(int bits_per_pixel)
 	}
 	return bits_per_pixel == 0x20 ? 0x100 : 0;
 }
-#pragma intrinsic(memset, memcpy, strcpy)
-#pragma optimize("y", off)
 
+#pragma optimize("y", off)
 /* ADDRESS: GOLD 0x0041c460 */
 /* ADDRESS: GOLDDE 0x0041c460 */
 int __stdcall dd_EnumDevicesCallback(
@@ -2008,8 +2070,6 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 	return 0;
 }
 
-/* clang-format on */
-
 /* ADDRESS: GOLD 0x0041cf60 */
 /* ADDRESS: GOLDDE 0x0041cf60 */
 void dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int context)
@@ -2134,7 +2194,6 @@ int __stdcall dd_EnumVideoModesCallback(int surface_desc, int requested_bpp)
 	}
 	return 1;
 }
-#pragma intrinsic(memset, memcpy, strcpy)
 
 /* Inferred from the DirectDraw4 enumeration and resolution-flag callback. */
 /* ADDRESS: GOLD 0x0041d230 */
@@ -3413,10 +3472,8 @@ void gfx_UnpackPixelRgb(int wert, unsigned char* ziel_0, unsigned char* ziel_1, 
 	*ziel_2 = (out << n);
 }
 
-/* clang-format on */
 /* ADDRESS: GOLD 0x0041e720 */
 /* dd_ReleaseSurface: if(arg) *(void**)0x146356c = arg->vtable[2](arg). */
-
 /* ADDRESS: GOLDDE 0x0041e720 */
 void dd_ReleaseSurface(void* a)
 {
@@ -3552,8 +3609,6 @@ void dd_DrawLine16(int x, int y, int endX, int endY, int color)
 		} while (1);
 	}
 }
-
-/* clang-format on */
 
 /* ADDRESS: GOLD 0x0041e8f0 */
 /* ADDRESS: GOLDDE 0x0041e8f0 */

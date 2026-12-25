@@ -298,40 +298,7 @@ void d3_UnlinkObject(D3_OBJECT* object)
 	object->flags0 &= ~2;
 }
 
-/* ADDRESS: GOLDDETL 0x0043b030 */
-/* ADDRESS: GOLDDE 0x00447190 */
-char d3_DestroyObject(D3_OBJECT* object)
-{
-	if (object != 0) {
-		d3_UnlinkObject(object);
-#ifdef REBREW_GOLD
-		d3_DisposeObject((int) object);
-#else
-		d3_DisposeObject((char*) object);
-#endif
-		return 1;
-	}
-	return 0;
-}
-
 /* Inferred auxiliary cleanup; per-record providers retain their native identities. */
 #ifdef REBREW_GOLD
 void d3_ReleaseMeshSlotTextures(char*);
 #endif
-/* ADDRESS: GOLDDETL 0x0044c340 */
-/* ADDRESS: GOLDDE 0x0045ccd0 */
-void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
-{
-	int i;
-	if (object->zusatz_flag && object->zeichendaten != 0) {
-		for (i = 0; i < 4; i++) {
-			if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
-				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
-				object->zeichendaten->zusatz[i].objekt = 0;
-				object->zeichendaten->zusatz[i].unbekannt_a = 0;
-				object->zeichendaten->zusatz[i].unbekannt_b = 0;
-				object->zeichendaten->zusatz[i].unbekannt_c = 0;
-			}
-		}
-	}
-}

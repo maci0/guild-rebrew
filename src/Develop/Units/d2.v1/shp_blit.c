@@ -1,38 +1,69 @@
-/* Blitters for run-length coded shapes on 16-bit surfaces. Inferred file name. */
 /* clang-format off */
-/* The header declares d2_BlitRleShapePal16 without its parameters, as its callers need it. */
-#define d2_BlitRleShapePal16 d2_BlitRleShapePal16_void
+
+#if defined(REBREW_GOLD)
+#define d2_BlitRleShapePal16 d2_BlitRleShapePal16_in_header
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+#if defined(REBREW_GOLD)
 #undef d2_BlitRleShapePal16
+#endif
 /* clang-format on */
 
-extern int d2_RenderSurfaceWidth;
+#if defined(REBREW_GOLD)
+/* A 6-byte `jz` to the next instruction. The MSVC 6 inline assembler shrinks
+ * `jz LABEL` to 2 bytes but keeps `jz $+6` at full size. clang's inline
+ * assembler parser (used only by clang-tidy) has no `$`, so it sees a nop. */
+#define JZ_NEXT_LONG jz $ + 6
+#endif
+
 extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
 extern unsigned int shp_HalfPixelMask32;
-#ifdef REBREW_GOLD
+
+#if defined(REBREW_GOLD)
 extern unsigned char shp_BlitMode;
 extern unsigned int shp_BlitHeight;
 extern int d2_DarkenRectWidth;
 extern unsigned short* shp_ColorRemapTable16;
 extern unsigned short* shp_PaletteLookup16;
 extern unsigned int shp_FillColor32;
+void d2_DarkenRect16(unsigned int*, unsigned int, int);
 #endif
 
-#ifdef REBREW_GOLD
-int d2_RleSpriteDataOffset = 50;
+#if defined(REBREW_GOLD)
+extern int d2_RleSpriteDataOffset;
 int d2_RleClipCurX;
 int d2_RleClipY;
 int d2_RleClipStartX;
-#else
-int d2_RleSpriteDataOffset;
 #endif
 int d2_RleSpriteRowSkip;
+
+#if defined(REBREW_GOLD)
+int d2_RleSpriteDataOffset = 50;
+#endif
+
+#if !defined(REBREW_GOLD)
+int d2_RleSpriteDataOffset;
+#endif
 int d2_RleSpriteRows;
 
-#ifdef REBREW_GOLD
-void d2_DarkenRect16(unsigned int*, unsigned int, int);
+#if defined(REBREW_GOLD)
+unsigned short g_f8a11c;
+#endif
+unsigned char shp_ActivePalette[1024];
 
+#if defined(REBREW_GOLD)
+int g_f8a630;
+int d2_DarkenRectWidth;
+unsigned int shp_FillColor32;
+unsigned int shp_BlitHeight;
+unsigned int g_f8a640;
+unsigned short* shp_PaletteLookup16;
+unsigned char shp_BlitMode;
+#endif
+
+#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047ce50 */
 /* ADDRESS: GOLDDE 0x0047ce60 */
 void d2_BlitClippedRegion(int x, int y, int width, int height, char* surface)
@@ -64,8 +95,8 @@ void d2_SetBlitParams(void* dst, void* src, void* buffer, short width, short hei
 	*(unsigned int*) &d2_DarkenRectWidth = (unsigned short) width;
 	shp_BlitMode = (unsigned char) mode;
 }
-#endif
 
+#endif
 /* Draws an RLE shape on a 16-bit surface, clipped to d2_ClipTop and
  * d2_ClipBottom, in the draw mode stored at header byte 0xd: 0 copy,
  * 1 and 4 50% blend, 2 shadow, 3 colour remap, 5 solid fill. The
@@ -942,16 +973,7 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 #endif
 }
 
-#ifdef REBREW_GOLD
-/* A 6-byte `jz` to the next instruction. The MSVC 6 inline assembler shrinks
- * `jz LABEL` to 2 bytes but keeps `jz $+6` at full size. clang's inline
- * assembler parser (used only by clang-tidy) has no `$`, so it sees a nop. */
-#ifdef __clang__
-#define JZ_NEXT_LONG nop
-#else
-#define JZ_NEXT_LONG jz $ + 6
-#endif
-
+#if defined(REBREW_GOLD)
 /* Draws an RLE shape on a 16-bit surface like d2_BlitRleSprite, also
  * clipped per pixel against d2_ClipLeft and d2_ClipRight with the
  * column counter d2_RleClipCurX. The original is one inline assembly
@@ -2205,4 +2227,5 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 	/* clang-format on */
 #endif
 }
+
 #endif

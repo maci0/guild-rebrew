@@ -8,9 +8,8 @@
 /* TU-local externs: no subsystem header declares these yet. */
 extern int d2_CityMapPreviewSurface;
 extern char d2_ResourceBaseDir[];
-/* Screen units per map unit; the wide maps use 7.5. */
-float d2_CityMapScale = 5.33f;
 
+extern float d2_CityMapScale;
 int d2_LoadBmp24Surface(char*);
 int d2_CreateTiledSurface(int, int, int, int, int*, int);
 #if !defined(REBREW_GOLD)

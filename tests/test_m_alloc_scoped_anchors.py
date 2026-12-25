@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEVELOP = ROOT / "src/Develop"
 
 EXPECTED = {
-    "Units/d3/d3_scene_helpers.c": {
+    "Units/d3/d3_particle.c": {
         "d3_SetEffectPosition": [
             ("GOLD", "0x00455a10"),
             ("GOLDTL", "0x004526d0"),
@@ -24,19 +24,16 @@ EXPECTED = {
             ("GOLDDE", "0x00455a20"),
         ]
     },
-    "Units/m_alloc/d3_TriggerEmitter.c": {
-        "d3_TriggerEmitter": [
-            ("GOLD", "0x0040f8a0"),
-            ("GOLDDE", "0x0040f8a0"),
-        ],
+    "Units/cmd/cmd_d3.c": {
+        "d3_TriggerEmitter": [("GOLD", "0x0040f8a0"), ("GOLDDE", "0x0040f8a0")],
+        "evt_SetEmitterFlags": [("GOLD", "0x0040f5d0"), ("GOLDDE", "0x0040f5d0")],
+        "evt_SetEmitterSize": [("GOLDTL", "0x004101d0"), ("GOLDDETL", "0x0040efd0")],
+        "d3_UpdateParticleTimeAndAlpha": [("GOLD", "0x0040f4f0"), ("GOLDDE", "0x0040f4f0")],
     },
-    "Units/d3/d3s_AllocCache.c": {
-        "d3s_AllocCache": [
-            ("GOLDTL", "0x00456530"),
-            ("GOLDDETL", "0x0044bcf0"),
-        ]
+    "Units/d3/d3_shadow.c": {
+        "d3s_AllocCache": [("GOLDTL", "0x00456530"), ("GOLDDETL", "0x0044bcf0")]
     },
-    "Units/d3/d3sndw_Init.c": {
+    "Units/d3_tools/d3snd.c": {
         "d3sndw_Init": [
             ("GOLD", "0x00417ec0"),
             ("GOLDTL", "0x00419480"),
@@ -45,10 +42,7 @@ EXPECTED = {
         ]
     },
     "Units/d8_vesa/d8_vesa.c": {
-        "d3_RemoveDisplayAdapter": [
-            ("GOLDTL", "0x0041a2c0"),
-            ("GOLDDETL", "0x00418000"),
-        ]
+        "d3_RemoveDisplayAdapter": [("GOLDTL", "0x0041a2c0"), ("GOLDDETL", "0x00418000")]
     },
     "Units/d3_tools/d3_tools.c": {
         "d3_SetSnowEffectOptions": [
@@ -66,7 +60,7 @@ EXPECTED = {
             ("GOLDDE", "0x0043e820"),
         ]
     },
-    "Units/d3/d3sm_CreateMap.c": {
+    "Units/d3/d3_supermap.c": {
         "d3sm_CreateMap": [
             ("GOLD", "0x0045eea0"),
             ("GOLDTL", "0x0045b700"),
@@ -74,7 +68,7 @@ EXPECTED = {
             ("GOLDDE", "0x0045eeb0"),
         ]
     },
-    "DieGildeAddOn/game/d3snd_StopTrackedVoices.c": {
+    "DieGildeAddOn/game/sound_control.c": {
         "d3snd_StopTrackedVoices": [
             ("GOLD", "0x004c01b0"),
             ("GOLDTL", "0x004c09b0"),
@@ -90,19 +84,7 @@ EXPECTED = {
             ("GOLDDE", "0x00428eb0"),
         ]
     },
-    "DieGildeAddOn/game/evt_SetEmitterFlags.c": {
-        "evt_SetEmitterFlags": [
-            ("GOLD", "0x0040f5d0"),
-            ("GOLDDE", "0x0040f5d0"),
-        ],
-    },
-    "DieGildeAddOn/game/evt_SetEmitterSize.c": {
-        "evt_SetEmitterSize": [
-            ("GOLDTL", "0x004101d0"),
-            ("GOLDDETL", "0x0040efd0"),
-        ]
-    },
-    "DieGildeAddOn/game/gm_AllocAmbientAnimals.c": {
+    "DieGildeAddOn/auxillary/animals.c": {
         "gm_AllocAmbientAnimals": [
             ("GOLDTL", "0x004bbd20"),
             ("GOLDDETL", "0x004a9c70"),
@@ -161,7 +143,7 @@ EXPECTED = {
             ("GOLDDE", "0x00531ba0"),
         ]
     },
-    "DieGildeAddOn/game/hmt_CreateBinaryFile.c": {
+    "DieGildeAddOn/ai/hst_ruler.c": {
         "hmt_CreateBinaryFile": [
             ("GOLD", "0x004ac440"),
             ("GOLDTL", "0x004ac560"),
@@ -169,54 +151,40 @@ EXPECTED = {
             ("GOLDDE", "0x004ac440"),
         ]
     },
-    "Units/Msx/msx_OpenDigOutput.c": {
+    "Units/sfx/sfx.c": {
         "msx_OpenDigOutput": [
             ("GOLDTL", "0x0042a120"),
             ("GOLDDETL", "0x00424ab0"),
             ("GOLDDE", "0x0042b7c0"),
-        ]
-    },
-    "Units/Msx/msx_ReleaseWaveDriver.c": {
+        ],
         "msx_ReleaseWaveDriver": [
             ("GOLD", "0x0042b970"),
             ("GOLDTL", "0x0042a2d0"),
             ("GOLDDETL", "0x00424c60"),
             ("GOLDDE", "0x0042b970"),
-        ]
+        ],
     },
-    "Units/Msx/sb_Init.c": {
+    "Units/sb/sb.c": {
         "sb_Init": [
             ("GOLD", "0x00425bc0"),
             ("GOLDTL", "0x00421fe0"),
             ("GOLDDETL", "0x0041eeb0"),
             ("GOLDDE", "0x00425bc0"),
-        ]
-    },
-    "Units/d3/d3_UpdateParticleTimeAndAlpha.c": {
-        "d3_UpdateParticleTimeAndAlpha": [
-            ("GOLD", "0x0040f4f0"),
-            ("GOLDDE", "0x0040f4f0"),
-        ]
-    },
-    "DieGildeAddOn/loadsave/ls_CaptureSavePreview.c": {
-        "ls_CaptureSavePreview": [
-            ("GOLD", "0x005d72b0"),
-            ("GOLDDE", "0x005d7160"),
-            ("GOLDTL", "0x005e3d20"),
-            ("GOLDDETL", "0x005c5270"),
-        ]
-    },
-    "Units/Msx/sb_LoadSampleBank.c": {
+        ],
         "sb_LoadSampleBank": [
             ("GOLD", "0x00426950"),
             ("GOLDTL", "0x00422dc0"),
             ("GOLDDETL", "0x0041fc40"),
             ("GOLDDE", "0x00426950"),
-        ]
+        ],
+        "sbs_AddSampleToSet": [("GOLDTL", "0x00424270")],
     },
-    "Units/Msx/sbs_AddSampleToSet.c": {
-        "sbs_AddSampleToSet": [
-            ("GOLDTL", "0x00424270"),
+    "DieGildeAddOn/windows/options.c": {
+        "ls_CaptureSavePreview": [
+            ("GOLD", "0x005d72b0"),
+            ("GOLDDE", "0x005d7160"),
+            ("GOLDTL", "0x005e3d20"),
+            ("GOLDDETL", "0x005c5270"),
         ]
     },
     "DieGildeAddOn/auxillary/routes.c": {
@@ -308,10 +276,7 @@ EXPECTED = {
             ("GOLDDETL", "0x0041bf00"),
             ("GOLDDE", "0x00422c60"),
         ],
-        "m_pool_clear": [
-            ("GOLDTL", "0x0041e440"),
-            ("GOLDDETL", "0x0041bf30"),
-        ],
+        "m_pool_clear": [("GOLDTL", "0x0041e440"), ("GOLDDETL", "0x0041bf30")],
         "m_pool_info": [("GOLDTL", "0x0041e490")],
         "m_pool_stats": [("GOLDTL", "0x0041e4d0")],
     },
@@ -351,7 +316,7 @@ def test_scoped_library_imports_use_sdk_declarations() -> None:
     assert "__declspec(dllimport) int __stdcall CreateDirectoryA" not in init
     assert "typedef void* HWND;" not in init
 
-    dig = (DEVELOP / "Units/Msx/msx_OpenDigOutput.c").read_text(encoding="latin-1")
+    dig = (DEVELOP / "Units/sfx/sfx.c").read_text(encoding="latin-1")
     assert "__declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen" in dig
     assert "__declspec(dllimport) int __stdcall AIL_get_preference" in dig
     assert "#include <string.h>" not in dig
@@ -366,9 +331,9 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
         "Units/d8_vesa/d8_vesa.c": ("#include <string.h>", "memmove("),
         "Units/d3_tools/d3_tools.c": ("#include <stdlib.h>", "rand()"),
         "Units/d3/d3_event.c": ("#include <string.h>", "strncpy("),
-        "Units/d3/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
+        "Units/d3/d3_supermap.c": ("#include <stdlib.h>", "abs(n)"),
         "Units/script/script.c": ("#include <string.h>", "memset("),
-        "DieGildeAddOn/game/hmt_CreateBinaryFile.c": (
+        "DieGildeAddOn/ai/hst_ruler.c": (
             "#include <windows.h>",
             "GetPrivateProfileStringA(",
         ),
@@ -382,23 +347,23 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     snow = (DEVELOP / "Units/d3_tools/d3_tools.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in snow
     assert "memcpy(" in snow
-    dig = (DEVELOP / "Units/Msx/msx_OpenDigOutput.c").read_text(encoding="latin-1")
+    dig = (DEVELOP / "Units/sfx/sfx.c").read_text(encoding="latin-1")
     assert "#pragma optimize" in dig
-    wave = (DEVELOP / "Units/Msx/msx_ReleaseWaveDriver.c").read_text(encoding="latin-1")
+    wave = (DEVELOP / "Units/sfx/sfx.c").read_text(encoding="latin-1")
     assert "__declspec(dllimport) unsigned int __stdcall AIL_waveOutClose(int);" in wave
     assert "AIL_waveOutClose(((MSX_DIG_DRIVER*) wave_driver)->driver_handle);" in wave
     assert "0x6623a8" not in wave
-    init_sb = (DEVELOP / "Units/Msx/sb_Init.c").read_text(encoding="latin-1")
+    init_sb = (DEVELOP / "Units/sb/sb.c").read_text(encoding="latin-1")
     assert "#include <stdlib.h>" in init_sb
     assert "#include <time.h>" in init_sb
     assert "srand(time(0));" in init_sb
     assert "sprintf(sb_LogBuffer" in init_sb
-    bank = (DEVELOP / "Units/Msx/sb_LoadSampleBank.c").read_text(encoding="latin-1")
+    bank = (DEVELOP / "Units/sb/sb.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in bank
     assert "strcpy(bank_path" in bank
     assert "strncpy(bank->bank_name" in bank
     assert "fread(&file_header" in bank
-    add = (DEVELOP / "Units/Msx/sbs_AddSampleToSet.c").read_text(encoding="latin-1")
+    add = (DEVELOP / "Units/sb/sb.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in add
     assert "strncpy(" in add
     for name in EXPECTED:

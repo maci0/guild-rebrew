@@ -8,14 +8,14 @@
 
 /* Stub bodies ignore their parameters; bcc would stop at its 100-warning limit. */
 #ifdef __BORLANDC__
-#pragma warn - par
+#pragma warn -par
 #endif
 
 /* Global variable stubs */
 #include <time.h>
 
 int cut_DuelTurnPhase = 0;
-int g_1464fc0 = 0;
+int g_6333fc = 0;
 int g_92cac0 = 0;
 int g_entity_ref_table = 0;
 char g_gap_10035410[28] = {0};
@@ -24,30 +24,11 @@ int plt_NextDynamicMapEntryId = 0;
 unsigned char srv_ConnectionSlots[22566276] = {0};
 
 /* String literal globals */
-char s_Unknown_winsock_error_u[1] = "";
-char s_WSAECONNABORTED[1] = "";
-char s_WSAECONNRESET[1] = "";
-char s_WSAEFAULT[1] = "";
-char s_WSAEINPROGRESS[1] = "";
-char s_WSAEINTR[1] = "";
-char s_WSAEINVAL[1] = "";
-char s_WSAEMSGSIZE[1] = "";
-char s_WSAENETDOWN[1] = "";
-char s_WSAENETRESET[1] = "";
-char s_WSAENOTCONN[1] = "";
-char s_WSAENOTSOCK[1] = "";
-char s_WSAEOPNOTSUPP[1] = "";
-char s_WSAESHUTDOWN[1] = "";
-char s_WSAETIMEDOUT[1] = "";
-char s_WSAEWOULDBLOCK[1] = "";
-char s_WSANOTINITIALISED[1] = "";
 
 /* Special forwarding stubs */
 int ch_MorphFrameValue = -1;
 
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
-
-#include "Develop/Units/m_alloc/group_node.h"
 
 /* Function stubs */
 int __cdecl ai_RunBetriebUpgraden(void)
@@ -98,11 +79,16 @@ void __cdecl d3_SetInteriorLightingDefaults(void)
 {
 }
 
-/* Comparison scaffold only. Placeholder storage and functions so one client link can resolve
- * symbols that no configured provider defines. An array extent is the first file-scope declaration
- * the generator found under src/. A name with no declaration is int = 0 (4 bytes), or char name[1]
- * when the C name starts with s_. This is not a recovered allocation or an image owner. Import
- * slots, the stock CRT, Miles, D3DX (TL), and references/zlib definitions are omitted. Do not link
- * server BSS owner files (src/bss_layout/bss_head.c, bss_head2.c, bss_late.c,
- * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c) into a client that compiles
- * this translation unit. */
+/* Comparison scaffold only. Placeholder storage and functions so one
+ * client link can resolve symbols that no configured provider defines.
+ * An array extent is the first file-scope declaration the generator
+ * found under src/. A name with no declaration is int = 0 (4 bytes),
+ * or char name[1] when the C name starts with s_. This is not a
+ * recovered allocation and not an image owner.
+ * Import slots, the stock CRT, Miles, D3DX (TL), and references/zlib
+ * definitions are omitted from this file. Do not link server BSS
+ * owner files (src/bss_layout/bss_head.c, bss_head2.c, bss_late.c,
+ * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
+ * into a client that compiles this translation unit.
+ */
+

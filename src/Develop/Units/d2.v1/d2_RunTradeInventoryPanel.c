@@ -213,7 +213,8 @@ extern char* g_entity_type_table;
 #else
 extern int gm_GameTime;
 static char str_panel_infopanel_marktstand[] = "panel\\infopanel_marktstand";
-static char str_Handel_Handel_Transport[] = "Handel\\Handel_Transport";
+
+extern char str_Handel_Handel_Transport[];
 #define PANEL_FORM_ID panel_form_id
 #define TRADE_TOWN_INDEX s1.trade_town_index
 #define cart_slot v24

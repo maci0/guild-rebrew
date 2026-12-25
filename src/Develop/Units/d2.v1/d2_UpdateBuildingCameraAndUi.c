@@ -3,7 +3,7 @@
 extern int io_RightButtonReleased;
 extern char io_LastKeyScancode;
 extern float d3_CameraTargetPos;
-int d3_ActiveCameraAnimation = 0;
+
 extern char* d3_ActiveCamera;
 extern float d3_SavedCameraPos[3];
 extern float d3_CameraTargetRotation[3];
@@ -314,7 +314,7 @@ done:
 extern int io_RightButtonReleased;
 extern char io_LastKeyScancode;
 extern float d3_CameraTargetPos;
-int d3_ActiveCameraAnimation = 0;
+
 extern char* d3_ActiveCamera;
 extern float d3_SavedCameraPos[3];
 extern float d3_CameraTargetRotation[3];

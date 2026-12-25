@@ -115,7 +115,8 @@ extern int ai_ResourceRequestCount, ai_ProductionGoodsCount;
 extern unsigned char* lpGebaeudePROT;
 extern char* gm_MarketEntity;
 static const float flt_1_0 = 1.0f;
-static const float flt_1_25 = 1.25f;
+
+extern const float flt_1_25;
 extern char* ai_CurrentMeisterBuilding;
 extern char* lpObjektePROT;
 

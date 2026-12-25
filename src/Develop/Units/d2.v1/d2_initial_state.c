@@ -2,12 +2,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-const int d2_CardSpriteBaseOffset = 24;
-/* The tutorial state is reached through the pointer only; its size is the distance to the next variable. */
-int d2_TutorialStateData[32];
+extern int d2_TutorialStateData[32];
 int* const d2_TutorialState = d2_TutorialStateData;
-const int d2_GraveSlotIconIds[4] = {725, 728, 732, 736};
-const int d2_GraveSlotObjektIds[4] = {502, 505, 509, 513};
+
 char d2_FormsPath[256] = "forms\\";
 float d2_UiCenterScale = 1.0f;
 #ifdef REBREW_GOLD
@@ -33,11 +30,7 @@ int d2_MouseCursorResourceId = -1;
 int d2_ExtraSymbolsResourceId = -1;
 int d2_HeadlineGoldBigResourceId = -1;
 int d2_RadioGroupCursorInit = 1;
-int d2_OverlayAnimSlotId = -1;
-int d2_MousePressedRectId = -1;
-int d2_TextCaretElementId = -1;
-int d2_ClipRight = 640;
-int d2_ClipBottom = 480;
+
 int d2_CombatCommandFormId = -1;
 int d2_CombatTurnTimerGaugeId = -1;
 int d2_CombatSpecialActionBtnId = -1;
@@ -78,38 +71,12 @@ int d2_EventBarLastCount = -1;
 unsigned char d2_ChatFilterChannelFlags[8] = {1, 1, 1, 1, 1, 1, 1, 1};
 int d2_QuickChatFormId = -1;
 int d2_HistoryMessageBoxForm = -1;
-int d2_ActionPopupCount = -1;
-int d2_ActionPopupSelectedIndex = -1;
+
 int d2_CompletedTutorialFlags[5] = {1, 1, 1, 1, 1};
-int d2_SceneTooltipFormId = -1;
-int d2_SceneTooltipEntityId = -1;
-int d2_SceneTooltipWindowId = -1;
-int d2_BuildMenuSelectedCategory = 6;
-int d2_CityScrollMapDragEnabled = 1;
-int d2_CardGameFormId = -1;
-const int d2_GraveyardActiveSlotIcons[4] = {2010, 2011, 2012, 2013};
 
 #ifndef REBREW_GOLD
 float d2_SpriteQuadScaleTable[3] = {1.0f, 1.0f, 1.5f};
 int d2_BackdropResourceId = -1;
-int d2_HoverTextEnabled = 1;
-int d2_HoverAnchorX = -1;
-int d2_HoverAnchorY = -1;
-int d2_DefaultShapeSurfaceFmt = 25;
-int d2_UseDxt5Textures = 1;
-int d2_MaxTextureSize = 1024;
+
 int d2_HudTopBarXOffsets[3] = {10, 124, 190};
-#endif
-
-#ifdef REBREW_GOLD
-int d2_TextCursorOffsetY = -7;
-int d2_GoldHoverAnchorX = -1;
-int d2_GoldHoverAnchorY = -1;
-int d2_GoldSelectionHoverAnchorY = -1;
-#endif
-
-#ifndef REBREW_GOLDDETL
-unsigned int shp_KeyColorRedMask = 0xff0000;
-unsigned char shp_KeyColorBlue[3] = {255};
-int d2_RenderSurfaceWidth = 800;
 #endif

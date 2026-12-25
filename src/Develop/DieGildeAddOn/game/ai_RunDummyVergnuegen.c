@@ -1,8 +1,0 @@
-/* ADDRESS: GOLDTL 0x00495a70 */
-/* ADDRESS: GOLDDETL 0x00484510 */
-/* ADDRESS: GOLD 0x00496090 */
-/* ADDRESS: GOLDDE 0x004960a0 */
-int ai_RunDummyVergnuegen(void)
-{
-	return 3;
-}
