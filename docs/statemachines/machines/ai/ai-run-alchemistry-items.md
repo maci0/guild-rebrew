@@ -50,7 +50,7 @@ stateDiagram-v2
 | 0 | any state | run | `o1_kind == 2 && mode == 1` | Item bought | The character buys the item without a seller; the flag marks that it has done so. | `ret = 0x48`<br>returns `0x48` | `cm_SendSellObjekt` `cm_RequestChangeBits` | `ai_RunAlchemistryItems:9` |
 | 1 | any state | run | `o1_kind == 2 && mode == 2 && o2_kind == 4 && seller_has_stock` | Item bought from seller | The character buys the item from an alchemist who has it in stock. | `ret = 0x48`<br>returns `0x48` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_SendSellObjekt` | `ai_RunAlchemistryItems:29` |
 | 2 | any state | run | `o1_kind == 2` | Rejected | Unknown buy mode, or the seller is gone or sold out. | `ret = 0`<br>returns `0` |  | `ai_RunAlchemistryItems:15` |
-| 3 | any state | run | `o1_kind == 1 && item_owned && use_ok` | Item used | The character uses the item. Note that the routine reports method 0x1c (use object for Ansehen), not 0x48. | `ret = 0x1c`<br>`effect_sign = direction == 1 ? 2 : (direction == -1 ? -1 : 0)`<br>returns `0x1c` | `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunAlchemistryItems:46` |
+| 3 | any state | run | `o1_kind == 1 && item_owned && use_ok` | Item used | The character uses the item. The routine reports method 0x1c (use object for Ansehen), not 0x48. | `ret = 0x1c`<br>`effect_sign = direction == 1 ? 2 : (direction == -1 ? -1 : 0)`<br>returns `0x1c` | `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunAlchemistryItems:46` |
 | 4 | any state | run |  | Rejected | Wrong order kind, item not owned, or the use failed. | `ret = 0`<br>returns `0` |  | `ai_RunAlchemistryItems:59` |
 
 ## Events

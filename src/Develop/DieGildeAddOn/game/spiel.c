@@ -438,7 +438,7 @@ int gm_GetPackedSeason(char* packed)
 	return *(short*) (packed + 2) % 4;
 }
 #else
-/* gm_GetSeasonFromDate -- (short)a[1] % 4. */
+/* gm_GetSeasonFromDate: (short)a[1] % 4. */
 /* ADDRESS: GOLDTL 0x00500e00 */
 /* ADDRESS: GOLDDETL 0x004ec510 */
 /* ADDRESS: GOLDDE 0x004fe330 */
@@ -11188,7 +11188,7 @@ unsigned short gm_AllocSpieler(
 		goto draw_tail;
 	}
 	/* Round 194: the parent-wins chain is ONE fault, not the five the
-	 * round-429 census implied, and not 344 bytes -- the chain proper is
+	 * round-429 census implied, and not 344 bytes; the chain proper is
 	 * ref 0x10018d5d-0x10018e0b, 45 instructions / 174 bytes, and OURS IS
 	 * ALSO 174 bytes with an EQUAL byte multiset and an EQUAL kind
 	 * multiset.  Zero instruction-length difference: it is a pure
@@ -11197,7 +11197,7 @@ unsigned short gm_AllocSpieler(
 	 * `mov [ebp+0xc],dl` / `mov eax,[esi+0x1d0]` / `mov [ebp+0x1d0],eax` /
 	 * `mov cl,[esi+0x217]` / `mov [ebp+0x217],cl`); msvc6 hoists all three
 	 * loads above all three stores because `slot` and `mother`/`father`
-	 * are independent heap pointers it cannot prove non-aliasing for --
+	 * are independent heap pointers it cannot prove non-aliasing for:
 	 * shapes 86b's mechanism seen from the LOAD side.  The STORES were
 	 * already in reference order on both sides; only the loads moved, so
 	 * do not re-diagnose this by reading store order.
@@ -11209,7 +11209,7 @@ unsigned short gm_AllocSpieler(
 	 * Residue after it was 10 branch displacements all off by a constant
 	 * -3, inherited from upstream rather than from this chain.
 	 * ALSO CORRECTED: this file's header claimed a 20-variant CFLAGS sweep
-	 * where "every one scores identically".  False -- `/Ow` is heavily
+	 * where "every one scores identically".  False: `/Ow` is heavily
 	 * load-bearing (766 -> 317 without it) while `/Oa` is entirely inert. */
 	slot[0xd] = 1;
 	if (mother[2] == 6 || mother[2] == 7 ||
@@ -11249,7 +11249,7 @@ unsigned short gm_AllocSpieler(
 			(float) ((double) *(float*) (slot + 0x88 + i * 0xc) * gm_InitialAttributeScale);
 	}
 	/* The reference draws this pair at 0x10018e77, AFTER the 14-iteration
-	 * trait loop -- the no-parent twin at 0x1001931b already sits after
+	 * trait loop; the no-parent twin at 0x1001931b already sits after
 	 * its own loop, and that asymmetry is what exposed the difference.
 	 * Defined above the loop, [0x124] pins its schedule across it. */
 	scale = (gm_RandomFloat01() + gm_InitialExtraTraitBias) * gm_InitialExtraTraitScale;

@@ -466,7 +466,7 @@
         "he_SetActionSubject",
         "cm_SendSetHE"
       ],
-      "doc": "The transporter is already booked into the destination, so the transport simply ends. +0xc4 is the destination: cm_SendSetHE(-1).",
+      "doc": "The transporter is already booked into the destination, so the transport ends. +0xc4 is the destination: cm_SendSetHE(-1).",
       "src": "0x0055f11d"
     },
     {

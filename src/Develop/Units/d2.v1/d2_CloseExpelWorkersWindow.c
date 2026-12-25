@@ -1,4 +1,4 @@
-/* d2_CloseExpelWorkersWindow -- d2_DestroyForm([0x62dda0]); [0x62dda0] = -1. */
+/* d2_CloseExpelWorkersWindow: d2_DestroyForm([0x62dda0]); [0x62dda0] = -1. */
 
 extern int d2_CardGameFormId;
 

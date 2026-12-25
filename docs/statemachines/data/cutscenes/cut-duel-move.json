@@ -55,7 +55,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The opponent dodged successfully in this round."
+      "doc": "The opponent dodged in this round."
     },
     {
       "name": "roll",

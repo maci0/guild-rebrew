@@ -29,10 +29,10 @@ Finding fields: Title | Severity (`critical`/`high`/`medium`/`low`) | Category |
 
 Output format:
 ## Applicability (targets, naming conventions, `data status`/`lint --pedantic` summary; stop if none)
-## Executive Summary (top eliminations/symbolizations/recoveries; verified changes)
-## Detailed Findings (grouped by category using fields above)
+## Executive summary (top eliminations/symbolizations/recoveries; verified changes)
+## Detailed findings (grouped by category using fields above)
 ## Type and Global Verification (`types check`, `data list`, `test` across affected targets)
-## Open Questions (ambiguous names or uncertain struct extents)
+## Open questions (ambiguous names or uncertain struct extents)
 
 Important:
 - Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-types.toml` (and never pass `--storage-kind` to `data set`).

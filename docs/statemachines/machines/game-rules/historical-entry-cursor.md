@@ -59,7 +59,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `advance` | gm_AdvanceHistoricalEntry() | A historical person was just created by amt_InitRulerEntity:74,89. |
-| `reset` | gm_LoadHistoricalTable() or gm_ResetHistoricalCursors() | The historical lists load successfully at start-up, or a new game starts from the main menu or the status button: both pending ids are set to the first key of their list. |
+| `reset` | gm_LoadHistoricalTable() or gm_ResetHistoricalCursors() | The historical lists load at start-up, or a new game starts from the main menu or the status button: both pending ids are set to the first key of their list. |
 | `load-save` | ls_LoadHighOfficeTargets(stream) | A savegame is loaded: the current and pending ids of both cursors are read from it. A read error sets all of them to -1. |
 | `load-failed` | historical table load fails | ai_LoadHistoricalDfn returns nonzero at start-up. |
 | `free` | gm_FreeHistoricalTable() | The lists are freed and every id is set to -1. |

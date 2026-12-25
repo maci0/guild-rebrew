@@ -22,10 +22,10 @@ Finding fields: Title | Severity (`critical`/`high`/`medium`/`low`) | Category |
 
 Output format:
 ## Applicability (targets, baseline `todo`/`status --json`; stop if none)
-## Executive Summary (top candidates; verified `STUB` -> `RELOC`/`EXACT` promotions)
-## Detailed Findings (grouped by category using fields above)
-## Remaining Blockers (functions short of `RELOC`/`EXACT` with exact insn causes)
-## Open Questions (flag/TU dependencies for maintainer review)
+## Executive summary (top candidates; verified `STUB` -> `RELOC`/`EXACT` promotions)
+## Detailed findings (grouped by category using fields above)
+## Remaining blockers (functions short of `RELOC`/`EXACT` with exact insn causes)
+## Open questions (flag/TU dependencies for maintainer review)
 
 Important:
 - Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-types.toml`; verdicts come only from `test`, `verify`, or `blocker`.

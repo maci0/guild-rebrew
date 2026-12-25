@@ -401,7 +401,7 @@
       ],
       "returns": "0x48",
       "src": "ai_StartAlchemistryItems:111",
-      "doc": "The remaining objects need no target and are simply used."
+      "doc": "The remaining objects need no target and are used."
     }
   ],
   "notes": [

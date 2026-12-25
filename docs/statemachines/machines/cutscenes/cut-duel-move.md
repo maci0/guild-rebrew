@@ -94,7 +94,7 @@ stateDiagram-v2
 | `choice` | input | int | 4 | 2 = taunt, 3 = dodge, 4 = shoot | Action chosen for this round. |
 | `over` | input | bool | 0 |  | The duel has already been decided. |
 | `success` | input | bool | 1 |  | The skill check went well: skill 2 for dodging, skill 4 against skill 4 for taunting, skill 3 for shooting. |
-| `opp_dodges` | input | bool | 0 |  | The opponent dodged successfully in this round. |
+| `opp_dodges` | input | bool | 0 |  | The opponent dodged in this round. |
 | `roll` | input | int | 10 | 0..29 | Random part of the damage. |
 | `downs` | input | bool | 0 |  | gm_CheckDuelKnockout finds the opponent's health ratio below 0.2. It runs after the hit roll but before this shot's damage is applied, and also after a miss. |
 | `taunted` | output | bool | 0 |  | The opponent is irritated and aims worse (two thirds of his chance). |

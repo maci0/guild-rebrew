@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Options page for resolution, detail levels, shadows, fog distance and camera limits. Accept stores the values, saves the ini file and applies them; a changed resolution additionally schedules a display restart. GOLDTL has a third button that opens the advanced graphics dialog.",
+  "summary": "Options page for resolution, detail levels, shadows, fog distance and camera limits. Accept stores the values, saves the ini file and applies them; a changed resolution also schedules a display restart. GOLDTL has a third button that opens the advanced graphics dialog.",
   "sources": [
     {
       "function": "d2_ShowGraphicsOptions",

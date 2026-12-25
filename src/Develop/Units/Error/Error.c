@@ -478,7 +478,7 @@ int WINAPI CrashDumpUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPoint
 									if (!instrType) {
 										goto next_frame;
 									}
-									/* The reference compares the State field ([esp+0x68], offset 0x10), not RegionSize (offset 0x0c) -- same constant, wrong field used to skip non-committed frames here. */
+									/* The reference compares the State field ([esp+0x68], offset 0x10), not RegionSize (offset 0x0c): same constant, wrong field used to skip non-committed frames here. */
 									if (mbi.State != 0x1000 /* MEM_COMMIT */) {
 										goto next_frame;
 									}
@@ -809,7 +809,7 @@ int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptio
 									if (!instrType) {
 										goto next_frame;
 									}
-									/* The reference compares the State field ([esp+0x68], offset 0x10), not RegionSize (offset 0x0c) -- same constant, wrong field used to skip non-committed frames here. */
+									/* The reference compares the State field ([esp+0x68], offset 0x10), not RegionSize (offset 0x0c): same constant, wrong field used to skip non-committed frames here. */
 									if (mbi.State != 0x1000 /* MEM_COMMIT */) {
 										goto next_frame;
 									}

@@ -1,4 +1,4 @@
-/* d3_DestroySceneRain -- if(![0x6f0d8c]){ d3_DestroyRain([0x6f0dbc]); [0x6f0dbc]=0; }. */
+/* d3_DestroySceneRain: if(![0x6f0d8c]){ d3_DestroyRain([0x6f0dbc]); [0x6f0dbc]=0; }. */
 
 #include "Develop/Units/d3/d3_object.h"
 

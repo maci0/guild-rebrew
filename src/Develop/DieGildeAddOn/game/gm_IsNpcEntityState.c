@@ -1,4 +1,4 @@
-/* gm_IsNpcEntityState -- a[2] in {2,5,4,3}. */
+/* gm_IsNpcEntityState: a[2] in {2,5,4,3}. */
 
 /* ADDRESS: GOLD 0x0047dd60 */
 /* ADDRESS: GOLDTL 0x0047d220 */

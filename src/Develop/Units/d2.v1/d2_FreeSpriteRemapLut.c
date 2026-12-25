@@ -1,4 +1,4 @@
-/* d2_FreeSpriteRemapLut -- if(![0xf8a630] && [0x6f0460]){ m_FreeTracked(h); [0x6f0460]=0; }. */
+/* d2_FreeSpriteRemapLut: if(![0xf8a630] && [0x6f0460]){ m_FreeTracked(h); [0x6f0460]=0; }. */
 
 int m_FreeTracked(int);
 

@@ -99,7 +99,7 @@ void d2_DestroyForm(int handle);
 /* inferred: two-argument form from d2_RunKreditFreigabeDialog */
 int d2_GetControlValue(int handle, int player);
 
-/* Entity value accessors. cm_RequestTransferCurrencyNoKill additionally returns int. */
+/* Entity value accessors. cm_RequestTransferCurrencyNoKill also returns int. */
 void cm_BeginPacketFieldDelta(char* base, int entity_id);
 void cm_AppendPacketFieldDelta(int a, int b, int off, void* value);
 void cm_AppendPacketFieldValue(int a, int b, int off, void* value);

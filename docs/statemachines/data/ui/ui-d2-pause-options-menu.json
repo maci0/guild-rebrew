@@ -42,7 +42,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The player actually loaded a save in the load screen (d2_ShowLoadGameMenu returned nonzero)."
+      "doc": "The player loaded a save in the load screen (d2_ShowLoadGameMenu returned nonzero)."
     },
     {
       "name": "quit_confirmed",

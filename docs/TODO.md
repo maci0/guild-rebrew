@@ -4,8 +4,8 @@
 
 `uv run --frozen rebrew status --all-targets --json` reports stored verdicts. C matches = object `EXACT` + `RELOC` minus whole-function assembly; README SVGs are canonical (`scripts/refresh_readme_status.py`). Client raw builds live under `build/consolidation-baseline-pp/` (absent in this worktree, so accounted `.text`/raw scores are omitted).
 
-- **English server**: byte-identical (286,720 bytes); 545/548 data rows verified (3 unchecked `.data`); 251/251 functions covered (22 `EXACT`, 229 `RELOC`; all also have linked `EXACT`).
-- **German server**: 249/249 functions matched (22 `EXACT`, 227 `RELOC`); 672/675 data rows verified (3 unchecked `.data`).
+- English server: byte-identical (286,720 bytes); 545/548 data rows verified (3 unchecked `.data`); 251/251 functions covered (22 `EXACT`, 229 `RELOC`; all also have linked `EXACT`).
+- German server: 249/249 functions matched (22 `EXACT`, 227 `RELOC`); 672/675 data rows verified (3 unchecked `.data`).
 - [Server gate](build.md#run-the-server-gate) · [Client comparison](../stubs/README.md). Snapshot under Rebrew 6.134.0 (`pyproject.toml`); run `uv run --frozen rebrew lint --warnings-as-errors --all-targets` for current warnings (`W020`: undocumented inline `__asm`; `W031`: stale/unchecked type bindings).
 
 ## Open work

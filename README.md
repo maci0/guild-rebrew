@@ -78,9 +78,9 @@ Substitute the selected function's VA; verify library attribution and native evi
 
 The [state machine atlas](https://maci0.github.io/guild-rebrew/) provides runnable game-logic state diagrams:
 
-- **By topic:** open [All systems of the game](https://maci0.github.io/guild-rebrew/#/m/game-systems) or press `/` to search machines, functions, and states.
-- **By C function:** [function index](docs/statemachines/functions.md).
-- **In-repo:** [Markdown edition](docs/statemachines/README.md) and [glossary](docs/statemachines/GLOSSARY.md).
+- By topic: open [All systems of the game](https://maci0.github.io/guild-rebrew/#/m/game-systems) or press `/` to search machines, functions, and states.
+- By C function: [function index](docs/statemachines/functions.md).
+- In-repo: [Markdown edition](docs/statemachines/README.md) and [glossary](docs/statemachines/GLOSSARY.md).
 
 Under Simulate, set inputs, fire events, and use Copy link to share state. Check notes first: [coverage](docs/statemachines/coverage.md) counts ruled files, not verified steps. See [open questions](docs/statemachines/open-questions.md) (unverified parts and C/native divergences) and [curiosities](docs/statemachines/curiosities.md) (evidenced bugs, exploits, dead code, oddities).
 

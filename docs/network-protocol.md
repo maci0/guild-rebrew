@@ -283,7 +283,7 @@ Sources: [system message handlers](../src/Develop/DieGildeAddOn/command/command.
 
 Sizes below are total frame bytes. `default` denotes the size routine's
 `0x91` fallback. Handler names identify dispatch entries. Phase-specific
-handling can precede either table, notably for handshake, lobby and save
+handling can precede either table, especially for handshake, lobby and save
 transfer. An entry alone establishes neither direction nor a complete body
 schema.
 

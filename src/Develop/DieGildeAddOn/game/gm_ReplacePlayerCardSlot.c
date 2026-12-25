@@ -1,4 +1,4 @@
-/* gm_ReplacePlayerCardSlot -- gm_ReplaceCardSlot(*0xf83654 + 4, arg). */
+/* gm_ReplacePlayerCardSlot: gm_ReplaceCardSlot(*0xf83654 + 4, arg). */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

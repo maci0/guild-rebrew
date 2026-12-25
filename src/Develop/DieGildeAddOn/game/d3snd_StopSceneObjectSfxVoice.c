@@ -1,4 +1,4 @@
-/* d3snd_StopSceneObjectSfxVoice -- tail-call the notifier when the record is present. */
+/* d3snd_StopSceneObjectSfxVoice: tail-call the notifier when the record is present. */
 
 int strncmp(int, int, int);
 void d3snd_StopSourceVoiceSafe(int);

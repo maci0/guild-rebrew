@@ -28,10 +28,10 @@ Finding fields: Title | Severity (`critical`/`high`/`medium`/`low`) | Category |
 
 Output format:
 ## Applicability (targets, `external_libs`, available `.lib`s; stop if none)
-## Executive Summary (findings across CRT/D3DX8/Miles/zlib; verified bindings/adoptions/retirements)
-## Detailed Findings (grouped by category using fields above)
+## Executive summary (findings across CRT/D3DX8/Miles/zlib; verified bindings/adoptions/retirements)
+## Detailed findings (grouped by category using fields above)
 ## Provider and Import Check (stock vs source providers; import parity)
-## Open Questions (inconclusive hits or missing archives)
+## Open questions (inconclusive hits or missing archives)
 
 Important:
 - Never patch `.lib` files or copy CRT source/data blobs into `src/`.

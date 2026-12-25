@@ -50,7 +50,7 @@ void* evt_FindScriptById(int);
 int evt_RequestScriptExit(int);
 void gm_ObjectsAvailble(int);
 
-/* Inferred command name; Gold additionally inflates and relights the replacement object. */
+/* Inferred command name; Gold also inflates and relights the replacement object. */
 
 /* ADDRESS: GOLD 0x004cac40 */
 /* ADDRESS: GOLDDE 0x004cac40 */

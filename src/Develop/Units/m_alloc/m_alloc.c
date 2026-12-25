@@ -48,8 +48,8 @@ extern void LogMessageInternal(const char*, int, const char*, int);
 
 /* Allocates memory through malloc and records its group and source tag. */
 
-/* Five truncated stub arrays used to live here -- s_m_alloc_header, s_Pointer_not_freed,
- * s_Memory_Shutdown_Anomaly, s_m_pool_alloc_tp_m_pool and s_m_pool_get_free_tp_m_pool -- each
+/* Five truncated stub arrays used to live here: s_m_alloc_header, s_Pointer_not_freed,
+ * s_Memory_Shutdown_Anomaly, s_m_pool_alloc_tp_m_pool and s_m_pool_get_free_tp_m_pool, each
  * holding only the FIRST BYTE of a string the reference has in full at that VA. This TU already
  * emits every one of those strings as a real `??_C@` COMDAT literal, from the call sites above:
  *
@@ -64,24 +64,24 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * the COMDAT run slide down into the reference's addresses (archived msvc6-c-shapes section 100: an
  * object's regular `.data` precedes its COMDATs). */
 
-/* m_init -- allocates and zeroes the packet pool (0x100068E0).
+/* m_init: allocates and zeroes the packet pool (0x100068E0).
  * Target 162 bytes; compiled 146. Of the 16-byte size delta, 12 bytes are the
  * target's dest-alignment memset prelude and 4 are the length's register
  * assignment around it (measured per region by .scratch/ipp-l3/accounting.py).
  * The prelude is (lea ecx,[edi+edi*2]; and ecx,3; sub
- * ebx,ecx; jle; rep stosb; ...; rep stosd; ...; rep stosb) -- an
+ * ebx,ecx; jle; rep stosb; ...; rep stosd; ...; rep stosb), an
  * unreproducible msvc6 expansion on this toolchain: msvc6 SP6 always
  * materializes runtime counts fresh into ecx and emits the plain
  * dword+tail form (archived docs/msvc6-allocator.md, "m_PoolAlloc /
  * srv_InitBuildingTypeTable" section). Probed 2026-08-27 for this exact
  * body: 15 C formulations (locals, unsigned/volatile/memory-resident
  * counts, dest-copy, reordered statements) x /O2 /Gd /Oy- plus an
- * /O1 /Ox /O2 /G5 /G6 /GB /Oi /Og- flag sweep -- zero prelude hits.
+ * /O1 /Ox /O2 /G5 /G6 /GB /Oi /Og- flag sweep: zero prelude hits.
  * Re-tested 2026-09-04, and the "unknown dest alignment" theory is
  * disproved: srv_InitBuildingTypeTable 0x1000b046 emits the prelude for a
  * link-time-constant dest (0x101de5a0, dword-aligned) with a constant
  * 0x3f0 length, where alignment is fully known. The prelude is also
- * not a whole-TU property -- m_AllocTracked contains both forms, and
+ * not a whole-TU property: m_AllocTracked contains both forms, and
  * gv_AllocGraveyardField 0x10010a94 (same m_AllocTracked dest, runtime
  * count) emits the plain form. What every one of the 6 prelude sites
  * shares is that both memset operands are reloaded from stack slots
@@ -100,8 +100,8 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * counts, a self-declared `memset(void*,int,int)` with #pragma intrinsic,
  * constant lengths up to 0x7ffffff0, non-zero fill, both operands homed
  * via volatile or address-taken locals, operands round-tripped through
- * globals, __inline and static wrappers, hand-written align-up splits)
- * -- zero prelude hits. The template is also absent from LIBC.LIB, so it
+ * globals, __inline and static wrappers, hand-written align-up splits):
+ * zero prelude hits. The template is also absent from LIBC.LIB, so it
  * is not an out-of-line CRT memset the linker inlined.
  * What DOES reproduce it byte-for-byte is an __asm block naming the two
  * operands as C variables (.scratch/memset_probe/a3.c): that alone
@@ -133,17 +133,17 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * attempt, so removing the pragma today scores the same 105; the pragma is
  * kept because it is the mechanism that does not depend on that flag.
  * The residual delta is the prelude itself, and it is not a scheduling or
- * residency problem -- it is a different template. Two independent proofs:
+ * residency problem; it is a different template. Two independent proofs:
  *   (a) `sub r,r` + `jle` with no intervening `test` does not exist in
  *       msvc6 output. Every C spelling of "difference <= 0" emits
  *       `sub; test; jle` (.scratch/ipp/p29.c, p30.c: 13 spellings), and
- *       `sub`+`jle` occurs at exactly 6 addresses in the whole binary --
+ *       `sub`+`jle` occurs at exactly 6 addresses in the whole binary:
  *       the 6 prelude sites, nowhere else (.scratch/ipp/subjle_scan.txt,
  *       576 catalog functions disassembled).
  *   (b) the inlined memset always orders its two reps
  *       `shr ecx,2; rep stosd; and ecx,3; rep stosb`. The prelude runs
- *       `rep stosb` FIRST, then `shr; rep stosd`, then a third `rep stosb`
- *       -- three reps against the template's two, in a different order.
+ *       `rep stosb` FIRST, then `shr; rep stosd`, then a third `rep stosb`:
+ *       three reps against the template's two, in a different order.
  * So the asm conclusion stands for a byte match.
  * Everything else matches: prologue, malloc call, the six zero stores,
  * and the tail (m_AllocRoot.name assignments hoisted above the
@@ -215,15 +215,15 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* whole-.text masked        53.37% -> 63.66%   game 92.08% -> 92.16% */
 /* */
 /* 2026-09-13 (round 118): node zero-stores in REVERSE order (next/count/ */
-/* size_max/count_max/size_total/count_total) -- object +1/+1 both rulers, */
+/* size_max/count_max/size_total/count_total): object +1/+1 both rulers, */
 /* linked 93 -> 92 (-1, confirmed after full rebuild).  The reversed order */
 /* contradicts the target's 0x14-first emission, so the gain is a downstream */
 /* scheduling accident, not a region fix; kept for the byte.  Aligned 230 */
-/* -> 225 falls -- position beat alignment again. */
+/* -> 225 falls; position beat alignment again. */
 /* */
 /* The span fix is the point: 656 vs 672 broke position alignment for every */
 /* symbol after this object (archived docs/TODO.md round 104).  The file was never */
-/* "13 bytes short" -- it was 2 bytes short in code and 16 bytes short in span. */
+/* "13 bytes short"; it was 2 bytes short in code and 16 bytes short in span. */
 /* */
 /* The 2 remaining target-only items are allocator: the reference keeps the */
 /* size-load in `edi`/`ecx` across the m_AllocatedBytes add where ours reloads. */
@@ -235,7 +235,7 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* has 11 of them: `+C242..+C252 nop` in the aligned diff).  Every "obj 658" / */
 /* "exact size" claim in this file and in the archived docs/TODO.md for this function came */
 /* from that misreading.  The reference is 658, so this function is 13 bytes */
-/* SHORT -- and a size error is what breaks whole-binary position alignment */
+/* SHORT, and a size error is what breaks whole-binary position alignment */
 /* (see archived docs/TODO.md round 92: m_AllocTracked's placed gap is -16). */
 /* */
 /* UPDATE 2026-09-13 (round 89): 265 -> 266 positional, aligned 207 -> 208 of 249 and */
@@ -244,14 +244,14 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* *node_slot; *node_slot = (*node_slot)->next; }` is exactly the direct */
 /* `while (node != 0) { ... prev = node; node = node->next; }`.  The alias was */
 /* added to force the search-loop spill, and it still does not reproduce the */
-/* one thing the target has -- an unfolded null test at the loop head */
+/* one thing the target has: an unfolded null test at the loop head */
 /* (`mov esi,0x117640a0; mov eax,esi; test eax,eax; je` at 0x100066b4): ours */
 /* proves the sentinel is nonzero and emits an unconditional `jmp` into the */
 /* body.  That 4-byte difference is what shifts every later byte in this */
 /* function, so `node_slot` buys nothing and costs a run. */
 /* UPDATE 2026-09-13 (round 87b): 263 -> 265/658, and the reconstruction's */
 /* uninitialised-pointer read is gone.  `(*prev_slot)->next = node;` used */
-/* `prev_slot`, which the source never assigns -- undefined behaviour that only */
+/* `prev_slot`, which the source never assigns, undefined behaviour that only */
 /* appeared to help because it made MSVC emit an extra `mov eax,[ecx]`.  The */
 /* reference emits a single indirection (`mov [ecx+0x24],edx`, one deref), which */
 /* is exactly `prev->next = node;`.  `prev` is always assigned before use: the */
@@ -273,14 +273,14 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* only closes with the 16-byte buffer, which is what puts buf on */
 /* [ebp-0x18] and leaves [ebp-8]/[ebp-4] free for size/node.  The reference */
 /* therefore has a latent 16-byte-buffer overflow on a tag whose first ':' */
-/* is at index >= 15 -- `strncpy(buf, tag, taglen)` is not capped by the */
+/* is at index >= 15: `strncpy(buf, tag, taglen)` is not capped by the */
 /* `taglen >= 0x10` warning above it.  Reproduced as-is: the goal is byte */
 /* identity, so the reference's own bug is the correct behaviour. */
 /* The overflow is worse than that check suggests.  The frame is fixed at */
 /* 0x118 with `buf` on [ebp-0x18], and the asm prelude's `sz` operand is */
 /* homed on [ebp-8] with the node on [ebp-4] (target 0x100066e2 / */
 /* 0x100066f1), so `buf` is exactly 16 bytes and nothing may be added to */
-/* it -- yet the OOM path at 0x100066f6 hands it to */
+/* it, yet the OOM path at 0x100066f6 hands it to */
 /* sprintf(buf, "Out of Memory Error: Malloc - Failed %s for %u bytes", tag, size), */
 /* a ~50-byte write.  The original server.dll smashes its own frame on that */
 /* path and the reconstruction now does the same, which is what byte */
@@ -574,7 +574,7 @@ void* m_alloc(unsigned int size, const char* tag)
 	 * -> 649 against the reference's 658, aligned instruction match 208 -> 211 of 249, one fewer
 	 * mismatch run, and the split pipeline's masked differing bytes unchanged at 6,528. The
 	 * positional `match_count` falls 266 -> 257 because the 4-byte insertion shifts every later
-	 * operand -- the round-88 artefact, not a regression. */
+	 * operand, the round-88 artefact, not a regression. */
 	taglen = *(volatile int*) &node->count;
 	node->count = taglen + 1;
 	sz = size;
@@ -628,7 +628,7 @@ void* m_alloc(unsigned int size, const char* tag)
 #endif
 	}
 	/* The guard is `g_stat2 < g_array_count`, but a plain spelling lets msvc6 fold one side into
-	 * `cmp dword ptr [mem], reg` and read g_stat2 twice -- inside the compare and again into edi
+	 * `cmp dword ptr [mem], reg` and read g_stat2 twice, inside the compare and again into edi
 	 * for the slot loop. The reference loads *both* into registers first (`mov edi,[g_stat2]; mov
 	 * eax,[g_array_count]; cmp eax,edi` at 0x10006755), which is section 8b's lever: a volatile
 	 * read on the operand that must stay in a register. obj_size 649 -> 654 against the reference's
@@ -688,8 +688,8 @@ void* m_alloc(unsigned int size, const char* tag)
 
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
-/* "_main_:" at 0x10028938 -- the default allocation-group name. m_init reads it as two dwords (`mov
- * eax,[0x10028938]` / `mov ecx,[0x1002893c]`), so it was declared as a pair of ints -- but nothing
+/* "_main_:" at 0x10028938, the default allocation-group name. m_init reads it as two dwords (`mov
+ * eax,[0x10028938]` / `mov ecx,[0x1002893c]`), so it was declared as a pair of ints, but nothing
  * DEFINED it. link_stubs.c supplied two zeroed ints at 0x100366dc, so the reference's eight bytes
  * were absent from .data and the group name arrived as zeros. Defined here because this TU's own
  * literals end exactly at 0x10028938, where the reference puts the string.
@@ -697,7 +697,7 @@ void* m_alloc(unsigned int size, const char* tag)
  * It must be an anonymous string LITERAL, not a named array: msvc6 puts a named global in the
  * object's regular `.data` and every string literal in its own `??_C@` COMDAT, and the linker takes
  * an object's regular `.data` before its COMDATs (archived msvc6-c-shapes section 100). A named
- * array therefore lands FIRST, at 0x100288e0, where the reference has "Memory-Underflow Error" --
+ * array therefore lands FIRST, at 0x100288e0, where the reference has "Memory-Underflow Error",
  * as in round 511's first attempt. The reference puts "_main_:" LAST in this TU's run, after both
  * Memory* strings, so it has to be a literal too. */
 extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);

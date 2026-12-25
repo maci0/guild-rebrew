@@ -1,4 +1,4 @@
-/* d3_CreateSceneRain -- if(![0x6f0d8c]) *(0x6f0dbc)=d3_CreateRain(arg). */
+/* d3_CreateSceneRain: if(![0x6f0d8c]) *(0x6f0dbc)=d3_CreateRain(arg). */
 
 #include "Develop/Units/d3/d3_object.h"
 

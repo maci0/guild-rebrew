@@ -25,7 +25,7 @@ all editions that bind the file. Receipts are written to
 ## Guarantees
 
 - `POST /v1/jobs` accepts `action`, `target` (`rebrew-project.toml`), and `va` (`0x` + 1-8 hex digits); unknown fields rejected. Worker actions: `lift`, `unblock` (GOLDTL, GOLD, GOLDDETL; bound functions <= 1,600B under `src/Develop/Units/`, excluding reserved). Host actions: `lift`, `candidate` (`source_path` must be bound to `MODULE.VA`, <= 64 KiB). Host `POST /v1/verify` accepts only `report_id` (revalidates target/VA; base commit must be ancestor of `PIPELINE_BASE_REV`).
-- **Gate:** non-empty patch modifying only the bound file (no renames/mode changes); `rebrew test FILE --source-targets --no-promote --json` on base and patch; all rows return byte status, row sets match, zero regressions, target row improves and ends `EXACT`/`RELOC`, and `rebrew lint --warnings-as-errors` passes. Missing checks yield `BLOCKED`, never `ACCEPTED` (other functions in file covered only by non-regression).
+- Gate: non-empty patch modifying only the bound file (no renames/mode changes); `rebrew test FILE --source-targets --no-promote --json` on base and patch; all rows return byte status, row sets match, zero regressions, target row improves and ends `EXACT`/`RELOC`, and `rebrew lint --warnings-as-errors` passes. Missing checks yield `BLOCKED`, never `ACCEPTED` (other functions in file covered only by non-regression).
 - Fixed argv without shell; `PIPELINE_*` secrets stripped from children; stdin closed; one job at a time with deadline.
 - Worker container: no published ports, read-only root, tmpfs `/work`, all caps dropped, `no-new-privileges`, pid/memory/CPU limits; read-only snapshot and reference mounts.
 - No metadata writes (`--no-promote`), commits, or pushes.
@@ -64,7 +64,7 @@ floating `nginx`/`squid` images ([compose.override.yaml](compose.override.yaml))
 Import a workflow in the console and set its token secret:
 
 - [`guild-rebrew-unblock.yml`](dify/guild-rebrew-unblock.yml): deterministic
-  lift → unblock → host verify; no model provider needed. Secrets:
+  lift, unblock, host verify; no model provider needed. Secrets:
   `worker_token`, `gateway_token`; `gateway_url` defaults to
   `http://172.19.0.1:8765`.
 - [`guild-rebrew-workflow.yml`](dify/guild-rebrew-workflow.yml): model-drafted

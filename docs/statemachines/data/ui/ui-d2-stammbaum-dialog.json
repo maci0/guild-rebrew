@@ -263,7 +263,7 @@
         "rebuild = 1"
       ],
       "src": "0x005d173b",
-      "doc": "The click hit no relative; the tree is simply drawn again."
+      "doc": "The click hit no relative; the tree is drawn again."
     },
     {
       "from": "click",

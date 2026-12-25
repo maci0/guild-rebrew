@@ -1,6 +1,6 @@
 void d3_UpdateObjectLighting(void);
 
-/* d3_UpdateObjectHierarchyLighting -- if(a) d3_TraverseSceneObjects([a+0x208], a, 0x240, 0x453270). */
+/* d3_UpdateObjectHierarchyLighting: if(a) d3_TraverseSceneObjects([a+0x208], a, 0x240, 0x453270). */
 
 int d3_TraverseSceneObjects(int, int, int, int);
 

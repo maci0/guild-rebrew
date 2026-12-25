@@ -76,7 +76,7 @@ stateDiagram-v2
 | 5 | Find source slot | automatic | `!source_ok` | Unknown or dead slot, returns 1 | The source character is gone. | `ret = 1` |  | `0x004c8f89` |
 | 6 | Find source slot | automatic | `kind == 2` | 2 Add delta, clear second matrix cell | Kind 2: change and forget the remembered delta. | `ret = 0` |  | `0x004c9053` |
 | 7 | Find source slot | automatic | `kind == 1` | 1 Add delta to both matrices | Kind 1: change and remember. | `ret = 0` |  | `0x004c909d` |
-| 8 | Find source slot | automatic | `kind == 0` | 0 Add delta to first matrix | Kind 0: one character's opinion of another simply changes by the given amount. | `ret = 0` |  | `0x004c9113` |
+| 8 | Find source slot | automatic | `kind == 0` | 0 Add delta to first matrix | Kind 0: one character's opinion of another changes by the given amount. | `ret = 0` |  | `0x004c9113` |
 | 9 | Find source slot | automatic |  | Other kind: no change | The kind is none of the known ones, so no opinion changes. | `ret = 0` |  | `0x004c9115` |
 | 10 | 4 Decay all pairs | return |  | Idle | The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command. | `done = 1` |  | `0x004c913d` |
 | 11 | 3 Scale target column of the second matrix | return |  | Idle | The handler sets the done byte the second argument points to (when not null) and returns, and the queue walker goes on to the next command. | `done = 1` |  | `0x004c913d` |

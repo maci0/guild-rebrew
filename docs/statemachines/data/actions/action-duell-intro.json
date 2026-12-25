@@ -148,7 +148,7 @@
         "gm_AddTime"
       ],
       "src": "he_InitDuellIntro:4",
-      "doc": "The prompt starts its life with a 2 hour deadline, measured from creation until the popup is actually opened."
+      "doc": "The prompt starts its life with a 2 hour deadline, measured from creation until the popup is opened."
     },
     {
       "from": "s0",

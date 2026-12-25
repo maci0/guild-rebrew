@@ -1,4 +1,4 @@
-/* gm_UpdateAllTitles -- for(i=0;i<0x300;i++) gm_AdvanceTitle(i). */
+/* gm_UpdateAllTitles: for(i=0;i<0x300;i++) gm_AdvanceTitle(i). */
 
 void gm_AdvanceTitle(unsigned int);
 

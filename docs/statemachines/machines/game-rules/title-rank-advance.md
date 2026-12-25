@@ -52,7 +52,7 @@ stateDiagram-v2
 | 1 | Compare wealth | automatic | `!valid` | No change | Empty slots, non persons and the dead have no title to raise. |  |  | `gm_AdvanceTitle:15` |
 | 2 | Compare wealth | automatic | `rich_enough && title == 1 && !office_found` | No change | The person would qualify, but the town has no place to acquire the title. |  |  | `gm_AdvanceTitle:35` |
 | 3 | Compare wealth | automatic | `rich_enough && title == 1` | Invited to first title | The first step up is not automatic. The person is marked as eligible (bit 0x4000) and a human player gets message 0x161d with a jump to the object in the category 0x0f building where the title is acquired. | `invited = 1` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_RequestChangeBits` `he_MessageBoxQuickjump` | `gm_AdvanceTitle:41` |
-| 4 | Compare wealth | automatic | `rich_enough && title < 9 && !is_player` | Title raised | An AI person simply receives the next title. | `title++` | `cm_RequestChangeAttribute` | `gm_AdvanceTitle:63` |
+| 4 | Compare wealth | automatic | `rich_enough && title < 9 && !is_player` | Title raised | An AI person receives the next title. | `title++` | `cm_RequestChangeAttribute` | `gm_AdvanceTitle:63` |
 | 5 | Compare wealth | automatic | `rich_enough && title < 9` | Title raised | For a human player action 0x69 is created with the new title, which presents the award. The model raises the title at once; in the game that action applies it. | `title++` | `cm_SendCopyEntityData` `gm_AddTime` | `gm_AdvanceTitle:119` |
 | 6 | Compare wealth | automatic |  | No change | Not rich enough for the next title, or already at title 9. |  |  | `gm_AdvanceTitle:193` |
 

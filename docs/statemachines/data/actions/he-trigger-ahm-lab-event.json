@@ -199,7 +199,7 @@
         "he_NotifyDomizilEvent"
       ],
       "src": "he_TriggerAhmLabEvent:96",
-      "doc": "Fallback that is always possible: the alchemist simply gains a stat point and gets a message."
+      "doc": "Fallback that is always possible: the alchemist gains a stat point and gets a message."
     }
   ],
   "notes": [

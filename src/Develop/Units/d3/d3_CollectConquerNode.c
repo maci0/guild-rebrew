@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d3_CollectedNodes[];
-/* d3_CollectConquerNode -- register the game in the pending table unless it exists. */
+/* d3_CollectConquerNode: register the game in the pending table unless it exists. */
 
 int strncmp(int, int, int);
 

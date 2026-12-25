@@ -1,6 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 
-/* sb_SetMasterVolume -- if(*0x6b7d7c) msx_SetMasterVolume(*0x6b7d7c, arg). */
+/* sb_SetMasterVolume: if(*0x6b7d7c) msx_SetMasterVolume(*0x6b7d7c, arg). */
 
 int msx_SetMasterVolume(int, int);
 

@@ -1,4 +1,4 @@
-/* cm_SendSlotReleaseById -- send "nCTd" slot-release pair to cm_RequestSlot170Command. */
+/* cm_SendSlotReleaseById: send "nCTd" slot-release pair to cm_RequestSlot170Command. */
 
 /* Callee defined void in cm_RequestSlot170Command.c; this TU uses its int return. */
 int cm_RequestSlot170Command(int* values);

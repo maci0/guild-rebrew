@@ -33,7 +33,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not seeded |  | initial | The ring still holds the values of the previous character. |  |
-| Linear walk |  | normal | Three or fewer candidates are simply visited in table order. |  |
+| Linear walk |  | normal | Three or fewer candidates are visited in table order. |  |
 | Random start, prime step |  | normal | The pickers start at a random entry and advance by the step. |  |
 
 ## Transitions

@@ -92,7 +92,7 @@ stateDiagram-v2
 | `net_game` | input | bool | 0 |  | The session is a network game (gm_ClientModeFlags & 4). Loading is disabled, the game clock keeps running and the save button opens the network save screen. |
 | `net_host` | input | bool | 0 |  | gm_ClientModeFlags & 0x10, presumably the network host. In a network game only this player may save. |
 | `tutorial` | input | bool | 0 |  | The tutorial is running (gm_ClientModeFlags & 0x80). Load and save are disabled and tutorial updates are paused while the menu is open. |
-| `load_ok` | input | bool | 0 |  | The player actually loaded a save in the load screen (d2_ShowLoadGameMenu returned nonzero). |
+| `load_ok` | input | bool | 0 |  | The player loaded a save in the load screen (d2_ShowLoadGameMenu returned nonzero). |
 | `quit_confirmed` | input | bool | 0 |  | The player answered yes to the quit question (text 0x1ca4). |
 | `close_requested` | internal | bool | 0 |  | The menu was asked to close (d2_DialogCloseRequested); the frame loop ends on its next call. |
 | `timer_paused` | output | bool | 0 |  | The game clock is stopped (tb_TimerPaused). Only done in single player. |

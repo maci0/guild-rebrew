@@ -80,7 +80,7 @@ stateDiagram-v2
 | 0 | Between rounds | start | `single \|\| skip` | Choosing the procedure | All answer slots are cleared and the round begins at once. | `i = 0` | `cut_ResetEventSlots` | `0x004e51eb` |
 | 1 | Between rounds | start |  | Waiting for all machines | All answer slots are cleared. In a network game the host names the event type and all machines line up. | `i = 0` | `cut_ResetEventSlots` `cm_RequestSysMessage` `cm_WaitNetworkSyncBanner` | `0x004e5267` |
 | 2 | Waiting for all machines | synced |  | Choosing the procedure | Everybody is at the same point of the story. |  |  | `0x004e5274` |
-| 3 | Choosing the procedure | automatic | `single` | Next participant | In a single player game the list is simply worked through. |  |  | `0x004e5283` |
+| 3 | Choosing the procedure | automatic | `single` | Next participant | In a single player game the list is worked through. |  |  | `0x004e5283` |
 | 4 | Choosing the procedure | automatic | `simultaneous` | Host plays the AI | Fights and auctions do not wait for turns. |  |  | `0x004e5397` |
 | 5 | Choosing the procedure | automatic |  | Waiting for the predecessor | Trials, duels and council votes go around the table. |  |  | `0x004e5628` |
 | 6 | Next participant | automatic | `i >= count` | Round complete | Everybody on the list has been asked. |  |  | `0x004e5353` |

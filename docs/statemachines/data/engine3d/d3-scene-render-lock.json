@@ -138,7 +138,7 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "doc": "GOLD d3_UpdateAndRenderSky additionally increments the lock around its layers and decrements it after (GOLD.d3_UpdateAndRenderSky:43,50).",
+      "doc": "GOLD d3_UpdateAndRenderSky also increments the lock around its layers and decrements it after (GOLD.d3_UpdateAndRenderSky:43,50).",
       "src": "d3_UpdateAndRenderSky:42"
     },
     {

@@ -311,7 +311,7 @@
       "to": "limits",
       "guard": "!has_dst",
       "src": "cm_ExSellObjekt:200",
-      "doc": "There is no receiver: the wares are simply removed, as when goods are consumed."
+      "doc": "There is no receiver: the wares are removed, as when goods are consumed."
     },
     {
       "from": "dst",

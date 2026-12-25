@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern const char str_space[];
-/* d3_ParseMatUvwRotate -- store the current value into the record's 0xdc slot. */
+/* d3_ParseMatUvwRotate: store the current value into the record's 0xdc slot. */
 
 char* strtok(char* s, const char* delim);
 double atof(const char* s);

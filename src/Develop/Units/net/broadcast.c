@@ -9,7 +9,7 @@ int nt_BroadcastSocket = -1;
 /* REF 0x10027030: dword 0xffffffff then path then "Sending Broadcast".
  * Anonymous string COMDATs omitted the leading dword and shifted every later
  * .data symbol by -4 (need dictionary, crashdump blob, LogFile, ...). */
-/* SIZE 0x10 -- struct sockaddr_in (Winsock system struct) */
+/* SIZE 0x10: struct sockaddr_in (Winsock system struct) */
 void SendBroadcastPacket(int port, char* buf)
 {
 	SOCKET s;

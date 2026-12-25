@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-/* main_InitFrameRateTimer -- tb_OpenFunction(main_SampleFrameCounter, 0x47); memset 0x75e920 0x300B; memset d3_ActiveBombs 0x100B. */
+/* main_InitFrameRateTimer: tb_OpenFunction(main_SampleFrameCounter, 0x47); memset 0x75e920 0x300B; memset d3_ActiveBombs 0x100B. */
 
 extern char d3_ActiveBombs[];
 int tb_OpenFunction(int, int);

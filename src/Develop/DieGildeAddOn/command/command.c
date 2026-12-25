@@ -5786,7 +5786,7 @@ extern int cm_NextCrimeId;
  * invalid entity or insufficient balance, 0 when the move is allowed.
  *
  * Byte-match note: same Finding 7-family allocator fixed-point (archived docs/
- * msvc6-allocator.md Finding 33) -- the reference hoists the arg3
+ * msvc6-allocator.md Finding 33): the reference hoists the arg3
  * address lea above the pre-resolve field store (esi-based, folded
  * `mov [esi+0x14],eax`); MSVC6 8168 emits the out-param leas after the
  * arg4 push and either reloads the param for the store or materializes
@@ -6481,7 +6481,7 @@ int cm_ChkElectionOrTrade(int cmd)
 /* Validation handler: checks preconditions for joining or
  * leaving an election. For 'join', verifies player isn't already
  * in the election slots and an empty slot exists. For 'leav',
- * verifies the player is actually in a slot. */
+ * verifies the player is in a slot. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c300 */
@@ -9011,7 +9011,7 @@ int cm_ApplyFieldDeltaPacket(unsigned char* msg, char* done)
  * object type, then removes it via gm_RemoveObjectByType.
  *
  * Byte-match note: same Finding 7-family allocator fixed-point as the
- * other resolve-with-&cmd handlers -- the reference keeps the short*
+ * other resolve-with-&cmd handlers; the reference keeps the short*
  * base in esi and folds `mov [esi+0x10],eax`, passing &cmd in the
  * middle of gm_ResolveEntityById(0, &cmd, 0, field); every C shape
  * either CSE-hoists `lea esi,[eax+0x10]` (extra edi push, archived docs/
@@ -13154,7 +13154,7 @@ int cm_ChainNoop(void)
 }
 #endif
 
-/* Round-536: ascending REF VA decl order (R521/R531–R535 mid-pocket lever; 2-string cluster). */
+/* Round-536: ascending REF VA decl order (R521/R531-R535 mid-pocket lever; 2-string cluster). */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000e7f0 */
@@ -14862,7 +14862,7 @@ int cm_DispatchGraveyardCommand(char* input, char* response)
 	return r;
 }
 
-/* cm_ChkGraveyardTransfer -- set b header; r=gv_MoveSlotEntry(a+0x10); if(b&&!r) b[0]=1. */
+/* cm_ChkGraveyardTransfer: set b header; r=gv_MoveSlotEntry(a+0x10); if(b&&!r) b[0]=1. */
 /* ADDRESS: GOLD 0x004cced0 */
 /* ADDRESS: GOLDTL 0x004cda50 */
 /* ADDRESS: GOLDDETL 0x004bb230 */

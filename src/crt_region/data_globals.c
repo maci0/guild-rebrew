@@ -1,4 +1,4 @@
-/* data_globals.c -- GROUP C: CRT-startup + allocator-pool data globals.
+/* data_globals.c, GROUP C: CRT-startup + allocator-pool data globals.
  *
  * Historical CRT replacement definitions, excluded from the current server.
  * Retired DATA markers and postlink copying described the old experiment.
@@ -7,7 +7,7 @@
  *
  * Types follow the byte-verified extern declarations of the former
  * crt_region CRT-startup and allocator TUs (removed; only this
- * historical file remains): _osver/b8/bc/c0 are unsigned -- __CRT_INIT shifts them
+ * historical file remains): _osver/b8/bc/c0 are unsigned: __CRT_INIT shifts them
  * with SHR in the reference; g_dllmain_user_handler is the DllMain user-handler
  * fnptr; locktable holds CRITICAL_SECTION* entries; g_lock_stream_table
  * anchors the stream lock-pointer table (lock index math uses its
@@ -24,7 +24,7 @@ char g_lock_stream_table;     /* stream lock-pointer table anchor */
 
 /* 48 entries, not 64: the reference's own cleanup loop bounds this array with
  * `cmp esi,0x10031b6c; jl` (0x1001d00b), i.e. 0x10031aac + 0xc0 = 192 bytes.
- * Confirmed by a second method -- the only base+NN immediates in .text are
+ * Confirmed by a second method: the only base+NN immediates in .text are
  * +0x0, +0xc0 (the bound) and +0xd0 (the next object); no +0x100 appears.  A
  * [0x40] spelling would overlap __tlsindex at 0x10031b6c. */
 CRITICAL_SECTION* locktable[0x30]; /* per-lock CRITICAL_SECTION ptrs (48) */

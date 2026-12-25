@@ -139,7 +139,7 @@
       ],
       "returns": "0x1a",
       "src": "ai_StartApsSparen:35",
-      "doc": "No other method wants the points, so the actor simply saves them."
+      "doc": "No other method wants the points, so the actor saves them."
     },
     {
       "from": "c-sub",

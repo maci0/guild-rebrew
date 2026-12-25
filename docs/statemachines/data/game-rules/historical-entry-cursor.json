@@ -77,7 +77,7 @@
     {
       "id": "reset",
       "label": "gm_LoadHistoricalTable() or gm_ResetHistoricalCursors()",
-      "doc": "The historical lists load successfully at start-up, or a new game starts from the main menu or the status button: both pending ids are set to the first key of their list."
+      "doc": "The historical lists load at start-up, or a new game starts from the main menu or the status button: both pending ids are set to the first key of their list."
     },
     {
       "id": "load-save",

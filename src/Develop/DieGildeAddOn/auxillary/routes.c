@@ -1257,7 +1257,7 @@ int d2_FindRadioSlotByValue(int value)
 	return -1;
 }
 
-/* d2_ClearRoutePointSlot -- release the entry's handle and clear the pair. */
+/* d2_ClearRoutePointSlot: release the entry's handle and clear the pair. */
 /* ADDRESS: GOLDTL 0x004bfc70 */
 /* ADDRESS: GOLDDETL 0x004ad7f0 */
 /* ADDRESS: GOLDDE 0x004bf410 */
