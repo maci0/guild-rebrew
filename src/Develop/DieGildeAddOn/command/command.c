@@ -1736,7 +1736,7 @@ unsigned char ahm_AvatarTable[0x1e84] = AVATAR_ZERO_4
 #undef AVATAR_ZERO_4
 #undef AVATAR_ZERO_2
 
-unsigned char ahm_CombatActionRecords[928] =
+unsigned char ahm_CombatActionRecords[920] =
 	/* Entity 340 */
 	"\x54\x01\x00\x00\x78\x05\x14\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x02"
 	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
@@ -1805,10 +1805,10 @@ unsigned char ahm_CombatActionRecords[928] =
 	"kampf/schlagen1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
 	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
 	"\x00\x00\x00\x00\x00\x00\x00"
-	"\x63\x11\x00\x00\x00\x00\x00\x00"
+	"\x63\x11\x00\x00\x00\x00\x00\x00";
 
-	/* Two words following the last lookup record. */
-	"\x00\x00\x80\x3f\xff\xff\xff\xff";
+float cut_CombatDamageScale = 1.0f;
+int cut_CombatActive = -1;
 
 int cm_SimulationTickIntervalMs = 770;
 
