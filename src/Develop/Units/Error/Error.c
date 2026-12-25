@@ -1228,7 +1228,7 @@ void ShutdownClientLogAndErrorHandler(void)
 /* Reports a fatal error with a message, then terminates the
  * process via exit(). Does not return. */
 
-#if defined(REBREW_SERVER) || defined(REBREW_GOLDTL)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: SERVER 0x10003520 */
 /* ADDRESS: GOLDTL 0x0041d8b0 */
 void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message)

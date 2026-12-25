@@ -8,7 +8,7 @@
 
 /* Stub bodies ignore their parameters; bcc would stop at its 100-warning limit. */
 #ifdef __BORLANDC__
-#pragma warn -par
+#pragma warn - par
 #endif
 
 /* Global variable stubs */
@@ -23,19 +23,29 @@ unsigned char srv_ConnectionSlots[22566276] = {0};
 /* String literal globals */
 
 /* Special forwarding stubs */
-int am_RunBuergermeisterUpgrade(void) { return 0; }
+int am_RunBuergermeisterUpgrade(void)
+{
+	return 0;
+}
 
-void ch_EnsureCharacterMeshes(char* character) { (void) character; }
+int d2_NoopTargetPickerCallback(void)
+{
+	return 0;
+}
 
-int ch_LeaveLowPolyUnchanged(char* e) { (void) e; return 0; }
+void d2_WindowScrollChangedNoop(int index)
+{
+	(void) index;
+}
 
-int d2_NoopTargetPickerCallback(void) { return 0; }
+void d3_InflateObjectTree(int a)
+{
+	(void) a;
+}
 
-void d2_WindowScrollChangedNoop(int index) { (void) index; }
-
-void d3_InflateObjectTree(int a) { (void) a; }
-
-void gm_RunRoundPostActionsNoop(void) {}
+void gm_RunRoundPostActionsNoop(void)
+{
+}
 
 /* Function stubs */
 int __cdecl PrintInt(void)
@@ -177,7 +187,15 @@ void __cdecl main_NoopCrashCallback(void)
 {
 }
 
-int __cdecl shp_CreateSpriteFromSurface(int originX, int originY, int width, int height, int surface, int mode, int alpha)
+int __cdecl shp_CreateSpriteFromSurface(
+	int originX,
+	int originY,
+	int width,
+	int height,
+	int surface,
+	int mode,
+	int alpha
+)
 {
 	return 0;
 }
@@ -194,4 +212,3 @@ int __cdecl shp_CreateSpriteFromSurface(int originX, int originY, int width, int
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
-
