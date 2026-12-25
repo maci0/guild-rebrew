@@ -134,7 +134,7 @@
         "close_requested = 0",
         "saved_slot = -1"
       ],
-      "src": "d2_RunSaveGameDialog:18",
+      "src": "d2_RunSaveGameDialog:19",
       "calls": [
         "d2_LoadForm",
         "d2_PositionFormWindows",
@@ -154,7 +154,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSaveGameDialog:43",
+      "src": "d2_RunSaveGameDialog:44",
       "doc": "The player dismisses the dialog with the right mouse button. Nothing is sent."
     },
     {
@@ -162,7 +162,7 @@
       "to": "edit-name",
       "event": "click-slot",
       "guard": "!list_busy",
-      "src": "d2_RunSaveGameDialog:46",
+      "src": "d2_RunSaveGameDialog:47",
       "calls": [
         "vfs_LookupPath",
         "d2_SetSlotVisibility",
@@ -174,7 +174,7 @@
       "from": "edit-name",
       "to": "list",
       "event": "name-cancelled",
-      "src": "d2_RunSaveGameDialog:67",
+      "src": "d2_RunSaveGameDialog:68",
       "calls": [
         "d2_SetSlotVisibility"
       ],
@@ -185,7 +185,7 @@
       "to": "confirm-overwrite",
       "event": "name-entered",
       "guard": "file_exists",
-      "src": "d2_RunSaveGameDialog:70",
+      "src": "d2_RunSaveGameDialog:71",
       "calls": [
         "d2_ConfirmTextIdMessageBox"
       ],
@@ -199,7 +199,7 @@
         "saved_slot = slot",
         "close_requested = 1"
       ],
-      "src": "d2_RunSaveGameDialog:71",
+      "src": "d2_RunSaveGameDialog:72",
       "calls": [
         "d2_OpenMessageBox",
         "ls_SaveGame",
@@ -216,7 +216,7 @@
         "saved_slot = slot",
         "close_requested = 1"
       ],
-      "src": "d2_RunSaveGameDialog:71",
+      "src": "d2_RunSaveGameDialog:72",
       "calls": [
         "d2_OpenMessageBox",
         "ls_SaveGame",
@@ -229,7 +229,7 @@
       "from": "confirm-overwrite",
       "to": "list",
       "event": "overwrite-no",
-      "src": "d2_RunSaveGameDialog:79",
+      "src": "d2_RunSaveGameDialog:80",
       "calls": [
         "d2_SetSlotVisibility"
       ],
@@ -240,7 +240,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSaveGameDialog:83",
+      "src": "d2_RunSaveGameDialog:84",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -250,7 +250,7 @@
       "from": "list",
       "to": "list",
       "event": "frame",
-      "src": "d2_RunSaveGameDialog:42",
+      "src": "d2_RunSaveGameDialog:43",
       "doc": "Nothing was decided in this frame, so the dialog stays open."
     }
   ],
