@@ -257,7 +257,7 @@
       "actions": [
         "called = 1"
       ],
-      "src": "tb_TimerCallback:22",
+      "src": "tb_TimerCallback:17",
       "doc": "The game tick is a multiple of the routine's period, so the routine runs now."
     },
     {
@@ -267,7 +267,7 @@
       "actions": [
         "called = 0"
       ],
-      "src": "tb_TimerCallback:20",
+      "src": "tb_TimerCallback:15",
       "doc": "Not this routine's turn: the game tick is not a multiple of its period."
     },
     {
@@ -277,7 +277,7 @@
       "actions": [
         "called = 0"
       ],
-      "src": "tb_TimerCallback:21",
+      "src": "tb_TimerCallback:16",
       "doc": "A paused routine is skipped on every tick."
     },
     {
@@ -287,7 +287,7 @@
       "actions": [
         "called = 0"
       ],
-      "src": "tb_TimerCallback:20",
+      "src": "tb_TimerCallback:15",
       "doc": "An unused entry is skipped on every tick."
     }
   ],
