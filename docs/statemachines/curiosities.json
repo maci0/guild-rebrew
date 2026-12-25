@@ -1640,7 +1640,7 @@
       "GOLDTL 0x005a0ad0",
       "GOLDTL 0x005a0cd0",
       "d2_ShowWirtshausDiceStep:28",
-      "d2_RenderDiceRollIcons:?"
+      "d2_RenderDiceRollIcons:23-28"
     ],
     "basis": "source"
   },

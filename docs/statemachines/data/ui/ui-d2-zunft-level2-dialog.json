@@ -100,7 +100,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_RunZunftLevel2Dialog:?",
+      "src": "d2_RunZunftLevel2Dialog:17",
       "doc": "The player lacks the money for this guild action."
     },
     {
