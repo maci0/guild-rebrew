@@ -5276,11 +5276,11 @@ int gm_MatchesTargetFilter(unsigned short self, unsigned short candidate, unsign
 	int b4;
 	int b5;
 	int b7;
-	unsigned int cand;
+	unsigned short cand;
 	unsigned char* pp;
 
 	cand = candidate;
-	if (self == (unsigned short) cand) {
+	if (self == cand) {
 		goto ret0;
 	}
 	idx = cand & 0xffff;
@@ -5670,31 +5670,6 @@ int d2_ReturnEmptyLawTargetSelection(char* s, int a2, int a3, int a4)
 	return 0;
 }
 
-/* ADDRESS: GOLDTL 0x005d0460 */
-/* ADDRESS: GOLDDETL 0x005b1e70 */
-/* ADDRESS: GOLDDE 0x005c4100 */
-int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4)
-{
-	char* p;
-	int r;
-
-	if (s == 0) {
-		return 0;
-	}
-	r = gm_GetBuildingCategorySlot((unsigned char) *s, (int*) &p);
-	if (r != 0) {
-		return d2_ReturnEmptyLawTargetSelection(p, a2, a3, a4);
-	}
-	return d2_RunLawTargetSelectDialog((unsigned char*) s, (unsigned char*) a2, a3, (void (*)(int, int)) a4);
-}
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL) && !defined(REBREW_SERVER)
-/* ADDRESS: GOLDTL 0x005d04b0 */
-void d2_IgnoreLawTargetEvent(void)
-{
-}
-#endif
-
 /* --- d2_RunLawTargetSelectDialog.c --- */
 extern unsigned char g_entity_base[];
 
@@ -5955,6 +5930,31 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 	return 0;
 	return 0;
 }
+
+/* ADDRESS: GOLDTL 0x005d0460 */
+/* ADDRESS: GOLDDETL 0x005b1e70 */
+/* ADDRESS: GOLDDE 0x005c4100 */
+int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4)
+{
+	char* p;
+	int r;
+
+	if (s == 0) {
+		return 0;
+	}
+	r = gm_GetBuildingCategorySlot((unsigned char) *s, (int*) &p);
+	if (r != 0) {
+		return d2_ReturnEmptyLawTargetSelection(p, a2, a3, a4);
+	}
+	return d2_RunLawTargetSelectDialog((unsigned char*) s, (unsigned char*) a2, a3, (void (*)(int, int)) a4);
+}
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL) && !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x005d04b0 */
+void d2_IgnoreLawTargetEvent(void)
+{
+}
+#endif
 
 /* --- d2_RunStammbaumDialog.c --- */
 /* Family tree window builder (0x5d0660..0x5d1785, 0x1125B; frame 0x438, Gold 0x430 at 0x5c4150).

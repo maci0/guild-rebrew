@@ -1948,93 +1948,7 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 }
 
 #if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x00435550 */
-/* ADDRESS: GOLDDE 0x00435550 */
-char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options)
-{
-	D3_ANIM* object;
-	char* base;
-	char* entry;
-	char* scan;
-	int slot;
-	int table;
-
-	if (context != 0) {
-		object = (D3_ANIM*) d3_FindAnimByName(name);
-		for (slot = 0, scan = context + 0x84; slot < 3; slot++, scan += 0x7c) {
-			if (*(int*) scan == 0) {
-				break;
-			}
-		}
-		if (object != 0) {
-			if (object->vertex_count == *(int*) (context + 0x8)) {
-				if (slot < 3) {
-					d3_SceneRenderLock++;
-					entry = context + 0x1c + slot * 0x7c;
-					table = *(int*) (context + 0x18);
-					base = (char*) table;
-					*(int*) (table + 0x40) = gm_GameTicks;
-					context[0x194] = 1;
-					*(char**) (entry + 0x68) = (char*) object;
-					*(float*) (entry + 0x60) = 1.0f;
-					*(int*) (entry + 0x64) = 0;
-					*(int*) (entry + 0x3c) = 100;
-					object->reference_count += 1;
-					object->last_used_tick = d3_CurrentTick;
-					if (object->normals_calculated == 0) {
-						if (*(int*) (context + 0x10) != 0) {
-							d3_CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x10));
-							object->normals_calculated = 1;
-						}
-					}
-					*(D3_ANIMATION_OPTIONS*) (entry + 0x6c) = options;
-					*(unsigned char*) (entry + 0x6d) &= 0xdf;
-					*(unsigned char*) (entry + 0x74) = (*(unsigned char*) (entry + 0x74) & 0xb7) | 0x10;
-					if (options.mode == 1) {
-						*(unsigned char*) (entry + 0x6d) |= 0x10;
-					}
-					*(int*) (entry + 0x1c) = -1;
-					*(int*) (entry + 0x18) = -1;
-					*(int*) (entry + 0x14) = -1;
-					*(int*) (entry + 0x30) = 0;
-					*(int*) (entry + 0x38) = 0;
-					*(int*) (entry + 0x34) = 0;
-					*(float*) (entry + 0x48) = 1.0f;
-					*(float*) (entry + 0x44) = 1.0f;
-					*(float*) (entry + 0x40) = 1.0f;
-					*(int*) (entry + 0x10) = 0;
-					if (object->loop != 0) {
-						*(int*) (entry + 0xc) = 0;
-					}
-					else {
-						*(int*) (entry + 0xc) = object->first_frame;
-					}
-					if (*(unsigned char*) (entry + 0x6d) & 2) {
-						*(int*) entry = object->frame_count - 1;
-						*(int*) (entry + 8) = *(int*) (object->frame_data + *(int*) entry * 0xc0 + 4) - 1;
-						*(int*) (entry + 4) = d3_StepAnimFrame(
-							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
-							*(int*) entry,
-							object->first_frame,
-							object->last_frame,
-							object->frame_count
-						);
-					}
-					else {
-						*(int*) (entry + 8) = 0;
-						*(int*) entry = 0;
-						*(int*) (entry + 4) = 1;
-					}
-					d3_BindAnimTrackNodes(base);
-					d3_UpdateObjectAnimPose((int) base);
-					d3_SceneRenderLock--;
-					return entry;
-				}
-			}
-		}
-	}
-	return 0;
-}
+/* d3_AttachAnimationToContext (GOLD 0x00435550) is placed after d3_CalculateAnimNormals below. */
 #endif
 
 /* --- d3_FindAnimByName.c --- */
@@ -2861,10 +2775,96 @@ int d3_GetAnimSize(char* o)
 	return (r + 0xc0) * *(int*) (o + 0x148) + 0x16c;
 }
 
-/* --- d3_ReleaseAnim.c --- */
+/* --- d3_ReleaseAnim.c (TL order: before d3_ReleaseUnusedAnimations) --- */
 
 /* Drops a reference to an animation; an unreferenced one stays cached
  * while the cache has room, otherwise it is unlinked and freed. */
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x00434760 */
+/* ADDRESS: GOLDDETL 0x0042dd20 */
+void d3_ReleaseAnim(char* a, char force)
+{
+	char* e;
+	unsigned int n;
+	unsigned int size;
+
+	while (--((D3_ANIM*) a)->reference_count <= 0) {
+		n = 0;
+		if (force) {
+			*(char**) (((D3_ANIM*) a)->next + 0x164) = ((D3_ANIM*) a)->previous;
+			*(char**) (((D3_ANIM*) a)->previous + 0x160) = ((D3_ANIM*) a)->next;
+			for (; (int) n < ((D3_ANIM*) a)->frame_count; n++) {
+				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) != 0) {
+					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
+					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) = 0;
+				}
+				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) != 0) {
+					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
+					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) = 0;
+				}
+				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) != 0) {
+					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
+					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) = 0;
+				}
+			}
+			m_FreeTracked(((D3_ANIM*) a)->frame_data);
+			((D3_ANIM*) a)->frame_data = 0;
+			m_FreeTracked(a);
+			return;
+		}
+		((D3_ANIM*) a)->reference_count = 0;
+		for (e = *(char**) ((char*) &d3_AnimListHead); e != d3_AnimListSentinel; e = *(char**) (e + 0x160)) {
+			if (*(int*) (e + 0x14c) == 0) {
+				n += d3_GetAnimSize(e);
+			}
+		}
+		size = d3_GetAnimSize(a);
+		if (size + n <= d3_AnimCacheBudget) {
+			return;
+		}
+		if (d3_ReleaseUnusedAnimations(d3_AnimCacheBudget - size, n)) {
+			return;
+		}
+		force = 1;
+	}
+}
+#else
+void d3_ReleaseAnim(char* a, char force);
+#endif
+
+/* --- d3_ReleaseUnusedAnimations.c --- */
+
+/* ADDRESS: GOLDDETL 0x0042deb0 */
+/* ADDRESS: GOLDDE 0x00434af0 */
+char d3_ReleaseUnusedAnimations(int cache_budget, int cached_bytes)
+{
+	char* animation;
+	char* oldest_unused;
+	unsigned int oldest_tick;
+
+	if (cache_budget < 0) {
+		return 0;
+	}
+	while (cached_bytes > cache_budget) {
+		oldest_unused = 0;
+		oldest_tick = (*(unsigned int*) &d3_CurrentTick);
+		for (animation = d3_AnimListHead; animation != d3_AnimListSentinel; animation = ((D3_ANIM*) animation)->next) {
+			if (((D3_ANIM*) animation)->reference_count == 0 &&
+				(unsigned int) ((D3_ANIM*) animation)->last_used_tick <= oldest_tick) {
+				oldest_tick = (unsigned int) ((D3_ANIM*) animation)->last_used_tick;
+				oldest_unused = animation;
+			}
+		}
+		if (oldest_unused == 0) {
+			return 0;
+		}
+		cached_bytes -= d3_GetAnimSize(oldest_unused);
+		d3_ReleaseAnim(oldest_unused, 1);
+	}
+	return 1;
+}
+
+/* --- d3_ReleaseAnim.c (GOLD order: after d3_ReleaseUnusedAnimations) --- */
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00434b70 */
 /* ADDRESS: GOLDDE 0x00434b70 */
@@ -2914,88 +2914,7 @@ void d3_ReleaseAnim(char* a, char force)
 		force = 1;
 	}
 }
-#else
-/* ADDRESS: GOLDTL 0x00434760 */
-/* ADDRESS: GOLDDETL 0x0042dd20 */
-void d3_ReleaseAnim(char* a, char force)
-{
-	char* e;
-	unsigned int n;
-	unsigned int size;
-
-	while (--((D3_ANIM*) a)->reference_count <= 0) {
-		n = 0;
-		if (force) {
-			*(char**) (((D3_ANIM*) a)->next + 0x164) = ((D3_ANIM*) a)->previous;
-			*(char**) (((D3_ANIM*) a)->previous + 0x160) = ((D3_ANIM*) a)->next;
-			for (; (int) n < ((D3_ANIM*) a)->frame_count; n++) {
-				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
-					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) = 0;
-				}
-				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
-					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) = 0;
-				}
-				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
-					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) = 0;
-				}
-			}
-			m_FreeTracked(((D3_ANIM*) a)->frame_data);
-			((D3_ANIM*) a)->frame_data = 0;
-			m_FreeTracked(a);
-			return;
-		}
-		((D3_ANIM*) a)->reference_count = 0;
-		for (e = *(char**) ((char*) &d3_AnimListHead); e != d3_AnimListSentinel; e = *(char**) (e + 0x160)) {
-			if (*(int*) (e + 0x14c) == 0) {
-				n += d3_GetAnimSize(e);
-			}
-		}
-		size = d3_GetAnimSize(a);
-		if (size + n <= d3_AnimCacheBudget) {
-			return;
-		}
-		if (d3_ReleaseUnusedAnimations(d3_AnimCacheBudget - size, n)) {
-			return;
-		}
-		force = 1;
-	}
-}
 #endif
-
-/* --- d3_ReleaseUnusedAnimations.c --- */
-
-/* ADDRESS: GOLDDETL 0x0042deb0 */
-/* ADDRESS: GOLDDE 0x00434af0 */
-char d3_ReleaseUnusedAnimations(int cache_budget, int cached_bytes)
-{
-	char* animation;
-	char* oldest_unused;
-	unsigned int oldest_tick;
-
-	if (cache_budget < 0) {
-		return 0;
-	}
-	while (cached_bytes > cache_budget) {
-		oldest_unused = 0;
-		oldest_tick = (*(unsigned int*) &d3_CurrentTick);
-		for (animation = d3_AnimListHead; animation != d3_AnimListSentinel; animation = ((D3_ANIM*) animation)->next) {
-			if (((D3_ANIM*) animation)->reference_count == 0 &&
-				(unsigned int) ((D3_ANIM*) animation)->last_used_tick <= oldest_tick) {
-				oldest_tick = (unsigned int) ((D3_ANIM*) animation)->last_used_tick;
-				oldest_unused = animation;
-			}
-		}
-		if (oldest_unused == 0) {
-			return 0;
-		}
-		cached_bytes -= d3_GetAnimSize(oldest_unused);
-		d3_ReleaseAnim(oldest_unused, 1);
-	}
-	return 1;
-}
 
 #if !defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_mesh.h"
@@ -3105,8 +3024,36 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 
 /* --- d3_CalculateAnimNormals.c --- */
 
-typedef struct D3_DISTANCE_VERTEX D3_DISTANCE_VERTEX;
+/* SIZE 0x10 */
+typedef struct D3_DISTANCE_VERTEX {
+	float x;
+	float y;
+	float z;
+	float w;
+} D3_DISTANCE_VERTEX;
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLDDE 0x00434d00 */
+float d3_GetMaxVertexDistance(D3_DISTANCE_VERTEX* vertices, int vertex_count)
+{
+	float max_distance_squared;
+	float distance_squared;
+	int vertex_index;
+
+	max_distance_squared = (-1.0f);
+	for (vertex_index = 0; vertex_index < vertex_count; vertex_index++) {
+		distance_squared = vertices[vertex_index].x * vertices[vertex_index].x +
+						   vertices[vertex_index].z * vertices[vertex_index].z +
+						   vertices[vertex_index].y * vertices[vertex_index].y;
+		if (!(max_distance_squared > distance_squared)) {
+			max_distance_squared = distance_squared;
+		}
+	}
+	return sqrt(max_distance_squared);
+}
+#else
 float d3_GetMaxVertexDistance(D3_DISTANCE_VERTEX* v, int n);
+#endif
 
 /* Vertex and triangle records of a mesh. */
 #ifdef REBREW_GOLD
@@ -3346,17 +3293,8 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 }
 
 /* --- d3_GetMaxVertexDistance.c --- */
-
-/* SIZE 0x10 */
-typedef struct D3_DISTANCE_VERTEX {
-	float x;
-	float y;
-	float z;
-	float w;
-} D3_DISTANCE_VERTEX;
-
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x0042e970 */
-/* ADDRESS: GOLDDE 0x00434d00 */
 float d3_GetMaxVertexDistance(D3_DISTANCE_VERTEX* vertices, int vertex_count)
 {
 	float max_distance_squared;
@@ -3374,6 +3312,7 @@ float d3_GetMaxVertexDistance(D3_DISTANCE_VERTEX* vertices, int vertex_count)
 	}
 	return sqrt(max_distance_squared);
 }
+#endif
 
 /* --- d3_CreateObjectMesh.c --- */
 #if !defined(REBREW_GOLD)
@@ -3488,6 +3427,96 @@ D3_MESH_INTERFACE* d3_CreateObjectMesh(char* e)
 		((D3_MESH_UNLOCK_METHOD) m->vtable->entries[17])(m);
 	}
 	return m;
+}
+#endif
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00435550 */
+/* ADDRESS: GOLDDE 0x00435550 */
+char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options)
+{
+	D3_ANIM* object;
+	char* base;
+	char* entry;
+	char* scan;
+	int slot;
+	int table;
+
+	if (context != 0) {
+		object = (D3_ANIM*) d3_FindAnimByName(name);
+		for (slot = 0, scan = context + 0x84; slot < 3; slot++, scan += 0x7c) {
+			if (*(int*) scan == 0) {
+				break;
+			}
+		}
+		if (object != 0) {
+			if (object->vertex_count == *(int*) (context + 0x8)) {
+				if (slot < 3) {
+					d3_SceneRenderLock++;
+					entry = context + 0x1c + slot * 0x7c;
+					table = *(int*) (context + 0x18);
+					base = (char*) table;
+					*(int*) (table + 0x40) = gm_GameTicks;
+					context[0x194] = 1;
+					*(char**) (entry + 0x68) = (char*) object;
+					*(float*) (entry + 0x60) = 1.0f;
+					*(int*) (entry + 0x64) = 0;
+					*(int*) (entry + 0x3c) = 100;
+					object->reference_count += 1;
+					object->last_used_tick = d3_CurrentTick;
+					if (object->normals_calculated == 0) {
+						if (*(int*) (context + 0x10) != 0) {
+							d3_CalculateAnimNormals((D3_ANIM*) object, *(D3_MESH**) (context + 0x10));
+							object->normals_calculated = 1;
+						}
+					}
+					*(D3_ANIMATION_OPTIONS*) (entry + 0x6c) = options;
+					*(unsigned char*) (entry + 0x6d) &= 0xdf;
+					*(unsigned char*) (entry + 0x74) = (*(unsigned char*) (entry + 0x74) & 0xb7) | 0x10;
+					if (options.mode == 1) {
+						*(unsigned char*) (entry + 0x6d) |= 0x10;
+					}
+					*(int*) (entry + 0x1c) = -1;
+					*(int*) (entry + 0x18) = -1;
+					*(int*) (entry + 0x14) = -1;
+					*(int*) (entry + 0x30) = 0;
+					*(int*) (entry + 0x38) = 0;
+					*(int*) (entry + 0x34) = 0;
+					*(float*) (entry + 0x48) = 1.0f;
+					*(float*) (entry + 0x44) = 1.0f;
+					*(float*) (entry + 0x40) = 1.0f;
+					*(int*) (entry + 0x10) = 0;
+					if (object->loop != 0) {
+						*(int*) (entry + 0xc) = 0;
+					}
+					else {
+						*(int*) (entry + 0xc) = object->first_frame;
+					}
+					if (*(unsigned char*) (entry + 0x6d) & 2) {
+						*(int*) entry = object->frame_count - 1;
+						*(int*) (entry + 8) = *(int*) (object->frame_data + *(int*) entry * 0xc0 + 4) - 1;
+						*(int*) (entry + 4) = d3_StepAnimFrame(
+							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
+							*(int*) entry,
+							object->first_frame,
+							object->last_frame,
+							object->frame_count
+						);
+					}
+					else {
+						*(int*) (entry + 8) = 0;
+						*(int*) entry = 0;
+						*(int*) (entry + 4) = 1;
+					}
+					d3_BindAnimTrackNodes(base);
+					d3_UpdateObjectAnimPose((int) base);
+					d3_SceneRenderLock--;
+					return entry;
+				}
+			}
+		}
+	}
+	return 0;
 }
 #endif
 
@@ -11632,33 +11661,6 @@ void d3_InitSceneObject(char* o)
 	d3_SetNodePositionXYZ((int) o, 0, 0, 0);
 }
 
-/* ADDRESS: GOLDDETL 0x00432fb0 */
-/* ADDRESS: GOLDDE 0x0043d0e0 */
-void d3_UnlinkObject(D3_OBJECT* object)
-{
-	if (object->naechstes != 0) {
-		object->naechstes->voriges = object->voriges;
-		if (object->voriges != 0) {
-			object->voriges->naechstes = object->naechstes;
-		}
-		else if (object->eltern->kinder == object) {
-			object->eltern->kinder = object->naechstes;
-		}
-	}
-	else {
-		if (object->voriges != 0) {
-			object->voriges->naechstes = 0;
-		}
-		else if (object->eltern->kinder == object) {
-			object->eltern->kinder = 0;
-		}
-	}
-	object->eltern = 0;
-	object->voriges = 0;
-	object->naechstes = 0;
-	object->flags0 &= ~2;
-}
-
 /* --- d3_AddObjectDrawData.c --- */
 #ifdef REBREW_GOLD
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -11726,6 +11728,33 @@ void d3_AddObjectDrawData(D3_OBJECT_VIEW_TL* o)
 }
 
 #endif
+
+/* ADDRESS: GOLDDETL 0x00432fb0 */
+/* ADDRESS: GOLDDE 0x0043d0e0 */
+void d3_UnlinkObject(D3_OBJECT* object)
+{
+	if (object->naechstes != 0) {
+		object->naechstes->voriges = object->voriges;
+		if (object->voriges != 0) {
+			object->voriges->naechstes = object->naechstes;
+		}
+		else if (object->eltern->kinder == object) {
+			object->eltern->kinder = object->naechstes;
+		}
+	}
+	else {
+		if (object->voriges != 0) {
+			object->voriges->naechstes = 0;
+		}
+		else if (object->eltern->kinder == object) {
+			object->eltern->kinder = 0;
+		}
+	}
+	object->eltern = 0;
+	object->voriges = 0;
+	object->naechstes = 0;
+	object->flags0 &= ~2;
+}
 
 /* --- d3_CloneObject.c --- */
 
