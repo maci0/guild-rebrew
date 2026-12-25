@@ -89,15 +89,18 @@ void d2_ClearPaintbox(void);
 int d2_ClearWindowChildren(int win, int keep);
 
 /* Dialog construction, from d2_RunKreditFreigabeDialog. */
-void* d2_LoadForm(short a, short b, char* name);
+#if defined(REBREW_GOLD)
+int d2_LoadForm(short a, short b, char* name);
+#else
+int d2_LoadForm(int a, int b, char* name);
+#endif
 void d2_SetForm(int dlg, int stage);
 int d2_GetWindowListItem(int dlg, int a, int b);
 void d2_CreateWindow(int a, int b, int c, int d, int e);
 int io_AppendText(char*, ...);
 int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int handle);
-/* inferred: two-argument form from d2_RunKreditFreigabeDialog */
-int d2_GetControlValue(int handle, int player);
+int d2_GetControlValue(int handle);
 
 /* Entity value accessors. cm_RequestTransferCurrencyNoKill also returns int. */
 void cm_BeginPacketFieldDelta(char* base, int entity_id);

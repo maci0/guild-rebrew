@@ -2200,8 +2200,7 @@ void d2_OpenFriedhofFogDialog(int building)
 	do {
 		d2_SetForm(dialogId, 3);
 		io_AppendText((char*) ((int) str_dollar_C));
-		v6 = (((int (*)(int)) d2_GetControlValue)(secondControl) + 2) *
-			 (((int (*)(int)) d2_GetControlValue)(firstControl) + 2);
+		v6 = (d2_GetControlValue(secondControl) + 2) * (d2_GetControlValue(firstControl) + 2);
 		io_AppendText((char*) (0x40b9));
 		io_AppendText((char*) (0x40ba), v6);
 		if (io_RightButtonReleased) {
@@ -2220,8 +2219,8 @@ void d2_OpenFriedhofFogDialog(int building)
 						*(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField);
 					((HE_MESSAGE_HEADER*) req)->f_c.s32 = *(int*) (building + 1);
 					*(pos14_7f4c00*) ((char*) req + 0x28) = gm_GameTime;
-					*(int*) ((char*) req + 0x5c) = ((int (*)(int)) d2_GetControlValue)(firstControl);
-					*(int*) ((char*) req + 0x60) = ((int (*)(int)) d2_GetControlValue)(secondControl);
+					*(int*) ((char*) req + 0x5c) = d2_GetControlValue(firstControl);
+					*(int*) ((char*) req + 0x60) = d2_GetControlValue(secondControl);
 					*(int*) ((char*) req + 0x58) = ((BUILDING_RECORD*) rec)->entity_id.s32;
 					cm_SendCopyEntityData(req);
 				request_dialog_close:
@@ -2933,7 +2932,7 @@ void d2_ShowHauntingDialog(char* subject)
 		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b2) {
 				flag = 0;
-				n = ((int (*)(int)) d2_GetControlValue)(b1);
+				n = d2_GetControlValue(b1);
 
 				if (d2_CheckActionBlocker(((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), n) ==
 					0) {

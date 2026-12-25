@@ -2689,7 +2689,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 		return 0;
 	}
 	d2_DispatchTutorialInput(0x1f, 0, 0, 0);
-	window = ((int (*)(D2_COORD, D2_COORD, char*)) d2_LoadForm)(0, 0, str_Handel_Handel_PRODUKTION);
+	window = d2_LoadForm(0, 0, str_Handel_Handel_PRODUKTION);
 	d2_CenterDialogWindows(window);
 	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category == 0x1e) {
 		d2_InitPlayerBar(building, 2);
@@ -4334,7 +4334,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 	p = (int*) ADDR_778DB0;
 	do {
 		if (*p != -1) {
-			value = ((int (*)(int)) d2_GetControlValue)(*p);
+			value = d2_GetControlValue(*p);
 			d2_SetDisplayCounter(p[-4] + 0xdf, value);
 		}
 		p += 0xe;
@@ -4343,7 +4343,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 	p = (int*) ADDR_7796F0;
 	do {
 		if (*p != -1) {
-			value = ((int (*)(int)) d2_GetControlValue)(*p);
+			value = d2_GetControlValue(*p);
 			d2_SetDisplayCounter(p[-4] + 0xdf, value);
 		}
 		p += 0xe;
@@ -4425,7 +4425,7 @@ int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 	found = 0;
 	for (i = 0; found == 0 && i < 16; i++) {
 		idx = *(int*) (((int) d2_StockUiSlots + 0x10) + i * 0x38);
-		if (idx != -1 && d2_Controls[idx].kind == 0x41 && ((int (*)(int)) d2_GetControlValue)(idx) != 0) {
+		if (idx != -1 && d2_Controls[idx].kind == 0x41 && d2_GetControlValue(idx) != 0) {
 			found = 1;
 		}
 	}
@@ -4552,8 +4552,7 @@ int d2_BuildProduktionSlotGrid(char* msg, char* src)
 	result = 0;
 	for (i = 0; result == 0 && i < 16; i++) {
 		id = ((Watch*) d2_StockUiSlots)[i].ent;
-		if (id != -1 && ((D2_CONTROL_TL*) d2_Controls)[id].kind == 0x41 &&
-			((int (*)(int)) d2_GetControlValue)(id) != 0) {
+		if (id != -1 && ((D2_CONTROL_TL*) d2_Controls)[id].kind == 0x41 && d2_GetControlValue(id) != 0) {
 			result = 1;
 		}
 	}
@@ -4656,7 +4655,7 @@ void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned i
 	p = (int*) ((int) &d2_WareInputLanes + 0x70);
 	do {
 		if (*p != -1) {
-			value = ((int (*)(int)) d2_GetControlValue)(*p);
+			value = d2_GetControlValue(*p);
 			d2_SetDisplayCounter(p[-4] + 0xdf, value);
 		}
 		p += 0xe;
@@ -4665,7 +4664,7 @@ void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned i
 	p = (int*) ((int) &d2_WareInputLanes + 0x9b0);
 	do {
 		if (*p != -1) {
-			value = ((int (*)(int)) d2_GetControlValue)(*p);
+			value = d2_GetControlValue(*p);
 			d2_SetDisplayCounter(p[-4] + 0xdf, value);
 		}
 		p += 0xe;
@@ -4846,7 +4845,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 			D2_CTL_V1F4_BITS(r->icon) = 0;
 		}
 		if (makeIcon) {
-			v = ((int (*)(int)) d2_GetControlValue)(r->icon);
+			v = d2_GetControlValue(r->icon);
 			if (v > r->item_quantity) {
 				v = r->item_quantity;
 			}
@@ -4862,7 +4861,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 				D2_CTL_V060(r->icon) = 1;
 			}
 			n = r->storage_capacity;
-			v = ((int (*)(int)) d2_GetControlValue)(r->icon);
+			v = d2_GetControlValue(r->icon);
 			d2_SetElementValue(r->title, 0, n, r->item_quantity - (v < 0 ? 0 : v), r->f2c);
 		}
 		else {
@@ -5880,7 +5879,7 @@ int d2_UpdateProduktionSlotGrid(char* ep)
 		id = d2_StockUiSlots[j].x10;
 		if (id != -1) {
 			if (((D2_CONTROL_TL*) ((int) d2_Controls))[id].kind == 0x41) {
-				if (((int (*)(int)) d2_GetControlValue)(id)) {
+				if (d2_GetControlValue(id)) {
 					b = 1;
 				}
 			}
@@ -6971,7 +6970,7 @@ void d2_ShowBuildingMenu(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0xe, 0, 0, 0);
-	hwnd = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, (char*) ADDR_6AA298);
+	hwnd = d2_LoadForm(0, 0, (char*) ADDR_6AA298);
 	D2_CENTER_DLG(hwnd);
 	d2_SetForm(hwnd, 0);
 	i = d2_CurrentWindowId * D2_WIN_STRIDE;
@@ -8127,7 +8126,7 @@ int d2_ShowProductionDialog(char* building)
 	if (d2_CheckOwnerBlocked((int) building) != 0) {
 		return 0;
 	}
-	form_id = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, (char*) PRODUCTION_FORM_PATH);
+	form_id = d2_LoadForm(0, 0, (char*) PRODUCTION_FORM_PATH);
 	D2_CENTER_DLG(form_id);
 	D2_INIT_PBAR((int) building, 0);
 	d2_SetForm(form_id, 3);
@@ -8471,7 +8470,7 @@ int d2_RunProductionTradeDialog(char* building)
 	if (d2_CheckOwnerBlocked((int) building)) {
 		return 0;
 	}
-	form_id = ((int (*)(D2_COORD, D2_COORD, char*)) d2_LoadForm)(0, 0, "Handel\\Handel_PRODUKTION");
+	form_id = d2_LoadForm(0, 0, "Handel\\Handel_PRODUKTION");
 	d2_CenterDialogWindows(form_id);
 	d2_InitPlayerBar(building, 0);
 	d2_SetForm(form_id, 3);
@@ -8755,7 +8754,7 @@ int d2_RunMetalProduktionDialog(char* building)
 	if (d2_CheckOwnerBlocked((int) building)) {
 		return 0;
 	}
-	form_id = ((int (*)(D2_COORD, D2_COORD, char*)) d2_LoadForm)(0, 0, "Handel\\Handel_PRODUKTION");
+	form_id = d2_LoadForm(0, 0, "Handel\\Handel_PRODUKTION");
 	d2_CenterDialogWindows(form_id);
 	d2_InitPlayerBar(building, 0);
 	d2_SetForm(form_id, 3);
@@ -9271,7 +9270,7 @@ int d2_ConfirmUeberfall(char* name)
 	if (name == 0) {
 		return 0;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\diebesgilde\\diebesgilde_einbruch");
+	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_einbruch");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
@@ -9375,7 +9374,7 @@ int d2_RunTaschendiebstahlDialog(int unused, char* param)
 	Player_d2_RunTaschendiebstahlDialog* slot;
 
 	flag = 0;
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\diebesgilde\\taschendiebstahl");
+	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\taschendiebstahl");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -9534,7 +9533,7 @@ int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 		d2_ShowModalMessageBox(buf, 0);
 		return 0;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "LOCATIONS\\RAEUBERLAGER\\STANDARD");
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\RAEUBERLAGER\\STANDARD");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
@@ -9677,7 +9676,7 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 		return;
 	}
 	choice = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (obj + 0x27)];
-	option = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "misc\\Bestechung");
+	option = d2_LoadForm(0, 0, "misc\\Bestechung");
 	d2_CenterDialogWindows(option);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(option, 1);
@@ -9773,7 +9772,7 @@ void d2_OpenRaubzugDialog(int unused, char* e)
 		d2_ShowModalMessageBox(buf, 0);
 		return;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\raeuberlager\\raubzug");
+	dlg = d2_LoadForm(0, 0, "locations\\raeuberlager\\raubzug");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
@@ -10302,7 +10301,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 			entity = he_fn_Handlung();
 		} while (entity != 0);
 	}
-	dlg = ((int (*)(D2_COORD, D2_COORD, char*)) d2_LoadForm)(0, 0, "HANDEL\\HANDEL_SUCHEN");
+	dlg = d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
 	savedDlg = dlg;
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -11403,7 +11402,7 @@ void d2_RunGeliebteDetailDialog(int local_player_entity, unsigned short* partner
 	displayed_partner = partner_entity;
 	relationship_action_id = *(unsigned int*) (relationship_action + 4);
 	partner_entity_id = *(unsigned int*) &partner_entity[2];
-	dialog = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\wohnsitz\\geliebte2");
+	dialog = d2_LoadForm(0, 0, "locations\\wohnsitz\\geliebte2");
 	d2_SetForm(dialog, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_CenterDialogWindows(dialog);
@@ -11526,7 +11525,7 @@ void d2_ShowGeliebteDialog(char* building)
 	buttons[2] = -1;
 	buttons[3] = -1;
 	d2_ClearStatusTextSlots();
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\wohnsitz\\geliebte");
+	dlg = d2_LoadForm(0, 0, "locations\\wohnsitz\\geliebte");
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_CenterDialogWindows(dlg);
@@ -11669,7 +11668,7 @@ void d2_RunMeisterpruefungDialog(void)
 
 	slot = ((ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot]);
 	n = gm_GetOppositeStatIndex(slot->occupation_code.u8) + 1;
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\wohnsitz\\meisterpruefung");
+	h = d2_LoadForm(0, 0, "locations\\wohnsitz\\meisterpruefung");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
@@ -11787,7 +11786,7 @@ void d2_ShowWeinkellerDialog(void)
 	int mode;
 
 	slot = (char*) &gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c;
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\wohnsitz\\weinkeller");
+	h = d2_LoadForm(0, 0, "locations\\wohnsitz\\weinkeller");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x42cf));
@@ -11882,7 +11881,7 @@ void d2_ShowWirtshausRules(void)
 	int h;
 	int a;
 
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\Wirtshaus\\WS_regeln");
+	h = d2_LoadForm(0, 0, "locations\\Wirtshaus\\WS_regeln");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
@@ -13380,7 +13379,7 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 	int i;
 
 	memset(sel, 0, sizeof(sel));
-	dlg = d2_LoadForm(0, 0, "locations\\Wirtshaus\\Stammtisch");
+	dlg = (void*) d2_LoadForm(0, 0, "locations\\Wirtshaus\\Stammtisch");
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
@@ -13532,7 +13531,7 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 	int i;
 
 	memset(sel, 0, sizeof(sel));
-	dlg = d2_LoadForm(0, 0, "locations\\Wirtshaus\\Stammtisch");
+	dlg = (void*) d2_LoadForm(0, 0, "locations\\Wirtshaus\\Stammtisch");
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
@@ -14229,7 +14228,7 @@ void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
 	seen[2] = -1;
 	h = 0;
 	memset(sel, 0, sizeof(sel));
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\Wirtshaus\\DUNKLEECKE");
+	h = d2_LoadForm(0, 0, "locations\\Wirtshaus\\DUNKLEECKE");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
@@ -14391,7 +14390,7 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 	seen[1] = -1;
 	seen[2] = -1;
 	memset(sel, 0, sizeof(sel));
-	handle = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, EVIDENCE_FORM);
+	handle = d2_LoadForm(0, 0, EVIDENCE_FORM);
 	d2_CenterDialogWindows(handle);
 	d2_SetForm(handle, 0);
 	EVIDENCE_BOUNDS(d2_CurrentWindowId);
@@ -14742,7 +14741,7 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				if (idx != -1) {
 					d2_DestroyForm(idx);
 				}
-				idx = ((int (*)(D2_COORD, D2_COORD, char*)) d2_LoadForm)(0, 0, "Handel\\Handel_Stadtinfo");
+				idx = d2_LoadForm(0, 0, "Handel\\Handel_Stadtinfo");
 				d2_CenterDialogWindows(idx);
 				d2_SetForm(idx, 0);
 				win = d2_CurrentWindowId * D2_WINDOW_SIZE;
@@ -15169,7 +15168,7 @@ void d2_RunWeinkellerDialog(void)
 	int max;
 	int v;
 
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\wohnsitz\\weinkeller");
+	dlg = d2_LoadForm(0, 0, "locations\\wohnsitz\\weinkeller");
 	have = gm_AccumulateTyped2(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 	stock = gm_SumContainerCredits(*(int*) (sv_SelectedBuilding + 0x14));
 	d2_CenterDialogWindows(dlg);
@@ -15193,7 +15192,7 @@ void d2_RunWeinkellerDialog(void)
 				d2_DialogCloseRequested = 1;
 			}
 			if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
-				v = gm_ConvertUnitsToAmount(((int (*)(int)) d2_GetControlValue)(sl), gm_ActiveTownIndex);
+				v = gm_ConvertUnitsToAmount(d2_GetControlValue(sl), gm_ActiveTownIndex);
 				if (stock < v) {
 					cm_RequestMoveCredits(
 						*(int*) (sv_SelectedBuilding + 2),
@@ -15588,8 +15587,7 @@ void d2_ShowLoanDialog(char* p)
 		rows[k].text = -1;
 		rows[k].line = 0;
 	}
-	dialog =
-		((int (*)(D2_COORD, D2_COORD, char*)) d2_LoadForm)(0, 0, "locations\\geldleihe\\geldleihe_kreditaufnehmen");
+	dialog = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_kreditaufnehmen");
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
 	((LOAN_WIN*) d2_Windows)[d2_CurrentWindowId].margin[0] = 0x18;
@@ -15821,7 +15819,7 @@ void d2_RunKreditFreigabeDialog(char* o)
 	int v;
 	int d;
 
-	dlg = d2_LoadForm(0, 0, FREIGABE_FORM);
+	dlg = (char*) d2_LoadForm(0, 0, FREIGABE_FORM);
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm((int) dlg, 1);
 	io_AppendText((void*) 0x18e5);
@@ -15843,10 +15841,10 @@ void d2_RunKreditFreigabeDialog(char* o)
 		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		v = gm_ConvertUnitsToAmount(((int (*)(int)) d2_GetControlValue)(it2), gm_ActiveTownIndex);
+		v = gm_ConvertUnitsToAmount(d2_GetControlValue(it2), gm_ActiveTownIndex);
 		FREIGABE_PENDING = have - v;
 		if (d2_DialogButtonAction == FREIGABE_ACCEPT) {
-			r = gm_ConvertUnitsToAmount(((int (*)(int)) d2_GetControlValue)(it2), gm_ActiveTownIndex);
+			r = gm_ConvertUnitsToAmount(d2_GetControlValue(it2), gm_ActiveTownIndex);
 			if (have < r) {
 				d = r - have;
 				cm_RequestMoveCredits(
@@ -15865,7 +15863,7 @@ void d2_RunKreditFreigabeDialog(char* o)
 					d
 				);
 			}
-			r = ((int (*)(int)) d2_GetControlValue)(it1);
+			r = d2_GetControlValue(it1);
 			cm_BeginPacketFieldDelta(o, *(int*) (o + 1));
 			cm_AppendPacketFieldDelta(4, 1, 0x65, &r);
 			cm_RequestChangeAttribute();
@@ -15918,7 +15916,7 @@ void d2_RunKreditGeberDialog(char* building)
 		items[i][2] = 0;
 	}
 	d2_SetOverlayAnimation(0, 0);
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, KREDIT_FORM);
+	h = d2_LoadForm(0, 0, KREDIT_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	KREDIT_FRAME(d2_CurrentWindowId, 0x73b, 0x73f);
@@ -16144,7 +16142,7 @@ int d2_PopulateInventoryGrid(int list, D2_ENTITY_ROW* rows, int a3, int a4, char
 		if (r->icon == -1) {
 			continue;
 		}
-		ent = ((int (*)(int)) d2_GetControlValue)(r->icon);
+		ent = d2_GetControlValue(r->icon);
 		r->ent = ent;
 		q = (OBJECT_INSTANCE*) gm_QueryEntities(list, 1, 0, r->key);
 		if (q != 0 && gm_AmountToTradeUnits(q->quantity, r->key) != 0) {
@@ -16346,7 +16344,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 		*(int*) ((char*) player_rows + offset_or_control_id + 0xc) = 0;
 		offset_or_control_id += 0x1c;
 	} while (offset_or_control_id < 0x1c0);
-	dialogId = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, EXCH_FORM);
+	dialogId = d2_LoadForm(0, 0, EXCH_FORM);
 	d2_CenterDialogWindows(dialogId);
 	player_scroll_up = d2_GetWindowListItem(dialogId, 0, 2);
 	player_scroll_down = d2_GetWindowListItem(dialogId, 0, 3);
@@ -16730,7 +16728,7 @@ void d2_RunWechselGebuehrenDialog(char* o)
 	int w1;
 	int w2;
 
-	dlg = d2_LoadForm(0, 0, WECHSEL_FORM);
+	dlg = (char*) d2_LoadForm(0, 0, WECHSEL_FORM);
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm((int) dlg, 2);
 	io_AppendText((char*) (0x1908));
@@ -16749,8 +16747,8 @@ void d2_RunWechselGebuehrenDialog(char* o)
 			int a;
 			int b;
 
-			a = ((int (*)(int)) d2_GetControlValue)(w2);
-			b = ((int (*)(int)) d2_GetControlValue)(w1);
+			a = d2_GetControlValue(w2);
+			b = d2_GetControlValue(w1);
 			cm_BeginPacketFieldDelta(o, ((BUILDING_RECORD*) o)->entity_id.s32);
 			cm_AppendPacketFieldDelta(4, 1, 0x69, &a);
 			cm_AppendPacketFieldDelta(4, 1, 0x6d, &b);
@@ -16786,7 +16784,7 @@ int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 	char msg[0xf8];
 
 	res = 0;
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, CONFIRM_FORM);
+	h = d2_LoadForm(0, 0, CONFIRM_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1909), w, n * 2 + 0x9a8, &((D2_GOODS_PROTO_ROW*) gm_TownTable)[k], k);
@@ -16886,7 +16884,7 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 			*(unsigned char*) &list1[i].idx = i;
 		}
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, WECHSEL_FORM);
+	h = d2_LoadForm(0, 0, WECHSEL_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	WECHSEL_FRAME(d2_CurrentWindowId, 0x73b, 0x73f);
@@ -18192,7 +18190,7 @@ void d2_OpenRathausGebInfo(void)
 
 	n = 0;
 	flag = 1;
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\Rathaus\\Rathaus_Geb_Info");
+	dlg = d2_LoadForm(0, 0, "locations\\Rathaus\\Rathaus_Geb_Info");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	w = d2_CurrentWindowId;
@@ -18283,7 +18281,7 @@ void d2_ShowGildenkasseDialog(char* e)
 
 	r = gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x115);
 	v = gm_SumQueryEntryValues(r->children, (*(char*) &gm_ActiveTownIndex));
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\zunfthaus\\gildenkasse");
+	h = d2_LoadForm(0, 0, "locations\\zunfthaus\\gildenkasse");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1a0f), v);
@@ -18389,7 +18387,7 @@ void d2_RunBuergerrechtDialog(char* p)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Rathaus\\Buergerrecht");
+	h = d2_LoadForm(0, 0, "Locations\\Rathaus\\Buergerrecht");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
@@ -18593,7 +18591,7 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 			if (prev != n) {
 				prev = n;
 				if (d == -1) {
-					d = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, AMT_FORM);
+					d = d2_LoadForm(0, 0, AMT_FORM);
 					d2_CenterDialogWindows(d);
 					d2_SetOverlayAnimation(0, 0);
 					d2_SetForm(d, 1);
@@ -18713,7 +18711,7 @@ void d2_ShowOfficeApplicationDialog(void)
 		}
 		return;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\rathaus\\amtsbewerbung");
+	dlg = d2_LoadForm(0, 0, "locations\\rathaus\\amtsbewerbung");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_DialogButtonAction = prev;
@@ -18867,7 +18865,7 @@ void d2_RunGildenkasseDialog(unsigned char* p)
 	else {
 		ok = 0;
 	}
-	d = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\zunfthaus\\gildenkasse");
+	d = d2_LoadForm(0, 0, "locations\\zunfthaus\\gildenkasse");
 	d2_CenterDialogWindows(d);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(d, 1);
@@ -18896,7 +18894,7 @@ void d2_RunGildenkasseDialog(unsigned char* p)
 		}
 		if (ok != 0 && d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == h1) {
-				v = ((int (*)(int)) d2_GetControlValue)(d2_GetWindowListItem(d, 1, b));
+				v = d2_GetControlValue(d2_GetWindowListItem(d, 1, b));
 				v = gm_ConvertUnitsToAmount(v, gm_ActiveTownIndex);
 				if (((int (*)(ENTITY_RECORD*, int, unsigned char)) gm_CheckEntityStock)(
 						((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
@@ -18949,7 +18947,7 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 		) == 0) {
 		return 0;
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "LOCATIONS\\ZUNFTHAUS\\LEVEL2");
+	h = d2_LoadForm(0, 0, "LOCATIONS\\ZUNFTHAUS\\LEVEL2");
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);
@@ -19088,7 +19086,7 @@ void d2_RunZunftPreismanipulationDialog(int menu)
 		d2_CheckActionBlocker((void*) ((unsigned long) &ZUNFT_ENTITIES[(unsigned int) *&gm_LocalPlayerSlot]), 3);
 		return;
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, ZUNFT_FORM);
+	h = d2_LoadForm(0, 0, ZUNFT_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);
@@ -19181,7 +19179,7 @@ int d2_RunOfficeDismissalDialog(unsigned short* target)
 	int v;
 
 	r = 0;
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, DISMISS_FORM);
+	dlg = d2_LoadForm(0, 0, DISMISS_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 0);
@@ -19227,7 +19225,7 @@ void d2_RunOfficeDiscordDialog(int officeKind)
 	int dlg;
 	int titleId;
 
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, DISCORD_FORM);
+	dlg = d2_LoadForm(0, 0, DISCORD_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 0);
@@ -19274,7 +19272,7 @@ void d2_RunOfficeFeudDialog(int a1)
 	int dlg;
 	int v;
 
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, FEUD_FORM);
+	dlg = d2_LoadForm(0, 0, FEUD_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 0);
@@ -19493,7 +19491,7 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 	if (v >= cnt) {
 		ok = 1;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, SPEND_FORM);
+	dlg = d2_LoadForm(0, 0, SPEND_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -19535,7 +19533,7 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == a) {
-				d = ((int (*)(int)) d2_GetControlValue)(c);
+				d = d2_GetControlValue(c);
 				d = gm_ConvertUnitsToAmount(d, gm_ActiveTownIndex);
 				if (((int (*)(void*, int, unsigned char))
 						 gm_CheckEntityStock)(SPEND_ENTITY(gm_LocalPlayerSlot), d, gm_ActiveTownIndex) != 0) {
@@ -19629,7 +19627,7 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 			cost = cost / 2;
 		}
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, ABLASS_FORM);
+	dlg = d2_LoadForm(0, 0, ABLASS_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -19733,7 +19731,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 	}
 	if (TAUFE_OWNER == gm_LocalPlayerSlot) {
 		d = t * 15;
-		dlg = d2_LoadForm(0, 0, TAUFE_FORM);
+		dlg = (char*) d2_LoadForm(0, 0, TAUFE_FORM);
 		d2_SetOverlayAnimation(0, 0);
 		d2_CenterDialogWindows((int) dlg);
 		d2_SetForm((int) dlg, 0);
@@ -19802,7 +19800,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 			d2_ShowModalMessageBox(buf, 0);
 			return;
 		}
-		dlg = d2_LoadForm(0, 0, TAUFE_FORM);
+		dlg = (char*) d2_LoadForm(0, 0, TAUFE_FORM);
 		d2_SetOverlayAnimation(0, 0);
 		d2_CenterDialogWindows((int) dlg);
 		d2_SetForm((int) dlg, 0);
@@ -20108,7 +20106,7 @@ void d2_OpenBeichteDialog(unsigned char* e)
 		return;
 	}
 	amt = gm_CountStraftatenForEntity(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "Locations\\Kirche\\Beichte");
+	dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Beichte");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
@@ -20133,7 +20131,7 @@ void d2_OpenBeichteDialog(unsigned char* e)
 		if (d2_DialogButtonAction != -1 && flag != 0) {
 			if (d2_CurrentElementId == btnA) {
 				me = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
-				v = ((int (*)(int)) d2_GetControlValue)(btnB);
+				v = d2_GetControlValue(btnB);
 				if (d2_CheckActionBlocker(me, v) != 0) {
 					gm_ModifyHealth(me->entity_id, -v);
 					if (*(unsigned short*) (e + 0x27) != 0xffff &&
@@ -20256,7 +20254,7 @@ void d2_RunChurchSermonDialog(char* building)
 	else {
 		state = 1;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, SERMON_FORM);
+	dlg = d2_LoadForm(0, 0, SERMON_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -20584,7 +20582,7 @@ void d2_RunKerkerplanDialog(int obj)
 	if (gm_QueryEntities(((BUILDING_RECORD*) obj)->object_list_head.s32, 1, 0, 0xba) == 0) {
 		return;
 	}
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, KERKERPLAN_FORM);
+	h = d2_LoadForm(0, 0, KERKERPLAN_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x19ad));
@@ -20656,7 +20654,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dlg = d2_LoadForm(0, 0, "locations\\kerker\\kerker_bestechen");
+	dlg = (void*) d2_LoadForm(0, 0, "locations\\kerker\\kerker_bestechen");
 	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm(dlg, 1);
 	id = io_AppendText(0x19b1, gm_ActiveTownIndex, gm_ActiveTownIndex, *(unsigned short*) obj);
@@ -20677,7 +20675,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 			pkt.x36 = 9;
 			pkt.x58 = ((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 0x87];
 			pkt.x5c = objid;
-			pkt.x60 = gm_ConvertUnitsToAmount(((int (*)(int)) d2_GetControlValue)(ctl1), gm_ActiveTownIndex);
+			pkt.x60 = gm_ConvertUnitsToAmount(d2_GetControlValue(ctl1), gm_ActiveTownIndex);
 			cm_SendLogAction("kerkermeister_bestechen");
 			cm_RequestMoveCredits(
 				*(int*) (obj + 4),
@@ -20759,7 +20757,7 @@ int d2_ConfirmEinbruch(int unused, char* e)
 		d2_ShowModalMessageBox(txt_TextEntries[6629], 0);
 		return 0;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\diebesgilde\\diebesgilde_einbruch");
+	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_einbruch");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
@@ -20901,7 +20899,7 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 			}
 			else {
 				ent = &gm_EntitySlotTable[*(unsigned short*) (obj + 0x27)];
-				dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_spionage");
+				dlg = (void*) d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_spionage");
 				d2_CenterDialogWindows((int) dlg);
 				d2_SetOverlayAnimation(0, 0);
 				d2_SetForm((int) dlg, 1);
@@ -21013,7 +21011,7 @@ void d2_RunDiebesgildeInfoDialog(char* p)
 	refresh = 1;
 	n = 0;
 	grp = -1;
-	d = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, GUILD_FORM);
+	d = d2_LoadForm(0, 0, GUILD_FORM);
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 1);
 	io_AppendText((char*) (0x19fb));
@@ -21124,7 +21122,7 @@ int d2_OpenTaschendiebstahlDialog(int unused, char* e)
 	int i;
 
 	r = 0;
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\diebesgilde\\taschendiebstahl");
+	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\taschendiebstahl");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -21248,7 +21246,7 @@ void d2_ShowTaschendiebstahlDialog(char* obj)
 		return;
 	}
 	d2_InitPlayerBar(obj, 0);
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\diebesgilde\\taschendiebstahl");
+	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\taschendiebstahl");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -21466,7 +21464,7 @@ void d2_RunDiebesgildeTraining(char* e)
 				else {
 					for (i = 0; i < 32; i++) {
 						if (d2_TrainingRows[i].row_element != -1 &&
-							((int (*)(int)) d2_GetControlValue)(d2_TrainingRows[i].row_element) != 0) {
+							d2_GetControlValue(d2_TrainingRows[i].row_element) != 0) {
 							d2_SetElementValue(d2_TrainingRows[i].row_element, 0);
 						}
 					}
@@ -21476,7 +21474,7 @@ void d2_RunDiebesgildeTraining(char* e)
 			if (d2_DialogButtonAction != -1 && d2_DialogButtonAction == 0x113) {
 				for (i = 0; i < 32; i++) {
 					if (d2_TrainingRows[i].row_element != -1 &&
-						((int (*)(int)) d2_GetControlValue)(d2_TrainingRows[i].row_element) != 0) {
+						d2_GetControlValue(d2_TrainingRows[i].row_element) != 0) {
 						d2_SetElementValue(d2_TrainingRows[i].row_element, 0);
 					}
 				}
@@ -21557,7 +21555,7 @@ int d2_RunEntfuehrungDialog(void* target_entity)
 		else {
 			p = *(void**) ((char*) target_entity + 0x170);
 		}
-		dialogId = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "locations\\diebesgilde\\diebesgilde_entfuehrung");
+		dialogId = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_entfuehrung");
 		d2_CenterDialogWindows(dialogId);
 		d2_SetOverlayAnimation(0, 0);
 		d2_SetForm(dialogId, 1);
@@ -21971,7 +21969,7 @@ int ConfirmProductionSelection(int unused, char* a)
 		d2_ShowModalMessageBox((int) txt_TextEntries[6750], 0);
 		return 0;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
@@ -22073,7 +22071,7 @@ int d2_RunStadtwacheDispatchDialog(int unused, char* param)
 		d2_ShowModalMessageBox((int) txt_TextEntries[6750], 0);
 		return 0;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
@@ -22174,7 +22172,7 @@ int d2_ConfirmPatrol(int unused, char* str)
 		d2_ShowModalMessageBox((int) txt_TextEntries[6750], 0);
 		return 0;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
@@ -22264,7 +22262,7 @@ int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 		d2_ShowModalMessageBox((int) txt_TextEntries[16348], 0);
 		return 0;
 	}
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

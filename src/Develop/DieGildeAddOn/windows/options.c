@@ -1107,20 +1107,20 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	}
 	wflags = main_LoopFlags & ~0x38;
 	if (flags & 2) {
-		h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "misc\\Messagebox_Autosize");
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_Autosize");
 	}
 	else if (flags & 0x10) {
-		h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "misc\\Messagebox_BIG");
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_BIG");
 	}
 	else if (flags & 0x20) {
-		h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "misc\\Messagebox_VERY_BIG");
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_VERY_BIG");
 	}
 	else if (flags & 0x100) {
-		h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "misc\\Messagebox_NONE_PERGA");
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_SetForm(h, 1);
 	}
 	else {
-		h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "misc\\Messagebox");
+		h = d2_LoadForm(0, 0, "misc\\Messagebox");
 	}
 	if (flags & 8) {
 		wflags = 0x717c6;
@@ -1688,7 +1688,7 @@ int d2_ShowLoadGameMenu(void)
 #if defined(REBREW_GOLD)
 	result = 0;
 	style = main_LoopFlags;
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\loadgame_new");
+	h = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(h, 1);
 	d2_CenterForm(h, 2);
 	d2_SetForm(h, 0);
@@ -1730,7 +1730,7 @@ int d2_ShowLoadGameMenu(void)
 #else
 	result = 0;
 	style = main_LoopFlags;
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\loadgame_new");
+	h = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(h, 1);
 	d2_CenterForm(h, 2);
 	d2_SetForm(h, 0);
@@ -1800,7 +1800,7 @@ int d2_RunLoadNetworkGameDialog(void)
 
 	result = 0;
 	style = main_LoopFlags;
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\loadgame_new");
+	h = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(h, 1);
 	d2_CenterForm(h, 2);
 	d2_SetForm(h, 0);
@@ -1913,7 +1913,7 @@ int d2_RunSaveGameDialog(Blob* src)
 	int h;
 
 	wait = main_LoopFlags;
-	form_id = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\loadgame_new");
+	form_id = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(form_id, 1);
 	d2_CenterForm(form_id, 2);
 	d2_SetForm(form_id, 0);
@@ -2011,7 +2011,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 	(void) preview;
 
 	wait = main_LoopFlags;
-	form_id = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\loadgame_new");
+	form_id = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(form_id, 1);
 	d2_CenterForm(form_id, 2);
 	d2_SetForm(form_id, 0);
@@ -2674,7 +2674,7 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 	float x[3], y[3], z[3];
 	accepted = 0;
 	flags = main_LoopFlags & ~0x2000;
-	dialog = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\options_advance_gfx");
+	dialog = d2_LoadForm(0, 0, "menu\\options_advance_gfx");
 	d2_UpdateViewportCenter(flags);
 	d2_PositionFormWindows(dialog, 1);
 	d2_CenterForm(dialog, 2);
@@ -2730,26 +2730,23 @@ void d2_RunAdvancedGfxOptionsDialog(void)
 		}
 		if (io_LeftButtonHeld) {
 			for (i = 0; i < 3; i++) {
-				x[i] = (float) (((int (*)(int)) d2_GetControlValue)(a[i]) + 50) *
-						   ((float) ((int (*)(int)) d2_GetControlValue)(a[3]) + 50.0f) * 0.0001f -
+				x[i] = (float) (d2_GetControlValue(a[i]) + 50) * ((float) d2_GetControlValue(a[3]) + 50.0f) * 0.0001f -
 					   0.5f;
-				y[i] = (float) ((int (*)(int)) d2_GetControlValue)(b[i]) *
-					   (float) ((int (*)(int)) d2_GetControlValue)(b[3]) * 0.0001f;
-				z[i] = (float) ((int (*)(int)) d2_GetControlValue)(c[i]) *
-					   (float) ((int (*)(int)) d2_GetControlValue)(c[3]) * 0.0001f;
+				y[i] = (float) d2_GetControlValue(b[i]) * (float) d2_GetControlValue(b[3]) * 0.0001f;
+				z[i] = (float) d2_GetControlValue(c[i]) * (float) d2_GetControlValue(c[3]) * 0.0001f;
 			}
 			d3_SetGammaParams(x, y, z);
 		}
 	}
 	if (accepted) {
 		for (i = 0; i < 3; i++) {
-			GFX_ADV_OFFSET_CHANNELS[i] = ((int (*)(int)) d2_GetControlValue)(a[i]) * 0.01f;
-			GFX_ADV_SCALE_CHANNELS[i] = ((int (*)(int)) d2_GetControlValue)(b[i]) * 0.01f;
-			GFX_ADV_GAMMA_CHANNELS[i] = ((int (*)(int)) d2_GetControlValue)(c[i]) * 0.01f;
+			GFX_ADV_OFFSET_CHANNELS[i] = d2_GetControlValue(a[i]) * 0.01f;
+			GFX_ADV_SCALE_CHANNELS[i] = d2_GetControlValue(b[i]) * 0.01f;
+			GFX_ADV_GAMMA_CHANNELS[i] = d2_GetControlValue(c[i]) * 0.01f;
 		}
-		GFX_ADV_OFFSET_MASTER = ((int (*)(int)) d2_GetControlValue)(a[3]) * 0.01f;
-		GFX_ADV_SCALE_MASTER = ((int (*)(int)) d2_GetControlValue)(b[3]) * 0.01f;
-		GFX_ADV_GAMMA_MASTER = ((int (*)(int)) d2_GetControlValue)(c[3]) * 0.01f;
+		GFX_ADV_OFFSET_MASTER = d2_GetControlValue(a[3]) * 0.01f;
+		GFX_ADV_SCALE_MASTER = d2_GetControlValue(b[3]) * 0.01f;
+		GFX_ADV_GAMMA_MASTER = d2_GetControlValue(c[3]) * 0.01f;
 		io_SaveIniSettings();
 	}
 	d3_ApplyGraphicsOptions();
@@ -2778,7 +2775,7 @@ void d2_ShowGraphicsOptions(void)
 #endif
 	apply_settings = 0;
 	frame_flags_or_resolution = *(unsigned int*) GFX_OPTIONS_FRAME_FLAGS & ~0x2000;
-	dialog_id = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\options_gfx");
+	dialog_id = d2_LoadForm(0, 0, "menu\\options_gfx");
 	d2_UpdateViewportCenter(frame_flags_or_resolution);
 	d2_PositionFormWindows(dialog_id, 1);
 	d2_CenterForm(dialog_id, 2);
@@ -2948,27 +2945,22 @@ void d2_ShowGraphicsOptions(void)
 			}
 		} while (main_RunFrameLoop((void*) d2_ShowGraphicsOptions, frame_flags_or_resolution));
 		if (apply_settings) {
-			*(unsigned char*) d3_GfxDetails = ((int (*)(int)) d2_GetControlValue)(detail_control);
-			*(unsigned char*) GFX_OPTIONS_TEXTURE_DETAIL_SETTING =
-				((int (*)(int)) d2_GetControlValue)(texture_detail_control);
-			*(unsigned char*) GFX_OPTIONS_LOD_SETTING = ((int (*)(int)) d2_GetControlValue)(lod_control);
-			*(unsigned char*) GFX_OPTIONS_SHADOW_QUALITY_SETTING =
-				((int (*)(int)) d2_GetControlValue)(shadow_quality_control);
-			*(unsigned char*) GFX_OPTIONS_FLOOR_MIPMAP_SETTING =
-				((int (*)(int)) d2_GetControlValue)(floor_mipmap_control);
-			*(unsigned char*) GFX_OPTIONS_CAMERA_LIMITS_SETTING =
-				((int (*)(int)) d2_GetControlValue)(camera_limits_control);
-			*(unsigned char*) GFX_OPTIONS_TERRAIN_DETAIL_SETTING =
-				((int (*)(int)) d2_GetControlValue)(terrain_detail_control);
-			fog_slider_value = ((int (*)(int)) d2_GetControlValue)(fog_control);
+			*(unsigned char*) d3_GfxDetails = d2_GetControlValue(detail_control);
+			*(unsigned char*) GFX_OPTIONS_TEXTURE_DETAIL_SETTING = d2_GetControlValue(texture_detail_control);
+			*(unsigned char*) GFX_OPTIONS_LOD_SETTING = d2_GetControlValue(lod_control);
+			*(unsigned char*) GFX_OPTIONS_SHADOW_QUALITY_SETTING = d2_GetControlValue(shadow_quality_control);
+			*(unsigned char*) GFX_OPTIONS_FLOOR_MIPMAP_SETTING = d2_GetControlValue(floor_mipmap_control);
+			*(unsigned char*) GFX_OPTIONS_CAMERA_LIMITS_SETTING = d2_GetControlValue(camera_limits_control);
+			*(unsigned char*) GFX_OPTIONS_TERRAIN_DETAIL_SETTING = d2_GetControlValue(terrain_detail_control);
+			fog_slider_value = d2_GetControlValue(fog_control);
 			*(unsigned char*) GFX_OPTIONS_FOG_SETTING = 100 - fog_slider_value;
 			io_SaveIniSettings();
 			d3_ApplyGraphicsOptions();
 		}
 	}
-	if ((((int (*)(int)) d2_GetControlValue)(resolution_control) != (*(unsigned int*) &main_ResolutionIndex & 0xff)) &&
+	if ((d2_GetControlValue(resolution_control) != (*(unsigned int*) &main_ResolutionIndex & 0xff)) &&
 		(apply_settings)) {
-		selected_resolution_index = ((int (*)(int)) d2_GetControlValue)(resolution_control);
+		selected_resolution_index = d2_GetControlValue(resolution_control);
 		main_ResolutionIndex = selected_resolution_index;
 		io_SaveIniSettings();
 		*(unsigned int*) GFX_OPTIONS_RESET_STATE = 0;
@@ -3009,7 +3001,7 @@ void d2_ShowSoundOptions(void)
 	changed = 0;
 	playing = 0;
 	wait = main_LoopFlags & ~0x2000;
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\options_sfx");
+	dlg = d2_LoadForm(0, 0, "menu\\options_sfx");
 	d2_UpdateViewportCenter(wait);
 	d2_PositionFormWindows(dlg, 1);
 	d2_CenterForm(dlg, 2);
@@ -3074,9 +3066,9 @@ void d2_ShowSoundOptions(void)
 		}
 		if (io_LeftButtonHeld != 0 && (d2_CurrentElementId == s0 || d2_CurrentElementId == s1 ||
 									   d2_CurrentElementId == s2 || d2_CurrentElementId == s3)) {
-			master = ((int (*)(int)) d2_GetControlValue)(s0) * 0.01f;
-			music = (((int (*)(int)) d2_GetControlValue)(s1));
-			sfx = (((int (*)(int)) d2_GetControlValue)(s2));
+			master = d2_GetControlValue(s0) * 0.01f;
+			music = (d2_GetControlValue(s1));
+			sfx = (d2_GetControlValue(s2));
 			sb_SetMasterVolume((int) (music * master));
 			SetMasterVolume((sfx * master));
 			if (d2_CurrentElementId == s1 && playing == 0) {
@@ -3085,11 +3077,11 @@ void d2_ShowSoundOptions(void)
 		}
 	}
 	if (changed) {
-		msx_AudioVolumeSettings[0] = ((int (*)(int)) d2_GetControlValue)(s0);
-		msx_AudioVolumeSettings[1] = ((int (*)(int)) d2_GetControlValue)(s1);
-		msx_AudioVolumeSettings[2] = ((int (*)(int)) d2_GetControlValue)(s2);
-		msx_AudioVolumeSettings[3] = ((int (*)(int)) d2_GetControlValue)(s3);
-		msx_AudioExtraSettings[0] = ((int (*)(int)) d2_GetControlValue)(s4);
+		msx_AudioVolumeSettings[0] = d2_GetControlValue(s0);
+		msx_AudioVolumeSettings[1] = d2_GetControlValue(s1);
+		msx_AudioVolumeSettings[2] = d2_GetControlValue(s2);
+		msx_AudioVolumeSettings[3] = d2_GetControlValue(s3);
+		msx_AudioExtraSettings[0] = d2_GetControlValue(s4);
 		io_SaveIniSettings();
 		msx_ApplyAudioSettings();
 	}
@@ -3114,7 +3106,7 @@ void d2_ShowGameOptions(void)
 		hints_control, panel_help_control, clicked_control_id, frame_flags_or_panel_mode;
 	apply_settings = 0;
 	frame_flags_or_panel_mode = *(unsigned int*) &main_LoopFlags & ~0x2000;
-	dialog_id = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "menu\\options_game");
+	dialog_id = d2_LoadForm(0, 0, "menu\\options_game");
 	d2_UpdateViewportCenter(frame_flags_or_panel_mode);
 	d2_PositionFormWindows(dialog_id, 1);
 	d2_CenterForm(dialog_id, 2);
@@ -3243,19 +3235,19 @@ void d2_ShowGameOptions(void)
 			}
 		} while (main_RunFrameLoop((void*) d2_ShowGameOptions, frame_flags_or_panel_mode));
 		if (apply_settings) {
-			io_OptGameSpeed = ((int (*)(int)) d2_GetControlValue)(game_speed_control);
-			io_OptCameraSpeed = ((int (*)(int)) d2_GetControlValue)(camera_speed_control);
-			io_OptMouseSpeed = ((int (*)(int)) d2_GetControlValue)(mouse_speed_control);
-			io_OptScrollSpeed = ((int (*)(int)) d2_GetControlValue)(scroll_speed_control);
+			io_OptGameSpeed = d2_GetControlValue(game_speed_control);
+			io_OptCameraSpeed = d2_GetControlValue(camera_speed_control);
+			io_OptMouseSpeed = d2_GetControlValue(mouse_speed_control);
+			io_OptScrollSpeed = d2_GetControlValue(scroll_speed_control);
 			io_OptInvertMouse = 0;
-			io_OptShowCursorTxt = ((int (*)(int)) d2_GetControlValue)(cursor_text_control);
-			io_OptShowGebInfo = ((int (*)(int)) d2_GetControlValue)(building_info_control);
-			io_OptHelpEvents = ((int (*)(int)) d2_GetControlValue)(help_events_control);
-			io_OptHints = ((int (*)(int)) d2_GetControlValue)(hints_control);
-			io_OptPanelHelp = ((int (*)(int)) d2_GetControlValue)(panel_help_control);
-			frame_flags_or_panel_mode = ((int (*)(int)) d2_GetControlValue)(panel_mode_control);
+			io_OptShowCursorTxt = d2_GetControlValue(cursor_text_control);
+			io_OptShowGebInfo = d2_GetControlValue(building_info_control);
+			io_OptHelpEvents = d2_GetControlValue(help_events_control);
+			io_OptHints = d2_GetControlValue(hints_control);
+			io_OptPanelHelp = d2_GetControlValue(panel_help_control);
+			frame_flags_or_panel_mode = d2_GetControlValue(panel_mode_control);
 			if (frame_flags_or_panel_mode != (*(unsigned int*) &io_OptPanelMode & 0xff)) {
-				io_OptPanelMode = ((int (*)(int)) d2_GetControlValue)(panel_mode_control);
+				io_OptPanelMode = d2_GetControlValue(panel_mode_control);
 				d2_SetFormVisibility(dialog_id, 0);
 				if (*(unsigned char*) &gm_InWorldHud) {
 					d2_DestroyAllHudPanels();

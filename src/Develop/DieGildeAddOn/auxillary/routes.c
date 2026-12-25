@@ -472,7 +472,7 @@ int d2_AddRoutePointMarker(int* town, char* building, char* routeHead, char* poi
 /* ADDRESS: GOLDDE 0x004bdc90 */
 void d2_PollRadioSlotControl(int* p)
 {
-	((void (*)(int)) d2_GetControlValue)(*p);
+	d2_GetControlValue(*p);
 }
 
 /* ADDRESS: GOLD 0x004bdca0 */
@@ -644,7 +644,7 @@ int d2_RunChooseRoutingGoodDialog(char* ctx, D2_ROUTE_NODE* list)
 			item++;
 		} while (--i);
 	}
-	menu = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, ROUTE_FORM);
+	menu = d2_LoadForm(0, 0, ROUTE_FORM);
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 4);
 	active = d2_GetWindowListItem(menu, 4, io_AppendText((char*) (0x7d)));
@@ -717,7 +717,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 	ids[4] = 0x97;
 	ids[5] = 0x96;
 	ids[6] = 0x2db;
-	g = ((int (*)(D2_COORD, D2_COORD, char*)) d2_LoadForm)(0, 0, "misc\\routing_choose_good_enhanced");
+	g = d2_LoadForm(0, 0, "misc\\routing_choose_good_enhanced");
 	d2_CenterDialogWindows(g);
 	d2_SetForm(g, 1);
 	io_AppendText("$Z%2N3$A%1G", route_building->slot_index.u16, route_building);
@@ -906,7 +906,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	}
 	POINT_VISIBILITY(ui_context[0], 0);
 	types = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) tbl];
-	h = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "misc/routing_edit_point");
+	h = d2_LoadForm(0, 0, "misc/routing_edit_point");
 	d2_CenterDialogWindows(h);
 	first = POINT_FORM_WINDOW(h, 2);
 	POINT_FORM_WINDOW(h, 1);
@@ -994,7 +994,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					);
 				}
 				if (nodeA[i][2] != -1) {
-					d2_SetElementValue(nodeA[i][2], 0, value, ((int (*)(int)) d2_GetControlValue)(nodeA[i][1]));
+					d2_SetElementValue(nodeA[i][2], 0, value, d2_GetControlValue(nodeA[i][1]));
 				}
 			}
 			for (i = 0; i < 3; i++) {
@@ -1019,7 +1019,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					);
 				}
 				if (nodeB[i][2] != -1) {
-					d2_SetElementValue(nodeB[i][2], 0, value, ((int (*)(int)) d2_GetControlValue)(nodeB[i][1]));
+					d2_SetElementValue(nodeB[i][2], 0, value, d2_GetControlValue(nodeB[i][1]));
 				}
 			}
 			if (d2_DialogButtonAction != -1) {
@@ -1091,12 +1091,12 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	if (route_point != 0) {
 		for (i = 0; i < 3; i++) {
 			if (nodeA[i][1] != -1) {
-				route_point->upper_ware_slots.slots[i].quantity = ((int (*)(int)) d2_GetControlValue)(nodeA[i][1]);
+				route_point->upper_ware_slots.slots[i].quantity = d2_GetControlValue(nodeA[i][1]);
 			}
 		}
 		for (i = 0; i < 3; i++) {
 			if (nodeB[i][1] != -1) {
-				route_point->lower_ware_slots.slots[i].quantity = ((int (*)(int)) d2_GetControlValue)(nodeB[i][1]);
+				route_point->lower_ware_slots.slots[i].quantity = d2_GetControlValue(nodeB[i][1]);
 			}
 		}
 	}
@@ -1118,7 +1118,7 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 	int list;
 	int i;
 
-	dlg = ((int (*)(int, int, char*)) d2_LoadForm)(0, 0, "misc\\routing_settings");
+	dlg = d2_LoadForm(0, 0, "misc\\routing_settings");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x42e2));
@@ -1184,10 +1184,10 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 			cm_SendSetAttribute();
 		}
 	}
-	if (((int (*)(int)) d2_GetControlValue)(list) != *(unsigned char*) (p + 0x31)) {
+	if (d2_GetControlValue(list) != *(unsigned char*) (p + 0x31)) {
 		unsigned char b;
 
-		b = ((int (*)(int)) d2_GetControlValue)(list);
+		b = d2_GetControlValue(list);
 		cm_BeginPacketFieldDelta(p, *(int*) (p + 2));
 		cm_AppendCommandSyncField(1, 1, (p + 0x31 - cm_PacketDeltaBase), &b);
 		cm_SendSetAttribute();
