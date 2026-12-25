@@ -231,7 +231,7 @@
         "role = 3"
       ],
       "doc": "No prepared character is left, so the citizen is generated like anyone else, with role 3.",
-      "src": "gm_AllocSpieler:206"
+      "src": "gm_AllocSpieler:148"
     },
     {
       "from": "branch",

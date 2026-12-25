@@ -144,6 +144,8 @@ stateDiagram-v2
 | `he_StartAllocGeliebte` | C source | RELOC | GOLDTL `0x00556a20` | [`he_StartAllocGeliebte.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c) |
 | `d2_RunGeliebteDetailDialog` | C source | RELOC | GOLDTL `0x0059fa80` | [`d2_RunGeliebteDetailDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGeliebteDetailDialog.c) |
 | `he_ClearEntityActions` | C source | RELOC | GOLDTL `0x0055bc40` | [`he_ClearEntityActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_ClearEntityActions.c) |
+| `he_AbortActionIfFlag2` | C source | RELOC | GOLDTL `0x005492e0` | [`he_AbortActionIfFlag2.c`](../../../../src/Develop/DieGildeAddOn/game/he_AbortActionIfFlag2.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Sub-machines
 

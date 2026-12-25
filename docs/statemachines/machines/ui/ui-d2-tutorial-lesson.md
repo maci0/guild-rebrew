@@ -214,6 +214,7 @@ stateDiagram-v2
 | `d2_UpdateTutCh1Cat0aStep` | C source | RELOC | GOLDTL `0x0057f030` | [`d2_UpdateTutCh1Cat0aStep.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c) |
 | `d2_UpdateTutCh2Action110Step` | C source | RELOC | GOLDTL `0x0057f1d0` | [`d2_UpdateTutCh2Action110Step.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c) |
 | `d2_UpdateTutCh2Node74Step` | C source | RELOC | GOLDTL `0x0057f3e0` | [`d2_UpdateTutCh2Node74Step.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c) |
+| `d2_ShutdownTutorial` | C source | RELOC | GOLDTL `0x00580c20` | [`d2_ShutdownTutorial.c`](../../../../src/Develop/Units/d2.v1/d2_ShutdownTutorial.c) |
 
 ## Sub-machines
 

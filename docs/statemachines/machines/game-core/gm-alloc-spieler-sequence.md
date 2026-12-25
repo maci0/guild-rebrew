@@ -79,7 +79,7 @@ stateDiagram-v2
 | 2 | Common fields | step |  | Choose creation path | The blank person has an id and the requested role. | `role = type` |  | `gm_AllocSpieler:91` |
 | 3 | Choose creation path | automatic | `type == 0x10 && preset_ok` | Preset citizen | A prepared character is available and is copied into the slot. | `role = 3` | `ahm_InitRandomEntity` | `gm_AllocSpieler:146` |
 | 4 | Choose creation path | automatic | `type == 0x15 \|\| type == 0x16` | Dynasty head | A dynasty head is requested. |  |  | `gm_AllocSpieler:208` |
-| 5 | Choose creation path | automatic | `type == 0x10` | Home, gender and parents | No prepared character is left, so the citizen is generated like anyone else, with role 3. | `role = 3` |  | `gm_AllocSpieler:206` |
+| 5 | Choose creation path | automatic | `type == 0x10` | Home, gender and parents | No prepared character is left, so the citizen is generated like anyone else, with role 3. | `role = 3` |  | `gm_AllocSpieler:148` |
 | 6 | Choose creation path | automatic |  | Home, gender and parents | An ordinary person is generated. |  |  | `gm_AllocSpieler:217` |
 | 7 | Preset citizen | step |  | Slot index returned | The preset citizen gets a running family number. If older than the adult age (12) its health reserve is reduced per year as in the tail, then the slot index returns without the rest of the common tail. | `fam = next_family`<br>`next_family++`<br>`ret = 1` |  | `gm_AllocSpieler:204` |
 | 8 | Dynasty head | step |  | Slot index returned | The dynasty setup fills the rest of the record. | `ret = 1` | `InitNewDynastyEntity` | `gm_AllocSpieler:209` |

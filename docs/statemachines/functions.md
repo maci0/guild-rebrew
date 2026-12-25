@@ -318,6 +318,7 @@ Game functions cited as the source of a machine.
 | `amt_ApplyOfficeAssignment` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | RELOC |
 | `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | RELOC |
 | `amt_ApplyOfficeAssignment` | [Apply office assignment](machines/offices/amt-office-assignment-apply.md) | source | RELOC |
+| `amt_ApplyOfficeAssignment` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | RELOC |
 | `amt_ApplyOfficeAssignment` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | RELOC |
 | `amt_ApplyOfficeAssignment` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | RELOC |
 | `amt_ApplyOfficeAssignment` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | RELOC |
@@ -427,10 +428,12 @@ Game functions cited as the source of a machine.
 | `ch_AttachAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | RELOC |
 | `ch_AttachMotion` | [Finish animation helper](machines/characters/ch-finish-animation.md) | source | RELOC |
 | `ch_BuildWalkPath` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | RELOC |
+| `ch_BuildWalkPath` | [Step to target position counter](machines/characters/ch-step-to-target.md) | source | RELOC |
 | `ch_BuildWalkPath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | RELOC |
 | `ch_CancelActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | RELOC |
 | `ch_CheckAniMorph` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | RELOC |
 | `ch_CheckAniMorph` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | RELOC |
+| `ch_CheckAniMorph` | [Idle noise animation](machines/characters/ch-idle-noise-animation.md) | source | RELOC |
 | `ch_ClearActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | RELOC |
 | `ch_ClearCharacters` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | RELOC |
 | `ch_ClearSitting` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | RELOC |
@@ -539,6 +542,7 @@ Game functions cited as the source of a machine.
 | `cm_ChkChangeAttribute` | [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md) | source | EXACT |
 | `cm_ChkChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
 | `cm_ChkChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
+| `cm_ChkCommandType` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | EXACT |
 | `cm_ChkCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | RELOC |
 | `cm_ChkElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | EXACT |
 | `cm_ChkJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | RELOC |
@@ -561,11 +565,13 @@ Game functions cited as the source of a machine.
 | `cm_DispatchProduction` | [Graveyard sub command dispatch (command 0x60)](machines/commands/cm-graveyard-command-dispatch.md) | source | EXACT |
 | `cm_DistributeStartingWares` | [Starting figures and bonus distribution](machines/commands/cm-distribute-starting-wares.md) | source | RELOC |
 | `cm_EndCommandSync` | [Batch completion window](machines/commands/cm-command-sync-window.md) | source | RELOC |
+| `cm_EnqueueClientPacket` | [Batch completion window](machines/commands/cm-command-sync-window.md) | source | RELOC |
 | `cm_EnqueueClientPacket` | [Client command pipeline](machines/commands/cm-client-command-pipeline.md) | source | RELOC |
 | `cm_EnqueueClientPacket` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | RELOC |
 | `cm_EnqueueClientPacket` | [Queue an outgoing command packet](machines/commands/cm-enqueue-client-packet.md) | source | RELOC |
 | `cm_EnqueueCommand` | [Command queue setup and handshake](machines/commands/cm-command-queue-lifecycle.md) | source | RELOC |
 | `cm_EnqueueCommand` | [Flush outgoing packets](machines/commands/cm-flush-command-queue.md) | source | RELOC |
+| `cm_EnqueueCommand` | [Fragment chain completion and reassembly](machines/commands/cm-fragment-reassembly.md) | source | RELOC |
 | `cm_EnqueueCommand` | [Poll incoming packets](machines/commands/cm-poll-command-queue.md) | source | RELOC |
 | `cm_ExAddStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | RELOC |
 | `cm_ExAddStraftat` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
@@ -591,6 +597,7 @@ Game functions cited as the source of a machine.
 | `cm_ExCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | RELOC |
 | `cm_ExDestroyBuilding` | [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md) | source | RELOC |
 | `cm_ExDispatchCutsceneAction` | [Cutscene action dispatch (command 0x55)](machines/commands/cm-ex-dispatch-cutscene-action.md) | source | RELOC |
+| `cm_ExecCommand` | [Batch completion window](machines/commands/cm-command-sync-window.md) | source | RELOC |
 | `cm_ExecCommand` | [Command group hold and all-or-nothing check](machines/commands/cm-command-group-check.md) | source | RELOC |
 | `cm_ExecCommand` | [Command id dispatch (client and server tables)](machines/commands/cm-command-dispatch.md) | source | RELOC |
 | `cm_ExecCommand` | [Command ids 0x00 to 0x1f](machines/commands/cm-command-dispatch-00-1f.md) | source | RELOC |
@@ -616,13 +623,31 @@ Game functions cited as the source of a machine.
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | RELOC |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | RELOC |
 | `cm_ExSetGebUpgrade` | [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md) | source | EXACT |
+| `cm_ExSetHE` | [Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step](machines/actions/action-0x17-geheim-treffen.md) | source | RELOC |
 | `cm_ExSetHE` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
+| `cm_ExSetHE` | [Angriff (attack on a building) action (kind 0x49)](machines/actions/action-angriff.md) | source | RELOC |
+| `cm_ExSetHE` | [Assassin action (kind 0x99)](machines/actions/action-assassin.md) | source | RELOC |
+| `cm_ExSetHE` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | RELOC |
+| `cm_ExSetHE` | [Befoerdern (promote worker) action (kind 0x32)](machines/actions/action-befoerdern.md) | source | RELOC |
+| `cm_ExSetHE` | [Beleidigung (insult) and duel, kind 0x47 (HE_BELEIDIGUNG)](machines/actions/action-duell-cutscene.md) | source | RELOC |
+| `cm_ExSetHE` | [Betriebspruefung (business inspection) action (kind 0x64)](machines/actions/action-betriebs-pruefung.md) | source | RELOC |
+| `cm_ExSetHE` | [Build storage slots in a building (kind 0x12)](machines/actions/action-building-expansion.md) | source | RELOC |
+| `cm_ExSetHE` | [Character death (kind 0x72)](machines/actions/action-character-death.md) | source | RELOC |
+| `cm_ExSetHE` | [Child birth cycle (kind 0x5d)](machines/actions/action-child-birth.md) | source | RELOC |
+| `cm_ExSetHE` | [Countdown action, kind 0x80](machines/actions/action-countdown.md) | source | RELOC |
+| `cm_ExSetHE` | [Daily office candidate event (action 0x86)](machines/actions/action-daily-council-event.md) | source | RELOC |
+| `cm_ExSetHE` | [Einwanderung (immigration), kind 0x6d (HE_SIM_EINWANDERUNG): town population](machines/actions/action-city-population-event.md) | source | RELOC |
+| `cm_ExSetHE` | [Gebaeude verkaufen (building for sale) offer action (kind 0x1b)](machines/actions/action-building-offer.md) | source | RELOC |
+| `cm_ExSetHE` | [Kerkermeister bestechen (bribe the jailer), kind 0x39 (HE_KERKER_MEISTER_BESTECHEN)](machines/actions/action-captive-release-offer.md) | source | RELOC |
+| `cm_ExSetHE` | [Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)](machines/actions/action-building-damage-event.md) | source | RELOC |
 | `cm_ExSetHE` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
+| `cm_ExSetHE` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | RELOC |
 | `cm_ExSetWohnsitz` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
 | `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | EXACT |
 | `cm_ExSimCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | RELOC |
 | `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | EXACT |
 | `cm_ExSysMessage` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | native | RELOC |
+| `cm_ExSysMessage` | [Deferred save requests in the frame loop](machines/app/app-pending-save.md) | source | RELOC |
 | `cm_ExSysMessage` | [Game speed index](machines/commands/cm-game-speed.md) | source | RELOC |
 | `cm_ExSysMessage` | [Server connection slot flag word](machines/server/server-connection-slot.md) | source | RELOC |
 | `cm_ExSysMessage` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | RELOC |
@@ -664,6 +689,7 @@ Game functions cited as the source of a machine.
 | `cm_ReassembleQueuedCommand` | [Fragment chain completion and reassembly](machines/commands/cm-fragment-reassembly.md) | source | RELOC |
 | `cm_RecvSceneInitPacket` | [Command queue setup and handshake](machines/commands/cm-command-queue-lifecycle.md) | source | RELOC |
 | `cm_RecycleCommandQueueNode` | [Execute ready commands (client)](machines/commands/cm-exec-command.md) | source | RELOC |
+| `cm_RejectCommand` | [Ready and game start protocol](machines/lobby/lb-ready-protocol.md) | source | EXACT |
 | `cm_RequestAssignWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | RELOC |
 | `cm_RequestChangeAttribute` | [Attribute packet builder](machines/commands/cm-attribute-delta-packet.md) | source | RELOC |
 | `cm_RequestIncreaseGameSpeed` | [Game speed index](machines/commands/cm-game-speed.md) | source | RELOC |
@@ -682,6 +708,7 @@ Game functions cited as the source of a machine.
 | `cm_SendSetAttribute` | [Attribute packet builder](machines/commands/cm-attribute-delta-packet.md) | source | RELOC |
 | `cm_SendSetHE` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `cm_SendSetHE` | [Razzia (raid on a building) action](machines/actions/action-razzia.md) | source | RELOC |
+| `cm_SetCharacterPosition` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | RELOC |
 | `cm_SetGameSpeedSetting` | [Game speed index](machines/commands/cm-game-speed.md) | source | RELOC |
 | `cm_StageRawPacketPayload` | [Raw payload staging buffer](machines/commands/cm-raw-payload-staging.md) | source | RELOC |
 | `cm_StepCommandQueue` | [All systems of the game](machines/app/game-systems.md) | source | RELOC |
@@ -1370,6 +1397,7 @@ Game functions cited as the source of a machine.
 | `d2_ShowWirtshausDialog` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | source | RELOC |
 | `d2_ShowWirtshausDiceStep` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | RELOC |
 | `d2_ShowWirtshausDiceStep` | [Tavern dice game display step](machines/ui/ui-d2-wirtshaus-dice-step.md) | source | RELOC |
+| `d2_ShutdownTutorial` | [Tutorial lesson sequencer](machines/ui/ui-d2-tutorial-lesson.md) | source | RELOC |
 | `d2_StartEinbruchTargetSelect` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | RELOC |
 | `d2_StartEinbruchTargetSelect` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | RELOC |
 | `d2_StartEntfuehrungDialog` | [Kidnapping action start](machines/ui/ui-d2-entfuehrung-start.md) | source | RELOC |
@@ -1559,6 +1587,7 @@ Game functions cited as the source of a machine.
 | `d3_CleanupObjectDrawData` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | RELOC |
 | `d3_ClearActionTimers` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | RELOC |
 | `d3_ClearSceneObjectCache` | [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md) | source | RELOC |
+| `d3_ClearSceneState` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
 | `d3_ClearSceneState` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | RELOC |
 | `d3_ClearSceneState` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | RELOC |
 | `d3_ClearSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | RELOC |
@@ -1951,6 +1980,7 @@ Game functions cited as the source of a machine.
 | `ecmd_SetBlocked` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
 | `ecmd_SetTransient` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
 | `ecmd_SetTransient` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
+| `ecmd_Sleep` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `ecmd_Sleep` | [Script engine command call](machines/events/script-command-call.md) | source | RELOC |
 | `EmitCrashModuleLine` | [Crash dump frame line filter](machines/runtime/runtime-err-crash-frame-filter.md) | source | RELOC |
 | `eval_ObjektPreis2Credits` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | RELOC |
@@ -2281,6 +2311,7 @@ Game functions cited as the source of a machine.
 | `gm_KillSpieler` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | RELOC |
 | `gm_KillSpieler` | [gm_KillSpieler steps](machines/game-core/gm-kill-spieler.md) | source | RELOC |
 | `gm_KillSpieler` | [gm_KillSpieler steps](machines/game-core/gm-kill-spieler.md) | source | RELOC |
+| `gm_KillSpieler` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | RELOC |
 | `gm_KillSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | RELOC |
 | `gm_KillSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | RELOC |
 | `gm_LoadHistoricalTable` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | RELOC |
@@ -2329,11 +2360,14 @@ Game functions cited as the source of a machine.
 | `gm_RunGebaeudeVisit` | [Room menus, room types below 0x100](machines/game-rules/gebaeude-room-menus-low.md) | source | RELOC |
 | `gm_RunIntimidationAction` | [Intimidation action](machines/game-rules/intimidation-action.md) | source | RELOC |
 | `gm_RunIntimidationAction` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | RELOC |
+| `gm_RunRoundUpdate` | [Meister requests a capacity upgrade (Ausbau)](machines/ai/ai-ausbau-upgrade-request.md) | source | RELOC |
+| `gm_RunRoundUpdate` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Per round character flag reset](machines/game-rules/round-entity-flag-reset.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Resource Meister setup latch](machines/ai/ai-run-resource-master-setup-latch.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Round change update](machines/game-rules/round-update.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | RELOC |
+| `gm_RunRoundUpdate` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | RELOC |
 | `gm_RunRoundUpdate` | [Verhoer (interrogation) action](machines/game-rules/verhoer-action.md) | source | RELOC |
 | `gm_SabotageHandlungItem` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | RELOC |
@@ -2461,6 +2495,7 @@ Game functions cited as the source of a machine.
 | `gv_UpdateGraveyardPlots` | [Grave plot upkeep decision](machines/crafts/graveyard-plot-round-update.md) | native | RELOC |
 | `gv_UpdateGraveyardPlots` | [Graveyard (Friedhof) plot upkeep pass](machines/crafts/graveyard-round-update.md) | native | RELOC |
 | `gv_UpdateGraveyardPlots` | [Graveyard upkeep command throttle](machines/crafts/graveyard-command-batch.md) | native | RELOC |
+| `he_AbortActionIfFlag2` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | RELOC |
 | `he_AcceptDeathPactPayment` | [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) | source | RELOC |
 | `he_AcceptDeathPactPayment` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | RELOC |
 | `he_AcceptDuell` | [Beleidigung (insult) and duel, kind 0x47 (HE_BELEIDIGUNG)](machines/actions/action-duell-cutscene.md) | source | RELOC |
@@ -2484,12 +2519,59 @@ Game functions cited as the source of a machine.
 | `he_AssignActionSlot` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | native | RELOC |
 | `he_AssignActionSlot` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | native | RELOC |
 | `he_BroadcastLeaderboard` | [Action 0x79: periodic player ranking broadcast](machines/actions/action-0x79-leaderboard.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Abbau (mining) action](machines/actions/action-abbau.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x27 (HE_GELDBOTE) money messenger](machines/actions/action-0x27-geldbote.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x2c (HE_PROZESS) court trial filing](machines/actions/action-0x2c-prozess.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x35 (HE_PAMPHLET) smear campaign](machines/actions/action-0x35-pamphlet.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x42 (HE_RANDOM_EVENT) delayed entity message](machines/actions/action-0x42-random-event.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x52 (HE_EVT_KOMMENTARE) 24 hour marker](machines/actions/action-0x52-evt-kommentare.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x5a (HE_ESKORTE_VERHINDERN) 96 hour marker](machines/actions/action-0x5a-eskorte-verhindern.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x7f: offer of money at the cost of health](machines/actions/action-0x7f-offer.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x82 (timed skill modifier expiry)](machines/actions/action-0x82-skill-modifier.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x90 fog of horror pulses](machines/actions/action-0x90-building-aura.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x93 cemetery worker script cycle](machines/actions/action-0x93-friedhof-worker-cycle.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x98 alchemist daily lab roll](machines/actions/action-0x98-ahm-daily-lab.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x9b: skills halved for 48 hours](machines/actions/action-0x9b-delayed-notice.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Action 0x9d Zigeuner service](machines/actions/action-0x9d-zigeuner-visit.md) | source | RELOC |
 | `he_CancelInvalidBuildingAction` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `he_CancelInvalidBuildingAction` | [Active action list dispatch (he_RunQueuedActions)](machines/actions/action-queued-dispatch.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Angriff (attack on a building) action (kind 0x49)](machines/actions/action-angriff.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Assassin action (kind 0x99)](machines/actions/action-assassin.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Barde (bard) event (kind 0x6b)](machines/actions/action-barde-event.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Befoerdern (promote worker) action (kind 0x32)](machines/actions/action-befoerdern.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Beleidigung (insult) and duel, kind 0x47 (HE_BELEIDIGUNG)](machines/actions/action-duell-cutscene.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Betriebspruefung (business inspection) action (kind 0x64)](machines/actions/action-betriebs-pruefung.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Build storage slots in a building (kind 0x12)](machines/actions/action-building-expansion.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Character death (kind 0x72)](machines/actions/action-character-death.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Child birth cycle (kind 0x5d)](machines/actions/action-child-birth.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Countdown action, kind 0x80](machines/actions/action-countdown.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Daily office candidate event (action 0x86)](machines/actions/action-daily-council-event.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Daily staff routine (HE_SIM_PERSONAL), action 0x3a](machines/actions/action-daily-routine.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Drohen (threaten), kind 0x2e (HE_DROHEN)](machines/actions/action-0x2e.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Duell prompt popup, kind 0x46 (HE_BELEIDIGUNG_MSG)](machines/actions/action-duell-intro.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Dunkle Ecke (dark corner informant) action 0x74](machines/actions/action-dunkle-ecke.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Einbruch (burglary) action, kind 0x3f (HE_EINBRUCH)](machines/actions/action-einbruch.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Einwanderung (immigration), kind 0x6d (HE_SIM_EINWANDERUNG): town population](machines/actions/action-city-population-event.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Entlassen (dismiss worker) action](machines/actions/action-entlassen.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Erpressung (blackmail), kind 0x45 (HE_ERPRESSUNG)](machines/actions/action-duell-challenge.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Furcht einfloessen (instill fear), kind 0x4b (HE_FURCHT_EINFLOESSEN)](machines/actions/action-0x4b.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Gebaeude verkaufen (building for sale) offer action (kind 0x1b)](machines/actions/action-building-offer.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Kerkermeister bestechen (bribe the jailer), kind 0x39 (HE_KERKER_MEISTER_BESTECHEN)](machines/actions/action-captive-release-offer.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)](machines/actions/action-building-damage-event.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](machines/actions/action-delayed-entity-demotion.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Player character death animation, action 0x71](machines/actions/action-death-animation.md) | source | RELOC |
 | `he_CancelInvalidBuildingAction` | [Produktion (workshop production) action](machines/actions/action-produktion.md) | source | RELOC |
 | `he_CancelInvalidBuildingAction` | [Pruegel (hired beating) action](machines/actions/action-pruegel.md) | source | RELOC |
 | `he_CancelInvalidBuildingAction` | [Raubzug (robbery raid) action](machines/actions/action-raubzug.md) | source | RELOC |
 | `he_CancelInvalidBuildingAction` | [Razzia (raid on a building) action](machines/actions/action-razzia.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Studium (university study), kind 0x5f (HE_UNI)](machines/actions/action-ap-trait.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Trade cart route supervisor (action 0xa6)](machines/actions/action-route-supervisor.md) | source | RELOC |
+| `he_CancelInvalidBuildingAction` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | RELOC |
 | `he_ChargeOrCurseZigeuner` | [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](machines/actions/action-zigeuner-event-dispatch.md) | source | RELOC |
 | `he_ClearEntityActions` | [Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](machines/actions/action-0x6f-geliebte.md) | source | RELOC |
 | `he_CountActiveTradeActions` | [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/action-handelsroute-trade.md) | source | RELOC |
@@ -2823,6 +2905,7 @@ Game functions cited as the source of a machine.
 | `he_StepActionTimer` | [Raubritter (robber knight) event timer, kind 0x51 (HE_EVT_RAUBRITTER)](machines/actions/he-step-action-timer.md) | source | RELOC |
 | `he_StepSensenmannMove` | [Sensenmann (grim reaper) flight step](machines/actions/he-step-sensenmann-move.md) | native | RELOC |
 | `he_StepTransportCarrier` | [Transport stepper, carrier (type 1)](machines/actions/he-step-transport-carrier.md) | source | RELOC |
+| `he_StepTransportCart` | [Transport action (kind 0x0f)](machines/actions/he-run-transport.md) | source | RELOC |
 | `he_StepTransportCart` | [Transport stepper, cart (type 2)](machines/actions/he-step-transport-cart.md) | source | RELOC |
 | `he_StepTransportEntry` | [Transport stepper, entry into a Gebaeude (type 4)](machines/actions/he-step-transport-entry.md) | source | RELOC |
 | `he_StepTransportEntry` | [Transport tick counter, loss roll and wear roll](machines/actions/he-run-transport-wear-check.md) | source | RELOC |
@@ -3056,6 +3139,7 @@ Game functions cited as the source of a machine.
 | `main_RunFrameLoop` | [Frame handler stack and loop unwinding](machines/app/app-frame-handler-stack.md) | source | RELOC |
 | `main_RunFrameLoop` | [Frame loop body (main_RunFrameLoop)](machines/app/app-frame-loop.md) | source | RELOC |
 | `main_RunFrameLoop` | [Frame loop key dispatch](machines/app/app-frame-hotkeys.md) | source | RELOC |
+| `main_RunFrameLoop` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | RELOC |
 | `main_RunFrameLoop` | [Modal dialog run loop](machines/ui/ui-dialog-loop.md) | source | RELOC |
 | `main_RunFrameLoop` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | RELOC |
 | `main_RunFrameLoop` | [Round end request flag](machines/app/app-round-end-request.md) | source | RELOC |
@@ -3115,6 +3199,7 @@ Game functions cited as the source of a machine.
 | `msx_StartLocationTrack` | [Track group active flag and score](machines/audio/music-group-score.md) | source | RELOC |
 | `msx_StartSample` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | RELOC |
 | `msx_StartSamplePlayback` | [Sample handle slot](machines/audio/msx-sample-handle.md) | source | RELOC |
+| `msx_StartStream` | [Miles Sound System startup flag](machines/audio/msx-ail-lifecycle.md) | source | RELOC |
 | `msx_StartStream` | [Stream handle slot](machines/audio/msx-stream-handle.md) | source | RELOC |
 | `msx_StartTrack` | [Music track channel (msx_Tracks slot)](machines/audio/music-track-channel.md) | source | RELOC |
 | `msx_StartTrack` | [Sound and music overview](machines/audio/audio-overview.md) | source | RELOC |
@@ -3180,6 +3265,7 @@ Game functions cited as the source of a machine.
 | `ProcessSendData` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
 | `ProcessSendData` | [Server packet send framing](machines/server/server-send-framing.md) | source | EXACT |
 | `PushErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | RELOC |
+| `RandomMoneyTransfer` | [Random turn event handlers 0x00 to 0x1b](machines/game-rules/entity-turn-event-handlers-00-1b.md) | source | UNKNOWN |
 | `rd_ConnectBuildingToSupermap` | [Characters overview](machines/characters/characters-overview.md) | native | RELOC |
 | `rd_ConnectBuildingToSupermap` | [Connect building to the city path map](machines/characters/rd-connect-building-to-supermap.md) | native | RELOC |
 | `rd_ConnectBuildingToSupermap` | [Connect building to the city path map](machines/characters/rd-connect-building-to-supermap.md) | native | RELOC |
@@ -3234,6 +3320,7 @@ Game functions cited as the source of a machine.
 | `sbs_LoadSampleBanks` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | native | RELOC |
 | `sbs_PlaySample` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | RELOC |
 | `sbs_RenameCurrentSet` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | RELOC |
+| `sbs_RenameNamedSet` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | RELOC |
 | `sbs_WriteSampleBank` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | RELOC |
 | `SendBroadcastPacket` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | EXACT |
 | `SendBroadcastPacket` | [LAN server discovery](machines/network/net-server-discovery.md) | source | EXACT |
@@ -3312,6 +3399,7 @@ Game functions cited as the source of a machine.
 | `srv_QueueCommandForProcessing` | [Server incoming command queue of a slot](machines/server/server-incoming-queue.md) | source | EXACT |
 | `srv_ReceivePacketHeader` | [Server connection idle deadline](machines/server/server-connection-timeout.md) | source | EXACT |
 | `srv_ReceivePacketHeader` | [Server packet receive framing](machines/server/server-recv-framing.md) | source | EXACT |
+| `srv_RecvGame` | [Family number counters](machines/game-core/gm-family-id-counters.md) | source | EXACT |
 | `srv_RecvGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | EXACT |
 | `srv_RecvGame` | [Server download state (DOWNLOAD_STATE)](machines/network/net-download-state.md) | source | EXACT |
 | `srv_RecvGame` | [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | EXACT |

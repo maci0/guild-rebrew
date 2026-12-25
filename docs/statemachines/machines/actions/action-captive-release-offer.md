@@ -111,6 +111,8 @@ stateDiagram-v2
 | `he_RunCaptiveReleaseOffer` | C source | RELOC | GOLDTL `0x00566d00` | [`he_RunCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c) |
 | `he_StartCaptiveReleaseOffer` | C source | RELOC | GOLDTL `0x00566cb0` | [`he_StartCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartCaptiveReleaseOffer.c) |
 | `he_RunCaptiveReleaseOffer` | C source | RELOC | GOLD `0x0055ea20` | [`he_RunCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

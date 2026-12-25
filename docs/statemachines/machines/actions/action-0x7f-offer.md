@@ -73,6 +73,7 @@ stateDiagram-v2
 | `he_RunAction0x7f` | C source | RELOC | GOLDTL `0x0055a5b0` | [`he_RunAction0x7f.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x7f.c) |
 | `he_AllocAction0x7f` | C source | RELOC | GOLDTL `0x0055a540` | [`he_AllocAction0x7f.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocAction0x7f.c) |
 | `he_RunMeisterpruefungNoticePrompt` | C source | RELOC | GOLDTL `0x0055a3d0` | [`he_RunMeisterpruefungNoticePrompt.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungNoticePrompt.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Notes
 

@@ -12,6 +12,12 @@
       "module": "GOLDTL",
       "va": "0x00405e20",
       "basis": "source"
+    },
+    {
+      "function": "ch_CheckAniMorph",
+      "module": "GOLDTL",
+      "va": "0x004045c0",
+      "basis": "source"
     }
   ],
   "variables": [

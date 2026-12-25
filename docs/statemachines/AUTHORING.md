@@ -93,6 +93,13 @@ reference, and `where file.c:12` the reference of a line.
 `bun run check` fails on a reference that names no definition or a line past its
 end, and warns while cited bodies differ from `refs.json`.
 
+`validate`, `check` and `build` also reject a transition `src` whose line holds
+no code that a program compiles, or that lies outside the machine's code: the
+functions in its `sources`, those of machines its states link to, functions that
+call one of these, and tables, macros and types its own functions use. Read the
+cited C, then correct the line, or add the function to `sources` when the
+machine relies on it. A native address is not checked.
+
 ## Simulation semantics
 
 The simulator holds one current state and the variable values. Firing an event

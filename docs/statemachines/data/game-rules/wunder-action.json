@@ -182,7 +182,7 @@
         "io_AppendText"
       ],
       "doc": "The local player is shown the miracle dialog with its cost.",
-      "src": "GOLD.gm_HandleWunder:16"
+      "src": "gm_HandleWunder:16"
     },
     {
       "from": "entry",

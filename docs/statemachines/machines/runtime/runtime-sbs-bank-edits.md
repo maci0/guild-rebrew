@@ -104,6 +104,7 @@ stateDiagram-v2
 | `sbs_AddSample` | C source | RELOC | GOLDTL `0x00424420` | [`sbs_AddSample.c`](../../../../src/Develop/Units/Msx/sbs_AddSample.c) |
 | `sbs_CreateSet` | C source | RELOC | GOLDTL `0x00423e10` | [`sbs_CreateSet.c`](../../../../src/Develop/Units/Msx/sbs_CreateSet.c) |
 | `sbs_LoadSampleBanks` | native disassembly | RELOC | GOLDTL `0x00424de0` | [`sbs_LoadSampleBanks.c`](../../../../src/Develop/Units/Msx/sbs_LoadSampleBanks.c) |
+| `sbs_RenameNamedSet` | C source | RELOC | GOLDTL `0x00423f20` | [`sbs_set_rename.c`](../../../../src/Develop/Units/Msx/sbs_set_rename.c) |
 
 ## Notes
 

@@ -104,6 +104,7 @@ stateDiagram-v2
 | `he_AcceptDeathPactPayment` | C source | RELOC | GOLDTL `0x00579390` | [`he_AcceptDeathPactPayment.c`](../../../../src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c) |
 | `he_DeclineDeathPactPayment` | C source | RELOC | GOLDTL `0x00579410` | [`he_DeclineDeathPactPayment.c`](../../../../src/Develop/DieGildeAddOn/game/he_DeclineDeathPactPayment.c) |
 | `he_RunQueuedActions` | C source | RELOC | GOLDTL `0x00546d90` | [`he_RunQueuedActions.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Notes
 

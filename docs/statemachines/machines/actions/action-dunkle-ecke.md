@@ -131,6 +131,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunDunkleEcke` | native disassembly | RELOC | GOLDTL `0x00557460` | [`he_RunDunkleEcke.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c) |
 | `he_InitDunkleEcke` | C source | RELOC | GOLDTL `0x00557270` | [`he_InitDunkleEcke.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitDunkleEcke.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Sub-machines
 

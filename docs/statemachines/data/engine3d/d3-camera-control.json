@@ -180,7 +180,7 @@
       "to": "free",
       "event": "level-key",
       "doc": "Another key, no camera or a different screen: nothing happens.",
-      "src": "d3_HandleCameraLevelKey:5"
+      "src": "d3_HandleCameraLevelKey:6"
     },
     {
       "from": "animating",

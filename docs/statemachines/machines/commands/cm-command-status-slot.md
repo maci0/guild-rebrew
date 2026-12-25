@@ -88,6 +88,8 @@ stateDiagram-v2
 | `cm_GetCommandResult` | C source | RELOC | GOLDTL `0x004c4480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_AreQueuedCommandsDone` | C source | RELOC | GOLDTL `0x004c44c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_FlushPendingDataPackets` | C source | RELOC | GOLDTL `0x004c4090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ChkCommandType` | C source | EXACT | GOLDTL `0x004c75b0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_SetCharacterPosition` | C source | RELOC | GOLDTL `0x004ca830` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

@@ -19,6 +19,12 @@
       "module": "GOLDTL",
       "va": "0x00561250",
       "basis": "source"
+    },
+    {
+      "function": "cm_ExSetHE",
+      "module": "GOLDTL",
+      "va": "0x004c9340",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -86,7 +92,7 @@
       "from": "s0",
       "to": "s3",
       "event": "set-3",
-      "src": "cm_ExSetHE:18",
+      "src": "cm_ExSetHE:19",
       "doc": "The meeting moves to step 3. Which code sends this and what step 3 means for the player is unknown; the handler only keeps the record alive there."
     },
     {
@@ -106,14 +112,14 @@
       "from": "s0",
       "to": "s9",
       "event": "set-9",
-      "src": "cm_ExSetHE:18",
+      "src": "cm_ExSetHE:19",
       "doc": "The meeting is declared finished before it reached step 3. The sender is unknown."
     },
     {
       "from": "s3",
       "to": "s9",
       "event": "set-9",
-      "src": "cm_ExSetHE:18",
+      "src": "cm_ExSetHE:19",
       "doc": "The meeting is declared finished. The sender is unknown."
     },
     {

@@ -20,6 +20,9 @@ export type Definition = {
   addresses: string[];
 };
 
+// Macros of the compiler checks on the host; the builds of the programs never set them.
+const CHECK_ONLY = ["NOASM", "__clang__"];
+
 // Macros each module's build defines.
 export type Builds = Map<string, Set<string>>;
 
@@ -104,8 +107,9 @@ type Item = { start: number; head: string; closed: boolean; body: boolean; modul
 type State = { depth: number; paren: number; item?: Item };
 type Frame = { outer: State; first?: State; now: Map<string, Truth>; before: Map<string, Truth> };
 
-export function definitionsOf(path: string, text: string, builds: Builds): Definition[] {
-  const known = new Set([...builds.values()].flatMap((s) => [...s]));
+/** The definitions of a file. `silent` receives the lines that no program compiles, directives included; `unset` names macros that no program sets. */
+export function definitionsOf(path: string, text: string, builds: Builds, silent: Set<number> = new Set(), unset: string[] = []): Definition[] {
+  const known = new Set([...[...builds.values()].flatMap((s) => [...s]), ...unset]);
   const raw = text.split("\n");
   const lines = blank(text).split("\n");
   const out: Definition[] = [];
@@ -177,8 +181,10 @@ export function definitionsOf(path: string, text: string, builds: Builds): Defin
         const name = /^\w+/.exec(directive[2])?.[0];
         if (name) out.push({ name, kind: "macro", path, start: first + 1, end: i + 1, modules: compiled(), addresses: [] });
       }
+      for (let n = first; n <= i; n++) silent.add(n + 1);
       continue;
     }
+    if (!compiled().length) silent.add(i + 1);
     for (const ch of line) {
       if (state.item === undefined) {
         if (/\s/.test(ch) || ch === "}" || ch === ";") continue;
@@ -237,6 +243,7 @@ export class Sources {
   private readonly lines = new Map<string, string[]>();
   private readonly raw = new Map<string, string>();
   private readonly blanked = new Map<string, string[]>();
+  private readonly silent = new Map<string, Set<number>>();
   private readonly bound = new Map<Definition, Set<string>>();
   private readonly fileNames = new Map<string, string | undefined>();
   private readonly distinct = new Map<string, Definition[]>();
@@ -244,7 +251,13 @@ export class Sources {
   constructor(files: Iterable<[path: string, text: string]>, builds: Builds, rows: Record<string, unknown>, data: Record<string, unknown> = {}) {
     const functions = new Map<string, Definition[]>();
     for (const [path, text] of files) {
-      const found = definitionsOf(path, text, builds);
+      const silent = new Set<number>();
+      const found = definitionsOf(path, text, builds, silent);
+      if (CHECK_ONLY.some((name) => text.includes(name))) definitionsOf(path, text, builds, silent, CHECK_ONLY);
+      blank(text, true)
+        .split("\n")
+        .forEach((line, i) => /\S/.test(line) || silent.add(i + 1));
+      this.silent.set(path, silent);
       this.paths.set(path, found);
       const file = path.split("/").at(-1) as string;
       this.fileNames.set(file, this.fileNames.has(file) ? undefined : path);
@@ -345,6 +358,11 @@ export class Sources {
     const lines = this.blanked.get(d.path) ?? blank(this.raw.get(d.path) ?? "").split("\n");
     this.blanked.set(d.path, lines);
     return lines.slice(d.start - 1, d.end);
+  }
+
+  /** Whether a line of a definition, counted from its start, holds code that a program compiles. */
+  hasCode(d: Definition, line: number): boolean {
+    return d.kind === "macro" || !this.silent.get(d.path)?.has(d.start + line - 1);
   }
 
   has(name: string): boolean {

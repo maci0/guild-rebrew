@@ -49,6 +49,18 @@
       "module": "GOLDTL",
       "va": "0x004c4090",
       "basis": "source"
+    },
+    {
+      "function": "cm_ChkCommandType",
+      "module": "GOLDTL",
+      "va": "0x004c75b0",
+      "basis": "source"
+    },
+    {
+      "function": "cm_SetCharacterPosition",
+      "module": "GOLDTL",
+      "va": "0x004ca830",
+      "basis": "source"
     }
   ],
   "variables": [

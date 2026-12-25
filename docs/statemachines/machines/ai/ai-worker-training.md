@@ -95,6 +95,7 @@ stateDiagram-v2
 | `ai_FlagIdleWorkersForRecovery` | C source | RELOC | GOLDTL `0x004888a0` | [`ai_FlagIdleWorkersForRecovery.c`](../../../../src/Develop/DieGildeAddOn/game/ai_FlagIdleWorkersForRecovery.c) |
 | `ai_FlagWorkerTrainingNeeded` | C source | RELOC | GOLDTL `0x00488a20` | [`ai_FlagWorkerTrainingNeeded.c`](../../../../src/Develop/DieGildeAddOn/game/ai_FlagWorkerTrainingNeeded.c) |
 | `ai_DispatchWorkerRecovery` | C source | RELOC | GOLDTL `0x00488c00` | [`ai_DispatchWorkerRecovery.c`](../../../../src/Develop/DieGildeAddOn/game/ai_DispatchWorkerRecovery.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
 
 ## Notes
 

@@ -129,6 +129,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunTransport` | native disassembly | RELOC | GOLDTL `0x0055ea30` | [`he_RunTransport.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTransport.c) |
 | `he_AllocTransport` | C source | RELOC | GOLDTL `0x0055d0d0` | [`he_AllocTransport.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocTransport.c) |
+| `he_StepTransportCart` | C source | RELOC | GOLDTL `0x0055d770` | [`he_StepTransportCart.c`](../../../../src/Develop/DieGildeAddOn/game/he_StepTransportCart.c) |
 
 ## Sub-machines
 

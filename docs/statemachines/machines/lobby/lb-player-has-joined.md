@@ -63,7 +63,7 @@ stateDiagram-v2
 | 5 | Pick colour slot | automatic | `slot_taken` | Moved to another slot | Somebody already has this colour slot. The server picks a new index from the connection positions of the other lobby members (lb_ExPlayerHasJoined:90-124). |  |  | `lb_ExPlayerHasJoined:94` |
 | 6 | Pick colour slot | automatic |  | Joined and announced | The wanted slot is free. The record is stored as sent. | `reply = 1` | `srv_PutConnSCommand` | `lb_ExPlayerHasJoined:129` |
 | 7 | Moved to another slot | return |  | Joined and announced | The record is stored with the new slot index and announced. | `reply = 1` | `srv_PutConnSCommand` | `lb_ExPlayerHasJoined:129` |
-| 8 | Joined and announced | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lb_ExPlayerHasJoined:145` |
+| 8 | Joined and announced | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lb_ExPlayerHasJoined:148` |
 | 9 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lb_ExPlayerHasJoined:18` |
 | 10 | Game is full | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lb_ExPlayerHasJoined:44` |
 

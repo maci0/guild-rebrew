@@ -82,6 +82,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunBuildingDamageEvent` | C source | RELOC | GOLDTL `0x00551050` | [`he_RunBuildingDamageEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBuildingDamageEvent.c) |
 | `he_AllocBuildingDamageEvent` | C source | RELOC | GOLDTL `0x00551010` | [`he_AllocBuildingDamageEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocBuildingDamageEvent.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

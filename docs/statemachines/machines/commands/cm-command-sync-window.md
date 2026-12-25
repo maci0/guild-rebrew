@@ -55,8 +55,8 @@ stateDiagram-v2
 | 2 | Done, at least one failed | begin |  | Window open | A caller starts a new batch after a failed one. | `pending = 0`<br>`failed = 0` |  | `cm_BeginCommandSync:3` |
 | 3 | Window open | request |  | Window open | A command is queued inside the batch. | `pending++` |  | `cm_EnqueueClientPacket:33` |
 | 4 | Window open | end |  | Window sealed, waiting | The caller has queued everything and closes the batch. |  |  | `cm_EndCommandSync:3` |
-| 5 | Window sealed, waiting | reply-ok | `pending > 0` | Window sealed, waiting | One command of the batch came back and was applied. | `pending--` |  | `cm_ExecCommand:83` |
-| 6 | Window sealed, waiting | reply-fail | `pending > 0` | Window sealed, waiting | One command of the batch came back refused. | `pending--`<br>`failed = 1` |  | `cm_ExecCommand:84` |
+| 5 | Window sealed, waiting | reply-ok | `pending > 0` | Window sealed, waiting | One command of the batch came back and was applied. | `pending--` |  | `cm_ExecCommand:117` |
+| 6 | Window sealed, waiting | reply-fail | `pending > 0` | Window sealed, waiting | One command of the batch came back refused. | `pending--`<br>`failed = 1` |  | `cm_ExecCommand:83` |
 | 7 | Window sealed, waiting | query | `pending > 0` | Window sealed, waiting | The caller asks and is told to keep waiting. | `ret = 0` |  | `cm_AreQueuedCommandsDone:15` |
 | 8 | Window sealed, waiting | query | `failed` | Done, at least one failed | The caller asks. Everything is back but something was refused. | `ret = -1` |  | `cm_AreQueuedCommandsDone:18` |
 | 9 | Window sealed, waiting | query |  | All done | The caller asks. Everything is back and was applied. | `ret = 1` |  | `cm_AreQueuedCommandsDone:25` |
@@ -87,6 +87,8 @@ stateDiagram-v2
 | `cm_BeginCommandSync` | C source | RELOC | GOLDTL `0x004c44a0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_EndCommandSync` | C source | RELOC | GOLDTL `0x004c44b0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_AreQueuedCommandsDone` | C source | RELOC | GOLDTL `0x004c44c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_EnqueueClientPacket` | C source | RELOC | GOLDTL `0x004c4330` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

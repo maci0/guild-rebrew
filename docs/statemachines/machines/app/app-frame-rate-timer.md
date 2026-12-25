@@ -67,6 +67,7 @@ stateDiagram-v2
 | `main_CloseFrameRateTimer` | C source | RELOC | GOLDTL `0x00525ee0` | [`main_CloseFrameRateTimer.c`](../../../../src/Develop/DieGildeAddOn/game/main_CloseFrameRateTimer.c) |
 | `main_SampleFrameCounter` | C source | RELOC | GOLDTL `0x00525e90` | [`main_SampleFrameCounter.c`](../../../../src/Develop/DieGildeAddOn/game/main_SampleFrameCounter.c) |
 | `main_InitFrameRateTimer` | C source | RELOC | GOLD `0x00520f10` | [`main_InitFrameRateTimer.c`](../../../../src/Develop/DieGildeAddOn/game/main_InitFrameRateTimer.c) |
+| `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
 
 ## Notes
 

@@ -210,7 +210,7 @@
         "vfs_WriteByte"
       ],
       "doc": "The model case has no break, so the transform fields follow the model fields.",
-      "src": "d3_WriteSceneNodeTree:55"
+      "src": "d3_WriteSceneNodeTree:58"
     },
     {
       "from": "transform",

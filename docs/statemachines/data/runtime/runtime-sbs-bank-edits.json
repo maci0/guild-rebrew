@@ -55,6 +55,12 @@
       "module": "GOLDTL",
       "va": "0x00424de0",
       "basis": "native"
+    },
+    {
+      "function": "sbs_RenameNamedSet",
+      "module": "GOLDTL",
+      "va": "0x00423f20",
+      "basis": "source"
     }
   ],
   "variables": [
