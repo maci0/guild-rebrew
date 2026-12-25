@@ -103,9 +103,9 @@ void ReversePathLinks(PATH_LINK_GRID* grid, unsigned int startIndex);
 
 int ch_PathGridMask = 63;
 int ch_PathGridShift = 6;
-short g_678c10[8] = {-1, 0, 1, 0, -1, 1, 1, -1};
+short ch_PathNeighborColOffsets[8] = {-1, 0, 1, 0, -1, 1, 1, -1};
 short ch_PathNeighborRowOffsets[8] = {0, -64, 0, 64, -64, -64, 64, 64};
-float g_678c30[8] = {1.0f, 1.0f, 1.0f, 1.0f, 1.41421f, 1.41421f, 1.41421f, 1.41421f};
+float ch_PathNeighborStepCosts[8] = {1.0f, 1.0f, 1.0f, 1.0f, 1.41421f, 1.41421f, 1.41421f, 1.41421f};
 float ch_PathTerrainCostMatrix[6][15] = {
 	{999.0f, 20.0f, 30.0f, 30.0f, 30.0f, 30.0f, 1.0f, 30.0f, 40.0f, 30.0f, -1.0f, 10.0f, 0.5f, -1.0f, 99.0f},
 	{99.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.25f, 0.75f, -1.0f, 99.0f},
@@ -401,7 +401,7 @@ unsigned short ExpandPathNode(PathGrid_ExpandPathNode* grid, unsigned short node
 		grid->nodes[node].f18 = p->f18;
 	}
 	for (i = 0; i < 8; i++) {
-		idx = start + g_678c10[i & 7] + ch_PathNeighborRowOffsets[i & 7];
+		idx = start + ch_PathNeighborColOffsets[i & 7] + ch_PathNeighborRowOffsets[i & 7];
 		q = &grid->nodes[idx];
 		if (q->mark == ch_PathSearchMark && (q->flags & ch_PathReverseFlag) != 0) {
 			q->flags |= ch_PathForwardFlag;
@@ -410,7 +410,7 @@ unsigned short ExpandPathNode(PathGrid_ExpandPathNode* grid, unsigned short node
 			return start;
 		}
 		cost = &ch_PathCostTable[q->type];
-		ng = g_678c30[i] * *cost + p->g;
+		ng = ch_PathNeighborStepCosts[i] * *cost + p->g;
 		if (*cost >= 0.0) {
 			if (q->mark == ch_PathSearchMark && !(ng < q->g)) {
 				continue;

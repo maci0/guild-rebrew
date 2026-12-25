@@ -167028,23 +167028,23 @@ type = "char *"
 size = 4
 
 ["GOLD.0x005f7f68"]
-name = "g_678c10"
+name = "ch_PathNeighborColOffsets"
 type = "short[8]"
 size = 16
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:10+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f7f88"]
-name = "g_678c30"
+name = "ch_PathNeighborStepCosts"
 type = "float[8]"
 size = 32
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:27+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLD.0x005f8110"]
@@ -167804,14 +167804,14 @@ updated_by = "data"
 updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x00633f08"]
-name = "g_633f08"
+name = "d3_SurfaceCacheSlots"
 type = "void *"
 size = 4
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:35+00:00"
 
 ["GOLD.0x006ed928"]
 name = "g_6ed928"
@@ -169972,24 +169972,24 @@ storage_kind = "object"
 file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLD.0x00fb907c"]
-name = "g_fb907c"
+name = "d3_SurfaceCacheUsed"
 type = "int"
 size = 4
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:43+00:00"
 
 ["GOLD.0x00fb9080"]
-name = "g_fb9080"
+name = "d3_SurfaceCacheCapacity"
 type = "unsigned int"
 size = 4
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:27:55+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:50+00:00"
 
 ["GOLD.0x00fb90a4"]
 name = "g_10404c4"
@@ -173430,23 +173430,23 @@ updated_at = "2026-12-25T08:03:35+00:00"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDTL.0x00678c10"]
-name = "g_678c10"
+name = "ch_PathNeighborColOffsets"
 type = "short[8]"
 size = 16
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:10+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDTL.0x00678c30"]
-name = "g_678c30"
+name = "ch_PathNeighborStepCosts"
 type = "float[8]"
 size = 32
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:27+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDTL.0x00678db8"]
@@ -178511,23 +178511,23 @@ type = "char *"
 size = 4
 
 ["GOLDDE.0x005f7f68"]
-name = "g_678c10"
+name = "ch_PathNeighborColOffsets"
 type = "short[8]"
 size = 16
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:10+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f7f88"]
-name = "g_678c30"
+name = "ch_PathNeighborStepCosts"
 type = "float[8]"
 size = 32
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:27+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDE.0x005f8110"]
@@ -179269,14 +179269,14 @@ updated_by = "data"
 updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x00633f08"]
-name = "g_633f08"
+name = "d3_SurfaceCacheSlots"
 type = "void *"
 size = 4
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:35+00:00"
 
 ["GOLDDE.0x006ed928"]
 name = "g_6ed928"
@@ -181429,24 +181429,24 @@ storage_kind = "object"
 file = "src/Develop/Units/d3/ts_texture.c"
 
 ["GOLDDE.0x00fb907c"]
-name = "g_fb907c"
+name = "d3_SurfaceCacheUsed"
 type = "int"
 size = 4
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:43+00:00"
 
 ["GOLDDE.0x00fb9080"]
-name = "g_fb9080"
+name = "d3_SurfaceCacheCapacity"
 type = "unsigned int"
 size = 4
 storage_kind = "object"
 section = ".bss"
 file = "src/Develop/Units/d3/ts_texture.c"
-updated_by = "data"
-updated_at = "2026-12-24T23:28:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:50+00:00"
 
 ["GOLDDE.0x00fb90a4"]
 name = "g_10404c4"
@@ -184856,23 +184856,23 @@ updated_at = "2026-12-25T08:03:35+00:00"
 moved_from = "src/Develop/Units/d3/d3_initial_state.c"
 
 ["GOLDDETL.0x00623a28"]
-name = "g_678c10"
+name = "ch_PathNeighborColOffsets"
 type = "short[8]"
 size = 16
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:10+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x00623a48"]
-name = "g_678c30"
+name = "ch_PathNeighborStepCosts"
 type = "float[8]"
 size = 32
 section = ".data"
 file = "src/Develop/Units/path/path.c"
-updated_by = "rehome"
-updated_at = "2026-12-25T08:03:35+00:00"
+updated_by = "rename"
+updated_at = "2026-12-25T10:50:27+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
 
 ["GOLDDETL.0x00623bd0"]

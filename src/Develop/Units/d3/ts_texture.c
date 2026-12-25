@@ -168,16 +168,16 @@ typedef struct SURFACE_CACHE_SLOT {
 } SURFACE_CACHE_SLOT;
 /* SIZE 0x14 */
 
-SURFACE_CACHE_SLOT* g_633f08 = 0;
+SURFACE_CACHE_SLOT* d3_SurfaceCacheSlots = 0;
 unsigned int d3_HiColorTextureCapacity;
-unsigned int g_fb907c;
-unsigned int g_fb9080;
+unsigned int d3_SurfaceCacheUsed;
+unsigned int d3_SurfaceCacheCapacity;
 D3_PALETTE* d3_HiColorTextureBank;
 unsigned int d3_HiColorTextureCount;
 int g_fb91b4;
-#define SURFACE_CACHE_CAPACITY g_fb9080
-#define SURFACE_CACHE_USED g_fb907c
-#define SURFACE_CACHE_SLOTS g_633f08
+#define SURFACE_CACHE_CAPACITY d3_SurfaceCacheCapacity
+#define SURFACE_CACHE_USED d3_SurfaceCacheUsed
+#define SURFACE_CACHE_SLOTS d3_SurfaceCacheSlots
 
 extern unsigned char g_633450;          /* hardware rendering */
 extern unsigned char d3_TextureMipSkip; /* mip levels to skip */
