@@ -820,9 +820,6 @@ void d2_ShowBlutracheDialog(char* participant)
 #define d2_OpenTargetPicker ((char* (*)(void*, int, int, int) ) d2_OpenTargetPicker)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
@@ -956,9 +953,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 #undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker
 #endif
 
@@ -967,9 +961,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 #if !defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define d2_OpenTargetPicker ((char* (*)(void*, int, int, int) ) d2_OpenTargetPicker)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
@@ -1111,9 +1102,6 @@ void d2_RunEhrerbietungDialog(char* entity)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker

@@ -769,9 +769,6 @@ int d2_RunChooseMissionDialog(void)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
@@ -890,16 +887,10 @@ int d2_RunChooseHistoryLevelDialog(int n)
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
@@ -1018,9 +1009,6 @@ int d2_RunChooseHistoryLevelDialog(int n)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
 #endif
 
 #endif

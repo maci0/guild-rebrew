@@ -3764,9 +3764,6 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 #if defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
 #endif
@@ -3778,9 +3775,6 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
 #endif
 /* ADDRESS: GOLD 0x0058d800 */
 /* ADDRESS: GOLDDE 0x0058d720 */
@@ -3933,9 +3927,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 	return found;
 }
 #if !defined(REBREW_GOLD)
-#undef d2_GetControlValue
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_BeginPacketFieldDelta
 #endif
 #if !defined(REBREW_GOLD)
@@ -3946,9 +3937,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_GetControlValue
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_BeginPacketFieldDelta
@@ -3978,9 +3966,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #if defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
 #endif
@@ -3992,9 +3977,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
 #endif
 /* ADDRESS: GOLDTL 0x00595e20 */
 /* ADDRESS: GOLDDETL 0x0057b8e0 */
@@ -4147,9 +4129,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 	return found;
 }
 #if !defined(REBREW_GOLD)
-#undef d2_GetControlValue
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_BeginPacketFieldDelta
 #endif
 #if !defined(REBREW_GOLD)
@@ -4160,9 +4139,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #endif
 #if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_GetControlValue
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_BeginPacketFieldDelta
@@ -5004,9 +4980,6 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
-#endif
-#if defined(REBREW_GOLD)
 #define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
 #endif
 #if defined(REBREW_GOLD)
@@ -5026,9 +4999,6 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
 #endif
 #if !defined(REBREW_GOLD)
 #define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
@@ -5157,9 +5127,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #undef g_778d4c
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_GetControlValue
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_AppendCommandSyncField
 #endif
 #if !defined(REBREW_GOLD)
@@ -5181,9 +5148,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #undef g_778d4c
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_GetControlValue
-#endif
-#if defined(REBREW_GOLD)
 #undef cm_AppendCommandSyncField
 #endif
 #if defined(REBREW_GOLD)
@@ -5218,9 +5182,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
-#endif
-#if defined(REBREW_GOLD)
 #define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
 #endif
 #if defined(REBREW_GOLD)
@@ -5240,9 +5201,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
 #endif
 #if !defined(REBREW_GOLD)
 #define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
@@ -5371,9 +5329,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #undef g_778d4c
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_GetControlValue
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_AppendCommandSyncField
 #endif
 #if !defined(REBREW_GOLD)
@@ -5393,9 +5348,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #endif
 #if defined(REBREW_GOLD)
 #undef g_778d4c
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_GetControlValue
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_AppendCommandSyncField
@@ -5438,9 +5390,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_PositionControl ((void (*)(short, short, int)) d2_PositionControl)
 #endif
 #if !defined(REBREW_GOLD)
@@ -5457,9 +5406,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
 #endif
 /* ADDRESS: GOLD 0x0058f370 */
 /* ADDRESS: GOLDDE 0x0058f290 */
@@ -5570,9 +5516,6 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 	} while ((int) p < ((int) &d2_StockUiSlots + 0xb10));
 }
 #if !defined(REBREW_GOLD)
-#undef d2_GetControlValue
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_UpdateProduktionSlotTile
 #endif
 #if !defined(REBREW_GOLD)
@@ -5589,9 +5532,6 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_PositionControl
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_GetControlValue
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_UpdateProduktionSlotTile
@@ -5640,9 +5580,6 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 #define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_PositionControl ((void (*)(short, short, int)) d2_PositionControl)
 #endif
 #if !defined(REBREW_GOLD)
@@ -5659,9 +5596,6 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
 #endif
 /* ADDRESS: GOLDTL 0x00597940 */
 /* ADDRESS: GOLDDETL 0x0057d400 */
@@ -5772,9 +5706,6 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 	} while ((int) p < ((int) &d2_StockUiSlots + 0xb10));
 }
 #if !defined(REBREW_GOLD)
-#undef d2_GetControlValue
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_UpdateProduktionSlotTile
 #endif
 #if !defined(REBREW_GOLD)
@@ -5791,9 +5722,6 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_PositionControl
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_GetControlValue
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_UpdateProduktionSlotTile
@@ -10457,9 +10385,6 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 #define he_fn_Handlung ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(void) ) he_fn_Handlung)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
@@ -10482,9 +10407,6 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 #endif
 #if !defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((int (*)(int, ...)) he_StartHandlungSearch)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_InitPlayerBar ((void (*)(int, int)) d2_InitPlayerBar)
@@ -10668,9 +10590,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #undef d2_InitPlayerBar
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef he_StartHandlungSearch
 #endif
 #if !defined(REBREW_GOLD)
@@ -10693,9 +10612,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
 #endif
 #if defined(REBREW_GOLD)
 #undef he_fn_Handlung
@@ -10750,9 +10666,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #define he_fn_Handlung ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(void) ) he_fn_Handlung)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
@@ -10775,9 +10688,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #endif
 #if !defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((int (*)(int, ...)) he_StartHandlungSearch)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_InitPlayerBar ((void (*)(int, int)) d2_InitPlayerBar)
@@ -10960,9 +10870,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #undef d2_InitPlayerBar
 #endif
 #if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
-#if !defined(REBREW_GOLD)
 #undef he_StartHandlungSearch
 #endif
 #if !defined(REBREW_GOLD)
@@ -10985,9 +10892,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
 #endif
 #if defined(REBREW_GOLD)
 #undef he_fn_Handlung
@@ -12245,9 +12149,6 @@ int d2_ShowWirtshausRoundResult(char* a0, int window)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)()) d2_LoadForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
 #endif
 #if defined(REBREW_GOLD)
@@ -12270,9 +12171,6 @@ int d2_ShowWirtshausRoundResult(char* a0, int window)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)()) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
@@ -12759,9 +12657,6 @@ destroy_tavern_dialog:
 #if !defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowWirtshausRules
 #endif
@@ -12786,16 +12681,10 @@ destroy_tavern_dialog:
 #if defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)()) d2_LoadForm)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
 #endif
@@ -12819,9 +12708,6 @@ destroy_tavern_dialog:
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)()) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
@@ -13285,9 +13171,6 @@ destroy_tavern_dialog:
 #if !defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowWirtshausRules
 #endif
@@ -13312,9 +13195,6 @@ destroy_tavern_dialog:
 #if defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 
 #endif
 
@@ -13333,9 +13213,6 @@ destroy_tavern_dialog:
 #endif
 #if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((void* (*)(int, int, char*) ) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetForm ((void (*)(void*, int)) d2_SetForm)
@@ -13449,9 +13326,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #if !defined(REBREW_GOLD)
 #undef d2_SetForm
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
 #endif
@@ -13485,9 +13359,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 #if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((void* (*)(int, int, char*) ) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetForm ((void (*)(void*, int)) d2_SetForm)
@@ -13601,9 +13472,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #if !defined(REBREW_GOLD)
 #undef d2_SetForm
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
 #endif
@@ -13623,9 +13491,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
-#endif
 #if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
 #endif
@@ -13649,9 +13514,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
@@ -13861,9 +13723,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
 #endif
@@ -13888,16 +13747,10 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #if defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
-#endif
 #if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
 #endif
@@ -13921,9 +13774,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
@@ -14131,9 +13981,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
 #endif
@@ -14157,9 +14004,6 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
 #endif
 
 #endif
@@ -15226,9 +15070,6 @@ void d2_RunWeinschrankMenu(void)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
@@ -15239,9 +15080,6 @@ void d2_RunWeinschrankMenu(void)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(int, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, char, int)) cm_RequestTransferCurrencyNoKill)
@@ -15341,9 +15179,6 @@ void d2_ChooseNewLoan(char* p)
 #if !defined(REBREW_GOLD)
 #undef cm_RequestTransferCurrencyNoKill
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
 #endif
@@ -15356,16 +15191,10 @@ void d2_ChooseNewLoan(char* p)
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
@@ -15377,9 +15206,6 @@ void d2_ChooseNewLoan(char* p)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(int, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_RequestTransferCurrencyNoKill ((void (*)(int, int, char, int)) cm_RequestTransferCurrencyNoKill)
@@ -15479,9 +15305,6 @@ void d2_ChooseNewLoan(char* p)
 #if !defined(REBREW_GOLD)
 #undef cm_RequestTransferCurrencyNoKill
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
 #endif
@@ -15493,9 +15316,6 @@ void d2_ChooseNewLoan(char* p)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
 #endif
 
 #endif
@@ -19832,9 +19652,6 @@ void d2_RunTaufeDialog(char* e, int unused)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
@@ -19842,9 +19659,6 @@ void d2_RunTaufeDialog(char* e, int unused)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_DrawPersonTile ((int (*)(int, int, int, Item*)) d2_DrawPersonTile)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
@@ -19928,9 +19742,6 @@ void d2_ShowKircheTop5(void)
 #if !defined(REBREW_GOLD)
 #undef d2_ClearWindowChildren
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_DrawPersonTile
 #endif
@@ -19940,16 +19751,10 @@ void d2_ShowKircheTop5(void)
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
 #endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
@@ -19958,9 +19763,6 @@ void d2_ShowKircheTop5(void)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_DrawPersonTile ((int (*)(int, int, int, Item*)) d2_DrawPersonTile)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
@@ -20043,9 +19845,6 @@ void d2_ShowKircheTop5(void)
 #if !defined(REBREW_GOLD)
 #undef d2_ClearWindowChildren
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_DrawPersonTile
 #endif
@@ -20054,9 +19853,6 @@ void d2_ShowKircheTop5(void)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
 #endif
 
 #endif

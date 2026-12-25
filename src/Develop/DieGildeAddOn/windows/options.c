@@ -796,9 +796,6 @@ int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* output_slot)
 #define d2_Controls (*(char**) &d2_Controls)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
@@ -810,20 +807,11 @@ int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* output_slot)
 #if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
 #endif
 #if !defined(REBREW_GOLD)
 #define vfs_ListFilesByExtension ((int (*)(int, int, Rec*)) vfs_ListFilesByExtension)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
 #endif
 /* ADDRESS: GOLD 0x005d3600 */
 /* ADDRESS: GOLDDE 0x005d34b0 */
@@ -905,19 +893,10 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 	return result;
 }
 #if !defined(REBREW_GOLD)
-#undef d2_GetControlValue
-#endif
-#if !defined(REBREW_GOLD)
 #undef vfs_ListFilesByExtension
 #endif
 #if !defined(REBREW_GOLD)
 #undef d2_CreateWindowScrollbar
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_GetControlValue
 #endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
@@ -932,9 +911,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_Controls
 #endif
 
@@ -943,9 +919,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #if !defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define d2_Controls (*(char**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
@@ -959,20 +932,11 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
 #endif
 #if !defined(REBREW_GOLD)
 #define vfs_ListFilesByExtension ((int (*)(int, int, Rec*)) vfs_ListFilesByExtension)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_GetControlValue ((int (*)(int)) d2_GetControlValue)
 #endif
 /* ADDRESS: GOLDDETL 0x005c10d0 */
 int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out)
@@ -1053,19 +1017,10 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 	return result;
 }
 #if !defined(REBREW_GOLD)
-#undef d2_GetControlValue
-#endif
-#if !defined(REBREW_GOLD)
 #undef vfs_ListFilesByExtension
 #endif
 #if !defined(REBREW_GOLD)
 #undef d2_CreateWindowScrollbar
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_GetControlValue
 #endif
 #if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
@@ -1078,9 +1033,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_Controls
@@ -3744,9 +3696,6 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 #define g_766320 (*(unsigned char (*)[1]) g_766320)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
 #if defined(REBREW_GOLD)
@@ -3754,9 +3703,6 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
@@ -3914,9 +3860,6 @@ void d2_RunPauseOptionsMenu(void)
 #if !defined(REBREW_GOLD)
 #undef d2_SetForm
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_RunSaveGameDialog
 #endif
@@ -3927,18 +3870,12 @@ void d2_RunPauseOptionsMenu(void)
 #undef d2_SetForm
 #endif
 #if defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
-#if defined(REBREW_GOLD)
 #undef g_766320
 #endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(short, short, char*)) d2_LoadForm)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
 #endif
@@ -3947,9 +3884,6 @@ void d2_RunPauseOptionsMenu(void)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_LoadForm ((int (*)(int, int, char*)) d2_LoadForm)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(int, int)) d2_SetForm)
@@ -4107,9 +4041,6 @@ void d2_RunPauseOptionsMenu(void)
 #if !defined(REBREW_GOLD)
 #undef d2_SetForm
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_LoadForm
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_RunSaveGameDialog
 #endif
@@ -4118,9 +4049,6 @@ void d2_RunPauseOptionsMenu(void)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_LoadForm
 #endif
 
 #endif
