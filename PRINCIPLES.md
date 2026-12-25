@@ -19,7 +19,8 @@ Expose focused operations through `rebrew <command>`. CMake and objdiff use
 
 Record measured improvements and regressions. Respect SKIP and preserve earned
 verdicts on tooling failure. PROVEN is semantic evidence, replaced by the next
-byte verdict. By default, `SIZE_MISMATCH` and `MISSING_SIZE` preserve a stored `STUB`.
+byte verdict. `MISSING_SIZE` preserves a stored `STUB`; the verdict of
+a written body replaces it.
 
 ## 5. Byte-Identical Ground Truth
 
