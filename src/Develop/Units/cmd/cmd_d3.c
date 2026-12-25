@@ -1509,18 +1509,6 @@ Emitter* CreateParticle(int* arg)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d3_FreeMeshObject ((void (*)(int)) d3_FreeMeshObject)
-#endif
-#if defined(REBREW_GOLD)
-#define evt_LogScriptError ((void (*)(int, int, int)) evt_LogScriptError)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FreeMeshObject ((int (*)(int)) d3_FreeMeshObject)
-#endif
-#if !defined(REBREW_GOLD)
-#define evt_LogScriptError ((int (*)(void*, int, char*)) evt_LogScriptError)
-#endif
 /* ADDRESS: GOLD 0x0040edc0 */
 /* ADDRESS: GOLDDE 0x0040edc0 */
 int ecmd_KillParticle(int* p)
@@ -1528,42 +1516,18 @@ int ecmd_KillParticle(int* p)
 	int g;
 
 	if (m_is_tracked((void*) *p) != 0) {
-		d3_FreeMeshObject(*p);
+		d3_FreeMeshObject((char*) *p);
 		return 0;
 	}
 	g = *(int*) &evt_CurrentScript;
 	/* GOLD string at 0x5f2908: "ecmd_KillParticle: invalid handle..."; no named data row yet. */
-	evt_LogScriptError(g, *(int*) (g + 0x118), ((int) "ecmd_KillParticle: invalid handle..."));
+	evt_LogScriptError((char*) g, *(unsigned int*) (g + 0x118), "ecmd_KillParticle: invalid handle...");
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef evt_LogScriptError
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_FreeMeshObject
-#endif
-#if defined(REBREW_GOLD)
-#undef evt_LogScriptError
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FreeMeshObject
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d3_FreeMeshObject ((void (*)(int)) d3_FreeMeshObject)
-#endif
-#if defined(REBREW_GOLD)
-#define evt_LogScriptError ((void (*)(int, int, int)) evt_LogScriptError)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FreeMeshObject ((int (*)(int)) d3_FreeMeshObject)
-#endif
-#if !defined(REBREW_GOLD)
-#define evt_LogScriptError ((int (*)(void*, int, char*)) evt_LogScriptError)
-#endif
 /* ADDRESS: GOLDTL 0x0040fcd0 */
 /* ADDRESS: GOLDDETL 0x0040ead0 */
 int ecmd_KillParticle(int cmd)
@@ -1571,29 +1535,17 @@ int ecmd_KillParticle(int cmd)
 	void* e;
 	e = m_is_tracked(*(int*) cmd);
 	if (e != 0) {
-		d3_FreeMeshObject(*(int*) cmd);
+		d3_FreeMeshObject(*(char**) cmd);
 	}
 	else {
 		evt_LogScriptError(
 			evt_CurrentScript,
-			*(int*) (evt_CurrentScript + 0x118),
+			*(unsigned int*) (evt_CurrentScript + 0x118),
 			"ecmd_KillParticle: invalid handle..."
 		);
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-#undef evt_LogScriptError
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_FreeMeshObject
-#endif
-#if defined(REBREW_GOLD)
-#undef evt_LogScriptError
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FreeMeshObject
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x0040ee10 */
