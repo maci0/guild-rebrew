@@ -632,7 +632,7 @@ void d3d_CreateSquareTexture(
 extern char d3d_PresentParams[];
 void d3d_ReleaseRenderDevice(void);
 int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* selection);
-void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test);
+void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test);
 void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb);
 extern void* d3d_VertexBuffer;
 void d3e_ReadSceneEvents(void* r);

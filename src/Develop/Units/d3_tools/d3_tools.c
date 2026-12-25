@@ -200,7 +200,6 @@ SNOW_SURFACE_DESC d3_SnowMips32[9];
 extern unsigned char g_fd7c4c[];
 
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
-void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test);
 unsigned char d3_SetTextureColorKey(SCENE_RESOURCE* texture, unsigned char enabled);
 #else
 typedef struct Device Device;
