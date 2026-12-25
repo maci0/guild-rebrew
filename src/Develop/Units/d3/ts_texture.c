@@ -175,9 +175,6 @@ unsigned int d3_SurfaceCacheCapacity;
 D3_PALETTE* d3_HiColorTextureBank;
 unsigned int d3_HiColorTextureCount;
 int g_fb91b4;
-#define SURFACE_CACHE_CAPACITY d3_SurfaceCacheCapacity
-#define SURFACE_CACHE_USED d3_SurfaceCacheUsed
-#define SURFACE_CACHE_SLOTS d3_SurfaceCacheSlots
 
 extern unsigned char g_633450;          /* hardware rendering */
 extern unsigned char d3_TextureMipSkip; /* mip levels to skip */
@@ -215,14 +212,14 @@ void d3_InitSurfaceCache(unsigned int capacity)
 	unsigned int zero;
 
 	zero = 0;
-	SURFACE_CACHE_CAPACITY = capacity;
+	d3_SurfaceCacheCapacity = capacity;
 	g_fb91b4 = zero;
-	SURFACE_CACHE_USED = zero;
+	d3_SurfaceCacheUsed = zero;
 	if (capacity > zero) {
-		SURFACE_CACHE_SLOTS = m_alloc(capacity * sizeof(SURFACE_CACHE_SLOT), "d3_ts:SurfaceCache");
+		d3_SurfaceCacheSlots = m_alloc(capacity * sizeof(SURFACE_CACHE_SLOT), "d3_ts:SurfaceCache");
 	}
 	else {
-		SURFACE_CACHE_SLOTS = (SURFACE_CACHE_SLOT*) zero;
+		d3_SurfaceCacheSlots = (SURFACE_CACHE_SLOT*) zero;
 	}
 }
 
@@ -233,13 +230,13 @@ void d3_ShutdownSurfaceCache(void)
 	unsigned int slot_index;
 	SURFACE_CACHE_SLOT* slot;
 
-	if (SURFACE_CACHE_SLOTS == 0) {
-		SURFACE_CACHE_CAPACITY = 0;
-		SURFACE_CACHE_USED = 0;
+	if (d3_SurfaceCacheSlots == 0) {
+		d3_SurfaceCacheCapacity = 0;
+		d3_SurfaceCacheUsed = 0;
 		return;
 	}
-	slot = SURFACE_CACHE_SLOTS;
-	for (slot_index = 0; slot_index < SURFACE_CACHE_CAPACITY; slot_index++, slot++) {
+	slot = d3_SurfaceCacheSlots;
+	for (slot_index = 0; slot_index < d3_SurfaceCacheCapacity; slot_index++, slot++) {
 		if (slot->width > 0) {
 			if (slot->handle != 0) {
 				RELEASE_INTERFACE(slot->handle);
@@ -252,10 +249,10 @@ void d3_ShutdownSurfaceCache(void)
 			slot->width = 0;
 		}
 	}
-	m_FreeTracked(SURFACE_CACHE_SLOTS);
-	SURFACE_CACHE_SLOTS = 0;
-	SURFACE_CACHE_CAPACITY = 0;
-	SURFACE_CACHE_USED = 0;
+	m_FreeTracked(d3_SurfaceCacheSlots);
+	d3_SurfaceCacheSlots = 0;
+	d3_SurfaceCacheCapacity = 0;
+	d3_SurfaceCacheUsed = 0;
 }
 
 /* ADDRESS: GOLDDE 0x0045f6d0 */
@@ -308,9 +305,9 @@ void d3_EvictOrCacheSurface(D3_TEXTURE* texture)
 
 	oldest_tick = d3_CurrentTick;
 	oldest_slot = 0;
-	if (SURFACE_CACHE_USED == SURFACE_CACHE_CAPACITY) {
-		slot = SURFACE_CACHE_SLOTS;
-		for (slot_index = 0; slot_index < SURFACE_CACHE_CAPACITY; slot_index++, slot++) {
+	if (d3_SurfaceCacheUsed == d3_SurfaceCacheCapacity) {
+		slot = d3_SurfaceCacheSlots;
+		for (slot_index = 0; slot_index < d3_SurfaceCacheCapacity; slot_index++, slot++) {
 			if (slot->width > 0 && slot->tick < oldest_tick) {
 				oldest_tick = slot->tick;
 				oldest_slot = slot;
@@ -322,11 +319,11 @@ void d3_EvictOrCacheSurface(D3_TEXTURE* texture)
 		}
 	}
 	else {
-		slot = SURFACE_CACHE_SLOTS;
-		for (slot_index = 0; slot_index < SURFACE_CACHE_CAPACITY; slot_index++, slot++) {
+		slot = d3_SurfaceCacheSlots;
+		for (slot_index = 0; slot_index < d3_SurfaceCacheCapacity; slot_index++, slot++) {
 			if (slot->width == 0) {
 				d3_StoreSurfaceCacheSlot(slot, texture);
-				SURFACE_CACHE_USED++;
+				d3_SurfaceCacheUsed++;
 				return;
 			}
 		}
@@ -384,14 +381,14 @@ void d3_AcquireCachedSurface(D3_TEXTURE* texture, unsigned int paletteCount, uns
 	unsigned int slot_index;
 	SURFACE_CACHE_SLOT* slot;
 
-	if (SURFACE_CACHE_USED > 0) {
-		slot = SURFACE_CACHE_SLOTS;
-		for (slot_index = 0; slot_index < SURFACE_CACHE_CAPACITY; slot_index++, slot++) {
+	if (d3_SurfaceCacheUsed > 0) {
+		slot = d3_SurfaceCacheSlots;
+		for (slot_index = 0; slot_index < d3_SurfaceCacheCapacity; slot_index++, slot++) {
 			if (slot->width == (unsigned int) texture->width &&
 				(slot->alpha_format == texture->alpha_format || d3d_UsedTexFormat.same_format) &&
 				texture->no_mip_levels == slot->no_mip_levels) {
 				slot->width = 0;
-				SURFACE_CACHE_USED--;
+				d3_SurfaceCacheUsed--;
 				texture->surface = slot->surface;
 				texture->handle = slot->handle;
 				d3d_SetTexturePaletteAndColorKey(0, texture->surface, paletteCount, rgb);
