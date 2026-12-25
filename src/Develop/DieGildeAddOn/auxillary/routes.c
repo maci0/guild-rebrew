@@ -499,7 +499,7 @@ void d2_PollRadioSlots(void)
 /* ADDRESS: GOLDDETL 0x004ac0e0 */
 unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned int a2)
 {
-	BUILDING_RECORD* building = (BUILDING_RECORD*) buildingArg;
+	BUILDING_RECORD* building = buildingArg;
 	int items[10];
 	unsigned char* src;
 	OBJECT_INSTANCE* q;
@@ -828,20 +828,12 @@ int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, i
 	((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0 = 0x22;
 	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1cc = 4;
 	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1d0 = 0xf;
-	sprintf(
-		((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc),
-		"%s",
-		((char**) &txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]
-	);
+	sprintf(((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc), "%s", (&txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]);
 #else
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)) = 0x22;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1dc)) = 4;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1e0)) = 0xf;
-	sprintf(
-		((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc),
-		"%s",
-		((char**) &txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]
-	);
+	sprintf(((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc), "%s", (&txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]);
 #endif
 	return id;
 }
@@ -1361,7 +1353,7 @@ void d2_RunTradeRouteEditor(char* obj)
 		cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
 		cm_AppendCommandSyncField(1, 1, (obj - cm_PacketDeltaBase) + 0x33, &changed);
 		cm_SendSetAttribute();
-		d2_ActiveRouteListHead = (ROUTING_NODE*) rt_AllocRoutePoint(0);
+		d2_ActiveRouteListHead = rt_AllocRoutePoint(0);
 		d2_ActiveRouteListHead->target_table_id = *(int*) (obj + 0x1c);
 		d2_ActiveRouteListHead->owner_entity_id = *(int*) (obj + 2);
 		d2_AddRoutePointMarker((int*) town, obj, (void*) d2_ActiveRouteListHead, (void*) d2_ActiveRouteListHead);
@@ -1457,7 +1449,7 @@ void d2_RunTradeRouteEditor(char* obj)
 	{
 		void* backup;
 
-		backup = (void*) d2_RouteMapBackup;
+		backup = d2_RouteMapBackup;
 		if (backup != 0) {
 			d2_BlitSurfaceToSurface(
 				0,
@@ -1508,7 +1500,7 @@ void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* transport, int town_index)
 		transport->route_points.s32,
 		transport->transport_route_index.s32
 	);
-	stop_building = (BUILDING_RECORD*) gm_SearchTable67(*(int*) (route_cursor + 4));
+	stop_building = gm_SearchTable67(*(int*) (route_cursor + 4));
 	if (stop_building == 0) {
 		return;
 	}
@@ -1601,7 +1593,7 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* transport, char town_index)
 	route_stop = ((int* (*)(int, int) )
 					  gm_GetChainNodeAtIndex)(transport->route_points.s32, transport->transport_route_index.s32);
 	transport_owner = (char*) gm_ResolveParentEntity((short*) transport);
-	stop_building = (BUILDING_RECORD*) gm_SearchTable67(route_stop[1]);
+	stop_building = gm_SearchTable67(route_stop[1]);
 	if (stop_building == 0) {
 		return;
 	}
