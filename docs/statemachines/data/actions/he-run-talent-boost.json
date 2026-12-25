@@ -123,7 +123,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunTalentBoost:96",
+      "src": "he_RunTalentBoost:95",
       "doc": "Aborted: the record is released, the talent is unchanged."
     },
     {
@@ -160,7 +160,7 @@
         "he_FreeAction"
       ],
       "doc": "Text 0x16f2 with the talent name 0x16f3 + index, icon 0x5fd.",
-      "src": "he_RunTalentBoost:89"
+      "src": "he_RunTalentBoost:88"
     },
     {
       "from": "s0",
@@ -172,7 +172,7 @@
         "cm_RequestUpdateResidenceDecor",
         "he_FreeAction"
       ],
-      "src": "he_RunTalentBoost:93",
+      "src": "he_RunTalentBoost:92",
       "doc": "A computer house gets the talent gain without any message."
     }
   ],

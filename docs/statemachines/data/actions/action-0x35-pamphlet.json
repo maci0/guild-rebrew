@@ -190,7 +190,7 @@
         "he_NotifyAction0x35Blocked"
       ],
       "doc": "The owner still pays 1 action point and crime 3 is recorded.",
-      "src": "he_StartPamphlet:68"
+      "src": "he_StartPamphlet:67"
     },
     {
       "from": "created",
@@ -205,7 +205,7 @@
         "he_NotifyAction0x35Success",
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet:74",
+      "src": "he_StartPamphlet:73",
       "doc": "The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started."
     },
     {

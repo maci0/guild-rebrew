@@ -833,7 +833,7 @@
     "category": "odd",
     "machine": "he-run-taschendieb",
     "text": "Successful theft debits the victim. The return phase rolls a fresh take for each remaining thief and pays the action's owner from that total, independently of the amounts debited earlier.",
-    "evidence": ["GOLDTL 0x00552a60", "he_RunTaschendieb:122", "he_RunTaschendieb:199", "he_RunTaschendieb:231"],
+    "evidence": ["GOLDTL 0x00552a60", "he_RunTaschendieb:118", "he_RunTaschendieb:193", "he_RunTaschendieb:224"],
     "basis": "source"
   },
   {

@@ -367,7 +367,7 @@
         "cm_RequestCopyEntityData",
         "cm_SendSetHE"
       ],
-      "src": "he_DeclineDuell:38"
+      "src": "he_DeclineDuell:37"
     },
     {
       "from": "s1",

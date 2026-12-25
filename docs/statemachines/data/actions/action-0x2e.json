@@ -187,7 +187,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleAction0x2e:36",
+      "src": "he_HandleAction0x2e:35",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     },
     {
@@ -197,7 +197,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleAction0x2e:36",
+      "src": "he_HandleAction0x2e:35",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     },
     {
@@ -253,7 +253,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The waiting time is over and the action ends. This peer does not post the notice because flags & 2 is clear.",
-      "src": "he_HandleAction0x2e:31"
+      "src": "he_HandleAction0x2e:30"
     }
   ],
   "notes": [

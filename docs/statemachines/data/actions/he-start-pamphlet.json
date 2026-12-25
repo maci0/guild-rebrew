@@ -163,7 +163,7 @@
         "he_NotifyAction0x35Blocked"
       ],
       "doc": "The target owns an item that protects against pamphlets. The actor has already paid and committed the crime, but the campaign is cancelled and both sides are notified.",
-      "src": "he_StartPamphlet:66"
+      "src": "he_StartPamphlet:65"
     },
     {
       "from": "created",
@@ -186,7 +186,7 @@
         "he_NotifyAction0x35Success",
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet:73",
+      "src": "he_StartPamphlet:72",
       "doc": "The actor pays 1 action point, the smear is logged as a crime and the campaign starts with a random starting point for its walk through the characters."
     }
   ],

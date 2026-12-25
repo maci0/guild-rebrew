@@ -107,7 +107,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunSuchen:69",
+      "src": "he_RunSuchen:68",
       "doc": "Search cancelled: the workers go back to being free and nothing is credited."
     },
     {

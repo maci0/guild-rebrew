@@ -143,7 +143,7 @@
       "from": "s0",
       "to": "s1",
       "event": "tick",
-      "src": "he_RunAbbau:39",
+      "src": "he_RunAbbau:34",
       "doc": "First dispatch after creation: mining starts."
     },
     {
@@ -151,7 +151,7 @@
       "to": "s2",
       "event": "tick",
       "guard": "workers == 0",
-      "src": "he_RunAbbau:42",
+      "src": "he_RunAbbau:37",
       "doc": "The last worker was taken off the job. Mining pauses."
     },
     {
@@ -169,7 +169,7 @@
         "he_FreeAction"
       ],
       "doc": "The batch is due but the deposit holds none of the ware.",
-      "src": "he_RunAbbau:84"
+      "src": "he_RunAbbau:79"
     },
     {
       "from": "s1",
@@ -185,7 +185,7 @@
         "gm_AddTime"
       ],
       "doc": "Counter at or below zero: move min(prototype value_036, deposit quantity) units from +0xbc to +0xc0 and add value_022 to the counter.",
-      "src": "he_RunAbbau:115"
+      "src": "he_RunAbbau:110"
     },
     {
       "from": "s1",
@@ -200,21 +200,21 @@
         "gm_AddTime"
       ],
       "doc": "The miners work on the current batch; more workers, better equipment and happier workers make it go faster. f_b0 -= worked minutes * (f_18 + 2 * f_14) * (1 + tech effect / 100 + favor bonus). due_time advances 5 seconds per loop pass.",
-      "src": "he_RunAbbau:79"
+      "src": "he_RunAbbau:74"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "doc": "The miners keep working. The next 5 second step is not due yet, so nothing is booked.",
-      "src": "he_RunAbbau:71"
+      "src": "he_RunAbbau:66"
     },
     {
       "from": "s2",
       "to": "s1",
       "event": "tick",
       "guard": "workers > 0",
-      "src": "he_RunAbbau:131",
+      "src": "he_RunAbbau:126",
       "doc": "A worker was assigned again. Mining resumes."
     },
     {
@@ -225,8 +225,8 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "doc": "Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at he_RunAbbau:137 that would write -1 cannot run because he_RunAbbau:17 already returned.",
-      "src": "he_RunAbbau:140"
+      "doc": "Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at he_RunAbbau:132 that would write -1 cannot run because he_RunAbbau:17 already returned.",
+      "src": "he_RunAbbau:135"
     },
     {
       "from": "*",
@@ -243,13 +243,13 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunAbbau:154",
+      "src": "he_RunAbbau:149",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],
   "notes": [
     "The file header comment in he_RunAbbau describes a ball flight machine, not this body. The model follows the code.",
-    "State -1 is handled like -2 (he_RunAbbau:153) but has no reachable writer for this kind: he_RunAbbau:137 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.",
+    "State -1 is handled like -2 (he_RunAbbau:148) but has no reachable writer for this kind: he_RunAbbau:132 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.",
     "Kind 3 is not in the kind list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has type 0xf, not on health <= 0.",
     "GOLD (0x00568e80) and GOLDDETL (0x005571f0) build from the same file."
   ]
