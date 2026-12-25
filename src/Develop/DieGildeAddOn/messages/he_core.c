@@ -2227,8 +2227,7 @@ void gm_HandleHausbau(char* action_record)
 			}
 			else {
 			LfailB:
-				((HE_ACTION_RECORD*) buildAction)->pending_command_id =
-					((int (*)(int, char*)) cm_SendSetHE)(-1, (void*) buildAction);
+				((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 				return;
 			}
 		}
@@ -2250,8 +2249,7 @@ void gm_HandleHausbau(char* action_record)
 			break;
 		}
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->f_cc.s32) == 2) {
-			((HE_ACTION_RECORD*) buildAction)->pending_command_id =
-				((int (*)(int, char*)) cm_SendSetHE)(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			return;
 		}
 		((HE_ACTION_RECORD*) buildAction)->pending_command_id = ((
@@ -2292,8 +2290,7 @@ void gm_HandleHausbau(char* action_record)
 			((HE_ACTION_RECORD*) buildAction)->f_10 = ((BUILDING_RECORD*) construction_building)->entity_id.s32;
 		}
 		else {
-			((HE_ACTION_RECORD*) buildAction)->pending_command_id =
-				((int (*)(int, char*)) cm_SendSetHE)(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			return;
 		}
 		((HE_ACTION_RECORD*) buildAction)->pending_command_id = ((
@@ -2316,8 +2313,7 @@ void gm_HandleHausbau(char* action_record)
 			(void*) buildAction
 		);
 		if (!state_or_stage_result) {
-			((HE_ACTION_RECORD*) buildAction)->pending_command_id =
-				((int (*)(int, char*)) cm_SendSetHE)(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
@@ -2349,8 +2345,7 @@ void gm_HandleHausbau(char* action_record)
 		d3_SelectSceneContext(0, 1);
 		gm_ResolveEntityById(&construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!construction_building || !lc_GetGebaeudeBauplatz(lot_geometry, (int) construction_building)) {
-			((HE_ACTION_RECORD*) buildAction)->pending_command_id =
-				((int (*)(int, char*)) cm_SendSetHE)(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
@@ -2392,8 +2387,7 @@ void gm_HandleHausbau(char* action_record)
 			stage_count_or_loop_cursor++;
 		} while (stage_count_or_loop_cursor < 0x100);
 		if (!command_id_or_scene_selection) {
-			((HE_ACTION_RECORD*) buildAction)->pending_command_id =
-				((int (*)(int, char*)) cm_SendSetHE)(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
@@ -2440,8 +2434,7 @@ void gm_HandleHausbau(char* action_record)
 		d3_SelectSceneContext(0, 1);
 		gm_ResolveEntityById(&construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!lc_GetGebaeudeBauplatz(lot_geometry, (int) construction_building)) {
-			((HE_ACTION_RECORD*) buildAction)->pending_command_id =
-				((int (*)(int, char*)) cm_SendSetHE)(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}

@@ -217,7 +217,7 @@ void he_StartAction0x9d(char* o)
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 	x = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_b0);
 	if (x == 0) {
-		((HE_ACTION_RECORD*) o)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, o);
+		((HE_ACTION_RECORD*) o)->pending_command_id = cm_SendSetHE(-1, o);
 		return;
 	}
 	if (x->current_building.p != 0) {
@@ -227,7 +227,7 @@ void he_StartAction0x9d(char* o)
 		id = -1;
 	}
 	gm_TryRecordCrime(0x1c, 1, ((HE_ACTION_RECORD*) o)->owner, x->entity_id.s32, id);
-	((HE_ACTION_RECORD*) o)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(0, o);
+	((HE_ACTION_RECORD*) o)->pending_command_id = cm_SendSetHE(0, o);
 }
 
 /* ADDRESS: GOLDDETL 0x00561bb0 */
@@ -250,7 +250,7 @@ void he_RunAction0x9d(char* u)
 		h2 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (h2 == 0 ||
 			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_index == 0xffff) {
-			((HE_ACTION_RECORD*) u)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			return;
 		}
 		h = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house]);
@@ -260,11 +260,11 @@ void he_RunAction0x9d(char* u)
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
 			((HE_ACTION_RECORD*) u)->f_56.s16 = 6;
 			((HE_ACTION_RECORD*) u)->f_58 = gm_RandomMod(4) * 15 + 5;
-			((HE_ACTION_RECORD*) u)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(1, u);
 			break;
 		case 1:
 			he_ChargeOrCurseZigeuner(h, ((HE_ACTION_RECORD*) u)->f_ac.s32);
-			((HE_ACTION_RECORD*) u)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			break;
 		}
 	}
@@ -652,7 +652,7 @@ void he_InitEvent0a0(char* o)
 		((HE_ACTION_RECORD*) o)->f_56.s16 = gm_RandomMod(2) + 0x13;
 	}
 	((HE_ACTION_RECORD*) o)->f_58 = 0;
-	((HE_ACTION_RECORD*) o)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(0, o);
+	((HE_ACTION_RECORD*) o)->pending_command_id = cm_SendSetHE(0, o);
 }
 
 /* ADDRESS: GOLDDETL 0x00562800 */
@@ -802,7 +802,7 @@ void he_UpdateEvent0a0(char* p)
 	}
 	if (((HE_ACTION_RECORD*) p)->action_state == 1 && (((HE_ACTION_RECORD*) p)->flags.u8 & 4) == 0) {
 		he_AwardEvent0a0Bonus(p);
-		((HE_ACTION_RECORD*) p)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, p);
+		((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(-1, p);
 	}
 }
 

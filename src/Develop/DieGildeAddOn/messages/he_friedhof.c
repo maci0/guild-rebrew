@@ -457,7 +457,7 @@ void he_StartAction0x88(char* u)
 	for (o = he_StartHandlungSearch(1, 0, 0x88); o != 0; o = he_fn_Handlung()) {
 		if (((char*) o) != u && o->house == ((HE_ACTION_RECORD*) u)->house &&
 			o->f_b0 == ((HE_ACTION_RECORD*) u)->f_b0) {
-			((HE_ACTION_RECORD*) u)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			io_FormatTextBuffer(text, 0x4096, ((HE_ACTION_RECORD*) u)->f_b0);
 			((int (*)(int, int, char*, unsigned char, int, char*)) he_PostEntityMessage)(
 				(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_id,
@@ -473,10 +473,10 @@ void he_StartAction0x88(char* u)
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 	if (((HE_ACTION_RECORD*) u)->f_b4.s32 == -1) {
-		((HE_ACTION_RECORD*) u)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, u);
+		((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 		return;
 	}
-	((HE_ACTION_RECORD*) u)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(0, u);
+	((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(0, u);
 	gm_ModifyHealth(
 		(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_id,
 		-((HE_ACTION_RECORD*) u)->f_b8
@@ -525,19 +525,19 @@ void he_RunHeimsuchung(char* obj)
 		res = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 		if (res == 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) obj)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 			return;
 		}
 		((HE_ACTION_RECORD*) obj)->f_bc =
 			ch_StartMovement(lager->entity_id.u32, res->entity_id.u32, -1, 0, 1, "HEIMSUCHUNG");
-		((int (*)(int, char*)) cm_SendSetHE)(2, obj);
+		cm_SendSetHE(2, obj);
 		return;
 	case 2:
 		((HE_ACTION_RECORD*) obj)->f_bc = -1;
 		if (*(int*) (lager->character_instance.s32 + 0x128) != 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 			gm_AddTime(obj + 0x52, 0, 4, 0);
-			((HE_ACTION_RECORD*) obj)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(2, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(2, obj);
 			return;
 		}
 		if (gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32) != 0) {
@@ -551,16 +551,16 @@ void he_RunHeimsuchung(char* obj)
 					obj + 0x52
 				);
 			}
-			((HE_ACTION_RECORD*) obj)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(3, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(3, obj);
 			return;
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) obj)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, obj);
+		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 		return;
 	case 3:
 		if (lager->home_building.s32 == 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) obj)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 			return;
 		}
 		((HE_ACTION_RECORD*) obj)->f_bc = ch_StartMovement(
@@ -571,12 +571,12 @@ void he_RunHeimsuchung(char* obj)
 			0,
 			"HEIMSUCHUNG"
 		);
-		((HE_ACTION_RECORD*) obj)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(4, obj);
+		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(4, obj);
 		return;
 	case 4:
 		if (lager->home_building.s32 == 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) obj)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 			return;
 		}
 		if (*(int*) (lager->character_instance.s32 + 0x128) != 0) {
@@ -586,7 +586,7 @@ void he_RunHeimsuchung(char* obj)
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 		he_AssignActionSlot(0, 0, lager->entity_index.u16, 0);
-		((HE_ACTION_RECORD*) obj)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(5, obj);
+		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(5, obj);
 		h = ((HE_ACTION_RECORD*) obj)->f_b8 >> 1;
 		if (h < 1) {
 			h = 1;
@@ -594,7 +594,7 @@ void he_RunHeimsuchung(char* obj)
 		((HE_ACTION_RECORD*) obj)->f_52 = ((HE_ACTION_RECORD*) obj)->f_52 + h + 1;
 		return;
 	case 5:
-		((HE_ACTION_RECORD*) obj)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, obj);
+		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 		return;
 	}
 }
@@ -625,7 +625,7 @@ void he_StartHauchDesVerfalls(char* e)
 					0
 				);
 			}
-			((HE_ACTION_RECORD*) e)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			he_FreeAction(e);
 			return;
 		}
@@ -1660,7 +1660,7 @@ void he_StartAction0x90(char* u)
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	for (o = he_StartHandlungSearch(2, 0, 0x90, 3, ((HE_ACTION_RECORD*) u)->f_10); o != 0; o = he_fn_Handlung()) {
 		if (o != u) {
-			((HE_ACTION_RECORD*) u)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			return;
 		}
 	}
@@ -1686,7 +1686,7 @@ void he_StartAction0x90(char* u)
 		-((((HE_ACTION_RECORD*) u)->f_b4.s32 + 2) * (((HE_ACTION_RECORD*) u)->f_b0 + 2))
 	);
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
-	((int (*)(int, char*)) cm_SendSetHE)(0, u);
+	cm_SendSetHE(0, u);
 }
 
 /* ADDRESS: GOLDTL 0x0057a890 */
@@ -1931,7 +1931,7 @@ void he_RunAction0x90(char* o)
 	*p = gm_GameTime;
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 	if (e == 0) {
-		((int (*)(int, char*)) cm_SendSetHE)(-1, o);
+		cm_SendSetHE(-1, o);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) o)->action_state != 0) {
@@ -1946,12 +1946,12 @@ void he_RunAction0x90(char* o)
 		);
 		gm_AddTime(p, 0, 0x1e, 0);
 		(((HE_ACTION_RECORD*) o)->f_b8)++;
-		((int (*)(int, char*)) cm_SendSetHE)(0, o);
+		cm_SendSetHE(0, o);
 	}
 	else {
 		((HE_ACTION_RECORD*) o)->action_state = -1;
 		gm_AddTime(p, 0x16, 0, 0);
-		((int (*)(int, char*)) cm_SendSetHE)(-1, o);
+		cm_SendSetHE(-1, o);
 	}
 }
 

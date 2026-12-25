@@ -21651,7 +21651,7 @@ void d2_StartEntfuehrungDialog(char* building)
 				d2_ShowModalMessageBox((int) txt_TextEntries[6587], 0);
 				return;
 			}
-			((HE_ACTION_RECORD*) p)->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(-1, p);
 		}
 	}
 	memset(&req, 0, sizeof(req));
@@ -21857,7 +21857,7 @@ void d2_AttemptThiefRescue(char* rec)
 			act = he_fn_Handlung();
 		}
 		if (act != 0) {
-			act->pending_command_id = ((int (*)(int, char*)) cm_SendSetHE)(-1, (char*) act);
+			act->pending_command_id = cm_SendSetHE(-1, (char*) act);
 		}
 		io_FormatTextBuffer(line, 0x3feb);
 		((void (*)(int, int, char*, unsigned char, int, char*))
