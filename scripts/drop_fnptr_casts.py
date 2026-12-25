@@ -26,8 +26,10 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -97,6 +99,9 @@ DEFAULT_TIMEOUT = 900.0
 METADATA_FILE = "rebrew-functions.toml"
 CLANG_TIDY_HOOK = "scripts/clang-tidy-hook.sh"
 CONTEXT_MAX_LEN = 100
+CLANG_DIAG_RE = re.compile(
+    r"^(?P<file>.+?):(?P<line>\d+)(?::\d+)?:\s*(?:fatal\s+)?(?:error|warning):"
+)
 
 
 @dataclass(frozen=True)
@@ -120,6 +125,7 @@ class Candidate:
     col: int
     start: int
     end: int
+    call_end: int
     callee: str
     cast_type: str
     original: str
@@ -579,7 +585,8 @@ def find_candidates(src: str, path_str: str) -> list[Candidate]:
         start = code_tokens[pos].start
         end = code_tokens[outer_close].end
         call_close = match_paren[call_open]
-        call_args = src[code_tokens[call_open].start : code_tokens[call_close].end]
+        call_end = code_tokens[call_close].end
+        call_args = src[code_tokens[call_open].start : call_end]
 
         candidates.append(
             Candidate(
@@ -588,6 +595,7 @@ def find_candidates(src: str, path_str: str) -> list[Candidate]:
                 col=code_tokens[pos].col,
                 start=start,
                 end=end,
+                call_end=call_end,
                 callee=callee,
                 cast_type=_format_type_tokens(type_toks),
                 original=src[start:end],
@@ -600,23 +608,80 @@ def find_candidates(src: str, path_str: str) -> list[Candidate]:
     return candidates
 
 
-def apply_candidates(src: str, candidates: list[Candidate]) -> str:
-    """Rewrite *src* by replacing each candidate cast span with its callee identifier."""
+def apply_candidates_with_line_ranges(
+    src: str, candidates: list[Candidate]
+) -> tuple[str, dict[Candidate, tuple[int, int]]]:
+    """Rewrite *src* and return ``(new_text, {cand: (start_line, end_line)})``.
+
+    Each ``(start_line, end_line)`` pair is 1-based inclusive in ``new_text`` and spans
+    the full rewritten call expression (callee through closing ``)`` of its arguments),
+    accounting for any line-count shifts caused by earlier multiline cast removals.
+    """
     if not candidates:
-        return src
-    updated = src
-    for cand in sorted(candidates, key=lambda c: c.start, reverse=True):
-        prefix = ""
-        if cand.start > 0 and (updated[cand.start - 1].isalnum() or updated[cand.start - 1] == "_"):
-            prefix = " "
+        return src, {}
+
+    ordered = sorted(candidates, key=lambda c: c.start)
+    parts: list[str] = []
+    edits: list[tuple[int, int, int, int]] = []  # (orig_start, orig_end, new_start, new_end)
+    cursor = 0
+    new_cursor = 0
+
+    for cand in ordered:
+        prefix = (
+            " "
+            if cand.start > 0 and (src[cand.start - 1].isalnum() or src[cand.start - 1] == "_")
+            else ""
+        )
         slice_end = cand.end
         ws_end = slice_end
-        while ws_end < len(updated) and updated[ws_end] in " \t":
+        while ws_end < len(src) and src[ws_end] in " \t":
             ws_end += 1
-        if ws_end < len(updated) and updated[ws_end] == "(":
+        if ws_end < len(src) and src[ws_end] == "(":
             slice_end = ws_end
-        updated = updated[: cand.start] + prefix + cand.callee + updated[slice_end:]
-    return updated
+
+        unchanged = src[cursor : cand.start]
+        parts.append(unchanged)
+        new_cursor += len(unchanged)
+
+        rep = prefix + cand.callee
+        new_start = new_cursor
+        parts.append(rep)
+        new_cursor += len(rep)
+        new_end = new_cursor
+
+        edits.append((cand.start, slice_end, new_start, new_end))
+        cursor = slice_end
+
+    parts.append(src[cursor:])
+    new_text = "".join(parts)
+
+    edit_starts = [e[0] for e in edits]
+    newline_offsets = [idx for idx, ch in enumerate(new_text) if ch == "\n"]
+
+    def _map_offset(orig_pos: int) -> int:
+        idx = bisect_right(edit_starts, orig_pos)
+        if idx == 0:
+            return orig_pos
+        _orig_s, orig_e, _new_s, new_e = edits[idx - 1]
+        if orig_pos < orig_e:
+            return new_e
+        return new_e + (orig_pos - orig_e)
+
+    line_ranges: dict[Candidate, tuple[int, int]] = {}
+    for cand, (_orig_s, _orig_e, new_start, _new_e) in zip(ordered, edits, strict=True):
+        new_call_end = _map_offset(cand.call_end)
+        end_offset = max(new_start, new_call_end - 1)
+        start_line = bisect_left(newline_offsets, new_start) + 1
+        end_line = bisect_left(newline_offsets, end_offset) + 1
+        line_ranges[cand] = (start_line, end_line)
+
+    return new_text, line_ranges
+
+
+def apply_candidates(src: str, candidates: list[Candidate]) -> str:
+    """Rewrite *src* by replacing each candidate cast span with its callee identifier."""
+    new_text, _ = apply_candidates_with_line_ranges(src, candidates)
+    return new_text
 
 
 def _normalize_skip_path(raw: str) -> str:
@@ -846,8 +911,24 @@ def _is_git_tracked_at_head(root: Path, rel: str, timeout: float) -> bool:
     return proc.returncode == 0
 
 
-def _run_clang_tidy(root: Path, rel: str, timeout: float) -> bool:
-    """Run ``scripts/clang-tidy-hook.sh`` on *rel* and return True if it exits 0.
+def parse_clang_tidy_diagnostic_lines(output: str, root: Path, rel: str) -> set[int]:
+    """Extract 1-based error/warning line numbers targeting *rel* from clang-tidy output."""
+    target = (root / rel).resolve()
+    lines: set[int] = set()
+    for raw_line in output.splitlines():
+        m = CLANG_DIAG_RE.match(raw_line)
+        if not m:
+            continue
+        diag_path = Path(m.group("file").strip())
+        if not diag_path.is_absolute():
+            diag_path = root / diag_path
+        if diag_path.resolve() == target:
+            lines.add(int(m.group("line")))
+    return lines
+
+
+def _run_clang_tidy(root: Path, rel: str, timeout: float) -> tuple[bool, set[int]]:
+    """Run ``scripts/clang-tidy-hook.sh`` on *rel* and return ``(passed, diag_lines)``.
 
     When *rel* is tracked at git ``HEAD``, stages *rel* into a temporary ``GIT_INDEX_FILE``
     seeded from ``HEAD`` and runs ``--staged <rel>`` so unchanged pre-existing compiler
@@ -857,7 +938,7 @@ def _run_clang_tidy(root: Path, rel: str, timeout: float) -> bool:
     """
     hook = root / CLANG_TIDY_HOOK
     if not hook.is_file():
-        return False
+        return False, set()
 
     try:
         if _is_git_tracked_at_head(root, rel, timeout):
@@ -874,7 +955,7 @@ def _run_clang_tidy(root: Path, rel: str, timeout: float) -> bool:
                     timeout=timeout,
                 )
                 if read_proc.returncode != 0:
-                    return False
+                    return False, set()
                 add_cmd = ["git", "add", "--", rel]
                 add_proc = subprocess.run(  # noqa: S603
                     add_cmd,
@@ -886,7 +967,7 @@ def _run_clang_tidy(root: Path, rel: str, timeout: float) -> bool:
                     timeout=timeout,
                 )
                 if add_proc.returncode != 0:
-                    return False
+                    return False, set()
                 hook_cmd = ["bash", str(hook), "--staged", rel]
                 proc = subprocess.run(  # noqa: S603
                     hook_cmd,
@@ -897,7 +978,12 @@ def _run_clang_tidy(root: Path, rel: str, timeout: float) -> bool:
                     check=False,
                     timeout=timeout,
                 )
-                return proc.returncode == 0
+                if proc.returncode == 0:
+                    return True, set()
+                diag_lines = parse_clang_tidy_diagnostic_lines(
+                    f"{proc.stdout}\n{proc.stderr}", root, rel
+                )
+                return False, diag_lines
 
         hook_cmd = ["bash", str(hook), rel]
         proc = subprocess.run(  # noqa: S603
@@ -909,8 +995,20 @@ def _run_clang_tidy(root: Path, rel: str, timeout: float) -> bool:
             timeout=timeout,
         )
     except subprocess.TimeoutExpired, OSError:
-        return False
-    return proc.returncode == 0
+        return False, set()
+    if proc.returncode == 0:
+        return True, set()
+    diag_lines = parse_clang_tidy_diagnostic_lines(f"{proc.stdout}\n{proc.stderr}", root, rel)
+    return False, diag_lines
+
+
+@dataclass(frozen=True)
+class _TrialOutcome:
+    """Result of one verification trial on a candidate subset."""
+
+    passed: bool
+    clang_tidy_diag_lines: frozenset[int] = frozenset()
+    line_ranges: dict[Candidate, tuple[int, int]] | None = None
 
 
 def _snapshot_metadata(root: Path) -> tuple[Path, bytes | None]:
@@ -936,18 +1034,89 @@ def _trial_subset(
     baseline: dict[str, RowMetrics],
     timeout: float,
     check_clang_tidy: bool = False,
-) -> bool:
+) -> _TrialOutcome:
     """Write *subset* applied to *orig_text*, run rebrew test (and optional clang-tidy)."""
     meta, before = _snapshot_metadata(root)
-    new_text = apply_candidates(orig_text, subset)
+    new_text, line_ranges = apply_candidates_with_line_ranges(orig_text, subset)
     (root / rel).write_bytes(new_text.encode("utf-8", errors="surrogateescape"))
     try:
         rows = _run_rebrew_test(root, rel, timeout)
     finally:
         _restore_metadata(meta, before)
     if not is_acceptable_transition(baseline, rows):
-        return False
-    return not check_clang_tidy or _run_clang_tidy(root, rel, timeout)
+        return _TrialOutcome(passed=False)
+    if not check_clang_tidy:
+        return _TrialOutcome(passed=True)
+    tidy_ok, diag_lines = _run_clang_tidy(root, rel, timeout)
+    if tidy_ok:
+        return _TrialOutcome(passed=True)
+    return _TrialOutcome(
+        passed=False,
+        clang_tidy_diag_lines=frozenset(diag_lines),
+        line_ranges=line_ranges,
+    )
+
+
+def _has_overlapping_line_ranges(
+    candidates: list[Candidate],
+    line_ranges: dict[Candidate, tuple[int, int]],
+) -> bool:
+    spans = sorted(line_ranges[c] for c in candidates if c in line_ranges)
+    return any(spans[i][0] <= spans[i - 1][1] for i in range(1, len(spans)))
+
+
+def _find_diagnostic_culprits(
+    pending: list[Candidate],
+    outcome: _TrialOutcome,
+) -> list[Candidate]:
+    if not outcome.clang_tidy_diag_lines or not outcome.line_ranges:
+        return []
+    culprits: list[Candidate] = []
+    for cand in pending:
+        span = outcome.line_ranges.get(cand)
+        if span is None:
+            continue
+        lo, hi = span
+        if any(lo <= ln <= hi for ln in outcome.clang_tidy_diag_lines):
+            culprits.append(cand)
+    return culprits
+
+
+def _try_prune_after_clang_tidy_failure(
+    root: Path,
+    rel: str,
+    orig_text: str,
+    kept: list[Candidate],
+    pending: list[Candidate],
+    outcome: _TrialOutcome,
+    baseline: dict[str, RowMetrics],
+    timeout: float,
+) -> tuple[list[Candidate], list[Candidate]] | None:
+    """Drop candidates spanning reported clang-tidy lines and retry remaining once."""
+    culprits = _find_diagnostic_culprits(pending, outcome)
+    if not culprits:
+        return None
+    culprit_set = set(culprits)
+    survivors = [c for c in pending if c not in culprit_set]
+    if not survivors:
+        if len(pending) == 1 or (
+            outcome.line_ranges is not None
+            and not _has_overlapping_line_ranges(pending, outcome.line_ranges)
+        ):
+            return kept, list(pending)
+        return None
+    retry = _trial_subset(
+        root,
+        rel,
+        orig_text,
+        [*kept, *survivors],
+        baseline,
+        timeout,
+        check_clang_tidy=True,
+    )
+    if retry.passed:
+        return [*kept, *survivors], culprits
+    return None
 
 
 def _partition_safe(
@@ -961,19 +1130,27 @@ def _partition_safe(
     known_combined_bad: bool = False,
     check_clang_tidy: bool = False,
 ) -> tuple[list[Candidate], list[Candidate]]:
-    """Binary-search *pending* to keep the maximal jointly verified subset."""
+    """Isolate safe candidates via O(1) clang-tidy line pruning and binary search."""
     if not pending:
         return kept, []
-    if not known_combined_bad and _trial_subset(
-        root,
-        rel,
-        orig_text,
-        [*kept, *pending],
-        baseline,
-        timeout,
-        check_clang_tidy=check_clang_tidy,
-    ):
-        return [*kept, *pending], []
+    if not known_combined_bad:
+        outcome = _trial_subset(
+            root,
+            rel,
+            orig_text,
+            [*kept, *pending],
+            baseline,
+            timeout,
+            check_clang_tidy=check_clang_tidy,
+        )
+        if outcome.passed:
+            return [*kept, *pending], []
+        if check_clang_tidy:
+            pruned = _try_prune_after_clang_tidy_failure(
+                root, rel, orig_text, kept, pending, outcome, baseline, timeout
+            )
+            if pruned is not None:
+                return pruned
     if len(pending) == 1:
         return kept, list(pending)
 
@@ -981,7 +1158,7 @@ def _partition_safe(
     left = pending[:mid]
     right = pending[mid:]
 
-    if _trial_subset(
+    left_outcome = _trial_subset(
         root,
         rel,
         orig_text,
@@ -989,7 +1166,8 @@ def _partition_safe(
         baseline,
         timeout,
         check_clang_tidy=check_clang_tidy,
-    ):
+    )
+    if left_outcome.passed:
         kept_after_left = [*kept, *left]
         # At this point kept + left + right is known bad (either from the caller or the
         # initial trial above), so avoid re-running the identical combined trial.
@@ -1006,17 +1184,27 @@ def _partition_safe(
         )
         return kept_final, bad_right
 
-    kept_after_left, bad_left = _partition_safe(
-        root,
-        rel,
-        orig_text,
-        kept,
-        left,
-        baseline,
-        timeout,
-        known_combined_bad=True,
-        check_clang_tidy=check_clang_tidy,
+    pruned_left = (
+        _try_prune_after_clang_tidy_failure(
+            root, rel, orig_text, kept, left, left_outcome, baseline, timeout
+        )
+        if check_clang_tidy
+        else None
     )
+    if pruned_left is not None:
+        kept_after_left, bad_left = pruned_left
+    else:
+        kept_after_left, bad_left = _partition_safe(
+            root,
+            rel,
+            orig_text,
+            kept,
+            left,
+            baseline,
+            timeout,
+            known_combined_bad=True,
+            check_clang_tidy=check_clang_tidy,
+        )
     kept_final, bad_right = _partition_safe(
         root,
         rel,
@@ -1056,9 +1244,11 @@ def verify_and_apply_file(
         path.write_bytes(orig_bytes)
         return [], list(candidates), False, reason
 
-    if check_clang_tidy and not _run_clang_tidy(root, rel, timeout):
-        path.write_bytes(orig_bytes)
-        return [], list(candidates), False, "baseline fails clang-tidy"
+    if check_clang_tidy:
+        tidy_ok, _ = _run_clang_tidy(root, rel, timeout)
+        if not tidy_ok:
+            path.write_bytes(orig_bytes)
+            return [], list(candidates), False, "baseline fails clang-tidy"
 
     try:
         kept, reverted = _partition_safe(

@@ -563,12 +563,15 @@ def test_verify_with_clang_tidy_isolates_tidy_and_byte_regressions(
             }
         return baseline
 
-    def fake_tidy(root: Path, rel: str, _timeout: float) -> bool:
+    def fake_tidy(root: Path, rel: str, _timeout: float) -> tuple[bool, set[int]]:
         nonlocal tidy_calls_after_byte_fail
         text = (root / rel).read_text(encoding="utf-8")
         if "((void (*)(void)) bad_bytes)()" not in text:
             tidy_calls_after_byte_fail += 1
-        return "((void (*)(void)) bad_tidy)()" in text and "((void (*)(void)) bad_tidy2)()" in text
+        ok_tidy = (
+            "((void (*)(void)) bad_tidy)()" in text and "((void (*)(void)) bad_tidy2)()" in text
+        )
+        return ok_tidy, set()
 
     monkeypatch.setattr(tool, "_run_rebrew_test", fake_rebrew)
     monkeypatch.setattr(tool, "_run_clang_tidy", fake_tidy)
@@ -606,7 +609,7 @@ def test_verify_with_clang_tidy_aborts_when_baseline_fails_tidy(
             "T:0x1:_f": tool.RowMetrics(status="EXACT", graded_similarity=100.0, instr_diff=0)
         },
     )
-    monkeypatch.setattr(tool, "_run_clang_tidy", lambda *_a: False)
+    monkeypatch.setattr(tool, "_run_clang_tidy", lambda *_a: (False, {2}))
 
     kept, reverted, ok, err = tool.verify_and_apply_file(
         tmp_path, "f.c", orig_bytes, orig_text, cands, 10.0, check_clang_tidy=True
@@ -618,13 +621,187 @@ def test_verify_with_clang_tidy_aborts_when_baseline_fails_tidy(
     assert c_file.read_bytes() == orig_bytes
 
 
+def test_parse_clang_tidy_diagnostic_lines_filters_file_and_notes(tmp_path: Path) -> None:
+    src_dir = tmp_path / "src"
+    src_dir.mkdir()
+    target = src_dir / "mod.c"
+    target.write_text("int f(void) { return 0; }\n", encoding="utf-8")
+    other = src_dir / "other.h"
+    other.write_text("int g(int);\n", encoding="utf-8")
+
+    output = "\n".join(
+        [
+            (
+                f"{target}:42:15: error: incompatible pointer types "
+                "[clang-diagnostic-incompatible-pointer-types]"
+            ),
+            f"{target}:10:5: note: passing argument to parameter here",
+            "src/mod.c:58: warning: implicit conversion [clang-diagnostic-int-conversion]",
+            f"{target}:77:3: fatal error: too many errors",
+            f"{other}:99:1: error: unrelated header error",
+            "warning: non-location summary",
+        ]
+    )
+    assert tool.parse_clang_tidy_diagnostic_lines(output, tmp_path, "src/mod.c") == {42, 58, 77}
+
+
+def test_apply_candidates_with_line_ranges_tracks_shifts_and_multiline_calls() -> None:
+    src = (
+        "void f(void) {\n"
+        "    ((void (*)(int))\n"
+        "         first_fn)(1);\n"
+        "    ((void (*)(int, int))\n"
+        "         second_fn)(\n"
+        "             10,\n"
+        "             20);\n"
+        "    ((void (*)(int)) outer_fn)(((int (*)(void)) inner_fn)());\n"
+        "}\n"
+    )
+    cands = tool.find_candidates(src, "m.c")
+    assert [c.callee for c in cands] == ["first_fn", "second_fn", "outer_fn", "inner_fn"]
+
+    rewritten, ranges = tool.apply_candidates_with_line_ranges(src, cands)
+    # Line 1: void f(void) {
+    # Line 2:     first_fn(1);
+    # Line 3:     second_fn(
+    # Line 4:              10,
+    # Line 5:              20);
+    # Line 6:     outer_fn(inner_fn());
+    # Line 7: }
+    assert rewritten.splitlines()[1] == "    first_fn(1);"
+    assert rewritten.splitlines()[2] == "    second_fn("
+    assert rewritten.splitlines()[4] == "             20);"
+    assert rewritten.splitlines()[5] == "    outer_fn(inner_fn());"
+
+    by_name = {c.callee: ranges[c] for c in cands}
+    assert by_name == {
+        "first_fn": (2, 2),
+        "second_fn": (3, 5),
+        "outer_fn": (6, 6),
+        "inner_fn": (6, 6),
+    }
+
+
+def test_clang_tidy_line_pruning_resolves_large_batch_in_o1_trials(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 16 sites including multiline casts that shift lines and a multiline call whose
+    # diagnostic lands on an argument line inside the call.
+    body_lines = ["void f(void) {"]
+    for i in range(16):
+        if i == 2:
+            body_lines.append("    ((void (*)(int))\n         ok_ml_2)(2);")
+        elif i == 5:
+            body_lines.append(
+                "    ((void (*)(int, char*))\n"
+                "         bad_tidy_5)(\n"
+                "             5,\n"
+                "             bad_arg_5);"
+            )
+        elif i == 11:
+            body_lines.append("    ((void (*)(int)) bad_tidy_11)(11);")
+        elif i == 14:
+            body_lines.append("    ((void (*)(int)) bad_tidy_14)(14);")
+        else:
+            body_lines.append(f"    ((void (*)(int)) ok_{i})({i});")
+    body_lines.append("}\n")
+    orig_text = "\n".join(body_lines)
+    orig_bytes = orig_text.encode("utf-8")
+    c_file = tmp_path / "big.c"
+    c_file.write_bytes(orig_bytes)
+
+    baseline = {
+        "T:0x1:_f": tool.RowMetrics(
+            status="RELOC", graded_similarity=100.0, instr_diff=0, similarity=100.0
+        )
+    }
+    tidy_calls = 0
+
+    def fake_tidy(root: Path, rel: str, _timeout: float) -> tuple[bool, set[int]]:
+        nonlocal tidy_calls
+        tidy_calls += 1
+        lines = (root / rel).read_text(encoding="utf-8").splitlines()
+        bad_lines: set[int] = set()
+        for lineno, ln in enumerate(lines, 1):
+            # Diagnostic on the argument line of multiline call bad_tidy_5 when cast is gone.
+            if "bad_arg_5" in ln and "((void (*)(int, char*))" not in "\n".join(
+                lines[max(0, lineno - 4) : lineno]
+            ):
+                bad_lines.add(lineno)
+            if "    bad_tidy_11(11);" in ln or "    bad_tidy_14(14);" in ln:
+                bad_lines.add(lineno)
+        return (not bad_lines), bad_lines
+
+    monkeypatch.setattr(tool, "_run_rebrew_test", lambda *_a: baseline)
+    monkeypatch.setattr(tool, "_run_clang_tidy", fake_tidy)
+
+    cands = tool.find_candidates(orig_text, "big.c")
+    assert len(cands) == 16
+
+    kept, reverted, ok, err = tool.verify_and_apply_file(
+        tmp_path, "big.c", orig_bytes, orig_text, cands, 10.0, check_clang_tidy=True
+    )
+    assert ok is True
+    assert err is None
+    assert [c.callee for c in reverted] == ["bad_tidy_5", "bad_tidy_11", "bad_tidy_14"]
+    assert len(kept) == 13
+    # O(1): 1 baseline + 1 initial all-16 trial + 1 pruned retry = 3 total clang-tidy runs!
+    assert tidy_calls == 3
+
+
+def test_clang_tidy_pruning_falls_back_to_binary_search_when_retry_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    names = ["ok0", "bad_reported", "ok2", "bad_hidden"]
+    orig_text = "\n".join(
+        ["void f(void) {", *(f"    ((void (*)(void)) {name})();" for name in names), "}\n"]
+    )
+    orig_bytes = orig_text.encode("utf-8")
+    c_file = tmp_path / "fallback.c"
+    c_file.write_bytes(orig_bytes)
+
+    baseline = {
+        "T:0x1:_f": tool.RowMetrics(
+            status="EXACT", graded_similarity=100.0, instr_diff=0, similarity=100.0
+        )
+    }
+
+    def fake_tidy(root: Path, rel: str, _timeout: float) -> tuple[bool, set[int]]:
+        lines = (root / rel).read_text(encoding="utf-8").splitlines()
+        bad_lines: set[int] = set()
+        saw_hidden = False
+        for lineno, ln in enumerate(lines, 1):
+            if "    bad_reported();" in ln:
+                bad_lines.add(lineno)
+            if "    bad_hidden();" in ln:
+                # Simulate a diagnostic reported on an unrelated line (line 1) so pruning misses it.
+                saw_hidden = True
+        if bad_lines:
+            return False, bad_lines
+        if saw_hidden:
+            return False, {1}
+        return True, set()
+
+    monkeypatch.setattr(tool, "_run_rebrew_test", lambda *_a: baseline)
+    monkeypatch.setattr(tool, "_run_clang_tidy", fake_tidy)
+
+    cands = tool.find_candidates(orig_text, "fallback.c")
+    kept, reverted, ok, err = tool.verify_and_apply_file(
+        tmp_path, "fallback.c", orig_bytes, orig_text, cands, 10.0, check_clang_tidy=True
+    )
+    assert ok is True
+    assert err is None
+    assert [c.callee for c in kept] == ["ok0", "ok2"]
+    assert [c.callee for c in reverted] == ["bad_reported", "bad_hidden"]
+
+
 def test_run_clang_tidy_uses_temp_index_for_git_tracked_and_direct_for_untracked(
     tmp_path: Path,
 ) -> None:
     scripts_dir = tmp_path / "scripts"
     scripts_dir.mkdir()
     hook = scripts_dir / "clang-tidy-hook.sh"
-    # Stub hook records args and checks git diff --cached when --staged is passed.
+    # Stub hook records args, emits clang-style diagnostics on BAD_CALL, and checks staged diff.
     hook.write_text(
         "#!/bin/sh\n"
         "set -eu\n"
@@ -632,22 +809,25 @@ def test_run_clang_tidy_uses_temp_index_for_git_tracked_and_direct_for_untracked
         'if [ "${1:-}" = "--staged" ]; then\n'
         "    shift\n"
         '    git diff --cached -- "$1" > staged_diff.txt\n'
-        '    if grep -q "BAD_CALL" "$1"; then exit 1; fi\n'
-        "    exit 0\n"
         "fi\n"
-        'if grep -q "BAD_CALL" "$1"; then exit 1; fi\n'
+        'if grep -n "BAD_CALL" "$1" >/dev/null; then\n'
+        '    ln=$(grep -n "BAD_CALL" "$1" | head -n 1 | cut -d: -f1)\n'
+        '    printf "%s:%s:5: error: bad pointer [clang-diagnostic-incompatible-pointer-types]\\n"'
+        ' "$1" "$ln"\n'
+        "    exit 1\n"
+        "fi\n"
         "exit 0\n",
         encoding="utf-8",
     )
 
     # 1. Non-git directory invokes hook directly without --staged.
     plain = tmp_path / "plain.c"
-    plain.write_text("void f(void) { OK_CALL(); }\n", encoding="utf-8")
-    assert tool._run_clang_tidy(tmp_path, "plain.c", 10.0) is True  # noqa: SLF001
+    plain.write_text("void f(void) {\n    OK_CALL();\n}\n", encoding="utf-8")
+    assert tool._run_clang_tidy(tmp_path, "plain.c", 10.0) == (True, set())  # noqa: SLF001
     assert (tmp_path / "hook_args.txt").read_text(encoding="utf-8").strip() == "plain.c"
 
-    plain.write_text("void f(void) { BAD_CALL(); }\n", encoding="utf-8")
-    assert tool._run_clang_tidy(tmp_path, "plain.c", 10.0) is False  # noqa: SLF001
+    plain.write_text("void f(void) {\n    BAD_CALL();\n}\n", encoding="utf-8")
+    assert tool._run_clang_tidy(tmp_path, "plain.c", 10.0) == (False, {2})  # noqa: SLF001
 
     # 2. Git-tracked file uses --staged with a temporary GIT_INDEX_FILE, leaving real index clean.
     git_bin = shutil.which("git")
@@ -661,7 +841,7 @@ def test_run_clang_tidy_uses_temp_index_for_git_tracked_and_direct_for_untracked
     }
     subprocess.run([git_bin, "init"], cwd=tmp_path, env=git_env, check=True)  # noqa: S603
     tracked = tmp_path / "tracked.c"
-    tracked.write_text("void f(void) { ((void (*)(void)) OK_CALL)(); }\n", encoding="utf-8")
+    tracked.write_text("void f(void) {\n    ((void (*)(void)) OK_CALL)();\n}\n", encoding="utf-8")
     subprocess.run(  # noqa: S603
         [git_bin, "add", "tracked.c"], cwd=tmp_path, env=git_env, check=True
     )
@@ -670,12 +850,10 @@ def test_run_clang_tidy_uses_temp_index_for_git_tracked_and_direct_for_untracked
     )
 
     # Modify working tree without staging in the real index.
-    tracked.write_text("void f(void) { OK_CALL(); }\n", encoding="utf-8")
-    assert tool._run_clang_tidy(tmp_path, "tracked.c", 10.0) is True  # noqa: SLF001
+    tracked.write_text("void f(void) {\n    OK_CALL();\n}\n", encoding="utf-8")
+    assert tool._run_clang_tidy(tmp_path, "tracked.c", 10.0) == (True, set())  # noqa: SLF001
     assert (tmp_path / "hook_args.txt").read_text(encoding="utf-8").strip() == "--staged tracked.c"
-    assert "+void f(void) { OK_CALL(); }" in (tmp_path / "staged_diff.txt").read_text(
-        encoding="utf-8"
-    )
+    assert "+    OK_CALL();" in (tmp_path / "staged_diff.txt").read_text(encoding="utf-8")
     # Real git index must still have no staged changes.
     cached = subprocess.run(  # noqa: S603
         [git_bin, "diff", "--cached", "--name-only"],
@@ -687,6 +865,6 @@ def test_run_clang_tidy_uses_temp_index_for_git_tracked_and_direct_for_untracked
     )
     assert cached.stdout.strip() == ""
 
-    # Failing edit returns False via --staged.
-    tracked.write_text("void f(void) { BAD_CALL(); }\n", encoding="utf-8")
-    assert tool._run_clang_tidy(tmp_path, "tracked.c", 10.0) is False  # noqa: SLF001
+    # Failing edit returns False and parsed diagnostic line via --staged.
+    tracked.write_text("void f(void) {\n    BAD_CALL();\n}\n", encoding="utf-8")
+    assert tool._run_clang_tidy(tmp_path, "tracked.c", 10.0) == (False, {2})  # noqa: SLF001
