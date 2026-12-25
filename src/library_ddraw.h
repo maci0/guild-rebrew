@@ -4,3 +4,5 @@
 
 // GOLD 0x005de5d6 n/a DirectDrawCreate
 // GOLD 0x005de5dc n/a DirectDrawEnumerateExA
+// GOLDDE 0x005de486 n/a DirectDrawCreate
+// GOLDDE 0x005de48c n/a DirectDrawEnumerateExA
