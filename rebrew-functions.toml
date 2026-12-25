@@ -1377633,13 +1377633,7 @@ purpose = "Canonical opaque stream contracts for loadsave callers across server 
 [source.files."src/client_video_list.h".GOLDTL]
 purpose = "Inferred canonical declaration home for the existing opaque video-list head. No original source path, complete node definition or native storage owner claimed."
 
-[source.files."src/Develop/Units/d2.v1/d2_DestroyCardGameForm.c".GOLDTL]
-purpose = "client helper body; kept out of the server build, which references none of its own"
-
 [source.files."src/Develop/Units/d2.v1/d2_CloseWindow.c".GOLDTL]
-purpose = "shared body: the TL client links this definition while only the GOLD row carries its VA"
-
-[source.files."src/Develop/Units/m_alloc/hp_UpdateProdSetting.c".GOLDTL]
 purpose = "shared body: the TL client links this definition while only the GOLD row carries its VA"
 
 [source.files."src/Develop/DieGildeAddOn/game/client_town.h".GOLD]
@@ -1377683,6 +1377677,12 @@ purpose = "Historical span declarations, excluded from current builds; extern on
 
 [source.files."src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c".GOLDTL]
 purpose = "retired mis-bound claim: native at 0x513d40 is a name/registration function (group-152 evidence)"
+
+[source.files."src/Develop/DieGildeAddOn/windows/cardgame.c".GOLDTL]
+purpose = "client helper body; kept out of the server build, which references none of its own"
+
+[source.files."src/Develop/DieGildeAddOn/windows/hp.c".GOLDTL]
+purpose = "shared body: the TL client links this definition while only the GOLD row carries its VA"
 ["GOLDDETL.0x004a7c70"]
 file = "src/Develop/DieGildeAddOn/ai/gm_zufall_ereignisse.c"
 name = "gm_HandleMsgReturnUnsupported"

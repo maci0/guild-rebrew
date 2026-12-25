@@ -165632,7 +165632,8 @@ type = "void*"
 name = "dd_WindowClipper"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T10:13:31+00:00"
+updated_at = "2026-12-25T10:40:14+00:00"
+section = ".data"
 
 ["GOLD.0x00633450"]
 type = "unsigned char"
@@ -166064,7 +166065,8 @@ type = "void*"
 name = "dd_WindowClipper"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T10:13:37+00:00"
+updated_at = "2026-12-25T10:40:17+00:00"
+section = ".data"
 
 ["GOLDDE.0x00633450"]
 type = "unsigned char"
@@ -167507,6 +167509,9 @@ size = 4
 name = "io_RepeatKeyScancode"
 type = "int"
 size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-25T10:40:14+00:00"
 
 ["GOLD.0x00631204"]
 name = "dd_DD"
@@ -173706,6 +173711,9 @@ size = 4
 name = "io_RepeatKeyScancode"
 type = "int"
 size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-25T10:40:19+00:00"
 
 ["GOLDTL.0x006b5d0c"]
 name = "d3snd_ProbeSinTable"
@@ -178960,6 +178968,9 @@ size = 4
 name = "io_RepeatKeyScancode"
 type = "int"
 size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-25T10:40:17+00:00"
 
 ["GOLDDE.0x00631204"]
 name = "dd_DD"
@@ -185114,6 +185125,9 @@ size = 4
 name = "io_RepeatKeyScancode"
 type = "int"
 size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-25T10:40:21+00:00"
 
 ["GOLDDETL.0x0065efe4"]
 name = "d3_FoundSceneObject"
