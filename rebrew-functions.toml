@@ -157456,12 +157456,13 @@ measured_at = "2026-12-24T22:14:49+00:00"
 size = 69
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:37:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
+updated_at = "2026-12-25T23:30:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_gm_IsSlotLivingPerson"
 kind = "FUNCTION"
 name = "gm_IsSlotLivingPerson"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
 ["GOLD.0x004ae030".verification]
 source_hash = "99f895d2a5458513cadb90139c3b2848ea8e42eed9b6de3b3d752722f637e5b4"
@@ -157579,12 +157580,13 @@ measured_at = "2026-12-24T22:14:49+00:00"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:37:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
+updated_at = "2026-12-25T23:30:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_gm_IsSlotActiveBuilding"
 kind = "FUNCTION"
 name = "gm_IsSlotActiveBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
 ["GOLD.0x004ae120".verification]
 source_hash = "99f895d2a5458513cadb90139c3b2848ea8e42eed9b6de3b3d752722f637e5b4"
@@ -157809,13 +157811,14 @@ measured_at = "2026-12-24T22:14:50+00:00"
 ["GOLD.0x004aef10"]
 size = 384
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:03:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:03+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_SelectRichestPerson"
 symbol = "_hst_SelectRichestPerson"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c"
 
 ["GOLD.0x004aef10".verification]
 source_hash = "66fcc5a11b56ddc440a2d9f3fca050a0fdd3b2a6ddf181ad01742e3ad683d073"
@@ -157909,12 +157912,13 @@ size = 278
 status = "RELOC"
 blocker = "hand-written alignment-prefixed zero-fill prelude: code shape no msvc6 C output produces (docs/msvc6-c-shapes.md 11, docs/codegen-walls.md 6b); reproduced with __asm as at the seven existing sites"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c"
+updated_at = "2026-12-25T23:31:11+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleBestesWirtshaus"
 kind = "FUNCTION"
 name = "hst_HandleBestesWirtshaus"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c"
 
 ["GOLD.0x004af090".verification]
 source_hash = "87f539bae82338f00266a65bb3056b65dbd82dd97cd513d0c1ad9e90954f879b"
@@ -157988,12 +157992,13 @@ size = 289
 status = "RELOC"
 blocker = "hand-written alignment-prefixed zero-fill prelude: code shape no msvc6 C output produces (docs/msvc6-c-shapes.md 11, docs/codegen-walls.md 6b); reproduced with __asm as at the eight existing sites"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c"
+updated_at = "2026-12-25T23:31:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleStadtkasse"
 kind = "FUNCTION"
 name = "hst_HandleStadtkasse"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c"
 
 ["GOLD.0x004af2c0".verification]
 source_hash = "3a3c15eb877b4d6ea7bc348fdbceb6249a89020d5856409bad4020d48910256b"
@@ -158065,13 +158070,14 @@ updated_by = "test"
 ["GOLD.0x004af6c0"]
 size = 519
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T03:59:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleRndReich"
 symbol = "_hst_HandleRndReich"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c"
 
 ["GOLD.0x004af6c0".verification]
 source_hash = "b9e919c1e979a8c0137911921dca9e3722bce5ead9ba3f3869783efe0a355379"
@@ -158209,12 +158215,13 @@ size = 333
 status = "RELOC"
 blocker = "hand-written alignment-prefixed zero-fill prelude: code shape no msvc6 C output produces (docs/msvc6-c-shapes.md 11, docs/codegen-walls.md 6b); reproduced with __asm as at the nine existing sites"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c"
+updated_at = "2026-12-25T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleRndNpcEinwohner"
 kind = "FUNCTION"
 name = "hst_HandleRndNpcEinwohner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c"
 
 ["GOLD.0x004af8d0".verification]
 source_hash = "a71d6c3353e104a3500484985efa553e3227a88e0e5c8f0a2b8d487e3f746dce"
@@ -158241,13 +158248,14 @@ measured_at = "2026-12-24T20:27:33+00:00"
 ["GOLD.0x004afa20"]
 size = 517
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T21:49:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:38+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleRndHandelsherr"
 symbol = "_hst_HandleRndHandelsherr"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
 
 ["GOLD.0x004afa20".verification]
 source_hash = "49106eb2433ff92b55843c1987f01569bfc44ce4b439c84de19d9f6736cb7a02"
@@ -158374,12 +158382,13 @@ measured_at = "2026-12-24T22:14:50+00:00"
 size = 167
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleFest.c"
+updated_at = "2026-12-25T23:31:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleFest"
 kind = "FUNCTION"
 name = "hst_HandleFest"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleFest.c"
 
 ["GOLD.0x004afdd0".verification]
 source_hash = "4d74d55d339066283aaa00260304bf21297679bbccf2f80af6cef39cde3351fc"
@@ -158407,12 +158416,13 @@ measured_at = "2026-12-24T20:27:33+00:00"
 size = 161
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c"
+updated_at = "2026-12-25T23:31:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleBelagerungStart"
 kind = "FUNCTION"
 name = "hst_HandleBelagerungStart"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c"
 
 ["GOLD.0x004afe80".verification]
 source_hash = "92c957427e3a3c450ac95e6720517f4277e7a7b7aa7f9d22da3fc55004fe42d4"
@@ -158440,12 +158450,13 @@ measured_at = "2026-12-24T22:14:50+00:00"
 size = 140
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c"
+updated_at = "2026-12-25T23:31:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleAufstand"
 kind = "FUNCTION"
 name = "hst_HandleAufstand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c"
 
 ["GOLD.0x004aff30".verification]
 source_hash = "642f8c372e52353ac481051c5e44269c8552e54fec3cf385beceb5c9a2c13424"
@@ -158473,12 +158484,13 @@ measured_at = "2026-12-24T20:27:33+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c"
+updated_at = "2026-12-25T23:32:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_CmdBrand"
 kind = "FUNCTION"
 name = "hst_CmdBrand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c"
 
 ["GOLD.0x004affc0".verification]
 source_hash = "c463f448b42f4c85f3942f2ac64848aed5f2718e661c21a11f1aecca25edacc9"
@@ -158506,12 +158518,13 @@ measured_at = "2026-12-24T20:27:33+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c"
+updated_at = "2026-12-25T23:32:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleWirbelsturm"
 kind = "FUNCTION"
 name = "hst_HandleWirbelsturm"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c"
 
 ["GOLD.0x004b0050".verification]
 source_hash = "a921054f4c40991205371a13be9dfca0acad8e6ff64be9ad791106d7938627bd"
@@ -158538,13 +158551,14 @@ measured_at = "2026-12-24T20:27:33+00:00"
 ["GOLD.0x004b00e0"]
 size = 438
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:03:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_CmdStadtkasse"
 symbol = "_hst_CmdStadtkasse"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c"
 
 ["GOLD.0x004b00e0".verification]
 source_hash = "6168adf64966c21297b3d2cb548f68e1bff42fe7bb28aaadc3ddf159e0d4cda6"
@@ -158638,12 +158652,13 @@ kind = "FUNCTION"
 size = 185
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c"
+updated_at = "2026-12-25T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleVermoegenSteuer"
 kind = "FUNCTION"
 name = "hst_HandleVermoegenSteuer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c"
 
 ["GOLD.0x004b02a0".verification]
 source_hash = "c59a84a05a2f357469c91ce6a8db90ad1c2624b4b1d730a8c2ba9b2033dc7629"
@@ -158670,13 +158685,14 @@ measured_at = "2026-12-24T20:27:33+00:00"
 ["GOLD.0x004b0360"]
 size = 315
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T21:10:35+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleVermoegen"
 symbol = "_hst_HandleVermoegen"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c"
 
 ["GOLD.0x004b0360".verification]
 source_hash = "512e78065e5a98bcef6286a96dbe9e27bb8c9f98e6c6f0dbff89455367aca20d"
@@ -158781,12 +158797,13 @@ kind = "FUNCTION"
 size = 308
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c"
+updated_at = "2026-12-25T23:32:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleAnsehenBeiAmtstraegern"
 kind = "FUNCTION"
 name = "hst_HandleAnsehenBeiAmtstraegern"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c"
 
 ["GOLD.0x004b04a0".verification]
 source_hash = "94d0a24ef7aaa41dfb3dff8d482db9d9f661214826ea9f9c1dbe358a7e951c1e"
@@ -158826,12 +158843,13 @@ updated_by = "test"
 size = 82
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c"
+updated_at = "2026-12-25T23:32:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleKillPlayer"
 kind = "FUNCTION"
 name = "hst_HandleKillPlayer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c"
 
 ["GOLD.0x004b05e0".verification]
 source_hash = "914ee0b876fb108b33e39ec1d678f5d8397e5ae01fa25175a2601f1e9632419c"
@@ -158957,13 +158975,14 @@ kind = "FUNCTION"
 ["GOLD.0x004b08e0"]
 size = 111
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T21:10:09+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleStrafeKerker"
 symbol = "_hst_HandleStrafeKerker"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c"
 
 ["GOLD.0x004b08e0".verification]
 source_hash = "9bdbdfcc7636a0d50c1201d7be27be87b84c80d70df7970a40021cc43b2fa85b"
@@ -433827,13 +433846,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004ae030"]
 size = 69
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:30:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "gm_IsSlotLivingPerson"
 kind = "FUNCTION"
 symbol = "_gm_IsSlotLivingPerson"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
 ["GOLDDE.0x004ae030".verification]
 source_hash = "99f895d2a5458513cadb90139c3b2848ea8e42eed9b6de3b3d752722f637e5b4"
@@ -433926,13 +433946,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004ae120"]
 size = 61
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:30:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "gm_IsSlotActiveBuilding"
 kind = "FUNCTION"
 symbol = "_gm_IsSlotActiveBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
 ["GOLDDE.0x004ae120".verification]
 source_hash = "99f895d2a5458513cadb90139c3b2848ea8e42eed9b6de3b3d752722f637e5b4"
@@ -434157,13 +434178,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004aef10"]
 size = 384
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:03+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_SelectRichestPerson"
 kind = "FUNCTION"
 symbol = "_hst_SelectRichestPerson"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c"
 
 ["GOLDDE.0x004aef10".verification]
 source_hash = "66fcc5a11b56ddc440a2d9f3fca050a0fdd3b2a6ddf181ad01742e3ad683d073"
@@ -434191,13 +434213,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 size = 278
 status = "RELOC"
 blocker = "Inline __asm block-fill prelude at 0x4af152 (fixed-EBX LEA/AND/SUB, then REP passes; docs/handwritten-asm.md): MSVC 6 memset/memcpy never emit it."
-updated_by = "blocker"
-updated_at = "2026-12-21T08:49:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:11+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleBestesWirtshaus"
 kind = "FUNCTION"
 symbol = "_hst_HandleBestesWirtshaus"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c"
 
 ["GOLDDE.0x004af090".verification]
 source_hash = "87f539bae82338f00266a65bb3056b65dbd82dd97cd513d0c1ad9e90954f879b"
@@ -434258,13 +434281,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 size = 289
 status = "RELOC"
 blocker = "Inline __asm block-fill prelude at 0x4af359 (fixed-EBX LEA/AND/SUB, then REP passes; docs/handwritten-asm.md): MSVC 6 memset/memcpy never emit it."
-updated_by = "blocker"
-updated_at = "2026-12-21T08:49:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleStadtkasse"
 kind = "FUNCTION"
 symbol = "_hst_HandleStadtkasse"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c"
 
 ["GOLDDE.0x004af2c0".verification]
 source_hash = "3a3c15eb877b4d6ea7bc348fdbceb6249a89020d5856409bad4020d48910256b"
@@ -434324,13 +434348,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004af6c0"]
 size = 519
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleRndReich"
 kind = "FUNCTION"
 symbol = "_hst_HandleRndReich"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c"
 
 ["GOLDDE.0x004af6c0".verification]
 source_hash = "b9e919c1e979a8c0137911921dca9e3722bce5ead9ba3f3869783efe0a355379"
@@ -434358,13 +434383,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 size = 333
 status = "RELOC"
 blocker = "Inline __asm block-fill prelude at 0x4af8f9 (fixed-EBX LEA/AND/SUB, then REP passes; docs/handwritten-asm.md): MSVC 6 memset/memcpy never emit it."
-updated_by = "blocker"
-updated_at = "2026-12-21T08:49:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleRndNpcEinwohner"
 kind = "FUNCTION"
 symbol = "_hst_HandleRndNpcEinwohner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c"
 
 ["GOLDDE.0x004af8d0".verification]
 source_hash = "a71d6c3353e104a3500484985efa553e3227a88e0e5c8f0a2b8d487e3f746dce"
@@ -434391,13 +434417,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004afa20"]
 size = 517
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:38+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleRndHandelsherr"
 kind = "FUNCTION"
 symbol = "_hst_HandleRndHandelsherr"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
 
 ["GOLDDE.0x004afa20".verification]
 source_hash = "49106eb2433ff92b55843c1987f01569bfc44ce4b439c84de19d9f6736cb7a02"
@@ -434457,13 +434484,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004afdd0"]
 size = 167
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleFest.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleFest"
 kind = "FUNCTION"
 symbol = "_hst_HandleFest"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleFest.c"
 
 ["GOLDDE.0x004afdd0".verification]
 source_hash = "4d74d55d339066283aaa00260304bf21297679bbccf2f80af6cef39cde3351fc"
@@ -434490,13 +434518,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004afe80"]
 size = 161
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleBelagerungStart"
 kind = "FUNCTION"
 symbol = "_hst_HandleBelagerungStart"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c"
 
 ["GOLDDE.0x004afe80".verification]
 source_hash = "92c957427e3a3c450ac95e6720517f4277e7a7b7aa7f9d22da3fc55004fe42d4"
@@ -434523,13 +434552,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004aff30"]
 size = 140
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleAufstand"
 kind = "FUNCTION"
 symbol = "_hst_HandleAufstand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c"
 
 ["GOLDDE.0x004aff30".verification]
 source_hash = "642f8c372e52353ac481051c5e44269c8552e54fec3cf385beceb5c9a2c13424"
@@ -434556,13 +434586,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004affc0"]
 size = 138
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_CmdBrand"
 kind = "FUNCTION"
 symbol = "_hst_CmdBrand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c"
 
 ["GOLDDE.0x004affc0".verification]
 source_hash = "c463f448b42f4c85f3942f2ac64848aed5f2718e661c21a11f1aecca25edacc9"
@@ -434589,13 +434620,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004b0050"]
 size = 138
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleWirbelsturm"
 kind = "FUNCTION"
 symbol = "_hst_HandleWirbelsturm"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c"
 
 ["GOLDDE.0x004b0050".verification]
 source_hash = "a921054f4c40991205371a13be9dfca0acad8e6ff64be9ad791106d7938627bd"
@@ -434622,13 +434654,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004b00e0"]
 size = 438
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_CmdStadtkasse"
 kind = "FUNCTION"
 symbol = "_hst_CmdStadtkasse"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c"
 
 ["GOLDDE.0x004b00e0".verification]
 source_hash = "6168adf64966c21297b3d2cb548f68e1bff42fe7bb28aaadc3ddf159e0d4cda6"
@@ -434655,13 +434688,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004b02a0"]
 size = 185
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleVermoegenSteuer"
 kind = "FUNCTION"
 symbol = "_hst_HandleVermoegenSteuer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c"
 
 ["GOLDDE.0x004b02a0".verification]
 source_hash = "c59a84a05a2f357469c91ce6a8db90ad1c2624b4b1d730a8c2ba9b2033dc7629"
@@ -434688,13 +434722,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004b0360"]
 size = 315
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleVermoegen"
 kind = "FUNCTION"
 symbol = "_hst_HandleVermoegen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c"
 
 ["GOLDDE.0x004b0360".verification]
 source_hash = "512e78065e5a98bcef6286a96dbe9e27bb8c9f98e6c6f0dbff89455367aca20d"
@@ -434721,13 +434756,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004b04a0"]
 size = 308
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleAnsehenBeiAmtstraegern"
 kind = "FUNCTION"
 symbol = "_hst_HandleAnsehenBeiAmtstraegern"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c"
 
 ["GOLDDE.0x004b04a0".verification]
 source_hash = "94d0a24ef7aaa41dfb3dff8d482db9d9f661214826ea9f9c1dbe358a7e951c1e"
@@ -434754,13 +434790,14 @@ measured_at = "2026-12-24T20:29:33+00:00"
 ["GOLDDE.0x004b05e0"]
 size = 82
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleKillPlayer"
 kind = "FUNCTION"
 symbol = "_hst_HandleKillPlayer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c"
 
 ["GOLDDE.0x004b05e0".verification]
 source_hash = "914ee0b876fb108b33e39ec1d678f5d8397e5ae01fa25175a2601f1e9632419c"
@@ -434820,13 +434857,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004b08e0"]
 size = 111
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleStrafeKerker"
 kind = "FUNCTION"
 symbol = "_hst_HandleStrafeKerker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c"
 
 ["GOLDDE.0x004b08e0".verification]
 source_hash = "9bdbdfcc7636a0d50c1201d7be27be87b84c80d70df7970a40021cc43b2fa85b"
@@ -597888,12 +597926,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 69
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:37:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
+updated_at = "2026-12-25T23:30:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "gm_IsSlotLivingPerson"
 kind = "FUNCTION"
 symbol = "_gm_IsSlotLivingPerson"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
 ["GOLDDETL.0x0049c490".verification]
 source_hash = "99f895d2a5458513cadb90139c3b2848ea8e42eed9b6de3b3d752722f637e5b4"
@@ -597987,12 +598026,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:37:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
+updated_at = "2026-12-25T23:30:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "gm_IsSlotActiveBuilding"
 kind = "FUNCTION"
 symbol = "_gm_IsSlotActiveBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
 ["GOLDDETL.0x0049c580".verification]
 source_hash = "99f895d2a5458513cadb90139c3b2848ea8e42eed9b6de3b3d752722f637e5b4"
@@ -598224,13 +598264,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 384
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:03+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_SelectRichestPerson"
 kind = "FUNCTION"
 symbol = "_hst_SelectRichestPerson"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c"
 
 ["GOLDDETL.0x0049d370".verification]
 source_hash = "66fcc5a11b56ddc440a2d9f3fca050a0fdd3b2a6ddf181ad01742e3ad683d073"
@@ -598258,13 +598299,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 278
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: hand-written alignment-prefixed zero-fill prelude: code shape no msvc6 C output produces (docs/msvc6-c-shapes.md 11, docs/codegen-walls.md 6b); reproduced with __asm as at the seven existing sites"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:11+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleBestesWirtshaus"
 kind = "FUNCTION"
 symbol = "_hst_HandleBestesWirtshaus"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c"
 
 ["GOLDDETL.0x0049d4f0".verification]
 source_hash = "87f539bae82338f00266a65bb3056b65dbd82dd97cd513d0c1ad9e90954f879b"
@@ -598325,13 +598367,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 289
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: hand-written alignment-prefixed zero-fill prelude: code shape no msvc6 C output produces (docs/msvc6-c-shapes.md 11, docs/codegen-walls.md 6b); reproduced with __asm as at the eight existing sites"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleStadtkasse"
 kind = "FUNCTION"
 symbol = "_hst_HandleStadtkasse"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c"
 
 ["GOLDDETL.0x0049d720".verification]
 source_hash = "3a3c15eb877b4d6ea7bc348fdbceb6249a89020d5856409bad4020d48910256b"
@@ -598393,13 +598436,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 519
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleRndReich"
 kind = "FUNCTION"
 symbol = "_hst_HandleRndReich"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c"
 
 ["GOLDDETL.0x0049db20".verification]
 source_hash = "b9e919c1e979a8c0137911921dca9e3722bce5ead9ba3f3869783efe0a355379"
@@ -598427,13 +598471,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 333
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: hand-written alignment-prefixed zero-fill prelude: code shape no msvc6 C output produces (docs/msvc6-c-shapes.md 11, docs/codegen-walls.md 6b); reproduced with __asm as at the nine existing sites"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleRndNpcEinwohner"
 kind = "FUNCTION"
 symbol = "_hst_HandleRndNpcEinwohner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c"
 
 ["GOLDDETL.0x0049dd30".verification]
 source_hash = "a71d6c3353e104a3500484985efa553e3227a88e0e5c8f0a2b8d487e3f746dce"
@@ -598461,13 +598506,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 size = 517
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:38+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleRndHandelsherr"
 kind = "FUNCTION"
 symbol = "_hst_HandleRndHandelsherr"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
 
 ["GOLDDETL.0x0049de80".verification]
 source_hash = "49106eb2433ff92b55843c1987f01569bfc44ce4b439c84de19d9f6736cb7a02"
@@ -598528,13 +598574,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0049e230"]
 size = 167
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleFest.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleFest"
 kind = "FUNCTION"
 symbol = "_hst_HandleFest"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleFest.c"
 
 ["GOLDDETL.0x0049e230".verification]
 source_hash = "4d74d55d339066283aaa00260304bf21297679bbccf2f80af6cef39cde3351fc"
@@ -598561,13 +598608,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x0049e2e0"]
 size = 161
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleBelagerungStart"
 kind = "FUNCTION"
 symbol = "_hst_HandleBelagerungStart"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c"
 
 ["GOLDDETL.0x0049e2e0".verification]
 source_hash = "92c957427e3a3c450ac95e6720517f4277e7a7b7aa7f9d22da3fc55004fe42d4"
@@ -598594,13 +598642,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0049e390"]
 size = 140
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:31:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleAufstand"
 kind = "FUNCTION"
 symbol = "_hst_HandleAufstand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c"
 
 ["GOLDDETL.0x0049e390".verification]
 source_hash = "642f8c372e52353ac481051c5e44269c8552e54fec3cf385beceb5c9a2c13424"
@@ -598627,13 +598676,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x0049e420"]
 size = 138
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_CmdBrand"
 kind = "FUNCTION"
 symbol = "_hst_CmdBrand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c"
 
 ["GOLDDETL.0x0049e420".verification]
 source_hash = "c463f448b42f4c85f3942f2ac64848aed5f2718e661c21a11f1aecca25edacc9"
@@ -598660,13 +598710,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x0049e4b0"]
 size = 138
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleWirbelsturm"
 kind = "FUNCTION"
 symbol = "_hst_HandleWirbelsturm"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c"
 
 ["GOLDDETL.0x0049e4b0".verification]
 source_hash = "a921054f4c40991205371a13be9dfca0acad8e6ff64be9ad791106d7938627bd"
@@ -598693,13 +598744,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x0049e540"]
 size = 438
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_CmdStadtkasse"
 kind = "FUNCTION"
 symbol = "_hst_CmdStadtkasse"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c"
 
 ["GOLDDETL.0x0049e540".verification]
 source_hash = "6168adf64966c21297b3d2cb548f68e1bff42fe7bb28aaadc3ddf159e0d4cda6"
@@ -598726,13 +598778,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0049e700"]
 size = 185
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleVermoegenSteuer"
 kind = "FUNCTION"
 symbol = "_hst_HandleVermoegenSteuer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c"
 
 ["GOLDDETL.0x0049e700".verification]
 source_hash = "c59a84a05a2f357469c91ce6a8db90ad1c2624b4b1d730a8c2ba9b2033dc7629"
@@ -598759,13 +598812,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x0049e7c0"]
 size = 315
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleVermoegen"
 kind = "FUNCTION"
 symbol = "_hst_HandleVermoegen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c"
 
 ["GOLDDETL.0x0049e7c0".verification]
 source_hash = "512e78065e5a98bcef6286a96dbe9e27bb8c9f98e6c6f0dbff89455367aca20d"
@@ -598792,13 +598846,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x0049e900"]
 size = 308
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleAnsehenBeiAmtstraegern"
 kind = "FUNCTION"
 symbol = "_hst_HandleAnsehenBeiAmtstraegern"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c"
 
 ["GOLDDETL.0x0049e900".verification]
 source_hash = "94d0a24ef7aaa41dfb3dff8d482db9d9f661214826ea9f9c1dbe358a7e951c1e"
@@ -598825,13 +598880,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x0049ea40"]
 size = 82
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleKillPlayer"
 kind = "FUNCTION"
 symbol = "_hst_HandleKillPlayer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c"
 
 ["GOLDDETL.0x0049ea40".verification]
 source_hash = "914ee0b876fb108b33e39ec1d678f5d8397e5ae01fa25175a2601f1e9632419c"
@@ -598891,13 +598947,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0049ed40"]
 size = 111
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "hst_HandleStrafeKerker"
 kind = "FUNCTION"
 symbol = "_hst_HandleStrafeKerker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c"
 
 ["GOLDDETL.0x0049ed40".verification]
 source_hash = "9bdbdfcc7636a0d50c1201d7be27be87b84c80d70df7970a40021cc43b2fa85b"
@@ -832463,12 +832520,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 69
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:37:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
+updated_at = "2026-12-25T23:30:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_gm_IsSlotLivingPerson"
 kind = "FUNCTION"
 name = "gm_IsSlotLivingPerson"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
 ["GOLDTL.0x004ae170".verification]
 source_hash = "99f895d2a5458513cadb90139c3b2848ea8e42eed9b6de3b3d752722f637e5b4"
@@ -832586,12 +832644,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:37:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
+updated_at = "2026-12-25T23:30:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_gm_IsSlotActiveBuilding"
 kind = "FUNCTION"
 name = "gm_IsSlotActiveBuilding"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c"
 
 ["GOLDTL.0x004ae260".verification]
 source_hash = "99f895d2a5458513cadb90139c3b2848ea8e42eed9b6de3b3d752722f637e5b4"
@@ -832824,12 +832883,13 @@ size = 384
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c"
+updated_at = "2026-12-25T23:31:03+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_SelectRichestPerson"
 kind = "FUNCTION"
 name = "hst_SelectRichestPerson"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c"
 
 ["GOLDTL.0x004af050".verification]
 source_hash = "66fcc5a11b56ddc440a2d9f3fca050a0fdd3b2a6ddf181ad01742e3ad683d073"
@@ -832858,12 +832918,13 @@ size = 278
 status = "RELOC"
 blocker = "hand-written alignment-prefixed zero-fill prelude: code shape no msvc6 C output produces (docs/msvc6-c-shapes.md 11, docs/codegen-walls.md 6b); reproduced with __asm as at the seven existing sites"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c"
+updated_at = "2026-12-25T23:31:11+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleBestesWirtshaus"
 kind = "FUNCTION"
 name = "hst_HandleBestesWirtshaus"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c"
 
 ["GOLDTL.0x004af1d0".verification]
 source_hash = "87f539bae82338f00266a65bb3056b65dbd82dd97cd513d0c1ad9e90954f879b"
@@ -832938,12 +832999,13 @@ size = 289
 status = "RELOC"
 blocker = "hand-written alignment-prefixed zero-fill prelude: code shape no msvc6 C output produces (docs/msvc6-c-shapes.md 11, docs/codegen-walls.md 6b); reproduced with __asm as at the eight existing sites"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c"
+updated_at = "2026-12-25T23:31:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleStadtkasse"
 kind = "FUNCTION"
 name = "hst_HandleStadtkasse"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c"
 
 ["GOLDTL.0x004af400".verification]
 source_hash = "3a3c15eb877b4d6ea7bc348fdbceb6249a89020d5856409bad4020d48910256b"
@@ -833006,12 +833068,13 @@ size = 519
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c"
+updated_at = "2026-12-25T23:31:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleRndReich"
 kind = "FUNCTION"
 name = "hst_HandleRndReich"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c"
 
 ["GOLDTL.0x004af800".verification]
 source_hash = "b9e919c1e979a8c0137911921dca9e3722bce5ead9ba3f3869783efe0a355379"
@@ -833040,12 +833103,13 @@ size = 333
 status = "RELOC"
 blocker = "hand-written alignment-prefixed zero-fill prelude: code shape no msvc6 C output produces (docs/msvc6-c-shapes.md 11, docs/codegen-walls.md 6b); reproduced with __asm as at the nine existing sites"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c"
+updated_at = "2026-12-25T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleRndNpcEinwohner"
 kind = "FUNCTION"
 name = "hst_HandleRndNpcEinwohner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c"
 
 ["GOLDTL.0x004afa10".verification]
 source_hash = "a71d6c3353e104a3500484985efa553e3227a88e0e5c8f0a2b8d487e3f746dce"
@@ -833074,12 +833138,13 @@ size = 517
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
+updated_at = "2026-12-25T23:31:38+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleRndHandelsherr"
 kind = "FUNCTION"
 name = "hst_HandleRndHandelsherr"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
 
 ["GOLDTL.0x004afb60".verification]
 source_hash = "49106eb2433ff92b55843c1987f01569bfc44ce4b439c84de19d9f6736cb7a02"
@@ -833141,12 +833206,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 167
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleFest.c"
+updated_at = "2026-12-25T23:31:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleFest"
 kind = "FUNCTION"
 name = "hst_HandleFest"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleFest.c"
 
 ["GOLDTL.0x004aff10".verification]
 source_hash = "4d74d55d339066283aaa00260304bf21297679bbccf2f80af6cef39cde3351fc"
@@ -833174,12 +833240,13 @@ measured_at = "2026-12-24T20:27:52+00:00"
 size = 161
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c"
+updated_at = "2026-12-25T23:31:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleBelagerungStart"
 kind = "FUNCTION"
 name = "hst_HandleBelagerungStart"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c"
 
 ["GOLDTL.0x004affc0".verification]
 source_hash = "92c957427e3a3c450ac95e6720517f4277e7a7b7aa7f9d22da3fc55004fe42d4"
@@ -833207,12 +833274,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 140
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c"
+updated_at = "2026-12-25T23:31:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleAufstand"
 kind = "FUNCTION"
 name = "hst_HandleAufstand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c"
 
 ["GOLDTL.0x004b0070".verification]
 source_hash = "642f8c372e52353ac481051c5e44269c8552e54fec3cf385beceb5c9a2c13424"
@@ -833240,12 +833308,13 @@ measured_at = "2026-12-24T20:27:52+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c"
+updated_at = "2026-12-25T23:32:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_CmdBrand"
 kind = "FUNCTION"
 name = "hst_CmdBrand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c"
 
 ["GOLDTL.0x004b0100".verification]
 source_hash = "c463f448b42f4c85f3942f2ac64848aed5f2718e661c21a11f1aecca25edacc9"
@@ -833273,12 +833342,13 @@ measured_at = "2026-12-24T20:27:52+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c"
+updated_at = "2026-12-25T23:32:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleWirbelsturm"
 kind = "FUNCTION"
 name = "hst_HandleWirbelsturm"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c"
 
 ["GOLDTL.0x004b0190".verification]
 source_hash = "a921054f4c40991205371a13be9dfca0acad8e6ff64be9ad791106d7938627bd"
@@ -833307,12 +833377,13 @@ size = 438
 status = "RELOC"
 note = "Incorrect legacy source binding retired; actual native routine remains unreversed. Native takes three arguments and parses dash-prefixed text with string comparison and atoi; it does not modify an entity statistic from the one-argument command packet. Historical comparison is retained, not a current source claim. Native Kuna receipt: .scratch/goal34/tl-4b0220-kuna.c"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c"
+updated_at = "2026-12-25T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_CmdStadtkasse"
 name = "hst_CmdStadtkasse"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c"
 
 ["GOLDTL.0x004b0220".verification]
 source_hash = "6168adf64966c21297b3d2cb548f68e1bff42fe7bb28aaadc3ddf159e0d4cda6"
@@ -833358,12 +833429,13 @@ updated_by = "test"
 size = 185
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c"
+updated_at = "2026-12-25T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleVermoegenSteuer"
 kind = "FUNCTION"
 name = "hst_HandleVermoegenSteuer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c"
 
 ["GOLDTL.0x004b03e0".verification]
 source_hash = "c59a84a05a2f357469c91ce6a8db90ad1c2624b4b1d730a8c2ba9b2033dc7629"
@@ -833391,12 +833463,13 @@ measured_at = "2026-12-24T20:27:52+00:00"
 size = 315
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c"
+updated_at = "2026-12-25T23:32:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleVermoegen"
 kind = "FUNCTION"
 name = "hst_HandleVermoegen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c"
 
 ["GOLDTL.0x004b04a0".verification]
 source_hash = "512e78065e5a98bcef6286a96dbe9e27bb8c9f98e6c6f0dbff89455367aca20d"
@@ -833436,12 +833509,13 @@ updated_by = "verify"
 size = 308
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c"
+updated_at = "2026-12-25T23:32:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleAnsehenBeiAmtstraegern"
 kind = "FUNCTION"
 name = "hst_HandleAnsehenBeiAmtstraegern"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c"
 
 ["GOLDTL.0x004b05e0".verification]
 source_hash = "94d0a24ef7aaa41dfb3dff8d482db9d9f661214826ea9f9c1dbe358a7e951c1e"
@@ -833481,12 +833555,13 @@ updated_by = "verify"
 size = 82
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c"
+updated_at = "2026-12-25T23:32:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleKillPlayer"
 kind = "FUNCTION"
 name = "hst_HandleKillPlayer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c"
 
 ["GOLDTL.0x004b0720".verification]
 source_hash = "914ee0b876fb108b33e39ec1d678f5d8397e5ae01fa25175a2601f1e9632419c"
@@ -833547,12 +833622,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c"
+updated_at = "2026-12-25T23:32:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 symbol = "_hst_HandleStrafeKerker"
 kind = "FUNCTION"
 name = "hst_HandleStrafeKerker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c"
 
 ["GOLDTL.0x004b0a20".verification]
 source_hash = "9bdbdfcc7636a0d50c1201d7be27be87b84c80d70df7970a40021cc43b2fa85b"
@@ -1379270,14 +1379346,6 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 source_hash = "f228341fdab9a61a908cd13a2da4f0c653bb3981645f4293d70dfefc37f28fac"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4e7351, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c".hst_SelectRichestPerson.GOLD]
-source_hash = "f053cfd20211291f86544625472f468be3113c093349d6fc553d426702a80352"
-evidence = "The GOLD reference at 0x004aef10 matches the GOLDTL body byte for byte under the shared definition, including the inline block-fill __asm; the GOLDTL target records the reviewed original-assembly evidence for the same definition (see its documented assembly). Whole function is NOT assembly: only the small fill block, per the wave2 decision on the align-up fill/copy prelude. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c".hst_SelectRichestPerson.GOLDDE]
-source_hash = "f053cfd20211291f86544625472f468be3113c093349d6fc553d426702a80352"
-evidence = "The German GildeGold.exe body at 0x004aef10 equals Gold 0x004aef10 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4aef42. The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/Units/vfs/vfs.c".vfs_fwrite.GOLDTL]
 source_hash = "b0077627ffb12eb236c9153203cb5963ca0f33f38b86c3abc55f567fbdb58440"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4309e9. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -1379508,6 +1379576,30 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "527c6741a33b9e19707c4142bddbcf6ab2933733df0853316b4d0a99e0e6e676"
 evidence = "The German GildeGold.exe body at 0x004afc30 equals Gold 0x004afc30 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4afc6c. The reviewed GOLD evidence for this definition applies."
 
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_SelectRichestPerson.GOLD]
+source_hash = "f053cfd20211291f86544625472f468be3113c093349d6fc553d426702a80352"
+evidence = "The GOLD reference at 0x004aef10 matches the GOLDTL body byte for byte under the shared definition, including the inline block-fill __asm; the GOLDTL target records the reviewed original-assembly evidence for the same definition (see its documented assembly). Whole function is NOT assembly: only the small fill block, per the wave2 decision on the align-up fill/copy prelude. The later formatting change leaves the reviewed instruction block intact."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_SelectRichestPerson.GOLDDE]
+source_hash = "f053cfd20211291f86544625472f468be3113c093349d6fc553d426702a80352"
+evidence = "The German GildeGold.exe body at 0x004aef10 equals Gold 0x004aef10 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4aef42. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_HandleRndReich.GOLD]
+source_hash = "4e59d1a80b46c15e2c9674fc5d20a49bef8b64cc20b260b0053520d1ecace77c"
+evidence = "Gold native 0x4af729 and 0x4af8f9 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE; rep stosb/stosd), which MSVC6 memset never emits; same reviewed inline fill exception as the GOLDTL m_alloc fill cores. Checked 2026-12-17 with rebrew binary asm show on the Gold image after the duplicate merge moved this Gold row onto the shared file."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_HandleRndReich.GOLDDE]
+source_hash = "4e59d1a80b46c15e2c9674fc5d20a49bef8b64cc20b260b0053520d1ecace77c"
+evidence = "The German GildeGold.exe body at 0x004af6c0 equals Gold 0x004af6c0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4af729. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_HandleRndHandelsherr.GOLD]
+source_hash = "0f48efe7147b64a66f2a50233c678c2f1bdc92ab8aea790897fa4ae9923a406b"
+evidence = "native Gold 0x004afa89..0x004afaa1 holds the lea ecx,[edi+edi*2] / rep stosb / rep stosd / rep stosb fill sequence that MSVC6 C codegen does not emit for a memset; same block as the GOLDTL twin The later formatting change leaves the reviewed instruction block intact."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_HandleRndHandelsherr.GOLDDE]
+source_hash = "0f48efe7147b64a66f2a50233c678c2f1bdc92ab8aea790897fa4ae9923a406b"
+evidence = "The German GildeGold.exe body at 0x004afa20 equals Gold 0x004afa20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4afa89. The reviewed GOLD evidence for this definition applies."
+
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c".hst_ParseText_Real.GOLD]
 source_hash = "e25dfd87545f361eb8ea33bdc8e0d0c6ac2b7245014e15d31ea9104597f4cc8b"
 evidence = "Gold 0x004b2ce0 compares RELOC 490/490 with this body; its native fill core at 0x004b2d24-0x004b2d32 is the rep stosb / rep stosd / rep stosb alignment-split memset that this __asm block reproduces The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change."
@@ -1379515,22 +1379607,6 @@ evidence = "Gold 0x004b2ce0 compares RELOC 490/490 with this body; its native fi
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c".hst_ParseText_Real.GOLDDE]
 source_hash = "e25dfd87545f361eb8ea33bdc8e0d0c6ac2b7245014e15d31ea9104597f4cc8b"
 evidence = "The German GildeGold.exe body at 0x004b2ce0 equals Gold 0x004b2ce0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b2d1a. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c".hst_HandleRndHandelsherr.GOLD]
-source_hash = "0f48efe7147b64a66f2a50233c678c2f1bdc92ab8aea790897fa4ae9923a406b"
-evidence = "native Gold 0x004afa89..0x004afaa1 holds the lea ecx,[edi+edi*2] / rep stosb / rep stosd / rep stosb fill sequence that MSVC6 C codegen does not emit for a memset; same block as the GOLDTL twin The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c".hst_HandleRndHandelsherr.GOLDDE]
-source_hash = "0f48efe7147b64a66f2a50233c678c2f1bdc92ab8aea790897fa4ae9923a406b"
-evidence = "The German GildeGold.exe body at 0x004afa20 equals Gold 0x004afa20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4afa89. The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c".hst_HandleRndReich.GOLD]
-source_hash = "4e59d1a80b46c15e2c9674fc5d20a49bef8b64cc20b260b0053520d1ecace77c"
-evidence = "Gold native 0x4af729 and 0x4af8f9 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE; rep stosb/stosd), which MSVC6 memset never emits; same reviewed inline fill exception as the GOLDTL m_alloc fill cores. Checked 2026-12-17 with rebrew binary asm show on the Gold image after the duplicate merge moved this Gold row onto the shared file."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c".hst_HandleRndReich.GOLDDE]
-source_hash = "4e59d1a80b46c15e2c9674fc5d20a49bef8b64cc20b260b0053520d1ecace77c"
-evidence = "The German GildeGold.exe body at 0x004af6c0 equals Gold 0x004af6c0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4af729. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c".d2_CreateTutorialChapter1.GOLD]
 source_hash = "0e39b1a6207aee0dd4f7b991eaac37ab3dbc0d76a5e8c3cb2075ac8c4d2e9676"
