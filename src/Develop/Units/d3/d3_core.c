@@ -7603,7 +7603,7 @@ char d3_GetDefaultRenderResult(void)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #pragma optimize("g", off)
 #ifdef NOASM
 /* ADDRESS: GOLDTL 0x00436fc0 */
@@ -13372,11 +13372,15 @@ int vfs_ReadDwordTL(void* stream, void* dst);
 /* forward decl removed: vfs_ReadCString from vfs.h */
 
 /* LINK folds this with the other functions that only return 1, except in GOLDTL. */
+#if !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0043b4e0 */
 int d3_HandleEventNone(void)
 {
 	return 1;
 }
+#else
+int d3_HandleEventNone(void);
+#endif
 
 /* ADDRESS: GOLD 0x0043e6b0 */
 /* ADDRESS: GOLDTL 0x0043b4f0 */

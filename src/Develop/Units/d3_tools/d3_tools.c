@@ -3017,6 +3017,10 @@ void vfs_ResourceShutdownNoop(void)
 void ch_EnsureCharacterMeshes(char* character)
 {
 }
+
+void d3_ShutdownFinalNoop(void)
+{
+}
 #endif
 
 /* ADDRESS: GOLD 0x00413b30 */
