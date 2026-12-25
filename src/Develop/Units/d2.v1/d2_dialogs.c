@@ -6663,6 +6663,129 @@ int d2_ShowGiftDialog(void* arg2Arg, void* target)
 	return ebp;
 }
 
+/* --- gm_FindWerbungCandidates.c --- */
+
+/* ADDRESS: GOLDDETL 0x005b4140 */
+/* ADDRESS: GOLDDE 0x005c64c0 */
+void gm_FindWerbungCandidates(char* e, int* count, int* out)
+{
+	unsigned short ids[10];
+	int i;
+	int type;
+
+	type = (e[9] != 0 ? -1 : 0) + 0xc0540a;
+	*count = gm_FindSimilarEntities((unsigned short*) e, 9, type, 0, 100.0f, ids);
+	for (i = 0; i < *count; i++) {
+		out[i] = *&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[ids[i]].entity_id;
+	}
+}
+
+/* --- gm_CanCourtEntity.c --- */
+
+/* ADDRESS: GOLDDETL 0x005b41b0 */
+/* ADDRESS: GOLDDE 0x005c6530 */
+int gm_CanCourtEntity(int actorId, int targetId)
+{
+	ENTITY_SLOT* actor;
+	ENTITY_SLOT* target;
+
+	actor = (ENTITY_SLOT*) gm_LookupEntityRecordById(actorId);
+	target = (ENTITY_SLOT*) gm_LookupEntityRecordById(targetId);
+	if (actor == 0 || target == 0) {
+		return -0x400;
+	}
+	if (!(actor->health.u8 > 0)) {
+		return -0x401;
+	}
+	if (!(target->health.u8 > 0)) {
+		return -0x402;
+	}
+	if (target->spouse_entity_id != -1 && target->spouse_entity_id != actorId) {
+		return -0x403;
+	}
+	if (actor->spouse_entity_id != -1 && actor->spouse_entity_id != targetId) {
+		return -0x404;
+	}
+	if (actor->f_1b1.u8 > 0) {
+		return -0x405;
+	}
+	if (target->f_1b1.u8 > 0) {
+		return -0x406;
+	}
+	return abs(amt_GetEffectiveRoleLevel(actor->entity_index.u16, 0) -
+			   amt_GetEffectiveRoleLevel(target->entity_index.u16, 0)) < 6;
+}
+
+/* --- gm_CalcWerbungSteps.c --- */
+
+struct DLG_69_Query;
+int gm_CheckPrivilege(int, char*, struct DLG_69_Query*);
+
+/* ADDRESS: GOLDTL 0x005d2a40 */
+/* ADDRESS: GOLDDETL 0x005b42a0 */
+/* ADDRESS: GOLD 0x005c6770 */
+/* ADDRESS: GOLDDE 0x005c6620 */
+int gm_CalcWerbungSteps(int actorId, int targetId)
+{
+	float f60;
+	float f64;
+	float w;
+	int buf[136];
+	int* obj1;
+	int* obj2;
+	int* p;
+	int tmp;
+	int i;
+	float sel;
+	float ratio;
+	float favor;
+	float steps;
+	int flag;
+
+	f64 = 0.0f;
+	f60 = 0.0f;
+	for (i = 0; i < 136; i++) {
+		buf[i] = 0;
+	}
+	buf[0] = 1;
+	obj1 = (int*) gm_LookupEntityRecordById(actorId);
+	obj2 = (int*) gm_LookupEntityRecordById(targetId);
+	if (obj1 == 0 || obj2 == 0) {
+		return 0;
+	}
+	p = (int*) gm_LookupEntityRecordById(*(int*) ((char*) obj2 + 0x60));
+	if (p != 0) {
+		f60 = (float) (gm_CalcPersonWealth(*(unsigned short*) p) / 2);
+	}
+	p = (int*) gm_LookupEntityRecordById(*(int*) ((char*) obj2 + 0x64));
+	if (p != 0) {
+		f64 = (float) (gm_CalcPersonWealth(*(unsigned short*) p) / 2);
+	}
+	w = (float) gm_CalcPersonWealth(*(unsigned short*) obj2) > 0.0f
+			? (float) gm_CalcPersonWealth(*(unsigned short*) obj2)
+			: 0.0f;
+	w = w > (f60 > f64 ? f60 : f64) ? w : (f60 > f64 ? f60 : f64);
+	tmp = gm_CalcPersonWealth(*(unsigned short*) obj1);
+	ratio = (float) tmp > w ? 1.0f : ((w - (float) tmp) / w) * 5.0f + 1.0f;
+	favor = (100.0f - gm_CalcEntityFavor(*(unsigned short*) obj1, *(unsigned short*) obj2, 1)) * 0.05f + 1.0f;
+	sel =
+		(30.0f < (gm_GetEntityAge(*(unsigned short*) obj2) > 15.0f ? gm_GetEntityAge(*(unsigned short*) obj2) : 15.0f)
+			 ? 30.0f
+			 : (gm_GetEntityAge(*(unsigned short*) obj2) > 15.0f ? gm_GetEntityAge(*(unsigned short*) obj2) : 15.0f));
+	w = (1.0f - sel * 0.0666666701f) * 4.0f + 1.0f;
+	steps = w + favor + ratio;
+	for (i = 0; i < 5; i++) {
+		tmp = ((unsigned char*) obj2)[0x80 + i];
+		steps += (float) tmp * 0.0039682542f;
+	}
+	flag = gm_CheckPrivilege(16, (char*) obj1, (struct DLG_69_Query*) buf);
+	if ((flag & 2) != 0) {
+		steps *= 0.5f;
+	}
+	steps = ((steps > 2.0f ? steps : 2.0f) < 15.0f ? (steps > 2.0f ? steps : 2.0f) : 15.0f);
+	return (int) steps;
+}
+
 /* --- d2_RunWerbungDialog.c --- */
 
 /* SIZE 0xe */
@@ -6683,13 +6806,11 @@ typedef struct {
 } DLG_59_Packet;
 /* SIZE 0xf8 */
 
-int gm_CalcWerbungSteps(int, int);
 void cm_StepCommandQueue(void);
 
 #if defined(REBREW_GOLD)
 #define WERBUNG_ACCEPT 0
 #define WERBUNG_FORM "privillegien\\werbung2"
-int gm_CalcWerbungSteps(int, int);
 #else
 #define WERBUNG_ACCEPT 2
 #define WERBUNG_FORM "privillegien\\werbung2"
@@ -6747,12 +6868,102 @@ int d2_RunWerbungDialog(unsigned short* target)
 	return r;
 }
 
+/* --- d2_RunWerbungSelectDialog.c --- */
+
+typedef struct {
+	char* e;
+	int btn;
+	char pad8[8];
+	int x;
+	int y;
+	char pad18[0x14];
+	int val;
+	int flag;
+	char pad34[4];
+} WERBUNG_SEL_ITEM;
+/* SIZE 0x38 */
+
+#if defined(REBREW_GOLD)
+#define WERBUNG_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
+#else
+#define WERBUNG_WINDOW_WIDTH (((int*) d2_CurrentWindow)[3])
+#endif
+
+void d2_SetGroupVisibility(int, int);
+
+/* ADDRESS: GOLD 0x005c6bf0 */
+/* ADDRESS: GOLDTL 0x005d2ec0 */
+/* ADDRESS: GOLDDETL 0x005b4720 */
+/* ADDRESS: GOLDDE 0x005c6aa0 */
+int d2_RunWerbungSelectDialog(char* a0)
+{
+	int count;
+	int res;
+	int dlg;
+	int off;
+	int ids[9];
+	char buf[0x80];
+	WERBUNG_SEL_ITEM items[9];
+	int w;
+	int i;
+
+	res = 2;
+	gm_FindWerbungCandidates(a0, &count, ids);
+	dlg = d2_LoadForm(0, 0, "privillegien\\werbung1");
+	d2_CenterDialogWindows(dlg);
+	d2_SetForm(dlg, 1);
+	io_AppendText((char*) (0x1ce3));
+	d2_SetForm(dlg, 2);
+	w = (WERBUNG_WINDOW_WIDTH - *(short*) (d2_FileObjTable + 0x1ebd8) * 3) / 4;
+	off = (WERBUNG_WINDOW_WIDTH - *(short*) (d2_FileObjTable + 0x1ebd8) * 3) % 4 / 2;
+	for (i = 0; i < count; i++) {
+		items[i].x = off + (*(short*) (d2_FileObjTable + 0x1ebd8) + 10) * (i % 3) + (i % 3 + 1) * w - 10;
+		items[i].y = i / 3 * 0x41 * 2 + 5;
+		items[i].e = (char*) gm_LookupEntityRecordById(ids[i]);
+		items[i].flag = 1;
+		d2_BuildPersonStatusDesc((DLG_11_Sel*) &items[i]);
+		items[i].val = gm_CalcWerbungSteps(
+			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id,
+			*(int*) (items[i].e + 4)
+		);
+		io_FormatTextBuffer(buf, 0x1ce4, items[i].val);
+		d2_DrawPersonCard(items[i].x, items[i].y, d2_CurrentWindowId, 0x56, (int*) &items[i], 1);
+		d2_ShowCenteredText(
+			(int) buf,
+			items[i].x + *(short*) (d2_FileObjTable + 0x1ebd8) / 2,
+			*(short*) (d2_FileObjTable + 0x1ebda) + items[i].y + 0x2b,
+			0xca,
+			0x56
+		);
+	}
+	d2_DialogButtonAction = -1;
+	do {
+		if (io_RightButtonReleased != 0) {
+			d2_DialogCloseRequested = 1;
+		}
+		else if (d2_DialogButtonAction != -1 && io_LeftButtonPressed != 0) {
+			for (i = 0; i < count; i++) {
+				if (items[i].btn == d2_CurrentElementId) {
+					d2_SetGroupVisibility(dlg, 0);
+					if (d2_RunWerbungDialog((unsigned short*) items[i].e) != 0) {
+						res = 0x92;
+						d2_DialogCloseRequested = 1;
+						break;
+					}
+					d2_SetGroupVisibility(dlg, 1);
+				}
+			}
+		}
+	} while (main_RunFrameLoop((int) d2_RunWerbungSelectDialog, 0x657c7) != 0);
+	d2_DestroyForm(dlg);
+	return res;
+}
+
 /* --- d2_RunCourtshipDialog.c --- */
 
 unsigned short gm_RandomMod(unsigned short n);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void gm_AddTime(char*, int, int, int);
-int d2_RunWerbungSelectDialog(char* a0);
 
 /* ADDRESS: GOLDTL 0x005d3120 */
 /* ADDRESS: GOLDDETL 0x005b4980 */

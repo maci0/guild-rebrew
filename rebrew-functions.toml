@@ -288432,13 +288432,14 @@ updated_by = "test"
 ["GOLD.0x00561760"]
 size = 1248
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T18:40:51+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:27:45+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_actions.c"
 name = "gm_HandleLoesegeld"
 symbol = "_gm_HandleLoesegeld"
 kind = "FUNCTION"
 similarity = 97.471264
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c"
 
 ["GOLD.0x00561760".verification]
 source_hash = "026697da168c35678d79426108935d2ab89abcdafaa938cc7287bda00922a9a4"
@@ -340536,12 +340537,13 @@ updated_by = "test"
 size = 100
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
+updated_at = "2026-12-25T22:28:01+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_FindWerbungCandidates"
 kind = "FUNCTION"
 name = "gm_FindWerbungCandidates"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
 ["GOLD.0x005c6610".verification]
 source_hash = "5bcaf6e47a94ba40c331681e2af95cb893a6adfea08a908d4adfdf9a4ee91c79"
@@ -340569,12 +340571,13 @@ measured_at = "2026-12-24T22:14:57+00:00"
 size = 226
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
+updated_at = "2026-12-25T22:28:01+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_CanCourtEntity"
 kind = "FUNCTION"
 name = "gm_CanCourtEntity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
 
 ["GOLD.0x005c6680".verification]
 source_hash = "9b13237a1154fb7de1e6b5f9d488e673b164699e9cca1c53f234e6692fa826de"
@@ -340602,13 +340605,13 @@ measured_at = "2026-12-24T22:14:57+00:00"
 size = 742
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:03:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
+updated_at = "2026-12-25T22:28:01+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_CalcWerbungSteps"
 symbol = "_gm_CalcWerbungSteps"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_ComputeWerbungSteps.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
 
 ["GOLD.0x005c6770".verification]
 source_hash = "ba31cc1b9ea37b5fadc09d351598b015eb5f1fde6cc2d337b132703be509515c"
@@ -340819,13 +340822,14 @@ updated_by = "test"
 ["GOLD.0x005c6bf0"]
 size = 604
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T09:19:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:28:01+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "d2_RunWerbungSelectDialog"
 symbol = "_d2_RunWerbungSelectDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
 ["GOLD.0x005c6bf0".verification]
 source_hash = "5bcaf6e47a94ba40c331681e2af95cb893a6adfea08a908d4adfdf9a4ee91c79"
@@ -499862,13 +499866,14 @@ measured_at = "2026-12-24T20:29:35+00:00"
 ["GOLDDE.0x005614c0"]
 size = 1248
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:27:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_actions.c"
 name = "gm_HandleLoesegeld"
 kind = "FUNCTION"
 symbol = "_gm_HandleLoesegeld"
 similarity = 97.359357
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c"
 
 ["GOLDDE.0x005614c0".verification]
 source_hash = "026697da168c35678d79426108935d2ab89abcdafaa938cc7287bda00922a9a4"
@@ -525669,13 +525674,14 @@ updated_by = "test"
 ["GOLDDE.0x005c64c0"]
 size = 100
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:28:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_FindWerbungCandidates"
 kind = "FUNCTION"
 symbol = "_gm_FindWerbungCandidates"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
 ["GOLDDE.0x005c64c0".verification]
 source_hash = "5bcaf6e47a94ba40c331681e2af95cb893a6adfea08a908d4adfdf9a4ee91c79"
@@ -525702,13 +525708,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005c6530"]
 size = 226
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:28:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_CanCourtEntity"
 kind = "FUNCTION"
 symbol = "_gm_CanCourtEntity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
 
 ["GOLDDE.0x005c6530".verification]
 source_hash = "9b13237a1154fb7de1e6b5f9d488e673b164699e9cca1c53f234e6692fa826de"
@@ -525736,13 +525743,13 @@ measured_at = "2026-12-24T22:16:27+00:00"
 size = 742
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:03:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
+updated_at = "2026-12-25T22:28:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_CalcWerbungSteps"
 kind = "FUNCTION"
 symbol = "_gm_CalcWerbungSteps"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_ComputeWerbungSteps.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
 
 ["GOLDDE.0x005c6620".verification]
 source_hash = "ba31cc1b9ea37b5fadc09d351598b015eb5f1fde6cc2d337b132703be509515c"
@@ -525809,13 +525816,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005c6aa0"]
 size = 604
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:28:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "d2_RunWerbungSelectDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunWerbungSelectDialog"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
 ["GOLDDE.0x005c6aa0".verification]
 source_hash = "5bcaf6e47a94ba40c331681e2af95cb893a6adfea08a908d4adfdf9a4ee91c79"
@@ -544732,13 +544740,13 @@ updated_by = "test"
 size = 1
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-25T22:00:50+00:00"
-file = "src/Develop/Units/d2.v1/shp.c"
+updated_at = "2026-12-25T22:27:12+00:00"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
 name = "vfs_ResourceShutdownNoop"
 kind = "FUNCTION"
 symbol = "_vfs_ResourceShutdownNoop"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/vfs_ResourceShutdownNoop.c"
+moved_from = "src/Develop/Units/d2.v1/shp.c"
 
 ["GOLDDETL.0x00413700".verification]
 source_hash = "703526b95cbfc5a9ae63ead36108ec76bb5d00374bd56a020b1b49fb37971afe"
@@ -666256,13 +666264,14 @@ measured_at = "2026-12-24T20:29:56+00:00"
 ["GOLDDETL.0x0054fad0"]
 size = 1248
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:27:56+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_actions.c"
 name = "gm_HandleLoesegeld"
 kind = "FUNCTION"
 symbol = "_gm_HandleLoesegeld"
 similarity = 97.577854
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c"
 
 ["GOLDDETL.0x0054fad0".verification]
 source_hash = "026697da168c35678d79426108935d2ab89abcdafaa938cc7287bda00922a9a4"
@@ -693147,13 +693156,14 @@ updated_by = "test"
 ["GOLDDETL.0x005b4140"]
 size = 100
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:28:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_FindWerbungCandidates"
 kind = "FUNCTION"
 symbol = "_gm_FindWerbungCandidates"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
 ["GOLDDETL.0x005b4140".verification]
 source_hash = "5bcaf6e47a94ba40c331681e2af95cb893a6adfea08a908d4adfdf9a4ee91c79"
@@ -693180,13 +693190,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005b41b0"]
 size = 226
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:28:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_CanCourtEntity"
 kind = "FUNCTION"
 symbol = "_gm_CanCourtEntity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
 
 ["GOLDDETL.0x005b41b0".verification]
 source_hash = "9b13237a1154fb7de1e6b5f9d488e673b164699e9cca1c53f234e6692fa826de"
@@ -693214,13 +693225,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 742
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:03:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
+updated_at = "2026-12-25T22:28:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_CalcWerbungSteps"
 kind = "FUNCTION"
 symbol = "_gm_CalcWerbungSteps"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_ComputeWerbungSteps.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
 
 ["GOLDDETL.0x005b42a0".verification]
 source_hash = "ba31cc1b9ea37b5fadc09d351598b015eb5f1fde6cc2d337b132703be509515c"
@@ -693299,13 +693310,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005b4720"]
 size = 603
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:47:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:28:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "d2_RunWerbungSelectDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunWerbungSelectDialog"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
 ["GOLDDETL.0x005b4720".verification]
 source_hash = "5bcaf6e47a94ba40c331681e2af95cb893a6adfea08a908d4adfdf9a4ee91c79"
@@ -921727,12 +921739,13 @@ measured_at = "2026-12-24T20:27:57+00:00"
 size = 1248
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c"
+updated_at = "2026-12-25T22:28:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_actions.c"
 name = "gm_HandleLoesegeld"
 symbol = "_gm_HandleLoesegeld"
 kind = "FUNCTION"
 similarity = 97.241379
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c"
 
 ["GOLDTL.0x00569a90".verification]
 source_hash = "026697da168c35678d79426108935d2ab89abcdafaa938cc7287bda00922a9a4"
@@ -955995,12 +956008,13 @@ updated_by = "test"
 size = 100
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
+updated_at = "2026-12-25T22:28:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_FindWerbungCandidates"
 kind = "FUNCTION"
 name = "gm_FindWerbungCandidates"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
 ["GOLDTL.0x005d28e0".verification]
 source_hash = "5bcaf6e47a94ba40c331681e2af95cb893a6adfea08a908d4adfdf9a4ee91c79"
@@ -956028,12 +956042,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 226
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
+updated_at = "2026-12-25T22:28:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_CanCourtEntity"
 kind = "FUNCTION"
 name = "gm_CanCourtEntity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c"
 
 ["GOLDTL.0x005d2950".verification]
 source_hash = "9b13237a1154fb7de1e6b5f9d488e673b164699e9cca1c53f234e6692fa826de"
@@ -956061,13 +956076,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 742
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:04:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
+updated_at = "2026-12-25T22:28:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_CalcWerbungSteps"
 name = "gm_CalcWerbungSteps"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_ComputeWerbungSteps.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcWerbungSteps.c"
 
 ["GOLDTL.0x005d2a40".verification]
 source_hash = "ba31cc1b9ea37b5fadc09d351598b015eb5f1fde6cc2d337b132703be509515c"
@@ -956164,13 +956179,14 @@ measured_at = "2026-12-24T22:15:11+00:00"
 ["GOLDTL.0x005d2ec0"]
 size = 603
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:51:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:28:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_d2_RunWerbungSelectDialog"
 name = "d2_RunWerbungSelectDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 
 ["GOLDTL.0x005d2ec0".verification]
 source_hash = "5bcaf6e47a94ba40c331681e2af95cb893a6adfea08a908d4adfdf9a4ee91c79"

@@ -3016,6 +3016,13 @@ void d3_InflateObjectTree(void)
 }
 
 #endif
+#if defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDDETL 0x00413700 */
+void vfs_ResourceShutdownNoop(void)
+{
+}
+#endif
+
 /* ADDRESS: GOLD 0x00413b30 */
 /* ADDRESS: GOLDTL 0x00415310 */
 /* ADDRESS: GOLDDETL 0x00413710 */
