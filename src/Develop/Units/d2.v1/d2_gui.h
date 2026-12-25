@@ -176,7 +176,11 @@ int d2_CreateBitmapElement(int x, int y, int w, int h, char* src);
 #endif
 
 #ifndef REBREW_SERVER
+#ifdef REBREW_GOLD
+int d2_HitTestWindow(short x, short y);
+#else
 int d2_HitTestWindow(int x, int y);
+#endif
 #endif
 
 void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite);
@@ -282,7 +286,11 @@ void d2_AcceptLoanOffer(char* building, char* offer);
 void d2_AddCouncilSeatMarker(int a1, void* ctx);
 int d2_AddMainMenuButton(int a1, int a2, int a3);
 int d2_AddMenuOptionButton(int menu_option_index, int text_resource_id, int window_id);
+#ifdef REBREW_GOLD
 void d2_AddDirtyRect(int x, int y, int w, int h);
+#else
+void d2_AddDirtyRect(int x, int y, int w, int h, char* owner);
+#endif
 void d2_AddToRadioGroup(int g, int id);
 int d2_AddWindowChild(int id, int win);
 void d2_AddWindowFrame(int layer, int id);
@@ -316,7 +324,7 @@ int d2_CalculateDependencyDepth(int i);
 void d2_CaptureFormPageTextures(int slot, char* upper, char* lower);
 void d2_CenterElement(int slot);
 void d2_CenterDialogWindows(int k);
-void d2_CenterWindow(int idx, unsigned char flags);
+void d2_CenterWindow(int idx, int flags);
 void d2_CenterWindowAxes(int index, unsigned char flags);
 extern int d2_CenterX;
 int d2_CheckTutMsg1aNotCat12Node74(int* msg);

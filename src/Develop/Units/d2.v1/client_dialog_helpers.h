@@ -77,7 +77,7 @@ extern unsigned char* lpGebaeudeINST;
 
 /* Graph and frame drawing. d2_DrawLine draws one line segment.
  * Matched sibling 0x005d3c20. */
-void d2_DrawLine(int x0, int y0, int x1, int y1, int r, int g, int b);
+void d2_DrawLine(int x0, int y0, int x1, int y1, unsigned char r, unsigned char g, unsigned char b);
 
 /* Graph drawers, all matched RELOC. */
 void d2_DrawYellowHistoryGraph(GRAPH_VALUE cur, int w, int h);
@@ -96,7 +96,11 @@ int d2_LoadForm(int a, int b, char* name);
 #endif
 int d2_SetForm(int dlg, int stage);
 int d2_GetWindowListItem(int dlg, int a, int b);
-void d2_CreateWindow(int a, int b, int c, int d, int e);
+#if defined(REBREW_GOLD)
+int d2_CreateWindow(short a, short b, short c, int d, unsigned int e);
+#else
+int d2_CreateWindow(unsigned int a, unsigned int b, unsigned int c, int d, unsigned int e);
+#endif
 int io_AppendText(char*, ...);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void d2_DestroyForm(int handle);
