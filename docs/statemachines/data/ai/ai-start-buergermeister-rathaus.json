@@ -278,7 +278,7 @@
         "ai_FindEntityInFavorRange",
         "gm_ResolveEntityById"
       ],
-      "src": "ai_StartBuergermeisterRathaus:35",
+      "src": "ai_StartBuergermeisterRathaus:36",
       "doc": "The town hall exists and its funds are read."
     },
     {
@@ -293,7 +293,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Sub-method under parent id 0xf, request code 0.",
-      "src": "ai_StartBuergermeisterRathaus:53"
+      "src": "ai_StartBuergermeisterRathaus:54"
     },
     {
       "from": "c-repair",
@@ -303,7 +303,7 @@
         "gm_RandomMod",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterRathaus:61",
+      "src": "ai_StartBuergermeisterRathaus:62",
       "doc": "No repair is due, or the repair method refused it. The building is checked for a missing upgrade next."
     },
     {
@@ -317,7 +317,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Sub-method under parent id 0x15, request code 1.",
-      "src": "ai_StartBuergermeisterRathaus:77"
+      "src": "ai_StartBuergermeisterRathaus:78"
     },
     {
       "from": "c-upgrade",
@@ -325,7 +325,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterRathaus:84",
+      "src": "ai_StartBuergermeisterRathaus:85",
       "doc": "No upgrade is missing, or the purchase method refused it. Enlarging the building is considered next."
     },
     {
@@ -333,7 +333,7 @@
       "to": "rejected",
       "guard": "flags_41",
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus:113",
+      "src": "ai_StartBuergermeisterRathaus:114",
       "doc": "The building has flags 0x41 at +0x5a set (meaning not established) and is not enlarged."
     },
     {
@@ -341,7 +341,7 @@
       "to": "rejected",
       "guard": "btype != 0x24 && btype != 0x25",
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus:99",
+      "src": "ai_StartBuergermeisterRathaus:100",
       "doc": "The town hall is already at its largest size."
     },
     {
@@ -353,7 +353,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus:89",
+      "src": "ai_StartBuergermeisterRathaus:90",
       "doc": "The town statistic plus a random bonus is below the size threshold."
     },
     {
@@ -364,7 +364,7 @@
         "gm_GetTypeProductValue"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus:113",
+      "src": "ai_StartBuergermeisterRathaus:114",
       "doc": "The town funds cannot cover 40% of the price."
     },
     {
@@ -381,11 +381,11 @@
       ],
       "returns": "0x31",
       "doc": "The mayor will have the town hall enlarged to its next size. out1 = {type 4, next type, 1, d 0}, out2 = {type 4, building id, 1, d 0}.",
-      "src": "ai_StartBuergermeisterRathaus:102"
+      "src": "ai_StartBuergermeisterRathaus:103"
     }
   ],
   "notes": [
     "ai_StartBuergermeisterRathaus: GOLD 0x0049def0, GOLDDE 0x0049def0, GOLDTL 0x0049d930 and GOLDDETL 0x0048c360.",
-    "The result of gm_QueryEntities for object 0x115 is dereferenced without a null check (ai_StartBuergermeisterRathaus:36)."
+    "The result of gm_QueryEntities for object 0x115 is dereferenced without a null check (ai_StartBuergermeisterRathaus:37)."
   ]
 }

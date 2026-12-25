@@ -176,7 +176,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenTaschendiebstahlDialog:89"
+      "src": "d2_OpenTaschendiebstahlDialog:93"
     },
     {
       "from": "open",
@@ -196,7 +196,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog is removed after a confirm or a cancel. The caller learns from the result whether an order was placed.",
-      "src": "d2_OpenTaschendiebstahlDialog:93"
+      "src": "d2_OpenTaschendiebstahlDialog:97"
     }
   ],
   "notes": [

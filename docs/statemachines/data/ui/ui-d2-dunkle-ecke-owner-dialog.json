@@ -121,19 +121,19 @@
     "cm_SendCopyEntityData"
    ],
    "doc": "The owner orders a new search for evidence.",
-   "src": "d2_RunDunkleEckeOwnerDialog:141"
+   "src": "d2_RunDunkleEckeOwnerDialog:142"
   },
   {
    "from": "shown",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDunkleEckeOwnerDialog:154"
+   "src": "d2_RunDunkleEckeOwnerDialog:155"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The order button exists only when the guard holds (d2_RunDunkleEckeOwnerDialog:94-100); otherwise its id stays -1.",
+  "The order button exists only when the guard holds (d2_RunDunkleEckeOwnerDialog:95-101); otherwise its id stays -1.",
   "The slots are polled every frame, so the list follows changes made elsewhere. GoldTL and GoldDETL only. Loop flags 0x677c7."
  ]
 }

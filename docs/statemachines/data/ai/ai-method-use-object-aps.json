@@ -280,13 +280,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectAps:14",
+      "src": "ai_StartUseObjectAps:20",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-slots",
-      "src": "ai_StartUseObjectAps:14",
+      "src": "ai_StartUseObjectAps:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -297,7 +297,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps:19",
+      "src": "ai_StartUseObjectAps:25",
       "doc": "The inventory is full without one of the two objects, or both are blocked, so the method is refused."
     },
     {
@@ -306,7 +306,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartUseObjectAps:20",
+      "src": "ai_StartUseObjectAps:26",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -316,7 +316,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectAps:21",
+      "src": "ai_StartUseObjectAps:27",
       "doc": "The actor owns none and has a free slot, so it plans to buy one."
     },
     {
@@ -326,14 +326,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectAps:40",
+      "src": "ai_StartUseObjectAps:46",
       "doc": "The actor owns a usable object and picks one at random."
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartUseObjectAps:65",
+      "src": "ai_StartUseObjectAps:71",
       "doc": "Neither a usable object nor a free slot."
     },
     {
@@ -346,7 +346,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartUseObjectAps:32",
+      "src": "ai_StartUseObjectAps:38",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -356,7 +356,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps:37",
+      "src": "ai_StartUseObjectAps:43",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
     },
     {
@@ -368,7 +368,7 @@
       ],
       "returns": "0x1d",
       "doc": "Object 0x15b is used directly.",
-      "src": "ai_StartUseObjectAps:61"
+      "src": "ai_StartUseObjectAps:67"
     },
     {
       "from": "c-use",
@@ -381,7 +381,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Object 0x173 goes through a sub-method with request code 4.",
-      "src": "ai_StartUseObjectAps:52"
+      "src": "ai_StartUseObjectAps:58"
     },
     {
       "from": "c-use",
@@ -390,7 +390,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps:57",
+      "src": "ai_StartUseObjectAps:63",
       "doc": "No method takes the use request for object 0x173."
     },
     {

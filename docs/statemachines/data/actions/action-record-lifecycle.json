@@ -313,7 +313,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The character who should own the action no longer exists, so the request is dropped.",
-      "src": "he_CreateEventFromRequest:13"
+      "src": "he_CreateEventFromRequest:14"
     },
     {
       "from": "free",
@@ -321,7 +321,7 @@
       "event": "create-request",
       "guard": "!slot_free",
       "doc": "All 1024 action records are in use. The request is dropped.",
-      "src": "he_CreateEventFromRequest:24"
+      "src": "he_CreateEventFromRequest:25"
     },
     {
       "from": "free",
@@ -329,7 +329,7 @@
       "event": "create-request",
       "guard": "wants_active_list && !active_list_room",
       "doc": "The action needs a place in the every-frame list but all 256 entries are taken. The request is dropped; the slot keeps kind 0 although owner and house were already written.",
-      "src": "he_CreateEventFromRequest:45"
+      "src": "he_CreateEventFromRequest:46"
     },
     {
       "from": "free",
@@ -340,7 +340,7 @@
         "in_active_list = wants_active_list"
       ],
       "doc": "A record is claimed: it gets the next serial number, the request parameters, actor ids and payload, action_state 0 and no pending command. Then its kind's create handler is called.",
-      "src": "he_CreateEventFromRequest:53"
+      "src": "he_CreateEventFromRequest:54"
     },
     {
       "from": "creating",
@@ -353,13 +353,13 @@
         "he_FreeAction"
       ],
       "doc": "The create handler refused the action (target missing, same action already running, limit reached) and freed the record straight away.",
-      "src": "he_CreateEventFromRequest:69"
+      "src": "he_CreateEventFromRequest:70"
     },
     {
       "from": "creating",
       "to": "scheduled",
       "doc": "The create handler accepted the action and set its first due time. The live action counter goes up by one.",
-      "src": "he_CreateEventFromRequest:70"
+      "src": "he_CreateEventFromRequest:71"
     },
     {
       "from": "scheduled",
@@ -454,13 +454,13 @@
       "to": "cancelled",
       "guard": "action_state < 0",
       "doc": "The record is cancelled but this kind's handler did not free it in this call. A few handlers ignore negative states; their records stay until something else frees them.",
-      "src": "he_RunDueActions:12"
+      "src": "he_RunDueActions:?"
     },
     {
       "from": "handler",
       "to": "scheduled",
       "doc": "The handler did one step and left the action alive, normally with a new due time or a pending SetHE command.",
-      "src": "he_RunDueActions:12"
+      "src": "he_RunDueActions:?"
     },
     {
       "from": "scheduled",
@@ -558,7 +558,7 @@
     "cm_SendSetHE(mode, record) only queues packet 0x1d; the state changes when cm_ExSetHE runs. Some handlers also write action_state directly.",
     "he_RunDueActions also calls he_CreateEventGfxInfo for every live timed record before the due test; see action-event-gfx-marker.",
     "The state 'scheduled' links to action-queued-dispatch, the pass for records in the active list. The timed pass and the round pass have the same shape and are covered by the transitions here.",
-    "he_FreeAction returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeAction:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_CreateEventFromRequest:39-48, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeAction itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.",
+    "he_FreeAction returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeAction:19). This is not modelled because no path reaches it: the only writers of he_ActiveActions (GOLDTL 0x007d1980, by xref) are he_CreateEventFromRequest:40-49, which links a flag 8 record before it copies the flags and drops the request when the list is full, ls_LoadActionsAndEvents:93-94 (0x00524dff), which links every loaded flag 8 record, and he_FreeAction itself, which unlinks before zeroing the record and its flags. Nothing sets flag 8 on a live record.",
     "The two transitions taken from he_AssignActionSlot were read from GOLDTL native code at 0x00529160; see action-slot-assignment.",
     "he_FreeActionsByKind is named after its use; it frees nothing itself, only calling he_CancelInvalidBuildingAction on each record that he_StartHandlungSearch(1, 2, id) returns."
   ]

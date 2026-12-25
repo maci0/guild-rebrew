@@ -99,7 +99,7 @@
       "actions": [
         "stolen = 1"
       ],
-      "doc": "One random item disappears from the storage of the target's home building, and the acting dynasty is told. cm_SendSellObjekt(-1, storage id, item, 1, town, 0), text 0x414b (argument order depends on main_GetLanguage), quickjump message kind 0x5f2 with tag \"_NACHRICHTEN_FRIEDHOF_06\", then he_FreeAction (he_RunFriedhofStealAction:90).",
+      "doc": "One random item disappears from the storage of the target's home building, and the acting dynasty is told. cm_SendSellObjekt(-1, storage id, item, 1, town, 0), text 0x414b (argument order depends on main_GetLanguage), quickjump message kind 0x5f2 with tag \"_NACHRICHTEN_FRIEDHOF_06\", then he_FreeAction (he_RunFriedhofStealAction:91).",
       "calls": [
         "gm_QueryEntities",
         "gm_NextEntityQueryMatch",
@@ -110,7 +110,7 @@
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
-      "src": "he_RunFriedhofStealAction:47"
+      "src": "he_RunFriedhofStealAction:48"
     },
     {
       "from": "s0",
@@ -121,7 +121,7 @@
         "gm_QueryEntities",
         "he_FreeAction"
       ],
-      "src": "he_RunFriedhofStealAction:90",
+      "src": "he_RunFriedhofStealAction:91",
       "doc": "The building has no storage object or it is empty, so nothing is taken and the record is released."
     },
     {

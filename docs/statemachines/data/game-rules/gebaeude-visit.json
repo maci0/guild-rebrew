@@ -260,7 +260,7 @@
         "sb_PlayVoice"
       ],
       "doc": "The visit ends: the city scene and the saved camera are restored and the leaving sound plays.",
-      "src": "gm_RunGebaeudeVisit:302"
+      "src": "gm_RunGebaeudeVisit:303"
     }
   ],
   "notes": [

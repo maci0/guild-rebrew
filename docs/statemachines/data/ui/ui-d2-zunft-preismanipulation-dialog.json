@@ -183,7 +183,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog:53",
+      "src": "d2_RunZunftPreismanipulationDialog:54",
       "doc": "The player right clicks to leave."
     },
     {
@@ -194,7 +194,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog:58",
+      "src": "d2_RunZunftPreismanipulationDialog:59",
       "doc": "The player cancels, so no price is changed."
     },
     {
@@ -210,7 +210,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog:61",
+      "src": "d2_RunZunftPreismanipulationDialog:62",
       "doc": "The player manipulates the price of the selected good in the positive direction."
     },
     {
@@ -226,7 +226,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog:69",
+      "src": "d2_RunZunftPreismanipulationDialog:70",
       "doc": "The player manipulates the price of the selected good in the negative direction."
     },
     {
@@ -240,7 +240,7 @@
       "calls": [
         "io_AppendText"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog:79",
+      "src": "d2_RunZunftPreismanipulationDialog:80",
       "doc": "The player selects a different good and its description is shown."
     }
   ],

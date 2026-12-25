@@ -393,7 +393,7 @@
       "calls": [
         "ai_CheckAction01dPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction:107",
+      "src": "ai_SelectPrivilegeAction:108",
       "doc": "Privilege action 0x1d (Gegenspionage, counter espionage; handler gm_HandleGegenspionagePrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -406,7 +406,7 @@
       "calls": [
         "ai_PrivilegeAction33AlwaysAllowed"
       ],
-      "src": "ai_SelectPrivilegeAction:113",
+      "src": "ai_SelectPrivilegeAction:115",
       "doc": "Privilege action 0x21 (Unterschlagung, embezzlement; handler gm_HandleUnterschlagungPrivilege; always allowed in GOLD and GOLDTL): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -419,7 +419,7 @@
       "calls": [
         "ai_CheckUseTrankPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction:117",
+      "src": "ai_SelectPrivilegeAction:120",
       "doc": "Privilege action 0x24 (Gegenspionage of the senior offices; handler gm_HandleSeniorGegenspionagePrivilege; the predicate name ai_CheckUseTrankPredicate speaks of a potion): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -432,7 +432,7 @@
       "calls": [
         "ai_CheckAction025Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction:120",
+      "src": "ai_SelectPrivilegeAction:123",
       "doc": "Privilege action 0x25: its predicate decides whether the actor may do it now and fills the request. The game meaning of ids without a name here is not established."
     },
     {
@@ -445,7 +445,7 @@
       "calls": [
         "ai_CheckAction027Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction:123",
+      "src": "ai_SelectPrivilegeAction:126",
       "doc": "Privilege action 0x27 (taking action points from a person; handler gm_HandleDrainTargetApPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -458,7 +458,7 @@
       "calls": [
         "ai_CheckAction028Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction:126",
+      "src": "ai_SelectPrivilegeAction:129",
       "doc": "Privilege action 0x28: its predicate decides whether the actor may do it now and fills the request. The game meaning of ids without a name here is not established."
     },
     {
@@ -471,7 +471,7 @@
       "calls": [
         "ai_CheckAction029Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction:129",
+      "src": "ai_SelectPrivilegeAction:133",
       "doc": "Privilege action 0x29 (Bekehren, converting people; handler gm_DispatchBekehrenAction): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -484,7 +484,7 @@
       "calls": [
         "ai_CheckAction02aPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction:132",
+      "src": "ai_SelectPrivilegeAction:136",
       "doc": "Privilege action 0x2a (Frieden stiften, making peace; handler gm_HandleFriedenStiftenPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -497,7 +497,7 @@
       "calls": [
         "ai_CheckAction02bPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction:135",
+      "src": "ai_SelectPrivilegeAction:140",
       "doc": "Privilege action 0x2b (Abbitte, apology; handler gm_HandleAbbittePrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -510,7 +510,7 @@
       "calls": [
         "ai_CheckAction02cPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction:138",
+      "src": "ai_SelectPrivilegeAction:143",
       "doc": "Privilege action 0x2c (viewing evidence for a trial; handler gm_DispatchCourtTrialAction): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -523,7 +523,7 @@
       "calls": [
         "ai_CheckAction02dPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction:141",
+      "src": "ai_SelectPrivilegeAction:147",
       "doc": "Privilege action 0x2d (Wunder, miracle; handler gm_HandleWunderPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -536,7 +536,7 @@
       "calls": [
         "ai_CheckAction031Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction:144",
+      "src": "ai_SelectPrivilegeAction:150",
       "doc": "Privilege action 0x31 (office support; handler gm_HandleOfficeSupportPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -549,7 +549,7 @@
       "calls": [
         "ai_CheckDunkleEckePredicate"
       ],
-      "src": "ai_SelectPrivilegeAction:147",
+      "src": "ai_SelectPrivilegeAction:153",
       "doc": "Privilege action 0x32 (Verhoer, interrogation; handler gm_DispatchVerhoerAction; the predicate name ai_CheckDunkleEckePredicate speaks of the dark corner): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -562,7 +562,7 @@
       "calls": [
         "ai_CheckAction035Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction:150",
+      "src": "ai_SelectPrivilegeAction:156",
       "doc": "Privilege action 0x35 (Verhoer, interrogation dialog; handler gm_HandleVerhoerPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -575,7 +575,7 @@
       "calls": [
         "ai_SelectAction037Target"
       ],
-      "src": "ai_SelectPrivilegeAction:153",
+      "src": "ai_SelectPrivilegeAction:159",
       "doc": "Privilege action 0x37 (Verhoer, second variant; handler gm_HandleVerhoerMode2Privilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -585,11 +585,11 @@
         "ret = 0"
       ],
       "doc": "No case for this id: returns 0.",
-      "src": "ai_SelectPrivilegeAction:156"
+      "src": "ai_SelectPrivilegeAction:162"
     }
   ],
   "notes": [
     "The id table has 19 entries (GOLDTL 0x67fa58..0x67faa4, GOLD 0x600df0..0x600e3c, GOLDDETL 0x62a0a8..0x62a0f4).",
-    "GOLDDETL calls CheckGameDisc for id 0x21 where GOLD and GOLDTL call ai_PrivilegeAction33AlwaysAllowed (ai_SelectPrivilegeAction:110)."
+    "GOLDDETL calls CheckGameDisc for id 0x21 where GOLD and GOLDTL call ai_PrivilegeAction33AlwaysAllowed (ai_SelectPrivilegeAction:111)."
   ]
 }

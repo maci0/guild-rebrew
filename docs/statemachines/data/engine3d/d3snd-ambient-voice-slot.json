@@ -147,7 +147,7 @@
         "sel = 0"
       ],
       "doc": "The caller starts over with both slots available.",
-      "src": "d3snd_UpdateAmbientSources:201"
+      "src": "d3snd_UpdateAmbientSources:208"
     },
     {
       "from": "*",

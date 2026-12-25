@@ -178,7 +178,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display.",
-      "src": "d2_RunAdvancedGfxOptionsDialog:72"
+      "src": "d2_RunAdvancedGfxOptionsDialog:75"
     },
     {
       "from": "open",
@@ -189,10 +189,10 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes without OK. The stored graphics options are applied again, which undoes the preview.",
-      "src": "d2_RunAdvancedGfxOptionsDialog:83"
+      "src": "d2_RunAdvancedGfxOptionsDialog:86"
     }
   ],
   "notes": [
-    "Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (d2_RunAdvancedGfxOptionsDialog:64-67). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (d2_RunAdvancedGfxOptionsDialog:36-48)."
+    "Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (d2_RunAdvancedGfxOptionsDialog:?). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (d2_RunAdvancedGfxOptionsDialog:36-48)."
   ]
 }

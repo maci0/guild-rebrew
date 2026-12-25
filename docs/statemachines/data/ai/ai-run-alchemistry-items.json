@@ -183,7 +183,7 @@
       ],
       "returns": "0x1c",
       "doc": "The character uses the item. The routine reports method 0x1c (use object for Ansehen), not 0x48.",
-      "src": "ai_RunAlchemistryItems:46"
+      "src": "ai_RunAlchemistryItems:47"
     },
     {
       "from": "*",
@@ -194,12 +194,12 @@
       ],
       "returns": "0",
       "doc": "Wrong order kind, item not owned, or the use failed.",
-      "src": "ai_RunAlchemistryItems:59"
+      "src": "ai_RunAlchemistryItems:60"
     }
   ],
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
-    "On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:54).",
+    "On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:55).",
     "A direct purchase (mode 1) sets bit 0x40000000 of flags_1cc here. gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset). Its reader is the pick callback ai_StartAlchemistryItems (RELOC, GOLDTL 0x0048eba0, ai_StartAlchemistryItems:43), which offers no further direct purchase while it is set, so the character buys at most one alchemy item directly per round."
   ]
 }

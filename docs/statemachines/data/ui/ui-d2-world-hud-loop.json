@@ -179,14 +179,14 @@
       "calls": [
         "d2_ShowBuildingMenu"
       ],
-      "src": "d2_RunWorldHudLoop:116",
+      "src": "d2_RunWorldHudLoop:117",
       "doc": "The player presses the build button in the info panel."
     },
     {
       "from": "build-menu",
       "to": "town",
       "event": "returned",
-      "src": "d2_RunWorldHudLoop:117",
+      "src": "d2_RunWorldHudLoop:118",
       "doc": "The player has closed the build menu and is back in the town view."
     },
     {
@@ -198,7 +198,7 @@
         "d2_DispatchTutorialEvent",
         "d2_EnterGebaeudeInterior"
       ],
-      "src": "d2_RunWorldHudLoop:127",
+      "src": "d2_RunWorldHudLoop:128",
       "doc": "The player clicks the selected building to go inside, and it has an interior the player may enter."
     },
     {
@@ -211,7 +211,7 @@
         "gm_RunGebaeudeVisit"
       ],
       "doc": "Also taken when the building has an interior but tutorial event 0x1b was refused.",
-      "src": "d2_RunWorldHudLoop:130"
+      "src": "d2_RunWorldHudLoop:131"
     },
     {
       "from": "town",
@@ -220,7 +220,7 @@
       "actions": [
         "insidePending = 1"
       ],
-      "src": "d2_RunWorldHudLoop:141",
+      "src": "d2_RunWorldHudLoop:142",
       "doc": "Another part of the game asks the town view to walk into a building."
     },
     {
@@ -234,7 +234,7 @@
       "calls": [
         "d3_FocusCameraOnEntity"
       ],
-      "src": "d2_RunWorldHudLoop:165",
+      "src": "d2_RunWorldHudLoop:166",
       "doc": "The requested building has no entry object, so the camera only centres on it."
     },
     {
@@ -245,7 +245,7 @@
       "actions": [
         "insidePending = 0"
       ],
-      "src": "d2_RunWorldHudLoop:145",
+      "src": "d2_RunWorldHudLoop:146",
       "doc": "The requested building is locked, so the request is dropped."
     },
     {
@@ -258,7 +258,7 @@
         "d2_EnterGebaeudeInterior"
       ],
       "doc": "The flag is not cleared on this path.",
-      "src": "d2_RunWorldHudLoop:149"
+      "src": "d2_RunWorldHudLoop:150"
     },
     {
       "from": "town",
@@ -270,7 +270,7 @@
         "gm_RunGebaeudeVisit"
       ],
       "doc": "The flag is not cleared on this path.",
-      "src": "d2_RunWorldHudLoop:153"
+      "src": "d2_RunWorldHudLoop:154"
     },
     {
       "from": "town",
@@ -283,7 +283,7 @@
       "calls": [
         "d3_FocusCameraOnEntity"
       ],
-      "src": "d2_RunWorldHudLoop:157",
+      "src": "d2_RunWorldHudLoop:158",
       "doc": "The requested building is a warehouse, which has no visit screen, so the camera only centres on it."
     },
     {
@@ -300,14 +300,14 @@
       "from": "interior",
       "to": "town",
       "event": "returned",
-      "src": "d2_RunWorldHudLoop:171",
+      "src": "d2_RunWorldHudLoop:172",
       "doc": "The player has left the building interior."
     },
     {
       "from": "visit",
       "to": "town",
       "event": "returned",
-      "src": "d2_RunWorldHudLoop:171",
+      "src": "d2_RunWorldHudLoop:172",
       "doc": "The building visit has ended."
     },
     {
@@ -325,7 +325,7 @@
         "io_SetMouseCursorPos",
         "main_RunFrameLoop"
       ],
-      "src": "d2_RunWorldHudLoop:173",
+      "src": "d2_RunWorldHudLoop:174",
       "doc": "The town view frame loop reports that it is finished; this function does not show why."
     }
   ],

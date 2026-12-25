@@ -167,7 +167,7 @@
         "sb_StartVoice"
       ],
       "doc": "The delay is over and the head sound starts.",
-      "src": "d3snd_UpdateVoiceQueue:24"
+      "src": "d3snd_UpdateVoiceQueue:25"
     },
     {
       "from": "waiting",
@@ -175,7 +175,7 @@
       "event": "update",
       "guard": "!paused && delay_over",
       "doc": "The head has no usable sample. It is marked as started so that it is removed on a later update.",
-      "src": "d3snd_UpdateVoiceQueue:29"
+      "src": "d3snd_UpdateVoiceQueue:34"
     },
     {
       "from": "playing",
@@ -190,14 +190,14 @@
         "m_FreeTracked"
       ],
       "doc": "The head sound has finished. Its voice is released and the entry freed.",
-      "src": "d3snd_UpdateVoiceQueue:40"
+      "src": "d3snd_UpdateVoiceQueue:45"
     },
     {
       "from": "pop",
       "to": "empty",
       "guard": "queued == 0",
       "doc": "The last waiting sound has been played and nothing follows.",
-      "src": "d3snd_UpdateVoiceQueue:45"
+      "src": "d3snd_UpdateVoiceQueue:50"
     },
     {
       "from": "pop",
@@ -213,7 +213,7 @@
         "msx_FadeMasterVolumeIfTrackActive"
       ],
       "doc": "The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms. Here it was the last entry, the state falls through to empty.",
-      "src": "d3snd_UpdateVoiceQueue:47"
+      "src": "d3snd_UpdateVoiceQueue:52"
     },
     {
       "from": "pop",
@@ -229,13 +229,13 @@
         "msx_FadeMasterVolumeIfTrackActive"
       ],
       "doc": "The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms.",
-      "src": "d3snd_UpdateVoiceQueue:47"
+      "src": "d3snd_UpdateVoiceQueue:52"
     },
     {
       "from": "pop",
       "to": "waiting",
       "doc": "The next entry becomes the head and starts waiting for its own delay.",
-      "src": "d3snd_UpdateVoiceQueue:43"
+      "src": "d3snd_UpdateVoiceQueue:48"
     },
     {
       "from": "waiting",

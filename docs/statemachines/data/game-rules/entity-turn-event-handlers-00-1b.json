@@ -875,8 +875,8 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without transfer or message (gm_HandleMsg0eGrantBonus:15).",
-      "src": "gm_HandleMsg0eGrantBonus:19"
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without transfer or message (gm_HandleMsg0eGrantBonus:17).",
+      "src": "gm_HandleMsg0eGrantBonus:21"
     },
     {
       "from": "route",
@@ -973,7 +973,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The text also gets rand(15) + 2, the hectares bought. The entity is told by a message.",
-      "src": "gm_HandleMsg14FineEntity:16"
+      "src": "gm_HandleMsg14FineEntity:23"
     },
     {
       "from": "route",
@@ -1212,7 +1212,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays (rand(4) + 1) percent of its wealth, 1 to 4 percent; the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
-      "src": "gm_HandleMsg19GrantBonusAndFavor:35"
+      "src": "gm_HandleMsg19GrantBonusAndFavor:?"
     },
     {
       "from": "route",
@@ -1252,7 +1252,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
-      "src": "gm_HandleMsg1aDropFavor:22"
+      "src": "gm_HandleMsg1aDropFavor:23"
     },
     {
       "from": "op-1a",
@@ -1266,7 +1266,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The favor between the entity and that person drops by rand(5) * 2 + 6. A message tells the entity.",
-      "src": "gm_HandleMsg1aDropFavor:29"
+      "src": "gm_HandleMsg1aDropFavor:30"
     },
     {
       "from": "route",
@@ -1352,7 +1352,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(4) + 2) percent of its own wealth from nowhere (source -1). The message also names a number from 3 to 8, the degree of kinship of the relative (\"%i time removed\").",
-      "src": "gm_ApplyEntityPercentDebit:19"
+      "src": "gm_ApplyEntityPercentDebit:24"
     },
     {
       "from": "route",

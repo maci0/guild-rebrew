@@ -153,7 +153,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBuildingDamageEvent:40",
+      "src": "he_RunBuildingDamageEvent:42",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -180,7 +180,7 @@
         "he_FreeAction"
       ],
       "doc": "Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6.",
-      "src": "he_RunBuildingDamageEvent:22"
+      "src": "he_RunBuildingDamageEvent:24"
     },
     {
       "from": "s0",
@@ -190,7 +190,7 @@
         "he_FreeAction"
       ],
       "doc": "No category 6 building: nothing happens.",
-      "src": "he_RunBuildingDamageEvent:40"
+      "src": "he_RunBuildingDamageEvent:42"
     }
   ],
   "notes": [

@@ -98,7 +98,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Byte +0x5a of the entered building has mask 1 while a room is requested. The world HUD loop then does nothing with the request (d2_RunWorldHudLoop:145)."
+      "doc": "Byte +0x5a of the entered building has mask 1 while a room is requested. The world HUD loop then does nothing with the request (d2_RunWorldHudLoop:146)."
     },
     {
       "name": "close_requested",
@@ -276,7 +276,7 @@
       "event": "hud-consumes",
       "guard": "room_found && entry_locked",
       "doc": "A room was requested but the building has mask 1 in byte +0x5a. The HUD loop copies the room id into the building and runs the next frame; the flag stays set until other code clears it.",
-      "src": "d2_RunWorldHudLoop:145"
+      "src": "d2_RunWorldHudLoop:146"
     },
     {
       "from": "pending",
@@ -289,7 +289,7 @@
         "gm_RunGebaeudeVisit"
       ],
       "doc": "The HUD loop enters the interior (plain building type) or runs the visit (other non-warehouse). Neither callee clears the flag after a successful entry; they clear it only when gm_CanEnterGebaeude refuses (d2_EnterGebaeudeInterior:25, gm_RunGebaeudeVisit:16). Inside, the interior loops call d3_UpdateBuildingInteriorState, which moves to the requested room and clears the flag once the main room 0xfd is the requested one (d3_UpdateBuildingInteriorState:27).",
-      "src": "d2_RunWorldHudLoop:149"
+      "src": "d2_RunWorldHudLoop:150"
     },
     {
       "from": "pending",
@@ -299,7 +299,7 @@
         "d3_FocusCameraOnEntity"
       ],
       "doc": "A warehouse, or a request without a room, only moves the camera to the building, and the HUD loop clears the flag.",
-      "src": "d2_RunWorldHudLoop:168"
+      "src": "d2_RunWorldHudLoop:169"
     }
   ],
   "notes": [

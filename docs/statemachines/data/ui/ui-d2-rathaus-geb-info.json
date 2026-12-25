@@ -134,7 +134,7 @@
         "refresh = 1"
       ],
       "doc": "A listed building changed its state, for example it was sold. The list is rebuilt so the player never sees stale rows.",
-      "src": "d2_OpenRathausGebInfo:61"
+      "src": "d2_OpenRathausGebInfo:62"
     },
     {
       "from": "listing",
@@ -149,7 +149,7 @@
         "d2_EnterBuildingObjekt"
       ],
       "doc": "The player clicks a building that belongs to someone else and has enough money for it. The game enters that building.",
-      "src": "d2_OpenRathausGebInfo:72"
+      "src": "d2_OpenRathausGebInfo:73"
     },
     {
       "from": "listing",
@@ -160,14 +160,14 @@
         "gm_CheckEntityStock"
       ],
       "doc": "The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays.",
-      "src": "d2_OpenRathausGebInfo:74"
+      "src": "d2_OpenRathausGebInfo:?"
     },
     {
       "from": "listing",
       "to": "listing",
       "event": "row-click",
       "doc": "The player clicks one of their own buildings. Nothing happens.",
-      "src": "d2_OpenRathausGebInfo:73"
+      "src": "d2_OpenRathausGebInfo:74"
     },
     {
       "from": "listing",
@@ -180,7 +180,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player right-clicks to leave. The camera and UI mode are restored and the list closes at the end of this frame.",
-      "src": "d2_OpenRathausGebInfo:66"
+      "src": "d2_OpenRathausGebInfo:67"
     },
     {
       "from": "listing",
@@ -190,7 +190,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_OpenRathausGebInfo:83"
+      "src": "d2_OpenRathausGebInfo:85"
     }
   ],
   "notes": [

@@ -39,7 +39,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt:36 on the record found by house and serial."
+      "doc": "f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt:42 on the record found by house and serial."
     },
     {
       "name": "paid",
@@ -160,7 +160,7 @@
     }
   ],
   "notes": [
-    "Only he_RunMeisterpruefungNoticePrompt:35-36 of he_RunMeisterpruefungNoticePrompt (the write of +0xb0) were read for this machine.",
+    "Only he_RunMeisterpruefungNoticePrompt:41-42 of he_RunMeisterpruefungNoticePrompt (the write of +0xb0) were read for this machine.",
     "Kind 0x7e is the question box for a waiting 0x7f record; its \"yes\" sets +0xb0 of that record. The 0x7e handlers carry Meisterpruefung (master craftsman exam) names, but kinds 0x24 to 0x26 run that exam. No original name of the offer was found; the texts here are 0x10ba and 0x10bb."
   ]
 }

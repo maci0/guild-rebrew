@@ -311,7 +311,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartAmtsbewerbung:95",
+      "src": "ai_StartAmtsbewerbung:96",
       "doc": "At least one office is open to the actor."
     },
     {
@@ -349,7 +349,7 @@
       "from": "c-priv",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung:102",
+      "src": "ai_StartAmtsbewerbung:103",
       "doc": "The privilege action is not possible either."
     },
     {
@@ -361,13 +361,13 @@
       ],
       "returns": "10",
       "doc": "The character will apply for the office that was drawn. out1 = {type 10, a office type}.",
-      "src": "ai_StartAmtsbewerbung:99"
+      "src": "ai_StartAmtsbewerbung:100"
     },
     {
       "from": "c-office",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung:102",
+      "src": "ai_StartAmtsbewerbung:103",
       "doc": "The drawn candidate is not a regular office."
     }
   ],

@@ -150,7 +150,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The target can be raided. The two button scroll appears.",
-      "src": "d2_OpenRaubzugDialog:20"
+      "src": "d2_OpenRaubzugDialog:21"
     },
     {
       "from": "open",
@@ -167,7 +167,7 @@
         "d3snd_PlayWorkerOrderVoice"
       ],
       "doc": "The player confirms with characters selected. The raid order is sent, the player loses 1 action point and a worker voice acknowledges.",
-      "src": "d2_OpenRaubzugDialog:49"
+      "src": "d2_OpenRaubzugDialog:50"
     },
     {
       "from": "open",
@@ -181,7 +181,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms without any character selected. A message box says nobody is selected and the dialog closes.",
-      "src": "d2_OpenRaubzugDialog:54"
+      "src": "d2_OpenRaubzugDialog:55"
     },
     {
       "from": "open",
@@ -191,7 +191,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenRaubzugDialog:59"
+      "src": "d2_OpenRaubzugDialog:60"
     },
     {
       "from": "open",
@@ -201,7 +201,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenRaubzugDialog:29"
+      "src": "d2_OpenRaubzugDialog:30"
     },
     {
       "from": "open",
@@ -212,10 +212,10 @@
         "sv_ClearObjectSelection"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed and control returns to the caller.",
-      "src": "d2_OpenRaubzugDialog:63"
+      "src": "d2_OpenRaubzugDialog:64"
     }
   ],
   "notes": [
-    "The id list of packet 0x75 holds 8 entries, but d2_OpenRaubzugDialog:43-48 copies every selected entity without a limit. A ninth overwrites the target building id (+0x58) and a tenth the interior building id (+0x5c) of the packet."
+    "The id list of packet 0x75 holds 8 entries, but d2_OpenRaubzugDialog:44-49 copies every selected entity without a limit. A ninth overwrites the target building id (+0x58) and a tenth the interior building id (+0x5c) of the packet."
   ]
 }

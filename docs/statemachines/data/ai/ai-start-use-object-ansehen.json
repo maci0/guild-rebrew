@@ -339,7 +339,7 @@
       ],
       "returns": "0",
       "doc": "Nobody of the wanted gender is liked enough.",
-      "src": "ai_StartUseObjectAnsehen:103"
+      "src": "ai_StartUseObjectAnsehen:110"
     },
     {
       "from": "c-use",
@@ -353,8 +353,8 @@
         "gm_RandomMod"
       ],
       "returns": "0x1c",
-      "doc": "The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (ai_StartUseObjectAnsehen:101,112).",
-      "src": "ai_StartUseObjectAnsehen:105"
+      "doc": "The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (ai_StartUseObjectAnsehen:101,119).",
+      "src": "ai_StartUseObjectAnsehen:112"
     },
     {
       "from": "c-use",
@@ -367,7 +367,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Object 0x170 is offered to the method table with request code 3 and a method takes it.",
-      "src": "ai_StartUseObjectAnsehen:121"
+      "src": "ai_StartUseObjectAnsehen:135"
     },
     {
       "from": "c-use",
@@ -378,7 +378,7 @@
       ],
       "returns": "0",
       "doc": "No method takes the use request for object 0x170.",
-      "src": "ai_StartUseObjectAnsehen:126"
+      "src": "ai_StartUseObjectAnsehen:140"
     },
     {
       "from": "c-use",
@@ -388,7 +388,7 @@
       ],
       "returns": "0x1c",
       "doc": "The object is used on the actor itself.",
-      "src": "ai_StartUseObjectAnsehen:128"
+      "src": "ai_StartUseObjectAnsehen:142"
     }
   ],
   "notes": [

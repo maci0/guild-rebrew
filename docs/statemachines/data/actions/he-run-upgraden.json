@@ -149,7 +149,7 @@
       "from": "s0",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunUpgraden:69",
+      "src": "he_RunUpgraden:73",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -159,7 +159,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunUpgraden:75",
+      "src": "he_RunUpgraden:79",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -200,7 +200,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunUpgraden:42",
+      "src": "he_RunUpgraden:44",
       "doc": "The character or the building is gone at the end, so the training is dropped without a report."
     },
     {
@@ -219,7 +219,7 @@
         "he_FreeAction"
       ],
       "doc": "The training is complete because the skill is at its maximum or the time limit ran out; the house is told and the character is free again. Training finished (cap reached or deadline passed): message to the house unless the owner mutes it or no jump target object is found, the character's action slot is cleared.",
-      "src": "he_RunUpgraden:66"
+      "src": "he_RunUpgraden:70"
     }
   ],
   "notes": [

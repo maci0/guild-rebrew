@@ -146,7 +146,7 @@
       ],
       "returns": "0",
       "doc": "The witness already has this evidence. The scan returns -2 and nothing is stored.",
-      "src": "gs_AllocEvidenceSlot:19"
+      "src": "gs_AllocEvidenceSlot:21"
     },
     {
       "from": "free",
@@ -158,7 +158,7 @@
       ],
       "returns": "0",
       "doc": "All 2048 pairs are in use, so the witness gets no evidence.",
-      "src": "gs_AllocEvidenceSlot:25"
+      "src": "gs_AllocEvidenceSlot:27"
     },
     {
       "from": "free",

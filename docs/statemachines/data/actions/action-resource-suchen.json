@@ -142,7 +142,7 @@
         "he_FreeAction"
       ],
       "doc": "Both worker counts are 0: frees the record at once without releasing slots.",
-      "src": "he_RunResourceSuchen:100"
+      "src": "he_RunResourceSuchen:101"
     },
     {
       "from": "s1",
@@ -202,7 +202,7 @@
         "he_FreeAction"
       ],
       "doc": "Nothing to find: releases the slots and frees the record without a message.",
-      "src": "he_RunResourceSuchen:91"
+      "src": "he_RunResourceSuchen:92"
     },
     {
       "from": "sm1",
@@ -216,21 +216,21 @@
         "he_FreeAction"
       ],
       "doc": "The search was broken off and the workers are free. The action slot of every entity that points at this record is cleared, then the record is freed.",
-      "src": "he_RunResourceSuchen:103"
+      "src": "he_RunResourceSuchen:104"
     },
     {
       "from": "s0",
       "to": "sm1",
       "event": "cancel",
       "doc": "External write of -1 or -2 to action_state (not in this file).",
-      "src": "he_RunResourceSuchen:101"
+      "src": "he_RunResourceSuchen:102"
     },
     {
       "from": "s1",
       "to": "sm1",
       "event": "cancel",
       "doc": "External write of -1 or -2 to action_state (not in this file).",
-      "src": "he_RunResourceSuchen:101"
+      "src": "he_RunResourceSuchen:102"
     }
   ],
   "notes": [

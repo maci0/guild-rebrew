@@ -196,7 +196,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The breakout fails and the player's character stays in the cell. The player gets message 0x3fec, the owner of the building 0x3fee.",
-      "src": "d2_AttemptThiefRescue:56"
+      "src": "d2_AttemptThiefRescue:58"
     }
   ],
   "notes": [

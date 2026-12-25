@@ -261,7 +261,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBaumeister:24",
+      "src": "ai_StartBaumeister:25",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -272,7 +272,7 @@
         "gm_SumQueryEntryValues",
         "gm_RandomMod"
       ],
-      "src": "ai_StartBaumeister:28",
+      "src": "ai_StartBaumeister:29",
       "doc": "The funds are sufficient. The town buildings are inspected."
     },
     {
@@ -286,7 +286,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "First building whose repair sub-method is accepted ends the scan.",
-      "src": "ai_StartBaumeister:48"
+      "src": "ai_StartBaumeister:49"
     },
     {
       "from": "c-scan",
@@ -295,7 +295,7 @@
         "gm_RandomMod",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBaumeister:72",
+      "src": "ai_StartBaumeister:73",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -303,7 +303,7 @@
       "to": "rejected",
       "guard": "rnd8 != 0",
       "returns": "0",
-      "src": "ai_StartBaumeister:73",
+      "src": "ai_StartBaumeister:74",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -316,7 +316,7 @@
       ],
       "returns": "0x2f",
       "doc": "The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found.",
-      "src": "ai_StartBaumeister:76"
+      "src": "ai_StartBaumeister:77"
     },
     {
       "from": "c-roll",
@@ -327,7 +327,7 @@
         "ret = 0x2f"
       ],
       "returns": "0x2f",
-      "src": "ai_StartBaumeister:85",
+      "src": "ai_StartBaumeister:86",
       "doc": "No other building is free but a type 9 building is: it is upgraded to type 10."
     },
     {
@@ -342,14 +342,14 @@
         "ai_PrepareBuildSite"
       ],
       "returns": "0x2f",
-      "src": "ai_StartBaumeister:102",
+      "src": "ai_StartBaumeister:103",
       "doc": "Nothing can be upgraded, but a site for a new type 8 building was found."
     },
     {
       "from": "c-roll",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartBaumeister:108",
+      "src": "ai_StartBaumeister:109",
       "doc": "Nothing to upgrade and no site for a new building."
     }
   ],

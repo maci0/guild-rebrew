@@ -57,7 +57,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:70)."
     }
   ],
   "initial": "created",
@@ -157,7 +157,7 @@
         "cm_RequestUpdateStraftatState",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial:42",
+      "src": "he_StartCourtTrial:?",
       "doc": "The court is free: the trial keeps its default date of tomorrow at hour 10."
     }
   ],

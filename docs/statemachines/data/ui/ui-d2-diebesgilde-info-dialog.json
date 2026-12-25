@@ -128,7 +128,7 @@
     "cm_StepCommandQueue"
    ],
    "doc": "The player removes the selected entry. The dialog waits for the server and then rebuilds the list.",
-   "src": "d2_RunDiebesgildeInfoDialog:100"
+   "src": "d2_RunDiebesgildeInfoDialog:101"
   },
   {
    "from": "listed",

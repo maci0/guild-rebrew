@@ -165,7 +165,7 @@
       "to": "rejected",
       "guard": "a2 != 0",
       "returns": "0",
-      "src": "ai_StartDrohen:81",
+      "src": "ai_StartDrohen:84",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
@@ -197,7 +197,7 @@
         "gm_QueryEntities"
       ],
       "doc": "Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1}, request code 1.",
-      "src": "ai_StartDrohen:46"
+      "src": "ai_StartDrohen:49"
     },
     {
       "from": "c-home",
@@ -205,7 +205,7 @@
       "calls": [
         "gm_QueryEntities"
       ],
-      "src": "ai_StartDrohen:55",
+      "src": "ai_StartDrohen:58",
       "doc": "The actor is equipped and chooses a victim."
     },
     {
@@ -216,7 +216,7 @@
         "ai_SelectDrohenTarget"
       ],
       "returns": "0",
-      "src": "ai_StartDrohen:56",
+      "src": "ai_StartDrohen:59",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -232,7 +232,7 @@
         "ai_SelectDrohenTarget"
       ],
       "returns": "0x28",
-      "src": "ai_StartDrohen:62",
+      "src": "ai_StartDrohen:65",
       "doc": "The skill roll succeeds, so the threat itself is selected."
     },
     {
@@ -244,7 +244,7 @@
         "gm_RandomFloat01"
       ],
       "doc": "Request {type 4, a 3, b 1, f 0.0} with request code 0.",
-      "src": "ai_StartDrohen:70"
+      "src": "ai_StartDrohen:73"
     },
     {
       "from": "c-sub",
@@ -256,7 +256,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "doc": "The character first gets what it lacks: a residence, object 0x15 or, after a failed skill roll, a preparation for the threat. The records are copied at ai_StartDrohen:24,48,72.",
+      "doc": "The character first gets what it lacks: a residence, object 0x15 or, after a failed skill roll, a preparation for the threat. The records are copied at ai_StartDrohen:24,51,75.",
       "src": "ai_StartDrohen:23"
     },
     {

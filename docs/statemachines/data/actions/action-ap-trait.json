@@ -140,7 +140,7 @@
         "cm_SendSetHE"
       ],
       "doc": "A second record for the same house cancels itself: due time = now, cm_SendSetHE(-1).",
-      "src": "he_AllocApTraitAction:9"
+      "src": "he_AllocApTraitAction:11"
     },
     {
       "from": "created",
@@ -149,7 +149,7 @@
       "actions": [
         "rounds = 0"
       ],
-      "src": "he_AllocApTraitAction:13",
+      "src": "he_AllocApTraitAction:15",
       "doc": "First record of this kind for the house: the five day run starts with a cleared counter."
     },
     {

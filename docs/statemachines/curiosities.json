@@ -149,7 +149,7 @@
     "category": "bug",
     "machine": "ai-start-cannon-tower",
     "text": "When a computer player searches for a target within a favour range, for example a building of someone it likes at most 32 to 63 for a cannon tower shot, the search compares each favour with an uninitialised local variable for both bounds. A candidate passes only if its favour equals that stale value.",
-    "evidence": ["ai_FindEntityInFavorRange:38", "GOLDTL 0x004a5f6d", "ai_StartCannonTower:46"],
+    "evidence": ["ai_FindEntityInFavorRange:38", "GOLDTL 0x004a5f6d", "ai_StartCannonTower:47"],
     "basis": "source"
   },
   {
@@ -833,7 +833,7 @@
     "category": "odd",
     "machine": "he-run-taschendieb",
     "text": "Successful theft debits the victim. The return phase rolls a fresh take for each remaining thief and pays the action's owner from that total, independently of the amounts debited earlier.",
-    "evidence": ["GOLDTL 0x00552a60", "he_RunTaschendieb:118", "he_RunTaschendieb:193", "he_RunTaschendieb:225"],
+    "evidence": ["GOLDTL 0x00552a60", "he_RunTaschendieb:122", "he_RunTaschendieb:199", "he_RunTaschendieb:231"],
     "basis": "source"
   },
   {
@@ -875,7 +875,7 @@
       "GOLDTL 0x0050e670",
       "gm_GetKircheRank:13",
       "gm_GetKircheTop5:12",
-      "d2_RunAblassDialog:88"
+      "d2_RunAblassDialog:91"
     ],
     "basis": "source"
   },
@@ -892,7 +892,7 @@
     "category": "odd",
     "machine": "ui-d2-ablass-dialog",
     "text": "The dialog calculates the price using the church owner at opening. It keeps that price and crime count while open, then reads the current owner again to decide who receives the proceeds.",
-    "evidence": ["GOLDTL 0x005ab3e0", "d2_RunAblassDialog:23", "d2_RunAblassDialog:64"],
+    "evidence": ["GOLDTL 0x005ab3e0", "d2_RunAblassDialog:23", "d2_RunAblassDialog:65"],
     "basis": "source"
   },
   {
@@ -1000,7 +1000,7 @@
     "category": "odd",
     "machine": "ui-d2-weinkeller-dialog",
     "text": "The control starts at the hidden-money balance in display units. Confirming always sends a transfer request for the difference, including a zero-credit request when the displayed amount converts back to the original balance.",
-    "evidence": ["GOLDTL 0x005a3e10", "d2_RunWeinkellerDialog:24", "d2_RunWeinkellerDialog:31"],
+    "evidence": ["GOLDTL 0x005a3e10", "d2_RunWeinkellerDialog:26", "d2_RunWeinkellerDialog:33"],
     "basis": "source"
   },
   {
@@ -1034,7 +1034,7 @@
       "GOLDTL 0x004bbd70",
       "GOLDTL 0x005331cf",
       "GOLDTL 0x005331dd",
-      "gm_UpdateAmbientAnimals:66",
+      "gm_UpdateAmbientAnimals:?",
       "gm_UpdateAmbientAnimals:86"
     ],
     "basis": "native"
@@ -1044,7 +1044,7 @@
     "category": "bug",
     "machine": "ui-d2-alchemistry-workshop-dialog",
     "text": "The panel records its opening tick and activity. Each update rebuilds the statistics page if the activity differs or more than 50 ticks have elapsed from opening. The rebuild keeps the original baseline, so the elapsed-time condition stays true.",
-    "evidence": ["GOLDTL 0x00585910", "d2_RunAlchemistryWorkshopDialog:37", "d2_RunAlchemistryWorkshopDialog:170"],
+    "evidence": ["GOLDTL 0x00585910", "d2_RunAlchemistryWorkshopDialog:37", "d2_RunAlchemistryWorkshopDialog:173"],
     "basis": "source"
   },
   {
@@ -1286,7 +1286,7 @@
     "category": "odd",
     "machine": "ai-start-upgrade-zunft",
     "text": "When an upgrade is missing a ware, the planner asks for that ware as a subgoal if the market price is at least the money already in the hall. If the price is lower, it takes the separate funding path instead.",
-    "evidence": ["GOLDTL 0x004a04b0", "ai_StartUpgradeZunft:40", "ai_StartUpgradeZunft:88", "ai_StartUpgradeZunft:107"],
+    "evidence": ["GOLDTL 0x004a04b0", "ai_StartUpgradeZunft:46", "ai_StartUpgradeZunft:95", "ai_StartUpgradeZunft:114"],
     "basis": "source"
   },
   {
@@ -1640,7 +1640,7 @@
       "GOLDTL 0x005a0ad0",
       "GOLDTL 0x005a0cd0",
       "d2_ShowWirtshausDiceStep:28",
-      "d2_RenderDiceRollIcons:23"
+      "d2_RenderDiceRollIcons:?"
     ],
     "basis": "source"
   },
@@ -1883,7 +1883,7 @@
       "GOLDTL 0x0054b911",
       "GOLDTL 0x0054bcab",
       "GOLDTL 0x0054c1ad",
-      "he_CreateEventFromRequest:68"
+      "he_CreateEventFromRequest:69"
     ],
     "basis": "native"
   },
