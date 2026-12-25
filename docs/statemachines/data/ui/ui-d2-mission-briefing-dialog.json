@@ -335,7 +335,7 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_RunMissionBriefingDialog:115",
+      "src": "d2_RunMissionBriefingDialog:114",
       "calls": [
         "sb_StopVoice",
         "d2_DestroyForm"
@@ -350,7 +350,7 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_RunMissionBriefingDialog:111",
+      "src": "d2_RunMissionBriefingDialog:110",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -364,7 +364,7 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_RunMissionBriefingDialog:129",
+      "src": "d2_RunMissionBriefingDialog:128",
       "calls": [
         "d2_DestroyForm"
       ],

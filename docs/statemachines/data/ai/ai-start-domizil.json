@@ -325,7 +325,7 @@
     }
   ],
   "notes": [
-    "The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil:15-75 shows the same control flow.",
-    "The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:36,61 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary."
+    "The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil:15-77 shows the same control flow.",
+    "The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil:37,63 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary."
   ]
 }
