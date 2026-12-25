@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="292" viewBox="0 0 715 292" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">C variable naming</title>
-<desc id="description">Source declarations. File-scope variables: 1,804 other names, 136 placeholders. Source declarations. Local variables: 29,310 other names, 115 placeholders. Source declarations. Parameters: 10,893 other names, 268 placeholders.</desc>
+<desc id="description">Source declarations. File-scope variables: 1,804 other names, 136 placeholders. Source declarations. Local variables: 29,315 other names, 115 placeholders. Source declarations. Parameters: 10,896 other names, 268 placeholders.</desc>
 <rect width="715" height="292" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#251814">C variable naming</text>
@@ -17,16 +17,16 @@
 <rect x="40.00" y="138" width="590.48" height="10" fill="#0f7a42"/>
 <rect x="630.48" y="138" width="44.52" height="10" fill="#a67600"/>
 <text x="40" y="177" font-size="14" fill="#544940" text-anchor="start">Local variables</text>
-<text x="522" y="177" font-size="15" fill="#0f7a42" text-anchor="end">29,310</text>
+<text x="522" y="177" font-size="15" fill="#0f7a42" text-anchor="end">29,315</text>
 <text x="675" y="177" font-size="15" fill="#a67600" text-anchor="end">115</text>
 <rect x="40" y="186" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="186" width="632.52" height="10" fill="#0f7a42"/>
 <rect x="672.52" y="186" width="2.48" height="10" fill="#a67600"/>
 <text x="40" y="225" font-size="14" fill="#544940" text-anchor="start">Parameters</text>
-<text x="522" y="225" font-size="15" fill="#0f7a42" text-anchor="end">10,893</text>
+<text x="522" y="225" font-size="15" fill="#0f7a42" text-anchor="end">10,896</text>
 <text x="675" y="225" font-size="15" fill="#a67600" text-anchor="end">268</text>
 <rect x="40" y="234" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="234" width="619.75" height="10" fill="#0f7a42"/>
-<rect x="659.75" y="234" width="15.25" height="10" fill="#a67600"/>
+<rect x="40.00" y="234" width="619.76" height="10" fill="#0f7a42"/>
+<rect x="659.76" y="234" width="15.24" height="10" fill="#a67600"/>
 </g>
 </svg>
