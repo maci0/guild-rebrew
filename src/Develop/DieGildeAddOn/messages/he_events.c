@@ -2429,13 +2429,13 @@ void he_RunAction0x2c(char* action)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void he_StartCourtAction(void* u)
 {
-	((void (*)(void*)) he_FreeAction)(u);
+	he_FreeAction(u);
 }
 
 /* ADDRESS: GOLDTL 0x0054b140 */
 void he_FinishCourtAction(void* p)
 {
-	((void (*)(void*)) he_FreeAction)(p);
+	he_FreeAction(p);
 }
 
 #endif
@@ -2876,7 +2876,7 @@ void he_RunSkillDuelEvent(char* action_record)
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void he_StartFreeAction(void* u)
 {
-	((void (*)(void*)) he_FreeAction)(u);
+	he_FreeAction(u);
 }
 
 #endif
@@ -5394,7 +5394,7 @@ void he_RunEvent053(int a)
 	HE_FAVOR_FILTER f;
 
 	if (((HE_ACTION_RECORD*) a)->action_state == -2) {
-		((void (*)(void*)) he_FreeAction)((void*) a);
+		he_FreeAction((void*) a);
 		return;
 	}
 	io_FormatTextBuffer(
@@ -5430,7 +5430,7 @@ void he_RunEvent053(int a)
 		q += 0x21c;
 		id = 0;
 	} while ((int) q < ((int) gm_EntitySlotTable + 0x65402));
-	((void (*)(void*)) he_FreeAction)((void*) a);
+	he_FreeAction((void*) a);
 #if defined(REBREW_GOLDDETL)
 #undef gm_ActiveTownIndex
 #undef gm_CityDisplayNames
@@ -5675,7 +5675,7 @@ void he_RunGambleBet(char* entity)
 		);
 	}
 done:
-	((int (*)(char*)) he_FreeAction)(entity);
+	he_FreeAction(entity);
 }
 
 #if !defined(REBREW_GOLDDETL)
@@ -5684,7 +5684,7 @@ void he_AllocSellObjekt(void* record)
 {
 	*(S14b*) ((char*) record + 0x52) = *(S14b*) ((char*) record + 0x44);
 	if ((short) ((int (*)(int)) gm_RandomMod)(2) != 0) {
-		((void (*)(void*)) he_FreeAction)(record);
+		he_FreeAction(record);
 	}
 }
 
@@ -5881,7 +5881,7 @@ void he_RunAction0x5a(char* action)
 			}
 		}
 		else {
-			((void (*)(void*)) he_FreeAction)(action);
+			he_FreeAction(action);
 		}
 	}
 }
@@ -5910,7 +5910,7 @@ void he_RunPeriodicStipend(char* u)
 			((HE_ACTION_RECORD*) u)->f_ac.s32
 		);
 		if (--((HE_ACTION_RECORD*) u)->f_b0 == 0) {
-			((void (*)(void*)) he_FreeAction)(u);
+			he_FreeAction(u);
 			return;
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
@@ -5918,7 +5918,7 @@ void he_RunPeriodicStipend(char* u)
 		break;
 	case -1:
 	case -2:
-		((void (*)(void*)) he_FreeAction)(u);
+		he_FreeAction(u);
 		break;
 	}
 }
@@ -6540,10 +6540,10 @@ void he_RunTalentBoost(char* actionRecord)
 			}
 		}
 		cm_RequestUpdateResidenceDecor(row->entity_id.s32);
-		((void (*)(void*)) he_FreeAction)(actionRecord);
+		he_FreeAction(actionRecord);
 		return;
 	}
-	((void (*)(void*)) he_FreeAction)(actionRecord);
+	he_FreeAction(actionRecord);
 }
 #pragma optimize("", on)
 
@@ -6697,7 +6697,7 @@ void he_RunPlagueEvent(char* ev)
 				}
 			}
 		}
-		((void (*)(void*)) he_FreeAction)(ev);
+		he_FreeAction(ev);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) ev)->flags.u8 & 4) {
@@ -11244,7 +11244,7 @@ void he_RunOfficeAudit(char* action)
 			gm_AddTime((unsigned char*) action + 0x52, 1, 0, 0);
 			return;
 		}
-		((void (*)(void*)) he_FreeAction)((unsigned char*) action);
+		he_FreeAction((unsigned char*) action);
 	}
 }
 

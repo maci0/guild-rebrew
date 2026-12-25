@@ -3380,7 +3380,7 @@ void gm_RolloverBuilding0x16Stats(void)
 					char text[0x200];
 
 					io_FormatTextBuffer(text, 0x18a1, e, e->f_69.s16, e->f_65.s32);
-					((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+					he_MessageBoxQuickjump(
 						(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[e->slot_index.u16])->entity_id,
 						-1,
 						text,
@@ -3396,7 +3396,7 @@ void gm_RolloverBuilding0x16Stats(void)
 					char text2[0x200];
 
 					io_FormatTextBuffer(text2, 0x18a2, e, e->f_69.s16, e->f_65.s32);
-					((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+					he_MessageBoxQuickjump(
 						(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[e->slot_index.u16])->entity_id,
 						-1,
 						text2,

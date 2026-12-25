@@ -757,8 +757,7 @@ void he_RunProduktion(char* action)
 							nachricht_typ = 0x60d;
 						}
 						if (bild[0]) {
-							((int (*)(int, int, char*, unsigned char, int, int, int, char*, char*))
-								 he_MessageBoxQuickjump)(
+							he_MessageBoxQuickjump(
 								*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
 								((HE_ACTION_RECORD*) action)->serial,
 								text,
@@ -771,8 +770,7 @@ void he_RunProduktion(char* action)
 							);
 						}
 						else {
-							((int (*)(int, int, char*, unsigned char, int, int, int, char*, char*))
-								 he_MessageBoxQuickjump)(
+							he_MessageBoxQuickjump(
 								*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
 								((HE_ACTION_RECORD*) action)->serial,
 								text,
@@ -1011,7 +1009,7 @@ void he_RunProduktion(char* action)
 					nachricht_typ = 0x60d;
 				}
 				if (haushalt != 0) {
-					((int (*)(int, int, char*, unsigned char, int, int, int, char*, char*)) he_MessageBoxQuickjump)(
+					he_MessageBoxQuickjump(
 						*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
 						((HE_ACTION_RECORD*) action)->serial,
 						text,
@@ -1024,7 +1022,7 @@ void he_RunProduktion(char* action)
 					);
 				}
 				else {
-					((int (*)(int, int, char*, unsigned char, int, int, int, char*, char*)) he_MessageBoxQuickjump)(
+					he_MessageBoxQuickjump(
 						*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
 						((HE_ACTION_RECORD*) action)->serial,
 						text,
