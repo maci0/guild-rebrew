@@ -7472,11 +7472,6 @@ char d3_GetDefaultRenderResult(void)
 	return 1;
 }
 
-/* ADDRESS: GOLDTL 0x00436fc0 */
-void d3_ShutdownFinalNoop(void)
-{
-}
-
 /* ADDRESS: GOLDTL 0x00436fd0 */
 /* ADDRESS: GOLDDETL 0x004304d0 */
 void d3_FilterTextureMipMaps(void* p)
@@ -9102,8 +9097,8 @@ void d3_SetFogRange(float a, float b)
 			d3_ViewportZNear,
 			b,
 			d3_ProjectionDist,
-			d3_ViewportScreenWidth,
-			d3_ViewportScreenHeight
+			*(int*) &d3_ViewportScreenWidth,
+			*(int*) &d3_ViewportScreenHeight
 		);
 	}
 	d3_InvalidateSceneRenderCache(0);
@@ -9139,8 +9134,8 @@ void d3_SetFog(float fog_start, float fog_end, int fog_color)
 				d3_ViewportZNear,
 				d3_FogCutoffZ,
 				d3_ProjectionDist,
-				d3_ViewportScreenWidth,
-				d3_ViewportScreenHeight
+				*(int*) &d3_ViewportScreenWidth,
+				*(int*) &d3_ViewportScreenHeight
 			);
 		}
 		d3_SceneFogStart = fog_start;
@@ -9178,8 +9173,8 @@ void d3_SetFog(float fog_start, float fog_end, int fog_color)
 				d3_ViewportZNear,
 				d3_FogCutoffZ,
 				d3_ProjectionDist,
-				d3_ViewportScreenWidth,
-				d3_ViewportScreenHeight
+				*(int*) &d3_ViewportScreenWidth,
+				*(int*) &d3_ViewportScreenHeight
 			);
 		}
 		d3_SceneFogStart = fog_start;
@@ -9722,9 +9717,9 @@ typedef struct {
 	float y;
 	float cw;
 	float ch;
-	int f54;
-	int f58;
-	int f5c;
+	float f54;
+	float f58;
+	float f5c;
 } D3C_52_D3_INIT_CONFIG;
 /* SIZE 0x60 */
 
@@ -9783,9 +9778,9 @@ typedef struct {
 	float y;
 	float cw;
 	float ch;
-	int f4c;
-	int f50;
-	int f54;
+	float f4c;
+	float f50;
+	float f54;
 } D3C_52_D3_INIT_CONFIG;
 /* SIZE 0x58 */
 
@@ -10516,6 +10511,11 @@ void d3_Shutdown(void)
 	d3_ResetLightBuffers();
 	d3_ObjectBasePathDir = 0;
 	d3_ShutdownFinalNoop();
+}
+
+/* ADDRESS: GOLDTL 0x00436fc0 */
+void d3_ShutdownFinalNoop(void)
+{
 }
 
 #endif
@@ -12385,7 +12385,7 @@ void d3_ReleaseFloorGeometryBuffers(char* p);
 /* forward decl removed: d3_TraverseSceneObjects defined above */
 void d3_FreeObjectInflatedBanks(char* object);
 #else
-void d3_UniverseCleanupNoop(void);
+void d3_UniverseCleanupNoop(int);
 /* forward decl removed: d3_ReleaseTerrainSurfaces defined above */
 #endif
 
@@ -12415,7 +12415,7 @@ char d3_DeinitUniverse(int flags)
 #else
 	if (d3_CurrentFloor != 0) {
 		if ((flags & 2) != 0) {
-			d3_UniverseCleanupNoop();
+			d3_UniverseCleanupNoop((int) d3_CurrentFloor);
 		}
 		d3_ReleaseTerrainSurfaces((char*) d3_CurrentFloor);
 	}
@@ -12434,7 +12434,7 @@ void d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor);
 /* forward decl removed: d3_InflateObject defined above */
 #else
 void d3_RebuildFloorMeshes(char* floor);
-void d3_UniverseFloorInitNoop(void);
+void d3_UniverseFloorInitNoop(int floor);
 #endif
 void d3sm_Rebuild(int map, int floor);
 
@@ -12465,7 +12465,7 @@ char d3_InitUniverse(int flags)
 	if (d3_CurrentFloor != 0) {
 		d3_RebuildFloorMeshes((char*) d3_CurrentFloor);
 		if ((flags & 2) != 0) {
-			d3_UniverseFloorInitNoop();
+			d3_UniverseFloorInitNoop((int) d3_CurrentFloor);
 		}
 	}
 #endif
@@ -12681,7 +12681,7 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	hardware = g_633450;
 	d3_SceneRenderLock = 1;
 	if (hardware) {
-		d3_ClearViewport();
+		((void (*)(void*)) d3_ClearViewport)(d3_ViewportRect);
 	}
 	else {
 		d3_ClearSoftwareViewport(d3_ViewportRect, (g_6334a0 >> 16) & 0xff, (g_6334a0 >> 8) & 0xff, g_6334a0 & 0xff);
@@ -12878,7 +12878,7 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 1);
 		v3 = (int) d3_VisibleObjectListHead;
 		while (v3) {
-			d3_RenderRootSceneObjects(v3);
+			((unsigned char (*)(int, int)) d3_RenderRootSceneObjects)(v3, 0);
 			v3 = *(int*) (v3 + 0x1f0);
 		}
 		if (*(int*) &d3_PlanarReflectionTarget) {
@@ -12888,8 +12888,8 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 			DEV_43ad20->vtbl->SetTransform(DEV_43ad20, 0x100, (void*) outer[1]);
 			if ((outer[6] & 0x80000000) != 0) {
 				d3_SelectActiveObjectLights(
-					(float) outer[4],
-					(float) outer[5],
+					*(float*) &outer[4],
+					*(float*) &outer[5],
 					(char*) (*(int*) (*outer + 0x1cc) + 0x280),
 					(void*) d3_ReflectionMatrix,
 					(void*) d3_ReflectionNormalMatrix
@@ -12897,8 +12897,8 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 			}
 			else {
 				d3_SelectActiveObjectLights(
-					(float) outer[4],
-					(float) outer[5],
+					*(float*) &outer[4],
+					*(float*) &outer[5],
 					(char*) (*(int*) (*outer + 0x1cc) + 0x280),
 					0,
 					0
@@ -13049,14 +13049,14 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 		frames = ++d3_SceneFrameCount;
 		elapsed = now - d3_SceneLastFrameTick;
 		node = (char*) tb_TimerDelay;
-		if (elapsed > 60) {
+		if (elapsed > 60 && elapsed > 0) { /* NOLINT(misc-redundant-expression) */
 			d3_SceneFrameCount = 0;
 			d3_SceneLastFrameTick = now;
 			d3_SceneFrameRate = frames * 1000 / (elapsed * (unsigned int) node);
 		}
 		frames2 = ++d3_SceneShortFrameCount;
 		elapsed2 = now - d3_SceneLastShortTick;
-		if (elapsed2 > 10) {
+		if (elapsed2 > 10 && elapsed2 > 0) { /* NOLINT(misc-redundant-expression) */
 			d3_SceneShortFrameCount = 0;
 			d3_SceneLastShortTick = now;
 			d3_SceneShortFrameRate = frames2 * 1000 / (elapsed2 * (unsigned int) node);
@@ -18786,13 +18786,15 @@ void d3_InitializeGridCell(char* a)
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0043f690 */
-void d3_UniverseCleanupNoop(void)
+void d3_UniverseCleanupNoop(int floor)
 {
+	(void) floor;
 }
 
 /* ADDRESS: GOLDTL 0x0043f6a0 */
-void d3_UniverseFloorInitNoop(void)
+void d3_UniverseFloorInitNoop(int floor)
 {
+	(void) floor;
 }
 
 #endif
