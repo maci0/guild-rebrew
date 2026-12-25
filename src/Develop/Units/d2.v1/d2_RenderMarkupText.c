@@ -147,6 +147,8 @@ void d2_SetFieldTextId(int field, int text);
 /* Stands above its caller: MSVC 6 keeps d2_SharedTempX in a register across the call only when it has seen this
  * body. */
 #if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00468880 */
+/* ADDRESS: GOLDDE 0x00468890 */
 int d2_FindResourceByName(const char* name)
 {
 	char* row;
@@ -164,6 +166,8 @@ int d2_FindResourceByName(const char* name)
 	return -1;
 }
 #else
+/* ADDRESS: GOLDTL 0x00465950 */
+/* ADDRESS: GOLDDETL 0x00459580 */
 int d2_FindResourceByName(const char* name)
 {
 	int i;

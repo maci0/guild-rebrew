@@ -120,8 +120,7 @@ if(REBREW_BUILD_GOLD)
     --first-va infutil.c=0x00465cb0
     --first-va trees.c=0x00465df0
     --first-va unzip.c=0x00467830
-    --first-va zutil.c=0x00468760
-    --first-va useobject.c=0x005cf970)
+    --first-va zutil.c=0x00468760)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
@@ -223,8 +222,7 @@ if(REBREW_BUILD_GOLDDE)
     --first-va infutil.c=0x00465cc0
     --first-va trees.c=0x00465e00
     --first-va unzip.c=0x00467840
-    --first-va zutil.c=0x00468770
-    --first-va useobject.c=0x005cf820)
+    --first-va zutil.c=0x00468770)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
   target_link_libraries(gildegold PRIVATE ${GOLDDE_EXTERNAL_LIBS} DXGUID.lib)
   target_link_options(gildegold PRIVATE "/OPT:NOREF")

@@ -918,16 +918,6 @@ int gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 	return result;
 }
 
-#if !defined(REBREW_GOLDDETL)
-/* ADDRESS: GOLDTL 0x005dcba0 */
-/* ADDRESS: GOLD 0x0053ba90 */
-/* ADDRESS: GOLDDE 0x0053b830 */
-int gm_AlwaysAllowSpecialObjectUse(void)
-{
-	return 1;
-}
-
-#endif
 __inline static void send_hit(int id)
 {
 	Msg_gm_UseSkillModifier82Stats0And4 s;
