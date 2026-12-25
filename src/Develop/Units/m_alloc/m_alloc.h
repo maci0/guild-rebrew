@@ -44,7 +44,7 @@ struct VAL_OBJ;
 void ch_ValidateActorPtrs(struct VAL_OBJ* o);
 
 struct Group;
-void d2_ReleaseSurfaceGroup(struct Group* g);
+void d2_ReleaseSurfaceGroup(struct Group* g, void*);
 
 struct D3DTexture8Com;
 void d3_LoadTextureFromFile(
