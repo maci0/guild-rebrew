@@ -183,11 +183,7 @@ int d2_HitTestWindow(int x, int y);
 #endif
 
 void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite);
-#ifdef REBREW_GOLD
-void d2_BlitRleShapePal16(int, int, int, void*);
-#else
 void d2_BlitRleShapePal16(void);
-#endif
 int d2_ConfirmEinbruch(int unused, char* e);
 int d2_ConfirmUseObjekt(unsigned short* item);
 int d2_CreateRenderToSurface(void);

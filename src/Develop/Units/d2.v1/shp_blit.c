@@ -1,6 +1,9 @@
 /* Blitters for run-length coded shapes on 16-bit surfaces. Inferred file name. */
 /* clang-format off */
+/* The header declares d2_BlitRleShapePal16 without its parameters, as its callers need it. */
+#define d2_BlitRleShapePal16 d2_BlitRleShapePal16_void
 #include "Develop/Units/d2.v1/d2_gui.h"
+#undef d2_BlitRleShapePal16
 /* clang-format on */
 
 extern int d2_RenderSurfaceWidth;

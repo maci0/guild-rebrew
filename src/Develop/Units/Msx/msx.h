@@ -166,13 +166,7 @@ extern int msx_LastMusicSeason;
 extern char msx_LastOutdoorTrackName[];
 extern int msx_LastReportedDelayPeak;
 extern char* msx_LastSelectedBuilding;
-/* An 8-byte counter on a 4-byte boundary: all four clients place msx_LastThreadUpdateTick so, which neither
- * __int64 nor LARGE_INTEGER gives with the default packing. The original type is not known. */
-#pragma pack(push, 4)
-typedef struct {
-	__int64 QuadPart;
-} MSX_COUNTER;
-#pragma pack(pop)
+struct MSX_COUNTER;
 extern char* msx_LastVisitedBuilding;
 extern char msx_LocationTrackLogBuf[];
 extern float msx_MusicFrequency;

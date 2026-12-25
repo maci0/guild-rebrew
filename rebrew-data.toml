@@ -15627,13 +15627,12 @@ measured_at = "2026-12-15T07:08:44+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "ahm_CombatActionRecords"
 kind = "GLOBAL"
-type = "unsigned char[928]"
-size = 928
+type = "unsigned char[920]"
+size = 920
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-15T07:08:44+00:00"
+updated_by = "data"
+updated_at = "2026-12-25T02:10:39+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x1002c050".verification]
 status = "EXACT"
@@ -115219,16 +115218,15 @@ measured_at = "2026-12-15T07:08:44+00:00"
 ["SERVERDE.0x1002a188"]
 storage_kind = "object"
 link_symbol = "_ahm_CombatActionRecords"
-type = "unsigned char[928]"
+type = "unsigned char[920]"
 name = "ahm_CombatActionRecords"
-size = 928
+size = 920
 section = ".data"
 file = "src/Develop/DieGildeAddOn/command/command.c"
 kind = "GLOBAL"
 note = "Storage in command.c.obj .data, _ahm_CombatActionRecords, 928 bytes. Three German relocations, first at 0x1000b937."
-updated_by = "verify"
-updated_at = "2026-12-15T07:08:44+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-25T02:10:45+00:00"
 
 ["SERVERDE.0x1002a188".verification]
 status = "EXACT"

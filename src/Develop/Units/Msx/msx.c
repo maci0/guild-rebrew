@@ -21,6 +21,13 @@ __int64 msx_PerfCounterFreq = 0;
 char msx_TrackLogBuffer[256] = {0};
 char msx_VolumeLogBuffer[256] = {0};
 int msx_MasterFadeStartTime = 0;
+/* An 8-byte counter on a 4-byte boundary: all four clients place msx_LastThreadUpdateTick so, which neither
+ * __int64 nor LARGE_INTEGER gives with the default packing. The original type is not known. */
+#pragma pack(push, 4)
+typedef struct MSX_COUNTER {
+	__int64 QuadPart;
+} MSX_COUNTER;
+#pragma pack(pop)
 MSX_COUNTER msx_LastThreadUpdateTick = {0};
 int msx_LastReportedDelayPeak = 0;
 int msx_ThreadStopFlag = 0;
