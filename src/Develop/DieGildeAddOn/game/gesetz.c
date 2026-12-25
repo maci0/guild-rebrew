@@ -1781,7 +1781,6 @@ int CountMatchingStraftatEntries(int entity_id, int player_slot)
 #if defined(REBREW_GOLD)
 #define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
 #define cm_CrimeRecords (*(unsigned char (*)[1]) cm_CrimeRecords)
-#define gm_LookupEntityRecordById ((unsigned char* (*)(int) ) gm_LookupEntityRecordById)
 /* ADDRESS: GOLD 0x004f41b0 */
 /* ADDRESS: GOLDDE 0x004f41b0 */
 unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int* out_count)
@@ -1821,7 +1820,7 @@ unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int
 		if (*(int*) ((char*) cm_CrimeRecords + off + 0x16) == a1->entity_id.s32) {
 			goto next;
 		}
-		ent = gm_LookupEntityRecordById(*(int*) ((char*) cm_CrimeRecords + off + 0x16));
+		ent = (unsigned char*) gm_LookupEntityRecordById(*(int*) ((char*) cm_CrimeRecords + off + 0x16));
 		if (ent == 0) {
 			goto next;
 		}
@@ -1878,7 +1877,6 @@ unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int
 	}
 	return 0;
 }
-#undef gm_LookupEntityRecordById
 #undef cm_CrimeRecords
 #undef cm_CrimeEvidenceLinks
 
@@ -1886,7 +1884,6 @@ unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int
 
 #if !defined(REBREW_GOLD)
 #define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
-#define gm_LookupEntityRecordById ((unsigned char* (*)(int) ) gm_LookupEntityRecordById)
 /* ADDRESS: GOLDTL 0x004f65a0 */
 /* ADDRESS: GOLDDETL 0x004e2380 */
 void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1, int cap, int* out, int* out_count)
@@ -1925,7 +1922,8 @@ void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1,
 		if (((STRAFTAT_RECORD*) ((char*) cm_CrimeRecords + off))->target_id == a1->entity_id.s32) {
 			goto next;
 		}
-		ent = gm_LookupEntityRecordById(((STRAFTAT_RECORD*) ((char*) cm_CrimeRecords + off))->target_id);
+		ent =
+			(unsigned char*) gm_LookupEntityRecordById(((STRAFTAT_RECORD*) ((char*) cm_CrimeRecords + off))->target_id);
 		if (ent == 0) {
 			goto next;
 		}
@@ -1982,7 +1980,6 @@ void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1,
 	}
 	return 0;
 }
-#undef gm_LookupEntityRecordById
 #undef cm_CrimeEvidenceLinks
 
 #endif

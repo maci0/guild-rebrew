@@ -2024,9 +2024,6 @@ done:
 		(void*) (context)                                                                                              \
 	)
 #endif
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(int, int, int, void*, struct list*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLDDETL 0x0055a0d0 */
 /* ADDRESS: GOLDDE 0x0056bac0 */
 int d3_CountBuildStageMeshes(char* action)
@@ -2048,7 +2045,7 @@ int d3_CountBuildStageMeshes(char* action)
 	sprintf(buf, "he_%i", ((HE_ACTION_RECORD*) action)->serial);
 	l.handle = (int) d3_FindSceneObject(0, 0x1c0, 0, buf);
 	l.count = 0;
-	d3_VisitSceneObjects(d3_ActiveScene, l.handle, 0x2c0, d3_CollectObjectCallback, &l);
+	d3_VisitSceneObjects(d3_ActiveScene, l.handle, 0x2c0, (int) d3_CollectObjectCallback, &l);
 	for (i = 1; i < l.count; i++) {
 		n = 0;
 		((D3_OBJECT*) l.e[i])->pick_mask = 0;
@@ -2074,9 +2071,6 @@ int d3_CountBuildStageMeshes(char* action)
 	d3_SelectSceneContext(saved, 1);
 	return best;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 #if defined(REBREW_GOLD)
 #undef d3_VisitSceneObjects
 #endif

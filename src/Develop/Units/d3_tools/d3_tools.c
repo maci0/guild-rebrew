@@ -5455,7 +5455,6 @@ float d3_Smoothstep(float lo, float hi, float x)
 
 #if defined(REBREW_GOLD)
 #define d3_SetNodePosition ((void (*)(char*, float*)) d3_SetNodePosition)
-#define d3_FindSceneObject ((D3_OBJECT_VIEW_GOLD * (*)(char*, int, char*, char*) ) d3_FindSceneObject)
 /* ADDRESS: GOLD 0x004172e0 */
 /* ADDRESS: GOLDDE 0x004172e0 */
 void d3_UpdateSunRays(char* object)
@@ -5481,7 +5480,7 @@ void d3_UpdateSunRays(char* object)
 		D3_OBJECT_VIEW_GOLD* light;
 		float rotation[3];
 
-		light = d3_FindSceneObject(0, 8, 0, "pLicht");
+		light = (D3_OBJECT_VIEW_GOLD*) d3_FindSceneObject(0, 8, 0, "pLicht");
 		if (light != 0) {
 			a = light->rotationY.f32 - *(float*) (object + 0x88);
 			if (fabs(a) >= 0.009999999776482582) {
@@ -5537,7 +5536,6 @@ void d3_UpdateSunRays(char* object)
 		d3_ChangeObjectTransparency(object, *(char**) (object + 0x1cc), color);
 	}
 }
-#undef d3_FindSceneObject
 #undef d3_SetNodePosition
 
 #endif
@@ -5545,7 +5543,6 @@ void d3_UpdateSunRays(char* object)
 #if !defined(REBREW_GOLD)
 static const float flt_0_002 = 0.002f;
 
-#define d3_FindSceneObject ((D3_OBJECT_VIEW_TL * (*)(char*, int, char*, char*) ) d3_FindSceneObject)
 /* ADDRESS: GOLDTL 0x00418860 */
 /* ADDRESS: GOLDDETL 0x00416660 */
 void d3_UpdateSunRays(char* object)
@@ -5571,7 +5568,7 @@ void d3_UpdateSunRays(char* object)
 		D3_OBJECT_VIEW_TL* light;
 		float rotation[3];
 
-		light = d3_FindSceneObject(0, 8, 0, "pLicht");
+		light = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 8, 0, "pLicht");
 		if (light != 0) {
 			a = light->rotationY.f32 - *(float*) (object + 0x88);
 			if (fabs(a) >= 0.009999999776482582) {
@@ -5627,7 +5624,6 @@ void d3_UpdateSunRays(char* object)
 		d3_ChangeObjectTransparency(object, *(char**) (object + 0x1cc), color);
 	}
 }
-#undef d3_FindSceneObject
 
 #endif
 /* ADDRESS: GOLD 0x00417560 */

@@ -684,7 +684,7 @@ int d3_CollectUnusedSceneObjects(char*, char**);
 void d3_ComputeObjectYawToTarget(float*, int);
 
 #if !defined(REBREW_GOLD)
-void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(), Query* context);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
 #endif
 void d3_RegisterSceneObject(char* o);
 void d3_SetNodePosition(char* o, float* pos);
@@ -3982,9 +3982,6 @@ char d3_CollectFackelObjects(char* name, FACKEL_LIST* list)
 	return list->count < 0x20;
 }
 
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(int, int, int, void*, struct FACKEL_OBJ_LIST*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLDDETL 0x004ff7f0 */
 /* ADDRESS: GOLD 0x00511630 */
 /* ADDRESS: GOLDDE 0x00511600 */
@@ -4007,9 +4004,6 @@ void d3_ReparentFackelLights(int x)
 		d3_DestroyObject((D3_OBJECT*) (l.a[i]));
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 
 #if !defined(REBREW_GOLD)
 #define d3_FreeQuadtreeNode ((void (*)(int)) d3_FreeQuadtreeNode)
@@ -4060,9 +4054,6 @@ char d3_ClassifyBuildingSceneObject(char* o)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(char*, int, int, void*, void*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLDDETL 0x004ff980 */
 /* ADDRESS: GOLDDE 0x00511790 */
 void d3_RebuildWorldScene(void)
@@ -4077,14 +4068,11 @@ void d3_RebuildWorldScene(void)
 			gm_UpdateBuildingSmokeEffect(e);
 		}
 	}
-	d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0x40, (void*) d3_ClassifyBuildingSceneObject, 0);
+	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, (void*) d3_ClassifyBuildingSceneObject, 0);
 	d3_RebuildSceneQuadtreeAndLighting();
 	d3_ReleaseUnusedSceneObjects();
 	d3sm_Rebuild(*(int*) (((char*) d3_ActiveScene) + 0xb0), d3_CurrentFloor);
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 
 /* Mark eligible scene objects for the edition's quadtree update. */
 /* ADDRESS: GOLDTL 0x00514f90 */
@@ -5594,9 +5582,6 @@ void d3_SetExteriorLightingDefaults(void)
 #define d3_FindSceneObject(root, flags, ptr, name)                                                                     \
 	d3_FindSceneObject((char*) (root), (flags), (char*) (ptr), (char*) (name))
 #endif
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(int, int, int, void*, Player_d3_SetupInteriorScene*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLDDETL 0x005016c0 */
 /* ADDRESS: GOLDDE 0x00513400 */
 void d3_SetupInteriorScene(Player_d3_SetupInteriorScene* p, void* unit)
@@ -5644,9 +5629,6 @@ void d3_SetupInteriorScene(Player_d3_SetupInteriorScene* p, void* unit)
 	d3_PrecacheAllSceneTextures(0);
 	d3_ApplySceneLightingPreset();
 }
-#if !defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 #if defined(REBREW_GOLD)
 #undef d3_FindSceneObject
 #endif

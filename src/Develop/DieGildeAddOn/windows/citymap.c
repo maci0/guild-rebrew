@@ -423,9 +423,6 @@ void d2_AddWindowFrame(int layer, int id)
 #if defined(REBREW_GOLD)
 #define d2_AddElementToWindow ((int (*)(short, short, int, int)) d2_AddElementToWindow)
 #endif
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((char* (*)(int, int, int, char*) ) d3_FindSceneObject)
-#endif
 #define tp_ch_PathGrid (*(char**) tp_ch_PathGrid)
 /* ADDRESS: GOLDTL 0x005b0230 */
 /* ADDRESS: GOLDDETL 0x00594c30 */
@@ -737,9 +734,6 @@ void d2_BuildCityScrollMap(char* town)
 	d2_UpdateWindowScroll(*(int*) win);
 }
 #undef tp_ch_PathGrid
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_AddElementToWindow
 #endif

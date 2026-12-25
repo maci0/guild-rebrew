@@ -7452,7 +7452,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 							if (((int (*)(char*, int)) d2_ShowModalMessageBox)(buf, 1)) {
 								if (req > house->f_194.s32) {
 									io_FormatTextBuffer(buf, 0x74, req);
-									d2_ShowModalMessageBox(buf, 0);
+									d2_ShowModalMessageBox((int) buf, 0);
 								}
 								else {
 									cm_SendLogAction("upgrade");
@@ -12585,12 +12585,10 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 #endif
 
 #if defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
 #define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
-#define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
 /* ADDRESS: GOLD 0x00598ea0 */
 /* ADDRESS: GOLDDE 0x00598dc0 */
 void d2_RunPlayerStammtischDialog(int building, int table)
@@ -12633,7 +12631,7 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		p = sel[0];
 		q = (int*) ip;
 		for (i = 0; i < 4; i++) {
-			ent = gm_LookupEntityRecordById(*q);
+			ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(*q);
 			if ((int) ent != p[0]) {
 				changed = 1;
 			}
@@ -12742,7 +12740,7 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 				}
 			}
 			if (buf[0] != 0) {
-				d2_ShowModalMessageBox(buf, 0);
+				d2_ShowModalMessageBox((int) buf, 0);
 			}
 		}
 		if (!main_RunFrameLoop((void*) d2_RunStammtischDialog, 0x677c7)) {
@@ -12751,22 +12749,18 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		}
 	}
 }
-#undef d2_ShowModalMessageBox
 #undef cm_SendTraceEnd
 #undef cm_SendLogAction
 #undef gm_QueryEntities
 #undef gm_StartFilteredEntitySearch
-#undef gm_LookupEntityRecordById
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
 #define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
-#define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
 /* ADDRESS: GOLDTL 0x005a2080 */
 /* ADDRESS: GOLDDETL 0x00586f00 */
 void d2_RunPlayerStammtischDialog(int building, int table)
@@ -12808,7 +12802,7 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		p = sel[0];
 		q = (int*) ip;
 		for (i = 0; i < 4; i++) {
-			ent = gm_LookupEntityRecordById(*q);
+			ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(*q);
 			if ((int) ent != p[0]) {
 				changed = 1;
 			}
@@ -12916,7 +12910,7 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 				}
 			}
 			if (buf[0] != 0) {
-				d2_ShowModalMessageBox(buf, 0);
+				d2_ShowModalMessageBox((int) buf, 0);
 			}
 		}
 		if (!main_RunFrameLoop((void*) d2_RunStammtischDialog, 0x677c7)) {
@@ -12925,12 +12919,10 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		}
 	}
 }
-#undef d2_ShowModalMessageBox
 #undef cm_SendTraceEnd
 #undef cm_SendLogAction
 #undef gm_QueryEntities
 #undef gm_StartFilteredEntitySearch
-#undef gm_LookupEntityRecordById
 
 #endif
 /* ADDRESS: GOLDDETL 0x00587380 */
@@ -13995,7 +13987,6 @@ void d2_RunWeinschrankMenu(void)
 }
 
 #if defined(REBREW_GOLD)
-#define d2_ShowModalMessageBox ((int (*)(int, int)) d2_ShowModalMessageBox)
 /* ADDRESS: GOLD 0x0059aeb0 */
 /* ADDRESS: GOLDDE 0x0059ad60 */
 void d2_ChooseNewLoan(char* p)
@@ -14082,7 +14073,6 @@ void d2_ChooseNewLoan(char* p)
 	}
 	d2_DestroyForm(h);
 }
-#undef d2_ShowModalMessageBox
 
 #endif
 
@@ -18203,7 +18193,7 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 						cm_RequestCopyEntityData(SPEND_ID(gm_LocalPlayerSlot), d, scale, 1);
 					}
 					io_FormatTextBuffer(buf, SPEND_FORMAT, 0x1986, 0x198a);
-					d2_ShowModalMessageBox(buf, 0);
+					d2_ShowModalMessageBox((int) buf, 0);
 					d2_DialogCloseRequested = 1;
 				}
 			}
@@ -18415,7 +18405,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 							}
 						}
 						io_FormatTextBuffer(buf, 0x1979, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + x);
-						d2_ShowModalMessageBox(buf, 0);
+						d2_ShowModalMessageBox((int) buf, 0);
 						d2_DialogCloseRequested = 1;
 					}
 				}
@@ -18473,7 +18463,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 							he_PostEntityMessage(q->handle, -1, buf, 0, 0x5ff, 0);
 						}
 						io_FormatTextBuffer(buf, 0x1973, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + q->state);
-						d2_ShowModalMessageBox(buf, 0);
+						d2_ShowModalMessageBox((int) buf, 0);
 						d2_DialogCloseRequested = 1;
 					}
 				}

@@ -496,9 +496,6 @@ void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT* state)
 	}
 }
 
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((char* (*)(int, int, int, char*) ) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDDETL 0x004aa740 */
 /* ADDRESS: GOLDDE 0x004bc2e0 */
 int gm_PickRandomBuildingPoint(float* out)
@@ -515,7 +512,7 @@ int gm_PickRandomBuildingPoint(float* out)
 		}
 	}
 	e = list[gm_RandomMod(n)];
-	r = d3_FindSceneObject(*(int*) (e + 0x61), 0x300, 0, "dummy_TUER");
+	r = d3_FindSceneObject((char*) *(int*) (e + 0x61), 0x300, 0, "dummy_TUER");
 	if (r != 0) {
 		d3_TransformPoint(r, r + 0x4c, out);
 	}
@@ -525,9 +522,6 @@ int gm_PickRandomBuildingPoint(float* out)
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
 
 /* ADDRESS: GOLDTL 0x004bc8a0 */
 /* ADDRESS: GOLDDETL 0x004aa7f0 */

@@ -1444,7 +1444,6 @@ void he_StartElectionCampaign(char* p)
 }
 
 #if defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
 #define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
 /* ADDRESS: GOLD 0x00541d80 */
 /* ADDRESS: GOLDDE 0x00541b40 */
@@ -1466,7 +1465,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id)
 	for (i = 0; i < 4; i++) {
 		char* e;
 
-		e = gm_LookupEntityRecordById(*(int*) (arr + 0x1c + i * 4));
+		e = (char*) gm_LookupEntityRecordById(*(int*) (arr + 0x1c + i * 4));
 		if (e != 0) {
 			found[n] = e;
 			n++;
@@ -1476,7 +1475,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id)
 	case 0x6c656176: {
 		char* e;
 
-		e = gm_LookupEntityRecordById(id);
+		e = (char*) gm_LookupEntityRecordById(id);
 		if (e != 0) {
 			io_FormatTextBuffer(text1, 0x189c, obj, *(unsigned short*) e);
 			for (i = 0; i < n; i++) {
@@ -1543,7 +1542,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id)
 	case 0x6a6f696e: {
 		char* e;
 
-		e = gm_LookupEntityRecordById(id);
+		e = (char*) gm_LookupEntityRecordById(id);
 		if (e != 0) {
 			io_FormatTextBuffer(text1, 0x189b, obj, *(unsigned short*) e);
 			for (i = 0; i < n; i++) {
@@ -1648,12 +1647,10 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id)
 	return;
 }
 #undef he_MessageBoxQuickjump
-#undef gm_LookupEntityRecordById
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
 #define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
 /* ADDRESS: GOLDTL 0x00549c50 */
 /* ADDRESS: GOLDDETL 0x00530130 */
@@ -1675,7 +1672,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 	for (i = 0; i < 4; i++) {
 		char* e;
 
-		e = gm_LookupEntityRecordById(*(int*) (arr + 0x1c + i * 4));
+		e = (char*) gm_LookupEntityRecordById(*(int*) (arr + 0x1c + i * 4));
 		if (e != 0) {
 			found[n] = e;
 			n++;
@@ -1685,7 +1682,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 	case 0x6c656176: {
 		char* e;
 
-		e = gm_LookupEntityRecordById(id);
+		e = (char*) gm_LookupEntityRecordById(id);
 		if (e != 0) {
 			io_FormatTextBuffer(text1, 0x189c, obj, *(unsigned short*) e);
 			for (i = 0; i < n; i++) {
@@ -1752,7 +1749,7 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 	case 0x6a6f696e: {
 		char* e;
 
-		e = gm_LookupEntityRecordById(id);
+		e = (char*) gm_LookupEntityRecordById(id);
 		if (e != 0) {
 			io_FormatTextBuffer(text1, 0x189b, obj, *(unsigned short*) e);
 			for (i = 0; i < n; i++) {
@@ -1857,7 +1854,6 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 	return;
 }
 #undef he_MessageBoxQuickjump
-#undef gm_LookupEntityRecordById
 
 #endif
 #if !defined(REBREW_GOLD)
@@ -2441,7 +2437,6 @@ void he_StartSkillDuelEvent(char* entry)
 #endif
 
 #if defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
 /* ADDRESS: GOLD 0x00543530 */
 /* ADDRESS: GOLDDE 0x005432f0 */
 void he_RunSkillDuelEvent(char* action_record)
@@ -2456,7 +2451,7 @@ void he_RunSkillDuelEvent(char* action_record)
 
 	duel_action = action_record;
 	defender_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_ac.s32);
-	attacker_entity = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b0);
+	attacker_entity = (unsigned short*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b0);
 	affected_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b4.s32);
 	if (((HE_ACTION_RECORD*) duel_action)->action_state == -2 || defender_entity == 0 || attacker_entity == 0 ||
 		affected_entity == 0) {
@@ -2549,12 +2544,10 @@ void he_RunSkillDuelEvent(char* action_record)
 		he_FreeAction(duel_action);
 	}
 }
-#undef gm_LookupEntityRecordById
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
 #define he_PostEntityMessage ((void (*)(int, int, void*, int, int, void*)) he_PostEntityMessage)
 /* ADDRESS: GOLDTL 0x0054b450 */
 /* ADDRESS: GOLDDETL 0x00531910 */
@@ -2570,7 +2563,7 @@ void he_RunSkillDuelEvent(char* action_record)
 
 	duel_action = action_record;
 	defender_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_ac.s32);
-	attacker_entity = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b0);
+	attacker_entity = (unsigned short*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b0);
 	affected_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b4.s32);
 	if (((HE_ACTION_RECORD*) duel_action)->action_state == -2 || defender_entity == 0 || attacker_entity == 0 ||
 		affected_entity == 0) {
@@ -2674,7 +2667,6 @@ void he_RunSkillDuelEvent(char* action_record)
 	}
 }
 #undef he_PostEntityMessage
-#undef gm_LookupEntityRecordById
 
 #endif
 
@@ -11156,7 +11148,6 @@ void he_InitTitleAward(char* o)
 #if defined(REBREW_GOLD)
 #define gm_GameTime (*(int*) &gm_GameTime)
 #define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
-#define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
 /* ADDRESS: GOLD 0x00552ef0 */
 /* ADDRESS: GOLDDE 0x00552ca0 */
@@ -11183,7 +11174,7 @@ void d2_ShowTitleAward(char* o)
 	if (gm_CompareGameTime(o + 0x52, &gm_GameTime) == 1) {
 		return;
 	}
-	g = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_bc);
+	g = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_bc);
 	state = ((HE_ACTION_RECORD*) o)->action_state;
 	if (state == -2 || state == -1 || *slot == 0xffff || g == 0) {
 		if (*(int*) (o + 0x74)) {
@@ -11335,7 +11326,6 @@ void d2_ShowTitleAward(char* o)
 	((HE_ACTION_RECORD*) o)->action_state = 1;
 }
 #undef d3snd_QueueSound
-#undef gm_LookupEntityRecordById
 #undef d2_CreateActionPopupSlot
 #undef gm_GameTime
 
@@ -11344,7 +11334,6 @@ void d2_ShowTitleAward(char* o)
 #if !defined(REBREW_GOLD)
 #define gm_GameTime (*(int*) &gm_GameTime)
 #define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
-#define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
 /* ADDRESS: GOLDTL 0x0055b020 */
 /* ADDRESS: GOLDDETL 0x005412d0 */
@@ -11371,7 +11360,7 @@ void d2_ShowTitleAward(char* o)
 	if (gm_CompareGameTime(o + 0x52, &gm_GameTime) == 1) {
 		return;
 	}
-	g = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_bc);
+	g = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_bc);
 	state = ((HE_ACTION_RECORD*) o)->action_state;
 	if (state == -2 || state == -1 || *slot == 0xffff || g == 0) {
 		if (*(int*) (o + 0x74)) {
@@ -11523,7 +11512,6 @@ void d2_ShowTitleAward(char* o)
 	((HE_ACTION_RECORD*) o)->action_state = 1;
 }
 #undef d3snd_QueueSound
-#undef gm_LookupEntityRecordById
 #undef d2_CreateActionPopupSlot
 #undef gm_GameTime
 

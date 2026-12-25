@@ -1805,7 +1805,6 @@ int ahm_SendFireCommand(char* obj)
 	return cm_RequestAhmCommand(&m);
 }
 
-#define gm_LookupEntityRecordById ((int (*)(int)) gm_LookupEntityRecordById)
 /* ADDRESS: GOLDTL 0x004eec60 */
 /* ADDRESS: GOLD 0x004ece60 */
 /* ADDRESS: GOLDDETL 0x004db030 */
@@ -1841,7 +1840,6 @@ int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 	}
 	return 0;
 }
-#undef gm_LookupEntityRecordById
 
 #endif
 /* cm_ExSimSpecialAction calls the next three.  Its client copy is unused, so the
@@ -1905,9 +1903,6 @@ int ahm_ClampFloatValue(float* arg1, float* arg2)
 	return 1;
 }
 
-#if !defined(REBREW_SERVER)
-#define gm_LookupEntityRecordById ((int (*)(int)) gm_LookupEntityRecordById)
-#endif
 /* Fires (activates) an alchemy entity and cleans up the
  * processing state. Finalizes the recipe output and resets
  * the alchemist for the next batch. */
@@ -1947,9 +1942,6 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 	}
 	return 0;
 }
-#if !defined(REBREW_SERVER)
-#undef gm_LookupEntityRecordById
-#endif
 
 #if defined(REBREW_SERVER)
 /* Keep diagnostic line values fixed when formatting this reconstruction. */
