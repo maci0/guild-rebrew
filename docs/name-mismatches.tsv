@@ -1,0 +1,371 @@
+# guild-rebrew names that say something else than the code does. guild-rebrew 2547921ec, addresses of Europa1400Gold_TL.exe (GOLDTL); record+offset for fields
+# tag S = read in the code, H = likely, not proven. "our name" is only a suggestion.
+# address	kind	rebrew name	our name	what it does (evidence)	tag
+00406410	fn	ch_RunAnimationEvent	ch_ActionSitDown	handler of op 0x2F, built by 0x406510 for SitDownAtOnce 0x40D790 (logs "SitDown(): Invalid character"), sets the sitting bit 0x10 at +0x8C; not any animation event	S
+004079f0	fn	ch_ExecuteTurn90	ch_ActionRotate	turns by any angle (+0x30 in degrees * 0.0174533); dreh_90_* are only the clips	S
+00411820	fn	io_InitDirectInputMouse	dinput_init	sets up mouse and keyboard: its second half creates GUID_SysKeyboard and builds the key table; "Mouse" is half of it	S
+00416a20	fn	d3_RenderSnowLines	snow_update_draw	DrawPrimitive type 4 (triangle list) with u/v; only the rain 0x415D70 draws lines	S
+004275a0	fn	evt_TrySkipIfFalseBlock	script_else	the keyword else: skips its block when the level's condition is nonzero, so when the if was TRUE	S
+00427830	fn	evt_ParseVarDecl	script_load_item	reads one top-level item: a variable or a function (token 0xC, then parameters and body)	S
+004284d0	fn	evt_RunScriptLine	script_run_with_args	runs a script with arguments: splits the text at spaces, digits become numbers, then starts main with up to 7 of them; neither a line of script nor formatted	S
+00436f70	fn	d3_SetFogEnabled	render_set_zenable_mode	SetRenderState 7 (ZENABLE) to 2 or 1 behind RasterCaps 0x40000 (W-buffer); no fog state (0x1C) touched	S
+004385e0	fn	d3_RenderRootSceneObjects	render_mesh_subsets_or_defer	draws (or queues, when translucent) the mesh parts of the one object passed in; the whole scene is another function's job	S
+00438c40	fn	d3_SetObjectPosition	scene_obj_set_offset	writes the offset +0x78..+0x80, not the position +0x4C, which 0x438B40 (their d3_SetNodePosition) sets	S
+0043a720	fn	d3_StartChildAnimByName	scene_obj_attach_point	ties the child to the parent's attachment point of that name and rebinds the parent; starts no animation	S
+00450cb0	fn	d3_CollectSceneLights	scene_collect_render_lists	empties and refills the frame's lists of visible and culled objects as well as those of the lights	S
+00450d40	fn	d3_ClassifySceneLightNode	scene_collect_render_object_cb	its first branch sorts meshes (type 4) into visible and culled; the lights follow	S
+00452420	fn	d3_FreeMeshObject	FUN_00452420	unlinks and frees a particle system with its texture and particle arrays, no mesh object	S
+00452c60	fn	d3_UpdateDirectedEmitter	FUN_00452c60	the default emitter: particles leave in random directions, only the speed comes from a vector's length	S
+00455540	fn	d3_TransformToObjectSpace	scene_obj_local_to_world	the way round: adds pivot, own matrix and own position, then the parents: object space to world	S
+00459710	fn	d3_ResetSkyDomeNormals	sky_invalidate_grid	marks the sky grid for a rebuild (count -1) and may keep each ray's compass angle (atan2 of x, z); no normals	S
+0046ff90	fn	d2_SetEditControlText	ui_text_link_splice_label	replaces a label inside the parent window's running text (moves the rest up or down); no input field	S
+00471a30	fn	d2_SetGroupVisibility	form_texture_enable	writes +0x4C of the controls, which 0x472640 sets for "disabled"; hiding is +0x48 (0x472170, 0x471AF0)	S
+0047dcf0	fn	gm_IsEntityHomeInLocalShard	person_kind01_local	looks at the owner of the workplace (+0x16C), and only for kinds 0 and 1; no home	S
+0047e220	fn	ai_RequestProductionGoods	ai_plan_clear_unused	gives up the storage slots of goods with no stock that are not planned (command 0x14); requests nothing	S
+004833a0	fn	gm_UpdateWorkerArrival	ai_master_1d_clear_ai_flag	at 7, 12 and 18 h takes one worker (kind 0x14, job 0x1C) and clears its script flag in one of four cases; no arrival	S
+00485970	fn	ai_CollectThiefGoodsResources	ai_fern_build_lists	called only by the warehouse master 0x482F20: lists what can be bought and sold over long distance; no thieves	S
+00487470	fn	ai_BuyStallGoods	ai_master_upgrade_human	renovates the master's building and buys a missing extension part (its log texts say so); no goods	S
+004888a0	fn	ai_FlagIdleWorkersForRecovery	ai_master_pick_training_staff	marks workers of low talent (+0x1B4 bit 0x10) for training, which 0x488C00 then posts; no recovery	S
+00488c00	fn	ai_DispatchWorkerRecovery	ai_master_post_training	posts action 0x16, training, for up to two marked workers and picks the weaker talent; no recovery	S
+0048cdb0	fn	ai_RebalanceCityStock	ai_fern_dispatch_recipe_led	its own log text calls it ai_MeisterTradeFernEinkauf(): the long-distance purchase (unload, sell, buy, action 0x0B)	S
+004927c0	fn	gm_ResolveWirtshausOffer	dice_game_setup	sets up a NEW game of dice: opponent, stake from the wealth, raise, who begins (0x4927C0 to its end); resolves nothing	S
+004959f0	fn	cm_TestCommandResult	ai_pre_dummy_unharmed	planner of the AI's method 1, "Unversehrtheit" (0x4A1130): returns 1 when asked for nothing special; tests no command	S
+004a48e0	fn	gm_PickRandomOrNearestBuilding	ai_pick_building_site	picks an unused scene object with the building site's prefix, near the home, near the market or at random; a site, no building	S
+004a92c0	fn	ai_PreparePrivBeleidigung	ai_pre_private_courting	the AI plans to COURT (dispatcher's case 0, whose text is "prva_WERBUNG"): needs no partner at +0x5C, looks for the other sex	S
+004a9600	fn	ai_PreparePrivWerbung	ai_pre_private_insult	the AI plans to INSULT (dispatcher's case 8, whose text is "prva_BELEIDIGUNG"); swapped with 0x4A92C0	S
+004ae260	fn	gm_IsSlotActiveBuilding	person_is_living_kind0	a PERSON's slot is used, alive and of kind 0 (0x21C a record); no building	S
+004b0e80	fn	cm_ParseChurchDebugArgument	hst_cmd_GLAUBENSWECHSEL	a handler of the game's history events: changes the faith ("KATHOLISCH"/"EVANGELISCH", percent, batch) through action 0x81; no debug argument	S
+004b1740	fn	he_ScheduleSellObjektForPersons	hst_cmd_SOELDNER_PLUENDERN	posts action 0x57 for every living person, the plundering mercenaries (0x550DA0); sells nothing	S
+004b4760	fn	gm_HasMinDynastyWealth	mission_person_wealth_min	mission test: ONE person's whole wealth (0x50DAC0) reaches the number; no family	S
+004b4a60	fn	gm_HasMinOwnedEntityPercent	mission_same_faith_percent	mission test: the share of the persons under kind 10 with the same FAITH (+0x0C) as the player's; owns nothing	S
+004b4b70	fn	gm_HasThreeEntityHoldings	mission_owns_all_crafts	mission test: ALL buildings of the classes 0x15, 0x14 and 0x12, at least three each; not three holdings	S
+004b52d0	fn	ai_FilterCandidateLimit	mission_hold_check	keeps the time since a condition holds and answers when it has held for the given minutes; the mission checks use it; no candidates	S
+004b5360	fn	gm_CountPlayerBuildingsByCategory	building_class_all_players_count	the number of buildings of a class only when players own EVERY one, else -1; not a plain count	S
+004b5630	fn	d2_RunMissionBriefingDialog	mission_success_congrats	the congratulation after a mission: voice AUFTRAEGE_ALLGEMEIN and the texts 0x1B9B, 0x1B9C in steps; no briefing	S
+004b6470	fn	d2_HandleMissionTurnEnd	mission_done_dialog	opens the dialog for a finished mission (network 0x4B60C0 or 0x4B62C0, else 0x4B62E0); no end of a turn	S
+004b6650	fn	gm_HandleMsg00DebitWealth	random_event_00	the event's own text (0x12E7+0x00) is _ZF_PERS_GELDPLUS_STEUERPLUS: the person GETS the money (first argument of 0x4C51A0 receives)	S
+004b6740	fn	gm_HandleMsg01DebitWealth	random_event_01	the event's own text (0x12E7+0x01) is _ZF_PERS_GELDPLUS_SPEKULATIONPLUS: the person GETS the money (first argument of 0x4C51A0 receives)	S
+004b6830	fn	gm_HandleMsg02PayOfficeHolder	random_event_02	the event's own text (0x12E7+0x02) is _ZF_PERS_GELDPLUS_BESTECHUNG: the person GETS the money (first argument of 0x4C51A0 receives)	S
+004b6a00	fn	gm_HandleMsg03DebitWealth	random_event_03	the event's own text (0x12E7+0x03) is _ZF_PERS_GELDPLUS_GLUECKSSPIEL: the person GETS the money (first argument of 0x4C51A0 receives)	S
+004b6af0	fn	gm_HandleMsg04DebitWealth	random_event_04	the event's own text (0x12E7+0x04) is _ZF_PERS_GELDPLUS_KIRCHENZEHNT: the person GETS the money (first argument of 0x4C51A0 receives)	S
+004b6bf0	fn	gm_ApplyEntityPercentDebit	random_event_05	the event's own text (0x12E7+0x05) is _ZF_PERS_GELDPLUS_ERBSCHAFT: the person GETS the money (first argument of 0x4C51A0 receives)	S
+004b6dc0	fn	gm_ApplyType16PercentDebit	random_event_07	the event's own text (0x12E7+0x07) is _ZF_PERS_GELDPLUS_MALLORCA: the person GETS the money (first argument of 0x4C51A0 receives)	S
+004b6fe0	fn	gm_HandleDebitPercentMsg	random_event_09	the event's own text (0x12E7+0x09) is _ZF_PERS_GELDPLUS_ZOLL: the person GETS the money (first argument of 0x4C51A0 receives)	S
+004b73b0	fn	gm_HandleMsg0dGrantBonus	random_event_0D	the event's own text (0x12E7+0x0D) is _ZF_PERS_GELDMINUS_SPEKULATIONMIN: the person PAYS (the first argument of 0x4C51A0 receives, here -1)	S
+004b74b0	fn	gm_HandleMsg0eGrantBonus	random_event_0E	the event's own text (0x12E7+0x0E) is _ZF_PERS_GELDMINUS_TASCHENDIEB_GELD: the person PAYS (the first argument of 0x4C51A0 receives, here -1)	S
+004b75c0	fn	gm_ApplyEntityPercentCredit	random_event_0F	the event's own text (0x12E7+0x0F) is _ZF_PERS_GELDMINUS_KIRCHENZEHNT: the person PAYS (the first argument of 0x4C51A0 receives, here -1)	S
+004b76e0	fn	gm_ApplyOfficePercentCredit	random_event_10	the event's own text (0x12E7+0x10) is _ZF_PERS_GELDMINUS_WOHLTAT: the person PAYS (the first argument of 0x4C51A0 receives, here -1)	S
+004b7800	fn	gm_HandleMsg11GrantBonus	random_event_11	the event's own text (0x12E7+0x11) is _ZF_PERS_GELDMINUS_LIEDER: the person PAYS (the first argument of 0x4C51A0 receives, here -1)	S
+004b7960	fn	gm_ApplyWealthPercentCredit	random_event_12	the event's own text (0x12E7+0x12) is _ZF_PERS_GELDMINUS_MITGIFT: the person PAYS (the first argument of 0x4C51A0 receives, here -1)	S
+004b8130	fn	gm_HandleMsg19GrantBonusAndFavor	random_event_19	the event's own text (0x12E7+0x19) is _ZF_PERS_GUNSTPLUS_GILDENAUSSTELLUNG: the person PAYS (the first argument of 0x4C51A0 receives, here -1)	S
+004b8d00	fn	gm_HandleMsg21ModifyHealth	random_event_21	the event's own text (0x12E7+0x21) is _ZF_PERS_UNFALL_SPIELER_AP_PLUS: gives action points, not health	S
+004b9530	fn	gm_HandleMsg24FineWorkshop	random_event_25	the event's own text (0x12E7+0x25) is _ZF_PERS_TRANSPORT_FERN_ACHSENBRUCH: the event is 0x25, not 0x24 (the cost of the new axle is right)	S
+004b9e60	fn	gm_PostRepairBuildingMessage	random_event_2A	the event's own text (0x12E7+0x2A) is _ZF_PERS_TRANSPORT_FERN_WINDE: a tail wind, only a notice; no repair, no building	S
+004ba080	fn	gm_HandleMsg2aSendAction31	random_event_2B	the event's own text (0x12E7+0x2B) is _ZF_PERS_PERSONAL_VERLAESST: the event is 0x2B, not 0x2A	S
+004ba690	fn	gm_BoostRandomBuildingLevel	random_event_2F	the event's own text (0x12E7+0x2F) is _ZF_PERS_PERSONAL_MEISTER_TALENT_PLUS: raises a master's talent, no building level	S
+004ba830	fn	gm_HandleMsg30DamageWorker	random_event_30	the event's own text (0x12E7+0x30) is _ZF_PERS_PERSONAL_MEISTER_TALENT_MINUS: lowers a master's talent, no damage	S
+004ba9f0	fn	gm_DamageRandomBuilding	random_event_31	the event's own text (0x12E7+0x31) is _ZF_PERS_GEBAEUDE_KARREN_PLUS_MINUS: a cart won or lost (object 0x134/0x135), no damage	S
+004baf60	fn	gm_NotifyEntityEventTarget	random_event_34	the event's own text (0x12E7+0x34) is _ZF_PERS_GEBAEUDE_WARENDIEBSTAHL: steals 5 to 24 % of the goods, not only a notice	S
+004bb210	fn	gm_HandleMsg39DebitWealth	random_event_39	the event's own text (0x12E7+0x39) is _ZF_PERS_SPIELER_TASCHENDIEB_GEGENSTAND_MISSLUNGEN: the person GETS the money (first argument of 0x4C51A0 receives)	S
+004bb540	fn	gm_HandleMsgGrantPercentWealth	random_event_3C	the event's own text (0x12E7+0x3C) is _ZF_PERS_SPIELER_GESUNDHEIT_PLUS_1: the person PAYS (the first argument of 0x4C51A0 receives, here -1)	S
+004bb720	fn	gm_HandleMsg3eGrantBonus	random_event_3E	the event's own text (0x12E7+0x3E) is _ZF_PERS_KRANKHEIT_ERKRANKUNG_1: the person PAYS (the first argument of 0x4C51A0 receives, here -1)	S
+004bb820	fn	gm_HandleMsg3fCheckState	random_event_3F	the event's own text (0x12E7+0x3F) is _ZF_PERS_KRANKHEIT_ERKRANKUNG_2: gives the person an illness, no check	S
+004bdbe0	fn	ai_FindPathFromNearestWalkable	nav_find_path_to_road	goes from the given cell TO the nearest road cell (type 6 or 0x0B); the start is not searched	S
+004c2860	fn	msx_StopOutdoorTrackOnSeason	music_tick	the music's whole step per frame (pause, end of a track, change of place, new track); "stopped because of seasonchange" is one branch	S
+004c5aa0	fn	cm_SendChainRecordLookup	cm_request_plant_0x2c	builds command 0x2C: building, field cell x/y, plant type, mode, action number; a planting, no lookup	S
+004c6680	fn	cm_RequestChTalkAction	fight_send_0x4e_walk	builds command 0x4E: figure's name, target cell x/y and a name to follow; a walk, no talk	S
+004c6880	fn	cm_RequestReduceLifespan	cmd_fight_poison_damage	sends command 0x52: a fighter loses health by poison (sent from the fight's effects); no years of life	S
+004c6900	fn	cm_RequestJoinLeaveElection	cm_request_0x54	sends command 0x54, the REGULARS' TABLE of the tavern (its check 0x4C7400: object 0x12D, four seats); no election	S
+004c6ae0	code	cm_RequestModifyHealth	person_spend_ap	builds command 0x5A, whose handler 0x4CD620 changes the action points (+0x194), not health	S
+004c6de0	fn	cm_SendAdjustResourceSlots	cmd_cannon_volley	sends command 0x67 for the CANNON (the only callers are cannon.c); no store	S
+004c6ea0	fn	cm_SendClearObjektResources	cm_request_0x69_route_clear	builds command 0x69 with one object number, the clearing of a cart's route; no goods	S
+004c7330	fn	cm_ValidateGeneric	command_check_office_set	the check before command 0x45 only: asks 0x4E82D0 whether the office may be set; nothing general	S
+004c7350	fn	cm_ChkClientElectionOrTrade	cm_ChkDarkCorner	the check before command 0x53: "cler" and "buy " on the dark corner (object 0x12C) of a building; no election	S
+004c7400	fn	cm_ChkJoinLeaveElection	cm_ChkRegularsTable	checks a command of the REGULARS' TABLE in the tavern (object 0x12D, four seats): join, leave, clear; no election	S
+004cf6b0	fn	d3_UpdateMineExplosions	fight_stink_bomb_update	a thrown bomb (weapon 0x176) at the end of its flight: explosion, sound "Explosion_s", crater, damage by distance; no mine (our "stink" isn't in the code either)	S
+004cfc40	fn	d3_ScheduleActionTimer	fight_damage_number_spawn	puts a number over a figure's head into one of 16 places (damage / 1 % of the maximum, speed 64); starts no action	S
+004d13d0	fn	he_QueueTradeWareCommand	fight_order_loot_build	gives a fighter order 6: fetch the thing at this cell, refused when it carries something; no trade	S
+004d14b0	fn	cut_AssignGuardOrder	fight_order_stepback_build	gives a fighter order 7: step to the best cell within 8 of its own; guards nothing	S
+004d1570	fn	cut_SendExitSlotCommand	fight_order_cheer_build	gives a fighter order 8, which has no target; nothing leaves the fight here	S
+004d1d40	fn	gm_EquipDuelist	fight_spawn_escorts	adds further persons to the fight's list (+0x80) and arms them with 0x156 or 0x158; not one duellist	S
+004d4d80	fn	cut_FinishBombThrow	fight_bomb_pickup_cb	sets the burning bomb down where the fighter stands ("ZuendschnurBrennt_l_01") and takes one off its stock; nothing is thrown	S
+004d7d30	fn	cut_ResolveSimpleCombat	fight_vote_record_sync	writes the fight's result into the vote record (+0x354 settled or not, +0x358 plunder); decides no fight	S
+004d8700	fn	gm_StartGroundPickupAnimation	fight_sub_ware_putdown	puts down what the figure carries (+0x1AC placed at the figure, shown, field emptied); only the gesture is that of picking up	S
+004d87b0	fn	cut_CancelActorActions	fight_surrender_set_loser	remembers who gave up and shows the banner 0x11B7; stops no actions	S
+004da4d0	fn	d2_AddCouncilSeatMarker	meeting_vote_pip_add	adds one vote mark (icon 0x4DF) to a candidate's window and counts it; no seat	S
+004e0210	fn	cut_PlayDuelIntroMove	duel_turn	a dueller's whole turn: 4 shoots ("kampf/schiessen_pistole"), 3 dodges, 2 insults; "INTRO" is only in the sound's name	S
+004e15c0	fn	d2_PromptDuellAcceptDialog	duel_cheat_dialog	asks the dueller whether to CHEAT (text 0x10DE _DUELL_INTRO_C2_BETRUEGEN: only 9 paces); no invitation, no acceptance	S
+004e4de0	fn	cut_WaitSeconds	cutscene_wait_pump_ms	waits the argument / 14 ticks: milliseconds, callers pass 10000 and more; not seconds	S
+004e5140	fn	d2_AppendPendingPlayerNames	cutscene_flush_texts	prints each participant's answered text (record +0x14) once, with a line break; no names	S
+004e7ff0	fn	amt_ValidateOfficeApplication	office_apply	it doesn't only check: it books the application (person +0x168, the applicants' count of one or two offices)	S
+004e9180	fn	amt_IsNextOfficeStep	office_voter_may_vote	whether the holder of an office may vote on the asked one (same group, next class of three); a voter's test, no career step	S
+004e97f0	fn	amt_PurchaseOfficeApplication	make_applicant	turns a townsperson (kind 0x13) into an applicant and GIVES them money (first argument receives), title and kind 3; buys nothing	S
+004eafe0	fn	amt_UpdateAllOffices	guild_offices_round	only the guilds' offices 0x1C to 0x22 (group 7); the game's own log calls it amt_calc_zuenfte	S
+004eb260	fn	amt_CanUpgradeBuildingTier2	guild_agitate_state	whether a guild master with a level-2 guild hall may agitate now (1; -1 done this year; -2 fewer than 5 AP); upgrades nothing	S
+004ec7d0	fn	ahm_GetWorkshopOwner	residence_alchemist	the alchemist who works in the Domizil (class 0x1E, first number of its record +0x65); neither its lord nor its owner	S
+004ee160	fn	ahm_CalcWorkshopOutputScore	residence_alchemist_pay	the alchemist's PAY per round: the round pays it to the alchemist (first argument) from the building's owner, the window shows it as text 0x4040 "Salary"; neither the building's upkeep nor its output	S
+004ee6d0	code	ahm_RequestApplyColorComponent	request_alchemist_attr	sends command 0x64: set one of the alchemist's four values (0 to 1); no colour	S
+004ee790	fn	ahm_ApplyColorComponent	apply_alchemist_attr	carries it out: value * 252 into +8..+0x0B of the Domizil's record; no colour	S
+004ee8c0	fn	ahm_AllocateEntitySlot	apply_add_recipe	puts a new recipe with its skill into the first of six free places, and two of the goods into the store; no person	S
+004eeb50	fn	ahm_SendSetFloatValue	residence_mood_add	sends command 0x64 whose handler ADDS the amount (0x4EEBB0); it doesn't set	S
+004ef2e0	fn	ls_SaveRenderSlots	cannon_table_save	writes gm_CannonLastUpdateTime and the 8 cannon records (0x170 bytes each) into the save; no picture slots	S
+004ef770	fn	ls_LoadRenderSlots	cannon_table_load	reads the same cannon table back from the save (counterpart of 0x4EF2E0)	S
+004efd70	fn	d3_ReleaseLightSlot	cannon_try_free	gives a cannon's record free once none of its three shots flies; no light	S
+004f1320	fn	cm_GetBuildingStatCount	cemetery_zombie_slots	places for graves of a cemetery's first kind: 8 to 40 by the building's level (+0x247) and the opened parts (+0x19, +0x1A)	S
+004f13a0	fn	cm_CountOccupiedBuildingStats	cemetery_zombie_used	counts the used ones of those grave places (0x44 bytes each, person not -1)	S
+004f1790	fn	gm_GetEntitySlotIndex	cemetery_grave_index	a grave's number inside its kind (four arrays at +8, +0xC, +0x10, +0x14); no person	S
+004f1ad0	fn	gm_AssignBuildingResidents	cemetery_spawn_zombies	fills free graves of a cemetery (class 0x1D) with new made-up dead; assigns no residents	S
+004f22e0	fn	gv_RequestAddCandidateToOfficePool	cemetery_send_burial	sends command 0x60/0: bury this person in that grave; no office, no candidates	S
+004f2810	fn	gv_SendExtendProductionTime	cemetery_cmd_extend_grave	sends command 0x60/2: extend a grave by years for a price; no production	S
+004f2880	fn	gv_ExtendProductionTime	cemetery_extend_grave	carries out 0x60/2: lengthens the grave's time and books the payment; no production	S
+004f2d30	fn	gv_RequestUpdateProductionProgress	cemetery_cmd_grave_amount	sends command 0x60/5: changes a grave's state by an amount; no production	S
+004f2ee0	fn	gv_ValidateEntityAction	cemetery_spawn_handler	checks the cemetery and then carries the spawning out (calls 0x4F1AD0); not only a check	S
+004f36f0	fn	gv_AssignGraveyardField	hire_candidate_pick	takes a random dead of the cemetery and sends the command that hires them; no field	S
+004f43b0	fn	gv_FindLowestCostSlot	cemetery_grave_to_tend	the grave in the worst state (+0x0C lowest and below the limit); no costs	S
+004f4ed0	fn	gm_CalcCrimeReportChance	person_class7_bonus_chance	the chance that a crime is NOT recorded (its caller drops it when the draw is below), from the best part of kind 10 in the person's class-7 buildings	S
+004f6810	fn	gm_ValidateProzessCharge	sentence_allowed	whether a SENTENCE may be passed on this person: 5 needs an office (+0x166), 7 a title (+0x0D), up to 9; no charge	S
+004faed0	fn	gm_CollectOccupancyStats	city_rating_compute	works out all ten figures of the town's rating over persons, buildings and the crime grid; not only who lives where	S
+004fcc20	fn	gm_UpdateBuildingSubsidies	round_host_rent	the townspeople in class-1 homes PAY rent to the treasury (first argument receives), by law 5; no subsidy	S
+004fd050	fn	gm_CollectAllTaxes	round_host_office_income	pays each of the 768 persons the income of their office (0x4FCDA0; money from nobody); neither interest nor a tax	S
+005001e0	fn	sim_PriorityUpdate	person_set_home_building	moves a person into a home with a free place (+0x170, count +0x65 of the old and the new house); no priority	S
+00500c50	fn	sim_SetSyncParams	time_set_hms	sets hour, minute and second of a time stamp (+4, +6, +10); nothing is synchronised	S
+005012b0	fn	gm_ResetAllEntities	buildings_clear_all	empties only the 256 BUILDINGS (stride 0xA9, 0x504130 each); persons and things stay	S
+00503930	fn	gm_SubObjectNoKill	container_stack_take	takes an amount from the stack of a container (makes the stack first if missing, so it can go below 0) and REMOVES the thing at exactly 0; not "NoKill"	S
+005053c0	fn	gm_GetWareIconId	room_floor_plan_icon_def	the picture for a ROOM (object kinds 2 and 6) from a list of 54, 0x60E + number; not for goods	S
+00505d00	fn	gm_CollectBuildingObjectSlots	building_staff_lists	sorts the PERSONS who work in a building into two groups of workers by profession, one special person and the rest; no objects	S
+00507380	fn	gm_GetItemGuild	job_guild_category	the guild (2 to 5, 7) that a PROFESSION number (+0x164) belongs to; no goods	S
+005077c0	fn	gm_SetEntityLevel	person_set_profession	SETS the person's profession +0x164 (clears +0x174 when it changes) and, for kinds 5, 6 and 7, notes the best one per trade at dynasty +0x74; ours names the side effect only, rebrew's "level" is the profession number	S
+00507d10	fn	gm_GetOppositeStatIndex	profession_rank	the RANK reached in the trade, 1 lowest to 6 highest (top profession number + 1 - number; a lower number is the better one); neither the ranks still to go nor an opposite	S
+00509120	code	gm_CalcPersonBirthDate	person_death_date	works out the date of DEATH, not of birth (the birth date is 0x509050)	S
+0050bb50	fn	gm_GetSeasonPrice	item_price_in_city	the price of an object in a TOWN's market (table of 0x2A90 bytes per town, 85 places), else its basic price; no season	S
+0050bfe0	fn	gm_GetEntityMood	building_condition	reads a BUILDING's condition +0x5C; no mood	S
+0050d170	fn	gm_GetTypeProductValue	building_type_build_cost	what a BUILDING type costs: +0x249 * 0xF00 plus its listed furnishings; no product	S
+0050d320	fn	gm_GetSeasonTreasury	person_account_money	a person's money (container +0x178) in the currency of the given TOWN; no season, no treasury	S
+0050d430	fn	gm_ResolveEntityOwnerBuilding	cart_holder_person	returns the PERSON who holds the object, or the owner (+0x25) of the building that holds it; never a building	S
+0050d530	fn	gm_GetEntityType	object_owner_slot	gives the OWNER of a thing: the person's slot whose it is, or +0x27 of the building it lies in, else 0xFFFF; no type	S
+0050dc90	fn	gm_FindBuildingOwner	building_find_master	the first person of kind 6, 7, 1 or 2 with a profession who WORKS there (+0x16C); the owner +0x27 is not asked	S
+0050df70	fn	gm_GetMsgField	item_stack_count_adj	the usable number of pieces on a stack (+0x0E), one fewer for the four container kinds 0x2A, 0x116, 0x1DB, 0x1DC; no message	S
+0050dfa0	fn	gm_GetMsgObjektField	container_item_count	how many of an object lie in a container (its contents at +0x14), through 0x50DF70; no message	S
+0050e380	fn	gm_BuildDealSummary	person_points_base	the person's ACTION POINTS of the round: 14 when they run a building themselves, minus the listed point events; the round adds 4 and gives them out, Panel_AP shows the list (text 0x1EFA _PANEL_AP); no deals	S
+0050e4a0	fn	gm_GetGuildHall	institution_house	the house of an institution: 1 the town hall's class 0x0F, 2 to 5 the four guild houses 0x17 to 0x1A; not one guild hall	S
+005100f0	fn	gm_ModifyHealth	person_spend_ap	sends command 0x5A (through 0x4C6AE0), whose handler changes the action points +0x194; no health	S
+00510170	fn	gm_IsActiveWithoutThievesGuild	person_in_town_prison	the person is IN PRISON: away (+0x1B1) and not held in a thieves' building (its +0x65); lists the prisoners of the town jail (texts 0x19AD to 0x19AF)	S
+00510bd0	fn	d3_InitBuildingSceneAnimRates	scene_lamp_default	missing blue and weaker green and strength of a scene's LIGHTS (kind 6), also in seven keys; no speeds	S
+00526010	fn	gm_CheckEntityStock	player_can_afford	whether the person has the MONEY (container +0x178, currency of the town given), otherwise message 0x75; no goods	S
+00527f10	fn	gm_CollectGebaeudeUpgrades	hud_institution_set	notes which institution's money the bar shows (1 town, else the guild of the house); no upgrades	S
+00527f60	fn	d2_RefreshTownView	screen_frame_update	builds and draws the whole frame of the game screen: buttons, date, clock, money, events; no floor plan and not the town's view	S
+0052a910	fn	d3_ToggleSceneObjFlag	light_set_lamp_offset	gives a light (+0x1E8, +0x1A4) a random value of 0.3 to 0.9, or the same negative; switches no flag	S
+00531b80	fn	gm_UpdateGraveyardFlags	sim_cart_flags	OBJECTS of class 0x1D (carts; 0x1D is the cemetery only among BUILDINGS): bit 1 of +0x20 while a flagged person of kind 1 is with the cart	S
+00531c00	fn	d2_ClearHoverTooltipSlot	speech_bubble_slot_clear	frees the place of a figure's speech bubble (called when the figure goes, +0x228); no hint under the pointer	S
+00531c40	fn	d2_SetHoverTooltip	speech_bubble_queue	queues a speech bubble over a figure, 64 places, one per figure; no pointer involved	S
+00531d20	fn	d2_UpdateHoverTooltip	person_click_remark	a CLICK on a person draws a remark and queues it as a bubble; updates nothing	S
+00532650	fn	d2_RenderHoverTooltips	speech_bubble_draw	draws the speech bubbles above the heads for 300 ticks each; no pointer involved	S
+00536740	fn	gm_HandleCannonAimInput	fight_test_shoot_and_bomb	a test control of the FIGHT: right Shift and a click shoot the person pointed at, the right button drops a bomb; no cannon, no caller	S
+0053abe0	fn	gm_InitCivicBuildings	debug_start_setup	a trial start: hands the PLAYER a home ("Home-Sweet-Home") and many workshops with goods and workers; no public buildings	S
+0053e9a0	fn	d2_RunChooseIntroMenu	difficulty_dialog	the choice of the DIFFICULTY (text 0x1ABF and following), kept as the option; the form's file is only called choosecharacter_intro	S
+00541ff0	fn	gm_UpdateEntityAgingAndTraining	person_year_of_work	adds a year in the profession (+0x174), and enters the due ones for the master's examination (0x24, "MeisterPruefung started") for 4 AP; the age +0x0A stays	S
+005421f0	fn	gm_ApplyHourlyEntityUpdates	round_year_of_work	once per ROUND over all persons: year of work, less favour of debtors, +0x1B1 down by 1; not hourly	S
+00546be0	fn	he_CancelInvalidBuildingAction	he_cancel_check	cancels an action (state -2) whose PERSON is gone, of kind 0x0F, or dead for 24 listed kinds; no building is asked	S
+00546ce0	fn	he_FreeActionsByKind	he_cancel_checks_of_person	runs that check over all actions of one PERSON; frees nothing by kind	S
+00547460	fn	he_TriggerCathedralEvent	town_council_session_start	starts action 0x22 HE_SITZUNG, the council's SESSION, for the owner of the town hall (class 0x0F); no cathedral	S
+005491c0	fn	he_ClearActivePlayerActions	town_action_0x73_restart	sets up the TOWN's action 0x73 anew; no player's action	S
+00549b90	he	he_StartElectionCampaign	HE_STAMMTISCH_start	start of action 0x2A, HE_STAMMTISCH in the game's list 0x6A4870: the regulars' table, first evening in an hour; no election	S
+00549c50	fn	gm_HandleAllianceCommand	regulars_table_messages	the regulars' table of an inn: joining, leaving, news, the bill, by four-letter orders ("leav", "new ", "exec"); no alliance	S
+0054a210	he	he_RunElectionCampaign	HE_STAMMTISCH_finish	end of action 0x2A, HE_STAMMTISCH in the game's list: runs the regulars' evenings; no campaign	S
+0054b130	he	he_StartCourtAction	HE_DROHEN_MSG_start	start of action 0x2D, HE_DROHEN_MSG (a threat's message) in the game's list, only frees itself; no court	S
+0054b140	he	he_FinishCourtAction	HE_DROHEN_MSG_finish	end of action 0x2D, HE_DROHEN_MSG in the game's list, only frees itself; no court	S
+0054b420	he	he_StartSkillDuelEvent	HE_ANSCHWAERZEN_MSG_start	start of action 0x2F, HE_ANSCHWAERZEN_MSG (a slander) in the game's list; no duel	S
+0054b450	he	he_RunSkillDuelEvent	HE_ANSCHWAERZEN_MSG_finish	end of action 0x2F, HE_ANSCHWAERZEN_MSG in the game's list: is the slander believed (text 0x1763); no duel	S
+0054da10	he	he_UpdateRobberyAction	HE_STREIFE_finish	end of action 0x43, HE_STREIFE (a patrol) in the game's list: the guards' round over their points; no robbery	S
+0054ee10	he	he_StartDuellChallenge	HE_ERPRESSUNG_start	start of action 0x45, HE_ERPRESSUNG (blackmail) in the game's list 0x6A4870: looks for evidence against the victim; no duel	S
+0054f0c0	he	he_RunDuellChallenge	HE_ERPRESSUNG_finish	end of action 0x45, HE_ERPRESSUNG in the game's list 0x6A4870: the blackmail runs out, favour -0x68; no duel	S
+00550770	he	he_StartMeisterpruefungPrompt	HE_EVT_SPENDE_start	start of action 0x54, HE_EVT_SPENDE (a donation) in the game's list 0x6A4870; no examination	S
+005507a0	he	he_RunMeisterpruefungPrompt	HE_EVT_SPENDE_finish	end of action 0x54, HE_EVT_SPENDE in the game's list 0x6A4870: 3 % of the wealth to the town (text 0x10B1) and favour with the officials; only the form's file is called Meisterpruefung	S
+00550940	he	he_InitMeisterpruefDialog	HE_EVT_BETEILIGUNG_MSG_start	start of action 0x55, HE_EVT_BETEILIGUNG_MSG (a share offered) in the game's list 0x6A4870; no examination	S
+00550980	he	he_RunMeisterpruefungExam	HE_EVT_BETEILIGUNG_MSG_finish	end of action 0x55, HE_EVT_BETEILIGUNG_MSG in the game's list 0x6A4870: paying for the share (text 0x10B4) starts action 0x56; no examination	S
+00550da0	he	he_AllocSellObjekt	HE_EVT_SOELDNER_PLUENDERN_start	start of action 0x57, HE_EVT_SOELDNER_PLUENDERN (mercenaries plunder) in the game's list 0x6A4870; allocates and sells nothing	S
+00550de0	he	cm_RequestSellObjekt	HE_EVT_SOELDNER_PLUENDERN_finish	end of action 0x57, HE_EVT_SOELDNER_PLUENDERN in the game's list 0x6A4870: goods vanish from a building (text 0x10B7); no selling command	S
+00551210	he	he_StartPeriodicStipend	HE_GELDSTRAFE_start	start of action 0x5B, HE_GELDSTRAFE (a fine) in the game's list 0x6A4870; no income	S
+00551250	he	he_RunPeriodicStipend	HE_GELDSTRAFE_finish	end of action 0x5B, HE_GELDSTRAFE in the game's list 0x6A4870: the person PAYS an instalment to nobody (first argument -1); no income	S
+00558b70	fn	he_PlaceSensenmannCamera	sensenmann_turn_to_target	turns the REAPER's figure (action +0xC8) towards the building in question; no camera	S
+0055a040	fn	he_InitOfficeAudit	he_rebellion_start	start of action 0x7D: a REBELLION or a revolt of the citizens (texts 0x10BC _H2_AUFRUHR, 0x10BE _H2_AUFSTAND), draws the order of six groups of offices; no audit, no strife among officials	S
+0055a0b0	fn	he_RunOfficeAudit	he_rebellion_finish	end of action 0x7D: the REBELLION (+0xAC 0) or revolt (1): workers of the office holders like them less, in a revolt offices may be lost; no audit	S
+0055afb0	fn	he_InitTitleAward	HE_SEAT_LETTER_start	start of action 0xA5, the letter that gives a seat of the EMPIRE (0x55B020, voices _VERLEIHUNG_REICHSAMT_...); no title	S
+0055b020	fn	d2_ShowTitleAward	HE_SEAT_LETTER_finish	end of action 0xA5: the letter that gives a seat of the EMPIRE (voices _VERLEIHUNG_REICHSAMT_...); the title +0x0D only picks the form of address	S
+0055c140	fn	he_CountEntityActions	person_pamphlet_allowed	whether the person may start action 0x35 against this victim: 0 when one already runs; the number of running ones is only an extra	S
+0055cc40	he	he_InitAction0x07Kugel	HE_MEISTER_EINSTELLEN_start	start of action 0x07, HE_MEISTER_EINSTELLEN (hiring a master) in the game's list 0x6A4870: due 15 minutes later; no ball	S
+00563e90	he	he_StartSellGebaeudeObjekt	HE_GEB_RAUM_UPGRADEN_start	start of action 0x1F, HE_GEB_RAUM_UPGRADEN in the game's list 0x6A4870: an improvement inside a building, due after 5 hours, building bit 0x80 meanwhile; no sale	S
+00563f60	he	he_RunSellGebaeudeObjekt	HE_GEB_RAUM_UPGRADEN_finish	end of action 0x1F, HE_GEB_RAUM_UPGRADEN in the game's list: puts the new object into the building (from -1, nobody) and says "An internal improvement is finished" (0x1C2B); no sale	S
+0056fcb0	fn	he_RunEntityFatigue	he_exam_watch_finish	end of action 0x7C: every 20 minutes, is the person ready for the next master's examination; then sends action 0x25 once (+0x1C8 bit 0x80000000); no tiredness	S
+005701d0	fn	he_InitEvent0x84Rumors	he_hints_start	start of action 0x84: shuffles the 26 playing HINTS (texts 0x209C and following, _HINTS_D), first at 8 o'clock; no rumours	S
+00570250	fn	he_RunEvent0x84Rumors	he_hints_finish	end of action 0x84: shows the next playing HINT (_HINTS_D, switched by the option) every 8 to 11 hours; no rumours	S
+00572770	he	he_RunFreieArbeit	HE_PRODUKTION_FERTIG_MSG_finish	end of action 0x05, HE_PRODUKTION_FERTIG_MSG in the game's list 0x6A4870; empty; no free work	S
+00572da0	he	he_RunNeueVorkommenSuchen	HE_NEUE_VORKOMMEN_SUCHEN_MSG_finish	end of action 0x0A, HE_NEUE_VORKOMMEN_SUCHEN_MSG (the game's own string in it): a leftover MESSAGE window; no search	S
+00573d90	fn	d3_AnimateBuildStage	esc_callback_tree_felled	callback of Hausbau.esc: one object of the site (a tree) falls over, 1.47 around x, and +0xD0 of the action counts down; no building stage	S
+00574150	fn	d3_CountBuildStageMeshes	geb_bauen_max_stage	the HIGHEST stage number in the names of the site's parts, not how many there are	S
+00575450	he	he_StartGebaeudeBauen	HE_MAUER_BAUEN_start	start of action 0x0E, HE_MAUER_BAUEN (building the wall) in the game's list; empty; houses are 0x0D	S
+00575460	he	he_RunGebaeudeBauen	HE_MAUER_BAUEN_finish	end of action 0x0E, HE_MAUER_BAUEN in the game's list; empty; houses are 0x0D	S
+00576070	fn	he_StartAhmBoostEssence	research_talent_start	start of action 0x97: the alchemist begins to improve one of their four VALUES (+8 of the Domizil's record); no essence, a good of the game	S
+00576180	fn	he_RunAhmBoostEssence	research_talent_step	end of action 0x97: works in the opening hours, then raises the VALUE by command 0x64; no essence	S
+005764a0	fn	ahm_HasActiveLabFeature	research_trap_set	whether the laboratory, garden or chamber (0x24B, 0x256, 0x266) has a TRAP or fault set (+0x1C days left): research stands still then; nothing is switched on	S
+005782f0	fn	gm_IncreaseEntityStat	person_sickness_health	sets +0x1C (health) by the strength of an illness: weaker with the strength above +0x20, back to the full value below it (docs/quirks.md, 0x89); no increase of a skill	S
+0057a180	fn	he_RunDeathPactCollection	he_devil_pact_due_finish	end of action 0x8E: the PACT WITH THE DEVIL falls due (text 0x40F1, posted by the seance): pay the money back, or all the children die, without children the person; no ransom, and not the Pact with Death (0x8B)	S
+0057b000	fn	he_StartMeisterpruefung	he_grave_notice_start	start of action 0x92: the lease on the family GRAVE runs out (text 0x411C); no examination	S
+0057b070	fn	he_ApplyAction0x92Favor	grave_notice_accepted	the lease on the family grave is prolonged by 10 years and paid; no favour	S
+0057b160	fn	he_RemoveAction0x92Favor	grave_notice_refused	the family grave is given up; no favour	S
+0057b1f0	fn	he_RunMeisterpruefung	he_grave_notice_finish	end of action 0x92: asks whether to prolong the lease on the grave (text 0x411C _MN_RENT_LONGER); only the form's file is called Meisterpruefung	S
+0057bf60	fn	he_ShowZigeunerMessage	curse_illness	the gypsies' curse gives the victim an ILLNESS and then tells them (texts 0x41DC to 0x41DE); more than a message	S
+0057c170	fn	he_ApplyZigeunerBetrothal	curse_quitting	the gypsies' curse makes a WORKER of the victim leave (action 0x33, text 0x41E0); no betrothal	S
+0057c2e0	fn	he_SwapZigeunerMoods	curse_talents	the gypsies' curse swaps the victim's best and worst TALENT (names 0x16B7 and following, text 0x41E1); no moods	S
+0057dd40	fn	he_GrantSmallSkillOrFavor0a4	fortune_points	gives 3 to 6 ACTION POINTS (command 0x5A); no skill, no favour	S
+0057de80	fn	d2_IsPrivilegeMessageEnabled	msg_is_filtered	1 when the message kind is switched OFF: the options tick the box when this is 0 (credits.c:262); the opposite of "enabled"	S
+0057f2e0	fn	d2_InitTutCh2GildeStep	tutorial_end_market_camera_a	at the END of a tutorial step (mode 1) enters the first market (class 10); no guild, no preparation	S
+0057f9a0	fn	cm_SendPlayerReturnToBuilding	tutorial_start_ch3_move_worker	a tutorial step sends the first WORKER of the player to the building's entrance; not the player	S
+00580290	fn	d2_PollTutorialVoiceDone	tutorial_main_ok_clicked	whether the player CLICKED on the main box of the tutorial or pressed Enter; it breaks the voice off, it doesn't wait for its end	S
+00586800	fn	d2_RunDomizilSkillDialog	ui_alchemist_bonus	the window "Pay bonus" (text 0x403A) for the alchemist: the money lifts their mood; no skill is trained	S
+005875c0	fn	d2_UpdateKanoneCamera	ui_cannon_aim_input	keys, screen edges and dragging turn the CANNON (+0x10 pitch, +0x14 yaw, +0x20 power); the picture follows elsewhere	S
+00588000	fn	d2_UpdateDealSummaryLog	ui_cannon_report_box	says what the cannon shot HIT (texts 0x406C _MN_KANONE_FEEDBACK to 0x4073); no deals	S
+005886f0	fn	d2_CalcKanoneProgress	cannon_angle_fraction	where the cannon's ANGLE stands between -15 and 45 degrees, for its bar; no progress	S
+0058a250	fn	d2_RunSpyCabinetDialog	assassin_poison_dialog	contact_VERGIFTEN of the secret cabinet: choose an office holder and have them POISONED (action 0x99, job 1); only the form's file is called kabinett_spy	S
+00594de0	fn	d2_UpdateProduktionPanels	ui_search_ore_rows	the rows of the window that LOOKS for raw materials (0x74A new search, else a known place); no production	S
+00596810	fn	d2_BuildProduktionSlotGrid	ui_market_stock_fill	fills the GOODS of a market from two stores, up to 16 places, grouped by the kind of stall (+0x1C); no production	S
+00596b10	fn	d2_LayoutProduktionSlotGrid	ui_market_stock_draw	draws those goods with both PRICES; no production	S
+005974e0	fn	d2_SyncProduktionSlotGrid	ui_goods_store_stock_fill	fills the GOODS of a shop's or cart's store (0x1DB, 0x1DC with prices); no production	S
+00597940	fn	d2_DrawProduktionSlotGrid	ui_goods_store_stock_draw	draws those goods with the price columns of the store's kind; no production	S
+0059b260	fn	d2_ShowProductionDialog	ui_search_ore_dialog	the window "Look for raw material sources" (text 0xC7), sends actions 9 and 8; no production	S
+0059ba40	fn	d2_RunProductionTradeDialog	ui_mining_dialog	the window "Mine raw materials" (text 0xCA), sends action 3; no trade	S
+0059c000	fn	d2_RunMetalProduktionDialog	ui_production_outdoor_dialog	the window "Refine raw materials" (text 0xCB) of the forest plot, the quarry AND the mine; not only metal	S
+0059c800	fn	d2_RunSchmiedeInteriorHud	room_mine_scene	the screen of the MINE: type 0x20 = 32 is "Mine" in the game's building table, the smithy is 42	S
+0059d060	fn	d2_RunTaschendiebstahlDialog	ui_robber_attack_confirm	the robber fortress sends up to 6 robbers on an ATTACK (action 0x49, HE_ANGRIFF in the game's list); only the form's file is called taschendiebstahl	S
+0059d310	fn	d2_SelectPickpocketTarget	ui_robber_attack_pick	choosing the BUILDING the robbers attack (picker 7, callback 0x59D060); no pocket is picked	S
+0059d6b0	fn	d2_ShowBriberyDialog	ui_robber_scout_confirm	the robber fortress SPIES out a building (action 0x40, HE_GEB_SPIONAGE in the game's list); only the form's file is called Bestechung	S
+0059d9b0	fn	d2_SelectBriberyTarget	ui_robber_scout_pick	choosing the building to SPY out (callback 0x59D6B0); no bribe	S
+0059e430	fn	d2_RunTutorialSchmiedeHud	ui_room_schmiede	the ordinary screen of the SMITHY (room 0x74); the tutorial only locks some of its places	S
+0059e740	fn	d2_ShowHandelSearch	ui_gather_herbs_dialog	the window for gathering HERBS (action 0x14, HE_KRAEUTER_SAMMELN in the game's list); no trade	S
+0059ecc0	fn	d2_RunHandelSuchenDialog	ui_catch_vermin_dialog	the window for catching small ANIMALS (action 0x15, HE_GETIER_FANGEN in the game's list); no trade	S
+005a3680	fn	d3_SelectTavernCardTableCity	ui_map_table_city_picker	ob_KARTENTISCH is the table with the MAP: choose a town there; no cards and no tavern	S
+005a3820	fn	d2_RunWirtshausTableMenu	ui_room_storage_hall	the screen of a STORE room (transport, store, master's letter, map table); no tavern	S
+005a66b0	fn	d2_ConfirmExchangeGoods	ui_exchange_money_messenger	confirms a MONEY messenger to another town (action 0x27, HE_GELDBOTE in the game's list, text 0x1909); no goods	S
+005add40	fn	d2_OpenTaschendiebstahlDialog	ui_attack_confirm	the box "Attack a building!" (text 0x19EE), sends action 0x49, HE_ANGRIFF in the game's list; only the form's file is called taschendiebstahl	S
+005ae1b0	fn	d2_RunRaeuberlagerMenu	ui_room_diebesgilde_aufenthalt	the THIEVES' common room (contacts burglary, scouting, attack, pickpocketing, information parchment); the robbers' fortress is class 0x10	S
+005ae3e0	fn	d2_RunWachstubeMenu	ui_room_thieves_storage_contacts	a STORE room with equipping and regeneration (contact_LAGER, _TRANSPORT, _AUSRUESTEN, _REGENERATION); no guard room	S
+005aee90	fn	d2_AttemptThiefRescue	ui_prison_break	the PLAYER breaks out of the thieves' prison (texts 0x3FEA to 0x3FEE _NEW_FLUCHT); nobody rescues a thief	S
+005af2f0	fn	ConfirmProductionSelection	ui_watch_patrol_confirm	the town guard's box "Patrol" (text 0x1A69), sends action 0x43, HE_STREIFE in the game's list; no production	S
+005af4e0	fn	d2_ShowProductionSelection	ui_watch_patrol_pick	choosing the target of the guard's PATROL (callback 0x5AF2F0); no production	S
+005afd20	fn	d2_RunZollamtMenu	ui_room_watch_office	the office of the TOWN GUARD (contact_PATROL, ob_WACHPLAN); the customs' cash box is only one thing in it	S
+005b00d0	fn	d2_FormatPriceText	map_marker_building_name	the NAME of a building ("%1G"); no price	S
+005b2220	fn	he_NotifyPlotSlotPurchase	notify_information_bought	message 0x20BC: somebody bought INFORMATION at the dark corner; no plot of land	S
+005b2560	fn	he_NotifyFeudDeclared	feud_warning	only WARNS of a feud (text 0x1339 _DYNASTY_WARNING); declared is it in 0x5B2620	S
+005b2620	fn	he_NotifyFeudEscalated	feud_declared	DECLARES the feud (text 0x1343 _DYNASTY_WAR "declares a feud with you"); it doesn't grow	S
+005b2c60	fn	he_NotifyContractDefault	cemetery_msg_insult	the message "Bad care of graves!" (text 0x4154 _NEV_GRAB_ZUSTAND); no contract	S
+005b2e50	fn	he_NotifyStorageTransfer	grave_lease_refused_message	the message that the lease on a grave was NOT prolonged (text 0x4150 _NEV_GRAB_RENT_NO); no goods	S
+005b3120	code	he_NotifyAlchemistEssence	research_letter_talent	the letter "Your alchemist has improved!" with the attribute's name (texts 0x4074, 0x4172); no essence	S
+005b3330	fn	he_NotifyAlchemistDiscovery	notify_alchemist_wrecks_room	message 0x407C: the raging alchemist wrecks a ROOM; no discovery	S
+005b33a0	fn	he_NotifyDomizilSkillGain	notify_alchemist_loses_recipe	message 0x407F: the raging alchemist LOSES a recipe; no gain	S
+005b5750	fn	d2_PromptSoeldnerAmountDialog	ui_staff_bonus_dialog	asks how large a BONUS the staff gets (text 0x1A34 _MN_PERSONALBUCH_PRAEMIE); no hiring and no mercenaries	S
+005b5eb0	fn	d2_InitWorkerOverlaySlots	ui_staff_book_fleet_build	the staff book's page "Transport Fleet" (text 0x1A1F): up to three CARTS; no workers	S
+005b6130	fn	d2_UpdateWorkerOverlaySlots	ui_staff_book_fleet_update	keeps the CARTS' rows of that page up to date (texts 0x1A3E, 0x1A3F); no workers	S
+005ba020	fn	gm_CanTradeWithObject	cart_at_building	whether the cart or object is AT the building: standing within 1350 of it, or lying in its stores; no leave to trade	S
+005c06e0	fn	d2_RunStraftatAccuseDialog	ui_threat_letter_confirm	writes a THREAT with the crimes known of the person (texts 0x1752 to 0x1759), sends action 0x2E; no accusation at court	S
+005c0a30	fn	d2_OpenStraftatAccusePicker	ui_threat_letter_pick	choosing the person to THREATEN (callback 0x5C06E0); no accusation	S
+005c1090	fn	d2_OpenDuelTargetPicker	ui_pamphlet_pick	choosing whom to denigrate in a PAMPHLET (text 0x190D _MN_PAMPHLET_INFOZEILE, action 0x35); no duel	S
+005c18e0	fn	d2_ShowFestInvitation	ui_feast_dialog	the HOST plans a feast: food, drink, day, guests (texts 0x1769 to 0x1784), sends actions 0x37 HE_FEST and 0x36 HE_FEST_MSG; no invitation received	S
+005c35d0	fn	d2_RunSellGebaeudeDialog	ui_building_bid_dialog	the player OFFERS to buy somebody's building (action 0x21, HE_GEB_KAUFANGEBOT in the game's list); only the form's file is called Gebaeude_Verkaufen	S
+005cbe00	fn	d2_CollectDuelOrPruegelCandidates	person_picker_duel_spy	whom to insult (flag 0x400) and whom to SPY on (action 0x18, HE_SPIONAGE in the game's list); no brawl	S
+005cc100	fn	d2_CollectPromotionPeers	person_picker_candidates	the CANDIDATES (+0x168, the office applied for) for the offices of 0x4E93D0; neither appointed people nor equals	S
+005cfd00	fn	gm_IsActionAllowedForEntity	building_filter_match	whether a BUILDING passes the picker's filter (class bits, whose it is); no leave to act	S
+005d5d70	fn	d2_ShowDuelChallengeDialog	privilege_insult_confirm	the box for an INSULT (text 0x1D67), sends action 0x47, HE_BELEIDIGUNG in the game's list; the duel comes later, if at all	S
+005d6030	fn	gm_RunDuelChallengeAction	privilege_insult	the privilege to INSULT somebody: the AI sends action 0x47 for 2 AP, the player chooses a person (text 0x1D66); no challenge	S
+005dae70	fn	d2_ShowExpelWorkersDialog	resign_office	the player RESIGNS the own office (text 0x1E24 "Do you want to resign from your office"); the form's file name arbeiter_ausweisen is reused	S
+005dafd0	fn	gm_HandleVerhoer	release_office	releases another person from their OFFICE for 8 AP (texts 0x1E0F, 0x1E10 _PA_AMTSRAUSWURF); the form's file name verhoer is reused	S
+005dda60	fn	gm_ObjBefriendThreeRivals	item_cb_favour_three_random	perfume (text 0xFEF MOSCHUSDUFT): +20 standing with three random people of the OTHER religion or side byte; nothing about rivals	S
+005de1b0	fn	gm_ObjSabotageBuildingHealth	item_cb_sabotage_business_owner	a rage potion (text 0x100B): the target's standing with the building's owner falls, and the PEOPLE working there lose 0.1 to 0.3 of their life; the building's state isn't touched	S
+005de630	fn	gm_ObjDisruptTargetRivals	item_cb_scandal_hp	a potion of jealousy (texts 0x100D, 0x100E): the target loses 50 to 113 life and gets +20 to +51 standing with three office holders; no rivals	S
+005dec00	fn	gm_ObjBefriendOppositeGender	item_cb_favour_same_gender	the bone bracelet (text 0xFFA) is for the SAME gender: own gender 1 gives flag 2, which refuses gender 0 (0x5CF720); 0x5DD1A0 passes the other flag	S
+005deda0	fn	gm_UseSkillModifier82Stats3And5	item_cb_weaken_stat_3_48h	weakens only talent 3 (combat, text 0xFFB) by 0.35 for 48 hours; the 5 in the second place is no talent (they are 0 to 4) and has no value written beside it	S
+005e6650	fn	d2_OpenBlutracheDialog	ui_gypsy_begging_dialog	begging at the gypsies' (contact_BETTELN, text 0x41E7); only the form's file is called blutrache	S
+005e8850	fn	d3_GetDefaultParticleColor	wind_now_ptr	returns the address of the current WIND (0x6AD628), which the particles are moved by; no colour	S
+00665308	global	gv_FieldWorkerCapacity	cemetery_graves	how many GRAVES a cemetery has by level: allocates "gv_Alloc:_all_graves" (0x4F1D20); no workers	S
+00666034	global	gm_ActionClassMaskHi	building_filter_refused_classes_hi	high half of the class mask in the picker's BUILDING filter (0x5CFD8A in 0x5CFD00); no actions	S
+006752a4	global	ch_DefaultMirrorFlag	opt_char_shadow_authored	1 for shadow detail 0 and 1, 0 for 2 (0x5E22A0): whether figures use the drawn shadow; no mirror	S
+0067e964	global	gm_LastDomizilActionTick	playable_count_time	the time at which the persons of kinds 5, 6 and 7 were last counted (0x48D610 into 0x772624); no residence	S
+0068b79c	global	cut_CombatActive	meeting_owner_handle	the HANDLE of the person whose fight it is (compared with the person's +4, set from the meeting's record at 0x4D77E0); not 0 or 1	S
+00696444	table	gm_PregnancyAgeWeights	birth_chance_by_children	the chance of a birth by the number of CHILDREN counted before (0x4FF490), not by age	S
+00696560	table	gm_SeasonKindRecords	illness_table	ten rows of ILLNESSES (id, cost, limit), row = number of the illness (0x508220); no season	S
+006965d8	table	gm_ProducerInitDataTable	market_record_template	the empty market row that every town's 85 rows are copied from (0x501076, 0x506276); no producer	S
+006a25e4	global	d2_InfoPanelInventoryBtnId	panel_transport_button_id	the button "Transport" of the building's panel (0x52DF40), open when it has a store 0x116	S
+006a3424	global	gm_DebugSetupLogFlag	test_staff_town_buildings	a test switch: with it the new town gives buildings without an owner a master and WORKERS (0x512EE0); it writes no log	S
+006a4760	global	he_HandlungFilterHouse	he_search_actor_slot	the search for timed actions by the acting PERSON's slot (compares action +0x08, he.c 0x5463A0 and its next step); no house	S
+006ad620	global	d3_ProjectileTimeScale	drag_cd	the drag of the cannon ball in 0.5 * area * v * v * density * this (0x5E9870, 0x5E9DA0); no time	S
+006ad628	global	d3_DefaultParticleColor	wind_now	the WIND now (x, 0, z, strength), set by the gusts (0x5E8870); no colour	S
+006b89b0	global	d3_ShadowSupermapDepth	shadow_grid_points	points per side of the height grid made for a scene without land (0x4432D0, 0x448360: passed as size), 0x20; no depth	S
+00772624	global	gm_DomizilActionCounter	playable_person_count	counts the persons of kinds 5, 6 and 7 in all 768 places, once per round (0x48D610); neither residences nor actions	S
+00772894	global	gm_CannonAmmoKind	cannon_plan_shot_count	HOW MANY balls the planned volley has, 1 to 3: handed to 0x4F0EB0 as the count for its charge; not a kind of ammunition	S
+00772e98	global	cut_CombatAttackerEntity	fight_defender_person	the DEFENDER: its people come in at "dummy_DEFENSE_ENTRY" (0x4D1FF0); rebrew has attacker and defender the wrong way round	S
+00772e9c	global	cut_CombatDefenderEntity	fight_attacker_person	the ATTACKER: its people come in at "dummy_OFFENSE_ENTRY" (0x4D1FF0); swapped in rebrew	S
+00772f48	global	he_SalonSceneFlags	meeting_scene_dynamic_flags	the bits of the scene's moving things, kept in EVERY scene of a meeting to be set back (0x4E4230); not only the salon	S
+00772f58	global	cut_DuelHitPointsDeltaB	duel_damage_bytes	the damage taken by duellist A, who stands at "dummy_DUELLANT_A_ENTRY"; rebrew swaps A and B in the whole duel	S
+00772f5a	global	cut_DuelAccuracyBoostA	duel_curse_dodge_flags	A's curse WORKED: the other one's aim is multiplied by 0.66 (0x4DFF50, 0x4E0210); a weakening, no boost	S
+00773d64	global	gm_HeadIconAllocCursor	shelter_cursor	where the next search for a building in 0x500480 goes on (found place + 1); no icon	S
+00773d98	global	gm_QueryFilterFlag1	object_iter_whole_table	HOW the search over the objects goes on: 1 through the whole table (+0x43), 0 along the list (+0x3F) (0x502A20); it filters nothing	S
+007746cc	global	sv_SelectedBuilding	cur_room_record	the ROOM shown, an object with its handle at +2 (0x5167C0, 0x51E490); a building has it at +1	S
+007747e8	global	gm_TradeRouteInitGateFlag	debug_start	the only reader 0x514B50 starts the test game with it, nobody writes it; nothing about trade routes	S
+007747fc	global	main_PostInitMenuFlag	mo_money	MO_MONEY on the command line (0x544C50): 750000 at the start (0x5438C0); no menu	S
+00774800	global	gm_AllEntitiesControllable	debug_mode	a testing switch nobody sets: building takes 1 second, everything is allowed (0x563E90, 0x506380); more than who may be led	S
+00774828	global	main_CmdLineScenario	start_profession	the PROFESSION of the command line's BERUF=, compared with the 95 names of professions (0x544C50); no scenario	S
+00774938	global	main_FrameSkipRenderFlag	sound_weather_on	sounds of the WEATHER on or off (game.ini [Sound], 0x544C50), asked before rain and surroundings (0x5373E0); no picture	S
+00774a1c	global	d2_DealSummaryDirty	cannon_report_pending	there are new hits of the cannon to report (0x586BD0, d2_KanoneHitTable); no trade	S
+00775334	global	d2_TrainingRowCount	equipment_rows_count	number of rows of the EQUIPMENT window (0x5C6A10, 0x5C72F0); no training	S
+007774a0	global	d2_TrainingRows	equipment_rows	rows of the EQUIPMENT window (0x5C6A10, 0x5C72F0); no training	S
+007798a0	global	d2_ProduktionCategoryFilter	production_picked_input	the GOODS number of the one ingredient clicked on (0x59C000 stores ingredient_item_ids[j], 0 = none); no category	S
+0077e020	global	he_RumorMessageOrder	hint_order	mixed order of the 0x1A playing HINTS (texts 0x209C and following, _HINTS_D; 0x570250); no rumours	S
+0077e8a0	global	d2_ActionPopupFormId	event_bar_window	the window of the EVENT BAR, form Panel/Event_Leiste (0x5458B0); it doesn't pop up	S
+007e1d00	global	d2_SelectedPlayerName	start_city	the CITY of the game ([General] Stadt, default Augsburg, 0x544C50; loads "%s/%s.cty", 0x5438C0); no player's name	S
+007e1fa0	global	cm_StartingBonusChoices	rival_strengths	how strong the three rivals are, saved as opponent_a, _b, _c in game.ini (0x5E12D0); no bonus	S
+007e2700	global	d2_InsideBuildingActive	jump_pending	a JUMP into a building is under way: set and cleared inside 0x526920; it isn't 1 while one stands inside	S
+007e6060	global	d2_HoverTooltipEntries	speech_bubble_slots	the 64 SPEECH BUBBLES over figures, each kept 0x12C ticks (0x531C40, 0x532650); nothing of the mouse	S
+0085ab80	table	gm_SeasonTable	city_economy	the market of each TOWN: the index is the town (0x5020E0, 0x502450); no season	S
+009afde0	global	cut_DuelFighterA	duel_copy_b	a copy of duellist B, who comes in at "dummy_DUELLANT_B_ENTRY"; rebrew calls that one A	S
+009afde4	global	cut_DuelFighterB	duel_copy_a	a copy of duellist A, who comes in at "dummy_DUELLANT_A_ENTRY"; rebrew calls that one B	S
+009b0000	global	gm_TaskProgressCounter	fight_ai_step_counter	grows by 0x1F in every step of a fighter the computer leads (0x4D9EB8 in 0x4D8D00), read nowhere else; no progress of a task	S
+0100e720	global	ai_ArmorGoodsIds	ai_weapon_ladder_2	the second row of WEAPONS a computer player buys (0x174, 0x176, 0x15E, 0x160; bomb to crossbow by their names in A_Obj.dat, as the reader looked up); no armour	H
+0100f884	global	he_ActivePromptActorId	ui_clicked_window	the WINDOW of the last click, compared with the message window's number (+0x74 -> +8, 0x54BC90, 0x54F600); no person	S
+01040600	global	d3_ShadowRenderEnabled	shadow_grid_option	shadows laid over the ground's GRID; 0 gives the flat picture instead (0x4582D0), shadows stay on	S
+014ce8d4	global	io_LeftButtonDoubleClicked	mouse_left_held	the left button HELD over 0xF ticks or dragged over 3 pixels (0x411B80); swapped with 0x14CE8DC	S
+014ce8dc	global	io_LeftButtonDragLock	mouse_left_double_click	the DOUBLE click, a second release within 0x28 ticks (0x411B80); swapped with 0x14CE8D4	S
+014ce8e8	global	io_MiddleButtonHeld	mouse_right_held	the RIGHT button HELD LONG or DRAGGED: set after more than 0xF ticks or 3 pixels with the right button down (0x411B80), cleared on release; down alone is 0x14CE8E4, and the middle button has 0x14CE8F4 and 0x14CE8F8	S
+action+0x008	field	house	actor person slot	the acting PERSON's slot (0xFFFF none): 0x57BD80 indexes the person table with it; no building	S
+action+0x00c	field	owner	actor person id	the handle of the same acting person, for the check whether that person still lives; owns nothing	S
+action+0x05c	field	due_time_seconds_high	due second	the LOW half of the due second (i32 at +0x5C of the 14 bytes from +0x52); the high half is +0x5E	S
+building+0x027	field	slot_index	owner person index	the HOLDER who runs it ("Besitzer"): command 0x38 writes its +0x18 here, -1 leaves it (0x5059B0); equal to +0x25 except for auctioned mines, quarries and forest plots; not the building's own index	S
+person+0x008	field	health	ALIVE	100 at creation, then asked only whether 0; the health is worked out from +0x1C, +0x24 (0x4FEF80)	S
+person+0x00a	field	profession_type / value_00a	AGE	0x509050 takes it off the year for the birth date; 0x4FEF80 compares it with +0x20	S
+person+0x00c	field	side	FAITH	person card: text 0x33 "Religion" with 0x486 + value (0 Catholic, 1 "Catharic"; so spelled in _RELIGION of textbin_english.bin) (0x5918F0)	S
+person+0x00d	field	is_active / mode	TITLE	person card: text 0x37 "Title" with 0x114 + value (Gentleman, Citizen) (0x5918F0)	S
+person+0x010	field	pos_x	hit points at birth	0x4FEF80: health = age * ((+0x1C - +0x10) / +0x20) + +0x10 up to the age +0x20; no position	S
+person+0x014	field	pos_y	yearly loss of hit points	0x50A7E0: each year over +0x20 takes loss off and adds loss / rest; drawn as 30 + 7 * random; no position	S
+person+0x018	field	pos_z	full hit points at creation	copy of +0x1C at creation (0x50A7E0); no position	S
+person+0x01c	field	scale	HP	1000.0 at creation, the health of a grown person (0x4FEF80)	S
+person+0x020	field	rotation	GROWN_AT	12.0 at creation, the age up to which the health grows (0x4FEF80, 0x4FF0F0)	S
+person+0x028	field	season_born	year of death	written from the current year on death (0x506AB0) and read only for the dead: birth = +0x28 - age (0x509050)	S
+person+0x050	field	max_hp	dynasty number	next value of the dynasty counter, handed on to children (0x50A7E0); same number = same family in 0x5CF720	S
+person+0x060	field	mother_id (parameter of 0x50A7E0)	FATHER	0x4FF490 runs for a woman only (+9 == 1) and passes her SPOUSE as the first parent, which lands here	S
+person+0x064	field	father_id (parameter of 0x50A7E0)	MOTHER	0x4FF490 passes the pregnant woman herself as the second parent, which lands here	S
+person+0x080	field	slot_name / levels	TALENTS	five bytes, texts 0x16B7.. Negotiation, Handicraft, Stealth (0x5918F0); half of the parents' (0x50A7E0); entity_record.h's "levels" fits	S
+person+0x132	field	saved_method	method that runs	the planner's result; 0x495690 runs am_Methods[+0x132], nothing is kept for later	S
+person+0x164	field	age / occupation_code / stat_category	PROFESSION	person card: text 0x2C "Occupation" with 0x130 + value (0x5918F0); entity.h's "age" is the trap, occupation_code fits	S
+person+0x169	field	grade	GUILD_OFFICE	person card: listed under "Offices" with 0x253 + value (0x5918F0); no grade	S
+person+0x16c	field	home_building	WORKPLACE	0x540020 fills the master's budget from this building; the residence command writes +0x170 (0x4CB6F0)	S
+person+0x170	field	current_building	HOME	written by command 0x39 (0x4CB6F0) with the count of residents; server.dll logs the same table slot as cm_ExSetWohnsitz ("Residence is full")	S
+person+0x180	field	task_state	type of the timed action	compared with 0x28 by the start of HE_ERNTEN 0x565980, itself action 0x28: a type, no state	S
+person+0x18c	field	target_id / head_icon_id	portrait	0x639 + index into the head icons (0x4FDFE0, 0x50A7E0); entity_record.h's head_icon_id fits	S
+person+0x190	field	ai_state	action points per round	round panel 0x540020 shows it with text 0x1EFF "APs per round"; 4 at creation	S
+person+0x194	field	role_threshold / f_194	ACTION_POINTS	command 0x5A 0x4CD620 adds to it, 0..50; need 0 rests above 6 (0x47CF60)	S
+person+0x1ac	field	wealth	money given for indulgences	summed by the indulgence sale and ranked by its list; wealth is worked out by 0x5918F0's callee, not stored here	H
+person+0x1b1	field	f_1b1 / stamina_delta (command 0x5B)	GONE	count of rounds away, one less each round; above 0 the player is sent out of the town (0x4CD690) and 0x5CF720 leaves the person out	S
+person+0x1d0	field	f_1d0 / mood	strength of faith	a service moves it by +0.05 (own faith) or -0.05 (other) (0x4FD4F0); the faith law 0x4FD780 resets it	S
+person+0x1e4	field	move_speed	factor of need 3	only multiplies the increase of need 3 (0x47CF60) and moves with the years (0x4FD0A0); no figure reads it	S
+person+0x1f0	field	quest_state	id of the preset character	first dword of the preset record (0x50A7E0), else 0; read as "comes from a preset" (0x4FF8F0)	S
+person+0x210	field	patrol_target / relationship_id	person of the feud	0x47D2A0 writes the handle of the feud's partner with the counters +0x215, +0x216; no patrol	S
+type+0x233	field	price_weight	wage base	+0x234 * 0x380 * 3 (or 9) is the WAGE, no price	S
+type+0x240	field	dimension_240..242	store limits	+0x240 and +0x241 are the most SLOTS a store may get (0x487970 compares the counts +0x1C/+0x1D with them); no length or height	S
