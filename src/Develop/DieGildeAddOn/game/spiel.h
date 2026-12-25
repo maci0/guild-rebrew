@@ -296,7 +296,7 @@ int d2_ShowMedicusDialog(unsigned char* e);
 double gm_AgeAndUpdateEntity(char* entity);
 int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags);
 void gm_CollectAllTaxes(void);
-int gm_DispatchDebugActionKeys(void);
+void gm_DispatchDebugActionKeys(void);
 int gm_FindEntityCandidate(
 	unsigned short* actor,
 	int queryFlags,

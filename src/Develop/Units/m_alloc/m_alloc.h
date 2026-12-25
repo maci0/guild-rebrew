@@ -83,7 +83,11 @@ void d2_DestroyAllHudPanels(void);
 void d2_DestroyElement(int id);
 void d2_DispatchDebugHotkey(void);
 extern int d2_HudTopBarWindowId;
+#if defined(REBREW_GOLD)
+void d2_InitHudPanels(int resource_id);
+#else
 void d2_InitHudPanels(char* name);
+#endif
 void d2_LoadCityMapImage(void);
 void d2_RefreshTownView(unsigned char a0, int a1);
 void d2_ReleaseOverlaySprite(void* node);

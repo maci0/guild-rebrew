@@ -528,7 +528,11 @@ void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
 int d2_ReleaseQuadVertexBuffer(void);
 void d2_ReleaseRenderToSurface(void);
 void d2_RemoveElement(int slot);
+#if defined(REBREW_GOLD)
+void d2_RenderAllElements(void);
+#else
 void d2_RenderAllElements(int clearAll);
+#endif
 void d2_RenderAndPresentFrame(void);
 void d2_RenderCandidateStatCards(int* ctx);
 void d2_RenderDialogIconsAndText(int a);
