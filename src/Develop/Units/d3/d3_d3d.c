@@ -3101,12 +3101,10 @@ void d3d_EndScene(void)
 /* Inferred name: preserves Gold's cached blending and alpha-test transitions. */
 /* ADDRESS: GOLD 0x004387b0 */
 /* ADDRESS: GOLDDE 0x004387b0 */
-void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
+void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test)
 {
-	unsigned char key;
 	int enabled;
 
-	key = test;
 	if (blend || additive) {
 		if (d3d_balpha == 0) {
 			SET_BLEND_STATE(
@@ -3236,26 +3234,26 @@ void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
 		d3d_balpha = 0;
 		d3d_AdditiveBlend = 0;
 	}
-	if (key != d3d_ColorKeyMode) {
+	if (test != d3d_ColorKeyMode) {
 		SET_BLEND_STATE(
 			0x29,
-			key,
+			test,
 			0x52c,
 			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_COLORKEYENABLE, colorkey)")
 		);
-		d3d_ColorKeyMode = key;
+		d3d_ColorKeyMode = test;
 	}
-	enabled = key != 0 && d3d_balpha == 0;
+	enabled = test != 0 && d3d_balpha == 0;
 	if (enabled != d3d_ColorKeyEnabled) {
 		SET_BLEND_STATE(
 			0xf,
-			key != 0 && d3d_balpha == 0,
+			test != 0 && d3d_balpha == 0,
 			0x531,
 			((
 				int
 			) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ALPHATESTENABLE, colorkey && !d3d_balpha)")
 		);
-		if (key != 0) {
+		if (test != 0) {
 			unsigned char blending;
 
 			blending = d3d_balpha;
