@@ -2211,7 +2211,7 @@ void d2_SetOverlayAnimation(int, int);
 int gm_eval_SlotVoll(int, int, int);
 int d2_ShowModalMessageBox(int, int);
 int d2_CanCloseWindowDuringTutorial(void);
-int gm_NextEntityQueryMatch(void);
+void* gm_NextEntityQueryMatch(void);
 int gm_CollectBuildingStock(char* o, void* out, int producers);
 
 #if defined(REBREW_GOLD)
@@ -3756,9 +3756,6 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
 #endif
 #if defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((OBJECT_INSTANCE * (*)(void) ) gm_NextEntityQueryMatch)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
 #endif
 #if defined(REBREW_GOLD)
@@ -3766,9 +3763,6 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((OBJECT_INSTANCE * (*)(void) ) gm_NextEntityQueryMatch)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
@@ -3933,9 +3927,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #undef gm_GetMsgField
 #endif
 #if !defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
 #endif
 #if defined(REBREW_GOLD)
@@ -3945,9 +3936,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #undef gm_GetMsgField
 #endif
 #if defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_QueryEntities
 #endif
 
@@ -3958,9 +3946,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
 #endif
 #if defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((OBJECT_INSTANCE * (*)(void) ) gm_NextEntityQueryMatch)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
 #endif
 #if defined(REBREW_GOLD)
@@ -3968,9 +3953,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((OBJECT_INSTANCE * (*)(void) ) gm_NextEntityQueryMatch)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
@@ -4135,9 +4117,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #undef gm_GetMsgField
 #endif
 #if !defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
 #endif
 #if defined(REBREW_GOLD)
@@ -4145,9 +4124,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_GetMsgField
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_QueryEntities
@@ -4966,9 +4942,6 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 #define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
 #endif
 #if defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((void* (*)(void) ) gm_NextEntityQueryMatch)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
 #endif
 #if defined(REBREW_GOLD)
@@ -4985,9 +4958,6 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((void* (*)(void) ) gm_NextEntityQueryMatch)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
@@ -5128,9 +5098,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #undef cm_BeginPacketFieldDelta
 #endif
 #if !defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_GetMsgField
 #endif
 #if !defined(REBREW_GOLD)
@@ -5149,9 +5116,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #undef cm_BeginPacketFieldDelta
 #endif
 #if defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_GetMsgField
 #endif
 #if defined(REBREW_GOLD)
@@ -5166,9 +5130,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #endif
 #if defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
-#endif
-#if defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((void* (*)(void) ) gm_NextEntityQueryMatch)
 #endif
 #if defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
@@ -5187,9 +5148,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #endif
 #if !defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((void* (*)(void) ) gm_NextEntityQueryMatch)
 #endif
 #if !defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
@@ -5330,9 +5288,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #undef cm_BeginPacketFieldDelta
 #endif
 #if !defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_GetMsgField
 #endif
 #if !defined(REBREW_GOLD)
@@ -5349,9 +5304,6 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 #endif
 #if defined(REBREW_GOLD)
 #undef cm_BeginPacketFieldDelta
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_GetMsgField
@@ -14912,13 +14864,7 @@ void d2_RunWeinschrankMenu(void)
 
 #if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
-#define cm_SendCopyEntityData ((int (*)(char*)) cm_SendCopyEntityData)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(int, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_SendCopyEntityData ((int (*)(char*)) cm_SendCopyEntityData)
 #endif
 /* ADDRESS: GOLD 0x0059aeb0 */
 /* ADDRESS: GOLDDE 0x0059ad60 */
@@ -15006,27 +14952,15 @@ void d2_ChooseNewLoan(char* p)
 	}
 	d2_DestroyForm(h);
 }
-#if !defined(REBREW_GOLD)
-#undef cm_SendCopyEntityData
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
 #endif
-#if defined(REBREW_GOLD)
-#undef cm_SendCopyEntityData
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define cm_SendCopyEntityData ((int (*)(char*)) cm_SendCopyEntityData)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(int, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_SendCopyEntityData ((int (*)(char*)) cm_SendCopyEntityData)
 #endif
 /* ADDRESS: GOLDDETL 0x00588da0 */
 void d2_ChooseNewLoan(char* p)
@@ -15114,14 +15048,8 @@ void d2_ChooseNewLoan(char* p)
 	}
 	d2_DestroyForm(h);
 }
-#if !defined(REBREW_GOLD)
-#undef cm_SendCopyEntityData
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_SendCopyEntityData
 #endif
 
 #endif
@@ -20398,7 +20326,7 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 						msg.objs[n] = (unsigned char*) item;
 						n = n + 1;
 					}
-					item = gm_NextEntityQueryMatch();
+					item = (int) gm_NextEntityQueryMatch();
 				}
 			}
 			for (item = he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x40); item; item = he_fn_Handlung()) {

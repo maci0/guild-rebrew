@@ -662,7 +662,7 @@ unsigned char* gm_AddObjekt(void);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 Estate* gm_FindNextFilteredEntity(void);
 extern char* g_entity_type_table;
-OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+void* gm_NextEntityQueryMatch(void);
 float eval_ObjektPreis2Credits(int id, int a1);
 int gm_GetStorageSlotCapacity(char* slot, int unused);
 int gv_AssignGraveyardField(Player*);
@@ -4704,14 +4704,8 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 #if defined(REBREW_GOLD)
 #define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
 #endif
-#if defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((void* (*)(void) ) gm_NextEntityQueryMatch)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((void* (*)(void) ) gm_NextEntityQueryMatch)
 #endif
 /* ADDRESS: GOLD 0x00511f50 */
 void d3_UpdateBuildingSlotVisibility(char* record)
@@ -4933,13 +4927,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 	}
 }
 #if !defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_QueryEntities
@@ -4963,14 +4951,8 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 #if defined(REBREW_GOLD)
 #define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
 #endif
-#if defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((void* (*)(void) ) gm_NextEntityQueryMatch)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_NextEntityQueryMatch ((void* (*)(void) ) gm_NextEntityQueryMatch)
 #endif
 /* ADDRESS: GOLDTL 0x005156a0 */
 /* ADDRESS: GOLDDE 0x00511f20 */
@@ -5206,13 +5188,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 	}
 }
 #if !defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_NextEntityQueryMatch
 #endif
 #if defined(REBREW_GOLD)
 #undef gm_QueryEntities

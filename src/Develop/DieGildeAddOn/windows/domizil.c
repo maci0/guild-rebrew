@@ -212,7 +212,7 @@ int gm_CheckEntityStock(char*, int, char);
 ENTITY_TABLE_ENTRY_d2_ShowCabinetSpyDialog* gm_GetEntityTableEntry(char*);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 int ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float, int*);
-int cm_SendCopyEntityData(MSG_d2_ShowCabinetSpyDialog*);
+int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 void d3snd_PlaySoundEffect(int, int, char*, int);
 int d2_CheckActionBlocker(char*, int);
@@ -723,16 +723,10 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 #define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
 #endif
 #if defined(REBREW_GOLD)
-#define cm_SendCopyEntityData ((int (*)(void*)) cm_SendCopyEntityData)
-#endif
-#if defined(REBREW_GOLD)
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_SendCopyEntityData ((int (*)(void*)) cm_SendCopyEntityData)
 #endif
 #if !defined(REBREW_GOLD)
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
@@ -865,18 +859,12 @@ void d2_RunSpyCabinetDialog(int a0)
 #undef d3snd_PlaySoundEffect
 #endif
 #if !defined(REBREW_GOLD)
-#undef cm_SendCopyEntityData
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker
 #endif
 #if defined(REBREW_GOLD)
 #undef d3snd_PlaySoundEffect
 #endif
 #if defined(REBREW_GOLD)
-#undef cm_SendCopyEntityData
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker
 #endif
 
@@ -887,16 +875,10 @@ void d2_RunSpyCabinetDialog(int a0)
 #define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
 #endif
 #if defined(REBREW_GOLD)
-#define cm_SendCopyEntityData ((int (*)(void*)) cm_SendCopyEntityData)
-#endif
-#if defined(REBREW_GOLD)
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_SendCopyEntityData ((int (*)(void*)) cm_SendCopyEntityData)
 #endif
 #if !defined(REBREW_GOLD)
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
@@ -1032,16 +1014,10 @@ void d2_RunSpyCabinetDialog(int a0)
 #undef d3snd_PlaySoundEffect
 #endif
 #if !defined(REBREW_GOLD)
-#undef cm_SendCopyEntityData
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker
 #endif
 #if defined(REBREW_GOLD)
 #undef d3snd_PlaySoundEffect
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_SendCopyEntityData
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker
