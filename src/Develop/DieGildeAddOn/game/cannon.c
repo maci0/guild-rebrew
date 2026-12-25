@@ -1154,12 +1154,7 @@ int d3_ReleaseSlot170(int id)
 	return 0;
 }
 
-#if defined(REBREW_GOLD)
 #define gm_TryRecordCrime ((void (*)(int, int, int, int, int)) gm_TryRecordCrime)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_TryRecordCrime ((void (*)(int, int, int, int, int)) gm_TryRecordCrime)
-#endif
 /* ADDRESS: GOLD 0x004eeb70 */
 /* ADDRESS: GOLDTL 0x004f0a30 */
 /* ADDRESS: GOLDDETL 0x004dcd40 */

@@ -2865,12 +2865,7 @@ void d2_RunFriedhofActions(int arg)
 	}
 }
 
-#if defined(REBREW_GOLD)
 #define d2_SetElementValue ((void (*)(int, int, int, int)) d2_SetElementValue)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetElementValue ((void (*)(int, int, int, int)) d2_SetElementValue)
-#endif
 /* ADDRESS: GOLDTL 0x0058f310 */
 /* ADDRESS: GOLDDETL 0x00574fd0 */
 /* ADDRESS: GOLDDE 0x00586ab0 */

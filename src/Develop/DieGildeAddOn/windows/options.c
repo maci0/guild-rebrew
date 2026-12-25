@@ -1567,12 +1567,7 @@ void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* rec
 #if !defined(REBREW_GOLD)
 #define d2_PopulateSaveSlotList ((void (*)(int, int, void*, void*, char*, int)) d2_PopulateSaveSlotList)
 #endif
-#if defined(REBREW_GOLD)
 #define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
-#endif
 /* ADDRESS: GOLDDETL 0x005c1c60 */
 /* ADDRESS: GOLD 0x005d41d0 */
 /* ADDRESS: GOLDDE 0x005d4080 */

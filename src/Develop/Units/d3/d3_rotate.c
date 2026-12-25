@@ -262,12 +262,7 @@ void d3_TransformDirection(D3_DIR_XFORM_NODE* node, float* in, float* out)
 #if defined(REBREW_GOLD)
 #define d3_BuildViewMatrix ((void (*)(void*, char*, int, void*)) d3_BuildViewMatrix)
 #endif
-#if defined(REBREW_GOLD)
 #define d3_MatrixToEulerAngles ((void (*)(void*, int)) d3_MatrixToEulerAngles)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_MatrixToEulerAngles ((void (*)(void*, int)) d3_MatrixToEulerAngles)
-#endif
 /* ADDRESS: GOLD 0x00458900 */
 /* ADDRESS: GOLDDE 0x00458910 */
 void d3_GetObjectEulerRotation(void* obj, int out_angles)

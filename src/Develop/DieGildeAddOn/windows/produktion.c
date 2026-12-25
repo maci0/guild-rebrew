@@ -4905,12 +4905,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 	}
 }
 #undef d2_Windows
-#if defined(REBREW_GOLD)
 #undef d2_PositionControl
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_PositionControl
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_PositionControl
 #endif
@@ -6076,12 +6071,7 @@ char lc_CollectVegetationObjects(char* obj, void* list)
 	return ((LC_OBJECT_LIST*) list)->count < 0x20;
 }
 
-#if defined(REBREW_GOLD)
 #define d3_VisitSceneObjects ((char (*)(char*, char*, unsigned int, void*, void*)) d3_VisitSceneObjects)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((char (*)(char*, char*, unsigned int, void*, void*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLDDETL 0x0057dae0 */
 /* ADDRESS: GOLDDE 0x0058f980 */
 void lc_SetVegetationVisible(char* node, int flag)
@@ -15499,12 +15489,7 @@ void d2_RunBorrowerKrediteDialog(char* owner, int id)
 #undef d2_Windows
 #endif
 
-#if defined(REBREW_GOLD)
 #define FREIGABE_CONTROL d2_SetElementValue
-#endif
-#if !defined(REBREW_GOLD)
-#define FREIGABE_CONTROL d2_SetElementValue
-#endif
 #define d2_CreateWindow ((void (*)(int, ...)) d2_CreateWindow)
 /* ADDRESS: GOLD 0x0059b9d0 */
 /* ADDRESS: GOLDTL 0x005a4bb0 */
@@ -16406,12 +16391,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 }
 #undef str_empty
 
-#if defined(REBREW_GOLD)
 #define WECHSEL_FORM "locations\\geldleihe\\geldleihe_WechselGebuehren"
-#endif
-#if !defined(REBREW_GOLD)
-#define WECHSEL_FORM "locations\\geldleihe\\geldleihe_WechselGebuehren"
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_DestroyForm ((int (*)(int)) d2_DestroyForm)
 #endif
@@ -16524,12 +16504,7 @@ int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 #if defined(REBREW_GOLD)
 #define d2_PopulateGeldleiheRows d2_BuildItemList
 #endif
-#if defined(REBREW_GOLD)
 #define WECHSEL_FORM "locations\\geldleihe\\geldleihe_Wechsel"
-#endif
-#if !defined(REBREW_GOLD)
-#define WECHSEL_FORM "locations\\geldleihe\\geldleihe_Wechsel"
-#endif
 #if defined(REBREW_GOLD)
 #define d2_BuildItemList ((void (*)(void*, int, int, int)) d2_BuildItemList)
 #endif

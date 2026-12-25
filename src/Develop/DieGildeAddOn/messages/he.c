@@ -1150,12 +1150,7 @@ void d2_CreateEventBar(void)
 	}
 	d2_SetFormVisibility(d2_ActionPopupFormId, 0);
 }
-#if defined(REBREW_GOLD)
 #undef d2_PositionControl
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_PositionControl
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_Windows
 #endif
@@ -1232,12 +1227,7 @@ void d2_ToggleActionPopupBar(int a)
 		d2_ActionPopupSelectedIndex = -1;
 	}
 }
-#if defined(REBREW_GOLD)
 #undef d2_PositionControl
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_PositionControl
-#endif
 
 /* ADDRESS: GOLDDETL 0x0052c100 */
 /* ADDRESS: GOLDDE 0x0053dad0 */
