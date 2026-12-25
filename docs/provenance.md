@@ -42744,3 +42744,4 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
   - Verification: `rebrew status` counts 0 unattributed bytes in the three clients.
 - 2026-12-25. Type `entity_defect_word` rebound for the clients. Decision owner: user (lint without warnings). Reason: `spiel.c` gained an address line. Evidence: the definition's text, sizes and offsets are unchanged and compiler-checked.
 - 2026-12-25. Status graphs refreshed by the pre-push hook after the code accounting of three clients. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
+- 2026-12-25. `tools/sortie/Sortiefile` names its profile (`profile_name: guild-worker`) and the README asks for Sortie 0.33.0 or later. Decision owner: user. Reason: newer Sortie versions refuse to start the workers without the name. Verification: the workers in use on 2026-12-25 were started with this setting.

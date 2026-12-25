@@ -1,7 +1,7 @@
 # Sortie workers
 
 `Sortiefile` starts 20 identical guild-rebrew workers on
-[Sortie](https://github.com/maci0/sortie) 0.29.0 or later. Each can sweep, compile,
+[Sortie](https://github.com/maci0/sortie) 0.33.0 or later. Each can sweep, compile,
 lint and link.
 
 ```sh
