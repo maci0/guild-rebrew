@@ -591,7 +591,17 @@ int nt_Send(void)
 
 #pragma intrinsic(memcpy, memset)
 
+int nt_WsaInitialized = 0;
+char nt_LocalIpString[16] = {0};
+unsigned int nt_ReceivedBytes = 0;
+unsigned int nt_ReceivedPacketCount = 0;
+unsigned int nt_SentBytes = 0;
+unsigned int nt_SentPacketCount = 0;
+
+int nt_LastRecvSequence;
 NT_CONNECTION nt_Connection;
+/* Per packet type: received packets, received bytes, sent packets, sent bytes. */
+unsigned int nt_PacketCounts[0x6a][4];
 
 /* A command starts with its type byte and its total length (unaligned word at offset 1). */
 #define NT_CMD_LEN(cmd) (*(unsigned short*) ((cmd) + 1))
@@ -601,7 +611,7 @@ NT_CONNECTION nt_Connection;
 /* ADDRESS: GOLDDE 0x004247e0 */
 void nt_ResetPacketStats(void)
 {
-	memset(nt_PacketStats, 0, sizeof(nt_PacketStats));
+	memset(nt_PacketCounts, 0, sizeof(nt_PacketCounts));
 	nt_ReceivedPacketCount = 0;
 	nt_ReceivedBytes = 0;
 	nt_SentPacketCount = 0;
@@ -616,8 +626,8 @@ void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, 
 
 	if (packetData != 0 && packetLength > *packetData && *packetData < 0x6a) {
 		packet_count_column = wasReceived ? 0 : 2;
-		nt_PacketStats[*packetData][packet_count_column]++;
-		nt_PacketStats[*packetData][packet_count_column + 1] += packetLength;
+		nt_PacketCounts[*packetData][packet_count_column]++;
+		nt_PacketCounts[*packetData][packet_count_column + 1] += packetLength;
 	}
 }
 
@@ -643,19 +653,18 @@ void nt_FormatPacketStats(void)
 			statsLine,
 			"%u. Recv: %u Packets (%02f%%) w/ %u bytes (%02f%%), Send: %u Packets (%02f%%) w/ %u bytes (%02f%%)",
 			packetType,
-			nt_PacketStats[packetType][0],
-			((double) nt_PacketStats[packetType][0] * 100.0) / nt_ReceivedPacketCount,
-			nt_PacketStats[packetType][1],
-			((double) nt_PacketStats[packetType][1] * 100.0) / nt_ReceivedBytes,
-			nt_PacketStats[packetType][2],
-			((double) nt_PacketStats[packetType][2] * 100.0) / nt_SentPacketCount,
-			nt_PacketStats[packetType][3],
-			((double) nt_PacketStats[packetType][3] * 100.0) / nt_SentBytes
+			nt_PacketCounts[packetType][0],
+			((double) nt_PacketCounts[packetType][0] * 100.0) / nt_ReceivedPacketCount,
+			nt_PacketCounts[packetType][1],
+			((double) nt_PacketCounts[packetType][1] * 100.0) / nt_ReceivedBytes,
+			nt_PacketCounts[packetType][2],
+			((double) nt_PacketCounts[packetType][2] * 100.0) / nt_SentPacketCount,
+			nt_PacketCounts[packetType][3],
+			((double) nt_PacketCounts[packetType][3] * 100.0) / nt_SentBytes
 		);
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* The local host's address as dotted text, resolved once. */
 /* ADDRESS: GOLDTL 0x00420d20 */
 char* nt_GetLocalIp(void)
@@ -679,7 +688,6 @@ char* nt_GetLocalIp(void)
 	}
 	return nt_LocalIpString;
 }
-#endif
 
 /* Opens a non-blocking TCP connection to host:port, waiting up to 16
  * half-second select rounds; returns the socket or -1. */

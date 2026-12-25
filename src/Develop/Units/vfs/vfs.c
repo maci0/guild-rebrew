@@ -1,9 +1,3 @@
-#ifndef REBREW_SERVER
-#define g_vfs_root vfs_RootDir
-#define vfs_ServerItemPool vfs_ItemPool
-#define g_vfs_case_sensitive vfs_CaseSensitive
-#define vfs_ServerStreamPool vfs_StreamPool
-#endif
 #include "vfs.h"
 #if defined(REBREW_SERVERDE)
 #define VFS_ZLIB_VERSION ZLIB_VERSION
@@ -54,7 +48,6 @@ extern int inflate(void* zstrm, int flush);
 int gzclose(int);
 #endif
 
-extern char vfs_ServerStreamPool[];
 #include <string.h>
 #ifdef REBREW_SERVER
 /* Both original servers load strupr.obj without its old name (their Rich headers count six OLDNAMES
@@ -89,15 +82,10 @@ typedef struct {
 /* Reads a single byte from a VFS stream. Advances the read
  * position and returns the byte value, or error on EOF. */
 
-/* Data span SERVER 0x1002944c..0x100294a0
- *
- * The reference places "rb\\0\\0" (fopen mode), then the gzip magic dwords
- * 0x1f / 0x8b, then the vfs.c path and the gz-compressed-file message.
- * Without the 12-byte prefix, this TU's named strings start at 0x1002944c
- * and displace everything after them.  Callers already push/cmp the raw
- * addresses (gm_Open, vfs_OpenStream, vfs_ReadData); nothing names these
- * symbols, but they must occupy this exact span. */
-char s_gzip_mode_rb[4] = {'r', 'b', 0, 0};
+/* The servers name the open mode at 0x1002944c, which loadsave.c and spiel.c share; the clients pool it. */
+#if defined(REBREW_SERVER)
+char s_gzip_mode_rb[4] = "rb";
+#endif
 unsigned int g_gzip_magic_1f = 0x1f;
 
 unsigned int g_gzip_magic_8b = 0x8b;
@@ -116,7 +104,6 @@ unsigned int g_gzip_magic_8b = 0x8b;
 
 /* clang-format on */
 
-extern char g_vfs_case_sensitive;
 extern const char vfs_ArchiveExtensions[];
 
 /* SIZE 0x18 */
@@ -152,16 +139,24 @@ typedef struct VFS_DIR {
 	char loaded;
 } VFS_DIR;
 
+/* The servers hold these variables in src/bss_layout. */
 #if defined(REBREW_SERVER)
-extern VFS_DIR* g_vfs_root;
+extern void* vfs_ItemPool;
+extern void* vfs_StreamPool;
+extern char vfs_CaseSensitive;
+#else
+void* vfs_RootDir = 0;
+void* vfs_ItemPool = 0;
+void* vfs_StreamPool = 0;
+char vfs_CaseSensitive = 0;
+int vfs_OpenStreamCount = 0;
 #endif
-extern char vfs_ServerItemPool[];
 
 VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse);
 char* vfs_BuildDirPath(VFS_DIR* dir, VFS_DIR* stop, char* out);
 void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive);
 
-/* Compares two VFS names: case-insensitively when g_vfs_case_sensitive is set. */
+/* Compares two VFS names: case-insensitively when vfs_CaseSensitive is set. */
 /* ADDRESS: GOLDDETL 0x00427f90 */
 /* ADDRESS: GOLDDE 0x0042eca0 */
 /* ADDRESS: GOLD 0x0042eca0 */
@@ -169,7 +164,7 @@ int vfs_CompareNames(const char* a, const char* b)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 139, "vfs_CompareNames(): enter", 1);
-	if (g_vfs_case_sensitive != 0) {
+	if (vfs_CaseSensitive != 0) {
 		return stricmp(a, b);
 	}
 	return strcmp(a, b);
@@ -182,7 +177,7 @@ char* vfs_NormalizeCase(char* name)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 150, "vfs_NormalizeCase(): enter", 1);
-	if (g_vfs_case_sensitive != 0) {
+	if (vfs_CaseSensitive != 0) {
 		return name;
 	}
 	return strupr(name);
@@ -318,7 +313,7 @@ VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char
 			dir->files,
 			dir->count,
 			sizeof(VFS_FILE),
-			(int (*)(const void*, const void*))(g_vfs_case_sensitive != 0 ? vfs_ComparePathNoCase : vfs_CompareFileKey)
+			(int (*)(const void*, const void*))(vfs_CaseSensitive != 0 ? vfs_ComparePathNoCase : vfs_CompareFileKey)
 		);
 		if (f != 0) {
 			*found_dir = dir;
@@ -539,15 +534,15 @@ void vfs_AddFile(
 			char old_path[0x400] = "";
 			char new_path[0x400] = "";
 
-			vfs_BuildDirPath(dir, g_vfs_root, dir_path);
+			vfs_BuildDirPath(dir, vfs_RootDir, dir_path);
 			if (it->source != 0) {
-				vfs_BuildDirPath(it->source, g_vfs_root, old_path);
+				vfs_BuildDirPath(it->source, vfs_RootDir, old_path);
 				*strrchr(old_path, '/') = 0;
 				strcat(old_path, vfs_ArchiveExtensions + it->archive * 6);
 				strcat(old_path, " ");
 			}
 			if (source != 0) {
-				vfs_BuildDirPath(source, g_vfs_root, new_path);
+				vfs_BuildDirPath(source, vfs_RootDir, new_path);
 				*strrchr(new_path, '/') = 0;
 				strcat(new_path, vfs_ArchiveExtensions + archive * 6);
 			}
@@ -571,11 +566,11 @@ void vfs_AddFile(
 		}
 	}
 	if (dir->items == 0) {
-		it = (VFS_ITEM*) m_PoolAlloc(vfs_ServerItemPool, sizeof(VFS_ITEM), 0x80);
+		it = (VFS_ITEM*) m_PoolAlloc(&vfs_ItemPool, sizeof(VFS_ITEM), 0x80);
 		dir->items = it;
 	}
 	else {
-		it = (VFS_ITEM*) m_PoolAlloc(vfs_ServerItemPool, sizeof(VFS_ITEM), 0x80);
+		it = (VFS_ITEM*) m_PoolAlloc(&vfs_ItemPool, sizeof(VFS_ITEM), 0x80);
 		prev->next = it;
 	}
 	strncpy(it->name, name, 0xff);
@@ -710,10 +705,10 @@ void vfs_FinishFiles(VFS_DIR* dir, char recurse)
 			i++;
 			names += strlen(e->name) + 1;
 			next = e->next;
-			m_pool_free(vfs_ServerItemPool, e);
+			m_pool_free(&vfs_ItemPool, e);
 		}
 		dir->items = 0;
-		if (g_vfs_case_sensitive != 0) {
+		if (vfs_CaseSensitive != 0) {
 			qsort(dir->files, dir->count, sizeof(VFS_FILE), vfs_CompareFilesNoCase);
 		}
 		else {
@@ -995,11 +990,11 @@ char* vfs_GetRelativePath(const char* path, VFS_DIR* dir, char* out)
 	strcpy(buf, path);
 	vfs_NormalizeCase(buf);
 	vfs_ToSlashes(buf);
-	cur = g_vfs_root;
+	cur = vfs_RootDir;
 	while (cur != 0) {
 		len = strlen(buf);
 		nlen = strlen(cur->name);
-		if (g_vfs_case_sensitive != 0) {
+		if (vfs_CaseSensitive != 0) {
 			for (i = 0; i < len; i++) {
 				if (i >= nlen || toupper(cur->name[i]) != toupper(buf[i])) {
 					break;
@@ -1053,6 +1048,7 @@ char* vfs_GetDirPathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 	return 0;
 }
 
+#if defined(REBREW_SERVER) /* GOLDTL, linked without /OPT:REF, lacks this function. */
 /* Writes the path of the file path names below stop into out; returns out, or 0 when it is missing. */
 char* vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 {
@@ -1067,6 +1063,7 @@ char* vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 793, "vfs_GetFilePathOf(): file not found", 1);
 	return 0;
 }
+#endif
 
 #if !defined(REBREW_SERVER)
 
@@ -1383,9 +1380,6 @@ void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive)
 }
 
 /* Frees dir, its siblings and their subtrees with their files and pending items. */
-#ifndef REBREW_SERVER
-extern char vfs_ItemPool[];
-#endif
 /* ADDRESS: GOLDDETL 0x00429550 */
 /* ADDRESS: GOLDDE 0x00430260 */
 void vfs_FreeDirs(VFS_DIR* n)
@@ -1401,7 +1395,7 @@ void vfs_FreeDirs(VFS_DIR* n)
 		next = n->next;
 		while (it != 0) {
 			nx = it->next;
-			m_pool_free(vfs_ServerItemPool, it);
+			m_pool_free(&vfs_ItemPool, it);
 			it = nx;
 		}
 		if (n->files != 0) {
@@ -1591,7 +1585,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				if (err != 0) {
 					goto close;
 				}
-				stream = (char*) m_PoolAlloc(vfs_ServerStreamPool, 0x140, 0x10);
+				stream = (char*) m_PoolAlloc(&vfs_StreamPool, 0x140, 0x10);
 				((vfs_mode_bits*) (stream + 0x13c))->b2 = 1;
 				((vfs_mode_bits*) (stream + 0x13c))->b4 = 1;
 				*(char**) (stream + 0x100) = zip;
@@ -1627,7 +1621,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		if (h == 0) {
 			goto not_found;
 		}
-		stream = (char*) m_PoolAlloc(vfs_ServerStreamPool, 0x140, 0x10);
+		stream = (char*) m_PoolAlloc(&vfs_StreamPool, 0x140, 0x10);
 		*(void**) (stream + 0x100) = h;
 		((vfs_mode_bits*) (stream + 0x13c))->b4 = 0;
 	opened:
@@ -1681,7 +1675,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1234, "vfs_Tfopen(): Can't open file for writing", 1);
 		goto done;
 	}
-	stream = (char*) m_PoolAlloc(vfs_ServerStreamPool, 0x140, 0x10);
+	stream = (char*) m_PoolAlloc(&vfs_StreamPool, 0x140, 0x10);
 	*(void**) (stream + 0x100) = h;
 	strcpy(stream, path);
 	((vfs_mode_bits*) (stream + 0x13c))->read = 0;
@@ -1777,7 +1771,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				if (err != 0) {
 					goto close;
 				}
-				stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+				stream = (char*) m_PoolAlloc(&vfs_StreamPool, 0x140, 0x10);
 				((vfs_mode_bits*) (stream + 0x13c))->b2 = 1;
 				((vfs_mode_bits*) (stream + 0x13c))->b4 = 1;
 				*(char**) (stream + 0x100) = zip;
@@ -1807,7 +1801,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				h = fopen(arch, modes[binary]);
 			}
 			if (h != 0) {
-				stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+				stream = (char*) m_PoolAlloc(&vfs_StreamPool, 0x140, 0x10);
 				*(void**) (stream + 0x100) = h;
 				((vfs_mode_bits*) (stream + 0x13c))->b4 = 0;
 			opened:
@@ -1856,7 +1850,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		if (h == 0) {
 			goto done;
 		}
-		stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+		stream = (char*) m_PoolAlloc(&vfs_StreamPool, 0x140, 0x10);
 		*(void**) (stream + 0x100) = h;
 		strcpy(stream, path);
 		((vfs_mode_bits*) (stream + 0x13c))->read = 0;
@@ -1939,7 +1933,7 @@ int CloseVfsStream(void* stream)
 			}
 		}
 		vfs_OpenStreamCount--;
-		m_pool_free((int*) &vfs_ServerStreamPool, stream);
+		m_pool_free(&vfs_StreamPool, stream);
 	}
 	return result;
 }
@@ -2006,7 +2000,7 @@ int CloseVfsStream(void* stream)
 			}
 		}
 		vfs_OpenStreamCount--;
-		m_pool_free((int*) vfs_ServerStreamPool, stream);
+		m_pool_free(&vfs_StreamPool, stream);
 	}
 	return result;
 }
@@ -2683,6 +2677,7 @@ int vfs_fseek(char* s, int off, int whence)
 	return r;
 }
 
+#if defined(REBREW_SERVER) /* GOLDTL, linked without /OPT:REF, lacks this function. */
 /* Position in a memory, zip-member, gzip or plain stream; -1 on error. */
 long vfs_ftell(char* a)
 {
@@ -2720,6 +2715,7 @@ long vfs_ftell(char* a)
 	}
 	return r;
 }
+#endif
 #if !defined(REBREW_SERVER)
 typedef struct VfsFlags {
 	unsigned char plain : 1;
@@ -2811,7 +2807,7 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 			break;
 		}
 	}
-	stream = (char*) m_PoolAlloc((void*) &vfs_ServerStreamPool, 0x140, 0x10);
+	stream = (char*) m_PoolAlloc(&vfs_StreamPool, 0x140, 0x10);
 	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
 	if (*(unsigned char*) &mode14 != 0) {
 		if (mode13 != 0) {
@@ -2888,7 +2884,7 @@ finalize:
 done:
 	return result;
 cleanup:
-	m_pool_free((void*) &vfs_ServerStreamPool, stream);
+	m_pool_free(&vfs_StreamPool, stream);
 	result = 0;
 	goto done;
 }
@@ -2948,7 +2944,7 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 			break;
 		}
 	}
-	stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+	stream = (char*) m_PoolAlloc(&vfs_StreamPool, 0x140, 0x10);
 	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
 	if (*(unsigned char*) &mode14 != 0) {
 		if (mode13 != 0) {
@@ -3023,7 +3019,7 @@ finalize:
 done:
 	return result;
 cleanup:
-	m_pool_free(vfs_StreamPool, stream);
+	m_pool_free(&vfs_StreamPool, stream);
 	result = 0;
 	goto done;
 }
@@ -3045,7 +3041,7 @@ char vfs_ForEachFile(VFS_DIR* start, char siblings, char* ext, char (*cb)(VFS_FI
 		return 0;
 	}
 	if (dir == 0) {
-		dir = g_vfs_root;
+		dir = vfs_RootDir;
 		if (dir == 0) {
 			return 1;
 		}
@@ -3094,14 +3090,14 @@ int vfs_init(char* name, char flag)
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1832, "vfs_init(): enter", 1);
 	vfs_OpenStreamCount = 0;
-	g_vfs_case_sensitive = flag;
-	g_vfs_root = vfs_MountPath(name, 0);
+	vfs_CaseSensitive = flag;
+	vfs_RootDir = vfs_MountPath(name, 0);
 	getcwd(cwd, 0x100);
 	sprintf(buf, "vfs_init: root -> \"%s\" relative to \"%s\"", name, cwd);
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1839, buf, 1);
-	*(int*) vfs_ServerItemPool = 0;
-	return g_vfs_root != 0;
+	vfs_ItemPool = 0;
+	return vfs_RootDir != 0;
 }
 #include "../m_alloc/m_pool.h"
 /* Inferred shutdown name; closes mounted directories and remaining streams.
@@ -3127,26 +3123,26 @@ void vfs_exit(char verbose)
 
 	/* Placeholder: historical line 1856 preserves SERVER layout; native provenance is unproven. */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1856, "vfs_exit(): enter", 1);
-	if (g_vfs_root != 0) {
-		vfs_FreeDirs(g_vfs_root);
-		g_vfs_root = 0;
+	if (vfs_RootDir != 0) {
+		vfs_FreeDirs(vfs_RootDir);
+		vfs_RootDir = 0;
 	}
 	if (vfs_OpenStreamCount != 0 && verbose != 0) {
 		sprintf(buf, "%i vfs_file(s) were left open!", vfs_OpenStreamCount);
 		ReportMessage(buf);
 	}
-	if (*(void**) vfs_ServerStreamPool != 0) {
-		s = (char*) m_pool_first((struct M_POOL_BLOCK*) *(void**) vfs_ServerStreamPool, it);
+	if (vfs_StreamPool != 0) {
+		s = (char*) m_pool_first((struct M_POOL_BLOCK*) vfs_StreamPool, it);
 		while (s != 0) {
 			CloseVfsStream(s);
 			s = (char*) m_pool_next(it);
 		}
 	}
 	vfs_OpenStreamCount = 0;
-	if (*(void**) vfs_ServerItemPool != 0) {
-		m_pool_free_all((void*) vfs_ServerItemPool);
+	if (vfs_ItemPool != 0) {
+		m_pool_free_all((struct M_POOL_BLOCK**) &vfs_ItemPool);
 	}
-	g_vfs_case_sensitive = 0;
+	vfs_CaseSensitive = 0;
 }
 
 #ifndef REBREW_SERVER

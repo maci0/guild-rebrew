@@ -1,15 +1,38 @@
 #include "m_alloc_checks.h"
 /* shortcut: historical discarded inputs preserve server layout; retire these calls as original inputs are recovered. */
+#include "group_node.h"
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
 #ifndef REBREW_SERVER
 #include "memtrack.h"
-extern TRACKED_MEMORY_BLOCK* m_TrackedSlotArray;
+#endif
+
+/* The English server holds its .bss variables in src/bss_layout/bss_head2.c, both servers hold the root group
+ * in bss_late.c. */
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+int m_TrackedSlotCapacity = 0;
+int m_AllocatedBytes = 0;
+int m_AllocatedBlockCount = 0;
+int m_PeakBytes = 0;
+int m_PeakBlockCount = 0;
+int m_AllocationBalance = 0;
+int m_ReportGroupsOnShutdown = 0;
+#ifdef REBREW_SERVER
+void* m_TrackedSlotArray = 0;
+#else
+TRACKED_MEMORY_BLOCK* m_TrackedSlotArray = 0;
+#endif
+#endif
+
+/* The first allocation group, "_main_:"; its link starts the list of the others. */
+#ifdef REBREW_SERVER
+extern struct ALLOC_GROUP_NODE m_AllocRoot;
+#else
+struct ALLOC_GROUP_NODE m_AllocRoot;
 #endif
 
 #pragma intrinsic(memset, strcmp, strcpy)
@@ -127,7 +150,7 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  *       -- three reps against the template's two, in a different order.
  * So the asm conclusion stands for a byte match.
  * Everything else matches: prologue, malloc call, the six zero stores,
- * and the tail (g_alloc_root_name/_4 assignments hoisted above the
+ * and the tail (m_AllocRoot.name assignments hoisted above the
  * zero stores, per the target's scheduling).
  * Current best 110/162 matched bytes, object 146. Correction 2026-09-09: the
  * earlier note that the `mov edi,[m_TrackedSlotArray]` reload is only a consequence of
@@ -165,7 +188,7 @@ extern void LogMessageInternal(const char*, int, const char*, int);
 #pragma function(memset)
 
 void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
-/* g_alloc_root: the reference cannot prove its address nonzero and keeps the loop-head test. */
+/* m_AllocRoot: the reference cannot prove its address nonzero and keeps the loop-head test. */
 /* Allocates tracked memory. Wraps the CRT allocator with allocation
  * tracking: records the source location string, updates group
  * counters, and maintains the allocation list. */
@@ -179,14 +202,14 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* not a literal, and that is what the whole "unfolded null test" wall was. */
 /* The reference loads the root node's ADDRESS and then tests it: */
 /* */
-/* 0x10006634 mov esi, offset g_alloc_root      (0x117640a0) */
+/* 0x10006634 mov esi, offset m_AllocRoot      (0x117640a0) */
 /* 0x10006639 test eax, eax */
 /* 0x1000663e je   <malloc arm>          <- survives */
 /* */
 /* msvc6 folds that branch away when the address is written as the literal */
 /* `(struct GroupNode*) 0x117640a0`, because a constant is provably nonzero.  An */
 /* `extern` declaration is not: the compiler cannot know the address the linker */
-/* will bind, so `&g_alloc_root_name` keeps the test, exactly as the reference */
+/* will bind, so `&m_AllocRoot` keeps the test, exactly as the reference */
 /* has it.  (This is the same lever `m_ReportGroupInfo.c` already uses on the */
 /* same global.) */
 /* */
@@ -476,20 +499,6 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* `count++` moved below the `sz` store (inert).  The six field zeros are */
 /* already in the target's 0x14/0x10/0x1c/0x18/0x20/0x24 order. */
 
-/* SIZE 0x28 */
-#include "group_node.h"
-
-/* Client bindings refer to existing tracker storage. */
-#ifndef REBREW_SERVER
-extern struct ALLOC_GROUP_NODE m_AllocRoot;
-#define g_alloc_root_name m_AllocRoot
-#endif
-#ifdef REBREW_SERVER
-#define m_AllocRootNext (((struct ALLOC_GROUP_NODE*) &g_alloc_root_name)->next)
-#else
-#define m_AllocRootNext m_AllocRoot.next
-#endif
-
 /* ADDRESS: GOLD 0x004223c0 */
 /* ADDRESS: GOLDTL 0x0041db70 */
 /* ADDRESS: GOLDDETL 0x0041b660 */
@@ -525,7 +534,7 @@ void* m_alloc(unsigned int size, const char* tag)
 		return 0;
 	}
 	m_AllocationBalance++;
-	node = (struct ALLOC_GROUP_NODE*) &g_alloc_root_name;
+	node = &m_AllocRoot;
 	if (tag != 0) {
 		p = strchr(tag, ':');
 		if (p != 0) {
@@ -536,7 +545,7 @@ void* m_alloc(unsigned int size, const char* tag)
 			}
 			strncpy(buf, tag, taglen);
 			buf[taglen] = 0;
-			node = (struct ALLOC_GROUP_NODE*) &g_alloc_root_name;
+			node = &m_AllocRoot;
 			while (node != 0) {
 				if (strcmp(buf, node->name) == 0) {
 					break;
@@ -691,13 +700,6 @@ void* m_alloc(unsigned int size, const char* tag)
 	return mem;
 }
 
-#ifndef REBREW_SERVER
-#undef m_AllocationBalance
-#undef g_alloc_root_name
-#undef m_AllocatedBlockCount
-#undef m_PeakBytes
-#endif
-
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
 /* "_main_:" at 0x10028938 -- the default allocation-group name.  m_init reads
@@ -715,8 +717,6 @@ void* m_alloc(unsigned int size, const char* tag)
  * 0x100288e0, where the reference has "Memory-Underflow Error" -- which is
  * what round 511's first attempt did.  The reference puts "_main_:" LAST in
  * this TU's run, after both Memory* strings, so it has to be a literal too. */
-#define g_default_group_name (*(const int*) "_main_:")
-#define g_default_group_name_4 (*(const int*) ("_main_:" + 4))
 extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
 
@@ -915,14 +915,13 @@ void m_init(int n)
 	}
 	/* clang-format on */
 #endif
-	g_alloc_root_name = g_default_group_name;
-	g_alloc_root_name_4 = g_default_group_name_4;
-	g_alloc_root_count = 0;
-	g_alloc_root_size_total = 0;
-	g_alloc_root_count_max = 0;
-	g_alloc_root_size_max = 0;
-	g_alloc_root_spare = 0;
-	m_AllocRootNext = 0;
+	strcpy(m_AllocRoot.name, "_main_:");
+	m_AllocRoot.count_total = 0;
+	m_AllocRoot.size_total = 0;
+	m_AllocRoot.count_max = 0;
+	m_AllocRoot.size_max = 0;
+	m_AllocRoot.count = 0;
+	m_AllocRoot.next = 0;
 }
 #pragma optimize("", on)
 
@@ -934,13 +933,7 @@ void m_init(int n)
 
 #pragma intrinsic(memset, strcmp, strcpy)
 
-/* SIZE 0x28 */
-#include "group_node.h"
-
 /* Client spellings name the same tracker state; these aliases allocate no storage. */
-#ifndef REBREW_SERVER
-#define g_alloc_root_name m_AllocRoot
-#endif
 
 /* ADDRESS: GOLD 0x00422750 */
 /* ADDRESS: GOLDTL 0x0041df00 */
@@ -986,7 +979,7 @@ void m_ReportGroupInfo(const char* toggle)
 #ifdef REBREW_SERVER
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b6, "---g-r-o-u-p---i-n-f-o-s---", 1);
 #endif
-	node = (struct ALLOC_GROUP_NODE*) &g_alloc_root_name;
+	node = &m_AllocRoot;
 	while (node != 0) {
 		if (toggle != 0 && strstr(node->name, toggle) != 0) {
 			match = 1;
@@ -1063,11 +1056,6 @@ void m_ReportGroupInfo(const char* toggle)
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1dc, "---d-u-m-p---d-o-n-e---", 1);
 #endif
 }
-#ifndef REBREW_SERVER
-#undef m_AllocatedBlockCount
-#undef m_PeakBytes
-#undef g_alloc_root_name
-#endif
 
 #ifndef REBREW_SERVER
 #include "Develop/Units/Error/error_message.h"
@@ -1129,7 +1117,7 @@ cleanup:
 	m_PeakBytes = 0;
 	m_AllocatedBytes = 0;
 	m_TrackedSlotCapacity = 0;
-	node = (char*) m_AllocRootNext;
+	node = (char*) m_AllocRoot.next;
 	while (node != 0) {
 		next = *(char**) (node + 0x24);
 		free(node);
@@ -1140,9 +1128,6 @@ cleanup:
 }
 
 #ifndef REBREW_SERVER
-#undef m_AllocatedBlockCount
-#undef m_PeakBytes
-#undef m_AllocRootNext
 #undef ReportMessage
 #endif
 
@@ -1552,14 +1537,3 @@ void m_pool_stats(struct M_POOL_BLOCK* block, int* blocks, int* used, int* slots
 		*avg_size = d;
 	}
 }
-
-#if defined(REBREW_SERVERDE)
-int m_TrackedSlotCapacity = 0;
-int m_AllocatedBytes = 0;
-int m_AllocatedBlockCount = 0;
-int m_PeakBytes = 0;
-int m_PeakBlockCount = 0;
-int m_AllocationBalance = 0;
-int m_ReportGroupsOnShutdown = 0;
-void* m_TrackedSlotArray = 0;
-#endif

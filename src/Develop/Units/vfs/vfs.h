@@ -78,7 +78,7 @@ char* vfs_ReadConfigLine(void* stream);
 int vfs_ReadDword(void* a, void* b);
 int vfs_ReadStreamToken(void* h);
 void vfs_ReadVec3(void* stream, void* dst);
-extern char vfs_StreamPool[];
+extern void* vfs_StreamPool;
 #endif
 
 #endif /* VFS_H */

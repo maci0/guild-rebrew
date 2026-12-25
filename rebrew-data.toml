@@ -1255,9 +1255,9 @@ size = 17
 section = ".data"
 storage_kind = "literal"
 note = "Exact complete compiler string literal; original expression/path attested. No separate C global, independent allocation owner or data verification claimed."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:51+00:00"
+link_symbol = "??_C@_0BB@BBPF@hTrack?9?$DObAmbient?$AA@"
 
 ["GOLD.0x005f7544".verification]
 status = "DRIFT"
@@ -1274,9 +1274,9 @@ size = 27
 section = ".data"
 storage_kind = "literal"
 note = "Exact complete compiler string literal; original expression/path attested. No separate C global, independent allocation owner or data verification claimed."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:51+00:00"
+link_symbol = "??_C@_0BL@FKHC@D?3?2develop?2units?2Msx?2msx?4c?$AA@"
 
 ["GOLD.0x005f7558".verification]
 status = "DRIFT"
@@ -2278,9 +2278,9 @@ type = "int"
 size = 4
 section = ".bss"
 note = "Existing extern declaration only, not a source storage-owner claim. Complete native tracking-check operands identify this four-byte scalar/pointer in the PE zero-filled .data tail. Legacy address-derived declaration spelling retained; original name and definition owner remain unresolved. The pointer cell extent is four bytes, not the heap array extent."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00632384".verification]
 status = "DISPLACED"
@@ -2298,9 +2298,9 @@ type = "TRACKED_MEMORY_BLOCK*"
 size = 4
 section = ".bss"
 note = "Existing extern declaration only, not a source storage-owner claim. Complete native tracking-check operands identify this four-byte scalar/pointer in the PE zero-filled .data tail. Legacy address-derived declaration spelling retained; original name and definition owner remain unresolved. The pointer cell extent is four bytes, not the heap array extent."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
 
 ["GOLD.0x006323a0".verification]
 status = "DISPLACED"
@@ -2311,16 +2311,16 @@ built_va = "0x768dc0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006325c4"]
-file = "src/Develop/Units/Msx/msx.h"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_TrackDriver"
 kind = "GLOBAL"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Native accessed declaration view; no new storage or data verdict. Original global/type spelling and complete backing allocation owner unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T03:15:17+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 
 ["GOLD.0x006325c4".verification]
 status = "DISPLACED"
@@ -2331,16 +2331,16 @@ built_va = "0x769224"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006325c8"]
-file = "src/Develop/Units/Msx/msx.h"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_AmbientDriver"
 kind = "GLOBAL"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Native accessed declaration view; no new storage or data verdict. Original global/type spelling and complete backing allocation owner unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T03:15:22+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 
 ["GOLD.0x006325c8".verification]
 status = "DISPLACED"
@@ -2351,17 +2351,16 @@ built_va = "0x769120"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006325d0"]
-file = "src/Develop/Units/Msx/msx.h"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_Tracks"
 kind = "GLOBAL"
 type = "Chan_14cc460[10]"
 size = 2960
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native296-byte stride and bound; dummy record extent follows native acquisition pointer and296-byte clear. Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:51+00:00"
 
 ["GOLD.0x006325d0".verification]
 status = "DISPLACED"
@@ -2398,9 +2397,9 @@ file = "src/Develop/Units/net/net.c"
 name = "nt_WsaInitialized"
 kind = "GLOBAL"
 type = "int"
-section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:53:37+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 size = 4
 storage_kind = "object"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -2414,16 +2413,15 @@ built_va = "0x769990"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633174"]
-file = "src/Develop/Units/net/net.h"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ReceivedBytes"
 kind = "GLOBAL"
-type = "int"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 4
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x00633174".verification]
 status = "DISPLACED"
@@ -2434,16 +2432,15 @@ built_va = "0x76996c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633178"]
-file = "src/Develop/Units/net/net.h"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ReceivedPacketCount"
 kind = "GLOBAL"
-type = "int"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 4
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x00633178".verification]
 status = "DISPLACED"
@@ -2454,16 +2451,15 @@ built_va = "0x769970"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0063317c"]
-file = "src/Develop/Units/net/net.h"
+file = "src/Develop/Units/net/net.c"
 name = "nt_SentBytes"
 kind = "GLOBAL"
-type = "int"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 4
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x0063317c".verification]
 status = "DISPLACED"
@@ -2474,16 +2470,15 @@ built_va = "0x769984"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633180"]
-file = "src/Develop/Units/net/net.h"
+file = "src/Develop/Units/net/net.c"
 name = "nt_SentPacketCount"
 kind = "GLOBAL"
-type = "int"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 4
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x00633180".verification]
 status = "DISPLACED"
@@ -2850,15 +2845,15 @@ built_va = "0x1d0b384"
 placement_method = "link-symbol"
 measured_at = "2026-12-21T08:32:18+00:00"
 ["GOLD.0x00633408"]
-file = "src/Develop/Units/vfs/vfs.h"
+file = "src/Develop/Units/vfs/vfs.c"
 name = "vfs_CaseSensitive"
 kind = "GLOBAL"
 type = "char"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
 size = 1
-status = "DISPLACED"
+storage_kind = "object"
 
 ["GOLD.0x00633408".verification]
 status = "DISPLACED"
@@ -4758,9 +4753,9 @@ file = "src/Develop/Units/net/net.c"
 name = "nt_Connection"
 kind = "GLOBAL"
 type = "NT_CONNECTION"
-section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:53:37+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 size = 24
 storage_kind = "object"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -4795,16 +4790,15 @@ built_va = "0x7692b0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01460b00"]
-file = "src/Develop/Units/net/net.h"
-name = "nt_PacketStats"
+file = "src/Develop/Units/net/net.c"
+name = "nt_PacketCounts"
 kind = "GLOBAL"
-type = "int[0x6a][4]"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int[106][4]"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 1696
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x01460b00".verification]
 status = "DISPLACED"
@@ -4815,15 +4809,15 @@ built_va = "0x7692c8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014611a0"]
-file = "src/Develop/Units/Msx/msx.h"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_TrackPath"
 kind = "GLOBAL"
-type = "char[]"
-section = ".data"
+type = "char[256]"
+section = ".bss"
 storage_kind = "object"
 note = "Native MSX path-buffer view used by GOLD4243d0 setter and GOLD423b30 start helper. Does not alias the unrelated f8aae0 game buffer. Complete extent and allocation owner unresolved; declaration only."
 updated_by = "data"
-updated_at = "2026-12-19T03:16:53+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 size = 256
 
 ["GOLD.0x014611a0".verification]
@@ -4835,16 +4829,16 @@ built_va = "0x769231"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014612a0"]
-file = "src/Develop/Units/Msx/msx.h"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_NullTrack"
 kind = "GLOBAL"
 type = "Chan_14cc460"
 size = 296
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native296-byte stride and bound; dummy record extent follows native acquisition pointer and296-byte clear. Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-19T03:16:56+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 
 ["GOLD.0x014612a0".verification]
 status = "DISPLACED"
@@ -4855,16 +4849,16 @@ built_va = "0x769178"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014613e0"]
-file = "src/Develop/Units/Msx/msx.h"
-name = "msx_TrackLock"
+file = "src/Develop/Units/Msx/msx.c"
+name = "msx_CritSec"
 kind = "GLOBAL"
 type = "CRITICAL_SECTION"
 size = 24
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Native accessed declaration view; no new storage or data verdict. Original global/type spelling and complete backing allocation owner unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T03:16:59+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 
 ["GOLD.0x014613e0".verification]
 status = "DISPLACED"
@@ -5951,9 +5945,9 @@ size = 17
 section = ".data"
 storage_kind = "literal"
 note = "Exact complete compiler string literal; original expression/path attested. No separate C global, independent allocation owner or data verification claimed."
-updated_by = "verify"
-updated_at = "2026-10-17T12:27:42+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:00+00:00"
+link_symbol = "??_C@_0BB@BBPF@hTrack?9?$DObAmbient?$AA@"
 
 ["GOLDTL.0x006781ec".verification]
 status = "DRIFT"
@@ -5970,9 +5964,9 @@ size = 27
 section = ".data"
 storage_kind = "literal"
 note = "Exact complete compiler string literal; original expression/path attested. No separate C global, independent allocation owner or data verification claimed."
-updated_by = "verify"
-updated_at = "2026-10-17T12:27:42+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:00+00:00"
+link_symbol = "??_C@_0BL@FKHC@D?3?2develop?2units?2Msx?2msx?4c?$AA@"
 
 ["GOLDTL.0x00678200".verification]
 status = "DRIFT"
@@ -6934,7 +6928,7 @@ kind = "STRING"
 type = "char[1]"
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T23:36:56+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
 storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL) passed as dummy name; native push operand proved; extent 1, no separate allocation claimed."
@@ -7094,8 +7088,9 @@ type = "int"
 size = 4
 section = ".bss"
 note = "Existing extern declaration only, not a source storage-owner claim. Complete native tracking-check operands identify this four-byte scalar/pointer in the PE zero-filled .data tail. Legacy address-derived declaration spelling retained; original name and definition owner remain unresolved. The pointer cell extent is four bytes, not the heap array extent."
-updated_by = "rename"
-updated_at = "2026-11-28T12:18:36+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b6f64".verification]
 status = "DISPLACED"
@@ -7113,8 +7108,9 @@ type = "TRACKED_MEMORY_BLOCK*"
 size = 4
 section = ".bss"
 note = "Existing extern declaration only, not a source storage-owner claim. Complete native tracking-check operands identify this four-byte scalar/pointer in the PE zero-filled .data tail. Legacy address-derived declaration spelling retained; original name and definition owner remain unresolved. The pointer cell extent is four bytes, not the heap array extent."
-updated_by = "rename"
-updated_at = "2026-11-28T12:18:40+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b6f80".verification]
 status = "DISPLACED"
@@ -7125,16 +7121,16 @@ built_va = "0x87f890"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b71b0"]
-file = "src/Develop/Units/Msx/msx.h"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_Tracks"
 kind = "GLOBAL"
 type = "Chan_14cc460[10]"
 size = 2960
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native 296-byte stride and bound; ends at nt_WsaInitialized (0x6b7d40). Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-19T03:09:14+00:00"
+updated_at = "2026-12-24T23:39:00+00:00"
 
 ["GOLDTL.0x006b72b4"]
 file = "src/Develop/Units/Msx/msx.h"
@@ -7378,14 +7374,15 @@ built_va = "0x87fa3c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b7fdc"]
-file = "src/Develop/Units/vfs/vfs_low.c"
+file = "src/Develop/Units/vfs/vfs.c"
 name = "vfs_RootDir"
 kind = "GLOBAL"
 type = "void*"
-section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:26:28+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:48+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x006b7fdc".verification]
 status = "DISPLACED"
@@ -18512,11 +18509,11 @@ kind = "GLOBAL"
 type = "char[36]"
 size = 36
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034644"
-note = "Layout span between g_array_ptr and g_vfs_root in the English server map; byte offset 4 from g_array_ptr."
+note = "Layout span between g_array_ptr and vfs_RootDir in the English server map; byte offset 4 from g_array_ptr."
 status = "EXACT"
 
 ["SERVER.0x10034644".verification]
@@ -18530,14 +18527,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034668"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_vfs_root"
+name = "vfs_RootDir"
 kind = "DATA"
 type = "void*"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "object"
 link_symbol = "_g_vfs_root"
 
@@ -18552,16 +18548,15 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1003466c"]
 file = "src/bss_layout/bss_head2.c"
-name = "vfs_ServerItemPool"
+name = "vfs_ItemPool"
 kind = "DATA"
 type = "void*"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-15T12:08:34+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "object"
 link_symbol = "_vfs_ServerItemPool"
-status = "EXACT"
 
 ["SERVER.0x1003466c".verification]
 writer = "verify"
@@ -18574,15 +18569,14 @@ measured_at = "2026-12-15T12:08:34+00:00"
 
 ["SERVER.0x10034670"]
 file = "src/bss_layout/bss_head2.c"
-name = "vfs_ServerStreamPool"
+name = "vfs_StreamPool"
 kind = "GLOBAL"
 type = "void*"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-15T12:08:34+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x10034670".verification]
 writer = "verify"
@@ -18595,14 +18589,13 @@ measured_at = "2026-12-15T10:53:25+00:00"
 
 ["SERVER.0x10034674"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_vfs_case_sensitive"
+name = "vfs_CaseSensitive"
 kind = "DATA"
 type = "char"
 size = 1
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "object"
 link_symbol = "_g_vfs_case_sensitive"
 
@@ -18617,17 +18610,16 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034675"]
 file = "src/bss_layout/bss_head2.c"
-name = "layout_after_g_vfs_case_sensitive_at_1"
+name = "layout_after_vfs_CaseSensitive_at_1"
 kind = "DATA"
 type = "char[1]"
 size = 1
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034675"
-note = "Layout span between g_vfs_case_sensitive and vfs_OpenStreamCount in the English server map; byte offset 1 from g_vfs_case_sensitive."
-status = "EXACT"
+note = "Layout span between vfs_CaseSensitive and vfs_OpenStreamCount in the English server map; byte offset 1 from vfs_CaseSensitive."
 
 ["SERVER.0x10034675".verification]
 status = "EXACT"
@@ -18640,17 +18632,16 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034676"]
 file = "src/bss_layout/bss_head2.c"
-name = "layout_after_g_vfs_case_sensitive_at_2"
+name = "layout_after_vfs_CaseSensitive_at_2"
 kind = "DATA"
 type = "char[1]"
 size = 1
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034676"
-note = "Layout span between g_vfs_case_sensitive and vfs_OpenStreamCount in the English server map; byte offset 2 from g_vfs_case_sensitive."
-status = "EXACT"
+note = "Layout span between vfs_CaseSensitive and vfs_OpenStreamCount in the English server map; byte offset 2 from vfs_CaseSensitive."
 
 ["SERVER.0x10034676".verification]
 status = "EXACT"
@@ -18663,17 +18654,16 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034677"]
 file = "src/bss_layout/bss_head2.c"
-name = "layout_after_g_vfs_case_sensitive_at_3"
+name = "layout_after_vfs_CaseSensitive_at_3"
 kind = "DATA"
 type = "char[1]"
 size = 1
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034677"
-note = "Layout span between g_vfs_case_sensitive and vfs_OpenStreamCount in the English server map; byte offset 3 from g_vfs_case_sensitive."
-status = "EXACT"
+note = "Layout span between vfs_CaseSensitive and vfs_OpenStreamCount in the English server map; byte offset 3 from vfs_CaseSensitive."
 
 ["SERVER.0x10034677".verification]
 status = "EXACT"
@@ -22245,11 +22235,11 @@ kind = "GLOBAL"
 type = "char[8]"
 size = 8
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:21+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_11764098"
-note = "Layout span between srv_ThreadHandle and g_alloc_root_name in the English server map; byte offset 4 from srv_ThreadHandle."
+note = "Layout span between srv_ThreadHandle and m_AllocRoot in the English server map; byte offset 4 from srv_ThreadHandle."
 status = "EXACT"
 
 ["SERVER.0x11764098".verification]
@@ -23365,7 +23355,7 @@ file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "STRING"
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
 updated_by = "data"
-updated_at = "2026-12-24T23:36:51+00:00"
+updated_at = "2026-12-24T23:37:37+00:00"
 storage_kind = "literal"
 size = 1
 link_symbol = "??_C@_00A@?$AA@"
@@ -24205,10 +24195,11 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte float. Initializer 1.0f and dword floating accesses. Next named slot msx_MasterFadeStart at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 type = "float"
 size = 4
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLD.0x005f74a8".verification]
 status = "DISPLACED"
@@ -24224,10 +24215,11 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte float. Initializer -1.0f and dword floating accesses. Next named slot msx_MasterFadeTarget at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 type = "float"
 size = 4
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLD.0x005f74ac".verification]
 status = "DISPLACED"
@@ -24243,10 +24235,11 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte float. Initializer -1.0f and dword accesses. Next named slot msx_MasterFadeDuration at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 type = "float"
 size = 4
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLD.0x005f74b0".verification]
 status = "DISPLACED"
@@ -24262,10 +24255,11 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte unsigned int. Initializer 5000 and dword load/store. Next named slot msx_MasterVolume at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 type = "unsigned int"
 size = 4
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLD.0x005f74b4".verification]
 status = "DISPLACED"
@@ -24281,10 +24275,11 @@ section = ".data"
 kind = "GLOBAL"
 note = "Existing inferred MSX spelling. Complete 175-byte shared fade function and native operand correspondence: .scratch/goal91-sound-wrapper/callee-proof.json. Allocation extent and storage owner remain unknown; no C storage added."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 type = "int"
 size = 4
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLD.0x005f74b8".verification]
 status = "DISPLACED"
@@ -24296,13 +24291,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006325b0"]
 name = "msx_MasterFadeStartTime"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 note = "Existing inferred MSX spelling. Complete 175-byte shared fade function and native operand correspondence: .scratch/goal91-sound-wrapper/callee-proof.json. Allocation extent and storage owner remain unknown; no C storage added."
 updated_by = "data"
-updated_at = "2026-12-19T06:38:05+00:00"
+updated_at = "2026-12-24T23:38:51+00:00"
 type = "int"
 size = 4
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLD.0x006325b0".verification]
 status = "DISPLACED"
@@ -24630,7 +24627,7 @@ name = "d3dx_DispatchTableBeforeAsmParse"
 ["GOLDTL.0x006628a0"]
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T23:36:56+00:00"
+updated_at = "2026-12-24T23:39:00+00:00"
 type = "float"
 name = "flt_1_0"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
@@ -24843,14 +24840,15 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x014cc5a0"]
 type = "CRITICAL_SECTION"
-name = "msx_TrackLock"
+name = "msx_CritSec"
 section = ".bss"
 file = "src/Develop/Units/Msx/msx.c"
 note = "Type conflict canonicalized: majority .c declaration 'CRITICAL_SECTION' (4 of 6 .c files)."
-updated_by = "rehome"
-updated_at = "2026-12-24T20:05:44+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:00+00:00"
 size = 24
 moved_from = "src/Develop/Units/Msx/msx_thread.c"
+storage_kind = "object"
 
 ["GOLDTL.0x014cc5a0".verification]
 status = "DISPLACED"
@@ -28286,14 +28284,14 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633400"]
 name = "vfs_ItemPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 note = "Inferred VFS pool-head storage; native dword use and adjacent head establish the extent; native source owner unproven."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x00633400".verification]
 status = "DISPLACED"
@@ -28306,14 +28304,14 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633404"]
 name = "vfs_StreamPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 note = "Inferred VFS pool-head storage; native dword use and adjacent head establish the extent; native source owner unproven."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x00633404".verification]
 status = "DISPLACED"
@@ -29932,11 +29930,12 @@ measured_at = "2026-12-17T23:57:08+00:00"
 kind = "GLOBAL"
 name = "nt_Connection"
 type = "NT_CONNECTION"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:36+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 size = 24
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x0068a9d8"]
 kind = "GLOBAL"
@@ -30946,10 +30945,11 @@ kind = "GLOBAL"
 name = "vfs_RootDir"
 size = 4
 type = "void*"
-section = ".data"
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x006333fc".verification]
 status = "DISPLACED"
@@ -31394,80 +31394,99 @@ kind = "GLOBAL"
 name = "msx_TrackDriver"
 size = 4
 type = "int"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:00+00:00"
 
 ["GOLDTL.0x006b71a8"]
 kind = "GLOBAL"
 name = "msx_AmbientDriver"
 size = 4
 type = "int"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:00+00:00"
 
 ["GOLDTL.0x014cc460"]
 kind = "GLOBAL"
 name = "msx_NullTrack"
 size = 296
 type = "Chan_14cc460"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:00+00:00"
 
 ["GOLDTL.0x014cc360"]
 kind = "GLOBAL"
 name = "msx_TrackPath"
-type = "char[]"
-section = ".data"
+type = "char[256]"
+section = ".bss"
 size = 256
 updated_by = "data"
-updated_at = "2026-12-08T16:01:13+00:00"
+updated_at = "2026-12-24T23:39:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDTL.0x014cbcc0"]
 kind = "GLOBAL"
-name = "nt_PacketStats"
-type = "int[0x6a][4]"
-section = ".data"
+name = "nt_PacketCounts"
+type = "unsigned int[106][4]"
+section = ".bss"
 size = 1696
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d58"]
 kind = "GLOBAL"
 name = "nt_ReceivedPacketCount"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d54"]
 kind = "GLOBAL"
 name = "nt_ReceivedBytes"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d60"]
 kind = "GLOBAL"
 name = "nt_SentPacketCount"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d5c"]
 kind = "GLOBAL"
 name = "nt_SentBytes"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x00662374"]
 kind = "GLOBAL"
@@ -31494,11 +31513,12 @@ backing = "nt_Connection"
 kind = "GLOBAL"
 name = "nt_WsaInitialized"
 type = "int"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7e8c"]
 kind = "GLOBAL"
@@ -31550,24 +31570,34 @@ measured_at = "2026-12-17T23:57:08+00:00"
 kind = "GLOBAL"
 name = "vfs_CaseSensitive"
 type = "char"
-section = ".data"
+section = ".bss"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDTL.0x006b7fe0"]
 kind = "GLOBAL"
 name = "vfs_ItemPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDTL.0x006b7fe4"]
 kind = "GLOBAL"
 name = "vfs_StreamPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x00fc2564"]
 kind = "GLOBAL"
@@ -32909,7 +32939,11 @@ kind = "GLOBAL"
 name = "vfs_RootDir"
 size = 4
 type = "void*"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:44+00:00"
 
 ["GOLDDETL.0x006200e8"]
 kind = "GLOBAL"
@@ -33012,7 +33046,7 @@ type = "float"
 section = ".rdata"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-24T23:36:59+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
 storage_kind = "literal"
 link_symbol = "__real@3f800000"
 
@@ -33023,8 +33057,9 @@ type = "float"
 section = ".rdata"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-14T13:41:10+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
 storage_kind = "literal"
+link_symbol = "__real@00000000"
 
 ["GOLDDETL.0x00615c40"]
 kind = "GLOBAL"
@@ -33064,7 +33099,7 @@ storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
 updated_by = "data"
-updated_at = "2026-12-24T23:36:59+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
 link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDETL.0x00615c70"]
@@ -33746,23 +33781,33 @@ kind = "GLOBAL"
 name = "m_TrackedSlotCapacity"
 size = 4
 type = "int"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:18+00:00"
 
 ["GOLDDETL.0x006602a0"]
 kind = "GLOBAL"
 name = "m_TrackedSlotArray"
 size = 4
 type = "TRACKED_MEMORY_BLOCK*"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:18+00:00"
 
 ["GOLDDETL.0x014714a0"]
 kind = "GLOBAL"
-name = "msx_TrackLock"
+name = "msx_CritSec"
 type = "CRITICAL_SECTION"
-section = ".data"
+section = ".bss"
 size = 24
 updated_by = "data"
-updated_at = "2026-12-08T16:00:25+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDETL.0x0061506c"]
 kind = "GLOBAL"
@@ -33791,33 +33836,45 @@ kind = "GLOBAL"
 name = "msx_TrackDriver"
 size = 4
 type = "int"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x006604c8"]
 kind = "GLOBAL"
 name = "msx_AmbientDriver"
 size = 4
 type = "int"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x006604d0"]
-file = "src/Develop/Units/Msx/msx.h"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_Tracks"
 kind = "GLOBAL"
 type = "Chan_14cc460[10]"
 size = 2960
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native 296-byte stride and bound; ends at nt_WsaInitialized (0x661060). Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-19T03:10:40+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x01471360"]
 kind = "GLOBAL"
 name = "msx_NullTrack"
 size = 296
 type = "Chan_14cc460"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x00623018"]
 kind = "GLOBAL"
@@ -33825,6 +33882,10 @@ name = "str_D_develop_units_Msx_msx_c"
 size = 27
 type = "char[]"
 section = ".data"
+storage_kind = "literal"
+link_symbol = "??_C@_0BL@FKHC@D?3?2develop?2units?2Msx?2msx?4c?$AA@"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x00623004"]
 kind = "GLOBAL"
@@ -33832,16 +33893,21 @@ name = "str_hTrack_bAmbient"
 size = 17
 type = "char[]"
 section = ".data"
+storage_kind = "literal"
+link_symbol = "??_C@_0BB@BBPF@hTrack?9?$DObAmbient?$AA@"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x01470ba0"]
 kind = "GLOBAL"
 name = "nt_Connection"
 type = "NT_CONNECTION"
-section = ".data"
+section = ".bss"
 size = 24
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDETL.0x00615308"]
 kind = "GLOBAL"
@@ -33868,21 +33934,23 @@ backing = "nt_Connection"
 kind = "GLOBAL"
 name = "nt_WsaInitialized"
 type = "int"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:47:40+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDETL.0x0066107c"]
 kind = "GLOBAL"
 name = "nt_SentBytes"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:47:40+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDETL.0x0066109c"]
 kind = "GLOBAL"
@@ -34144,24 +34212,34 @@ updated_at = "2026-12-08T01:15:58+00:00"
 kind = "GLOBAL"
 name = "vfs_CaseSensitive"
 type = "char"
-section = ".data"
+section = ".bss"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x00661300"]
 kind = "GLOBAL"
 name = "vfs_ItemPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x00661304"]
 kind = "GLOBAL"
 name = "vfs_StreamPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x0066131a"]
 kind = "GLOBAL"
@@ -37852,7 +37930,9 @@ name = "str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe"
 size = 70
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0EG@KJGH@nt_Recv?$CI?$CJ?3?5Lost?5a?5Command?0?5cmd?9?$DO@"
 
 ["GOLDTL.0x00678e94"]
 type = "char[13]"
@@ -39856,7 +39936,7 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T23:36:48+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_02JKAF@rb?$AA@"
 
@@ -40854,7 +40934,9 @@ name = "dbl_100_0"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4059000000000000"
 
 ["GOLDTL.0x00662cc0"]
 type = "double"
@@ -40991,7 +41073,9 @@ name = "str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn"
 size = 64
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0EA@MBEP@nt_Recv?$CI?$CJ?3?5Received?5Sync?0?5cmd?9?$DOC@"
 
 ["GOLDTL.0x00679000"]
 type = "char[14]"
@@ -41472,7 +41556,9 @@ name = "str_rt"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02MMAH@rt?$AA@"
 
 ["GOLDTL.0x006799b4"]
 type = "char[6]"
@@ -43075,7 +43161,7 @@ name = "flt_inv_32767"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T23:38:11+00:00"
+updated_at = "2026-12-24T23:46:34+00:00"
 storage_kind = "literal"
 link_symbol = "__real@38000100"
 
@@ -43950,7 +44036,9 @@ name = "flt_neg_1_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:46:34+00:00"
+storage_kind = "literal"
+link_symbol = "__real@bf800000"
 
 ["GOLDTL.0x006660f0"]
 type = "float"
@@ -44204,7 +44292,9 @@ name = "str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn"
 size = 100
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0GE@JKNJ@nt_Recv?$CI?$CJ?3?5Received?5a?5Command?5wi@"
 
 ["GOLDTL.0x006790b0"]
 type = "char[3]"
@@ -44212,7 +44302,9 @@ name = "str_wb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLDTL.0x0067a9f8"]
 type = "char[71]"
@@ -49708,7 +49800,7 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T23:36:43+00:00"
+updated_at = "2026-12-24T23:37:37+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_02JKAF@rb?$AA@"
 
@@ -50751,9 +50843,10 @@ type = "double"
 name = "dbl_100_0"
 size = 8
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4059000000000000"
 
 ["GOLD.0x005eba38".verification]
 status = "DISPLACED"
@@ -51686,9 +51779,10 @@ type = "char[3]"
 name = "str_rt"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02MMAH@rt?$AA@"
 
 ["GOLD.0x005f831c".verification]
 status = "DISPLACED"
@@ -53638,7 +53732,7 @@ name = "flt_inv_32767"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T23:37:43+00:00"
+updated_at = "2026-12-24T23:46:26+00:00"
 storage_kind = "literal"
 link_symbol = "__real@38000100"
 
@@ -54607,9 +54701,10 @@ type = "float"
 name = "flt_neg_1_0"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:46:26+00:00"
+storage_kind = "literal"
+link_symbol = "__real@bf800000"
 
 ["GOLD.0x005eb974".verification]
 status = "DRIFT"
@@ -55012,9 +55107,10 @@ type = "char[3]"
 name = "str_wb"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLD.0x005f8324".verification]
 status = "DISPLACED"
@@ -58679,7 +58775,9 @@ name = "str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe"
 size = 70
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:42+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0EG@KJGH@nt_Recv?$CI?$CJ?3?5Lost?5a?5Command?0?5cmd?9?$DO@"
 
 ["GOLDDETL.0x00623cac"]
 type = "char[13]"
@@ -60374,7 +60472,7 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T23:36:50+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_02JKAF@rb?$AA@"
 
@@ -61371,7 +61469,9 @@ name = "dbl_100_0"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4059000000000000"
 
 ["GOLDDETL.0x00615bc0"]
 type = "double"
@@ -61477,7 +61577,9 @@ name = "str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn"
 size = 64
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0EA@MBEP@nt_Recv?$CI?$CJ?3?5Received?5Sync?0?5cmd?9?$DOC@"
 
 ["GOLDDETL.0x00625530"]
 type = "char[12]"
@@ -61942,7 +62044,9 @@ name = "str_rt"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:47+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02MMAH@rt?$AA@"
 
 ["GOLDDETL.0x00624648"]
 type = "char[6]"
@@ -63321,7 +63425,7 @@ name = "flt_inv_32767"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T23:38:27+00:00"
+updated_at = "2026-12-24T23:46:32+00:00"
 storage_kind = "literal"
 link_symbol = "__real@38000100"
 
@@ -64185,7 +64289,9 @@ name = "flt_neg_1_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:46:32+00:00"
+storage_kind = "literal"
+link_symbol = "__real@bf800000"
 
 ["GOLDDETL.0x00618f80"]
 type = "float"
@@ -64423,7 +64529,9 @@ name = "str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn"
 size = 100
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:50+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0GE@JKNJ@nt_Recv?$CI?$CJ?3?5Received?5a?5Command?5wi@"
 
 ["GOLDDETL.0x00623de4"]
 type = "char[3]"
@@ -64431,7 +64539,9 @@ name = "str_wb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:50+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLDDETL.0x00627c5c"]
 type = "char[7]"
@@ -69364,8 +69474,9 @@ name = "msx_AmbientVolume"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:51+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLD.0x005f74bc".verification]
 status = "DISPLACED"
@@ -69381,8 +69492,9 @@ name = "msx_TrackFadeDuration"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:51+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLD.0x005f74c0".verification]
 status = "DISPLACED"
@@ -79380,10 +79492,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_AllocatedBytes"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x00632388".verification]
 status = "DISPLACED"
@@ -79397,10 +79510,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_AllocatedBlockCount"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x0063238c".verification]
 status = "DISPLACED"
@@ -79414,10 +79528,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_PeakBytes"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x00632390".verification]
 status = "DISPLACED"
@@ -79431,10 +79546,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_PeakBlockCount"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x00632394".verification]
 status = "DISPLACED"
@@ -79448,10 +79564,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_AllocationBalance"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x00632398".verification]
 status = "DISPLACED"
@@ -79465,10 +79582,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "m_ReportGroupsOnShutdown"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x0063239c".verification]
 status = "DISPLACED"
@@ -79482,10 +79600,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "__int64"
 name = "msx_PerfCounterFreq"
 size = 8
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:51+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLD.0x006323a8".verification]
 status = "DISPLACED"
@@ -79499,10 +79618,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "char[256]"
 name = "msx_TrackLogBuffer"
 size = 256
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:51+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLD.0x006323b0".verification]
 status = "DISPLACED"
@@ -79516,10 +79636,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "char[256]"
 name = "msx_VolumeLogBuffer"
 size = 256
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:51+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLD.0x006324b0".verification]
 status = "DISPLACED"
@@ -79530,13 +79651,14 @@ built_va = "0x76925c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006325b4"]
-type = "__int64"
+type = "MSX_COUNTER"
 name = "msx_LastThreadUpdateTick"
 size = 8
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:51+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLD.0x006325b4".verification]
 status = "DISPLACED"
@@ -79550,10 +79672,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "msx_LastReportedDelayPeak"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:51+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLD.0x006325bc".verification]
 status = "DISPLACED"
@@ -79567,10 +79690,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "msx_ThreadStopFlag"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:51+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLD.0x006325c0".verification]
 status = "DISPLACED"
@@ -79840,10 +79964,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "vfs_OpenStreamCount"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x0063340c".verification]
 status = "DISPLACED"
@@ -87219,11 +87344,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "nt_LastRecvSequence"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 storage_kind = "object"
-status = "DISPLACED"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLD.0x01460ac4".verification]
 status = "DISPLACED"
@@ -87321,10 +87446,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
 size = 40
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLD.0x01461400".verification]
 status = "DISPLACED"
@@ -89551,8 +89677,9 @@ name = "msx_AmbientVolume"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:39:00+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00678168"]
 type = "int"
@@ -89560,8 +89687,9 @@ name = "msx_TrackFadeDuration"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:39:00+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00678c20"]
 type = "short[8]"
@@ -95668,105 +95796,131 @@ file = "src/Develop/Units/Error/Error.c"
 type = "int"
 name = "m_AllocatedBytes"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f6c"]
 type = "int"
 name = "m_AllocatedBlockCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f70"]
 type = "int"
 name = "m_PeakBytes"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f74"]
 type = "int"
 name = "m_PeakBlockCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f78"]
 type = "int"
 name = "m_AllocationBalance"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f7c"]
 type = "int"
 name = "m_ReportGroupsOnShutdown"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x006b6f88"]
 type = "__int64"
 name = "msx_PerfCounterFreq"
 size = 8
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:39:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDTL.0x006b6f90"]
 type = "char[256]"
 name = "msx_TrackLogBuffer"
 size = 256
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:39:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDTL.0x006b7090"]
 type = "char[256]"
 name = "msx_VolumeLogBuffer"
 size = 256
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:39:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDTL.0x006b7194"]
-type = "__int64"
+type = "MSX_COUNTER"
 name = "msx_LastThreadUpdateTick"
 size = 8
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:39:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDTL.0x006b719c"]
 type = "int"
 name = "msx_LastReportedDelayPeak"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:39:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDTL.0x006b71a0"]
 type = "int"
 name = "msx_ThreadStopFlag"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:39:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDTL.0x006b7d44"]
 type = "char[16]"
 name = "nt_LocalIpString"
 size = 16
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d64"]
 type = "int"
@@ -95914,9 +96068,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "vfs_OpenStreamCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDTL.0x006b7ff8"]
 type = "unsigned char"
@@ -100501,10 +100657,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "nt_LastRecvSequence"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-11T15:51:59+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x014cbca8"]
 type = "unsigned char *"
@@ -100556,9 +100713,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
 size = 40
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:06+00:00"
+updated_at = "2026-12-24T23:38:21+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDTL.0x014cc600"]
 type = "char[8192]"
@@ -102618,8 +102777,9 @@ name = "msx_AmbientVolume"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:57+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00622f80"]
 type = "int"
@@ -102627,8 +102787,9 @@ name = "msx_TrackFadeDuration"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:57+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00623a38"]
 type = "short[8]"
@@ -108490,97 +108651,121 @@ file = "src/Develop/Units/Error/Error.c"
 type = "int"
 name = "m_AllocatedBytes"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x0066028c"]
 type = "int"
 name = "m_AllocatedBlockCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x00660290"]
 type = "int"
 name = "m_PeakBytes"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x00660294"]
 type = "int"
 name = "m_PeakBlockCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x00660298"]
 type = "int"
 name = "m_AllocationBalance"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x0066029c"]
 type = "int"
 name = "m_ReportGroupsOnShutdown"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x006602a8"]
 type = "__int64"
 name = "msx_PerfCounterFreq"
 size = 8
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDETL.0x006602b0"]
 type = "char[256]"
 name = "msx_TrackLogBuffer"
 size = 256
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDETL.0x006603b0"]
 type = "char[256]"
 name = "msx_VolumeLogBuffer"
 size = 256
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDETL.0x006604b4"]
-type = "__int64"
+type = "MSX_COUNTER"
 name = "msx_LastThreadUpdateTick"
 size = 8
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDETL.0x006604bc"]
 type = "int"
 name = "msx_LastReportedDelayPeak"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDETL.0x006604c0"]
 type = "int"
 name = "msx_ThreadStopFlag"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:38:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDETL.0x00661084"]
 type = "int"
@@ -108720,9 +108905,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "vfs_OpenStreamCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x00661318"]
 type = "unsigned char"
@@ -113193,10 +113380,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "nt_LastRecvSequence"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-11T15:53:20+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDETL.0x01470ba8"]
 type = "unsigned char *"
@@ -113248,9 +113436,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
 size = 40
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:26+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDETL.0x01471500"]
 type = "char[8192]"
@@ -114804,13 +114994,13 @@ type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
 size = 40
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:25+00:00"
 storage_kind = "object"
 link_symbol = "_g_alloc_root_name"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
-note = "Evidenced game .bss global placed at 0x11760c80 (_g_alloc_root_name in src/bss_layout/bss_late.c)."
+note = "Evidenced game .bss global placed at 0x11760c80 (_m_AllocRoot in src/bss_layout/bss_late.c)."
 status = "EXACT"
 
 ["SERVERDE.0x11760c80".verification]
@@ -117997,12 +118187,12 @@ type = "const float"
 name = "flt_1_0"
 size = 4
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+file = "src/Develop/Units/util/util.c"
 kind = "DATA"
 note = "Owned by src/Develop/DieGildeAddOn/game/zufall.c (obj:zufall.c.obj .rdata, __real@3f800000, 4 B). Referenced by 9 German reloc(s) (first 0x10008689)."
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:54+00:00"
-status = "EXACT"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVERDE.0x10024338".verification]
 status = "EXACT"
@@ -129749,15 +129939,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "object"
 link_symbol = "_g_vfs_root"
 type = "void *"
-name = "g_vfs_root"
+name = "vfs_RootDir"
 size = 4
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
-note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _g_vfs_root, 4 B)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
-status = "EXACT"
+note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _vfs_RootDir, 4 B)."
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031258".verification]
 status = "EXACT"
@@ -129771,15 +129960,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "object"
 link_symbol = "_vfs_ServerItemPool"
 type = "void *"
-name = "vfs_ServerItemPool"
+name = "vfs_ItemPool"
 size = 4
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
-note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _g_vfs_item_pool, 4 B)."
-updated_by = "verify"
-updated_at = "2026-12-15T12:08:34+00:00"
-status = "EXACT"
+note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _vfs_ItemPool, 4 B)."
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x1003125c".verification]
 writer = "verify"
@@ -129793,15 +129981,14 @@ measured_at = "2026-12-15T12:08:34+00:00"
 storage_kind = "object"
 link_symbol = "_vfs_ServerStreamPool"
 type = "void *"
-name = "vfs_ServerStreamPool"
+name = "vfs_StreamPool"
 size = 4
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
-note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _g_stream_pool, 4 B). Referenced by 3 German reloc(s) (first 0x100087e0)."
-updated_by = "verify"
-updated_at = "2026-12-15T12:08:34+00:00"
-status = "EXACT"
+note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _vfs_StreamPool, 4 B). Referenced by 3 German reloc(s) (first 0x100087e0)."
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031260".verification]
 writer = "verify"
@@ -129815,15 +130002,14 @@ measured_at = "2026-12-15T12:08:34+00:00"
 storage_kind = "object"
 link_symbol = "_g_vfs_case_sensitive"
 type = "char"
-name = "g_vfs_case_sensitive"
+name = "vfs_CaseSensitive"
 size = 1
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
-note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _g_vfs_case_sensitive, 1 B)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
-status = "EXACT"
+note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _vfs_CaseSensitive, 1 B)."
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031264".verification]
 status = "EXACT"
@@ -129837,15 +130023,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034675"
 type = "char"
-name = "layout_after_g_vfs_case_sensitive_at_1"
+name = "layout_after_vfs_CaseSensitive_at_1"
 size = 1
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "DATA"
 note = "1-byte .bss alignment placeholder in src/bss_layout/bss_head2.c (_g_gap_10034675)."
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:54+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031265".verification]
 status = "EXACT"
@@ -129859,15 +130044,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034676"
 type = "char"
-name = "layout_after_g_vfs_case_sensitive_at_2"
+name = "layout_after_vfs_CaseSensitive_at_2"
 size = 1
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "DATA"
 note = "1-byte .bss alignment placeholder in src/bss_layout/bss_head2.c (_g_gap_10034676)."
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:54+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031266".verification]
 status = "EXACT"
@@ -129881,15 +130065,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034677"
 type = "char"
-name = "layout_after_g_vfs_case_sensitive_at_3"
+name = "layout_after_vfs_CaseSensitive_at_3"
 size = 1
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "DATA"
 note = "1-byte .bss alignment placeholder in src/bss_layout/bss_head2.c (_g_gap_10034677)."
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:54+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031267".verification]
 status = "EXACT"
@@ -140715,8 +140898,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte float. Initializer 1.0f and dword floating accesses. Previous string ends at this address; next fade slot at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:39:00+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00678154"]
 type = "float"
@@ -140726,8 +140910,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte float. Initializer -1.0f and dword floating accesses. Next named slot msx_MasterFadeTarget at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:39:00+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00678158"]
 type = "float"
@@ -140737,8 +140922,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte float. Initializer -1.0f and dword accesses. Next named slot msx_MasterFadeDuration at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:39:00+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067815c"]
 type = "unsigned int"
@@ -140748,8 +140934,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte unsigned int. Initializer 5000 and dword load/store. Next named slot msx_MasterVolume at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:39:00+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00678160"]
 type = "int"
@@ -140759,8 +140946,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte volume. Initializer 127 and dword load/store. Next named slot msx_AmbientVolume at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:39:00+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00622f68"]
 type = "float"
@@ -140770,8 +140958,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte float. Initializer 1.0f and dword floating accesses. Next fade slot at +4. Preceding unnamed bytes are outside this row. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:57+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00622f6c"]
 type = "float"
@@ -140781,8 +140970,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte float. Initializer -1.0f and dword floating accesses. Next named slot msx_MasterFadeTarget at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:57+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00622f70"]
 type = "float"
@@ -140792,8 +140982,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte float. Initializer -1.0f and dword accesses. Next named slot msx_MasterFadeDuration at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:57+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00622f74"]
 type = "unsigned int"
@@ -140803,8 +140994,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte unsigned int. Initializer 5000 and dword load/store. Next named slot msx_MasterVolume at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:57+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00622f78"]
 type = "int"
@@ -140814,8 +141006,9 @@ section = ".data"
 kind = "GLOBAL"
 note = "Four-byte volume. Initializer 127 and dword load/store. Next named slot msx_AmbientVolume at +4. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:57+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006905b8"]
 type = "HEAD_SET"
@@ -143465,7 +143658,7 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T23:37:58+00:00"
+updated_at = "2026-12-24T23:46:29+00:00"
 storage_kind = "literal"
 link_symbol = "__real@38000100"
 
@@ -143625,7 +143818,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:46:29+00:00"
+storage_kind = "literal"
+link_symbol = "__real@bf800000"
 
 ["GOLDDE.0x005eb988"]
 name = "flt_5_0"
@@ -143732,7 +143927,9 @@ type = "double"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4059000000000000"
 
 ["GOLDDE.0x005eba40"]
 name = "vfs_ArchiveExtensions"
@@ -145249,7 +145446,7 @@ type = "char[3]"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T23:36:46+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_02JKAF@rb?$AA@"
 
@@ -146594,8 +146791,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f74ac"]
 name = "msx_MasterFadeStart"
@@ -146604,8 +146802,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f74b0"]
 name = "msx_MasterFadeTarget"
@@ -146614,8 +146813,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f74b4"]
 name = "msx_MasterFadeDuration"
@@ -146624,8 +146824,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f74b8"]
 name = "msx_MasterVolume"
@@ -146634,8 +146835,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f74bc"]
 name = "msx_AmbientVolume"
@@ -146643,8 +146845,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f74c0"]
 name = "msx_TrackFadeDuration"
@@ -146652,8 +146855,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/client_initial_state.c"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f7544"]
 name = "str_hTrack_bAmbient"
@@ -146663,7 +146867,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+link_symbol = "??_C@_0BB@BBPF@hTrack?9?$DObAmbient?$AA@"
 
 ["GOLDDE.0x005f7558"]
 name = "str_D_develop_units_Msx_msx_c"
@@ -146673,7 +146878,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+link_symbol = "??_C@_0BL@FKHC@D?3?2develop?2units?2Msx?2msx?4c?$AA@"
 
 ["GOLDDE.0x005f7f60"]
 name = "ch_PathGridMask"
@@ -146802,7 +147008,9 @@ type = "char[3]"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02MMAH@rt?$AA@"
 
 ["GOLDDE.0x005f8324"]
 name = "str_wb"
@@ -146810,7 +147018,9 @@ type = "char[3]"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLDDE.0x005f8330"]
 name = "evt_ScriptPath"
@@ -155170,7 +155380,7 @@ section = ".bss"
 kind = "STRING"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-24T23:36:53+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
 link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDE.0x006310b0"]
@@ -155602,55 +155812,69 @@ size = 4
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x00632388"]
 name = "m_AllocatedBytes"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x0063238c"]
 name = "m_AllocatedBlockCount"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x00632390"]
 name = "m_PeakBytes"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x00632394"]
 name = "m_PeakBlockCount"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x00632398"]
 name = "m_AllocationBalance"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x0063239c"]
 name = "m_ReportGroupsOnShutdown"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x006323a0"]
 name = "m_TrackedSlotArray"
@@ -155659,7 +155883,9 @@ size = 4
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x006323a4"]
 name = "tp_VideoListHead"
@@ -155673,88 +155899,105 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "msx_PerfCounterFreq"
 type = "__int64"
 size = 8
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006323b0"]
 name = "msx_TrackLogBuffer"
 type = "char[256]"
 size = 256
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006324b0"]
 name = "msx_VolumeLogBuffer"
 type = "char[256]"
 size = 256
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006325b0"]
 name = "msx_MasterFadeStartTime"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006325b4"]
 name = "msx_LastThreadUpdateTick"
-type = "__int64"
+type = "MSX_COUNTER"
 size = 8
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006325bc"]
 name = "msx_LastReportedDelayPeak"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006325c0"]
 name = "msx_ThreadStopFlag"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006325c4"]
 name = "msx_TrackDriver"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006325c8"]
 name = "msx_AmbientDriver"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006325d0"]
 name = "msx_Tracks"
 type = "Chan_14cc460[10]"
 size = 2960
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x006326d4"]
 name = "msx_PrimaryTrackActive"
@@ -155771,51 +156014,56 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "nt_WsaInitialized"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x00633174"]
 name = "nt_ReceivedBytes"
-type = "int"
+type = "unsigned int"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x00633178"]
 name = "nt_ReceivedPacketCount"
-type = "int"
+type = "unsigned int"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x0063317c"]
 name = "nt_SentBytes"
-type = "int"
+type = "unsigned int"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x00633180"]
 name = "nt_SentPacketCount"
-type = "int"
+type = "unsigned int"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x00633184"]
 name = "ch_PathUseForwardSearch"
@@ -156198,47 +156446,55 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "vfs_RootDir"
 type = "void*"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x00633400"]
 name = "vfs_ItemPool"
-type = "char[4]"
+type = "void*"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x00633404"]
 name = "vfs_StreamPool"
-type = "char[4]"
+type = "void*"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x00633408"]
 name = "vfs_CaseSensitive"
 type = "char"
 size = 1
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x0063340c"]
 name = "vfs_OpenStreamCount"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x00633410"]
 name = "d3d_VertexBuffer"
@@ -163479,20 +163735,22 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "nt_LastRecvSequence"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x01460ae0"]
 name = "nt_Connection"
 type = "NT_CONNECTION"
 size = 24
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x01460ae4"]
 name = "nt_RecvBuffer"
@@ -163557,44 +163815,48 @@ updated_at = "2026-12-23T21:26:45+00:00"
 backing = "nt_Connection"
 
 ["GOLDDE.0x01460b00"]
-name = "nt_PacketStats"
-type = "int[0x6a][4]"
+name = "nt_PacketCounts"
+type = "unsigned int[106][4]"
 size = 1696
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x014611a0"]
 name = "msx_TrackPath"
-type = "char[]"
+type = "char[256]"
 size = 256
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x014612a0"]
 name = "msx_NullTrack"
 type = "Chan_14cc460"
 size = 296
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x014613e0"]
-name = "msx_TrackLock"
+name = "msx_CritSec"
 type = "CRITICAL_SECTION"
 size = 24
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:54+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 
 ["GOLDDE.0x014613f8"]
 name = "main_MovieWindowClassAtom"
@@ -163616,9 +163878,11 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "m_AllocRoot"
 type = "struct ALLOC_GROUP_NODE"
 size = 40
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/m_alloc/m_alloc.c"
 
 ["GOLDDE.0x01461440"]
 name = "err_MessageBuffer"
@@ -172849,6 +173113,11 @@ updated_at = "2026-12-24T23:00:06+00:00"
 name = "msx_MasterFadeStartTime"
 type = "int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Msx/msx.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:39:00+00:00"
 
 ["GOLDTL.0x006b7ec8"]
 name = "evt_GfxScriptStackDepth"
@@ -184232,21 +184501,41 @@ type = "char[]"
 name = "msx_MasterFadeStartTime"
 type = "int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Msx/msx.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x00661074"]
 name = "nt_ReceivedBytes"
 type = "unsigned int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"
 
 ["GOLDDETL.0x00661078"]
 name = "nt_ReceivedPacketCount"
 type = "unsigned int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"
 
 ["GOLDDETL.0x00661080"]
 name = "nt_SentPacketCount"
 type = "unsigned int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"
 
 ["GOLDDETL.0x006611dc"]
 name = "evt_WaitingScriptTask"
@@ -188869,13 +189158,24 @@ type = "float"
 size = 4
 
 ["GOLDDETL.0x01470bc0"]
-name = "nt_PacketStats"
-type = "unsigned int[424]"
+name = "nt_PacketCounts"
+type = "unsigned int[106][4]"
 size = 1696
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"
 
 ["GOLDDETL.0x01471260"]
 name = "msx_TrackPath"
-type = "char[]"
+type = "char[256]"
+storage_kind = "object"
+size = 256
+section = ".bss"
+file = "src/Develop/Units/Msx/msx.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:57+00:00"
 
 ["GOLDDETL.0x014714c4"]
 name = "g_alloc_root_name_4"
@@ -192055,6 +192355,7 @@ section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 updated_by = "data"
 updated_at = "2026-12-24T21:54:16+00:00"
+
 ["GOLD.0x00633f04"]
 storage_kind = "object"
 name = "d3_TextureUnused"
@@ -192452,3 +192753,29 @@ file = "src/Develop/Units/d2.v1/GFX.c"
 kind = "GLOBAL"
 updated_by = "data"
 updated_at = "2026-12-24T23:37:25+00:00"
+["GOLD.0x00633164"]
+storage_kind = "object"
+name = "nt_LocalIpString"
+size = 16
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
+
+["GOLDDE.0x00633164"]
+storage_kind = "object"
+name = "nt_LocalIpString"
+size = 16
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:36+00:00"
+
+["GOLDDETL.0x00661064"]
+storage_kind = "object"
+name = "nt_LocalIpString"
+size = 16
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"
