@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `away_from_work` | input | bool | 1 |  | he_GetEntityReturnTarget succeeded and its target differs from the current place of the character. The morning pass sets 0x1000 only on workers it actually moves: an early direct placement (0x005677ce), a walk (0x00567785) or the opening sweep (0x005678f6). A worker skipped by the walk conditions stays unflagged. |
+| `away_from_work` | input | bool | 1 |  | he_GetEntityReturnTarget succeeded and its target differs from the current place of the character. The morning pass sets 0x1000 only on workers it moves: an early direct placement (0x005677ce), a walk (0x00567785) or the opening sweep (0x005678f6). A worker skipped by the walk conditions stays unflagged. |
 | `away_from_home` | input | bool | 1 |  | he_GetEntityHomeTarget succeeded and its target differs from the current place of the character. The evening passes set 0x800 even when no movement starts (no tavern found, or the 0x40 limit of the player-workplace pass). |
 
 ## Sources

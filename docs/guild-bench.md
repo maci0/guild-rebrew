@@ -10,10 +10,10 @@ the project's attribution rule. Status: **round 1 finished** on
 
 ## Round 1 method
 
-- **Sample:** 832 unmatched client files (`SIZE_MISMATCH`/`NEAR_MATCHING` from `rebrew todo --json`, 2026-11-25, one row/file), shuffled (`seed=20261125`) and dealt round-robin: 15 rows/lane, 2 lanes/model (30 rows/model; first 300 = 222 `SIZE_MISMATCH`, 78 `NEAR_MATCHING`; Opus joined later with rows 300-329: 26/4).
-- **Work:** Read native code/history, edit only assigned file, measure with `rebrew test --source-targets --no-promote`, keep only when aligned pairs rise with no target regressions.
-- **Gate:** Batches commit only when both clients link, server raw link stays identical, and lint reports 0 findings; status-lowering keeps are held back and count against the model.
-- **Fixed conditions:** No extra rows or model switches; rate-limited lanes park and score on finished rows.
+- Sample: 832 unmatched client files (`SIZE_MISMATCH`/`NEAR_MATCHING` from `rebrew todo --json`, 2026-11-25, one row/file), shuffled (`seed=20261125`) and dealt round-robin: 15 rows/lane, 2 lanes/model (30 rows/model; first 300 = 222 `SIZE_MISMATCH`, 78 `NEAR_MATCHING`; Opus joined later with rows 300-329: 26/4).
+- Work: Read native code/history, edit only assigned file, measure with `rebrew test --source-targets --no-promote`, keep only when aligned pairs rise with no target regressions.
+- Gate: Batches commit only when both clients link, server raw link stays identical, and lint reports 0 findings; status-lowering keeps are held back and count against the model.
+- Fixed conditions: No extra rows or model switches; rate-limited lanes park and score on finished rows.
 
 | Lanes | Model | Route | API price, USD per 1M tokens (input / output / cached input) |
 | --- | --- | --- | --- |
@@ -34,9 +34,9 @@ what the subscriptions billed.
 
 ## Scoring
 
-- **Success:** Committed `RELOC`/`EXACT` out of 30 rows (`NEAR_MATCHING` rises and held-back keeps reported alongside).
-- **Cost:** Session uncached input + output + cached input tokens at catalog rates (Claude cache writes = uncached input). Sources: Codex rollouts, Claude Code transcripts, OpenCode totals, Antigravity DBs (`gen_metadata` protobuf field 1.4; 7/9 host turns matched exactly; host per-turn log drops interrupted turns).
-- **Value:** API-equivalent USD per `RELOC`/`EXACT` (lower is better).
+- Success: Committed `RELOC`/`EXACT` out of 30 rows (`NEAR_MATCHING` rises and held-back keeps reported alongside).
+- Cost: Session uncached input + output + cached input tokens at catalog rates (Claude cache writes = uncached input). Sources: Codex rollouts, Claude Code transcripts, OpenCode totals, Antigravity DBs (`gen_metadata` protobuf field 1.4; 7/9 host turns matched exactly; host per-turn log drops interrupted turns).
+- Value: API-equivalent USD per `RELOC`/`EXACT` (lower is better).
 
 ## Known limits
 
@@ -124,17 +124,17 @@ config drew at least 4 candidates per function.
 
 ### Sortie sweep, 2026-12-12
 
-- **Model.** `meta/muse-ember-1.1:free` on OpenRouter, driven by microagent 0.42.0 with the
+- Model: `meta/muse-ember-1.1:free` on OpenRouter, driven by microagent 0.42.0 with the
   user's configuration.
-- **Sample.** 120 of the 764 files with unmatched client functions at `1a96d65c9`, seed
+- Sample: 120 of the 764 files with unmatched client functions at `1a96d65c9`, seed
   `20261212`; 91 functions reached the model in every config.
-- **Runs.** One config per Grok cloud VM (4 vCPU), 30 at once, each with its own checkout,
+- Runs: One config per Grok cloud VM (4 vCPU), 30 at once, each with its own checkout,
   compiler image and judge.
-- **Clients.** The text client has no tools and one turn, and answers with SEARCH/REPLACE edits
+- Clients: The text client has no tools and one turn, and answers with SEARCH/REPLACE edits
   (8 candidates). The agent client keeps every tool and edits the function in place in a private
   copy of the repository for up to 16 turns (4 candidates); the function it leaves is its answer,
   also when it runs out of turns.
-- **Defaults.** Temperature 1.0, reasoning effort `minimal`, the target listing beside the
+- Defaults: Temperature 1.0, reasoning effort `minimal`, the target listing beside the
   current compile's listing (diff evidence), 16384-token reasoning budget. Each config changes
   one of these. `none` effort is not offered: this model always reasons and the provider rejects it.
 
@@ -182,13 +182,13 @@ config drew at least 4 candidates per function.
 | txt-xhigh | text | effort `xhigh` | 1.4 | 1.0 | 0.26 | 123 s |
 
 No call was rate-limited or dropped fields. Findings:
-- **Noise:** 4 identical agent baselines span 8.8-11.0 wins/100 calls (`k=4`); smaller gaps are noise.
-- **Best wins/call:** `ag-turns64` (13.2; `ag-turns32` at 11.5 is edge of noise), at ~2x 16-turn wall time.
-- **Best wins/token:** text client (`txt-low` or `txt-tdef`) matches agent baseline win rate with 25-40x fewer tokens and 12-41s vs 150-160s/call.
-- **Effort:** `low` >= `minimal` (within noise); `medium` adds latency without wins; `high`/`xhigh` lose (text exhausts reasoning budget returning nothing in 380/613 calls; agent leaves code untouched in 149-171 vs 46-59 calls).
-- **Temperature:** default/0.6/1.0 within noise; 1.3 collapses both clients.
-- **Evidence:** target + current compile diff beats target-only on text (8.9-9.2 vs 5.6-6.6) and agent `high`.
-- **Format:** edit blocks vs whole-function within noise at `minimal`.
+- Noise: 4 identical agent baselines span 8.8-11.0 wins/100 calls (`k=4`); smaller gaps are noise.
+- Best wins/call: `ag-turns64` (13.2; `ag-turns32` at 11.5 is edge of noise), at ~2x 16-turn wall time.
+- Best wins/token: text client (`txt-low` or `txt-tdef`) matches agent baseline win rate with 25-40x fewer tokens and 12-41s vs 150-160s/call.
+- Effort: `low` >= `minimal` (within noise); `medium` adds latency without wins; `high`/`xhigh` lose (text exhausts reasoning budget returning nothing in 380/613 calls; agent leaves code untouched in 149-171 vs 46-59 calls).
+- Temperature: default/0.6/1.0 within noise; 1.3 collapses both clients.
+- Evidence: target + current compile diff beats target-only on text (8.9-9.2 vs 5.6-6.6) and agent `high`.
+- Format: edit blocks vs whole-function within noise at `minimal`.
 
 ### Settings chosen for production runs
 

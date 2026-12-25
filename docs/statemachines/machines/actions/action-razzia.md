@@ -84,8 +84,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -2 Cancelled | tick | `!driver` | Freed | An instance that does not drive the cancelled raid simply drops it; the driving instance handles the actors. |  | `he_FreeAction` | `he_RunRazzia:12` |
-| 1 | -2 Cancelled | tick | `driver && cmd_pending` | -2 Cancelled | The raid was cancelled while a command was still open, so the clean-up has to wait. The code writes action_state = 1 before the pending-command test, so the record actually sits in state 1 with the local n lost; see notes. | `freed_after_cancel = 1` |  | `he_RunRazzia:20` |
+| 0 | -2 Cancelled | tick | `!driver` | Freed | An instance that does not drive the cancelled raid drops it; the driving instance handles the actors. |  | `he_FreeAction` | `he_RunRazzia:12` |
+| 1 | -2 Cancelled | tick | `driver && cmd_pending` | -2 Cancelled | The raid was cancelled while a command was still open, so the clean-up has to wait. The code writes action_state = 1 before the pending-command test, so the record sits in state 1 with the local n lost; see notes. | `freed_after_cancel = 1` |  | `he_RunRazzia:20` |
 | 2 | -2 Cancelled | tick | `driver && !cmd_pending && home_found` | Freed | The cancelled raid sends its men home and ends. The state is forced to 1, and the record is freed in the same call. |  | `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `he_FreeAction` | `he_RunRazzia:109` |
 | 3 | -2 Cancelled | tick | `driver && !cmd_pending && !home_found` | -1 Finish | The raid was cancelled but the men have no home building to return to. The state is forced to 1; +0x52 = now + 1 minute, SetHE(-1). |  | `cm_SendSetHE` | `he_RunRazzia:365` |
 | 4 | 0 March out | tick | `cmd_pending` | 0 March out | A command is still in flight: nothing happens. |  | `cm_GetCommandStatus` | `he_RunRazzia:20` |

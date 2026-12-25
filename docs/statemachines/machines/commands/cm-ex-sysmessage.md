@@ -126,7 +126,7 @@ stateDiagram-v2
 | 20 special office index | `20` | normal | Tells every client which of the three title offices is awarded this year. Calls amt_SetSpecialOfficeIndex with +0x11. |  |
 | Refused, status 2 | `2` | normal | Sub type 8 while a mission entity is active or the entity is unknown, or sub type 10 with a different id. |  |
 | Sub type above 20 |  | normal | No action, status 1. |  |
-| Server: no action for this sub type |  | normal | The server has no bookkeeping for this sub type and simply relays the message. |  |
+| Server: no action for this sub type |  | normal | The server has no bookkeeping for this sub type and relays the message. |  |
 
 ## Transitions
 

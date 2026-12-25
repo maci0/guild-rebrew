@@ -23,10 +23,10 @@ Finding fields: Title | Severity (`critical`/`high`/`medium`/`low`) | Category |
 
 Output format:
 ## Applicability (targets, header/source scope; stop if none)
-## Executive Summary (5-15 top issues; top 3 safe consolidations)
-## Detailed Findings (grouped by category using fields above)
-## Verified Consolidations (applied edits passing `test` + `lint`)
-## Open Questions (compiler-sensitive order or ambiguous ownership)
+## Executive summary (5-15 top issues; top 3 safe consolidations)
+## Detailed findings (grouped by category using fields above)
+## Verified consolidations (applied edits passing `test` + `lint`)
+## Open questions (compiler-sensitive order or ambiguous ownership)
 
 Important:
 - Never hand-edit `rebrew-types.toml`, `rebrew-functions.toml`, or `rebrew-data.toml`.

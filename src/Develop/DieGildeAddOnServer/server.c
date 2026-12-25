@@ -86,9 +86,9 @@ extern unsigned int srv_NextSimulationTickTime; /* 0x101deaf0 */
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 extern void srand(unsigned int); /* CRT srand */
 
-/* Command layer (local externs -- server.c uses different signatures) */
+/* Command layer (local externs: server.c uses different signatures) */
 int cm_ProcessCommandQueue(void);
-/* Network functions (local externs -- signatures differ from net.h) */
+/* Network functions (local externs: signatures differ from net.h) */
 int srv_LoadBuf(void);
 int SendBroadcastPacket(unsigned char* data, int size);
 int sim_AdvanceGameClock(int* clock_state, int hours_to_add, int minutes_to_add, int seconds_to_add);
@@ -137,7 +137,7 @@ extern int srv_AllPlayersSynced; /* 0x11764090: every player sent 0x20 */
 
 #include <process.h>
 
-/* Command layer (local externs -- server.c uses different signatures) */
+/* Command layer (local externs: server.c uses different signatures) */
 int lb_ExLobbyServerCommand(unsigned int*, int);
 
 #if !(defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT))
@@ -841,7 +841,7 @@ srv_done:;
 /* htons = 0x1002418c, bind = 0x10024190, listen = 0x10024160 */
 /* closesocket = 0x10024198, shutdown = 0x10024174 */
 
-/* SIZE 0x10 -- struct sockaddr_in (Winsock system struct) */
+/* SIZE 0x10: struct sockaddr_in (Winsock system struct) */
 #if defined(REBREW_SERVER)
 int srv_CreateListenSocket(int port)
 {

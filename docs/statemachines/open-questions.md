@@ -980,7 +980,7 @@ instruction, and edition differences.
 
 - The GOLDDETL function is at 0x00539840. States, state writes and guards were confirmed in the GOLDTL disassembly (jump table at 0x00553c48 for states 1 to 4) and agree with the C body.
 - The run handler never compares +0x52 with the game time. It only sets it, so the waits depend on the scheduler honoring +0x52; that scheduler is outside this slice part.
-- With answer 1 from the dialog, both he_RunSchutzgeldDialog:53 and state 3 (0x00553875) request the currency transfer and the bit change. The second request has an effect: cm_ExTransferCurrency (RELOC, GOLDTL 0x004c7bb0) has no duplicate check and simply subtracts the amount from the payer (gm_SubObjectNoKill) and adds it to the receiver, so the owner pays the demand twice and the round value of the home building (+0xbc) grows twice (he_RunSchutzgeldDialog:60-62 and state 3 at 0x00553888-0x0055389e). The cm_SendSetHE(3) of the dialog carries f_b8 = 1 to the driving peer, which then runs state 3. Setting bit 0x100 twice changes nothing.
+- With answer 1 from the dialog, both he_RunSchutzgeldDialog:53 and state 3 (0x00553875) request the currency transfer and the bit change. The second request has an effect: cm_ExTransferCurrency (RELOC, GOLDTL 0x004c7bb0) has no duplicate check and subtracts the amount from the payer (gm_SubObjectNoKill) and adds it to the receiver, so the owner pays the demand twice and the round value of the home building (+0xbc) grows twice (he_RunSchutzgeldDialog:60-62 and state 3 at 0x00553888-0x0055389e). The cm_SendSetHE(3) of the dialog carries f_b8 = 1 to the driving peer, which then runs state 3. Setting bit 0x100 twice changes nothing.
 - If the dialog expires unanswered, f_b8 stays 2 and state 3 posts text 0x1a8f.
 - Record flag 4 (+0x78) means the record is held back, so the handlers skip it. The meaning of flag 2 is not settled.
 - he_InitSchutzgeld: GOLD 0x0054b3c0, GOLDDE 0x0054b170, GOLDTL 0x00553420 and GOLDDETL 0x005397d0. he_RunSchutzgeld: GOLD 0x0054b430, GOLDDE 0x0054b1e0, GOLDTL 0x00553490 and GOLDDETL 0x00539840.
@@ -2788,7 +2788,7 @@ instruction, and edition differences.
 - The scan returns 0 at the first pending slot, so a failed slot before a pending one is not reported until everything has finished.
 - Replies can also arrive while the window is still open. The simulator only counts them after the seal.
 - Status 2 is also what several character command handlers write on success (see cm-command-status-slot), so a batch containing such a command ends as -1 although it worked. The callers read here (gm_CreateSetupFamily:30, GOLD.cut_SetupBattleArena:229) only wait for a nonzero result and do not test for -1.
-- Calling cm_BeginCommandSync again at any time simply moves the start; an empty window (start equal to end) or a start above the end makes the scan return 1 at once, since the ticks are compared unsigned.
+- Calling cm_BeginCommandSync again at any time moves the start; an empty window (start equal to end) or a start above the end makes the scan return 1 at once, since the ticks are compared unsigned.
 
 ### [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md)
 
@@ -4076,7 +4076,7 @@ instruction, and edition differences.
 ### [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md)
 
 - After the kind is set the name is copied (0x40 bytes) and the node records d3_ActiveScene at +0x20c (GOLD +0x208).
-- GOLDTL and GOLDDETL (0x00432660) additionally store 1.0 at +0x1a0 of the extension block. GOLD (0x0043c570) does not.
+- GOLDTL and GOLDDETL (0x00432660) also store 1.0 at +0x1a0 of the extension block. GOLD (0x0043c570) does not.
 - The debug status line in d3-render-scene-cameras prints Radius, Intensity and FallOff for kinds 5 and 6 and angles plus intensity for 7 and 8; what each kind draws is decided not covered by this machine.
 
 ### [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md)
@@ -4196,7 +4196,7 @@ instruction, and edition differences.
 
 ### [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md)
 
-- GOLD d3_UpdateAndRenderSky (0x0045d4f0, RELOC) has the same stages but additionally requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.
+- GOLD d3_UpdateAndRenderSky (0x0045d4f0, RELOC) has the same stages but also requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.
 - The invalidate event was read from GOLD bytes (d3_ResetSkyDomeNormals): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.
 - d3_RenderSkyLayer was read in the GOLDTL bytes up to the vertex loop: the argument checks at entry, the return of 1 for a layer with alpha 0 at 0x00458e4b, the texture and d3_SetRenderMaterialState calls, and the colour choice at 0x00458e8e. Flag bit 0 of layer+0x26 scales the dome colour bytes +8 to +0xa by the shade byte +0xb (shift right 8); otherwise the vertex colour is the layer alpha (+0x2a) over the dome colour. The vertex fill loop and the draw call were not compared instruction by instruction; they change no state of this machine.
 - d3_RebuildSkyDomeMesh is not covered by this machine.
@@ -6649,7 +6649,7 @@ instruction, and edition differences.
 
 - The state computation (0x0050eef3 to 0x0050f1b8), the compare with the stored byte at node+0x30 (0x0050f1cc), the four rebuild branches and the store at 0x0050f5e8 were read from the GOLDTL bytes and agree with the C.
 - Windows are only rebuilt when the computed state differs from the stored byte (0x0050f1ce). The eval exits here always pass through the rebuild call sites; rebuilds counts the real rebuilds.
-- Parent counting for upgrade nodes (kind 6) additionally requires field +0x60 of the parent's icon control to be 0 (0x0050efb6). Non upgrade nodes do not test that field.
+- Parent counting for upgrade nodes (kind 6) also requires field +0x60 of the parent's icon control to be 0 (0x0050efb6). Non upgrade nodes do not test that field.
 - Nodes are 0x34 bytes at 0x7f3f00 on GOLDTL. Only nodes before the current one in the array are scanned as parents.
 
 ### [Dependency diagram open](machines/ui/ui-d2-dependency-diagram-open.md)

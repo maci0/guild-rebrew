@@ -218,7 +218,7 @@
         "evt_RequestScriptExit",
         "cm_RequestWalkOnPath"
       ],
-      "doc": "Each selected, controllable person is told to walk. The first search starts at the clicked cell and tries nearby offsets. The offset counter advances across all people in this click. At eight or more tries the code falls back to the clicked cell. It stops the person’s running action and script before sending the walk order.",
+      "doc": "Each selected, controllable person is told to walk. The first search starts at the clicked cell and tries nearby offsets. The offset counter advances across all people in this click. At eight or more tries the code falls back to the clicked cell. It stops the person's running action and script before sending the walk order.",
       "src": "0x005318f7"
     },
     {

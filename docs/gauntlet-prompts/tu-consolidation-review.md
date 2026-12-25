@@ -27,10 +27,10 @@ Finding fields: Title | Severity (`critical`/`high`/`medium`/`low`) | Category |
 
 Output format:
 ## Applicability (targets, TU layout, CMake configs; stop if none)
-## Executive Summary (top consolidations/twin merges; verified merges & placement checks)
-## Detailed Findings (grouped by category using fields above)
-## Link Placement Verification (`check-text-placement`, `organize check`, multi-target relinks)
-## Open Questions (uncertain TU boundaries or edition divergences)
+## Executive summary (top consolidations/twin merges; verified merges & placement checks)
+## Detailed findings (grouped by category using fields above)
+## Link placement verification (`check-text-placement`, `organize check`, multi-target relinks)
+## Open questions (uncertain TU boundaries or edition divergences)
 
 Important:
 - Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-types.toml`; use locked writers (`source rehome`, `source binding retire`/`rebind` with `--expected-digest`, `types bind`).

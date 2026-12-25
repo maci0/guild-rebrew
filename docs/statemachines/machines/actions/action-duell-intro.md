@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create |  | 0 Open popup | The prompt starts its life with a 2 hour deadline, measured from creation until the popup is actually opened. |  | `gm_AddTime` | `he_InitDuellIntro:4` |
+| 0 | Record allocated | create |  | 0 Open popup | The prompt starts its life with a 2 hour deadline, measured from creation until the popup is opened. |  | `gm_AddTime` | `he_InitDuellIntro:4` |
 | 1 | 0 Open popup | tick | `!duel_valid` | Record freed | The duel is off because the request or a duelist is gone, so the player is not asked. Closes the popup if one exists. If the kind 0x47 record was found: its due_time = now and cm_SendSetHE(-1) for it. Then he_FreeAction. | `answer = duel_found ? 3 : 0` | `d2_CloseActionPopup` `cm_SendSetHE` `he_FreeAction` | `he_RunDuellIntro:76` |
 | 2 | 0 Open popup | tick | `duel_valid && popup_created` | 1 Waiting for button | The challenged player sees who demands the duel and has two hours to answer. Popup built: voice sample NeueMessage_s_01 unless gm_InWorldHud == 2, text 0x1d6c, portrait tile of the challenger, text 0x1d6b. Start time = now, due_time = now + 2 hours, action_state++. |  | `d2_CreateActionPopupSlot` `sb_PlayVoice` `d2_SetForm` `io_AppendText` `d2_BuildPersonStatusDesc` `d2_DrawPersonTile` `gm_AddTime` | `he_RunDuellIntro:68` |
 | 3 | 0 Open popup | tick | `duel_valid && !popup_created` | Record freed | No popup slot: the record is freed without telling the kind 0x47 record, which then runs into its own 24 hour timeout. |  | `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunDuellIntro:85` |

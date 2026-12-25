@@ -203,7 +203,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "doc": "An instance that does not drive the cancelled raid simply drops it; the driving instance handles the actors.",
+      "doc": "An instance that does not drive the cancelled raid drops it; the driving instance handles the actors.",
       "src": "he_RunRazzia:12"
     },
     {
@@ -214,7 +214,7 @@
       "actions": [
         "freed_after_cancel = 1"
       ],
-      "doc": "The raid was cancelled while a command was still open, so the clean-up has to wait. The code writes action_state = 1 before the pending-command test, so the record actually sits in state 1 with the local n lost; see notes.",
+      "doc": "The raid was cancelled while a command was still open, so the clean-up has to wait. The code writes action_state = 1 before the pending-command test, so the record sits in state 1 with the local n lost; see notes.",
       "src": "he_RunRazzia:20"
     },
     {

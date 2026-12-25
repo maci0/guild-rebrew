@@ -224,7 +224,7 @@
     {
       "id": "server-other",
       "label": "Server: no action for this sub type",
-      "doc": "The server has no bookkeeping for this sub type and simply relays the message."
+      "doc": "The server has no bookkeeping for this sub type and relays the message."
     }
   ],
   "transitions": [

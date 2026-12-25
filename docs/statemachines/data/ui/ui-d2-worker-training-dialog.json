@@ -299,7 +299,7 @@
         "d2_ShowModalMessageBox"
       ],
       "src": "0x005c7f1c",
-      "doc": "The regeneration row was clicked but no worker is actually selected."
+      "doc": "The regeneration row was clicked but no worker is selected."
     },
     {
       "from": "open",

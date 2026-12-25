@@ -77,7 +77,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `entity_valid` | input | bool | 1 |  | A recipient was passed in (the entity argument is not null). |
 | `can_afford` | input | bool | 1 |  | The local player has the chosen amount (gm_CheckEntityStock). |
-| `target_kind` | input | int | 0 | 0..20 | Kind byte of the recipient (entity+2). Kinds 6 and 7 (probably player dynasties, not verified) additionally receive a written message. |
+| `target_kind` | input | int | 0 | 0..20 | Kind byte of the recipient (entity+2). Kinds 6 and 7 (probably player dynasties, not verified) also receive a written message. |
 | `close_requested` | internal | bool | 0 |  | The dialog was asked to close (d2_DialogCloseRequested, 0x774654). |
 | `message_posted` | output | bool | 0 |  | The recipient was sent message text 0x1751 naming the payer and the amount. |
 | `result` | output | int | 0 |  | Return value: 1 if money was paid, 0 if the player backed out. |

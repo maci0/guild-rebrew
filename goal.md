@@ -1,6 +1,6 @@
 # Reconstruction objective
 
-Recover the developers' likely readable C89 source in one tree. Each edition’s original toolchain must reproduce its complete reference file byte for byte.
+Recover the developers' likely readable C89 source in one tree. Each edition's original toolchain must reproduce its complete reference file byte for byte.
 
 | Target | Edition | Reference binary |
 | --- | --- | --- |
@@ -22,11 +22,11 @@ Both servers build as `server.dll` (German target `server_de.dll`).
 
 ## Acceptance criteria
 
-- **Raw binary:** Clean build matches reference byte-for-byte (headers, code, data, imports, exports, resources, relocations, padding) from unmodified linker output without copying reference bytes or post-link repairs.
-- **Game code:** Recover each retained game function in faithful C89; keep assembly only with positive evidence of original use. Verify full extent (all reachable blocks, embedded switch tables), require object `EXACT` or linked `EXACT` at reference VA, and resolve call/data operands to intended targets.
-- **Libraries and data:** Record each library routine's origin and link provider (source file or archive member); keep stock library code/data in its archive. Verify each data object's owner, full extent (including zero-initialized storage), contents, and VA; record backing object and offset for every interior reference.
-- **Shared source:** One definition per common behavior with consistent declarations/types; isolate edition differences where native evidence requires. Replace placeholders with verified providers; remove invented padding and fabricated logs.
-- **Target checks:** English server passes full gate (Wine resolution of `Init`/`Exit`, 100 imports, `.text` VirtualSize `0x22846`); verify German server loading/exports and each client's structure, imports, and resources against its reference ([server gate](docs/build.md#run-the-server-gate)).
+- Raw binary: Clean build matches reference byte-for-byte (headers, code, data, imports, exports, resources, relocations, padding) from unmodified linker output without copying reference bytes or post-link repairs.
+- Game code: Recover each retained game function in faithful C89; keep assembly only with positive evidence of original use. Verify full extent (all reachable blocks, embedded switch tables), require object `EXACT` or linked `EXACT` at reference VA, and resolve call/data operands to intended targets.
+- Libraries and data: Record each library routine's origin and link provider (source file or archive member); keep stock library code/data in its archive. Verify each data object's owner, full extent (including zero-initialized storage), contents, and VA; record backing object and offset for every interior reference.
+- Shared source: One definition per common behavior with consistent declarations/types; isolate edition differences where native evidence requires. Replace placeholders with verified providers; remove invented padding and fabricated logs.
+- Target checks: English server passes full gate (Wine resolution of `Init`/`Exit`, 100 imports, `.text` VirtualSize `0x22846`); verify German server loading/exports and each client's structure, imports, and resources against its reference ([server gate](docs/build.md#run-the-server-gate)).
 
 ## Working rules
 

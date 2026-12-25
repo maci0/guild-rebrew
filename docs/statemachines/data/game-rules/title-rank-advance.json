@@ -151,7 +151,7 @@
       "calls": [
         "cm_RequestChangeAttribute"
       ],
-      "doc": "An AI person simply receives the next title.",
+      "doc": "An AI person receives the next title.",
       "src": "gm_AdvanceTitle:63"
     },
     {

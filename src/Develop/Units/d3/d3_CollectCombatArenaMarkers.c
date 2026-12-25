@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 extern int d3_ActiveScene;
 extern int cut_CombatUnitCount;
-/* d3_CollectCombatArenaMarkers -- start the worker with the fixed queue geometry. */
+/* d3_CollectCombatArenaMarkers: start the worker with the fixed queue geometry. */
 
 #if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);

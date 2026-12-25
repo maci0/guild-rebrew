@@ -79,7 +79,7 @@ stateDiagram-v2
 | 4 | Validate source | automatic | `!obj_found` | Rejected, returns 1 | The giver does not have this ware. | `reason = 3`<br>`ret = 1` |  | `cm_ExSellObjekt:96` |
 | 5 | Validate source | automatic | `!enough` | Rejected, returns 1 | The giver has fewer than asked for. Also cm_ExSellObjekt:110 for storage sources, which count through gm_GetMsgField. | `reason = 4`<br>`ret = 1` |  | `cm_ExSellObjekt:122` |
 | 6 | Validate source | automatic |  | Validate target | The seller exists and has enough of the ware. Now the buyer is checked. |  | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` `gm_ResolveParentEntity` `gm_QueryEntities` `gm_GetMsgField` `gm_QueryEntitySum` | `cm_ExSellObjekt:128` |
-| 7 | Validate target | automatic | `!has_dst` | Sale limit and capacity | There is no receiver: the wares are simply removed, as when goods are consumed. |  |  | `cm_ExSellObjekt:200` |
+| 7 | Validate target | automatic | `!has_dst` | Sale limit and capacity | There is no receiver: the wares are removed, as when goods are consumed. |  |  | `cm_ExSellObjekt:200` |
 | 8 | Validate target | automatic | `!dst_found` | Rejected, returns 1 | The receiver does not exist. | `reason = 5`<br>`ret = 1` |  | `cm_ExSellObjekt:144` |
 | 9 | Validate target | automatic | `!storage_room` | Rejected, returns 1 | The receiver's Lager (storage) is full. | `reason = 6`<br>`ret = 1` |  | `cm_ExSellObjekt:170` |
 | 10 | Validate target | automatic | `!dst_credits` | Rejected, returns 1 | The receiver cannot afford the price. | `reason = 7`<br>`ret = 1` |  | `cm_ExSellObjekt:196` |

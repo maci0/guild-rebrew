@@ -224,7 +224,7 @@
       "actions": [
         "sel = 1"
       ],
-      "doc": "A already plays this water sample, so it is simply reused.",
+      "doc": "A already plays this water sample, so it is reused.",
       "src": "d3snd_AcquireAmbientVoice:27"
     },
     {

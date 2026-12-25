@@ -256,7 +256,7 @@
       "to": "next",
       "guard": "single",
       "src": "0x004e5283",
-      "doc": "In a single player game the list is simply worked through."
+      "doc": "In a single player game the list is worked through."
     },
     {
       "from": "mode",

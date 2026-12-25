@@ -50,14 +50,14 @@ extern char* gm_RichterEvangelisch;
 extern char* gm_DuelistEquippedItems[8];
 #endif
 
-/* ls_LoadEntities -- deserializes the static-entity table from the save stream. Reads the header
+/* ls_LoadEntities: deserializes the static-entity table from the save stream. Reads the header
  * (2-byte id/count slot reused for the per-record id read, 4-byte header field living in the ctx
  * arg slot, extra fields), then loops `header_field` times reading one entity record (0x21c stride)
  * with version-gated sections.
  *
  * Byte-match note: RELOC 2268/2268. The reference reuses ONE local slot for the initial 2-byte read
  * and the per-iteration id read (hence the single `id` variable), bounds the loop with
- * `header_field`, and allocates header_field to the dead ctx arg slot (sub esp,0xc -- 3 frame
+ * `header_field`, and allocates header_field to the dead ctx arg slot (sub esp,0xc: 3 frame
  * dwords). */
 
 extern int g_save_info[2];
@@ -4494,7 +4494,7 @@ int ls_LoadCharacter(void* stream)
 
 #include <stdlib.h>
 
-/* ls_LoadTownData -- two-phase save load.  Phase 1 walks the per-player
+/* ls_LoadTownData: two-phase save load.  Phase 1 walks the per-player
  * building-slot table (0x1009b768, stride 0x2a90): 4 header dwords, then
  * `count` (default 0x3e) records of 0x80 bytes.  Phase 2 walks the town
  * records (0x100a8c88, stride 0x2f4) with name/timestamps/flags/population/
@@ -4503,7 +4503,7 @@ int ls_LoadCharacter(void* stream)
  * Byte-match note: RELOC, 1361/1361.  The
  * count-read is MSVC6-split: `&count` lands in the dead file-arg slot
  * (lea [esp+0x18]) while the phase-1 loop bound reloads the 0x3e copy at
- * [esp+0x10] -- the read value is dead, exactly as in the reference build.
+ * [esp+0x10]; the read value is dead, exactly as in the reference build.
  * Phase 1 needs the derived-sub-pointer forms (`hdr = ptr - 8`,
  * `r = inner - 8`) so MSVC6 folds them back into single-base lea [ebx-8]/
  * [edi-8] addressing instead of normalizing extra induction bases; the

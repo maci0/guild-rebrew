@@ -142,7 +142,7 @@ Compared shard patches/local edits against `main` (`e36002040`, Rebrew 6.156.0) 
 - `src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c` integrated (merged)
 - `src/Develop/Units/d3/d3_RenderMirroredObject.c` in main (exact)
 - `src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c` Kept main. Preserving its named buffers and slot table removed the measured gain.
-- `src/Develop/Units/d3/d3_RenderScene.c` Kept main. The combined variant failed to compile and the older variant used the 1024.0 literal in place of the fog calculation’s 1.0.
+- `src/Develop/Units/d3/d3_RenderScene.c` Kept main. The combined variant failed to compile and the older variant used the 1024.0 literal in place of the fog calculation's 1.0.
 - `src/Develop/Units/d3/d3_RenderSceneObject.c` in main (exact)
 - `src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c` rejected (1 fell, incl. GOLD amt_CollectRankedOffices 51.77%->49.00%)
 - `src/Develop/Units/d2.v1/d2_DrawField.c` integrated (merged)
@@ -484,7 +484,7 @@ Compared shard patches/local edits against `main` (`e36002040`, Rebrew 6.156.0) 
 
 ## fleet100c/shard-53 (`982c5b431f`)
 
-- `src/Develop/DieGildeAddOn/game/gm_ObjInflictTargetAffliction.c` Kept main. The incoming version mistyped the packet base and game hour. The version with main’s definitions tied.
+- `src/Develop/DieGildeAddOn/game/gm_ObjInflictTargetAffliction.c` Kept main. The incoming version mistyped the packet base and game hour. The version with main's definitions tied.
 - `src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c` integrated (merged)
 - `src/Develop/Units/d2.v1/d2_SelectControl.c` rejected (1 fell, incl. GOLD d2_SelectControl 91.95%->81.06%)
 
@@ -580,7 +580,7 @@ Compared shard patches/local edits against `main` (`e36002040`, Rebrew 6.156.0) 
 ## fleet100c/shard-69 (`ed0e182ee4`)
 
 - `src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c` Kept main. Preserving its named buffers and slot table removed the measured gain.
-- `src/Develop/Units/d3/d3_RenderScene.c` Kept main. The combined variant failed to compile and the older variant used the 1024.0 literal in place of the fog calculation’s 1.0.
+- `src/Develop/Units/d3/d3_RenderScene.c` Kept main. The combined variant failed to compile and the older variant used the 1024.0 literal in place of the fog calculation's 1.0.
 
 ## fleet100c/shard-70 (`b8e85a3e3e`)
 

@@ -182,7 +182,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1c",
-      "doc": "The character uses the item. Note that the routine reports method 0x1c (use object for Ansehen), not 0x48.",
+      "doc": "The character uses the item. The routine reports method 0x1c (use object for Ansehen), not 0x48.",
       "src": "ai_RunAlchemistryItems:46"
     },
     {

@@ -6,7 +6,7 @@
 #include "../../game_common.h"
 #include "../../game_structs.h"
 
-/* Shared entity/slot globals -- majority types across TUs (Round-558). */
+/* Shared entity/slot globals: majority types across TUs (Round-558). */
 #if defined(REBREW_SERVER)
 extern unsigned short* gm_CityEntity;
 #else
@@ -25,7 +25,7 @@ extern int gm_CurrentHumanFamilyCount;             /* 0x10035430, attested in th
 extern BuildingDefaults gm_DefaultBuildingItems[]; /* spiel_data.c */
 extern unsigned char g_entity_base[];
 
-/* SIZE 0x21c -- 768 entries at g_slot_table (0x100358a0). */
+/* SIZE 0x21c: 768 entries at g_slot_table (0x100358a0). */
 /* */
 /* Field map merged from two independently gathered sources, then each claim */
 /* checked against the reference rather than trusted: */
@@ -50,7 +50,7 @@ extern unsigned char g_entity_base[];
 /* bases.  Do not add +0x27 here. */
 /* */
 /* Pads are real: either fields no surviving code touches, or alignment.  A guessed name */
-/* is worse than a gap.  sizeof == 0x21c is load-bearing -- it IS the array stride. */
+/* is worse than a gap.  sizeof == 0x21c is load-bearing: it IS the array stride. */
 typedef struct EntityStruct {
 	unsigned short entity_index; /* +0x000  self-index; 0xffff = free slot */
 	unsigned char entity_state;  /* +0x002  0xf dead/free; 3/0x10/0x13 type tests */

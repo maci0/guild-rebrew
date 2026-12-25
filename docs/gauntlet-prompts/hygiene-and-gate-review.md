@@ -23,10 +23,10 @@ Finding fields: Title | Severity (`critical`/`high`/`medium`/`low`) | Category |
 
 Output format:
 ## Applicability (checks, targets, scripts executed; stop if none)
-## Executive Summary (gate/lint/verify/cmp/Python status; top 3 blockers/cleanups)
-## Detailed Findings (grouped by category using fields above)
-## Verification Ledger (pass/fail per check, accurately attributing `gate.sh` vs separate runs)
-## Open Questions (missing prerequisites or policy decisions)
+## Executive summary (gate/lint/verify/cmp/Python status; top 3 blockers/cleanups)
+## Detailed findings (grouped by category using fields above)
+## Verification ledger (pass/fail per check, accurately attributing `gate.sh` vs separate runs)
+## Open questions (missing prerequisites or policy decisions)
 
 Important:
 - Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, `rebrew-types.toml`, or `build/*.make`.

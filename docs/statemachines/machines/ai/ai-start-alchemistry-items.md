@@ -88,7 +88,7 @@ stateDiagram-v2
 | 17 | Target by slot index | automatic | `idx == 6 && favor_found` | Selected (returns 0x48) | Object 0x2bd is used on a building: that of the feud target, or one found through the favor filter. | `request = 3`<br>`target_type = 4`<br>`ret = 0x48`<br>returns `0x48` | `ai_FindEntityInFavorRange` `gm_RandomMod` | `ai_StartAlchemistryItems:100` |
 | 18 | Target by slot index | automatic | `idx == 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:106` |
 | 19 | Target by slot index | automatic | `idx == 7 && x194 < 3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAlchemistryItems:109` |
-| 20 | Target by slot index | automatic |  | Selected (returns 0x48) | The remaining objects need no target and are simply used. | `request = 3`<br>`target_type = 0`<br>`ret = 0x48`<br>returns `0x48` |  | `ai_StartAlchemistryItems:111` |
+| 20 | Target by slot index | automatic |  | Selected (returns 0x48) | The remaining objects need no target and are used. | `request = 3`<br>`target_type = 0`<br>`ret = 0x48`<br>returns `0x48` |  | `ai_StartAlchemistryItems:111` |
 
 ## Events
 

@@ -261,7 +261,7 @@
         "ret = 0"
       ],
       "src": "0x004c9113",
-      "doc": "Kind 0: one character's opinion of another simply changes by the given amount."
+      "doc": "Kind 0: one character's opinion of another changes by the given amount."
     },
     {
       "from": "find-source",

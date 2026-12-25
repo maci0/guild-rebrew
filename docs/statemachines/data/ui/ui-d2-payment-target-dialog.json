@@ -37,7 +37,7 @@
       "init": 0,
       "min": 0,
       "max": 20,
-      "doc": "Kind byte of the recipient (entity+2). Kinds 6 and 7 (probably player dynasties, not verified) additionally receive a written message."
+      "doc": "Kind byte of the recipient (entity+2). Kinds 6 and 7 (probably player dynasties, not verified) also receive a written message."
     },
     {
       "name": "close_requested",

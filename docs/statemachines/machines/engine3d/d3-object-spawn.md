@@ -96,5 +96,5 @@ stateDiagram-v2
 ## Notes
 
 - After the kind is set the name is copied (0x40 bytes) and the node records d3_ActiveScene at +0x20c (GOLD +0x208).
-- GOLDTL and GOLDDETL (0x00432660) additionally store 1.0 at +0x1a0 of the extension block. GOLD (0x0043c570) does not.
+- GOLDTL and GOLDDETL (0x00432660) also store 1.0 at +0x1a0 of the extension block. GOLD (0x0043c570) does not.
 - The debug status line in d3-render-scene-cameras prints Radius, Intensity and FallOff for kinds 5 and 6 and angles plus intensity for 7 and 8; what each kind draws is decided not covered by this machine.

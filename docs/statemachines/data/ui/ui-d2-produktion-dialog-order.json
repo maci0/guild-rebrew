@@ -237,7 +237,7 @@
         "d3snd_PlayWorkerOrderVoice",
         "he_AssignActionSlot"
       ],
-      "doc": "A job for this ware already runs, so the picked workers simply join it."
+      "doc": "A job for this ware already runs, so the picked workers join it."
     },
     {
       "from": "find-action",

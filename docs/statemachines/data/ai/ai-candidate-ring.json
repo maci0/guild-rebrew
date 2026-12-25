@@ -82,7 +82,7 @@
     {
       "id": "linear",
       "label": "Linear walk",
-      "doc": "Three or fewer candidates are simply visited in table order."
+      "doc": "Three or fewer candidates are visited in table order."
     },
     {
       "id": "stepped",

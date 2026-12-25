@@ -1,4 +1,4 @@
-/* cut_MainDuell -- duel cutscene driver: creates the two duelant entities from
+/* cut_MainDuell: duel cutscene driver. Creates the two duelant entities from
    the 0x21c-byte entity snapshots, builds the intro dialog pages and scores the
    duel. */
 typedef struct {
