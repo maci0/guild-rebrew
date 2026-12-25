@@ -875,8 +875,8 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without transfer or message (gm_HandleMsg0eGrantBonus:17).",
-      "src": "gm_HandleMsg0eGrantBonus:21"
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without transfer or message (gm_HandleMsg0eGrantBonus:15).",
+      "src": "gm_HandleMsg0eGrantBonus:19"
     },
     {
       "from": "route",
@@ -973,7 +973,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The text also gets rand(15) + 2, the hectares bought. The entity is told by a message.",
-      "src": "gm_HandleMsg14FineEntity:23"
+      "src": "gm_HandleMsg14FineEntity:16"
     },
     {
       "from": "route",
