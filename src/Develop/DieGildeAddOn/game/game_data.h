@@ -1310,7 +1310,7 @@ char* sim_CreateCitizen(
 struct hm_6a2900;
 struct modelent;
 extern char* SonnenstrahlenObjekt;
-extern int ahm_AlchemyRngSeed;
+extern unsigned short ahm_AlchemyRngSeed;
 extern int ahm_DrawSlotXCursor;
 extern int ahm_DrawSlotXStep;
 extern int ahm_DrawSlotYCursor;
