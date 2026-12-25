@@ -4237,7 +4237,7 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 			((LIGHTING_SLOT*) d3_CurrentLightingPreset)[slot].pal[i].f8 * inv +
 			((LIGHTING_SLOT*) d3_CurrentLightingPreset)[n].pal[i].f8 * t;
 	}
-	((void (*)(int)) UpdateSceneLighting)(updateLighting);
+	UpdateSceneLighting(updateLighting);
 	g_67a95c = slot;
 	if (d3_ActiveSky != 0) {
 		BLEND_SKY_CHANNEL(c2);

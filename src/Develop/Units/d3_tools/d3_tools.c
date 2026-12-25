@@ -2291,7 +2291,7 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
 	d3_UpdateObjectLodMesh(obj);
 	d3_InvalidateSubTreeFlags((int) obj, 1);
-	((void (*)(char*, char*, char)) d3_UpdateObjectCameraTransform)(obj, d3_ActiveCamera, 1);
+	d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 1);
 	mesh = *(char**) (obj + 0x1cc);
 	p = (float*) (*(char**) mesh + *(int*) (mesh + 8) * 0x50);
 	minBounds[0] = p[0];
@@ -2338,7 +2338,7 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 		return;
 	}
 	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0) {
-		((void (*)(char*, char*, char)) d3_UpdateObjectCameraTransform)(obj, d3_ActiveCamera, 0);
+		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
 	}
 	p = (float*) (*(int (**)(char*, int, int))(*(int*) (*(int*) (obj + 0x1cc) + 0x318) + 0x1f0))(
 		obj,
@@ -2444,7 +2444,7 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 		return;
 	}
 	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0) {
-		((void (*)(char*, char*, char)) d3_UpdateObjectCameraTransform)(obj, d3_ActiveCamera, 0);
+		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
 	}
 	corner = (float*) (*(int (**)(char*, int, int))(*(int*) (*(int*) (obj + 0x1cc) + 0x318) + 0x1f0))(
 		obj,

@@ -1986,7 +1986,7 @@ void d3_BuildSceneShadows(void)
 {
 	char* p;
 
-	((void (*)(int, int, int, int, int)) d3_SetRenderMaterialState)(0xff, 0, 0, 0, 1);
+	d3_SetRenderMaterialState(0xff, 0, 0, 0, 1);
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 7, 0);
 	((D3_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
 		 ->vtbl->before_texture_stage_state[10])((d3_Direct3DDevice8), 0, 0);
@@ -3832,7 +3832,7 @@ void d3_RenderShadowPatches(Ent* n)
 	D3DXMatrixMultiply(&m, &m, &n->world);
 	((Device*) d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x100, &m);
 	((Device*) d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x142);
-	((void (*)(int, int, int, int, int)) d3_SetRenderMaterialState)(0x7f, 0, 0, 1, 0);
+	d3_SetRenderMaterialState(0x7f, 0, 0, 1, 0);
 	if (!(*(char*) &d3_ShadowFormatHasAlpha)) {
 		((Device*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x13, 1);
 		((Device*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x14, 4);

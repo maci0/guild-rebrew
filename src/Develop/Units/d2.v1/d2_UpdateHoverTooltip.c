@@ -88,8 +88,7 @@ void d2_UpdateHoverTooltip(void)
 		kind = &((struct Building_531d20*) lpGebaeudePROT)[*sel];
 	}
 	if (sv_HoveredCharacter == 0 ||
-		(((int (*)(int a, int b, int c, int d)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter),
-		 sv_HoveredCharacter == 0)) {
+		(gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter), sv_HoveredCharacter == 0)) {
 		rec = d2_HoveredSceneObject != 0 ? ch_FindCharacterByKey(d2_HoveredSceneObject) : 0;
 	}
 	else {

@@ -108,7 +108,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 		id2 = 0x7d0;
 	}
 #if defined(REBREW_GOLD)
-	w->f_d4 = ((int (*)(short, short, int)) d2_CreateElement)(0, 0, id);
+	w->f_d4 = d2_CreateElement(0, 0, id);
 	w->f_d8 = ((int (*)(short, short, int))
 				   d2_CreateElement)(0, d2_ScreenHeight - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe, id2);
 #else

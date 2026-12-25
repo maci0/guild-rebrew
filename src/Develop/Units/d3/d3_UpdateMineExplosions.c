@@ -154,8 +154,7 @@ int d3_UpdateMineExplosions(void)
 					d3_BuildFloorGeometry(d3_CurrentFloor);
 					d3_UpdateFloorLighting(d3_CurrentFloor);
 				}
-				((int (*)(char*, char*, short, int, int, int, int))
-					 sb_PlayVoice)((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, 0, 0);
+				sb_PlayVoice((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, 0, 0);
 				q = (int*) ch_ContextCharacters;
 				do {
 					e = (char*) *q;

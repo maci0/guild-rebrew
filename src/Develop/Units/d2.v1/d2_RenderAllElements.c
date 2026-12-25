@@ -229,9 +229,9 @@ void d2_RenderAllElements(void)
 				break;
 			case 0x11:
 				if (e->mode > 0) {
-					((void (*)(int, int, int, int)) d2_NoOp)(x, y, d2_ScreenSurface, e->data.s32);
+					d2_NoOp(x, y, d2_ScreenSurface, e->data.s32);
 					if (e->mode == 2 && g_5fe71c != 1) {
-						((void (*)(int, int, int, int)) d2_NoOp)(x, y, d2_GoldUiDrawingSurface, e->data.s32);
+						d2_NoOp(x, y, d2_GoldUiDrawingSurface, e->data.s32);
 					}
 					if (g_5fe71c != 1) {
 						e->mode--;

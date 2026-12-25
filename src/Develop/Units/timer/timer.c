@@ -129,12 +129,10 @@ int tb_StartTimer(unsigned int delay, int oneshot)
 	tb_TimerDelay = delay;
 	tb_TimerOneshot = oneshot;
 	if (oneshot) {
-		tb_TimerId = ((unsigned int(__stdcall*)(unsigned int, unsigned int, void*, unsigned long, unsigned int))
-						  timeSetEvent)(delay, tb_TimeCaps[0] + 5, tb_TimerCallback, 0, 0);
+		tb_TimerId = timeSetEvent(delay, tb_TimeCaps[0] + 5, tb_TimerCallback, 0, 0);
 	}
 	else {
-		tb_TimerId = ((unsigned int(__stdcall*)(unsigned int, unsigned int, void*, unsigned long, unsigned int))
-						  timeSetEvent)(delay, tb_TimeCaps[0] + 5, tb_TimerCallback, 0, 1);
+		tb_TimerId = timeSetEvent(delay, tb_TimeCaps[0] + 5, tb_TimerCallback, 0, 1);
 	}
 	if (tb_TimerId == 0) {
 		return 0;

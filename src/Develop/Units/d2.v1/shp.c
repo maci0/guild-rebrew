@@ -1662,12 +1662,11 @@ Img* shp_CreateSpriteFromSurface(int originX, int originY, int width, int height
 		switch (surface->bpp) {
 		case 0x18:
 			imageResult =
-				((Img * (*)(int, int, int, int, int, int, int) )
-					 shp_GrabBit24)(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
+				shp_GrabBit24(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 2;
 			break;
 		case 0x10:
-			imageResult = (Img*) ((char* (*)(int, int, int, int, int, unsigned char, int) ) shp_EncodeSpriteBlock)(
+			imageResult = (Img*) shp_EncodeSpriteBlock(
 				originX,
 				originY,
 				width,
@@ -1680,8 +1679,7 @@ Img* shp_CreateSpriteFromSurface(int originX, int originY, int width, int height
 			break;
 		case 8:
 			imageResult =
-				((Img * (*)(int, int, int, int, int, int, int) )
-					 d2_GrabBit8)(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
+				d2_GrabBit8(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 0;
 			break;
 		default:
@@ -1691,15 +1689,13 @@ Img* shp_CreateSpriteFromSurface(int originX, int originY, int width, int height
 	else {
 		switch (surface->bpp) {
 		case 0x18:
-			imageResult = ((
-				Img * (*)(int, int, int, int, int, int, int)
-			) shp_GrabBit24NoRS)(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
+			imageResult =
+				shp_GrabBit24NoRS(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 2;
 			break;
 		case 0x10:
 			imageResult =
-				((Img * (*)(int, int, int, int, int, int, int) )
-					 shp_GrabBit16)(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
+				shp_GrabBit16(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 1;
 			break;
 		default:
@@ -2618,7 +2614,7 @@ int shp_Convert24To16(char* raw)
 						*(signed char*) (p + 10 + 3 * k)
 					);
 					if (work[k] == 0) {
-						work[k] = ((int (*)(int, short, int)) d2_PackColorForPixelFormat)(5, 5, 5);
+						work[k] = d2_PackColorForPixelFormat(5, 5, 5);
 					}
 					if (*(unsigned char*) ((char*) src + 0xd) == 1) {
 						work[k] = ((work[k] >> 1) & shp_HalfPixelMask16);
@@ -2783,7 +2779,7 @@ int d2_LoadPackedPalette16(unsigned char* src)
 	end = (unsigned short*) &shp_KeyColor;
 	p = src + 1;
 	do {
-		*out = ((int (*)(char, char, char)) d2_PackColorForPixelFormat)(p[-1], p[0], p[1]);
+		*out = d2_PackColorForPixelFormat(p[-1], p[0], p[1]);
 		out++;
 		p += 4;
 	} while ((int) out < (int) end);

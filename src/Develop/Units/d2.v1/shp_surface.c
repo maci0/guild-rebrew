@@ -1721,7 +1721,7 @@ int d2_FlushQueuedQuads(int idx, void* sndArg, char* src)
 	d2_BindQuadVertexBuffer();
 	((Device*) d3_Direct3DDevice8)->vtbl->SetRenderState(((Device*) d3_Direct3DDevice8), 7, 0);
 	((Device*) d3_Direct3DDevice8)->vtbl->SetRenderState(((Device*) d3_Direct3DDevice8), 0x88, 0);
-	((void (*)(int, int, int, int, int)) d3_SetRenderMaterialState)(0xff, 0, 0, 1, 1);
+	d3_SetRenderMaterialState(0xff, 0, 0, 1, 1);
 	if (d2_QueuedQuadCount != 0) {
 		if (snd != 0) {
 			s.f0 = 0;
@@ -1813,7 +1813,7 @@ void d2_DrawSurfaceQuad(int x, int y, int w, int h, Tex_d2_DrawSurfaceQuad* tex,
 	d2_BindQuadVertexBuffer();
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 7, 0);
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x88, 0);
-	((void (*)(int, int, int, int, int)) d3_SetRenderMaterialState)(0xfe, 0, 0, 1, 1);
+	d3_SetRenderMaterialState(0xfe, 0, 0, 1, 1);
 	if (((D3D_SCENE_FN) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0x88 / 4])((d3_Direct3DDevice8)) >=
 		0) {
 		((D3D_TEXTURE_FN) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0xf4 / 4])(
@@ -1856,7 +1856,7 @@ void d2_DrawTexturedQuad(int a1, int a2, int a3, int a4, int tex, float alpha)
 	}
 	((VB*) tp_d2_QuadVertexBuffer)->vtbl->Unlock(((VB*) tp_d2_QuadVertexBuffer));
 	d2_BindQuadVertexBuffer();
-	((void (*)(int, int, int, int, int)) d3_SetRenderMaterialState)(0xfe, 0, 0, 1, 1);
+	d3_SetRenderMaterialState(0xfe, 0, 0, 1, 1);
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 7, 0);
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x88, 0);
 	if (((Scene47c9c0Fn) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0x88 / 4])((d3_Direct3DDevice8)) >=

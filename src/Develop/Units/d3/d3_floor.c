@@ -4291,9 +4291,8 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 	sc = (Scene*) it->obj;
 	light_radius = *(float*) (node + 0x90);
 	d3_TransformPoint(node, (float*) (node + 0x4c), pt);
-	if (!(unsigned char) ((
-			int (*)(int*, float*, unsigned int, unsigned int*, unsigned int*, float*)
-		) d3_GetFloorHeight)(&sc->width, pt, 0, (unsigned int*) &centerX, (unsigned int*) &centerY, &val)) {
+	if (!(unsigned char)
+			d3_GetFloorHeight(&sc->width, pt, 0, (unsigned int*) &centerX, (unsigned int*) &centerY, &val)) {
 		return 1;
 	}
 	t = light_radius * light_radius - (pt[1] - val) * (pt[1] - val);

@@ -175,7 +175,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 		}
 		for (j = 0; j < 6; j++) {
 			if (d2_TrainingRows[i].item[j].button != -1 && d2_GetControlValue(d2_TrainingRows[i].item[j].button)) {
-				((void (*)(int, int)) d2_AddDisplayCounter)(
+				d2_AddDisplayCounter(
 					d2_TrainingRows[i].item[j].objekt_id + 0xdf,
 					d2_GetControlValue(d2_TrainingRows[i].item[j].button)
 				);
@@ -349,7 +349,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 		}
 		for (j = 0; j < 6; j++) {
 			if (d2_TrainingRows[i].item[j].button != -1 && d2_GetControlValue(d2_TrainingRows[i].item[j].button)) {
-				((void (*)(int, int)) d2_AddDisplayCounter)(
+				d2_AddDisplayCounter(
 					d2_TrainingRows[i].item[j].objekt_id + 0xdf,
 					d2_GetControlValue(d2_TrainingRows[i].item[j].button)
 				);

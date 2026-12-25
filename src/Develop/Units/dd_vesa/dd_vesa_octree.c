@@ -191,7 +191,7 @@ int d3_BuildOctreeHistogram(unsigned char* pixels, unsigned int count)
 	i = d3_OctreeHeapSize;
 	if (d3_OctreeHeapSize > 0) {
 		do {
-			((void (*)(unsigned int)) d3_SiftDownOctreeHeap)(i);
+			d3_SiftDownOctreeHeap(i);
 		} while (--i != 0);
 	}
 	return 1;

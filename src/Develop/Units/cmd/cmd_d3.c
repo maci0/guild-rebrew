@@ -601,7 +601,7 @@ int CreateObjectGroupAtDummy(char** name, char** a)
 		return 0;
 	}
 	d3_TransformPoint(*a, *a + 0x4c, pos);
-	h = ((int (*)(char* name, int a, int b)) d3_LoadObjectFile)(*name, 0, 0);
+	h = d3_LoadObjectFile(*name, 0, 0);
 	d3_SetNodePosition((char*) h, pos);
 	d3_GetObjectEulerRotation(*a, rot);
 	d3_SetObjectRotation((char*) h, rot);
@@ -1212,8 +1212,7 @@ int SetFogSet(int* a, int* b, int* pct)
 /* ADDRESS: GOLDDE 0x0040e6f0 */
 int CameraFlight(int* script_duration, int* waypoint_name_1, int* waypoint_name_2)
 {
-	if (((int (*)(int, int, int, int))
-			 d3_StartCameraFlight)(*script_duration / 17, 2, *waypoint_name_1, *waypoint_name_2) == 0) {
+	if (d3_StartCameraFlight(*script_duration / 17, 2, *waypoint_name_1, *waypoint_name_2) == 0) {
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
@@ -1245,7 +1244,7 @@ int CameraFlightEnhanced(
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(void**) (evt_CurrentScript + 0xc60) = (void*) CameraFlightEnhanced;
 	}
-	if (!((int (*)(int a, int b, int c, int d, int e, int f, int g, int h)) d3_StartCameraFlight)(
+	if (!d3_StartCameraFlight(
 			*script_duration / 17,
 			6,
 			*waypoint_name_1,
@@ -1290,7 +1289,7 @@ int NewCameraFlight(
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) NewCameraFlight;
 	}
-	((void (*)(int, int, int, int, int, int, int, int)) d3_StartCameraFlight)(
+	d3_StartCameraFlight(
 		*script_duration / 14,
 		6,
 		*waypoint_name_1,

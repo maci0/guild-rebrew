@@ -1163,8 +1163,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							for (j = 0; j < 3; j++) {
 								if (entity_slots[v10].item_capacity_gauge_ids[j] != -1) {
 									i = entity_slots[v10].item_control_ids[j];
-									((int (*)(int, int))
-										 d2_AddDisplayCounter)(CTRL(i).value_008, d2_GetControlValue(i));
+									d2_AddDisplayCounter(CTRL(i).value_008, d2_GetControlValue(i));
 								}
 							}
 						}
