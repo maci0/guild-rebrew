@@ -466,9 +466,7 @@ char d3_ExpandObjectBounds(void* obj, float* bounds)
  * instead of 0x7e24. */
 #define D3_MIN(a, b) ((b) < (a) ? (b) : (a))
 #endif
-#if defined(REBREW_GOLD)
 #define D3_MAX(a, b) ((b) > (a) ? (b) : (a))
-#endif
 /* ADDRESS: GOLD 0x0045e200 */
 /* ADDRESS: GOLDDE 0x0045e210 */
 char d3_ProjectObjectToSupermap(void* obj, void* smap)
@@ -597,12 +595,8 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 	}
 	return 1;
 }
-#if defined(REBREW_GOLD)
 #undef D3_MAX
-#endif
-#if defined(REBREW_GOLD)
 #undef D3_MIN
-#endif
 
 #endif
 
@@ -637,9 +631,7 @@ int d3sm_GetCellMaterial(int x, int y, int* img)
 
 static const float flt_1_0 = 1.0f;
 
-#if !defined(REBREW_GOLD)
 #define MAP ((D3SM_MAP_RECORD*) map)
-#endif
 /* ADDRESS: GOLDTL 0x0045a3a0 */
 /* ADDRESS: GOLDDETL 0x0044f460 */
 void d3sm_BuildFromTerrain(int* floor, int* map)
@@ -779,9 +771,7 @@ void d3sm_BuildFromTerrain(int* floor, int* map)
 		}
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef MAP
-#endif
 
 /* Clamps eight 0x50-byte rows of the corner buffer against the first
  * three floats: low corner to the minimum, +0x10 corner to the maximum. */
@@ -823,12 +813,8 @@ char d3sm_AccumulateObjectBounds(char* object, float* bounds)
 	return 1;
 }
 
-#if !defined(REBREW_GOLD)
 #define D3_MIN(a, b) ((b) < (a) ? (b) : (a))
-#endif
-#if !defined(REBREW_GOLD)
 #define D3_MAX(a, b) ((b) > (a) ? (b) : (a))
-#endif
 /* ADDRESS: GOLDTL 0x0045a9d0 */
 /* ADDRESS: GOLDDETL 0x0044fa90 */
 char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* object, D3SM_VIEWPORT_CTX* map)
@@ -1020,12 +1006,8 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* object, D3SM_VIEWPORT_CTX* map)
 	m_FreeTracked(pts);
 	return 1;
 }
-#if !defined(REBREW_GOLD)
 #undef D3_MAX
-#endif
-#if !defined(REBREW_GOLD)
 #undef D3_MIN
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x00450290 */
@@ -1801,9 +1783,7 @@ char d3sm_3D2SuperMap(float* tex, float* pt, int* outx, int* outy, float* out)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_TransposeMatrix4x4 ((void (*)(float*, float*)) d3_TransposeMatrix4x4)
-#endif
 /* ADDRESS: GOLDDE 0x0045f2b0 */
 char d3sm_RaycastScreenPoint(float* smap, int sx, int sy, int* outX, int* outY)
 {
@@ -1868,9 +1848,7 @@ char d3sm_RaycastScreenPoint(float* smap, int sx, int sy, int* outX, int* outY)
 	}
 	return 0;
 }
-#if defined(REBREW_GOLD)
 #undef d3_TransposeMatrix4x4
-#endif
 
 #endif
 

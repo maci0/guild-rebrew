@@ -49,9 +49,6 @@ void d2_ScrollWindow(int delta, int step, int k)
 	SCROLL_WINDOWS[k].total += delta;
 }
 #else
-#ifdef REBREW_GOLD
-extern int d2_Windows[96];
-#endif
 #if defined(REBREW_GOLD)
 typedef struct D2_SCROLL_WINDOW {
 	char pad0[0xa];

@@ -17,9 +17,7 @@ extern float d3_ZeroVec4[4];
 #ifdef REBREW_GOLD
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#if defined(REBREW_GOLD)
 extern float d2_UiCenterScale;
-#endif
 
 /* clang-format on */
 #endif

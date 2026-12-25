@@ -2510,9 +2510,7 @@ char* d3_AcquireModel(char* name, char* path)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_ReleaseStockModel ((void (*)(int)) d3_ReleaseStockModel)
-#endif
 /* ADDRESS: GOLD 0x0044e2c0 */
 /* ADDRESS: GOLDDE 0x0044e2c0 */
 void d3_ReleaseModelIfUsed(int a)
@@ -2521,9 +2519,7 @@ void d3_ReleaseModelIfUsed(int a)
 		d3_ReleaseStockModel(a);
 	}
 }
-#if defined(REBREW_GOLD)
 #undef d3_ReleaseStockModel
-#endif
 
 #endif
 

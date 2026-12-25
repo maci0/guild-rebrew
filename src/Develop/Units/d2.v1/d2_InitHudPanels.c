@@ -126,9 +126,7 @@ typedef struct {
 	int bottom;
 } D2_RECT_HUD;
 
-#ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
 #include "Develop/Units/d3/d3_object.h"
 extern int d2_HudClockRectSlot;
 extern int d2_HudRightBarSurface;

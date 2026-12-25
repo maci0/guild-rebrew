@@ -12514,9 +12514,7 @@ int cm_ExAssignResidence(CM_ASSIGN_RESIDENCE_CMD* request, char* result)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define lpGebaeudePROT (*(char**) &lpGebaeudePROT)
-#endif
 /* Inferred command name; Gold additionally inflates and relights the replacement object. */
 /* ADDRESS: GOLD 0x004cac40 */
 /* ADDRESS: GOLDDE 0x004cac40 */
@@ -12678,9 +12676,7 @@ done:
 	}
 	return 0;
 }
-#if defined(REBREW_GOLD)
 #undef lpGebaeudePROT
-#endif
 
 #endif
 

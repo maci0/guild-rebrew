@@ -824,9 +824,7 @@ void d3_SetEffectDirection(char* effect, int dir, int angle)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_TextureBank (*(char**) &d3_TextureBank)
-#endif
 /* ADDRESS: GOLD 0x00455a80 */
 /* ADDRESS: GOLDDE 0x00455a90 */
 void d3_UpdateAndRenderEffect(void* arg)
@@ -1003,9 +1001,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 		}
 	}
 }
-#if defined(REBREW_GOLD)
 #undef d3_TextureBank
-#endif
 
 #endif
 

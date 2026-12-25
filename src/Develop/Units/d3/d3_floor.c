@@ -2846,9 +2846,7 @@ __inline static void fill0_d3_BuildTerrainTileMeshes(void* dst, int count)
 }
 
 #pragma optimize("y", off)
-#if !defined(REBREW_GOLD)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-#endif
 /* Builds the vertex and index lists of each texture for the 8 by 8 cells. A square with one texture goes to the
  * unique list of that texture, a square with several to the blend list of each. The texture set that draws the fewest
  * blended squares twice is searched first. */
@@ -3266,9 +3264,7 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 	m_FreeTracked(best_overdraw);
 	m_FreeTracked(squares);
 }
-#if !defined(REBREW_GOLD)
 #undef MIN
-#endif
 #pragma optimize("", on)
 
 #endif
@@ -3318,9 +3314,7 @@ __inline static void fill0(void* dst, int count)
 #pragma optimize("y", off)
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-#if !defined(REBREW_GOLD)
 #define d3_Direct3DDevice8 (*(int*) &d3_Direct3DDevice8)
-#endif
 /* ADDRESS: GOLDTL 0x0043db70 */
 /* ADDRESS: GOLDDETL 0x00436740 */
 void PrepareFloorWater(D3_FLOOR_TL* floor)
@@ -3809,9 +3803,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 	}
 	floor->renderFlags |= 1;
 }
-#if !defined(REBREW_GOLD)
 #undef d3_Direct3DDevice8
-#endif
 #undef MIN
 #undef MAX
 #pragma optimize("", on)
@@ -5988,12 +5980,8 @@ void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int m
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-#endif
-#if defined(REBREW_GOLD)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-#endif
 /* Inferred: transform, light and queue the Gold floor chunk's water mesh. */
 /* ADDRESS: GOLD 0x004430c0 */
 /* ADDRESS: GOLDDE 0x004430c0 */
@@ -6181,12 +6169,8 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 		}
 	}
 }
-#if defined(REBREW_GOLD)
 #undef MIN
-#endif
-#if defined(REBREW_GOLD)
 #undef MAX
-#endif
 
 /* ADDRESS: GOLD 0x004437f0 */
 /* ADDRESS: GOLDDE 0x004437f0 */
@@ -6312,12 +6296,8 @@ __inline static void copy0_d3_RenderFloor(void* dst, void* src, unsigned int len
 #endif
 }
 
-#if defined(REBREW_GOLD)
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
-#endif
-#if defined(REBREW_GOLD)
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
-#endif
 /* ADDRESS: GOLD 0x004439e0 */
 /* ADDRESS: GOLDDE 0x004439e0 */
 void d3_RenderFloor(FLOOR* floor, unsigned char animate)
@@ -6987,12 +6967,8 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 		}
 	}
 }
-#if defined(REBREW_GOLD)
 #undef MAX
-#endif
-#if defined(REBREW_GOLD)
 #undef MIN
-#endif
 
 /* ADDRESS: GOLD 0x00446180 */
 /* ADDRESS: GOLDDE 0x00446180 */
@@ -7093,12 +7069,8 @@ int d3_BuildFloorTileTextures(D3_FLOOR_GOLD* floor)
 #if !defined(REBREW_GOLD)
 static const float flt_255_0 = 255.0f;
 
-#if !defined(REBREW_GOLD)
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-#endif
-#if !defined(REBREW_GOLD)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-#endif
 /* ADDRESS: GOLDTL 0x00440870 */
 /* ADDRESS: GOLDDETL 0x00439230 */
 void d3_RenderFloorCellWater(char* floor, void* cellArg)
@@ -7269,12 +7241,8 @@ void d3_RenderFloorCellWater(char* floor, void* cellArg)
 			);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef MIN
-#endif
-#if !defined(REBREW_GOLD)
 #undef MAX
-#endif
 
 /* ADDRESS: GOLDDETL 0x00439930 */
 void d3_RenderWaterFloorCells(char* floor, char update_animated_materials)

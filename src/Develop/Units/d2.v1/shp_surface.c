@@ -1918,9 +1918,7 @@ int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* set, int idx)
 	}
 	return d2_DrawTintedSprite(x, y, set->items[idx], 1.0f, 0xc8, 0xc8, 0xc8) != 0;
 }
-#if !defined(REBREW_GOLD)
 #undef d2_DrawTintedSprite
-#endif
 
 /* ADDRESS: GOLDTL 0x0047cbf0 */
 /* ADDRESS: GOLDDETL 0x0046bbc0 */

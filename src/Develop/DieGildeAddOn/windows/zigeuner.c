@@ -816,21 +816,9 @@ void d2_ShowBlutracheDialog(char* participant)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_OpenTargetPicker ((char* (*)(void*, int, int, int) ) d2_OpenTargetPicker)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
-#endif
-#if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_OpenTargetPicker ((int (*)(char*, int, int, void*)) d2_OpenTargetPicker)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
-#endif
 /* ADDRESS: GOLD 0x005d96f0 */
 /* ADDRESS: GOLDDE 0x005d95a0 */
 void d2_RunEhrerbietungDialog(char* entity)
@@ -922,40 +910,15 @@ void d2_RunEhrerbietungDialog(char* entity)
 	d2_DestroyForm(dialog);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
-#undef d2_CheckActionBlocker
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_OpenTargetPicker
-#endif
-#if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_CheckActionBlocker
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_OpenTargetPicker ((char* (*)(void*, int, int, int) ) d2_OpenTargetPicker)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
-#endif
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_OpenTargetPicker ((int (*)(char*, int, int, void*)) d2_OpenTargetPicker)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_CheckActionBlocker ((int (*)(void*, int)) d2_CheckActionBlocker)
-#endif
 /* ADDRESS: GOLDTL 0x005e6360 */
 /* ADDRESS: GOLDDETL 0x005c7620 */
 void d2_RunEhrerbietungDialog(char* entity)
@@ -1055,21 +1018,8 @@ void d2_RunEhrerbietungDialog(char* entity)
 	d2_DestroyForm(dialog);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
 #undef d2_CheckActionBlocker
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker
-#endif
-#if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_CheckActionBlocker
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_OpenTargetPicker
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x005c7910 */

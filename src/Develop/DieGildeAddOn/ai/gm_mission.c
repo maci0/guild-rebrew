@@ -768,9 +768,7 @@ int d2_RunChooseMissionDialog(void)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_CreateRadioGroup ((int (*)(int, int, int, int, int, int, int, int)) d2_CreateRadioGroup)
-#endif
 /* ADDRESS: GOLD 0x004b4280 */
 /* ADDRESS: GOLDDE 0x004b4280 */
 int d2_RunChooseHistoryLevelDialog(int n)
@@ -866,16 +864,11 @@ int d2_RunChooseHistoryLevelDialog(int n)
 	d2_DestroyForm(dlg);
 	return r;
 }
-#if defined(REBREW_GOLD)
 #undef d2_CreateRadioGroup
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_CreateRadioGroup ((int (*)(int, int, int, int, int, int, int, int)) d2_CreateRadioGroup)
-#endif
 /* ADDRESS: GOLDTL 0x004b43f0 */
 /* ADDRESS: GOLDDETL 0x004a26e0 */
 int d2_RunChooseHistoryLevelDialog(int n)
@@ -971,9 +964,6 @@ int d2_RunChooseHistoryLevelDialog(int n)
 	d2_DestroyForm(dlg);
 	return r;
 }
-#if defined(REBREW_GOLD)
-#undef d2_CreateRadioGroup
-#endif
 
 #endif
 /* SIZE 0x20 */
@@ -1973,30 +1963,10 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_LookupMissionSpec ((Spec_d2_RunMissionDialog * (*)(int) ) gm_LookupMissionSpec)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_RunMissionBriefingDialog ((void (*)(Spec_d2_RunMissionDialog*, int)) d2_RunMissionBriefingDialog)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_AllocRandomMissionJob ((int* (*)(int, int, int) ) gm_AllocRandomMissionJob)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupMissionSpec ((Spec_d2_RunMissionDialog * (*)(int) ) gm_LookupMissionSpec)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_RunMissionBriefingDialog ((void (*)(Spec_d2_RunMissionDialog*, int)) d2_RunMissionBriefingDialog)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_AllocRandomMissionJob ((int* (*)(int, int, int) ) gm_AllocRandomMissionJob)
-#endif
 /* ADDRESS: GOLD 0x004b5c20 */
 /* ADDRESS: GOLDDE 0x004b5c20 */
 void d2_RunMissionDialog(int flags)
@@ -2089,58 +2059,18 @@ void d2_RunMissionDialog(int flags)
 		main_ExitToGameLoop((void*) flags);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef gm_AllocRandomMissionJob
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_RequestSysMessage
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_RunMissionBriefingDialog
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_LookupMissionSpec
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_AllocRandomMissionJob
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_RequestSysMessage
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_RunMissionBriefingDialog
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupMissionSpec
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_LookupMissionSpec ((Spec_d2_RunMissionDialog * (*)(int) ) gm_LookupMissionSpec)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_RunMissionBriefingDialog ((void (*)(Spec_d2_RunMissionDialog*, int)) d2_RunMissionBriefingDialog)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_AllocRandomMissionJob ((int* (*)(int, int, int) ) gm_AllocRandomMissionJob)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupMissionSpec ((Spec_d2_RunMissionDialog * (*)(int) ) gm_LookupMissionSpec)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_RunMissionBriefingDialog ((void (*)(Spec_d2_RunMissionDialog*, int)) d2_RunMissionBriefingDialog)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_RequestSysMessage ((int (*)(int, Req*)) cm_RequestSysMessage)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_AllocRandomMissionJob ((int* (*)(int, int, int) ) gm_AllocRandomMissionJob)
-#endif
 /* ADDRESS: GOLDTL 0x004b5df0 */
 /* ADDRESS: GOLDDETL 0x004a4080 */
 void d2_RunMissionDialog(int flags)
@@ -2233,30 +2163,10 @@ void d2_RunMissionDialog(int flags)
 		main_ExitToGameLoop((void*) flags);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef gm_AllocRandomMissionJob
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_RequestSysMessage
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_RunMissionBriefingDialog
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_LookupMissionSpec
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_AllocRandomMissionJob
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_RequestSysMessage
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_RunMissionBriefingDialog
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupMissionSpec
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x004b5ef0 */

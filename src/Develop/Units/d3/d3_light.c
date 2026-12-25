@@ -1407,9 +1407,7 @@ void d3_UpdateSceneLightFlickers(void)
 	}
 }
 
-#if !defined(REBREW_GOLD)
 #define d3_UpdateFloorLighting ((void (*)(int)) d3_UpdateFloorLighting)
-#endif
 /* The TL build ignores the flag; Gold has native flag-dependent work. */
 /* ADDRESS: GOLDTL 0x00450a00 */
 /* ADDRESS: GOLDDETL 0x00446620 */
@@ -1421,25 +1419,14 @@ void UpdateSceneLighting(unsigned char flag)
 	}
 	d3_SceneRenderLock--;
 }
-#if !defined(REBREW_GOLD)
 #undef d3_UpdateFloorLighting
-#endif
 
 #endif
 
-#if defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
-#define d3_UpdateFloorLighting ((void (*)(int)) d3_UpdateFloorLighting)
-#endif
 #if defined(REBREW_GOLD)
 #define d3_TraverseSceneObjects ((char (*)(char*, char*, unsigned int, void*)) d3_TraverseSceneObjects)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_FreeObjectLightNodes ((char (*)(char*, void*)) d3_FreeObjectLightNodes)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_UpdateObjectLighting ((void (*)(char*)) d3_UpdateObjectLighting)
-#endif
 /* ADDRESS: GOLD 0x00453890 */
 /* ADDRESS: GOLDDE 0x004538a0 */
 void UpdateSceneLighting(byte mode)
@@ -1468,18 +1455,9 @@ lDone:
 	d3_SceneRenderLock = d3_SceneRenderLock - 1;
 	return;
 }
-#if defined(REBREW_GOLD)
 #undef d3_UpdateObjectLighting
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_FreeObjectLightNodes
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_TraverseSceneObjects
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_UpdateFloorLighting
-#endif
 
 /* ADDRESS: GOLD 0x00453910 */
 /* ADDRESS: GOLDDE 0x00453920 */

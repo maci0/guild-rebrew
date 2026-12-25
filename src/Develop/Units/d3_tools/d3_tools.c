@@ -1843,9 +1843,7 @@ int d3_TestTriangleBoxOverlap(float* pointA, float* pointB, float* pointC, float
 #if defined(REBREW_GOLD)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-#if defined(REBREW_GOLD)
 #define d3_InvalidateSubTreeFlags ((void (*)(int, int)) d3_InvalidateSubTreeFlags)
-#endif
 /* ADDRESS: GOLD 0x00412800 */
 /* ADDRESS: GOLDDE 0x00412800 */
 int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* node)
@@ -1906,9 +1904,7 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCH
 	}
 	return no_eligible_mesh;
 }
-#if defined(REBREW_GOLD)
 #undef d3_InvalidateSubTreeFlags
-#endif
 #undef MAX
 #undef MIN
 
@@ -2184,9 +2180,7 @@ int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 #undef MIN
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_InvalidateSubTreeFlags ((void (*)(int, int)) d3_InvalidateSubTreeFlags)
-#endif
 /* ADDRESS: GOLD 0x00413040 */
 /* ADDRESS: GOLDDE 0x00413040 */
 void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity)
@@ -2216,9 +2210,7 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 		d3_ExpandObjectWorldBounds(minBounds, maxBounds, child);
 	}
 }
-#if defined(REBREW_GOLD)
 #undef d3_InvalidateSubTreeFlags
-#endif
 
 #endif
 
@@ -2261,12 +2253,8 @@ void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_InvalidateSubTreeFlags ((void (*)(int, int)) d3_InvalidateSubTreeFlags)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_SetObjectRotation ((void (*)(char*, int*)) d3_SetObjectRotation)
-#endif
 /* ADDRESS: GOLD 0x00413150 */
 /* ADDRESS: GOLDDE 0x00413150 */
 void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
@@ -2316,12 +2304,8 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
 	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 }
-#if defined(REBREW_GOLD)
 #undef d3_SetObjectRotation
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_InvalidateSubTreeFlags
-#endif
 
 #endif
 
@@ -2373,12 +2357,8 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_InvalidateSubTreeFlags ((void (*)(int, int)) d3_InvalidateSubTreeFlags)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_SetObjectRotation ((void (*)(char*, int*)) d3_SetObjectRotation)
-#endif
 /* ADDRESS: GOLD 0x00413310 */
 /* ADDRESS: GOLDDE 0x00413310 */
 void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
@@ -2423,12 +2403,8 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	d3_SetNodePosition(g_fc2dec, savedCameraPosition);
 	d3_SetObjectRotation(g_fc2dec, savedCameraRotation);
 }
-#if defined(REBREW_GOLD)
 #undef d3_SetObjectRotation
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_InvalidateSubTreeFlags
-#endif
 
 #endif
 
@@ -2533,9 +2509,7 @@ void d3_SetObjectColorRgb(char* p, unsigned char r, unsigned char g, unsigned ch
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_UpdateObjectLighting ((char (*)(char*)) d3_UpdateObjectLighting)
-#endif
 /* ADDRESS: GOLD 0x004134a0 */
 /* ADDRESS: GOLDDE 0x004134a0 */
 void d3_SetObjectGreyTint(int object_address, int enabled)
@@ -2572,9 +2546,7 @@ void d3_SetObjectGreyTint(int object_address, int enabled)
 		*(unsigned char*) (object + 0x210) |= 4;
 	}
 }
-#if defined(REBREW_GOLD)
 #undef d3_UpdateObjectLighting
-#endif
 
 #endif
 
@@ -3029,9 +3001,7 @@ int d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_InflateObject ((int (*)(void*)) d3_InflateObject)
-#endif
 /* ADDRESS: GOLDDE 0x00413b00 */
 void d3_InflateObjectTree(void* a)
 {
@@ -3043,9 +3013,7 @@ void d3_InflateObjectTree(void* a)
 		p = *(char**) (p + 0x1f0);
 	}
 }
-#if defined(REBREW_GOLD)
 #undef d3_InflateObject
-#endif
 
 #endif
 
@@ -5486,15 +5454,8 @@ float d3_Smoothstep(float lo, float hi, float x)
 #undef MIN
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_SetNodePosition ((void (*)(char*, float*)) d3_SetNodePosition)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_FindSceneObject ((D3_OBJECT_VIEW_GOLD * (*)(char*, int, char*, char*) ) d3_FindSceneObject)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FindSceneObject ((D3_OBJECT_VIEW_TL * (*)(char*, int, char*, char*) ) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLD 0x004172e0 */
 /* ADDRESS: GOLDDE 0x004172e0 */
 void d3_UpdateSunRays(char* object)
@@ -5576,30 +5537,15 @@ void d3_UpdateSunRays(char* object)
 		d3_ChangeObjectTransparency(object, *(char**) (object + 0x1cc), color);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_SetNodePosition
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
 static const float flt_0_002 = 0.002f;
 
-#if defined(REBREW_GOLD)
-#define d3_SetNodePosition ((void (*)(char*, float*)) d3_SetNodePosition)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_FindSceneObject ((D3_OBJECT_VIEW_GOLD * (*)(char*, int, char*, char*) ) d3_FindSceneObject)
-#endif
-#if !defined(REBREW_GOLD)
 #define d3_FindSceneObject ((D3_OBJECT_VIEW_TL * (*)(char*, int, char*, char*) ) d3_FindSceneObject)
-#endif
 /* ADDRESS: GOLDTL 0x00418860 */
 /* ADDRESS: GOLDDETL 0x00416660 */
 void d3_UpdateSunRays(char* object)
@@ -5681,15 +5627,7 @@ void d3_UpdateSunRays(char* object)
 		d3_ChangeObjectTransparency(object, *(char**) (object + 0x1cc), color);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_FindSceneObject
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_SetNodePosition
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x00417560 */

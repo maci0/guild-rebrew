@@ -719,18 +719,8 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
-#endif
-#if defined(REBREW_GOLD)
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
-#endif
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */
 /* ADDRESS: GOLD 0x00581c10 */
@@ -855,34 +845,14 @@ void d2_RunSpyCabinetDialog(int a0)
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
 #undef d3snd_PlaySoundEffect
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker
-#endif
-#if defined(REBREW_GOLD)
-#undef d3snd_PlaySoundEffect
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_OpenTargetPicker
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
-#endif
-#if defined(REBREW_GOLD)
 #define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_OpenTargetPicker ((void* (*)(void*, char*, int, int) ) d2_OpenTargetPicker)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3snd_PlaySoundEffect ((int (*)(int, int, char*, int)) d3snd_PlaySoundEffect)
-#endif
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */
 /* ADDRESS: GOLDTL 0x0058a250 */
@@ -1010,18 +980,8 @@ void d2_RunSpyCabinetDialog(int a0)
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
 #undef d3snd_PlaySoundEffect
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_OpenTargetPicker
-#endif
-#if defined(REBREW_GOLD)
-#undef d3snd_PlaySoundEffect
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_OpenTargetPicker
-#endif
 
 #endif
 #if defined(REBREW_GOLD)

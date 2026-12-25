@@ -984,9 +984,6 @@ int d2_ActiveControlIdleState;
 DISPLAY_COUNTER d2_DisplayCounters[6];
 
 #if defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
-#define io_LastKeyScancode (*(char (*)[1]) & io_LastKeyScancode)
-#endif
 /* ADDRESS: GOLD 0x00476b60 */
 /* ADDRESS: GOLDDE 0x00476b70 */
 void d2_ResetSelectionAndInput(void)
@@ -995,16 +992,11 @@ void d2_ResetSelectionAndInput(void)
 	io_ClearInputState();
 	io_LastKeyScancode[0] = 0;
 }
-#if !defined(REBREW_GOLD)
-#undef io_LastKeyScancode
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
 #if !defined(REBREW_GOLD)
 #define io_LastKeyScancode (*(char (*)[1]) & io_LastKeyScancode)
-#endif
 /* ADDRESS: GOLDTL 0x00473660 */
 /* ADDRESS: GOLDDETL 0x004663c0 */
 void d2_ResetSelectionAndInput(void)
@@ -1013,9 +1005,7 @@ void d2_ResetSelectionAndInput(void)
 	io_ClearInputState();
 	*(char*) &io_LastKeyScancode = 0;
 }
-#if !defined(REBREW_GOLD)
 #undef io_LastKeyScancode
-#endif
 
 #endif
 
@@ -1369,12 +1359,7 @@ void d2_SetOverlayAnimation(int unused_arg, int resource_id)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_Windows (*(Win(*)[1]) d2_Windows)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SelectFont ((char* (*)(int) ) d2_SelectFont)
-#endif
 /* ADDRESS: GOLD 0x00476ff0 */
 /* ADDRESS: GOLDDE 0x00477000 */
 void d2_UpdateMouseHoverAndScroll(void)
@@ -1457,22 +1442,12 @@ done:
 		d2_SelectFont(sel);
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d2_SelectFont
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_Windows
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_Windows (*(Win(*)[1]) d2_Windows)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_SelectFont ((char* (*)(int) ) d2_SelectFont)
-#endif
 /* ADDRESS: GOLDDETL 0x00466810 */
 void d2_UpdateMouseHoverAndScroll(void)
 {
@@ -1555,12 +1530,7 @@ done:
 		HOVER_SELECT_FONT(sel);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d2_SelectFont
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_Windows
-#endif
 
 #endif
 #if defined(REBREW_GOLD)
@@ -1844,12 +1814,7 @@ keyboard:;
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define io_LastKeyScancode (*(char*) io_LastKeyScancode)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_MeasureTextWidth ((int (*)(char*, int)) d2_MeasureTextWidth)
-#endif
 /* ADDRESS: GOLD 0x00477580 */
 void d2_HandleTextInput(void)
 {
@@ -2008,22 +1973,12 @@ void d2_HandleTextInput(void)
 		goto common_tail;
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d2_MeasureTextWidth
-#endif
-#if defined(REBREW_GOLD)
 #undef io_LastKeyScancode
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define io_LastKeyScancode (*(char*) io_LastKeyScancode)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_MeasureTextWidth ((int (*)(char*, int)) d2_MeasureTextWidth)
-#endif
 /* ADDRESS: GOLDDETL 0x00467000 */
 /* ADDRESS: GOLDTL 0x00474300 */
 /* ADDRESS: GOLDDE 0x00477590 */
@@ -2185,12 +2140,7 @@ void d2_HandleTextInput(void)
 		goto common_tail;
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d2_MeasureTextWidth
-#endif
-#if defined(REBREW_GOLD)
-#undef io_LastKeyScancode
-#endif
 
 #endif
 
@@ -2472,27 +2422,11 @@ handle_slider_and_tooltip:
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_Controls (*(Slot**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
 #define tp_d2_SelectedControl (*(Item**) &tp_d2_SelectedControl)
-#endif
-#if defined(REBREW_GOLD)
 #define CountDisplayCounters ((Pair (*)(void)) CountDisplayCounters)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_CreateElement ((int (*)(int, int, int)) d2_CreateElement)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_PositionControl ((void (*)(int, int, int)) d2_PositionControl)
-#endif
-#if !defined(REBREW_GOLD)
-#define CountDisplayCounters ((Pair0474cf0 (*)(void)) CountDisplayCounters)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_MeasureTextWidth ((int (*)(char*, int)) d2_MeasureTextWidth)
-#endif
 /* ADDRESS: GOLD 0x00478310 */
 /* ADDRESS: GOLDDE 0x00478320 */
 void d2_SelectControl(int slot)
@@ -2557,52 +2491,17 @@ void d2_SelectControl(int slot)
 		d2_TextCaretElementId = -1;
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d2_MeasureTextWidth
-#endif
-#if !defined(REBREW_GOLD)
-#undef CountDisplayCounters
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_PositionControl
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_CreateElement
-#endif
-#if defined(REBREW_GOLD)
 #undef CountDisplayCounters
-#endif
-#if defined(REBREW_GOLD)
 #undef tp_d2_SelectedControl
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_Controls
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_Controls (*(Slot**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
-#define tp_d2_SelectedControl (*(Item**) &tp_d2_SelectedControl)
-#endif
-#if defined(REBREW_GOLD)
-#define CountDisplayCounters ((Pair (*)(void)) CountDisplayCounters)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_CreateElement ((int (*)(int, int, int)) d2_CreateElement)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_PositionControl ((void (*)(int, int, int)) d2_PositionControl)
-#endif
 #if !defined(REBREW_GOLD)
 #define CountDisplayCounters ((Pair0474cf0 (*)(void)) CountDisplayCounters)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_MeasureTextWidth ((int (*)(char*, int)) d2_MeasureTextWidth)
-#endif
 /* Selects one GUI pool record */
 /* ADDRESS: GOLDTL 0x00474cf0 */
 /* ADDRESS: GOLDDETL 0x004679f0 */
@@ -2663,27 +2562,8 @@ void d2_SelectControl(int slot)
 		SELECT_CURSOR_SLOT = -1;
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d2_MeasureTextWidth
-#endif
-#if !defined(REBREW_GOLD)
 #undef CountDisplayCounters
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_PositionControl
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_CreateElement
-#endif
-#if defined(REBREW_GOLD)
-#undef CountDisplayCounters
-#endif
-#if defined(REBREW_GOLD)
-#undef tp_d2_SelectedControl
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_Controls
-#endif
 
 #endif
 #if defined(REBREW_GOLD)

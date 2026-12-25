@@ -793,18 +793,8 @@ int vfs_ListFilesByExtension(char* dir, char* ext, void* output_slot_ptr)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_Controls (*(char**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(D2_TEXT_COORD, D2_TEXT_COORD, char*, int)) d2_ShowTxt)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
-#endif
-#if !defined(REBREW_GOLD)
-#define vfs_ListFilesByExtension ((int (*)(int, int, Rec*)) vfs_ListFilesByExtension)
-#endif
 /* ADDRESS: GOLD 0x005d3600 */
 /* ADDRESS: GOLDDE 0x005d34b0 */
 int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char* out)
@@ -884,34 +874,14 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 	d2_DestroyForm(dlg);
 	return result;
 }
-#if !defined(REBREW_GOLD)
-#undef vfs_ListFilesByExtension
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_CreateWindowScrollbar
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_Controls
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_Controls (*(char**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_ShowTxt ((int (*)(D2_TEXT_COORD, D2_TEXT_COORD, char*, int)) d2_ShowTxt)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
-#endif
-#if !defined(REBREW_GOLD)
 #define vfs_ListFilesByExtension ((int (*)(int, int, Rec*)) vfs_ListFilesByExtension)
-#endif
 /* ADDRESS: GOLDDETL 0x005c10d0 */
 int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out)
 {
@@ -990,18 +960,8 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 	d2_DestroyForm(dlg);
 	return result;
 }
-#if !defined(REBREW_GOLD)
 #undef vfs_ListFilesByExtension
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_CreateWindowScrollbar
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_ShowTxt
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_Controls
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x005c1410 */
@@ -1156,12 +1116,7 @@ done:
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
-#endif
 /* ADDRESS: GOLD 0x005d3c00 */
 /* ADDRESS: GOLDDE 0x005d3ab0 */
 void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode)
@@ -1270,25 +1225,13 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		io_AppendText((char*) (0x1cc7));
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d2_SetElementFont
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
-#endif
 #if !defined(REBREW_GOLD)
 #define vfs_RootDir (*(int*) &vfs_RootDir)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
-#endif
 /* ADDRESS: GOLDTL 0x005e0140 */
 /* ADDRESS: GOLDDETL 0x005c16a0 */
 void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode)
@@ -1423,15 +1366,8 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		io_AppendText((char*) (0x1cc7));
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d2_SetElementFont
-#endif
-#if !defined(REBREW_GOLD)
 #undef vfs_RootDir
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_ShowTxt
-#endif
 
 #endif
 #if defined(REBREW_GOLD)
@@ -2032,48 +1968,18 @@ void io_LoadIniSettings(void)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_GfxDetails (*(int*) &d3_GfxDetails)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_OptFloorMipmapping (*(Byte*) &d3_OptFloorMipmapping)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_OptCameraLimits (*(Byte*) &d3_OptCameraLimits)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_OptCharacterDetail (*(Byte*) &d3_OptCharacterDetail)
-#endif
-#if defined(REBREW_GOLD)
 #define ch_DefaultMirrorFlag (*(Byte*) &ch_DefaultMirrorFlag)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_InteriorBuilding (*(char**) &d2_InteriorBuilding)
-#endif
-#if defined(REBREW_GOLD)
 #define ch_CharacterSlots (*(Object * (*) [768]) ch_CharacterSlots)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_ClearAuxSlotState ((void (*)(void)) d3_ClearAuxSlotState)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_CleanupObjectAuxSlots ((void (*)(void)) d3_CleanupObjectAuxSlots)
-#endif
-#if defined(REBREW_GOLD)
 #define ch_SetLowPolyMode ((void (*)(Byte)) ch_SetLowPolyMode)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_SetFloorTextureMode ((void (*)(Byte)) d3_SetFloorTextureMode)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_SetHighlightMode ((void (*)(Byte)) d3_SetHighlightMode)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_GfxDetails (*(int*) &d3_GfxDetails)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_SetCameraHeightFraction ((void (*)(int)) d3_SetCameraHeightFraction)
-#endif
 /* ADDRESS: GOLD 0x005d5d90 */
 /* ADDRESS: GOLDDE 0x005d5c40 */
 void d3_ApplyGraphicsOptions(void)
@@ -2178,85 +2084,24 @@ void d3_ApplyGraphicsOptions(void)
 	}
 	d3_SelectSceneContext(context, 1);
 }
-#if !defined(REBREW_GOLD)
-#undef d3_SetCameraHeightFraction
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_GfxDetails
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_SetHighlightMode
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_SetFloorTextureMode
-#endif
-#if defined(REBREW_GOLD)
 #undef ch_SetLowPolyMode
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_CleanupObjectAuxSlots
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_ClearAuxSlotState
-#endif
-#if defined(REBREW_GOLD)
 #undef ch_CharacterSlots
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_InteriorBuilding
-#endif
-#if defined(REBREW_GOLD)
 #undef ch_DefaultMirrorFlag
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_OptCharacterDetail
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_OptCameraLimits
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_OptFloorMipmapping
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_GfxDetails
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_GfxDetails (*(int*) &d3_GfxDetails)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_OptFloorMipmapping (*(Byte*) &d3_OptFloorMipmapping)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_OptCameraLimits (*(Byte*) &d3_OptCameraLimits)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_OptCharacterDetail (*(Byte*) &d3_OptCharacterDetail)
-#endif
-#if defined(REBREW_GOLD)
-#define ch_DefaultMirrorFlag (*(Byte*) &ch_DefaultMirrorFlag)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_InteriorBuilding (*(char**) &d2_InteriorBuilding)
-#endif
-#if defined(REBREW_GOLD)
-#define ch_CharacterSlots (*(Object * (*) [768]) ch_CharacterSlots)
-#endif
-#if defined(REBREW_GOLD)
-#define ch_SetLowPolyMode ((void (*)(Byte)) ch_SetLowPolyMode)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_SetHighlightMode ((void (*)(Byte)) d3_SetHighlightMode)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_GfxDetails (*(int*) &d3_GfxDetails)
-#endif
-#if !defined(REBREW_GOLD)
 #define d3_SetCameraHeightFraction ((void (*)(int)) d3_SetCameraHeightFraction)
-#endif
 /* ADDRESS: GOLDDETL 0x005c3800 */
 void d3_ApplyGraphicsOptions(void)
 {
@@ -2338,39 +2183,8 @@ void d3_ApplyGraphicsOptions(void)
 	}
 	d3_SetGammaParams(a, b, c);
 }
-#if !defined(REBREW_GOLD)
 #undef d3_SetCameraHeightFraction
-#endif
-#if !defined(REBREW_GOLD)
 #undef d3_GfxDetails
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_SetHighlightMode
-#endif
-#if defined(REBREW_GOLD)
-#undef ch_SetLowPolyMode
-#endif
-#if defined(REBREW_GOLD)
-#undef ch_CharacterSlots
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_InteriorBuilding
-#endif
-#if defined(REBREW_GOLD)
-#undef ch_DefaultMirrorFlag
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_OptCharacterDetail
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_OptCameraLimits
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_OptFloorMipmapping
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_GfxDetails
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x005c3a70 */
@@ -3490,12 +3304,7 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define g_766320 (*(unsigned char (*)[1]) g_766320)
-#endif
-#if !defined(REBREW_GOLD)
-#define msx_SetAmbientVolume ((void (*)(void*)) msx_SetAmbientVolume)
-#endif
 /* ADDRESS: GOLD 0x005d78c0 */
 /* ADDRESS: GOLDDE 0x005d7770 */
 void d2_RunPauseOptionsMenu(void)
@@ -3634,19 +3443,12 @@ void d2_RunPauseOptionsMenu(void)
 		d2_ResumeTutorialUpdates();
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef msx_SetAmbientVolume
-#endif
-#if defined(REBREW_GOLD)
 #undef g_766320
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
 #if !defined(REBREW_GOLD)
 #define msx_SetAmbientVolume ((void (*)(void*)) msx_SetAmbientVolume)
-#endif
 /* ADDRESS: GOLDTL 0x005e43f0 */
 /* ADDRESS: GOLDDETL 0x005c5800 */
 void d2_RunPauseOptionsMenu(void)
@@ -3785,9 +3587,7 @@ void d2_RunPauseOptionsMenu(void)
 		d2_ResumeTutorialUpdates();
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef msx_SetAmbientVolume
-#endif
 
 #endif
 

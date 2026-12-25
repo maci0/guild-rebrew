@@ -3752,24 +3752,9 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
-#endif
 /* ADDRESS: GOLD 0x0058d800 */
 /* ADDRESS: GOLDDE 0x0058d720 */
 int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
@@ -3920,46 +3905,16 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 	}
 	return found;
 }
-#if !defined(REBREW_GOLD)
 #undef cm_BeginPacketFieldDelta
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_GetMsgField
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_BeginPacketFieldDelta
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_GetMsgField
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_QueryEntities
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GetMsgField ((int (*)(char*, void*)) gm_GetMsgField)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_BeginPacketFieldDelta ((int (*)(int, int)) cm_BeginPacketFieldDelta)
-#endif
 /* ADDRESS: GOLDTL 0x00595e20 */
 /* ADDRESS: GOLDDETL 0x0057b8e0 */
 int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
@@ -4110,24 +4065,9 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 	}
 	return found;
 }
-#if !defined(REBREW_GOLD)
 #undef cm_BeginPacketFieldDelta
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_GetMsgField
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_BeginPacketFieldDelta
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_GetMsgField
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_QueryEntities
-#endif
 
 #endif
 #if !defined(REBREW_GOLD)
@@ -4935,42 +4875,12 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon,
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_QueryEntities ((unsigned short* (*)(int, int, ...)) gm_QueryEntities)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#endif
-#if defined(REBREW_GOLD)
 #define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((unsigned short* (*)(int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#endif
-#if !defined(REBREW_GOLD)
-#define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
-#endif
 /* ADDRESS: GOLD 0x0058ef10 */
 /* ADDRESS: GOLDDE 0x0058ee30 */
 int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
@@ -5085,82 +4995,22 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	}
 	return hasActiveControl;
 }
-#if !defined(REBREW_GOLD)
 #undef d2_StockUiSlots
-#endif
-#if !defined(REBREW_GOLD)
 #undef g_778d4c
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_AppendCommandSyncField
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_BeginPacketFieldDelta
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_GetMsgField
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_StockUiSlots
-#endif
-#if defined(REBREW_GOLD)
-#undef g_778d4c
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_AppendCommandSyncField
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_BeginPacketFieldDelta
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_GetMsgField
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_QueryEntities
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_QueryEntities ((unsigned short* (*)(int, int, ...)) gm_QueryEntities)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#endif
-#if defined(REBREW_GOLD)
 #define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((unsigned short* (*)(int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GetMsgField ((int (*)(char*, char*)) gm_GetMsgField)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_BeginPacketFieldDelta ((void (*)(void*, int)) cm_BeginPacketFieldDelta)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_AppendCommandSyncField ((void (*)(int, int, int, void*)) cm_AppendCommandSyncField)
-#endif
-#if !defined(REBREW_GOLD)
-#define g_778d4c (*(SyncLane(*)[4]) g_778d4c)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_StockUiSlots (*(SyncSlot(*)[16]) d2_StockUiSlots)
-#endif
 /* ADDRESS: GOLDTL 0x005974e0 */
 /* ADDRESS: GOLDDETL 0x0057cfa0 */
 int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
@@ -5275,85 +5125,23 @@ int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 	}
 	return hasActiveControl;
 }
-#if !defined(REBREW_GOLD)
 #undef d2_StockUiSlots
-#endif
-#if !defined(REBREW_GOLD)
 #undef g_778d4c
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_AppendCommandSyncField
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_BeginPacketFieldDelta
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_GetMsgField
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_StockUiSlots
-#endif
-#if defined(REBREW_GOLD)
-#undef g_778d4c
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_AppendCommandSyncField
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_BeginPacketFieldDelta
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_GetMsgField
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_QueryEntities
-#endif
 
 #endif
 
-#if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define D2_WIN_WIDTH(r) (((short*) (r))[4])
-#endif
-#if !defined(REBREW_GOLD)
-#define D2_WIN_WIDTH(r) ((r)[3])
-#endif
-#if defined(REBREW_GOLD)
 #define d2_FormPageWindows (*(char (*)[1]) d2_FormPageWindows)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_FileObjTable (*(char (*)[1]) & d2_FileObjTable)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_Controls (*(char (*)[1]) & d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_AddElementToWindow ((int (*)(int, int, int, int)) d2_AddElementToWindow)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_PositionControl ((void (*)(short, short, int)) d2_PositionControl)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_FormPageWindows (*(char (*)[1]) d2_FormPageWindows)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_FileObjTable (*(char (*)[1]) & d2_FileObjTable)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_Controls (*(char (*)[1]) & d2_Controls)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_PositionControl ((void (*)(int, int, int)) d2_PositionControl)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
-#endif
 /* ADDRESS: GOLD 0x0058f370 */
 /* ADDRESS: GOLDDE 0x0058f290 */
 void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short* modePtr)
@@ -5462,88 +5250,23 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 		p += 0xe;
 	} while ((int) p < ((int) &d2_StockUiSlots + 0xb10));
 }
-#if !defined(REBREW_GOLD)
-#undef d2_UpdateProduktionSlotTile
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_PositionControl
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_Controls
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_FileObjTable
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_FormPageWindows
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_PositionControl
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_UpdateProduktionSlotTile
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_AddElementToWindow
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_Controls
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_FileObjTable
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_FormPageWindows
-#endif
-#if !defined(REBREW_GOLD)
 #undef D2_WIN_WIDTH
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_WIN_WIDTH
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define D2_WIN_WIDTH(r) (((short*) (r))[4])
-#endif
 #if !defined(REBREW_GOLD)
 #define D2_WIN_WIDTH(r) ((r)[3])
-#endif
-#if defined(REBREW_GOLD)
 #define d2_FormPageWindows (*(char (*)[1]) d2_FormPageWindows)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_FileObjTable (*(char (*)[1]) & d2_FileObjTable)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_Controls (*(char (*)[1]) & d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_AddElementToWindow ((int (*)(int, int, int, int)) d2_AddElementToWindow)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_PositionControl ((void (*)(short, short, int)) d2_PositionControl)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_FormPageWindows (*(char (*)[1]) d2_FormPageWindows)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_FileObjTable (*(char (*)[1]) & d2_FileObjTable)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_Controls (*(char (*)[1]) & d2_Controls)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_PositionControl ((void (*)(int, int, int)) d2_PositionControl)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_UpdateProduktionSlotTile ((void (*)(int, int, int*, int, int, int)) d2_UpdateProduktionSlotTile)
-#endif
 /* ADDRESS: GOLDTL 0x00597940 */
 /* ADDRESS: GOLDDETL 0x0057d400 */
 void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short* modePtr)
@@ -5652,45 +5375,12 @@ void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra
 		p += 0xe;
 	} while ((int) p < ((int) &d2_StockUiSlots + 0xb10));
 }
-#if !defined(REBREW_GOLD)
 #undef d2_UpdateProduktionSlotTile
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_PositionControl
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_Controls
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_FileObjTable
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_FormPageWindows
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_PositionControl
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_UpdateProduktionSlotTile
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_AddElementToWindow
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_Controls
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_FileObjTable
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_FormPageWindows
-#endif
-#if !defined(REBREW_GOLD)
 #undef D2_WIN_WIDTH
-#endif
-#if defined(REBREW_GOLD)
-#undef D2_WIN_WIDTH
-#endif
 
 #endif
 
@@ -10271,48 +9961,15 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_Controls (*(D2_CONTROL**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_QueryEntities ((unsigned short* (*)(int, int, ...)) gm_QueryEntities)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_CheckOwnerBlocked ((int (*)(void*)) d2_CheckOwnerBlocked)
-#endif
-#if defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(int, ...)) he_StartHandlungSearch)
-#endif
-#if defined(REBREW_GOLD)
 #define he_fn_Handlung ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(void) ) he_fn_Handlung)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_InitPlayerBar ((void (*)(int, char)) d2_InitPlayerBar)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetControlText ((void (*)(int, char*)) d2_SetControlText)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SyncWareProduktionSlotGrid ((void (*)(int, int)) d2_SyncWareProduktionSlotGrid)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_RefreshWorkshopInventoryGrids ((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_CheckOwnerBlocked ((int (*)(void*)) d2_CheckOwnerBlocked)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_StartHandlungSearch ((int (*)(int, ...)) he_StartHandlungSearch)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_InitPlayerBar ((void (*)(int, int)) d2_InitPlayerBar)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_RefreshWorkshopInventoryGrids ((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)
-#endif
-#if !defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(int, int)) main_RunFrameLoop)
-#endif
 /* ADDRESS: GOLD 0x00595ae0 */
 /* ADDRESS: GOLDDE 0x00595a00 */
 void d2_RunHandelSuchenDialog(int gebaeude, int a1)
@@ -10470,112 +10127,30 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	d2_DestroyForm(total);
 	return d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_RefreshWorkshopInventoryGrids
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_InitPlayerBar
-#endif
-#if !defined(REBREW_GOLD)
-#undef he_StartHandlungSearch
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_CheckOwnerBlocked
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_RefreshWorkshopInventoryGrids
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_SyncWareProduktionSlotGrid
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_SetControlText
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_InitPlayerBar
-#endif
-#if defined(REBREW_GOLD)
 #undef he_fn_Handlung
-#endif
-#if defined(REBREW_GOLD)
 #undef he_StartHandlungSearch
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_CheckOwnerBlocked
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_Controls
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
 #if !defined(REBREW_GOLD)
 #define D2_WIN_WIDTH(id) (*(int*) ((char*) d2_WindowMetricsView + (id) * 0x3cc))
-#endif
-#if !defined(REBREW_GOLD)
 #define D2_CTL_V05C(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].value_05c)
-#endif
-#if !defined(REBREW_GOLD)
 #define D2_CTL_FLAGS1D0(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].flags_1d0)
-#endif
-#if !defined(REBREW_GOLD)
 #define D2_CTL_V1DC(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].value_1dc)
-#endif
-#if !defined(REBREW_GOLD)
 #define D2_CTL_V1E0(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].value_1e0)
-#endif
-#if !defined(REBREW_GOLD)
 #define D2_CTL_FONT(h) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[(h)].font)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_Controls (*(D2_CONTROL**) &d2_Controls)
-#endif
-#if defined(REBREW_GOLD)
-#define gm_QueryEntities ((unsigned short* (*)(int, int, ...)) gm_QueryEntities)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_CheckOwnerBlocked ((int (*)(void*)) d2_CheckOwnerBlocked)
-#endif
-#if defined(REBREW_GOLD)
-#define he_StartHandlungSearch ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(int, ...)) he_StartHandlungSearch)
-#endif
-#if defined(REBREW_GOLD)
-#define he_fn_Handlung ((HE_ACTION_d2_RunHandelSuchenDialog * (*)(void) ) he_fn_Handlung)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_InitPlayerBar ((void (*)(int, char)) d2_InitPlayerBar)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_SetControlText ((void (*)(int, char*)) d2_SetControlText)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_SyncWareProduktionSlotGrid ((void (*)(int, int)) d2_SyncWareProduktionSlotGrid)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_RefreshWorkshopInventoryGrids ((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_CheckOwnerBlocked ((int (*)(void*)) d2_CheckOwnerBlocked)
-#endif
-#if !defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((int (*)(int, ...)) he_StartHandlungSearch)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_InitPlayerBar ((void (*)(int, int)) d2_InitPlayerBar)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_RefreshWorkshopInventoryGrids ((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)
-#endif
-#if !defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(int, int)) main_RunFrameLoop)
-#endif
 /* ADDRESS: GOLDTL 0x0059ecc0 */
 /* ADDRESS: GOLDDETL 0x00583b40 */
 void d2_RunHandelSuchenDialog(int gebaeude, int a1)
@@ -10732,66 +10307,17 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	D2_DESTROY_FORM(total);
 	return d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
 #undef main_RunFrameLoop
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_RefreshWorkshopInventoryGrids
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_InitPlayerBar
-#endif
-#if !defined(REBREW_GOLD)
 #undef he_StartHandlungSearch
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_CheckOwnerBlocked
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_RefreshWorkshopInventoryGrids
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SyncWareProduktionSlotGrid
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetControlText
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_InitPlayerBar
-#endif
-#if defined(REBREW_GOLD)
-#undef he_fn_Handlung
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartHandlungSearch
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_CheckOwnerBlocked
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_Controls
-#endif
-#if !defined(REBREW_GOLD)
 #undef D2_CTL_FONT
-#endif
-#if !defined(REBREW_GOLD)
 #undef D2_CTL_V1E0
-#endif
-#if !defined(REBREW_GOLD)
 #undef D2_CTL_V1DC
-#endif
-#if !defined(REBREW_GOLD)
 #undef D2_CTL_FLAGS1D0
-#endif
-#if !defined(REBREW_GOLD)
 #undef D2_CTL_V05C
-#endif
-#if !defined(REBREW_GOLD)
 #undef D2_WIN_WIDTH
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x00595fb0 */
@@ -12014,36 +11540,11 @@ int d2_ShowWirtshausRoundResult(char* a0, int window)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
-#endif
 /* ADDRESS: GOLD 0x00598250 */
 /* ADDRESS: GOLDDE 0x00598170 */
 void d2_ShowWirtshausDialog(void)
@@ -12481,70 +11982,20 @@ destroy_tavern_dialog:
 	d2_DestroyForm(windowId);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
 #undef d2_ShowWirtshausRules
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_AmountToUnits
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_GetEntityTableEntry
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetOverlayAnimation
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_ShowWirtshausRules
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_AmountToUnits
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_GetEntityTableEntry
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetOverlayAnimation
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetFormVisibility
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetFormVisibility ((int (*)()) d2_SetFormVisibility)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetOverlayAnimation ((int (*)()) d2_SetOverlayAnimation)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GetEntityTableEntry ((int (*)()) gm_GetEntityTableEntry)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_AmountToUnits ((int (*)(int, unsigned char)) gm_AmountToUnits)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_ShowWirtshausRules ((int (*)()) d2_ShowWirtshausRules)
-#endif
 /* ADDRESS: GOLDTL 0x005a1430 */
 /* ADDRESS: GOLDDETL 0x005862b0 */
 void d2_ShowWirtshausDialog(void)
@@ -12959,61 +12410,18 @@ destroy_tavern_dialog:
 	d2_DestroyForm(windowId);
 	d3_EndCameraAndUiMode();
 }
-#if !defined(REBREW_GOLD)
 #undef d2_ShowWirtshausRules
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_AmountToUnits
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_GetEntityTableEntry
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetOverlayAnimation
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetFormVisibility
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_ShowWirtshausRules
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_AmountToUnits
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_GetEntityTableEntry
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetOverlayAnimation
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetFormVisibility
-#endif
 
 #endif
 
-#if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define d2_SetForm ((int (*)(void*, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
 #define io_AppendText ((int (*)(int, ...)) io_AppendText)
-#endif
-#if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_SetForm ((void (*)(void*, int)) d2_SetForm)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
-#endif
-#if !defined(REBREW_GOLD)
-#define io_AppendText ((int (*)(int, ...)) io_AppendText)
-#endif
-#if !defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
-#endif
 /* ADDRESS: GOLD 0x00598c60 */
 /* ADDRESS: GOLDDE 0x00598b80 */
 void d2_RunStammtischDialog(int gebaeude, int* objekt)
@@ -13096,52 +12504,17 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 	} while (main_RunFrameLoop(d2_RunStammtischDialog, 0x677c7));
 	d2_DestroyForm((int) dlg);
 }
-#if !defined(REBREW_GOLD)
 #undef main_RunFrameLoop
-#endif
-#if !defined(REBREW_GOLD)
 #undef io_AppendText
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_ClearWindowChildren
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
-#undef io_AppendText
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_SetForm ((int (*)(void*, int)) d2_SetForm)
-#endif
-#if defined(REBREW_GOLD)
-#define io_AppendText ((int (*)(int, ...)) io_AppendText)
-#endif
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_SetForm ((void (*)(void*, int)) d2_SetForm)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
-#endif
-#if !defined(REBREW_GOLD)
 #define io_AppendText ((int (*)(int, ...)) io_AppendText)
-#endif
-#if !defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, unsigned int)) main_RunFrameLoop)
-#endif
 /* ADDRESS: GOLDDETL 0x00586cc0 */
 /* ADDRESS: GOLDTL 0x005a1e40 */
 void d2_RunStammtischDialog(int gebaeude, int* objekt)
@@ -13224,67 +12597,20 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 	} while (main_RunFrameLoop(d2_RunStammtischDialog, 0x677c7));
 	d2_DestroyForm((int) dlg);
 }
-#if !defined(REBREW_GOLD)
 #undef main_RunFrameLoop
-#endif
-#if !defined(REBREW_GOLD)
 #undef io_AppendText
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_ClearWindowChildren
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_SetForm
-#endif
-#if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
-#undef io_AppendText
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_SetForm
-#endif
 
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
-#endif
 /* ADDRESS: GOLD 0x00598ea0 */
 /* ADDRESS: GOLDDE 0x00598dc0 */
 void d2_RunPlayerStammtischDialog(int building, int table)
@@ -13445,82 +12771,22 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		}
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_SendTraceEnd
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_SendLogAction
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_StartFilteredEntitySearch
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_ShowModalMessageBox
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_SendTraceEnd
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_SendLogAction
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_StartFilteredEntitySearch
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((ENTITY_SLOT * (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_StartFilteredEntitySearch ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((OBJECT_INSTANCE * (*)(int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_SendLogAction ((void (*)(char*)) cm_SendLogAction)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_SendTraceEnd ((void (*)(char*)) cm_SendTraceEnd)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_ShowModalMessageBox ((int (*)(char*, int)) d2_ShowModalMessageBox)
-#endif
 /* ADDRESS: GOLDTL 0x005a2080 */
 /* ADDRESS: GOLDDETL 0x00586f00 */
 void d2_RunPlayerStammtischDialog(int building, int table)
@@ -13679,42 +12945,12 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 		}
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_SendTraceEnd
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_SendLogAction
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_StartFilteredEntitySearch
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_ShowModalMessageBox
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_SendTraceEnd
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_SendLogAction
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_StartFilteredEntitySearch
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x00587380 */
@@ -14779,9 +14015,7 @@ void d2_RunWeinschrankMenu(void)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_ShowModalMessageBox ((int (*)(int, int)) d2_ShowModalMessageBox)
-#endif
 /* ADDRESS: GOLD 0x0059aeb0 */
 /* ADDRESS: GOLDDE 0x0059ad60 */
 void d2_ChooseNewLoan(char* p)
@@ -14868,16 +14102,11 @@ void d2_ChooseNewLoan(char* p)
 	}
 	d2_DestroyForm(h);
 }
-#if defined(REBREW_GOLD)
 #undef d2_ShowModalMessageBox
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_ShowModalMessageBox ((int (*)(int, int)) d2_ShowModalMessageBox)
-#endif
 /* ADDRESS: GOLDDETL 0x00588da0 */
 void d2_ChooseNewLoan(char* p)
 {
@@ -14964,9 +14193,6 @@ void d2_ChooseNewLoan(char* p)
 	}
 	d2_DestroyForm(h);
 }
-#if defined(REBREW_GOLD)
-#undef d2_ShowModalMessageBox
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x00589070 */
@@ -19286,12 +18512,7 @@ void d2_RunTaufeDialog(char* e, int unused)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_DrawPersonTile ((int (*)(int, int, int, Item*)) d2_DrawPersonTile)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
-#endif
 /* ADDRESS: GOLD 0x005a2a40 */
 /* ADDRESS: GOLDDE 0x005a28f0 */
 void d2_ShowKircheTop5(void)
@@ -19362,22 +18583,12 @@ void d2_ShowKircheTop5(void)
 	d3_EndCameraAndUiMode();
 	d2_DestroyForm(dlg);
 }
-#if !defined(REBREW_GOLD)
-#undef d2_ClearWindowChildren
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_DrawPersonTile
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_DrawPersonTile ((int (*)(int, int, int, Item*)) d2_DrawPersonTile)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_ClearWindowChildren ((void (*)(int, int)) d2_ClearWindowChildren)
-#endif
 /* ADDRESS: GOLDDETL 0x00590870 */
 void d2_ShowKircheTop5(void)
 {
@@ -19447,12 +18658,7 @@ void d2_ShowKircheTop5(void)
 	d3_EndCameraAndUiMode();
 	d2_DestroyForm(dlg);
 }
-#if !defined(REBREW_GOLD)
 #undef d2_ClearWindowChildren
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_DrawPersonTile
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x00590ae0 */

@@ -1233,12 +1233,7 @@ char d3_ResetSceneContextIndices(void)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define init_SceneContextIndices (*(signed char (*)[1]) init_SceneContextIndices)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_FreeQuadtreeNode ((void (*)(int)) d3_FreeQuadtreeNode)
-#endif
 /* ADDRESS: GOLD 0x0050d490 */
 /* ADDRESS: GOLDDE 0x0050d490 */
 void d3_ClearAllSceneContexts(void)
@@ -1272,22 +1267,12 @@ void d3_ClearAllSceneContexts(void)
 		}
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d3_FreeQuadtreeNode
-#endif
-#if defined(REBREW_GOLD)
 #undef init_SceneContextIndices
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define init_SceneContextIndices (*(signed char (*)[1]) init_SceneContextIndices)
-#endif
 #if !defined(REBREW_GOLD)
 #define d3_FreeQuadtreeNode ((void (*)(int)) d3_FreeQuadtreeNode)
-#endif
 /* ADDRESS: GOLDDETL 0x004fb600 */
 void d3_ClearAllSceneContexts(void)
 {
@@ -1320,12 +1305,7 @@ void d3_ClearAllSceneContexts(void)
 		}
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d3_FreeQuadtreeNode
-#endif
-#if defined(REBREW_GOLD)
-#undef init_SceneContextIndices
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x0050d550 */
@@ -1451,24 +1431,11 @@ void d3_InitBuildingSceneAnimRates(char* o)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_ActiveScene (*(char**) &d3_ActiveScene)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) d2_ReleaseOverlaySprite)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_LoadScene ((char (*)(char*, int, int)) d3_LoadScene)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_TraverseSceneObjects ((char (*)(char*, int, int, int)) d3_TraverseSceneObjects)
-#endif
-#if defined(REBREW_GOLD)
 #define ch_PlaceOnGround ((void (*)(char*, int)) ch_PlaceOnGround)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_TraverseSceneObjects ((char (*)(int, void*, int, void*)) d3_TraverseSceneObjects)
-#endif
 /* ADDRESS: GOLD 0x0050d7f0 */
 /* ADDRESS: GOLDDE 0x0050d7f0 */
 void init_LoadObjektScene(int objectTypeIndex)
@@ -1577,46 +1544,16 @@ void init_LoadObjektScene(int objectTypeIndex)
 		tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef d3_TraverseSceneObjects
-#endif
-#if defined(REBREW_GOLD)
 #undef ch_PlaceOnGround
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_TraverseSceneObjects
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_LoadScene
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_ReleaseOverlaySprite
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_ActiveScene
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d3_ActiveScene (*(char**) &d3_ActiveScene)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) d2_ReleaseOverlaySprite)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_LoadScene ((char (*)(char*, int, int)) d3_LoadScene)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_TraverseSceneObjects ((char (*)(char*, int, int, int)) d3_TraverseSceneObjects)
-#endif
-#if defined(REBREW_GOLD)
-#define ch_PlaceOnGround ((void (*)(char*, int)) ch_PlaceOnGround)
-#endif
 #if !defined(REBREW_GOLD)
 #define d3_TraverseSceneObjects ((char (*)(int, void*, int, void*)) d3_TraverseSceneObjects)
-#endif
 /* ADDRESS: GOLDTL 0x00510c90 */
 /* ADDRESS: GOLDDETL 0x004fb960 */
 void init_LoadObjektScene(int objectTypeIndex)
@@ -1726,24 +1663,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		tb_SetCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef d3_TraverseSceneObjects
-#endif
-#if defined(REBREW_GOLD)
-#undef ch_PlaceOnGround
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_TraverseSceneObjects
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_LoadScene
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_ReleaseOverlaySprite
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_ActiveScene
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x004fbd10 */
@@ -1766,66 +1686,17 @@ int init_GetGebaeudeSceneName(int idx, char* out)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_CurrentFloor (*(char**) &d3_CurrentFloor)
-#endif
-#if defined(REBREW_GOLD)
 #define tb_IsCallbackPaused ((int (*)(void*)) tb_IsCallbackPaused)
-#endif
-#if defined(REBREW_GOLD)
 #define tb_SetCallbackPaused ((int (*)(void*, int)) tb_SetCallbackPaused)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_StartScreenFade ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_LoadScene ((char (*)(char*, void*, int)) d3_LoadScene)
-#endif
-#if defined(REBREW_GOLD)
 #define d3sm_Rebuild ((void (*)(int, int)) d3sm_Rebuild)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_TraverseSceneObjects ((void (*)(int, int, int, void*)) d3_TraverseSceneObjects)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_TransformPoint ((void (*)(char*, char*, float*)) d3_TransformPoint)
-#endif
-#if defined(REBREW_GOLD)
 #define ch_SetPosition ((void (*)(int, void*, int)) ch_SetPosition)
-#endif
-#if defined(REBREW_GOLD)
 #define main_RunFrameLoop ((int (*)(void*, int)) main_RunFrameLoop)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_CurrentFloor (*(char**) &d3_CurrentFloor)
-#endif
-#if !defined(REBREW_GOLD)
-#define tb_IsCallbackPaused ((int (*)(void*)) tb_IsCallbackPaused)
-#endif
-#if !defined(REBREW_GOLD)
-#define tb_SetCallbackPaused ((int (*)(void*, int)) tb_SetCallbackPaused)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_StartScreenFade ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_LoadScene ((char (*)(char*, void*, int)) d3_LoadScene)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3sm_Rebuild ((void (*)(int, int)) d3sm_Rebuild)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_TraverseSceneObjects ((void (*)(int, int, int, void*)) d3_TraverseSceneObjects)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_TransformPoint ((void (*)(char*, char*, float*)) d3_TransformPoint)
-#endif
-#if !defined(REBREW_GOLD)
-#define ch_SetPosition ((void (*)(int, void*, int)) ch_SetPosition)
-#endif
-#if defined(REBREW_GOLD)
 #define ch_CharacterSlots (*(char (*)[1]) ch_CharacterSlots)
-#endif
 /* ADDRESS: GOLD 0x0050dc30 */
 /* ADDRESS: GOLDDE 0x0050dc30 */
 void init_LoadGebaeudeScene(int prototypeIndex)
@@ -1956,130 +1827,31 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		tb_SetCallbackPaused((void*) ADDR_538060, 0);
 	}
 }
-#if defined(REBREW_GOLD)
 #undef ch_CharacterSlots
-#endif
-#if !defined(REBREW_GOLD)
-#undef ch_SetPosition
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_TransformPoint
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_TraverseSceneObjects
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3sm_Rebuild
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_LoadScene
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_StartScreenFade
-#endif
-#if !defined(REBREW_GOLD)
-#undef tb_SetCallbackPaused
-#endif
-#if !defined(REBREW_GOLD)
-#undef tb_IsCallbackPaused
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_CurrentFloor
-#endif
-#if defined(REBREW_GOLD)
 #undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
 #undef ch_SetPosition
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_TransformPoint
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_TraverseSceneObjects
-#endif
-#if defined(REBREW_GOLD)
 #undef d3sm_Rebuild
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_LoadScene
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_StartScreenFade
-#endif
-#if defined(REBREW_GOLD)
 #undef tb_SetCallbackPaused
-#endif
-#if defined(REBREW_GOLD)
 #undef tb_IsCallbackPaused
-#endif
-#if defined(REBREW_GOLD)
 #undef d3_CurrentFloor
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_CurrentFloor (*(char**) &d3_CurrentFloor)
-#endif
-#if defined(REBREW_GOLD)
 #define tb_IsCallbackPaused ((int (*)(void*)) tb_IsCallbackPaused)
-#endif
-#if defined(REBREW_GOLD)
 #define tb_SetCallbackPaused ((int (*)(void*, int)) tb_SetCallbackPaused)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_StartScreenFade ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_LoadScene ((char (*)(char*, void*, int)) d3_LoadScene)
-#endif
-#if defined(REBREW_GOLD)
 #define d3sm_Rebuild ((void (*)(int, int)) d3sm_Rebuild)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_TraverseSceneObjects ((void (*)(int, int, int, void*)) d3_TraverseSceneObjects)
-#endif
-#if defined(REBREW_GOLD)
 #define d3_TransformPoint ((void (*)(char*, char*, float*)) d3_TransformPoint)
-#endif
-#if defined(REBREW_GOLD)
 #define ch_SetPosition ((void (*)(int, void*, int)) ch_SetPosition)
-#endif
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(void*, int)) main_RunFrameLoop)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_CurrentFloor (*(char**) &d3_CurrentFloor)
-#endif
-#if !defined(REBREW_GOLD)
-#define tb_IsCallbackPaused ((int (*)(void*)) tb_IsCallbackPaused)
-#endif
-#if !defined(REBREW_GOLD)
-#define tb_SetCallbackPaused ((int (*)(void*, int)) tb_SetCallbackPaused)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_StartScreenFade ((unsigned char* (*)(int, int, int, int, char*, int, int) ) d2_StartScreenFade)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_LoadScene ((char (*)(char*, void*, int)) d3_LoadScene)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3sm_Rebuild ((void (*)(int, int)) d3sm_Rebuild)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_TraverseSceneObjects ((void (*)(int, int, int, void*)) d3_TraverseSceneObjects)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_TransformPoint ((void (*)(char*, char*, float*)) d3_TransformPoint)
-#endif
-#if !defined(REBREW_GOLD)
-#define ch_SetPosition ((void (*)(int, void*, int)) ch_SetPosition)
-#endif
-#if !defined(REBREW_GOLD)
 #define ch_CharacterSlots (*(char (*)[1]) ch_CharacterSlots)
-#endif
 /* ADDRESS: GOLDTL 0x005110d0 */
 /* ADDRESS: GOLDDETL 0x004fbda0 */
 void init_LoadGebaeudeScene(int prototypeIndex)
@@ -2208,66 +1980,16 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		tb_SetCallbackPaused((void*) ADDR_538060, 0);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef ch_CharacterSlots
-#endif
-#if !defined(REBREW_GOLD)
 #undef ch_SetPosition
-#endif
-#if !defined(REBREW_GOLD)
 #undef d3_TransformPoint
-#endif
-#if !defined(REBREW_GOLD)
 #undef d3_TraverseSceneObjects
-#endif
-#if !defined(REBREW_GOLD)
 #undef d3sm_Rebuild
-#endif
-#if !defined(REBREW_GOLD)
 #undef d3_LoadScene
-#endif
-#if !defined(REBREW_GOLD)
 #undef d2_StartScreenFade
-#endif
-#if !defined(REBREW_GOLD)
 #undef tb_SetCallbackPaused
-#endif
-#if !defined(REBREW_GOLD)
 #undef tb_IsCallbackPaused
-#endif
-#if !defined(REBREW_GOLD)
 #undef d3_CurrentFloor
-#endif
-#if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
-#undef ch_SetPosition
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_TransformPoint
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_TraverseSceneObjects
-#endif
-#if defined(REBREW_GOLD)
-#undef d3sm_Rebuild
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_LoadScene
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_StartScreenFade
-#endif
-#if defined(REBREW_GOLD)
-#undef tb_SetCallbackPaused
-#endif
-#if defined(REBREW_GOLD)
-#undef tb_IsCallbackPaused
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_CurrentFloor
-#endif
 
 #endif
 
@@ -4623,9 +4345,7 @@ int init_EnsureObjektSceneContext(char* object)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d3_Universes (*(struct s_fd7ba0(*)[1]) d3_Universes)
-#endif
 /* Twin of GOLDTL 0x5155e0; the GOLD slot records are 0x3e0 bytes, not 0x3dc. */
 /* ADDRESS: GOLD 0x00511e90 */
 /* ADDRESS: GOLDDE 0x00511e60 */
@@ -4651,16 +4371,11 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 	}
 	return (d3_BuildingCategorySceneIndices)[k];
 }
-#if defined(REBREW_GOLD)
 #undef d3_Universes
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d3_Universes (*(struct s_fd7ba0(*)[1]) d3_Universes)
-#endif
 /* ADDRESS: GOLDTL 0x005155e0 */
 /* ADDRESS: GOLDDETL 0x00500050 */
 int init_AllocateGebaeudeSceneSlot(unsigned char* e)
@@ -4688,25 +4403,13 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 	}
 	return (d3_BuildingCategorySceneIndices)[k];
 }
-#if defined(REBREW_GOLD)
-#undef d3_Universes
-#endif
 
 #endif
 
-#if defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define lpGebaeudePROT (*(char**) &lpGebaeudePROT)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_InteriorBuilding (*(char**) &d2_InteriorBuilding)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
 /* ADDRESS: GOLD 0x00511f50 */
 void d3_UpdateBuildingSlotVisibility(char* record)
 {
@@ -4926,34 +4629,14 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		SelectTextureSet(record, *(int*) (record + 0x1ec) + 0xf4, d3_CurrentSeason, 1);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_InteriorBuilding
-#endif
-#if defined(REBREW_GOLD)
 #undef lpGebaeudePROT
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define lpGebaeudePROT (*(char**) &lpGebaeudePROT)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_InteriorBuilding (*(char**) &d2_InteriorBuilding)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_QueryEntities ((void* (*)(int, int, int, ...)) gm_QueryEntities)
-#endif
 /* ADDRESS: GOLDTL 0x005156a0 */
 /* ADDRESS: GOLDDE 0x00511f20 */
 /* ADDRESS: GOLDDETL 0x00500110 */
@@ -5187,18 +4870,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		SelectTextureSet(record, ((SLOT_RECORD_VIEW*) record)->zeichendaten.s32 + 0xf4, d3_CurrentSeason, 1);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_QueryEntities
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_InteriorBuilding
-#endif
-#if defined(REBREW_GOLD)
-#undef lpGebaeudePROT
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x005006b0 */

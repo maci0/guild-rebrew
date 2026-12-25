@@ -326,15 +326,8 @@ int bio_rd_array_debug(void* stream, int expected_count, void** array_out, const
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define vfs_fseek ((int (*)(char*, int, int)) vfs_fseek)
-#endif
-#if defined(REBREW_GOLD)
 #define vfs_ReadData ((int (*)(void*, int, int, void*)) vfs_ReadData)
-#endif
-#if !defined(REBREW_GOLD)
-#define vfs_fseek ((int (*)(char*, int, int)) vfs_fseek)
-#endif
 /* ADDRESS: GOLD 0x00401380 */
 /* ADDRESS: GOLDDE 0x00401380 */
 int bio_rd_array_quick(void* f, int count, void** out)
@@ -355,28 +348,13 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	vfs_ReadData(*out, count, *(int*) &f, stream);
 	return *(int*) &f;
 }
-#if !defined(REBREW_GOLD)
-#undef vfs_fseek
-#endif
-#if defined(REBREW_GOLD)
 #undef vfs_ReadData
-#endif
-#if defined(REBREW_GOLD)
 #undef vfs_fseek
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define vfs_fseek ((int (*)(char*, int, int)) vfs_fseek)
-#endif
-#if defined(REBREW_GOLD)
-#define vfs_ReadData ((int (*)(void*, int, int, void*)) vfs_ReadData)
-#endif
-#if !defined(REBREW_GOLD)
-#define vfs_fseek ((int (*)(char*, int, int)) vfs_fseek)
-#endif
 /* ADDRESS: GOLDTL 0x00401500 */
 /* ADDRESS: GOLDDETL 0x00401380 */
 int bio_rd_array_quick(void* f, int count, void** out)
@@ -396,14 +374,6 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	vfs_ReadData(*out, count, size, f);
 	return size;
 }
-#if !defined(REBREW_GOLD)
 #undef vfs_fseek
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_ReadData
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_fseek
-#endif
 
 #endif

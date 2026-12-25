@@ -1444,18 +1444,8 @@ void he_StartElectionCampaign(char* p)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if defined(REBREW_GOLD)
 #define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
-#endif
 /* ADDRESS: GOLD 0x00541d80 */
 /* ADDRESS: GOLDDE 0x00541b40 */
 void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id)
@@ -1657,34 +1647,14 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id)
 	}
 	return;
 }
-#if !defined(REBREW_GOLD)
 #undef he_MessageBoxQuickjump
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef he_MessageBoxQuickjump
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if defined(REBREW_GOLD)
 #define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_MessageBoxQuickjump ((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)
-#endif
 /* ADDRESS: GOLDTL 0x00549c50 */
 /* ADDRESS: GOLDDETL 0x00530130 */
 void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
@@ -1886,18 +1856,8 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 	}
 	return;
 }
-#if !defined(REBREW_GOLD)
 #undef he_MessageBoxQuickjump
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef he_MessageBoxQuickjump
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
 
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
@@ -2493,16 +2453,8 @@ void he_StartSkillDuelEvent(char* entry)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_PostEntityMessage ((void (*)(int, int, void*, int, int, void*)) he_PostEntityMessage)
 #endif
 /* ADDRESS: GOLD 0x00543530 */
 /* ADDRESS: GOLDDE 0x005432f0 */
@@ -2611,32 +2563,17 @@ void he_RunSkillDuelEvent(char* action_record)
 		he_FreeAction(duel_action);
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef he_PostEntityMessage
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if !defined(REBREW_GOLD)
 #define he_PostEntityMessage ((void (*)(int, int, void*, int, int, void*)) he_PostEntityMessage)
-#endif
 /* ADDRESS: GOLDTL 0x0054b450 */
 /* ADDRESS: GOLDDETL 0x00531910 */
 void he_RunSkillDuelEvent(char* action_record)
@@ -2754,17 +2691,10 @@ void he_RunSkillDuelEvent(char* action_record)
 		he_FreeAction(duel_action);
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef he_PostEntityMessage
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
 
 #endif
 
@@ -6084,21 +6014,9 @@ void he_RunApTraitAction(char* t)
 static const float flt_252_0 = 252.0f;
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((HE_ACTION_he_AllocTalentBoost * (*)(int, ...)) he_StartHandlungSearch)
-#endif
-#if defined(REBREW_GOLD)
 #define he_fn_Handlung ((HE_ACTION_he_AllocTalentBoost * (*)(void) ) he_fn_Handlung)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_AddTime ((void (*)(Time*, int, int, int)) gm_AddTime)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_StartHandlungSearch ((void* (*)(int, int, int, int, int) ) he_StartHandlungSearch)
-#endif
-#if !defined(REBREW_GOLD)
-#define he_fn_Handlung ((void* (*)(void) ) he_fn_Handlung)
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 /* ADDRESS: GOLD 0x00549bc0 */
@@ -6148,42 +6066,17 @@ void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
 		*(Time*) ((unsigned char*) obj + 0x44) = g_770ae0;
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef he_fn_Handlung
-#endif
-#if !defined(REBREW_GOLD)
-#undef he_StartHandlungSearch
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_AddTime
-#endif
-#if defined(REBREW_GOLD)
 #undef he_fn_Handlung
-#endif
-#if defined(REBREW_GOLD)
 #undef he_StartHandlungSearch
-#endif
 #if defined(REBREW_GOLD)
 #endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define he_StartHandlungSearch ((HE_ACTION_he_AllocTalentBoost * (*)(int, ...)) he_StartHandlungSearch)
-#endif
-#if defined(REBREW_GOLD)
-#define he_fn_Handlung ((HE_ACTION_he_AllocTalentBoost * (*)(void) ) he_fn_Handlung)
-#endif
-#if defined(REBREW_GOLD)
-#define gm_AddTime ((void (*)(Time*, int, int, int)) gm_AddTime)
-#endif
 #if !defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((void* (*)(int, int, int, int, int) ) he_StartHandlungSearch)
-#endif
-#if !defined(REBREW_GOLD)
 #define he_fn_Handlung ((void* (*)(void) ) he_fn_Handlung)
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 /* ADDRESS: GOLDTL 0x00551c20 */
@@ -6233,21 +6126,8 @@ void he_AllocTalentBoost(char* obj)
 		*(pos14_7f4c00*) (obj + 0x44) = gm_GameTime;
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef he_fn_Handlung
-#endif
-#if !defined(REBREW_GOLD)
 #undef he_StartHandlungSearch
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_AddTime
-#endif
-#if defined(REBREW_GOLD)
-#undef he_fn_Handlung
-#endif
-#if defined(REBREW_GOLD)
-#undef he_StartHandlungSearch
-#endif
 #if defined(REBREW_GOLD)
 #endif
 
@@ -11478,31 +11358,11 @@ void he_InitTitleAward(char* o)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_GameTime (*(int*) &gm_GameTime)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if defined(REBREW_GOLD)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GameTime (*(int*) &gm_GameTime)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
 #endif
 /* ADDRESS: GOLD 0x00552ef0 */
 /* ADDRESS: GOLDDE 0x00552ca0 */
@@ -11680,62 +11540,22 @@ void d2_ShowTitleAward(char* o)
 	io_AppendText((char*) (0x161c));
 	((HE_ACTION_RECORD*) o)->action_state = 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d3snd_QueueSound
-#endif
-#if !defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if !defined(REBREW_GOLD)
-#undef d2_CreateActionPopupSlot
-#endif
-#if !defined(REBREW_GOLD)
-#undef gm_GameTime
-#endif
-#if defined(REBREW_GOLD)
 #undef d3snd_QueueSound
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_CreateActionPopupSlot
-#endif
-#if defined(REBREW_GOLD)
 #undef gm_GameTime
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_GameTime (*(int*) &gm_GameTime)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
-#endif
-#if defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if defined(REBREW_GOLD)
-#define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_GameTime (*(int*) &gm_GameTime)
-#endif
-#if !defined(REBREW_GOLD)
-#define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
-#endif
 /* ADDRESS: GOLDTL 0x0055b020 */
 /* ADDRESS: GOLDDETL 0x005412d0 */
 void d2_ShowTitleAward(char* o)
@@ -11912,32 +11732,12 @@ void d2_ShowTitleAward(char* o)
 	io_AppendText((char*) (0x161c));
 	((HE_ACTION_RECORD*) o)->action_state = 1;
 }
-#if !defined(REBREW_GOLD)
 #undef d3snd_QueueSound
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if !defined(REBREW_GOLD)
 #undef d2_CreateActionPopupSlot
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_GameTime
-#endif
-#if defined(REBREW_GOLD)
-#undef d3snd_QueueSound
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef d2_CreateActionPopupSlot
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_GameTime
-#endif
 
 #endif
 #if defined(REBREW_GOLD)

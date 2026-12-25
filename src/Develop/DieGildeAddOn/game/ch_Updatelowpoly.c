@@ -193,9 +193,6 @@ void d3_SetNodePosition(char*, int*);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
 /* clang-format on */
-#ifdef REBREW_GOLD
-void d3_UpdateObjectLighting(char*);
-#endif
 /* clang-format off */
 #include "ch_motion.h"
 

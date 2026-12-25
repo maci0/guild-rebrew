@@ -880,9 +880,6 @@ void d3_ReadBinPointBufferHeader(void* stream, D3_BIN_POINT_BUF* r)
 #endif
 
 #if defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
-#define m_alloc ((void* (*)(int, char*) ) m_alloc)
-#endif
 /* ADDRESS: GOLD 0x0044f680 */
 /* ADDRESS: GOLDDE 0x0044f6b0 */
 void d3_AllocBgiPolyBuffer(void* stream, char* object)
@@ -897,16 +894,11 @@ void d3_AllocBgiPolyBuffer(void* stream, char* object)
 		*(void**) (object + 0x20) = m_alloc(0xe0000, "d3_io_b:BGIPolyBuffer");
 	}
 }
-#if !defined(REBREW_GOLD)
-#undef m_alloc
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
 #if !defined(REBREW_GOLD)
 #define m_alloc ((void* (*)(int, char*) ) m_alloc)
-#endif
 /* ADDRESS: GOLDTL 0x0044dfb0 */
 /* ADDRESS: GOLDDETL 0x00443cc0 */
 void d3_AllocBgiPolyBuffer(void* a, char* s)
@@ -921,9 +913,7 @@ void d3_AllocBgiPolyBuffer(void* a, char* s)
 		*(void**) (s + 0x20) = m_alloc(0xe0000, "d3_io_b:BGIPolyBuffer");
 	}
 }
-#if !defined(REBREW_GOLD)
 #undef m_alloc
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x00443d10 */

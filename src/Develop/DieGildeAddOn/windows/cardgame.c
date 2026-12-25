@@ -836,9 +836,7 @@ void d2_LayoutCardGameRow(int row, int count, int* list)
 #endif
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
-#endif
 /* ADDRESS: GOLD 0x005db260 */
 /* ADDRESS: GOLDDE 0x005db110 */
 void d2_ShowPokerHandsDialog(void)
@@ -987,16 +985,11 @@ void d2_ShowPokerHandsDialog(void)
 	} while (main_RunFrameLoop((void*) d2_ShowPokerHandsDialog, 0x777c7));
 	d2_DestroyForm(window_id);
 }
-#if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
-#endif
 /* ADDRESS: GOLDTL 0x005e7e30 */
 /* ADDRESS: GOLDDETL 0x005c90e0 */
 void d2_ShowPokerHandsDialog(void)
@@ -1146,8 +1139,5 @@ void d2_ShowPokerHandsDialog(void)
 	} while (main_RunFrameLoop((void*) d2_ShowPokerHandsDialog, 0x777c7));
 	d2_DestroyForm(dialog_id);
 }
-#if defined(REBREW_GOLD)
-#undef d2_ShowTxt
-#endif
 
 #endif

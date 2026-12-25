@@ -1087,12 +1087,6 @@ MODEL_SCENE_OBJ* d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, float* posit
 #endif
 
 #if defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
-#define d3_LoadTextureSurface ((void (*)(Tex*)) d3_LoadTextureSurface)
-#endif
-#if !defined(REBREW_GOLD)
-#define d3_ReleaseTexture ((void (*)(Tex*)) d3_ReleaseTexture)
-#endif
 /* ADDRESS: GOLD 0x00446f30 */
 /* ADDRESS: GOLDDE 0x00446f30 */
 char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char refresh)
@@ -1168,22 +1162,12 @@ char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char 
 	}
 	return ok;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_ReleaseTexture
-#endif
-#if !defined(REBREW_GOLD)
-#undef d3_LoadTextureSurface
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
 #if !defined(REBREW_GOLD)
 #define d3_LoadTextureSurface ((void (*)(Tex*)) d3_LoadTextureSurface)
-#endif
-#if !defined(REBREW_GOLD)
 #define d3_ReleaseTexture ((void (*)(Tex*)) d3_ReleaseTexture)
-#endif
 /* ADDRESS: GOLDTL 0x00442a30 */
 /* ADDRESS: GOLDDETL 0x0043ae80 */
 char SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
@@ -1237,12 +1221,8 @@ char SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
 	}
 	return ok;
 }
-#if !defined(REBREW_GOLD)
 #undef d3_ReleaseTexture
-#endif
-#if !defined(REBREW_GOLD)
 #undef d3_LoadTextureSurface
-#endif
 
 #endif
 #if defined(REBREW_GOLD)
@@ -1731,9 +1711,6 @@ char d3_InitSceneLevel(Level_d3_InitSceneLevel* lv)
 #endif
 
 #if defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
-#define d3_TextureBank (*(char**) &d3_TextureBank)
-#endif
 /* ADDRESS: GOLD 0x00447860 */
 /* ADDRESS: GOLDDE 0x00447860 */
 void d3_PrecacheAllSceneTextures(char buildFloor)
@@ -1755,16 +1732,11 @@ void d3_PrecacheAllSceneTextures(char buildFloor)
 	obj = d3d_Device;
 	((method_t) (*(void**) (*(char**) obj + 0x28)))(obj);
 }
-#if !defined(REBREW_GOLD)
-#undef d3_TextureBank
-#endif
 
 #endif
 
-#if !defined(REBREW_GOLD)
 #if !defined(REBREW_GOLD)
 #define d3_TextureBank (*(char**) &d3_TextureBank)
-#endif
 /* ADDRESS: GOLDDETL 0x0043b680 */
 void d3_PrecacheAllSceneTextures(int flag)
 {
@@ -1775,9 +1747,7 @@ void d3_PrecacheAllSceneTextures(int flag)
 	}
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x40, d3_PrecacheObjectTextures);
 }
-#if !defined(REBREW_GOLD)
 #undef d3_TextureBank
-#endif
 
 #endif
 /* Inferred name, source home and context/texture access views. */
@@ -2238,9 +2208,6 @@ char d3_DisposeSceneContext(int idx)
 #define d3_VisitSceneObjects(s, o, mask, fn, ctx)                                                                      \
 	d3_VisitSceneObjects((char*) (s), (char*) (o), (mask), (char (*)(char*, void*))(fn), (ctx))
 #endif
-#if !defined(REBREW_GOLD)
-#define d3_VisitSceneObjects ((void (*)(D3_SCENE_CTX*, D3_SCENE_OBJ*, int, void*, void*)) d3_VisitSceneObjects)
-#endif
 /* ADDRESS: GOLD 0x00447f70 */
 /* ADDRESS: GOLDDE 0x00447f70 */
 unsigned char d3_RefreshObjectEffects(int obj, int* pair)
@@ -2260,12 +2227,7 @@ unsigned char d3_RefreshObjectEffects(int obj, int* pair)
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLD)
 #undef d3_VisitSceneObjects
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_VisitSceneObjects
-#endif
 
 #endif
 

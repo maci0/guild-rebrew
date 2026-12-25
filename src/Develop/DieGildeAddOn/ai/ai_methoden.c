@@ -3691,18 +3691,8 @@ int cm_RunApsSparen(void)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_ResolveEntityById ((void (*)(char**, int, int, int)) gm_ResolveEntityById)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_RandomMod ((int (*)(unsigned short)) gm_RandomMod)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_ResolveEntityById ((void (*)(char**, int, int, int)) gm_ResolveEntityById)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_RandomMod ((int (*)(unsigned short)) gm_RandomMod)
-#endif
 /* ADDRESS: GOLD 0x0049a380 */
 /* ADDRESS: GOLDDE 0x0049a390 */
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, void* target, void* destination)
@@ -3786,34 +3776,14 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, void* target
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
 #undef gm_RandomMod
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_ResolveEntityById
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_RandomMod
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_ResolveEntityById
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define gm_ResolveEntityById ((void (*)(char**, int, int, int)) gm_ResolveEntityById)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_RandomMod ((int (*)(unsigned short)) gm_RandomMod)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_ResolveEntityById ((void (*)(char**, int, int, int)) gm_ResolveEntityById)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_RandomMod ((int (*)(unsigned short)) gm_RandomMod)
-#endif
 /* ADDRESS: GOLDTL 0x00499dc0 */
 /* ADDRESS: GOLDDETL 0x00488800 */
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2)
@@ -3895,18 +3865,8 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, P
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
 #undef gm_RandomMod
-#endif
-#if !defined(REBREW_GOLD)
 #undef gm_ResolveEntityById
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_RandomMod
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_ResolveEntityById
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x0049a5a0 */

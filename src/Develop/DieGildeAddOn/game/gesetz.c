@@ -1779,21 +1779,9 @@ int CountMatchingStraftatEntries(int entity_id, int player_slot)
 }
 
 #if defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
-#endif
-#if defined(REBREW_GOLD)
 #define cm_CrimeRecords (*(unsigned char (*)[1]) cm_CrimeRecords)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((unsigned char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
 /* ADDRESS: GOLD 0x004f41b0 */
 /* ADDRESS: GOLDDE 0x004f41b0 */
 unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int* out_count)
@@ -1890,40 +1878,15 @@ unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if !defined(REBREW_GOLD)
-#undef cm_CrimeEvidenceLinks
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
 #undef cm_CrimeRecords
-#endif
-#if defined(REBREW_GOLD)
 #undef cm_CrimeEvidenceLinks
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
 #define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
-#endif
-#if defined(REBREW_GOLD)
-#define cm_CrimeRecords (*(unsigned char (*)[1]) cm_CrimeRecords)
-#endif
-#if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
-#if !defined(REBREW_GOLD)
-#define cm_CrimeEvidenceLinks (*(Pair_99f800(*)[0x800]) cm_CrimeEvidenceLinks)
-#endif
-#if !defined(REBREW_GOLD)
-#define gm_LookupEntityRecordById ((unsigned char* (*)(int) ) gm_LookupEntityRecordById)
-#endif
 /* ADDRESS: GOLDTL 0x004f65a0 */
 /* ADDRESS: GOLDDETL 0x004e2380 */
 void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1, int cap, int* out, int* out_count)
@@ -2019,21 +1982,8 @@ void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT_gm_FindMostWantedCrimeTarget* a1,
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
 #undef gm_LookupEntityRecordById
-#endif
-#if !defined(REBREW_GOLD)
 #undef cm_CrimeEvidenceLinks
-#endif
-#if defined(REBREW_GOLD)
-#undef gm_LookupEntityRecordById
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_CrimeRecords
-#endif
-#if defined(REBREW_GOLD)
-#undef cm_CrimeEvidenceLinks
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x004f4350 */
