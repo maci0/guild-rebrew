@@ -742,7 +742,6 @@ char* sb_GetLastBank(void)
 }
 
 #if defined(REBREW_GOLD)
-/* DATA TODO: 0x633190 (sample mem limit), 0x633194 (MemUsed), 0x1460920 (log buffer) */
 /* ADDRESS: GOLD 0x00426660 */
 /* ADDRESS: GOLDDE 0x00426660 */
 int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)

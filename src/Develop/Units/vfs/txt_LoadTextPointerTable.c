@@ -24,8 +24,7 @@ typedef struct TEXT_BANK_ENTRY {
 } TEXT_BANK_ENTRY;
 
 /* Gold txt_loadTextFile (GOLDTL 0x42d880): loads one text table set into the
- * next free 0x74-byte name slot at 0x1431fc0. The VFS root 0x6333fc and the
- * highest id (txt_EntryCount, 0x6333b8) has no Gold data row yet (DATA TODO). */
+ * next free 0x74-byte name slot at 0x1431fc0. */
 /* ADDRESS: GOLD 0x0042e530 */
 /* ADDRESS: GOLDDE 0x0042e530 */
 unsigned int txt_LoadTextPointerTable(char* name)

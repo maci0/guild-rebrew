@@ -6391,31 +6391,11 @@ ret0_5988b0:
 #if defined(REBREW_GOLD)
 #define D2_CTL_V1E0(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_1d0)
 #endif
-#if defined(REBREW_GOLDDETL)
-#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
-#endif
-#if defined(REBREW_GOLDDETL)
-#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
-#endif
 #if !defined(REBREW_GOLD)
+#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
+#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
+#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
 #define D2_CTL_V03C(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_03c)))
 #endif
 #if !defined(REBREW_GOLD)
