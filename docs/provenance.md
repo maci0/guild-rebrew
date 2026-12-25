@@ -42743,3 +42743,4 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
   - 34 rows (33 GOLD, 1 GOLDTL) lose `source = "naked"`. The flag came from generated assembly that C replaced in November and December. None of the 32 GOLD files has a naked body; `d3_SetIdentityMatrix4x4` keeps its documented inline fill, like its German twin.
   - Verification: `rebrew status` counts 0 unattributed bytes in the three clients.
 - 2026-12-25. Type `entity_defect_word` rebound for the clients. Decision owner: user (lint without warnings). Reason: `spiel.c` gained an address line. Evidence: the definition's text, sizes and offsets are unchanged and compiler-checked.
+- 2026-12-25. Status graphs refreshed by the pre-push hook after the code accounting of three clients. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
