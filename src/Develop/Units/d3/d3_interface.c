@@ -60,7 +60,7 @@ void d3_DestroyFloor(char*);
 void d3_FreeSkyDome(char*);
 void d3_InflateObject(char*);
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
-void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test);
+void d3d_SetBlendAndAlphaState(unsigned char blend, unsigned char additive, unsigned char test);
 void d3_InitializeSceneLevel(char*);
 void* d3sm_CreateMap(int, int, int);
 #define SCENE_FOG_COLOR g_6334a0
@@ -788,8 +788,7 @@ char d3_DrawRotatedTextureQuad(
 		);
 	}
 
-	((void (*)(unsigned char, unsigned char, unsigned char))
-		 d3d_SetBlendAndAlphaState)(texture->alpha < 0xff, texture->color_flags & 1, (texture->color_flags >> 1) & 1);
+	d3d_SetBlendAndAlphaState(texture->alpha < 0xff, texture->color_flags & 1, (texture->color_flags >> 1) & 1);
 
 	width *= 0.5f;
 	height *= 0.5f;
