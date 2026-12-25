@@ -1815,12 +1815,12 @@ int msx_CountActiveWaveDrivers(void)
 	return n;
 }
 
-#if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
+int __stdcall AIL_get_timer_highest_delay(void);
+#endif
 /* ADDRESS: GOLDTL 0x0042b2e0 */
 /* ADDRESS: GOLDDETL 0x00425690 */
 void msx_GetTimerHighestDelay(void)
 {
 	AIL_get_timer_highest_delay();
 }
-
-#endif

@@ -40,12 +40,7 @@ Chan_14cc460 msx_NullTrack;
 CRITICAL_SECTION msx_CritSec;
 
 void msx_CloseAllStreams(void);
-#if defined(REBREW_GOLD)
-int __stdcall AIL_get_timer_highest_delay(void);
-#define msx_GetTimerHighestDelay AIL_get_timer_highest_delay
-#else
 int msx_GetTimerHighestDelay(void);
-#endif
 
 /* ADDRESS: GOLD 0x00423770 */
 /* ADDRESS: GOLDTL 0x0041fa10 */

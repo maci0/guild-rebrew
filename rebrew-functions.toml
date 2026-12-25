@@ -52079,13 +52079,14 @@ updated_by = "test"
 ["GOLD.0x00432190"]
 size = 836
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:25+00:00"
-file = "src/Develop/Units/d3/d3_EvaluateAnimationPosition.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:32:49+00:00"
+file = "src/Develop/Units/d3/d3_core.c"
 name = "d3_EvaluateAnimationPosition"
 symbol = "_d3_EvaluateAnimationPosition"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EvaluateAnimationPosition.c"
 
 ["GOLD.0x00432190".verification]
 source_hash = "a85127ebc6e33d913c4342d9c1de8da953fc0ddc0f7c4148cf6e360b9698b65e"
@@ -392612,13 +392613,14 @@ updated_by = "test"
 ["GOLDDE.0x00432190"]
 size = 836
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_EvaluateAnimationPosition.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:32:49+00:00"
+file = "src/Develop/Units/d3/d3_core.c"
 name = "d3_EvaluateAnimationPosition"
 kind = "FUNCTION"
 symbol = "_d3_EvaluateAnimationPosition"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EvaluateAnimationPosition.c"
 
 ["GOLDDE.0x00432190".verification]
 source_hash = "a85127ebc6e33d913c4342d9c1de8da953fc0ddc0f7c4148cf6e360b9698b65e"
