@@ -331,6 +331,7 @@ float gm_CalcEntityHealthScore(unsigned short id)
 }
 #endif
 
+#if defined(REBREW_SERVER)
 int sim_IsUnrelated(unsigned char* entity)
 {
 	int id;
@@ -369,6 +370,7 @@ int sim_IsUnrelated(unsigned char* entity)
 	}
 	return 1;
 }
+#endif
 
 /* Searches for matching parent entities by type and creates
  * family tree linkages. Used in citizen creation to find
@@ -575,6 +577,7 @@ done2:
 #endif
 
 /* Client-only: whether an entity is younger than its adult age (discarded). */
+#if defined(REBREW_SERVER)
 int sim_IsUnderage(int slot)
 {
 	unsigned int i;
@@ -582,6 +585,7 @@ int sim_IsUnderage(int slot)
 	i = (unsigned int) slot & 0xffff;
 	return *(unsigned short*) (g_slot_table + 0xa + i * 0x21c) < *(float*) (g_slot_table + 0x20 + i * 0x21c);
 }
+#endif
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x004fd7e0 */
@@ -861,6 +865,7 @@ unsigned short* sim_StartEntityQueryByType(unsigned char* entity)
 /* Client-only: the entity's service building, else the next market, mill or
  * tavern after the last one handed out (cursor kept at TL 0x773d64, the last
  * dword of the server's unnamed 0x10035410 block).  Discarded. */
+#if defined(REBREW_SERVER)
 char* sim_NextServiceBuilding(char* entity, int* id, int* sub)
 {
 	extern char g_gap_10035410[28];
@@ -891,6 +896,7 @@ char* sim_NextServiceBuilding(char* entity, int* id, int* sub)
 	} while (--attempts_remaining != 0);
 	return 0;
 }
+#endif
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x00500480 */

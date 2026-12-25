@@ -2060,6 +2060,7 @@ int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
  * addressing expression itself is not the lever: twelve spellings of the
  * store address (subscript, pointer walk, split index, addend order,
  * hoisted base) all emit identical bytes. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f660 */
 int gv_SpawnEntities(void* entity, int count)
 {
@@ -2106,6 +2107,7 @@ int gv_SpawnEntities(void* entity, int count)
 	}
 	return spawned;
 }
+#endif
 
 /* Allocates a graveyard field slot: verifies the field type, allocates
  * the slot plus its worker table and slot-entry table, initializes the
@@ -2859,6 +2861,7 @@ void d3sm_Destroy(int* slot)
 }
 
 #endif
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000fda0 */
 int AssignProductionSlot(void* req)
 {
@@ -2991,6 +2994,7 @@ int gv_HireProductionWorker(void* req)
 	}
 	return 0;
 }
+#endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #undef g_entity_slot_table
 #endif

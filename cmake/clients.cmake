@@ -121,7 +121,6 @@ if(REBREW_BUILD_GOLD)
     --first-va trees.c=0x00465df0
     --first-va unzip.c=0x00467830
     --first-va zutil.c=0x00468760
-    --first-va d2_RunSpionageDialog.c=0x005b3c20
     --first-va useobject.c=0x005cf970)
 
   if(GOLD_SOURCES)
@@ -167,8 +166,7 @@ if(REBREW_BUILD_GOLDTL)
     --first-va trees.c=0x00462a00
     --first-va uncompr.c=0x00464500
     --first-va unzip.c=0x004645a0
-    --first-va zutil.c=0x004657f0
-    --first-va d2_RunSpionageDialog.c=0x005bf580)
+    --first-va zutil.c=0x004657f0)
 
   if(GOLDTL_SOURCES)
     rebrew_add_client(europa1400gold_tl Europa1400Gold_TL GOLDTL_SOURCES)
@@ -201,8 +199,7 @@ if(REBREW_BUILD_GOLDDETL)
     --first-va infutil.c=0x004569a0
     --first-va trees.c=0x00456ae0
     --first-va unzip.c=0x00458520
-    --first-va zutil.c=0x00459450
-    --first-va d2_RunSpionageDialog.c=0x005a19c0)
+    --first-va zutil.c=0x00459450)
   rebrew_add_client(gildegold_tl GildeGold_TL GOLDDETL_SOURCES)
   rebrew_client_libraries(gildegold_tl LIBRARIES ${GOLDDETL_EXTERNAL_LIBS})
   target_link_options(gildegold_tl PRIVATE "/OPT:REF")
@@ -227,7 +224,6 @@ if(REBREW_BUILD_GOLDDE)
     --first-va trees.c=0x00465e00
     --first-va unzip.c=0x00467840
     --first-va zutil.c=0x00468770
-    --first-va d2_RunSpionageDialog.c=0x005b3ad0
     --first-va useobject.c=0x005cf820)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
   target_link_libraries(gildegold PRIVATE ${GOLDDE_EXTERNAL_LIBS} DXGUID.lib)

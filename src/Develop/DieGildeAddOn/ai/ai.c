@@ -250,19 +250,6 @@ int ahm_CountActiveSlots(char* entity);
 unsigned short* gm_QueryEntities(int, int, ...);
 void init_SpawnBuildingCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(unsigned short*);
-int ahm_CountUnusedAvatars(void);
-unsigned char* ahm_FindAvatar(int key);
-int ahm_fio_SaveAvatars(void* file);
-int ahm_fio_LoadAvatars(void* file);
-float ahm_CalcTraitBonus(int level, int percent, int count);
-void ahm_CalcTraitLimits(int level, int* out);
-int ahm_CanAffordUpgrade(char* entity, int level, int percent, int count, int* need_rank, int* need_money);
-void ahm_GetLabUpgrades(char* lab, int* furnace, int* tools);
-void ahm_GetLabRisk(char* lab, float* explode, float* fail);
-float ahm_GetLabYieldFactor(char* lab);
-int ahm_CountBusyWorkers(char* building);
-int ahm_PickBestWorker(char* workers, int n);
-int ahm_CompareBestWorkers(char* a, int na, char* b, int nb);
 
 #if !defined(REBREW_SERVER)
 float ai_DifficultyFactor = 1.0f;

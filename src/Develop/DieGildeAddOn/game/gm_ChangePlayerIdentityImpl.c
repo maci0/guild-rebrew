@@ -54,6 +54,7 @@ void gm_AddObjekt(int, int, int);
 void gm_KillSpieler(int, int);
 void amt_ClearEntityOffices(char*);
 
+#if defined(REBREW_SERVER)
 int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 {
 	int counter;
@@ -191,3 +192,4 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 
 	return chain;
 }
+#endif

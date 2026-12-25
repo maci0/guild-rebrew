@@ -40,72 +40,7 @@ void cm_SendLogAction(char*);
 void cm_SendTraceEnd(char*);
 void cm_SendCopyEntityData(void*);
 
-/* Stands above d2_RunSpionageDialog because MSVC 6 allocates its registers as native does only when it has seen that
- * the button ids do not escape here. Native has this function far away (GOLDTL 0x00533a60 against 0x005bf580), so the
- * shared file is not evidence of an original one. */
-/* ADDRESS: GOLDTL 0x00533a60 */
-/* ADDRESS: GOLDDETL 0x0051c350 */
-/* ADDRESS: GOLDDE 0x0052e350 */
-void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
-{
-#ifdef REBREW_GOLD
-	GuiWin* winp;
-#else
-	D2_WIN* winp;
-#endif
-	va_list ap;
-	char buf[32][64];
-	char* src;
-	int maxw;
-	int i;
-	int w;
-	int step;
-	int start;
-
-#ifdef REBREW_GOLD
-	winp = &((GuiWin*) d2_Windows)[windowId];
-#else
-	winp = &((D2_WIN*) d2_Windows)[windowId];
-#endif
-	maxw = 0;
-	va_start(ap, labelCount);
-	for (i = 0; i < labelCount; i++) {
-		src = va_arg(ap, char*);
-		strcpy(buf[i], src);
-#ifdef REBREW_GOLD
-		w = d2_MeasureTextWidth(src, winp->font) + 0x20;
-#else
-		w = d2_MeasureTextWidth(src, ((D2_WIN_VIEW_TL*) winp)->default_font_id) + 0x20;
-#endif
-		if (w > maxw) {
-			maxw = w;
-		}
-	}
-	va_end(ap);
-	start = winp->width / (labelCount + 1);
-	if (maxw > start) {
-		step = maxw + 8;
-		if (step * labelCount > winp->width) {
-			start = (step * labelCount - winp->width) / 2 + step / 2;
-		}
-		else {
-			start = (winp->width - step * labelCount) / 2 + step / 2;
-		}
-	}
-	else {
-		step = start;
-	}
-	for (i = 0; i < labelCount; i++) {
-		w = d2_AddWindowTextButton(start + step * i - maxw / 2, y, 0xbf, (int) buf[i], windowId);
-		outIds[i] = w;
-#ifdef REBREW_GOLD
-		d2_Controls[w].font = 0x53;
-#else
-		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[w].font)) = 0x53;
-#endif
-		d2_SetElementWidth(w, maxw);
-	}
-}
+void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...);
 
 /* ADDRESS: GOLDTL 0x005bf580 */
 /* ADDRESS: GOLD 0x005b3c20 */
@@ -115,10 +50,10 @@ int d2_RunSpionageDialog(char* rec)
 {
 	char* p;
 	HE_ACTION_RECORD* q;
-	char* h;
+	int ret;
 	int tries;
 	int sel[2];
-	int ret;
+	char* h;
 	int row;
 	unsigned char pkt[0xf8];
 	char buf[0x400];

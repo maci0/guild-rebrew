@@ -77,6 +77,7 @@ extern int gm_AddObjekt(int parent_entity_id, int object_type, int amount);
 extern unsigned char gm_ActiveTownIndex;
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
 
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x100122e0 */
 /* ADDRESS: SERVERDE 0x10011020 */
 void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* entity)
@@ -139,6 +140,7 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 	gm_RandomMod(2);
 	*(char*) ((char*) entity + 2) = 3;
 }
+#endif
 
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -3394,6 +3396,7 @@ int ahm_AllocAhmInfo(void* stream, int slot);
  *   Under `/O2 /Gd /Ow` the 0x4b-0x4d arm emits `add esp,8` before `mov [ebx],eax` (the stores stop
  *   aliasing), 5 bytes. */
 
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x100128f0 */
 /* ADDRESS: SERVERDE 0x10011620 */
 unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
@@ -3649,6 +3652,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 
 	return 1;
 }
+#endif
 
 #include "../../Units/Error/error.h"
 #include "../../Units/m_alloc/m_alloc.h"

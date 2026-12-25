@@ -4535,6 +4535,7 @@ void gm_InitBuildingStartingGoods(BUILDING_RECORD* e)
 }
 #endif /* !REBREW_SERVER */
 
+#if defined(REBREW_SERVER)
 /* Sets a building entity's default initial worker capacity, production slots, and storage based on building type. */
 
 void gm_AllocBuildingDefaults(unsigned char* building)
@@ -4578,6 +4579,7 @@ void gm_AllocBuildingDefaults(unsigned char* building)
 		default_ids = default_ids + 0x15;
 	} while ((int) default_ids < (int) ((char*) gm_DefaultBuildingItems + 0x30a));
 }
+#endif
 
 /* Sets worker limits for a building based on its type and
  * upgrade level. Reads from the building type table. */
@@ -6754,6 +6756,7 @@ void gm_CleanupPlayerActions(unsigned short* e)
 
 /* Clears a specific entity reference field, removing the link from an entity. */
 
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10016670 */
 void gm_RemoveEntityLink(int entity)
 {
@@ -6775,6 +6778,7 @@ void gm_InitEntityIfValid(short* entity)
 		amt_ClearEntityOffices((char*) entity);
 	}
 }
+#endif
 
 /* 0x1001a299 */
 #if defined(REBREW_SERVER)
@@ -12098,6 +12102,7 @@ int gm_SumQueryEntryValues(int list, unsigned char town)
 
 /* Client-only store and manufacturer queries (discarded). */
 
+#if defined(REBREW_SERVER)
 int gm_SumStoreCount(int store)
 {
 	void* entry;
@@ -12113,6 +12118,7 @@ int gm_SumStoreCount(int store)
 	}
 	return total;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 float gm_GetManufacturerRating(int item)

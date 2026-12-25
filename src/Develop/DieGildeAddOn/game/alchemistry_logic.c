@@ -1842,6 +1842,7 @@ int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 }
 
 #endif
+#if defined(REBREW_SERVER)
 /* cm_ExSimSpecialAction calls the next three.  Its client copy is unused, so the
  * client links drop them; the clients run the three bodies above. */
 /* Searches for a value and sets it in the target. Used for
@@ -1942,6 +1943,7 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 	}
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Keep diagnostic line values fixed when formatting this reconstruction. */
@@ -2138,6 +2140,7 @@ int ahm_AllocAhmInfo(void* stream, int arg2)
 	return 1;
 }
 
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000b8c0 */
 char* ahm_InitRandomEntity(void)
 {
@@ -2170,7 +2173,9 @@ found:
 	*(unsigned char*) ((unsigned int) ahm_AvatarTable + AVATAR_BASE + 0xf2 + off) = 1;
 	return (char*) ((unsigned int) ahm_AvatarTable + AVATAR_BASE + off);
 }
+#endif
 
+#if defined(REBREW_SERVER)
 /* Each avatar has 14 scaled attributes at 12-byte intervals. */
 /* Client-only avatar-table helpers (discarded; see above).  The 32 0xf4-byte
  * avatar records (FourCC key, name, state at +0xf2) start four bytes into
@@ -2565,3 +2570,4 @@ int ahm_CompareBestWorkers(char* a, int na, char* b, int nb)
 	}
 	return (sum_b >= sum_a) - 1;
 }
+#endif

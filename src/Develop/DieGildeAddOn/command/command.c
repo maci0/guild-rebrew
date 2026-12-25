@@ -715,6 +715,7 @@ int cm_ExChangeFloat();
 int cm_ExCopyEntityData();
 int cm_ExSetHE();
 int cm_ChainNoop();
+int cm_ExNoop();
 int cm_ExSysMessage();
 int cm_ExRemoveSpieler(char*, char*);
 int cm_ExAddStraftat();
@@ -3054,116 +3055,116 @@ dispatch_fn cm_CommandChainHandlerTable[106] = {
 
 #if !defined(REBREW_SERVER)
 dispatch_fn cm_CommandChainHandlerTable[106] = {
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ChkMoveCredits,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ChkClientSellObjekt,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ValidateAttributeDelta,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ChkChangeBits,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ChkSetGebBesitzer,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
 #if defined(REBREW_GOLD)
 	(dispatch_fn) cm_ChkOfficeCandidateGold,
 #else
 	(dispatch_fn) cm_ValidateOfficeCandidateCmd,
 #endif
 	(dispatch_fn) cm_ValidateGeneric,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ChkClientElectionOrTrade,
 	(dispatch_fn) cm_ChkJoinLeaveElection,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
 	(dispatch_fn) cm_ChkCutsceneReady,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
-	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
+	(dispatch_fn) cm_ExNoop,
 };
 int cm_PolledCommandCount = 0;
 unsigned int main_FrameCountdownTicks = 0;
@@ -12423,11 +12424,13 @@ int cm_ExPlayCharacterAnimation(void* s, char* out)
  * }
  */
 /* Chain handler: no-op stub that always returns 0. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000f3a0 */
 int cm_ChainNoop(void)
 {
 	return 0;
 }
+#endif
 
 #endif
 /* ADDRESS: GOLDTL 0x004cb650 */
@@ -15956,44 +15959,6 @@ int cm_ExAllocAlchemist(int cmd, char* result)
 
 #endif
 
-#if !defined(REBREW_SERVER)
-#if defined(REBREW_SERVERDE)
-#define nt_ClientSocket nt_Socket
-#endif
-/* Execution handler: allocates an alchemist entity via ahm_ExAllocAlchemist. */
-int cm_ExAllocAlchemist(int cmd, char* result)
-{
-	int id;
-
-	if (result != 0) {
-		result[0] = 2;
-		result[1] = 0;
-		*(int*) (result + 6) = 0;
-	}
-	if (nt_ClientSocket != -1) {
-		gm_NextEntityId = *(int*) (cmd + 0x14);
-	}
-	else {
-		*(int*) (cmd + 0x10) = rand();
-	}
-	srv_SeedRandom(*(int*) (cmd + 0x10));
-	id = ahm_ExAllocAlchemist((void*) (cmd + 0x10));
-	if (id == 0xffff) {
-		return -1;
-	}
-	if (result != 0) {
-		result[0] = 1;
-		result[1] = 1;
-		*(int*) (result + 6) = ((int) gm_EntitySlotTable) + id * 0x21c;
-	}
-	return 0;
-}
-#if defined(REBREW_SERVERDE)
-#undef nt_ClientSocket
-#endif
-
-#endif
-
 #if defined(REBREW_SERVER)
 /* returns 1 on slot found, 0 otherwise (alchemistry_logic2.c:81) */
 /* Execution handler: dispatches special simulation actions by a 4-byte action type code: alchemy
@@ -16010,62 +15975,6 @@ int cm_ExSimSpecialAction(int cmd, char* result)
 		return -1;
 	}
 	if (ahm_CheckFlag(record) == 0) {
-		return -2;
-	}
-	action_type = *(uint*) (cmd + 0x10);
-	src = (char*) (cmd + 0x10);
-	switch (action_type) {
-	case 0x61535263:
-		ahm_SearchAndSet(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
-		return 0;
-	case 0x61536d53:
-		ahm_ClampFloatValue(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
-		return 0;
-	case 0x46697245:
-		ahm_FireEntityAndCleanup(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
-		return 0;
-	case 0x61437353:
-		ahm_ApplyColorComponent(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
-		return 0;
-	case 0x61616452:
-		ahm_AllocateEntitySlot((int) src, *(int*) (*(int*) (record + 0x16c) + 0x65), *(int*) (record + 0x16c));
-		return 0;
-	case 0x61736452:
-		ahm_SlotClearMatch(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
-		return 0;
-	default:
-		return -3;
-	}
-}
-
-#endif
-
-#if !defined(REBREW_SERVER)
-/* returns 1 on slot found, 0 otherwise (alchemistry_logic2.c:81) */
-/* Execution handler: dispatches special simulation actions by a 4-byte action type code: alchemy
- * search (aSRc), alchemy clamp (aSmS), fire entity (FirE), and other alchemist-related operations. */
-int cm_ExSimSpecialAction(int cmd, char* result)
-{
-	char* record;
-	uint action_type;
-	char* src;
-	int flag_ok;
-
-#if defined(REBREW_SERVER)
-	(void) result;
-#else
-	if (result != 0) {
-		result[0] = 2;
-		result[1] = 0;
-		*(int*) (result + 6) = 0;
-	}
-#endif
-	record = (char*) gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
-	if (record == (char*) 0) {
-		return -1;
-	}
-	flag_ok = ahm_CheckFlag(record);
-	if (flag_ok == 0) {
 		return -2;
 	}
 	action_type = *(uint*) (cmd + 0x10);
