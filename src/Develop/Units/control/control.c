@@ -37,7 +37,6 @@
 #if defined(REBREW_GOLD)
 #define INPUT_STATE_C_ADDR ((int) &io_ActiveInputCursorX + 0x20)
 #define io_DirectInputInstance g_1467364
-#define g_6b7fb8 tb_TimerTicks
 #define g_14ce980 g_1467440
 #define g_14ce9c8 g_1467488
 #define g_14cf2fc g_1467dbc
@@ -219,7 +218,7 @@ extern int io_RightClickDownTick;
 extern int io_MiddleClickDownTick;
 
 #if !defined(REBREW_GOLD)
-extern int g_6b7fb8;
+extern volatile int tb_TimerTicks;
 #endif
 
 #if defined(REBREW_GOLD)
@@ -894,7 +893,7 @@ void io_UpdateMouseClickState(void)
 {
 	int t;
 
-	t = g_6b7fb8;
+	t = tb_TimerTicks;
 	if (io_InputSuspended != 0) {
 		return;
 	}

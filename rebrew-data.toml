@@ -173786,9 +173786,11 @@ updated_by = "data"
 updated_at = "2026-12-24T23:36:48+00:00"
 
 ["GOLDTL.0x006b7fb8"]
-name = "g_6b7fb8"
+name = "tb_TimerTicks"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:44:53+00:00"
 
 ["GOLDTL.0x006b805c"]
 name = "d3_FogColor"
@@ -185302,9 +185304,11 @@ type = "int *[16]"
 size = 64
 
 ["GOLDDETL.0x006612d8"]
-name = "g_6b7fb8"
+name = "tb_TimerTicks"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:44:56+00:00"
 
 ["GOLDDETL.0x006612e4"]
 name = "tb_TimerOneshot"

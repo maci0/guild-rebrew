@@ -52,13 +52,7 @@ volatile int tb_AnimationTicks = 0;
 #endif
 volatile int tb_HalfRateTicks = 0;
 
-#if defined(REBREW_GOLD)
 volatile int tb_TimerTicks = 0;
-#endif
-
-#if !defined(REBREW_GOLD)
-int g_6b7fb8 = 0;
-#endif
 volatile int tb_TimerInCallback = 0;
 volatile int tb_TimerPaused = 0;
 volatile int tb_TimerOneshot = 0;
