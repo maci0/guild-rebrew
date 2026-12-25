@@ -1746,7 +1746,7 @@ int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* 
 	}
 	selection_result = amt_SelectOfficeCandidates(actor, 2, selection.office_candidates);
 	if (selection_result == 0) {
-		if (((unsigned short (*)(unsigned short)) gm_RandomMod)(4) != 0) {
+		if (gm_RandomMod(4) != 0) {
 			return 0;
 		}
 		selection.privilege_request.type = 0x10;
@@ -1759,8 +1759,7 @@ int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* 
 		}
 	}
 	else {
-		office_type =
-			selection.office_candidates[((unsigned short (*)(unsigned short)) gm_RandomMod)(selection_result)].type;
+		office_type = selection.office_candidates[gm_RandomMod(selection_result)].type;
 		if (office_type != 0 && office_type <= 0x1b) {
 			out1->a = office_type;
 			out1->type = 10;

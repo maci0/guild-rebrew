@@ -834,7 +834,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 	char b;
 
 	pick = 0;
-	roll = ((unsigned short (*)(unsigned short)) gm_RandomMod)(3);
+	roll = gm_RandomMod(3);
 	if (actorEntity == 0 || sermonObj == 0) {
 		return 0;
 	}
@@ -861,7 +861,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		if (count == 0) {
 			return 0;
 		}
-		index = ((unsigned short (*)(unsigned short)) gm_RandomMod)(count);
+		index = gm_RandomMod(count);
 		left = count;
 		do {
 			r = *(int*) (slots + index * 24 + 4);
@@ -869,7 +869,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 				pick = gm_LookupEntityRecordById(r);
 				if (pick != 0) {
 					f = gm_CalcEntityFavor(*(unsigned short*) actorEntity, ((ENTITY_SLOT*) pick)->entity_index.u16, 1);
-					r = ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x1e);
+					r = gm_RandomMod(0x1e);
 					if ((float) r + 40.0f > f) {
 						break;
 					}
@@ -890,7 +890,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 				1,
 				&code,
 				0.0f,
-				(float) ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x1e) + 40.0f,
+				(float) gm_RandomMod(0x1e) + 40.0f,
 				(unsigned short*) &pos
 			) == 0) {
 			goto other;
@@ -902,9 +902,9 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		cm_BeginPacketFieldDelta(sermonObj, ((OBJECT_INSTANCE*) sermonObj)->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x1e, pick + 4);
 		cm_AppendPacketFieldDelta(1, 1, 0x22, &b);
-		b = ((unsigned short (*)(unsigned short)) gm_RandomMod)(8);
+		b = gm_RandomMod(8);
 		cm_AppendPacketFieldDelta(1, 1, 0x1c, &b);
-		b = ((unsigned short (*)(unsigned short)) gm_RandomMod)(8);
+		b = gm_RandomMod(8);
 		cm_AppendPacketFieldDelta(1, 1, 0x1d, &b);
 		cm_RequestChangeAttribute();
 		return 1;
@@ -1685,19 +1685,19 @@ int gm_ResolveDinnerParty(Party* p, int flag)
 	for (i = 0; i < p->count; i++) {
 		switch (p->members[i].value) {
 		case -2:
-			x = -0x10 - ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x10);
+			x = -0x10 - gm_RandomMod(0x10);
 			break;
 		case -1:
-			x = -8 - ((unsigned short (*)(unsigned short)) gm_RandomMod)(8);
+			x = -8 - gm_RandomMod(8);
 			break;
 		case 0:
-			x = ((unsigned short (*)(unsigned short)) gm_RandomMod)(8) + 8;
+			x = gm_RandomMod(8) + 8;
 			break;
 		case 1:
-			x = ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x10) + 0x10;
+			x = gm_RandomMod(0x10) + 0x10;
 			break;
 		case 2:
-			x = ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x10) + 0x18;
+			x = gm_RandomMod(0x10) + 0x18;
 			break;
 		}
 		if (flag) {
