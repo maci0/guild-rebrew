@@ -31,7 +31,7 @@ int gm_UpdateAllTitles();
 void gm_UpdateEconomyStats(void);
 int gm_GetDisasterState();
 void gm_InitDisasterState(int, int, int, float);
-int gm_UpdateDisasterState();
+void gm_UpdateDisasterState(void);
 int gm_UpdateBuildingSubsidies();
 int gm_AdvanceRoundCounters();
 int gm_PackGameTime();

@@ -3,15 +3,31 @@
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
 #if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/head_set.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/predigt_collection.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/tax_slots.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/rgb.h"
+#include "Develop/client_types.h"
 
 #include <io.h>
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #endif
 
@@ -188,7 +204,7 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);
 void d3_TransformPoint(int, int, float*);
 int gm_GetEntityRelation(int a, int i);
-int init_SpawnBuildingCharacter(int, int, int, int, int);
+char* init_SpawnBuildingCharacter(int, int, int, int, int);
 int d2_ReadBmp24Dimensions(const char* name);
 int d2_LoadBmp24Surface(char* path);
 int shp_CreateSpriteFromSurface(int originX, int originY, int width, int height, int surface, int mode, int alpha);
@@ -199,6 +215,3717 @@ void m_FreeTracked(void*);
 void d2_ReleaseSurface(int h);
 char* m_alloc(int size, char* tag);
 float gm_GetEntityAge(int);
+#endif
+
+#if !defined(REBREW_SERVER)
+
+#pragma pack(push, 2)
+typedef struct {
+	int a;
+	unsigned short b;
+	short b2;
+	int c;
+	short d;
+} Blob14;
+/* SIZE 0xe */
+#pragma pack(pop)
+
+extern Blob14 gm_LastCityPopTime;
+extern pos14_7f4c00 gm_GameTime;
+extern unsigned char gm_ActiveTownIndex;
+extern char gm_EntitySlotTable[];
+extern char d3_Universes[];
+
+void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
+int gm_AccumulateTyped2(void* o);
+float gm_RandomFloat01(void);
+void cm_BeginPacketFieldDelta(void* src, int id);
+int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, void* src);
+void cm_RequestChangeFloat(int entity_id, int offset, float delta);
+void cm_SendCopyEntityData(void* msg);
+int gm_GetBuildingTechEffect(int building, int kind, int flag);
+int io_FormatTextBuffer(char* buf, int id, ...);
+void he_PostEntityMessage(int slot, int entity, char* text, int flag, int size, int extra);
+void gm_ResolveHeadSetIcons(HEAD_SET* hs);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int* matchName);
+
+/* --- gm_PushCityHistorySample.c --- */
+typedef struct {
+	int a;
+	int b;
+	int missing_residence_rate;
+	int d;
+	int city_population;
+} CITY_HISTORY_SAMPLE;
+/* SIZE 0x14 */
+
+extern GRAPH_SAMPLE gm_CityHistorySamples[16];
+extern int g_99f5e4;
+extern int g_99f5e8;
+extern int g_99f604;
+/* ADDRESS: GOLD 0x4f88c0 */
+
+/* ADDRESS: GOLDDETL 0x004e6a90 */
+/* ADDRESS: GOLD 0x004f88c0 */
+/* ADDRESS: GOLDDE 0x004f88c0 */
+void gm_PushCityHistorySample(void)
+{
+	memmove(
+		((CITY_HISTORY_SAMPLE*) gm_CityHistorySamples),
+		((CITY_HISTORY_SAMPLE*) gm_CityHistorySamples) + 1,
+		15 * sizeof(CITY_HISTORY_SAMPLE)
+	);
+	((CITY_HISTORY_SAMPLE*) gm_CityHistorySamples)[15].a = g_99f5e4;
+	((CITY_HISTORY_SAMPLE*) gm_CityHistorySamples)[15].b = g_99f5e8;
+	((CITY_HISTORY_SAMPLE*) gm_CityHistorySamples)[15].missing_residence_rate = gm_MissingResidenceRate;
+	((CITY_HISTORY_SAMPLE*) gm_CityHistorySamples)[15].d = g_99f604;
+	((CITY_HISTORY_SAMPLE*) gm_CityHistorySamples)[15].city_population = gm_CityPopulation;
+}
+
+/* --- gm_RebuildCrimeGrid.c --- */
+int gm_GetLawEntry(int idx, void* dst);
+extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
+extern char cm_CrimeRecords[];
+#define CRIME_GRID_START ((int) gm_CrimeGrid + 0xc)
+#define CRIME_REC_END ((int) (cm_CrimeRecords + 512 * 0x2d))
+typedef struct {
+	float half;
+	float full;
+	int count;
+	char pad[0xc];
+} CrimeCell;
+extern CrimeCell g_0091ae6c[8][8];
+
+/* ADDRESS: GOLD 0x004f8920 */
+/* ADDRESS: GOLDTL 0x004fad10 */
+/* ADDRESS: GOLDDETL 0x004e6af0 */
+/* ADDRESS: GOLDDE 0x004f8920 */
+void gm_RebuildCrimeGrid(void)
+{
+	char* rec;
+	unsigned char record[0x2d];
+	GM_LAW_ENTRY stats;
+	BUILDING_RECORD* building;
+	CrimeCell* p;
+	BUILDING_PROTOTYPE* proto;
+	int x;
+	int y;
+	int xmax;
+	int ymax;
+	int i;
+	int j;
+	float full;
+
+	p = (CrimeCell*) CRIME_GRID_START;
+	do {
+		j = 8;
+		do {
+			*(int*) &p->full = 0;
+			*(int*) &p->half = 0;
+			p->count = 0;
+			p++;
+		} while (--j);
+	} while ((int) p < (int) (CRIME_GRID_START + 0x600));
+	rec = cm_CrimeRecords;
+	do {
+		if (*(int*) (rec + 0x25) != 0 && *(int*) rec != -1) {
+			memcpy(record, rec, 0x2d);
+			building = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (record + 0x21));
+			if (building != 0 && building->type.u8 != 0) {
+				proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building->type.u8];
+				if (building->scene_object.p != 0 && (proto->category < 0xb || proto->category > 0xd) &&
+					proto->category != 0x10 && gm_PosToStatsGrid(building->scene_object.p + 0x4c, &x, &y) != 0) {
+					gm_GetLawEntry(record[0x1c], &stats);
+					full = (float) *(short*) (record + 0x1a) / stats.initial_count * stats.severity;
+					g_0091ae6c[x][y].half += full * 0.5f;
+					if (x + 1 > 8) {
+						xmax = 8;
+					}
+					else {
+						xmax = x + 1;
+					}
+					ymax = y + 1;
+					if (ymax > 8) {
+						ymax = 8;
+					}
+					for (i = x - 1 < 0 ? 0 : x - 1; i <= xmax; i++) {
+						for (j = y - 1 < 0 ? 0 : y - 1; j <= ymax; j++) {
+							p = &g_0091ae6c[i][j];
+							p->full += full;
+							p->half += full * 0.5f;
+						}
+					}
+				}
+			}
+		}
+		rec += 0x2d;
+	} while ((int) rec < (int) CRIME_REC_END);
+}
+
+/* --- gm_CollectOccupancyStats.c --- */
+/* Aggregate the resident/visitor occupancy statistics into the caller's
+   result block.  Entity counts come from the record array at 0x7f4ca0, the
+   per-kind totals from the kind table at 0x696178, and the weight sums from
+   the cell table at 0x99ef90. */
+typedef struct StatsProto {
+	unsigned char kind;
+	char pad1[0x246];
+	unsigned char field247, field248;
+	char tail[4];
+} StatsProto;
+extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
+extern unsigned char* g_entity_ptr;
+/* plt_PairTable defined above as PLANT_PAIR plt_PairTable[0x58] */
+#if defined(REBREW_GOLD)
+#define g_7f4e0c ((int*) ((char*) gm_EntitySlotTable + 0x16c))
+#undef lpGebaeudeINST
+#define lpGebaeudeINST (*(char**) &g_entity_ptr)
+#define g_99ef90 ((float*) ((char*) gm_CrimeGrid + 0x10))
+#define g_99ef94 ((float*) ((char*) gm_CrimeGrid + 0x14))
+#else
+extern int g_7f4e0c[];   /* record array base + 0x16c, stride 0x21c */
+extern float g_99ef90[]; /* cell table, 6 floats per entry */
+extern float g_99ef94[];
+#endif
+#define ADDR_99F590 ((int) &gm_LastCityPopTime)
+
+int gm_PosToStatsGrid(char*, int*, int*);
+double gm_CalcLaw00And01Factor(int*);
+
+/* ADDRESS: GOLD 0x004f8ae0 */
+/* ADDRESS: GOLDTL 0x004faed0 */
+/* ADDRESS: GOLDDETL 0x004e6cb0 */
+/* ADDRESS: GOLDDE 0x004f8ae0 */
+void gm_CollectOccupancyStats(float* out)
+{
+	char* rec;
+	int slot;
+	char* ent;
+	char* pos;
+	unsigned char type;
+	BUILDING_PROTOTYPE* proto;
+	int total;
+	int slot0_count;
+	int slot1_count;
+	int sum_a;
+	int sum_b;
+	int sum_d;
+	int slot0_e;
+	int slot1_e;
+	int sum_c;
+	int n;
+	int idx;
+	int limit;
+	int* oi;
+	int weight_a;
+	float accum;
+	float scale;
+	float cell;
+	float lit;
+	int weight_b;
+	float f;
+	int buf_a[12];
+
+	oi = (int*) out;
+	total = 0;
+	slot1_count = 0;
+	slot0_count = 0;
+	weight_a = 0;
+	sum_c = 0;
+	weight_b = 0;
+	cell = 0.0f;
+	accum = 0.0f;
+	gm_RebuildCrimeGrid();
+	for (slot = (int) (gm_EntitySlotTable + 0x16c); slot < (int) (gm_EntitySlotTable + 0x16c + 0x65400);
+		 slot += 0x21c) {
+		if (*(unsigned short*) (slot - 0x16c) != 0xffff &&
+			((type = *(unsigned char*) (slot - 0x16a)) == 0 || type == 1)) {
+			total++;
+			if (*(char**) slot != 0) {
+				type = **(unsigned char**) slot;
+				proto = (BUILDING_PROTOTYPE*) lpGebaeudePROT;
+				proto += type;
+				pos = *(char**) (*(char**) slot + 0x61);
+				slot0_count++;
+				if (pos != 0) {
+					int x;
+					int y;
+					if ((proto->category < 0x0b || proto->category > 0x0d) && proto->category != 0x10) {
+						if (gm_PosToStatsGrid(pos + 0x4c, &x, &y) != 0) {
+							idx = y + x * 8;
+							lit = ((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6];
+							lit += 1.0f;
+							((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6] = lit;
+						}
+					}
+				}
+			}
+			ent = *(char**) (slot + 4);
+			if (ent != 0) {
+				type = *(unsigned char*) ent;
+				proto = (BUILDING_PROTOTYPE*) lpGebaeudePROT;
+				proto += type;
+				pos = *(char**) (ent + 0x61);
+				slot1_count++;
+				if (pos != 0) {
+					int x2;
+					int y2;
+					if ((proto->category < 0x0b || proto->category > 0x0d) && proto->category != 0x10) {
+						if (gm_PosToStatsGrid(pos + 0x4c, &x2, &y2) != 0) {
+							idx = y2 + x2 * 8;
+							lit = ((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6];
+							lit += 1.0f;
+							((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6] = lit;
+						}
+					}
+				}
+			}
+		}
+	}
+	sum_d = 0;
+	sum_a = 0;
+	slot0_e = 0;
+	sum_b = 0;
+	slot1_e = 0;
+	rec = (char*) lpGebaeudeINST;
+	for (n = 0x100; n != 0; n--) {
+		if (*(unsigned char*) rec != 0 && *(unsigned char*) rec < 0x44 && *(unsigned short*) (rec + 0x27) != 0xffff) {
+			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) rec];
+			weight_a = weight_a + ((unsigned short*) plt_PairTable)[*(unsigned char*) rec * 4];
+			weight_b = weight_b + *((unsigned short*) ((char*) plt_PairTable + 0x4) + *(unsigned char*) rec * 4);
+			sum_c = sum_c + *((unsigned short*) ((char*) plt_PairTable + 0x2) + *(unsigned char*) rec * 4);
+			if (*((unsigned short*) ((char*) plt_PairTable + 0x2) + *(unsigned char*) rec * 4) > 0) {
+				sum_a = sum_a + proto->level;
+				sum_b = sum_b + proto->level_limit;
+			}
+			if (*((unsigned short*) ((char*) plt_PairTable + 0x6) + *(unsigned char*) rec * 4) != 0) {
+				sum_d = sum_d + proto->level;
+				slot0_e = slot0_e + proto->level_limit;
+			}
+		}
+		rec += 0xa9;
+	}
+	limit = (*(int*) ((char*) plt_PairTable + 0x8) & 0xffff) * 2;
+	if (weight_a <= limit) {
+		weight_a = limit;
+	}
+	f = total;
+	out[5] =
+		((((double) sum_a / (double) sum_b) * ((double) sum_d / (double) slot0_e) + 0.5) * (f / weight_a) *
+		 (double) sum_c);
+	oi[7] = weight_b;
+	oi[4] = total;
+	oi[8] = weight_a;
+	out[0] = gm_GetJusticeRating();
+	{
+		float share1;
+		float share0;
+
+		share1 = (double) slot1_count / f;
+		out[3] = 1.0f - share1;
+		share0 = (double) slot0_count / f;
+		out[1] = 1.0f - share0;
+	}
+	scale = 1.0f / (f + f);
+	rec = (char*) ((char*) gm_CrimeGrid + 0x10);
+	do {
+		for (n = 8; n != 0; n--) {
+			if (!(*(float*) (rec - 4) < (double) cell)) {
+				cell = *(float*) (rec - 4);
+			}
+			f = *(float*) rec > 1.0f ? *(float*) rec : 1.0f;
+			*(float*) rec = f;
+			*(float*) (rec + 4) = scale * *(float*) (rec + 4);
+			accum = (*(float*) (rec - 4) / f) * *(float*) (rec + 4) + accum;
+			rec += 0x18;
+		}
+	} while ((int) rec < ADDR_99F590);
+	lit = gm_CalcWeightedLawFactor(buf_a);
+	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * 0.3 + lit * 0.7f)) * (double) accum);
+	{
+		float d = 1.0f - out[3];
+		float c = 1.0f - out[1];
+		float b = out[0];
+		float a = 1.0f - out[2];
+
+		out[9] = ((a + b + c + d) * 0.25f + a * b * c * d * 2.0f) * 0.33333334f;
+	}
+}
+
+#undef lpGebaeudeINST
+
+/* --- gm_UpdateCityStats.c --- */
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+extern float gm_PrevCityPopulation, gm_CityPopulationSlope;
+
+#pragma intrinsic(memcpy)
+
+float gm_GetCityStatsSummary(char* p);
+
+static const float flt_0_5 = 0.5f;
+
+/* ADDRESS: GOLDTL 0x004fb2c0 */
+int gm_UpdateCityStats(void)
+{
+	float city_stats[10];
+	float population_change_ratio;
+	double projected_population;
+
+	population_change_ratio = gm_GetCityStatsSummary((char*) city_stats);
+	if (gm_CityPopulation == 0.0f) {
+		memcpy(gm_CityStatsBuffer, city_stats, 40);
+		projected_population = ((double) population_change_ratio + 1.0) * gm_PrevCityPopulation;
+		gm_TargetCityPopulation = projected_population;
+		gm_CityPopulation = (projected_population * 0.75);
+	}
+	else {
+		memcpy(gm_CityStatsBuffer, city_stats, 40);
+		projected_population = ((double) population_change_ratio + 1.0) * gm_PrevCityPopulation;
+		gm_TargetCityPopulation =
+			((projected_population - gm_TargetCityPopulation) * flt_0_5 + gm_TargetCityPopulation);
+	}
+	gm_LastCityPopTime = *(Blob14*) &gm_GameTime;
+	gm_CityPopulationSlope = (gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322;
+	return gm_TargetCityPopulation;
+}
+#endif
+
+/* --- gm_UpdateEconomyStats.c --- */
+#if defined(REBREW_GOLD)
+/* clang-format off */
+typedef struct {
+    int   f0;
+    int   f1;
+    int   f2;
+    int   f3;
+    int   f4;
+    float f5;
+    float f6;
+    int   f7;
+    int   f8;
+    int   f9;
+} CityStats;
+
+typedef struct {
+    int   f0;
+    int   f1;
+    int   f2;
+    int   f3;
+    int   f4;
+    float target;
+    float population;
+    int   f7;
+    int   f8;
+    int   f9;
+    float rate;
+    int   year;
+    int   hour;
+    int   slice;
+    short tail;
+} CityUpdate;
+
+extern CityStats g_91b4c0;
+extern float g_6f1b9c;
+extern float g_6f1ba0;
+extern float g_91aaf4;
+extern int g_770ae0;
+extern int g_770ae4;
+extern int g_770ae8;
+extern short g_770aec;
+extern int g_91b470;
+extern int g_91b474;
+extern int g_91b478;
+extern short g_91b47c;
+
+
+
+/* ADDRESS: GOLD 0x004f8ed0 */
+/* ADDRESS: GOLDDE 0x004f8ed0 */
+void gm_UpdateEconomyStats(void)
+{
+    CityUpdate update;
+    CityStats occ;
+
+    gm_CollectOccupancyStats((float*) &occ);
+
+
+    if (g_6f1b9c == 0.0f) {
+        g_91b4c0 = occ;
+        g_6f1ba0 = occ.f5;
+        g_6f1b9c = occ.f5 * 0.95;
+    } else {
+        g_91b4c0 = occ;
+        g_6f1ba0 = (occ.f5 - g_6f1ba0) * 0.5f + g_6f1ba0;
+    }
+
+    g_91b4c0.f5 = g_6f1ba0;
+    g_91aaf4 = (g_6f1ba0 - g_6f1b9c) * 0.00073361823314063224;
+    g_91b4c0.f6 = g_6f1b9c;
+
+    g_91b470 = g_770ae0;
+    g_91b474 = g_770ae4;
+    g_91b478 = g_770ae8;
+    g_91b47c = g_770aec;
+
+    update.f0 = g_91b4c0.f0;
+    update.f1 = g_91b4c0.f1;
+    update.f2 = g_91b4c0.f2;
+    update.f3 = g_91b4c0.f3;
+    update.f4 = g_91b4c0.f4;
+    update.target = g_6f1ba0;
+    update.population = g_6f1b9c;
+    update.f7 = g_91b4c0.f7;
+    update.f8 = g_91b4c0.f8;
+    update.f9 = g_91b4c0.f9;
+    update.rate = g_91aaf4;
+    update.year = g_770ae0;
+    update.hour = g_770ae4;
+    update.slice = g_770ae8;
+    update.tail = g_770aec;
+
+    cm_RequestUpdateEconomyStats(&update);
+}
+/* clang-format on */
+#else
+/* clang-format off */
+/* clang-format on */
+extern float gm_CityPopulationSlope;
+
+void* memcpy(void* dst, const void* src, unsigned int n);
+
+typedef struct {
+	int f00;
+	int f04;
+	int f08;
+	int f0c;
+	int f10;
+	float f14;
+	float f18;
+	int f1c;
+	int f20;
+	int f24;
+} ECON_STATS;
+
+typedef struct {
+	ECON_STATS stats;
+	float slope;
+	pos14_7f4c00 time;
+} ECON_PACKET;
+
+/* ADDRESS: GOLDTL 0x004fb390 */
+/* ADDRESS: GOLDDETL 0x004e70a0 */
+void gm_UpdateEconomyStats(void)
+{
+	ECON_STATS buf;
+	ECON_PACKET pkt;
+
+	gm_CollectOccupancyStats((float*) &buf);
+	if (gm_CityPopulation == 0.0f) {
+		*(ECON_STATS*) gm_CityStatsBuffer = buf;
+		gm_TargetCityPopulation = buf.f14;
+		gm_CityPopulation = buf.f14 * 0.95;
+	}
+	else {
+		*(ECON_STATS*) gm_CityStatsBuffer = buf;
+		gm_TargetCityPopulation = (buf.f14 - gm_TargetCityPopulation) * 0.5f + gm_TargetCityPopulation;
+	}
+
+	((ECON_STATS*) gm_CityStatsBuffer)->f14 = gm_TargetCityPopulation;
+	gm_CityPopulationSlope = (gm_TargetCityPopulation - gm_CityPopulation) * 0.00073361823314063224;
+	((ECON_STATS*) gm_CityStatsBuffer)->f18 = gm_CityPopulation;
+
+	*(pos14_7f4c00*) &gm_LastCityPopTime = gm_GameTime;
+
+	pkt.stats.f00 = ((ECON_STATS*) gm_CityStatsBuffer)->f00;
+	pkt.stats.f04 = ((ECON_STATS*) gm_CityStatsBuffer)->f04;
+	pkt.stats.f08 = ((ECON_STATS*) gm_CityStatsBuffer)->f08;
+	pkt.stats.f0c = ((ECON_STATS*) gm_CityStatsBuffer)->f0c;
+	pkt.stats.f10 = ((ECON_STATS*) gm_CityStatsBuffer)->f10;
+	pkt.stats.f14 = gm_TargetCityPopulation;
+	pkt.stats.f18 = gm_CityPopulation;
+	pkt.stats.f1c = ((ECON_STATS*) gm_CityStatsBuffer)->f1c;
+	pkt.stats.f20 = ((ECON_STATS*) gm_CityStatsBuffer)->f20;
+	pkt.stats.f24 = ((ECON_STATS*) gm_CityStatsBuffer)->f24;
+	pkt.slope = gm_CityPopulationSlope;
+	pkt.time = gm_GameTime;
+
+	cm_RequestUpdateEconomyStats(&pkt);
+}
+#endif
+
+/* --- gm_UpdateCityEconomyStats.c --- */
+/* clang-format off */
+/* clang-format on */
+
+typedef struct {
+	unsigned short words[7];
+} CityTime14;
+
+/* ADDRESS: GOLDTL 0x004fb4e0 */
+/* ADDRESS: GOLDDETL 0x004e71f0 */
+/* ADDRESS: GOLD 0x004f9020 */
+/* ADDRESS: GOLDDE 0x004f9020 */
+void gm_UpdateCityEconomyStats(char* a)
+{
+	int count;
+	int sum;
+	int acc[5];
+	float f14;
+	float f18;
+	int j;
+	int w;
+	int i;
+
+	count = 0;
+	sum = 0;
+	*(int*) gm_CityStatsBuffer = *(int*) a;
+	*(int*) (gm_CityStatsBuffer + 4) = *(int*) (a + 4);
+	*(int*) (gm_CityStatsBuffer + 8) = *(int*) (a + 0x8);
+	*(int*) (gm_CityStatsBuffer + 0xc) = *(int*) (a + 0xc);
+	*(int*) (gm_CityStatsBuffer + 0x10) = *(int*) (a + 0x10);
+	f14 = *(float*) (a + 0x14);
+	*(float*) (gm_CityStatsBuffer + 0x14) = f14;
+	f18 = *(float*) (a + 0x18);
+	*(float*) (gm_CityStatsBuffer + 0x18) = f18;
+	*(int*) (gm_CityStatsBuffer + 0x1c) = *(int*) (a + 0x1c);
+	*(int*) (gm_CityStatsBuffer + 0x20) = *(int*) (a + 0x20);
+	*(int*) (gm_CityStatsBuffer + 0x24) = *(int*) (a + 0x24);
+	*(int*) &gm_CityPopulationSlope = *(int*) (a + 0x28);
+	*(CityTime14*) &gm_LastCityPopTime = *(CityTime14*) (a + 0x2c);
+	for (j = 0; j < 5; j++) {
+		acc[j] = 0;
+	}
+	gm_CityPopulation = f18;
+	gm_TargetCityPopulation = f14;
+	for (i = 0; i < 0x300; i++) {
+		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index != 0xffff) {
+			if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type < 0xa) {
+				w = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].health;
+				if (w > 0) {
+					count++;
+					w = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].mode;
+					j = 0;
+					sum += w;
+					sum += w * 4;
+					for (; j < 5; j++) {
+						acc[j] = acc[j] + ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].levels[j];
+					}
+				}
+			}
+		}
+	}
+	for (j = 0; j < 5; j++) {
+		gm_CitySkillAverages[j] = ((double) acc[j] / (double) count);
+	}
+	gm_CitySkillAverages[5] = ((double) sum / (double) count);
+	gm_PostPeriodicCityReport();
+}
+
+/* --- gm_GetDisasterState.c --- */
+extern Rec24_99f5a0 gm_DisasterState;
+
+/* ADDRESS: GOLDTL 0x004fb630 */
+/* ADDRESS: GOLDDETL 0x004e7340 */
+/* ADDRESS: GOLDDE 0x004f9170 */
+void gm_GetDisasterState(Rec24_99f5a0* p)
+{
+	*p = gm_DisasterState;
+}
+
+/* --- gm_disaster_state.c --- */
+/* clang-format off */
+/* clang-format on */
+extern Rec24_99f5a0 gm_DisasterState;
+
+void cm_SendRandomEventState(void* msg);
+/* ADDRESS: GOLDTL 0x004fb650 */
+/* ADDRESS: GOLD 0x004f9190 */
+/* ADDRESS: GOLDDETL 0x004e7360 */
+/* ADDRESS: GOLDDE 0x004f9190 */
+void gm_InitDisasterState(int enabled, int scaleA, int scaleB, int duration)
+{
+	int buf[10];
+
+	{
+		int len;
+		char* p;
+
+		len = 0x24;
+		p = (char*) buf;
+		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (p);
+			const char* copy_src_ = (const char*) (&gm_DisasterState);
+			int copy_len_ = (int) (len);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p                       ; edi = destination
+			mov esi, offset gm_DisasterState ; esi = source
+			mov ebx, len                     ; ebx = byte count
+			lea ecx, [edi+edi*2]             ; ecx = 3 * destination
+			and ecx, 3                       ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx                     ; bytes left after the head
+			jle short L1                     ; too short for the aligned path: do it all bytewise
+			rep movsb                        ; copy one byte at a time
+			mov ecx, ebx                     ; ecx = bytes after the head
+			and ebx, 3                       ; ebx = tail bytes
+			shr ecx, 2                       ; ecx = whole dwords
+			rep movsd                        ; copy four bytes at a time
+		L1:
+			add ecx, ebx                     ; ecx = remaining bytes
+			rep movsb                        ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	buf[9] = 0x696e6974;
+	buf[0] = enabled;
+	buf[1] = 0;
+	buf[2] = (*(int*) &gm_GameTime);
+	buf[3] = scaleA;
+	buf[4] = scaleB;
+	buf[5] = 0;
+	buf[6] = duration;
+	buf[7] = 0;
+	buf[8] = 0;
+	cm_SendRandomEventState(buf);
+}
+
+/* ADDRESS: GOLDTL 0x004fb6e0 */
+void gm_EnableDisasterState(void)
+{
+	int buf[10];
+
+	{
+		int len;
+		char* p;
+
+		len = 0x24;
+		p = (char*) buf;
+		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (p);
+			const char* copy_src_ = (const char*) (&gm_DisasterState);
+			int copy_len_ = (int) (len);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p                       ; edi = destination
+			mov esi, offset gm_DisasterState ; esi = source
+			mov ebx, len                     ; ebx = byte count
+			lea ecx, [edi+edi*2]             ; ecx = 3 * destination
+			and ecx, 3                       ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx                     ; bytes left after the head
+			jle short L1                     ; too short for the aligned path: do it all bytewise
+			rep movsb                        ; copy one byte at a time
+			mov ecx, ebx                     ; ecx = bytes after the head
+			and ebx, 3                       ; ebx = tail bytes
+			shr ecx, 2                       ; ecx = whole dwords
+			rep movsd                        ; copy four bytes at a time
+		L1:
+			add ecx, ebx                     ; ecx = remaining bytes
+			rep movsb                        ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	buf[0] = 1;
+	buf[9] = 0x656e626c;
+	cm_SendRandomEventState(buf);
+}
+
+/* ADDRESS: GOLDTL 0x004fb740 */
+void gm_DisableDisasterState(void)
+{
+	int buf[10];
+
+	{
+		int len;
+		char* p;
+
+		len = 0x24;
+		p = (char*) buf;
+		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (p);
+			const char* copy_src_ = (const char*) (&gm_DisasterState);
+			int copy_len_ = (int) (len);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p                       ; edi = destination
+			mov esi, offset gm_DisasterState ; esi = source
+			mov ebx, len                     ; ebx = byte count
+			lea ecx, [edi+edi*2]             ; ecx = 3 * destination
+			and ecx, 3                       ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx                     ; bytes left after the head
+			jle short L1                     ; too short for the aligned path: do it all bytewise
+			rep movsb                        ; copy one byte at a time
+			mov ecx, ebx                     ; ecx = bytes after the head
+			and ebx, 3                       ; ebx = tail bytes
+			shr ecx, 2                       ; ecx = whole dwords
+			rep movsd                        ; copy four bytes at a time
+		L1:
+			add ecx, ebx                     ; ecx = remaining bytes
+			rep movsb                        ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	buf[0] = 0;
+	buf[9] = 0x6473626c;
+	cm_SendRandomEventState(buf);
+}
+
+/* --- gm_UpdateDisasterState.c --- */
+extern Rec24_99f5a0 gm_DisasterState;
+extern char* gm_CityEntity;
+
+#pragma pack(push, 2)
+typedef struct Time14 {
+	int day;
+	unsigned short hour;
+	int min;
+	int sec;
+} Time14;
+#pragma pack(pop)
+int he_StartHandlungSearch(int, int, int);
+void gm_AddTime(Time14* t, int hours, int minutes, int seconds);
+
+extern unsigned short gm_GameTimeHour;
+extern int gm_GameTimeSliceDword;
+extern short gm_GameTimeTailWord;
+
+#define ADDR_99F5BC ((int) ((char*) &gm_DisasterState + 0x1c))
+#if defined(REBREW_GOLD)
+extern int gm_CurrentYear;
+#define ADDR_7F4C00 ((int) &gm_CurrentYear)
+#else
+#define ADDR_7F4C00 ((int) &gm_GameTime)
+#endif
+/* ADDRESS: GOLD 0x004f9220 */
+/* ADDRESS: GOLDTL 0x004fb7a0 */
+/* ADDRESS: GOLDDETL 0x004e73f0 */
+/* ADDRESS: GOLDDE 0x004f9220 */
+void gm_UpdateDisasterState(void)
+{
+	Rec24_99f5a0 st;
+	int copyInfo[3];
+	unsigned char ev[0xf8];
+	int msg[10];
+	int phase;
+	float f;
+	int copySize;
+
+	if (gm_DisasterState.head != 1) {
+		return;
+	}
+	st = gm_DisasterState;
+	phase = *(int*) ADDR_99F5BC;
+	if (phase > 0) {
+		if (phase == 1) {
+			if (he_StartHandlungSearch(1, 0, 0x59)) {
+				return;
+			}
+		}
+		else if (phase == 2) {
+			if (he_StartHandlungSearch(1, 0, 0x4e)) {
+				return;
+			}
+		}
+		else if (phase == 3) {
+			if (he_StartHandlungSearch(1, 0, 0x50)) {
+				return;
+			}
+		}
+		st.rest[6] = 0;
+		*(float*) &st.rest[4] = 0.0f;
+		goto send_state;
+	}
+	f = gm_RandomFloat01() * *(float*) &st.rest[3] + *(float*) &st.rest[2] + *(float*) &st.rest[4];
+	*(float*) &st.rest[4] = f;
+	if (!(f > *(float*) &st.rest[5])) {
+		goto send_state;
+	}
+	memset(ev, 0, sizeof(ev));
+	st.rest[0] += 1;
+	st.rest[1] = *(int*) &gm_GameTime;
+	copySize = 2;
+	if (st.rest[7] >= 4) {
+		*(volatile int*) &st.rest[7] = 0;
+		st.rest[6] = 3;
+		goto state3;
+	}
+	else if (st.rest[7] == 0) {
+		st.rest[6] = 3;
+		goto state3;
+	}
+	if (st.rest[7] == 1) {
+		int sel[16] = {0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2};
+
+		st.rest[6] = sel[gm_RandomMod(0x10) & 0xffff] + 1;
+	}
+	else if (st.rest[7] == 2) {
+		int sel[16] = {0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2};
+
+		st.rest[6] = sel[gm_RandomMod(0x10) & 0xffff] + 1;
+	}
+	else {
+		int sel[16] = {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2};
+
+		st.rest[6] = sel[gm_RandomMod(0x10) & 0xffff] + 1;
+	}
+	if (st.rest[6] == 1) {
+		ev[4] = 'Y';
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		((HE_MESSAGE_HEADER*) ev)->game_time = *(int*) &gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = *(int*) &gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = gm_GameTimeTailWord;
+		ev[0x36] = copySize;
+		*(int*) (ev + 0x58) = (gm_RandomMod(3) & 0xffff) * 3;
+		((HE_MESSAGE_HEADER*) ev)->game_time = *(int*) &gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = *(int*) &gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = gm_GameTimeTailWord;
+		((Time14*) (ev + 0x28))->min = 0;
+		if ((unsigned short) gm_GameTimeHour < 0x17 && (unsigned short) gm_GameTimeHour >= 7) {
+			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(copySize) & 0xffff) * 30, 0);
+		}
+		else {
+			gm_AddTime(
+				(Time14*) (ev + 0x28),
+				(gm_RandomMod(4) & 0xffff) + 7,
+				(gm_RandomMod(copySize) & 0xffff) * 30,
+				0
+			);
+		}
+		cm_SendCopyEntityData(ev);
+	}
+	else if (st.rest[6] == 2) {
+		ev[4] = 'N';
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
+		*(int*) (ev + 0x58) = -1;
+		((HE_MESSAGE_HEADER*) ev)->game_time = *(int*) &gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = *(int*) &gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
+		ev[0x36] = 1;
+		*(int*) (ev + 0x9c) = 1000;
+		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = gm_GameTimeTailWord;
+		((Time14*) (ev + 0x28))->min = 0;
+		if ((unsigned short) gm_GameTimeHour >= 0x17) {
+			gm_AddTime(
+				(Time14*) (ev + 0x28),
+				(gm_RandomMod(4) & 0xffff) + 7,
+				(gm_RandomMod(copySize) & 0xffff) * 30,
+				0
+			);
+		}
+		else {
+			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(copySize) & 0xffff) * 30, 0);
+		}
+		cm_SendCopyEntityData(ev);
+	}
+	else if (st.rest[6] == 3) {
+	state3:
+		ev[4] = 'P';
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		((HE_MESSAGE_HEADER*) ev)->game_time = *(int*) &gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = *(int*) &gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = gm_GameTimeTailWord;
+		ev[0x36] = copySize;
+		*(int*) (ev + 0x58) = -1;
+		*(int*) (ev + 0x9c) = 1000;
+		if ((unsigned short) gm_GameTimeHour >= 0x17) {
+			gm_AddTime(
+				(Time14*) (ev + 0x28),
+				(gm_RandomMod(4) & 0xffff) + 7,
+				(gm_RandomMod(copySize) & 0xffff) * 30,
+				0
+			);
+		}
+		else {
+			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(copySize) & 0xffff) * 30, 0);
+		}
+		cm_SendCopyEntityData(ev);
+	}
+	st.rest[7] = st.rest[6];
+send_state:
+	copyInfo[2] = sizeof(st);
+	copyInfo[0] = (int) &st;
+	copyInfo[1] = (int) msg;
+	/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) copyInfo[1];
+		const char* copy_src_ = (const char*) copyInfo[0];
+		int copy_len_ = copyInfo[2];
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
+	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+	 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+	 * because the original likely used an inline asm copy macro, and no
+	 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+	 * asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, copyInfo[4]             ; edi = destination
+		mov esi, copyInfo[0]             ; esi = source
+		mov ebx, copyInfo[8]             ; ebx = byte count
+		lea ecx, [edi+edi*2]             ; ecx = 3 * destination
+		and ecx, 3                       ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx                     ; bytes left after the head
+		jle short L1                     ; too short for the aligned path: do it all bytewise
+		rep movsb                        ; copy one byte at a time
+		mov ecx, ebx                     ; ecx = bytes after the head
+		and ebx, 3                       ; ebx = tail bytes
+		shr ecx, 2                       ; ecx = whole dwords
+		rep movsd                        ; copy four bytes at a time
+	L1:
+		add ecx, ebx                     ; ecx = remaining bytes
+		rep movsb                        ; copy one byte at a time
+	}
+	/* clang-format on */
+#endif
+	msg[9] = 0x73657420;
+	cm_SendRandomEventState(msg);
+}
+
+/* --- gm_disaster_state.c (cont.) --- */
+/* ADDRESS: GOLDTL 0x004fbc90 */
+/* ADDRESS: GOLDDETL 0x004e78e0 */
+/* ADDRESS: GOLDDE 0x004f9710 */
+int gm_DispatchDisasterCommand(unsigned int* msg)
+{
+	int len;
+
+	switch (msg[9]) {
+	case 0x656e626c:
+		gm_DisasterState.head = 1;
+		break;
+	case 0x6473626c:
+		gm_DisasterState.head = 0;
+		break;
+	case 0x696e6974:
+	case 0x73657420:
+		len = 0x24;
+		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (&gm_DisasterState);
+			const char* copy_src_ = (const char*) (msg);
+			int copy_len_ = (int) (len);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, offset gm_DisasterState ; edi = destination
+			mov esi, msg                     ; esi = source
+			mov ebx, len                     ; ebx = byte count
+			lea ecx, [edi+edi*2]             ; ecx = 3 * destination
+			and ecx, 3                       ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx                     ; bytes left after the head
+			jle short L1                     ; too short for the aligned path: do it all bytewise
+			rep movsb                        ; copy one byte at a time
+			mov ecx, ebx                     ; ecx = bytes after the head
+			and ebx, 3                       ; ebx = tail bytes
+			shr ecx, 2                       ; ecx = whole dwords
+			rep movsd                        ; copy four bytes at a time
+		L1:
+			add ecx, ebx                     ; ecx = remaining bytes
+			rep movsb                        ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+		break;
+	default:
+		return 0;
+	}
+	return 1;
+}
+
+/* --- gm_GetCitySkillAverage.c --- */
+/* ADDRESS: GOLD 0x004f97a0 */
+/* ADDRESS: GOLDTL 0x004fbd20 */
+/* ADDRESS: GOLDDETL 0x004e7970 */
+/* ADDRESS: GOLDDE 0x004f97a0 */
+unsigned char gm_GetCitySkillAverage(int index)
+{
+	if (index >= 5) {
+		return 0x7e;
+	}
+	return *(gm_CitySkillAverages + index);
+}
+
+/* --- gm_GetBuildingLevelRatio.c --- */
+/* clang-format off */
+extern unsigned char* lpGebaeudeINST;
+/* clang-format on */
+
+/* ADDRESS: GOLDDETL 0x004e7990 */
+/* ADDRESS: GOLDDE 0x004f97c0 */
+float gm_GetBuildingLevelRatio(void)
+{
+	int s1;
+	int s2;
+	int i;
+	unsigned char* rec;
+	BUILDING_PROTOTYPE* t;
+
+	s1 = 0;
+	s2 = 0;
+	rec = lpGebaeudeINST + 0xa9;
+	for (i = 0; i < 32; i++, rec += 0xa9) {
+		if (rec[0] != 0) {
+			t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[rec[0]];
+			s1 += t->level;
+			s2 += t->level_limit;
+		}
+	}
+	if (s2 != 0) {
+		return (float) s1 / s2;
+	}
+	return flt_0_0;
+}
+
+/* --- gm_PostPeriodicCityReport.c --- */
+extern float g_99ed10;
+extern float g_99ed14;
+extern float g_99ed18;
+extern float g_99ed1c;
+extern float g_99ed24;
+extern float g_99ed28;
+extern float g_99ed2c;
+extern float g_99ed30;
+extern float g_99ed38;
+extern float g_99ed3c;
+extern float g_99ed40;
+extern float g_99ed44;
+extern float g_99ed4c;
+extern float g_99ed50;
+extern float g_99ed54;
+extern float g_99ed58;
+extern double g_dbl_662950;
+/* ADDRESS: GOLDTL 0x004fbdd0 */
+/* ADDRESS: GOLDDETL 0x004e7a20 */
+/* ADDRESS: GOLDDE 0x004f9850 */
+void gm_PostPeriodicCityReport(void)
+{
+	float sum[3];
+	float sum3;
+	float lit;
+	float min;
+	int id0;
+	int id1;
+	int id2;
+	int id3;
+	int table[132];
+	char text[512];
+	int index;
+	int have;
+	char* slot;
+
+	if ((*(int*) &gm_GameTime) < 8) {
+		return;
+	}
+	if ((*(int*) &gm_GameTime) % 4 != 0) {
+		return;
+	}
+	sum[0] = (g_99ed18 + g_99ed2c + g_99ed40 + g_99ed54) * 0.25f;
+	sum[1] = (g_99ed10 + g_99ed24 + g_99ed38 + g_99ed4c) * 0.25f;
+	sum[2] = (g_99ed14 + g_99ed28 + g_99ed3c + g_99ed50) * 0.25f;
+	sum3 = (g_99ed1c + g_99ed30 + g_99ed44 + g_99ed58) * 0.25f;
+	lit = gm_GetJusticeRating();
+	id0 = 0x1c11;
+	if (!(sum[0] <= 0.15)) {
+		id0 = 0x1c15;
+	}
+	id1 = 0x1c12;
+	if (!(sum[1] <= 0.15)) {
+		id1 = 0x1c16;
+	}
+	id2 = 0x1c13;
+	if (!(lit >= g_dbl_662950)) {
+		id2 = 0x1c17;
+	}
+	id3 = 0x1c14;
+	if (!(sum[2] <= 0.15)) {
+		id3 = 0x1c18;
+	}
+	min = sum[0];
+	index = 0;
+	have = 0;
+	if (sum[1] > min) {
+		index = 1;
+	}
+	min = min < sum[1] ? min : sum[1];
+	if (lit > min) {
+		index = 2;
+	}
+	min = min < lit ? min : lit;
+	if (sum[2] > min) {
+		index = 3;
+	}
+	min = min < sum[2] ? min : sum[2];
+	if (min > 0.2) {
+		table[0] = 0x1bf5;
+		table[1] = 0x1bfb;
+		table[2] = 0x1c01;
+		table[3] = 0x1c07;
+		if (min < 0.3) {
+			index = table[index];
+		}
+		else if (min < 0.5) {
+			index = table[index + 2];
+		}
+		else {
+			index = table[index + 4];
+		}
+		io_FormatTextBuffer((char*) &table[4], (int) "%s%s", index, index + 1);
+		have = 1;
+	}
+	if (sum3 > 0.55) {
+		io_FormatTextBuffer(text, 0x1c0d, id0, id1, id2, id3, 0x1c0e);
+		for (slot = (char*) &gm_EntityIdField; (int) slot < ((int) &gm_EntityIdField + 0x65400); slot += 0x21c) {
+			if (*(slot - 2) == 6) {
+				he_PostEntityMessage(*(int*) slot, -1, text, 1, 0x5f8, 0);
+				if (have != 0) {
+					he_PostEntityMessage(*(int*) slot, -1, (char*) &table[4], 0, 0x5f8, 0);
+				}
+			}
+		}
+		return;
+	}
+	if (sum3 < 0.45) {
+		io_FormatTextBuffer(text, 0x1c0f, id0, id1, id2, id3, 0x1c10);
+		for (slot = (char*) &gm_EntityIdField; (int) slot < ((int) &gm_EntityIdField + 0x65400); slot += 0x21c) {
+			if (*(slot - 2) == 6) {
+				he_PostEntityMessage(*(int*) slot, -1, text, 1, 0x5f8, 0);
+				if (have != 0) {
+					he_PostEntityMessage(*(int*) slot, -1, (char*) &table[4], 0, 0x5f8, 0);
+				}
+			}
+		}
+		return;
+	}
+	if (have == 0) {
+		return;
+	}
+	for (slot = (char*) &gm_EntityIdField; (int) slot < ((int) &gm_EntityIdField + 0x65400); slot += 0x21c) {
+		if (*(slot - 2) == 6) {
+			he_PostEntityMessage(*(int*) slot, -1, (char*) &table[4], 0, 0x5f8, 0);
+		}
+	}
+}
+
+/* --- gm_StepCityPopulation.c --- */
+/* clang-format off */
+/* clang-format on */
+/* clang-format off */
+/* clang-format on */
+int gm_GetElapsedMinutes(Blob14* a, Blob14* b);
+
+/* ADDRESS: GOLDDETL 0x004e7dd0 */
+/* ADDRESS: GOLDDE 0x004f9c00 */
+void gm_StepCityPopulation(void)
+{
+	int r;
+	double lim;
+
+	r = gm_GetElapsedMinutes(&gm_LastCityPopTime, &(*(Blob14*) &gm_GameTime));
+	if (r == 0) {
+		gm_LastCityPopTime = (*(Blob14*) &gm_GameTime);
+		return;
+	}
+	if (gm_TargetCityPopulation != flt_0_0 && (*(Blob14*) &gm_GameTime).b > 6 && (*(Blob14*) &gm_GameTime).b < 0x15) {
+		gm_CityPopulation += r * gm_CityPopulationSlope;
+		lim = gm_TargetCityPopulation * 0.25;
+		if (gm_CityPopulation < lim) {
+			gm_CityPopulation = lim;
+		}
+		gm_LastCityPopTime = (*(Blob14*) &gm_GameTime);
+	}
+}
+
+/* --- gm_GetDefaultPopulationFactor.c --- */
+extern float flt_0_0;
+
+/* ADDRESS: GOLDTL 0x004fc260 */
+float gm_GetDefaultPopulationFactor(void)
+{
+	return flt_0_0;
+}
+
+/* --- gm_GetDefaultPopulationDelta.c --- */
+extern float flt_0_0;
+/* ADDRESS: GOLDTL 0x004fc270 */
+float gm_GetDefaultPopulationDelta(void)
+{
+	return flt_0_0;
+}
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* --- gm_CalcRelativePopulationDifference.c --- */
+
+/* One expression keeps the quotient on the x87 stack; a named local spills it. */
+float gm_CalcRelativePopulationDifference(void)
+{
+	return MIN(1.0f, MAX(-1.0f, (gm_ReferenceCityPopulation - gm_CityPopulation) / gm_CityPopulation));
+}
+
+/* --- gm_GetCityEconomyDelta.c --- */
+
+/* One expression keeps the quotient on the x87 stack; a named local spills it. */
+float gm_GetCityEconomyDelta(void)
+{
+	return MIN(1.0f, MAX(-1.0f, (gm_PrevCityPopulation - gm_CityPopulation) / gm_CityPopulation));
+}
+#endif
+
+/* --- gm_CalcLaw00And01Factor.c --- */
+/* ADDRESS: GOLDDETL 0x004e7eb0 */
+/* ADDRESS: GOLDDE 0x004f9ce0 */
+double gm_CalcLaw00And01Factor(int* unused)
+{
+	GM_LAW_ENTRY a;
+	GM_LAW_ENTRY b;
+
+	(void) unused;
+	gm_GetLawEntry(0, &a);
+	gm_GetLawEntry(1, &b);
+	return (4 - a.value) * 0.25f * 0.75 + (1 - b.value) * 0.25;
+}
+
+/* --- gm_CalcWeightedLawFactor.c --- */
+/* k indexes both arrays, so the out address is derived from the weight
+   pointer; the product goes through a float temporary, so its load issues
+   before the out store. */
+/* ADDRESS: GOLD 0x4f9d40 */
+/* ADDRESS: GOLDDETL 0x004e7f10 */
+/* ADDRESS: GOLD 0x004f9d40 */
+/* ADDRESS: GOLDDE 0x004f9d40 */
+float gm_CalcWeightedLawFactor(int* out)
+{
+	float sum = 0;
+	GM_LAW_ENTRY buf;
+	float w[12] = {0.06f, 0.05f, 0.08f, 0.04f, 0.13f, 0.1f, 0.13f, 0.12f, 0.14f, 0.15f};
+	float f;
+	int i;
+	int k;
+
+	for (k = 0, i = 0x11; i < 0x1d; i++, k++) {
+		gm_GetLawEntry(i, &buf);
+		f = buf.value * w[k];
+		out[k] = buf.value;
+		sum += f;
+	}
+	return sum;
+}
+
+/* --- gm_GetCityStatsSummary.c --- */
+/* clang-format off */
+
+
+
+/* clang-format on */
+
+#pragma intrinsic(memcpy, memset)
+
+/* ADDRESS: GOLDDETL 0x004e7fd0 */
+/* ADDRESS: GOLDDE 0x004f9e00 */
+float gm_GetCityStatsSummary(char* p)
+{
+	float v;
+
+	if (p == 0) {
+		return flt_0_0;
+	}
+	memcpy(p, gm_CityStatsBuffer, 40);
+	v = *(float*) (p + 0x24);
+	*(int*) (p + 0x18) = *(int*) ((char*) &gm_CityPopulation);
+	return v;
+}
+
+/* --- d2_ShowTaxStatistics.c --- */
+int d2_LoadForm(int a, int b, char* s);
+void d2_CenterDialogWindows(int h);
+void d2_SetOverlayAnimation(int a, int b);
+void d2_SetForm(int h, int b);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void* handler_fn, int flags);
+void d2_DestroyForm(int h);
+
+/* ADDRESS: GOLDDETL 0x004e8000 */
+/* ADDRESS: GOLDDE 0x004f9e30 */
+void d2_ShowTaxStatistics(void)
+{
+	int h;
+	int i;
+
+	h = d2_LoadForm(0, 0, "misc\\statistics_taxes");
+	d2_CenterDialogWindows(h);
+	d2_SetOverlayAnimation(0, 0);
+	d2_SetForm(h, 0);
+	for (i = 0; i < 0x11; i++) {
+		io_AppendText("Runde %i:   %T$N", (*(int*) &gm_GameTime) + i - 0x10, ((int*) gm_RoundTaxStatHistory)[i]);
+	}
+	do {
+		if (io_RightButtonReleased) {
+			d2_DialogCloseRequested = 1;
+		}
+	} while (main_RunFrameLoop((void*) d2_ShowTaxStatistics, 0x677c7));
+	d2_DestroyForm(h);
+}
+
+/* --- gm_GetJusticeRating.c --- */
+/* ADDRESS: GOLDDETL 0x004e8090 */
+/* ADDRESS: GOLDDE 0x004f9ec0 */
+float gm_GetJusticeRating(void)
+{
+	float w[7] = {0.3f, 0.25f, 0.12f, 0.1f, 0.05f, 0.08f, 0.1f};
+	float sum = 0.0f;
+	GM_LAW_ENTRY info;
+	float lo;
+	float t;
+	int k;
+
+	for (k = 9; k <= 0xf; k++) {
+		gm_GetLawEntry(k, &info);
+		lo = info.minimum;
+		t = ((1.0 - (info.value - lo) / (info.maximum - lo)) * w[k - 9]);
+		sum += t;
+	}
+	return t + sum;
+}
+
+/* --- gm_ComputeLawNormalizedRatios.c --- */
+void gm_ComputeLawNormalizedRatios(float* out)
+{
+	GM_LAW_ENTRY buf;
+	int i;
+	float lo;
+
+	for (i = 9; i <= 15; i++) {
+		gm_GetLawEntry(i, &buf);
+		lo = buf.minimum;
+		out[i] = (buf.value - lo) / (buf.maximum - lo);
+	}
+}
+
+/* --- gm_CollectCityTaxOffers.c --- */
+/* SIZE 0x21c */
+typedef struct {
+	char pad0[4];
+	int owner;
+	char pad8[0x19c - 8];
+	int count;
+	char pad1a0[0x21c - 0x1a0];
+} TaxOffersObj;
+
+extern int gm_QueuedCommandCount;
+extern int g_99f6e0;
+
+char* gm_GetGuildHall(int n);
+/* ADDRESS: GOLDDETL 0x004e8130 */
+/* ADDRESS: GOLDDE 0x004f9f60 */
+int gm_CollectCityTaxOffers(unsigned short id, GM_TAX_SLOTS* s, unsigned char flags)
+{
+	GM_LAW_ENTRY offer;
+	int i;
+	int n;
+	int v;
+	float f;
+	char* p;
+
+	gm_GetLawEntry(9, &offer);
+	for (i = 0; i < 6; i++) {
+		if (s->used[i] == 0) {
+			break;
+		}
+	}
+	if (i >= 6) {
+		return 0;
+	}
+	n = ((TaxOffersObj*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id])->count;
+	f = n * (offer.value * 0.01f);
+	if (!(f > 0.0f)) {
+		f = 0.0f;
+	}
+	v = f;
+	if (n > 0) {
+		s->used[i] = 1;
+		s->value[i] = v;
+		s->amount[i] = offer.value;
+		if (flags & 1) {
+			p = gm_GetGuildHall(1);
+			p = (char*) gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (p + 2),
+				((TaxOffersObj*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id])->owner,
+				0,
+				v
+			);
+			gm_QueuedCommandCount++;
+		}
+		if (flags & 2) {
+			g_99f6e0 += v;
+		}
+	}
+	return 1;
+}
+
+/* --- gm_ApplySteuerLaw0aToSlots.c --- */
+/* SIZE 0x21c */
+typedef struct {
+	char pad0[4];
+	int owner;
+	char pad8[0x19c - 8];
+	int count;
+	char pad1a0[0x21c - 0x1a0];
+} SteuerLaw0aObj;
+
+extern int gm_QueuedCommandCount;
+extern int g_99f724;
+
+char* gm_GetGuildHall(int n);
+/* ADDRESS: GOLDDETL 0x004e8230 */
+/* ADDRESS: GOLDDE 0x004fa060 */
+int gm_ApplySteuerLaw0aToSlots(unsigned short id, GM_TAX_SLOTS* slots, unsigned char flags)
+{
+	GM_LAW_ENTRY offer;
+	int i;
+	int wealth;
+	int tax_amount;
+	float calc_amount;
+	char* treasury;
+
+	gm_GetLawEntry(10, &offer);
+	for (i = 0; i < 6; i++) {
+		if (slots->used[i] == 0) {
+			break;
+		}
+	}
+	if (i >= 6) {
+		return 0;
+	}
+	wealth = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].value_19c);
+	calc_amount = wealth * (offer.value * 0.01f);
+	if (!(calc_amount > 0.0f)) {
+		calc_amount = 0.0f;
+	}
+	tax_amount = calc_amount;
+	if (wealth > 0) {
+		slots->used[i] = 2;
+		slots->value[i] = tax_amount;
+		slots->amount[i] = offer.value;
+		if (flags & 1) {
+			treasury = gm_GetGuildHall(1);
+			treasury = (char*) gm_QueryEntities(*(int*) (treasury + 0x5d), 2, 6, 0, 0x115);
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (treasury + 2),
+				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+				0,
+				tax_amount
+			);
+			gm_QueuedCommandCount++;
+		}
+		if (flags & 2) {
+			g_99f724 += tax_amount;
+		}
+	}
+	return 1;
+}
+
+/* --- gm_CalcLaw0x0dTaxSlot.c --- */
+/* SIZE 0x21c */
+typedef struct {
+	char pad0[4];
+	int owner;
+	char pad8[0x1a8 - 8];
+	int count;
+	char pad1ac[0x21c - 0x1ac];
+} TaxLaw0x0dObj;
+
+extern int g_99f768;
+
+char* gm_GetGuildHall(int n);
+/* ADDRESS: GOLDDETL 0x004e8330 */
+/* ADDRESS: GOLDDE 0x004fa160 */
+int gm_CalcLaw0x0dTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flags)
+{
+	int amt;
+	GM_LAW_ENTRY offer;
+	int i;
+	int n;
+	int v;
+	float f;
+	char* p;
+
+	gm_GetLawEntry(0xd, &offer);
+	amt = offer.value;
+	p = gm_GetGuildHall(1);
+	gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+	for (i = 0; i < 6; i++) {
+		if (s->used[i] == 0) {
+			break;
+		}
+	}
+	if (i >= 6) {
+		return 0;
+	}
+	n = ((TaxLaw0x0dObj*) gm_EntitySlotTable)[id].count;
+	f = n * (amt * 0.01f);
+	if (!(f > 0.0f)) {
+		f = 0.0f;
+	}
+	v = (int) f;
+	if (n > 0) {
+		s->used[i] = 3;
+		s->value[i] = v;
+		s->amount[i] = amt;
+		if (flags & 1) {
+			p = gm_GetGuildHall(1);
+			p = (char*) gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+			if (gm_AccumulateTyped2(&((TaxLaw0x0dObj*) gm_EntitySlotTable)[id]) >= v) {
+				cm_RequestTransferCurrencyNoKill(
+					*(int*) (p + 2),
+					((TaxLaw0x0dObj*) gm_EntitySlotTable)[id].owner,
+					(*(char*) &gm_ActiveTownIndex),
+					v
+				);
+			}
+		}
+		if (flags & 2) {
+			g_99f768 += v;
+			((TaxLaw0x0dObj*) gm_EntitySlotTable)[id].count = 0;
+		}
+	}
+	return 1;
+}
+
+/* --- gm_CalcLaw0x0cTaxSlot.c --- */
+/* SIZE 0x21c */
+typedef struct {
+	char pad0[4];
+	int owner;
+	char pad8[0x1a0 - 8];
+	int count_a;
+	int count_b;
+	char pad1a8[0x21c - 0x1a8];
+} TaxLaw0x0cObj;
+
+extern int gm_QueuedCommandCount;
+extern int g_99f7ac;
+
+char* gm_GetGuildHall(int n);
+/* ADDRESS: GOLDDETL 0x004e8470 */
+/* ADDRESS: GOLDDE 0x004fa2a0 */
+int gm_CalcLaw0x0cTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flags)
+{
+	int amt;
+	GM_LAW_ENTRY offer;
+	int i;
+	int n;
+	int v;
+	float f;
+	char* p;
+
+	gm_GetLawEntry(0xc, &offer);
+	amt = offer.value;
+	p = gm_GetGuildHall(1);
+	gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+	n = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].value_1a0) +
+		(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].value_1a4);
+	f = n * (amt * 0.01f);
+	if (!(f > 0.0f)) {
+		f = 0.0f;
+	}
+	v = (int) f;
+	for (i = 0; i < 6; i++) {
+		if (s->used[i] == 0) {
+			break;
+		}
+	}
+	if (i >= 6) {
+		return 0;
+	}
+	if (n > 0) {
+		s->used[i] = 4;
+		s->amount[i] = amt;
+		s->value[i] = v;
+		if (flags & 1) {
+			p = gm_GetGuildHall(1);
+			p = (char*) gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (p + 2),
+				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+				0,
+				v
+			);
+			gm_QueuedCommandCount++;
+		}
+		if (flags & 2) {
+			g_99f7ac += v;
+		}
+	}
+	return 1;
+}
+
+/* --- gm_ApplyLaw0x0bTaxSlot.c --- */
+extern int g_99f7f0;
+/* ADDRESS: GOLDDETL 0x004e85a0 */
+/* ADDRESS: GOLDDE 0x004fa3d0 */
+int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags)
+{
+	GM_LAW_ENTRY info;
+	int i;
+	int n;
+	int amt;
+	float v;
+	GM_TAX_SLOTS* slots;
+
+	slots = (GM_TAX_SLOTS*) s;
+	gm_GetLawEntry(0xb, &info);
+	for (i = 0; i < 6; i++) {
+		if (slots->used[i] == 0) {
+			break;
+		}
+	}
+	if (i >= 6) {
+		return 0;
+	}
+	n = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].value_19c;
+	v = n * (info.value * 0.01f);
+	if (!(v > flt_0_0)) {
+		v = flt_0_0;
+	}
+	amt = (int) v;
+	if (n > 0) {
+		slots->used[i] = 5;
+		slots->value[i] = amt;
+		slots->amount[i] = info.value;
+		if (flags & 1) {
+			cm_RequestTransferCurrencyNoKill(-1, ((ENTITY_RECORD*) gm_EntitySlotTable)[id].entity_id, 0, amt);
+			gm_QueuedCommandCount++;
+		}
+		if (flags & 2) {
+			g_99f7f0 += amt;
+		}
+	}
+	return 1;
+}
+
+/* --- gm_CalcEntityTaxSlots.c --- */
+/* clang-format off */
+/* clang-format on */
+int gm_CheckEntityAgeLimit(unsigned short id);
+/* clang-format off */
+/* clang-format on */
+int amt_CheckZunftTaxLaw(int k);
+/* clang-format off */
+/* clang-format on */
+
+/* ADDRESS: GOLDTL 0x004fcb50 */
+/* ADDRESS: GOLDDETL 0x004e8680 */
+/* ADDRESS: GOLDDE 0x004fa4b0 */
+int gm_CalcEntityTaxSlots(unsigned short id, int* out, int flag)
+{
+	int offset;
+
+	offset = id * 0x21c;
+	memset(out, 0, 0xe * sizeof(int));
+	if (*(unsigned short*) (gm_EntitySlotTable + offset) == 0xffff) {
+		return 0;
+	}
+	if (*(unsigned char*) (gm_EntitySlotTable + offset + 8) == 0) {
+		return 0;
+	}
+	if (gm_CheckEntityAgeLimit(id) != 0) {
+		return 0;
+	}
+	if (amt_CheckZunftTaxLaw(gm_MapEntityStatRange(*(unsigned char*) (gm_EntitySlotTable + offset + 0x164))) != 0) {
+		gm_ApplySteuerLaw0aToSlots(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
+	}
+	else {
+		gm_CollectCityTaxOffers(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
+	}
+	gm_ApplyLaw0x0bTaxSlot(id, (unsigned char*) out, flag);
+	if (*(int*) (gm_EntitySlotTable + offset + 0x1a8) > 0) {
+		gm_CalcLaw0x0dTaxSlot(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
+	}
+	gm_CalcLaw0x0cTaxSlot(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
+	return 1;
+}
+
+/* --- gm_UpdateBuildingSubsidies.c --- */
+#if defined(REBREW_GOLD)
+#define SLOT_TABLE_END ((int) g_entity_base + 0x170)
+#else
+extern char g_85a210[];
+#define SLOT_TABLE_END ((int) &g_85a210)
+#endif
+
+extern int gm_QueuedCommandCount;
+extern unsigned char* lpGebaeudePROT;
+char* gm_FindPublicTreasury(int a);
+extern unsigned char g_entity_base[];
+int gm_ConvertUnitsToAmount(int a, unsigned char b);
+void cm_StepCommandQueue(void);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+/* ADDRESS: GOLD 0x004fa580 */
+/* ADDRESS: GOLDTL 0x004fcc20 */
+/* ADDRESS: GOLDDETL 0x004e8750 */
+/* ADDRESS: GOLDDE 0x004fa580 */
+int gm_UpdateBuildingSubsidies()
+{
+	int handle;
+	GM_LAW_ENTRY law;
+	int i;
+	int n;
+	int r;
+	char* rec;
+	char* q;
+	char* e;
+
+	handle = (int) gm_FindPublicTreasury(1);
+	gm_GetLawEntry(5, &law);
+	r = 0xe - law.value;
+	n = gm_ConvertUnitsToAmount(r, gm_ActiveTownIndex);
+	i = 0;
+	gm_QueuedCommandCount = 0;
+	q = (char*) ((int) &gm_EntitySlotTable + 0x170);
+	do {
+		rec = q - 0x170;
+		if (gm_QueuedCommandCount > 0x40) {
+			cm_StepCommandQueue();
+			gm_QueuedCommandCount = 0;
+		}
+		if (*(unsigned short*) rec != 0xffff && *(unsigned char*) (rec + 8) != 0 && *(unsigned char*) (rec + 2) == 0 &&
+			*(int*) (rec + 0x170) != 0) {
+			e = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) *(int*) (rec + 0x170)];
+			r = gm_AccumulateTyped2(rec);
+			if (r < 0) {
+				int obj;
+
+				obj = *(int*) (rec + 0x16c);
+				if (*(int*) (rec + 0x16c) == 0 && *(int*) (rec + 0x5c) == -1) {
+					r = abs(r);
+					if (r > n * 2) {
+						gm_ApplyEntityHealthDelta(i, 0xffffec78);
+						goto inc;
+					}
+				}
+				if (obj != 0) {
+					cm_RequestCopyEntityData(
+						((ENTITY_RECORD*) &gm_EntitySlotTable)[*(unsigned short*) (obj + 0x27)].entity_id,
+						*(int*) (rec + 4),
+						-0xa,
+						1
+					);
+					gm_QueuedCommandCount++;
+				}
+			}
+			if (*e == 1) {
+				cm_RequestTransferCurrencyNoKill(((OBJECT_INSTANCE*) handle)->entity_id.s32, *(int*) (rec + 4), 0, n);
+			inc:
+				gm_QueuedCommandCount++;
+			}
+		}
+		q += sizeof(ENTITY_RECORD);
+		i++;
+	} while ((int) q < SLOT_TABLE_END);
+	gm_QueuedCommandCount = 0;
+}
+
+/* --- amt_ProcessPrivilegeIncome.c --- */
+typedef struct Ent {
+	unsigned short id;
+	unsigned char type;
+	char pad3;
+	int owner;
+	unsigned char alive;
+	char pad9[0x166 - 9];
+	unsigned char x166;
+	char pad167[2];
+	unsigned char x169;
+	char pad16a[0x1cc - 0x16a];
+	int flags;
+	char pad1d0[0x21c - 0x1d0];
+} Ent;
+/* SIZE 0x21c */
+
+typedef struct PRIVILEGE_INCOME_INFO {
+	unsigned char a;
+	unsigned char b;
+	unsigned char c;
+	char pad3;
+	int va;
+	int vb;
+	int vc;
+} PRIVILEGE_INCOME_INFO;
+/* SIZE 0x10 */
+
+extern const float amt_OfficePayLawMultipliers[];
+extern int gm_QueuedCommandCount;
+
+int amt_GetRoleTemplate(int idx, OFFICE_ROLE_TEMPLATE* out);
+char* gm_GetGuildHall(int n);
+/* ADDRESS: GOLDTL 0x004fcda0 */
+/* ADDRESS: GOLDDETL 0x004e88d0 */
+/* ADDRESS: GOLDDE 0x004fa700 */
+int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
+{
+	PRIVILEGE_INCOME_INFO* out = out_ptr;
+	OFFICE_ROLE_TEMPLATE role_template;
+	GM_LAW_ENTRY pay_law;
+	float pay_multiplier;
+	char* guild_hall;
+	int eligible;
+	int title_code;
+	int amount;
+
+	eligible = 0;
+	out->a = (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].class_166);
+	out->b = (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].grade);
+	if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x1000) {
+		title_code = 0x26;
+	}
+	else if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x2000) {
+		title_code = 0x27;
+	}
+	else if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x800) {
+		title_code = 0x25;
+	}
+	else if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x400) {
+		title_code = 0x24;
+	}
+	else {
+		title_code = ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x200) ? 0x23 : 0;
+	}
+	out->c = title_code;
+	out->va = 0;
+	out->vb = 0;
+	out->vc = 0;
+	if ((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_index) != 0xffff &&
+		(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_type) < 0xa &&
+		(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].health) > 0 &&
+		((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].class_166) != 0 ||
+		 (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].grade) != 0 ||
+		 ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0xe00) != 0)) {
+		gm_GetLawEntry(0xf, &pay_law);
+		pay_multiplier = amt_OfficePayLawMultipliers[pay_law.value];
+		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].grade), &role_template);
+		out->vb = ((role_template.base_pay_units << 5) * pay_multiplier);
+		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].class_166), &role_template);
+		out->va = ((role_template.base_pay_units << 5) * pay_multiplier);
+		amt_GetRoleTemplate(out->c, &role_template);
+		out->vc = ((role_template.base_pay_units << 5) * pay_multiplier);
+		eligible = 1;
+		if (pay != 0) {
+			guild_hall = gm_GetGuildHall(1);
+			if (guild_hall == 0) {
+				return 0;
+			}
+			if (gm_QueryEntities(((BUILDING_RECORD*) guild_hall)->object_list_head.s32, 2, 6, 0, 0x115) == 0) {
+				return 0;
+			}
+			if (out->va != 0) {
+				cm_RequestTransferCurrencyNoKill(
+					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+					-1,
+					0,
+					out->va
+				);
+				gm_QueuedCommandCount++;
+			}
+			if (out->vb != 0) {
+				cm_RequestTransferCurrencyNoKill(
+					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+					-1,
+					0,
+					out->vb
+				);
+				gm_QueuedCommandCount++;
+			}
+			if (out->vc != 0) {
+				cm_RequestTransferCurrencyNoKill(
+					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+					-1,
+					0,
+					out->vc
+				);
+				gm_QueuedCommandCount++;
+			}
+			if ((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_type) == 3) {
+				amount = ((unsigned short) gm_RandomMod(((unsigned char) role_template.role_level + 2)) +
+						  (unsigned char) role_template.role_level) *
+						 6400;
+				cm_RequestTransferCurrencyNoKill(
+					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+					-1,
+					0,
+					amount
+				);
+				cm_RequestModifyHealth(
+					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+					(unsigned char) role_template.role_level
+				);
+				gm_QueuedCommandCount += 2;
+			}
+		}
+	}
+	return eligible;
+}
+
+/* --- gm_CollectAllTaxes.c --- */
+void cm_StepCommandQueue(void);
+
+/* ADDRESS: GOLDDETL 0x004e8b80 */
+/* ADDRESS: GOLDDE 0x004fa9b0 */
+void gm_CollectAllTaxes(void)
+{
+	int buf[4];
+	int i;
+
+	gm_QueuedCommandCount = 0;
+	for (i = 0; i < 0x300; i++) {
+		amt_ProcessPrivilegeIncome(i, 1, buf);
+		if (gm_QueuedCommandCount > 0x40) {
+			cm_StepCommandQueue();
+			gm_QueuedCommandCount = 0;
+		}
+	}
+	gm_QueuedCommandCount = 0;
+}
+
+/* --- gm_RefreshEntityChainStats.c --- */
+#if defined(REBREW_GOLD)
+extern int g_6f1b98;
+extern unsigned char g_770b80[];
+extern char* cm_PacketDeltaBase;
+
+int gm_FindRichestEntity(short* out, int* value);
+void cm_StepCommandQueue(void);
+int gm_CalcPersonWealth(unsigned short raw_idx);
+void cm_RequestChangeAttribute(void);
+void cm_BeginSecondaryPacketDelta(int* entity);
+int cm_AppendDesireDelta(unsigned char kind, int value);
+void cm_SendChangeDesire(void);
+/* ADDRESS: GOLD 0x004faa00 */
+/* ADDRESS: GOLDDE 0x004faa00 */
+void gm_RefreshEntityChainStats(void)
+{
+	short flag;
+	int n;
+	int total;
+	int count;
+	int v;
+	int r;
+	int i;
+	float dmem[2];
+	float inv;
+	float x;
+	char* e;
+	int* p;
+
+	gm_FindRichestEntity(&flag, &n);
+	g_6f1b98 = 0;
+	for (e = (char*) g_770b80; (int) e < (int) (g_770b80 + 0x65400); e += 0x21c) {
+		if (g_6f1b98 > 0x40) {
+			cm_StepCommandQueue();
+			g_6f1b98 = 0;
+		}
+		if (*(unsigned short*) e == 0xffff) {
+			continue;
+		}
+		if (*(unsigned char*) (e + 2) >= 0xa) {
+			continue;
+		}
+		if (*(unsigned char*) (e + 8) <= 0) {
+			continue;
+		}
+		total = 0;
+		count = 0;
+		r = gm_CalcPersonWealth(*(unsigned short*) e);
+		cm_BeginPacketFieldDelta(e, *(int*) (e + 4));
+		p = (int*) (e + 0x1d8);
+		for (i = 0; i < 3; i++, p++) {
+			v = *p;
+			total += v;
+			count += (v != 0);
+			cm_AppendPacketFieldDelta(4, 1, i * 4 + 0x1d4 - (int) cm_PacketDeltaBase + (int) e, (char*) &v);
+		}
+		count = (r + total) / (count + 1);
+		cm_AppendPacketFieldDelta(4, 1, (int) e - (int) cm_PacketDeltaBase + 0x1e0, (char*) &r);
+		x = (float) count / (float) r;
+		*(double*) dmem = x < 1.0 ? x : 1.0;
+		inv = 1.0f - (float) r / (float) n;
+		cm_RequestChangeAttribute();
+		x = *(double*) dmem;
+		x += inv;
+		x *= 0.5;
+		g_6f1b98++;
+		cm_RequestChangeFloat(*(int*) (e + 4), 0x1e4, -(*(float*) (e + 0x1e4) - x));
+		inv = -(*(float*) (e + 0xb4) - 0.95 * *(float*) (e + 0xb4));
+		cm_BeginSecondaryPacketDelta((int*) e);
+		cm_AppendDesireDelta(3, *(int*) &inv);
+		cm_SendChangeDesire();
+		g_6f1b98++;
+	}
+	g_6f1b98 = 0;
+}
+#else
+/* Per-tick refresh of the visible entity rows: sends the three slot amounts
+ * and the averaged fill level, then updates the row's animation values. */
+extern char* cm_PacketDeltaBase;
+void cm_RequestChangeAttribute(void);
+void cm_StepCommandQueue(void);
+/* ADDRESS: GOLDTL 0x004fd0a0 */
+/* ADDRESS: GOLDDETL 0x004e8bd0 */
+void gm_RefreshEntityChainStats(void)
+{
+	short flag;
+	int n;
+	int total;
+	int count;
+	int v;
+	int r;
+	int i;
+	int* p;
+	float x;
+	/* Unaligned 8-byte temp: the native body stores the ratio as a qword at
+	 * [esp+0x24] without a /Oy frame, so it cannot be a plain `double` local. */
+	float dmem[2];
+	float inv;
+
+	char* e;
+
+	gm_FindRichestEntity(&flag, &n);
+	gm_QueuedCommandCount = 0;
+	for (e = (char*) g_slot_table; (int) e < (int) (g_slot_table + 0x65400); e += 0x21c) {
+		if (gm_QueuedCommandCount > 0x40) {
+			cm_StepCommandQueue();
+			gm_QueuedCommandCount = 0;
+		}
+		if (*(unsigned short*) e == 0xffff) {
+			continue;
+		}
+		if (*(unsigned char*) (e + 2) >= 0xa) {
+			continue;
+		}
+		if (*(unsigned char*) (e + 8) <= 0) {
+			continue;
+		}
+		total = 0;
+		count = 0;
+		r = gm_CalcPersonWealth(*(unsigned short*) e);
+		cm_BeginPacketFieldDelta(e, *(int*) (e + 4));
+		p = (int*) (e + 0x1d8);
+		for (i = 0; i < 3; i++, p++) {
+			v = *p;
+			total += v;
+			count += (v != 0);
+			cm_AppendPacketFieldDelta(4, 1, i * 4 + 0x1d4 - (int) cm_PacketDeltaBase + (int) e, (char*) &v);
+		}
+		count = (r + total) / (count + 1);
+		cm_AppendPacketFieldDelta(4, 1, (int) e - (int) cm_PacketDeltaBase + 0x1e0, (char*) &r);
+		x = (float) count / (float) r;
+		*(double*) dmem = x < 1.0 ? x : 1.0;
+		inv = 1.0f - (float) r / (float) n;
+		cm_RequestChangeAttribute();
+		x = *(double*) dmem;
+		x += inv;
+		x *= 0.5;
+		gm_QueuedCommandCount++;
+		cm_RequestChangeFloat(*(int*) (e + 4), 0x1e4, -(*(float*) (e + 0x1e4) - x));
+		inv = (-(*(float*) (e + 0xb4) - 0.95 * *(float*) (e + 0xb4)));
+		cm_BeginSecondaryPacketDelta((int*) e);
+		cm_AppendDesireDelta(3, *(int*) &inv);
+		cm_SendChangeDesire();
+		gm_QueuedCommandCount++;
+	}
+	gm_QueuedCommandCount = 0;
+}
+#endif
+
+/* --- gm_AdvanceRoundCounters.c --- */
+extern unsigned char g_91b580[], g_91b584[];
+extern unsigned char g_91b5c4[], g_91b5c8[];
+extern unsigned char g_91b608[], g_91b60c[];
+extern unsigned char g_91b64c[], g_91b650[];
+extern unsigned char g_91b690[], g_91b694[];
+extern int g_91b5c0, g_91b604, g_91b648, g_91b68c, g_91b6d0;
+extern int g_6f1b98;
+extern unsigned char g_770d18[], g_7d6118[];
+typedef struct {
+	unsigned char padding[0x247];
+	unsigned char level;
+	unsigned char tail[5];
+} EntityType;
+extern EntityType* g_7e3f30;
+typedef struct {
+	unsigned char type;
+	unsigned char before_counter[0x4c];
+	unsigned char counter[4];
+	unsigned char before_extra[0x18];
+	unsigned char extra[4];
+	unsigned char tail[0x3c];
+} EntityInstance;
+extern EntityInstance* g_889f74;
+
+void* memmove(void*, const void*, unsigned int);
+int gm_CalcEntityTaxSlots(unsigned short, int*, int);
+void cm_StepCommandQueue(void);
+void gm_ApplyFaithLaw(void);
+/* ADDRESS: GOLDTL 0x004fd280 */
+/* ADDRESS: GOLDDETL 0x004e8db0 */
+/* ADDRESS: GOLD 0x004fabe0 */
+/* ADDRESS: GOLDDE 0x004fabe0 */
+void gm_AdvanceRoundCounters(int flag)
+{
+	unsigned char* p;
+	unsigned char* ent;
+	int out[14];
+	int vals[8];
+	int i;
+	int n;
+	int count;
+	unsigned int type;
+
+	memmove(g_91b580, g_91b584, 0x40);
+	memmove(g_91b5c4, g_91b5c8, 0x40);
+	memmove(g_91b608, g_91b60c, 0x40);
+	memmove(g_91b64c, g_91b650, 0x40);
+	memmove(g_91b690, g_91b694, 0x40);
+	g_91b5c0 = 0;
+	g_91b604 = 0;
+	g_91b648 = 0;
+	g_91b68c = 0;
+	g_91b6d0 = 0;
+	g_6f1b98 = 0;
+	i = 0;
+	p = g_770d18;
+	do {
+		gm_CalcEntityTaxSlots(i, out, flag);
+		count = g_6f1b98;
+		*(int*) (p + 4) = 0;
+		*(int*) p = 0;
+		if (count > 0x40) {
+			cm_StepCommandQueue();
+			g_6f1b98 = 0;
+		}
+		p += 0x21c;
+		i++;
+	} while ((int) p < (int) g_7d6118);
+
+	if (flag & 1) {
+		gm_ApplyFaithLaw();
+	}
+	if (flag & 1) {
+		ent = (unsigned char*) gm_StartFilteredEntitySearch(1, 5, 7);
+		if (ent != 0) {
+			n = 0;
+			do {
+				if (n >= 8) {
+					break;
+				}
+				if (*(unsigned short*) (ent + 0x27) != 0xffff) {
+					type = ent[0];
+					((unsigned char**) out)[n] = ent;
+					vals[n] = ((volatile EntityType*) &g_7e3f30[type])->level;
+					n++;
+				}
+				ent = (unsigned char*) gm_FindNextFilteredEntity();
+			} while (ent != 0);
+		}
+	}
+
+	i = 0;
+	do {
+		*(int*) g_889f74[i].counter = 0;
+		if (g_889f74[i].type >= 0xb && g_889f74[i].type <= 0xd) {
+			*(int*) g_889f74[i].extra = 0;
+		}
+		i++;
+	} while (i < 0x100);
+}
+
+/* --- gm_FindRichestEntity.c --- */
+static int gm_RichestEntityYear = -1;
+static int gm_RichestEntityWealth = -1000000;
+static int* gm_RichestEntity;
+
+/* ADDRESS: GOLDTL 0x004fd400 */
+/* ADDRESS: GOLDDETL 0x004e8f30 */
+/* ADDRESS: GOLDDE 0x004fad60 */
+int gm_FindRichestEntity(short* out, int* value)
+{
+	int* rec;
+	int now;
+	int limit;
+	int best;
+	int i;
+	int v;
+	unsigned char* p;
+	int ret;
+
+	now = gm_GameTime.a;
+	rec = gm_RichestEntity;
+	best = -100000;
+	limit = 0xffff;
+	if (rec == 0 || gm_RichestEntityYear < now || *(unsigned short*) rec == 0xffff || ((unsigned char*) rec)[8] == 0) {
+		gm_RichestEntityYear = now;
+		i = 0;
+		p = (unsigned char*) gm_EntitySlotTable + 2;
+		while ((int) p < (int) gm_EntitySlotTable + 0x65402) {
+			if (*(unsigned short*) (p - 2) != 0xffff && *p < 0xa && p[6] > 0) {
+				v = gm_CalcPersonWealth(i);
+				if (v > best) {
+					best = v;
+					limit = i;
+				}
+			}
+			p += 0x21c;
+			i++;
+		}
+		if (limit != 0xffff) {
+			rec = (int*) (gm_EntitySlotTable + limit * 0x21c);
+			gm_RichestEntityWealth = best;
+			gm_RichestEntity = rec;
+		}
+		else {
+			rec = 0;
+			gm_RichestEntity = rec;
+			gm_RichestEntityWealth = 0xc80;
+		}
+	}
+	if (rec != 0) {
+		ret = 1;
+		*out = *(short*) rec;
+	}
+	else {
+		ret = 0;
+		*out = -1;
+	}
+	*value = gm_RichestEntityWealth;
+	return ret;
+}
+
+/* --- gm_ApplyPredigtCollection.c --- */
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
+
+/* ADDRESS: GOLDTL 0x004fd4f0 */
+/* ADDRESS: GOLDDETL 0x004e9020 */
+/* ADDRESS: GOLDDE 0x004fae50 */
+int gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
+{
+	GM_LAW_ENTRY law;
+	union {
+		short richest_slot;
+		float multiplier;
+	} scratch;
+	int donor_count;
+	int total_donations;
+	float mood_delta;
+	/* Round wealth to single precision before both divisions. */
+	volatile float divisor;
+	int richest_wealth;
+	int skill_value;
+
+	PREDIGT_ENTITY* building_entity;
+	PREDIGT_ENTITY* donor;
+	float donation_factor;
+	float rank_factor;
+	int i;
+	int donation;
+
+	total_donations = 0;
+	donor_count = 0;
+	gm_FindRichestEntity(&scratch.richest_slot, &richest_wealth);
+	if (building->slot_index.u16 == 0xffff) {
+		return 0;
+	}
+	building_entity = &((PREDIGT_ENTITY*) gm_EntitySlotTable)[building->slot_index.u16];
+	gm_GetEntitySkill((char*) building_entity, 4);
+	gm_GetLawEntry(2, &law);
+	scratch.multiplier = gm_GetBuildingTechEffect((int) building, 9, 1) * 0.0125f + 1.0f;
+	for (i = 0; i < 768; i++) {
+		donor = &((PREDIGT_ENTITY*) gm_EntitySlotTable)[i];
+		if (donor->entity_index == 0xffff || donor->kind == 6 || donor->kind == 7 || donor->kind == 8 ||
+			donor->kind >= 10) {
+			continue;
+		}
+		if (donor->entity_id == building_entity->entity_id) {
+			continue;
+		}
+		rank_factor = donor->rank * 0.25f;
+		if (donor->side == building_entity->side) {
+			donation_factor = rank_factor * scratch.multiplier;
+			mood_delta = 0.05f;
+		}
+		else {
+			if (law.value == 2) {
+				donation_factor = rank_factor * (double) scratch.multiplier * 0.8;
+			}
+			else if (building_entity->side == law.value) {
+				donation_factor = rank_factor * (double) scratch.multiplier * 0.7;
+			}
+			else {
+				donation_factor = rank_factor * (double) scratch.multiplier * 0.6;
+			}
+			mood_delta = -0.05f;
+		}
+		if (!(donation_factor >= gm_RandomFloat01() * 2.0f)) {
+			continue;
+		}
+		divisor = richest_wealth;
+		donation =
+			((MAX(gm_CalcPersonWealth(donor->entity_index) / divisor * 160.0f, 0.0f) + 160.0f) * donation_factor);
+		total_donations += donation;
+		cm_RequestTransferCurrencyNoKill(-1, donor->entity_id, gm_ActiveTownIndex, donation);
+		donor_count++;
+		if (donor->mood < 0.95f && donor->mood > 0.05f) {
+			cm_RequestChangeFloat(donor->entity_id, 0x1d0, mood_delta);
+		}
+		if (out->preacher != 0) {
+			skill_value = (gm_CalcSkillDuelScore((char*) building_entity, (char*) donor, 4) * 10.0f + 1.0f);
+			cm_RequestCopyEntityData(out->preacher->entity_id, donor->entity_id, skill_value, 1);
+		}
+	}
+	out->donor_count = donor_count;
+	out->total_donations = total_donations;
+	return 1;
+}
+
+/* --- gm_ApplyFaithLaw.c --- */
+void cm_RequestChangeAttribute(void);
+void cm_StepCommandQueue(void);
+typedef struct FAITH_SLOT {
+	unsigned short id;
+	unsigned char kind;
+	char pad3;
+	int entity_id;
+	char pad8[2];
+	unsigned short age;
+	unsigned char faith;
+	char padd[0x170 - 0xd];
+	char* house;
+	char pad174[0x1d0 - 0x174];
+	float piety;
+	char pad1d4[0x21c - 0x1d4];
+} FAITH_SLOT;
+#if defined(REBREW_GOLD)
+int gm_TryRecordCrime(int, int, int, int, int);
+#define GM_RECORD_CRIME gm_TryRecordCrime
+#define FAITH_SCAN_START ((int) gm_EntitySlotTable + 0x2)
+#else
+int gm_TryRecordCrime(int, int, int, int, int);
+#define GM_RECORD_CRIME gm_TryRecordCrime
+#define FAITH_SCAN_START ((int) gm_EntitySlotTable + 0x2)
+#endif
+
+extern int gm_QueuedCommandCount;
+
+/* Per-frame object tick: on every fourth frame, walks the object table and
+ * either advances the animation of the visible objects or updates the state of
+ * the objects selected by the current filter. */
+
+/* ADDRESS: GOLDTL 0x004fd780 */
+/* ADDRESS: GOLDDETL 0x004e92b0 */
+/* ADDRESS: GOLDDE 0x004fb0e0 */
+void gm_ApplyFaithLaw(void)
+{
+	GM_LAW_ENTRY info;
+	int faith_law_mode;
+	int new_faith_value;
+	int arg;
+	int i;
+	int excluded_faith_state;
+	int crime;
+
+	if (((*(int*) &gm_GameTime) % 4) != 0) {
+		return;
+	}
+	gm_GetLawEntry(2, &info);
+	faith_law_mode = info.value;
+	if (faith_law_mode == 2) {
+		gm_QueuedCommandCount = 0;
+		for (i = 0; i < 768; i++) {
+			if (((FAITH_SLOT*) g_slot_table)[i].id != 0xffff) {
+				if (((FAITH_SLOT*) g_slot_table)[i].kind < 10 && ((FAITH_SLOT*) g_slot_table)[i].kind > 0 &&
+					((FAITH_SLOT*) g_slot_table)[i].kind != 6 && ((FAITH_SLOT*) g_slot_table)[i].kind != 7 &&
+					((FAITH_SLOT*) g_slot_table)[i].kind != 8 && ((FAITH_SLOT*) g_slot_table)[i].age >= 0xc) {
+					if (gm_RandomFloat01() * 0.2f > ((FAITH_SLOT*) g_slot_table)[i].piety) {
+						new_faith_value = (((FAITH_SLOT*) g_slot_table)[i].faith == 0);
+						cm_RequestChangeFloat(
+							((FAITH_SLOT*) g_slot_table)[i].entity_id,
+							0x1d0,
+							gm_RandomFloat01() * 0.5f + 0.25f
+						);
+						gm_QueuedCommandCount++;
+						cm_BeginPacketFieldDelta(
+							&((FAITH_SLOT*) g_slot_table)[i],
+							((FAITH_SLOT*) g_slot_table)[i].entity_id
+						);
+						cm_AppendPacketFieldDelta(1, 1, 0xc, &new_faith_value);
+						cm_RequestChangeAttribute();
+						gm_QueuedCommandCount++;
+						if (gm_QueuedCommandCount > 0x40) {
+							cm_StepCommandQueue();
+							gm_QueuedCommandCount = 0;
+						}
+					}
+				}
+			}
+		}
+		gm_QueuedCommandCount = 0;
+		return;
+	}
+	if (faith_law_mode == 0) {
+		excluded_faith_state = 0;
+		crime = 1;
+	}
+	else {
+		excluded_faith_state = 1;
+		crime = 0;
+	}
+	gm_QueuedCommandCount = 0;
+	for (i = 0; i < 768; i++) {
+		if (((FAITH_SLOT*) g_slot_table)[i].id != 0xffff) {
+			if (((FAITH_SLOT*) g_slot_table)[i].kind < 10 && ((FAITH_SLOT*) g_slot_table)[i].kind > 0 &&
+				((FAITH_SLOT*) g_slot_table)[i].kind != 6 && ((FAITH_SLOT*) g_slot_table)[i].kind != 7 &&
+				((FAITH_SLOT*) g_slot_table)[i].kind != 8 && ((FAITH_SLOT*) g_slot_table)[i].age >= 0xc &&
+				((FAITH_SLOT*) g_slot_table)[i].faith != excluded_faith_state) {
+				arg = -1;
+				if (((FAITH_SLOT*) g_slot_table)[i].house != 0) {
+					arg = *(int*) (((FAITH_SLOT*) g_slot_table)[i].house + 1);
+				}
+				if (GM_RECORD_CRIME(2, crime, ((FAITH_SLOT*) g_slot_table)[i].entity_id, -1, arg) != -1) {
+					gm_QueuedCommandCount++;
+				}
+				if (((FAITH_SLOT*) g_slot_table)[i].piety > 0.1f) {
+					cm_RequestChangeFloat(((FAITH_SLOT*) g_slot_table)[i].entity_id, 0x1d0, -0.1f);
+				}
+				gm_QueuedCommandCount++;
+				if (gm_QueuedCommandCount > 0x40) {
+					cm_StepCommandQueue();
+					gm_QueuedCommandCount = 0;
+				}
+			}
+		}
+	}
+	gm_QueuedCommandCount = 0;
+}
+
+/* --- gm_FindOrAllocHeadSet.c --- */
+/* clang-format off */
+/* clang-format on */
+
+/* SIZE 0x44 */
+/* ADDRESS: GOLDDETL 0x004e9500 */
+/* ADDRESS: GOLDDE 0x004fb330 */
+HEAD_SET* gm_FindOrAllocHeadSet(int which, int key)
+{
+	HEAD_SET* base;
+	int i;
+
+	i = 0;
+	if (which == 0) {
+		base = gm_MaleHeadSets;
+	}
+	else if (which == 1) {
+		base = gm_FemaleHeadSets;
+	}
+	else {
+		return 0;
+	}
+	for (; i < 0x5f; i++) {
+		if (base[i].key == 0) {
+			break;
+		}
+		if (base[i].key == key) {
+			gm_ResolveHeadSetIcons(&base[i]);
+			return &base[i];
+		}
+	}
+	return &base[i];
+}
+
+/* --- gm_SelectEntityHeadSet.c --- */
+/* Next gm_PortraitHeadSets slot to overwrite. */
+/* ADDRESS: GOLDTL 0x00773d60 */
+/* ADDRESS: GOLDDETL 0x0071d080 */
+int gm_HeadSetRotationIdx;
+
+/* Head sets built from an entity's own model name and portrait. */
+/* ADDRESS: GOLDTL 0x0099ed60 */
+/* ADDRESS: GOLDDETL 0x00946e00 */
+HEAD_SET gm_PortraitHeadSets[8];
+
+#define ADDR_7F4E94 ((int) gm_EntitySlotTable + 0x1f4)
+#define HEAD_GENDER ((int) gm_EntitySlotTable + 0x9)
+#define HEAD_PORTRAIT ((int) gm_EntitySlotTable + 0x18c)
+#define HEAD_SPECIAL ((int) gm_EntitySlotTable + 0x165)
+
+/* ADDRESS: GOLDTL 0x004fda30 */
+/* ADDRESS: GOLDDETL 0x004e9560 */
+/* ADDRESS: GOLD 0x004fb390 */
+/* ADDRESS: GOLDDE 0x004fb390 */
+HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
+{
+	HEAD_SET* headSet;
+	char* srcName;
+	int* headEntry;
+	int entOff;
+	int idx;
+	int portraitId;
+	int dstOff;
+	int i;
+
+	headSet = 0;
+	idx = 0;
+	entOff = entityIndex * 0x21c;
+	if (!*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x164))) {
+		if ((float) *(unsigned short*) (entOff + ((int) gm_EntitySlotTable + 0xa)) <
+			*(float*) (entOff + ((int) gm_EntitySlotTable + 0x20))) {
+			return *(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 0 ? &gm_BoyHeadSet
+																					  : &gm_GirlHeadSet;
+		}
+	}
+	srcName = (char*) (entOff + ((int) gm_EntitySlotTable + 0x1f4));
+	if (*srcName && (portraitId = *(int*) (entOff + ((int) gm_EntitySlotTable + 0x18c))) != -1) {
+		char ch;
+		char* cp;
+		char* dst;
+		gm_HeadSetRotationIdx = (gm_HeadSetRotationIdx + 1) % 8;
+		idx = gm_HeadSetRotationIdx;
+		cp = srcName;
+		dst = gm_PortraitHeadSets[idx].name;
+		do {
+			ch = *cp;
+			*dst = ch;
+			cp++;
+			dst++;
+		} while (ch);
+		for (i = 0; i < 4; i++) {
+			gm_PortraitHeadSets[idx].head[i] = portraitId - 0x639;
+		}
+		return &gm_PortraitHeadSets[idx];
+	}
+	if (*(char*) (entOff + ((int) gm_EntitySlotTable + 0x2)) == 0x11) {
+		dstOff = (gm_RandomMod(3) & 0xffff) * 0x44;
+		return (HEAD_SET*) (dstOff + ((int) gm_SpyHeadSets));
+	}
+	if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x164))) {
+		if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 0) {
+			headSet = (HEAD_SET*) gm_MaleHeadSets;
+		}
+		else if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 1) {
+			headSet = (HEAD_SET*) gm_FemaleHeadSets;
+		}
+		headEntry = (int*) headSet;
+		for (; idx < 0x5f; idx++, headEntry = (int*) ((char*) headEntry + 0x44)) {
+			if (*headEntry == 0) {
+				break;
+			}
+			if (*headEntry == *(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x164))) {
+				gm_ResolveHeadSetIcons(&headSet[idx]);
+				return &headSet[idx];
+			}
+		}
+		return &headSet[idx];
+	}
+	if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x165))) {
+		if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 0) {
+			headSet = (HEAD_SET*) gm_WorkerMaleHeadSets;
+		}
+		else if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 1) {
+			headSet = (HEAD_SET*) gm_WorkerFemaleHeadSets;
+		}
+		headEntry = (int*) headSet;
+		do {
+			if (*headEntry == 0) {
+				break;
+			}
+			if (*headEntry == *(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x165))) {
+				gm_ResolveHeadSetIcons(&headSet[idx]);
+				return &headSet[idx];
+			}
+			idx++;
+			headEntry = (int*) ((char*) headEntry + 0x44);
+		} while (idx < 0x23);
+		if (idx < 0x23) {
+			return &headSet[idx];
+		}
+	}
+	if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 0) {
+		headSet = (HEAD_SET*) gm_WorkerMaleHeadSets;
+	}
+	else if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 1) {
+		headSet = (HEAD_SET*) gm_WorkerFemaleHeadSets;
+	}
+	return headSet;
+}
+
+/* --- gm_PickRandomWorkerHeadSet.c --- */
+/* clang-format off */
+/* clang-format on */
+
+/* SIZE 0x44 */
+HEAD_SET* gm_PickRandomWorkerHeadSet(void)
+{
+	switch ((unsigned short) gm_RandomMod(4)) {
+	case 0:
+		return &gm_WorkerMaleHeadSets[(unsigned short) gm_RandomMod(0x19)];
+	case 1:
+		return &gm_WorkerFemaleHeadSets[(unsigned short) gm_RandomMod(5)];
+	case 2:
+		return &gm_MaleHeadSets[(unsigned short) gm_RandomMod(0x46)];
+	case 3:
+		return &gm_FemaleHeadSets[(unsigned short) gm_RandomMod(0x46)];
+	}
+	return 0;
+}
+
+/* --- d3_UpdateEntityTextureVariant.c --- */
+extern char SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
+
+/* ADDRESS: GOLDTL 0x004fdcf0 */
+/* ADDRESS: GOLDDETL 0x004e9770 */
+/* ADDRESS: GOLDDE 0x004fb5a0 */
+void d3_UpdateEntityTextureVariant(int* entityRecord)
+{
+	char* sceneObject;
+	char* sceneContext;
+	char* textureResource;
+	char* variantInfo;
+	unsigned int variantIndex;
+
+	variantIndex = 0;
+	if (entityRecord == 0) {
+		return;
+	}
+	sceneObject = *(char**) ((char*) entityRecord + 0x184);
+	if (sceneObject == 0) {
+		return;
+	}
+	sceneContext = *(char**) (sceneObject + 0x34);
+	textureResource = *(char**) (sceneContext + 0x1ec) + 0xf4;
+#if defined(REBREW_GOLD)
+	variantInfo = *(char**) (textureResource + 0x10);
+#else
+	variantInfo = *(char**) (textureResource + 0x318);
+#endif
+	if (*(char**) (sceneObject + 0x88) != d3_Universes) {
+#if defined(REBREW_GOLD)
+		if (*(int*) (variantInfo + 0x1e4) <= 4) {
+			variantIndex = (unsigned int) entityRecord[1] % (unsigned int) *(int*) (variantInfo + 0x1e4);
+		}
+		else {
+			variantIndex = (unsigned int) entityRecord[1] & 3;
+		}
+#else
+		if (*(int*) (variantInfo + 0x1e8) <= 4) {
+			variantIndex = (unsigned int) entityRecord[1] % (unsigned int) *(int*) (variantInfo + 0x1e8);
+		}
+		else {
+			variantIndex = (unsigned int) entityRecord[1] & 3;
+		}
+#endif
+		sceneObject[0x23a] = variantIndex;
+	}
+	if (ch_RenderSceneId == *(int*) (sceneObject + 0x2c)) {
+		SelectTextureSet(sceneContext, textureResource, variantIndex, 1);
+	}
+}
+
+/* --- gm_ResolveHeadSetIcons.c --- */
+/* clang-format off */
+/* clang-format on */
+
+/* SIZE 0x44 */
+/* clang-format off */
+/* clang-format on */
+
+/* ADDRESS: GOLDTL 0x004fdd70 */
+/* ADDRESS: GOLDDETL 0x004e97f0 */
+/* ADDRESS: GOLDDE 0x004fb620 */
+void gm_ResolveHeadSetIcons(HEAD_SET* hs)
+{
+	char base[0x80];
+	char kind[0x80];
+	char icon[0x80];
+	char* p;
+	int j;
+	int i;
+	int* slot;
+
+	if (hs->head[0] != 0xff) {
+		return;
+	}
+	strcpy(base, hs->name);
+	p = strrchr(base, '_');
+	if (p != 0) {
+		strcpy(kind, p + 1);
+		*p = 0;
+	}
+	for (i = 0, slot = hs->head; i < 4; i++, slot++) {
+		sprintf(icon, "%s_HEAD%i_%s_ICON.bmp", base, i, kind);
+		*slot = 0xff;
+		for (j = 0; j < gm_HeadIconCount; j++) {
+			if (gm_HeadIconEntries[j * 0x30] == 0) {
+				break;
+			}
+			if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
+				*slot = j;
+				goto next;
+			}
+		}
+		sprintf(icon, "%s_HEAD%i_ICON.bmp", base, i);
+		*slot = 0xff;
+		for (j = 0; j < gm_HeadIconCount; j++) {
+			if (gm_HeadIconEntries[j * 0x30] == 0) {
+				break;
+			}
+			if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
+				*slot = j;
+				goto next;
+			}
+		}
+	next:;
+	}
+}
+
+/* --- gm_FindHeadIconIndex.c --- */
+int strcmpi(const char* a, const char* b);
+
+/* ADDRESS: GOLDDETL 0x004e9940 */
+/* ADDRESS: GOLDDE 0x004fb770 */
+int gm_FindHeadIconIndex(char* name)
+{
+	char base[128];
+	char full[128];
+	char suffix[128];
+	char* p;
+	int result;
+	int i;
+	int j;
+
+	result = 0xff;
+	strcpy(base, name);
+	p = strrchr(base, '_');
+	if (p != 0) {
+		strcpy(suffix, p + 1);
+		*p = 0;
+	}
+	for (i = 0; i < 4 && result == 0xff; i++) {
+		sprintf(full, "%s_HEAD%i_%s_ICON.bmp", base, i, suffix);
+		if (strstr(base, "zigeunermeister") != 0) {
+			sprintf(full, "%s_HEAD%i_ICON.bmp", base, i);
+		}
+		for (j = 0; j < gm_HeadIconCount; j++) {
+			if (gm_HeadIconEntries[j * 0x30] == 0) {
+				break;
+			}
+			if (strcmpi(full, gm_HeadIconEntries + j * 0x30) == 0) {
+				result = j;
+				break;
+			}
+		}
+	}
+	if (result == 0xff) {
+		return 0;
+	}
+	return result;
+}
+
+/* --- ch_AssignHeadIcon.c --- */
+#if defined(REBREW_GOLD)
+/* clang-format off */
+/* clang-format on */
+
+/* SIZE 0x190 */
+typedef struct Figure {
+	unsigned short id;
+	char pad2[2];
+	unsigned int seed;
+	char pad8[0x184 - 8];
+	char* model;
+	char pad188[4];
+	int icon;
+} Figure;
+
+/* SIZE 0x44 */
+/* clang-format off */
+/* clang-format on */
+/* ADDRESS: GOLD 0x004fb890 */
+void ch_AssignHeadIcon(Figure* f)
+{
+	char icon[0x80];
+	int i;
+	int j;
+	int found;
+
+	found = 0;
+	if (f == 0) {
+		return;
+	}
+	if (f->model != 0 && gm_HeadIconEntries != 0) {
+		int lod;
+		char* o;
+		char* lst;
+		char* name;
+
+		if (*(char**) (f->model + 0x88) == d3_Universes) {
+			return;
+		}
+		o = *(char**) (*(char**) (f->model + 0x34) + 0x1ec) + 0xf4;
+		lst = *(char**) (o + 0x10);
+		lod = *(unsigned char*) (o + 0x195);
+		for (i = 0; i < *(int*) (lst + 0x1e0); i++) {
+			if (found != 0) {
+				return;
+			}
+			name = *(char**) (lst + 0x204) + (*(int*) (lst + 0x1e0) * lod + i) * 0x40;
+			if (*name == 0) {
+				continue;
+			}
+			if (strstr(name, "kopf") != 0 || strstr(name, "KOPF") != 0 || strstr(name, "HEAD") != 0 ||
+				strstr(name, "head") != 0) {
+				sprintf(icon, "%s_ICON.bmp", name);
+				for (j = 0; j < gm_HeadIconCount; j++) {
+					if (gm_HeadIconEntries[j * 0x30] == 0) {
+						break;
+					}
+					if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
+						found = 1;
+						f->icon = j + 0x639;
+						break;
+					}
+				}
+			}
+		}
+		if (found != 0) {
+			return;
+		}
+	}
+	else {
+		HEAD_SET* hs;
+		int n;
+		char base[0x80];
+		char kind[0x80];
+		char* p;
+
+		hs = gm_SelectEntityHeadSet(f->id);
+		n = 0;
+		if (hs->head[0] == 0xff) {
+			strcpy(base, hs->name);
+			p = strrchr(base, '_');
+			if (p != 0) {
+				strcpy(kind, p + 1);
+				*p = 0;
+			}
+			hs->head[0] = 0;
+			for (i = 0; i < 4; i++) {
+				sprintf(icon, "%s_HEAD%i_%s_ICON.bmp", base, i, kind);
+				if (strstr(base, "zigeunermeister") != 0) {
+					sprintf(icon, "%s_HEAD%i_ICON.bmp", base, i);
+				}
+				hs->head[i] = 0xff;
+				for (j = 0; j < gm_HeadIconCount; j++) {
+					if (gm_HeadIconEntries[j * 0x30] == 0) {
+						break;
+					}
+					if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
+						hs->head[i] = j;
+						break;
+					}
+				}
+			}
+		}
+		for (; n < 4; n++) {
+			if (hs->head[n] == 0xff) {
+				break;
+			}
+		}
+		if (n != 0) {
+			f->icon = hs->head[f->seed % n] + 0x639;
+			return;
+		}
+	}
+	f->icon = 0x639;
+}
+#else
+/* clang-format off */
+/* clang-format on */
+
+/* SIZE 0x190 */
+typedef struct Figure {
+	unsigned short id;
+	char pad2[2];
+	unsigned int seed;
+	char pad8[0x184 - 8];
+	char* model;
+	char pad188[4];
+	int icon;
+} Figure;
+
+/* SIZE 0x44 */
+/* clang-format off */
+/* clang-format on */
+/* ADDRESS: GOLDTL 0x004fdfe0 */
+/* ADDRESS: GOLDDE 0x004fb890 */
+/* ADDRESS: GOLDDETL 0x004e9a60 */
+void ch_AssignHeadIcon(Figure* f)
+{
+	char icon[0x80];
+	int i;
+	int j;
+	int found;
+
+	found = 0;
+	if (f == 0) {
+		return;
+	}
+	if (f->model != 0 && gm_HeadIconEntries != 0) {
+		int lod;
+		char* o;
+		char* lst;
+		char* name;
+
+		if (*(char**) (f->model + 0x88) == d3_Universes) {
+			return;
+		}
+		o = *(char**) (*(char**) (f->model + 0x34) + 0x1ec) + 0xf4;
+		lst = *(char**) (o + 0x318);
+		lod = *(unsigned char*) (o + 0x4a1);
+		for (i = 0; i < *(int*) (lst + 0x1e4) && found == 0; i++) {
+			name = *(char**) (lst + 0x200) + (*(int*) (lst + 0x1e4) * lod + i) * 0x40;
+			if (*name == 0) {
+				continue;
+			}
+			if (strstr(name, "kopf") != 0 || strstr(name, "KOPF") != 0 || strstr(name, "HEAD") != 0 ||
+				strstr(name, "head") != 0) {
+				sprintf(icon, "%s_ICON.bmp", name);
+				for (j = 0; j < gm_HeadIconCount; j++) {
+					if (gm_HeadIconEntries[j * 0x30] == 0) {
+						break;
+					}
+					if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
+						found = 1;
+						f->icon = j + 0x639;
+						break;
+					}
+				}
+			}
+		}
+		if (found != 0) {
+			return;
+		}
+	}
+	else {
+		HEAD_SET* hs;
+		int n;
+		char base[0x80];
+		char kind[0x80];
+		char* p;
+
+		hs = gm_SelectEntityHeadSet(f->id);
+		n = 0;
+		if (hs->head[0] == 0xff) {
+			strcpy(base, hs->name);
+			p = strrchr(base, '_');
+			if (p != 0) {
+				strcpy(kind, p + 1);
+				*p = 0;
+			}
+			hs->head[0] = 0;
+			for (i = 0; i < 4; i++) {
+				sprintf(icon, "%s_HEAD%i_%s_ICON.bmp", base, i, kind);
+				if (strstr(base, "zigeunermeister") != 0) {
+					sprintf(icon, "%s_HEAD%i_ICON.bmp", base, i);
+				}
+				hs->head[i] = 0xff;
+				for (j = 0; j < gm_HeadIconCount; j++) {
+					if (gm_HeadIconEntries[j * 0x30] == 0) {
+						break;
+					}
+					if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
+						hs->head[i] = j;
+						break;
+					}
+				}
+			}
+		}
+		for (; n < 4; n++) {
+			if (hs->head[n] == 0xff) {
+				break;
+			}
+		}
+		if (n != 0) {
+			f->icon = hs->head[f->seed % n] + 0x639;
+			return;
+		}
+	}
+	f->icon = 0x639;
+}
+#endif
+
+/* --- ch_SpawnEntityCharacter.c --- */
+#if defined(REBREW_GOLD)
+extern int d3_CurrentContextIndex;
+char* ch_CreateAtPosition(char*, float*);
+int sprintf(char*, const char*, ...);
+void d3_SetObjectRotation(char*, int*);
+/* ADDRESS: GOLD 0x004fbb80 */
+/* ADDRESS: GOLDDE 0x004fbb80 */
+int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr, int parentObj, int* dummyName)
+{
+	int savedContext;
+	int found;
+	float def[4];
+	float opt[4];
+	int* rot;
+	int* pos;
+	int dummy_or_head_set;
+	char* character_asset_name;
+
+	savedContext = d3_CurrentContextIndex;
+	found = 0;
+	def[0] = 0.0f;
+	def[1] = 0.0f;
+	def[2] = 0.0f;
+	def[3] = 0.0f;
+	pos = posPtr;
+	if (pos == 0) {
+		pos = (int*) def;
+	}
+	rot = rotPtr;
+	if (rot == 0) {
+		rot = (int*) def;
+	}
+	if (sceneCtx < 0) {
+		return 0;
+	}
+	d3_SelectSceneContext(sceneCtx, 1);
+	if (dummyName != 0) {
+		dummy_or_head_set = d3_FindSceneObject(parentObj, 0x100, 0, dummyName);
+		if (dummy_or_head_set != 0) {
+			found = 1;
+		}
+	}
+	if (found || pos != 0 || rot != 0) {
+		if (found) {
+			d3_TransformPoint(dummy_or_head_set, (int) ((char*) dummy_or_head_set + 0x4c), opt);
+		}
+		else {
+			*(int*) &opt[0] = pos[0];
+			*(int*) &opt[1] = pos[1];
+			*(int*) &opt[2] = pos[2];
+		}
+		dummy_or_head_set = (int) gm_SelectEntityHeadSet(*(unsigned short*) entity);
+		if (dummy_or_head_set != 0) {
+			character_asset_name = (char*) (dummy_or_head_set + 4);
+			*(char**) (entity + 0x184) = ch_CreateAtPosition(character_asset_name, opt);
+			if (*(char**) (entity + 0x184) != 0) {
+				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), "sp_%i", *(int*) (entity + 4));
+				*(void**) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x200) = (void*) entity;
+				*(int*) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x48) = *(unsigned short*) entity | 0x3000000;
+				if (rotPtr != 0) {
+					d3_SetObjectRotation(*(char**) (*(char**) (entity + 0x184) + 0x34), rotPtr);
+				}
+				strcpy(entity + 0x1f4, character_asset_name);
+				d3_UpdateEntityTextureVariant((int*) entity);
+				ch_AssignHeadIcon((Figure*) entity);
+			}
+		}
+	}
+	d3_SelectSceneContext(savedContext, 1);
+	return *(int*) (entity + 0x184);
+}
+#else
+char* ch_CreateAtPosition(char*, float*);
+void d3_SetObjectRotation(char*, int*);
+/* ADDRESS: GOLDTL 0x004fe2e0 */
+/* ADDRESS: GOLDDETL 0x004e9d60 */
+int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr, int parentObj, int* dummyName)
+{
+	int savedContext;
+	int found;
+	float def[4];
+	float opt[4];
+	int* rot;
+	int* pos;
+	int dummy_or_head_set;
+	char* character_asset_name;
+
+	savedContext = d3_CurrentContextIndex;
+	found = 0;
+	def[0] = 0.0f;
+	def[1] = 0.0f;
+	def[2] = 0.0f;
+	def[3] = 0.0f;
+	pos = posPtr;
+	if (pos == 0) {
+		pos = (int*) def;
+	}
+	rot = rotPtr;
+	if (rot == 0) {
+		rot = (int*) def;
+	}
+	if (sceneCtx < 0) {
+		return 0;
+	}
+	d3_SelectSceneContext(sceneCtx, 1);
+	if (dummyName != 0) {
+		dummy_or_head_set = d3_FindSceneObject(parentObj, 0x100, 0, dummyName);
+		if (dummy_or_head_set != 0) {
+			found = 1;
+		}
+	}
+	if (found || pos != 0 || rot != 0) {
+		if (found) {
+			d3_TransformPoint(dummy_or_head_set, (int) ((char*) dummy_or_head_set + 0x4c), opt);
+		}
+		else {
+			*(int*) &opt[0] = pos[0];
+			*(int*) &opt[1] = pos[1];
+			*(int*) &opt[2] = pos[2];
+		}
+		dummy_or_head_set = (int) gm_SelectEntityHeadSet(*(unsigned short*) entity);
+		if (dummy_or_head_set != 0) {
+			character_asset_name = (char*) (dummy_or_head_set + 4);
+			*(char**) (entity + 0x184) = ch_CreateAtPosition(character_asset_name, opt);
+			if (*(char**) (entity + 0x184) != 0) {
+				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), "sp_%i", *(int*) (entity + 4));
+				*(void**) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x204) = entity;
+				*(int*) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x48) = *(unsigned short*) entity | 0x3000000;
+				if (rotPtr != 0) {
+					d3_SetObjectRotation(*(char**) (*(char**) (entity + 0x184) + 0x34), rotPtr);
+				}
+				strcpy(entity + 0x1f4, character_asset_name);
+				d3_UpdateEntityTextureVariant((int*) entity);
+				ch_AssignHeadIcon((Figure*) entity);
+			}
+		}
+	}
+	d3_SelectSceneContext(savedContext, 1);
+	return *(int*) (entity + 0x184);
+}
+#endif
+
+/* --- init_SpawnBuildingCharacter.c --- */
+char* gm_LookupEntityRecordById(int id);
+char* gm_StartFilteredEntitySearch(int mode, int kind, int type);
+int gm_CheckEntityType(char* e);
+int init_AllocateGebaeudeSceneSlot(char* e);
+int init_EnsureObjektSceneContext(char* q);
+void ch_PreloadCharacterMotions(char* v, int n, ...);
+void ch_SetVisible(char* v, int a);
+
+/* ADDRESS: GOLDDETL 0x004e9ef0 */
+/* ADDRESS: GOLDDE 0x004fbd10 */
+char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
+{
+	int old;
+	ENTITY_SLOT* o;
+	char* b;
+	char* q;
+	char* m;
+	int h;
+
+	q = 0;
+	old = d3_CurrentContextIndex;
+	o = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
+	if (o == 0 || o->character_instance.p != 0) {
+		return 0;
+	}
+	b = gm_StartFilteredEntitySearch(1, 1, type);
+	if (b == 0) {
+		return 0;
+	}
+	if (sub != -1) {
+		q = (char*) gm_QueryEntities(((BUILDING_RECORD*) b)->object_list_head.s32, 1, 1, sub);
+		if (q == 0) {
+			return 0;
+		}
+	}
+	if (gm_CheckEntityType(b)) {
+		h = init_AllocateGebaeudeSceneSlot(b);
+	}
+	else if (q != 0) {
+		h = init_EnsureObjektSceneContext(q);
+	}
+	else {
+		h = 0;
+	}
+	if (h < 0) {
+		return 0;
+	}
+	d3_SelectSceneContext(h, 1);
+	if (q != 0) {
+		m = ch_SelectRandomDummy();
+		if (m != 0) {
+			ch_SpawnEntityCharacter((char*) o, h, (int*) x, (int*) y, 0, (int*) m);
+		}
+		else {
+			ch_SpawnEntityCharacter((char*) o, h, (int*) x, (int*) y, 0, (int*) "dummy_EINGANG");
+		}
+	}
+	else {
+		ch_SpawnEntityCharacter((char*) o, h, 0, 0, ((BUILDING_RECORD*) b)->scene_object.s32, (int*) "dummy_TUER");
+	}
+	if (o->character_instance.p != 0) {
+		ch_PreloadCharacterMotions(o->character_instance.p, 1, "bewegung/gehen");
+	}
+	d3_SelectSceneContext(old, 1);
+	if (o->character_instance.p == 0) {
+		return 0;
+	}
+	*(int*) (o->character_instance.p + 0x2c) = type;
+	*(int*) (o->character_instance.p + 0x30) = sub;
+	if ((d2_VisitedBuilding != 0 && d2_VisitedBuilding != b) ||
+		((*(char**) &d2_InteriorBuilding) != 0 && (*(char**) &d2_InteriorBuilding) != b)) {
+		ch_SetVisible(o->character_instance.p, 0);
+	}
+	return o->character_instance.p;
+}
+
+/* --- gm_AgeAndUpdateEntity.c --- */
+static const float g_662a94 = -1.0f;
+extern float flt_0_0;
+extern char gm_EntityIdField[];
+extern int gm_QueuedCommandCount;
+extern char* cm_PacketDeltaBase;
+extern char str_empty[];
+
+int gm_CanDeleteEntity(char*);
+int gm_DecayServantHealth(char*);
+void cm_AppendCommandSyncField(int, int, char*, void*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestChangeBits(int, int, int, int, int);
+void gm_UpdateEntityPregnancy(char*);
+
+/* ADDRESS: GOLDTL 0x004fe5f0 */
+/* ADDRESS: GOLDDETL 0x004ea070 */
+/* ADDRESS: GOLDDE 0x004fbe90 */
+double gm_AgeAndUpdateEntity(char* entity)
+{
+	char msg[0xf8];
+	char nb[0x200];
+	char c;
+	char kind;
+	float updated_health;
+	float age_or_effective_health;
+	double effective_health;
+	int e;
+	int check_or_tech_effect;
+	unsigned int packed_afflictions;
+	int affliction_counter;
+	unsigned short w = 0;
+
+	if (*(unsigned short*) entity == 0xffff) {
+		return g_662a94;
+	}
+	if (entity[2] == 0x0f) {
+		check_or_tech_effect = gm_CanDeleteEntity(entity);
+		if (check_or_tech_effect != 0) {
+			cm_RequestKillSpieler(*(int*) (entity + 4), 1);
+			gm_QueuedCommandCount += 1;
+		}
+		return g_662a94;
+	}
+	if (entity[2] == 0x14) {
+		check_or_tech_effect = gm_DecayServantHealth(entity);
+		if (check_or_tech_effect == 1) {
+			c = 0;
+			cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
+			cm_AppendCommandSyncField(1, 1, (char*) ((int) entity + (8 - (int) cm_PacketDeltaBase)), &c);
+			cm_SendSetAttribute();
+			memset(msg, 0, sizeof(msg));
+			msg[4] = 0x72;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+
+			msg[0x36] = 2;
+			*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
+
+			*(int*) (msg + 0x58) = *(int*) (entity + 4);
+			cm_SendCopyEntityData(msg);
+			e = *(int*) (entity + 0x16c);
+			if (e != 0 && *(unsigned short*) (e + 0x27) != 0xffff) {
+				kind = *(char*) ((char*) gm_SlotTableKindView + *(unsigned short*) (e + 0x27) * 0x21c);
+				if (kind == 6 || kind == 7) {
+					io_FormatTextBuffer(nb, 0x414a, *(unsigned short*) entity, e);
+					/* cast extra */ he_PostEntityMessage(
+						*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (entity + 0x16c) + 0x27) * 0x21c),
+						-1,
+						nb,
+						0,
+						0x60a,
+						(int) (str_empty)
+					);
+				}
+			}
+		}
+		return flt_0_0;
+	}
+	packed_afflictions = *(int*) (entity + 0x2c);
+	if (packed_afflictions != 0) {
+		if ((packed_afflictions & 0xf) != 0) {
+			if ((packed_afflictions & 0xf) == 1) {
+				packed_afflictions &= 0xfffffff0;
+			}
+			else {
+				packed_afflictions = (packed_afflictions & 0xfffffff0) | ((packed_afflictions >> 1) & 7);
+			}
+		}
+		affliction_counter = (packed_afflictions >> 4) & 0xf;
+		if (affliction_counter != 0) {
+			if (affliction_counter == 1) {
+				packed_afflictions &= 0xffffff0f;
+			}
+			else {
+				packed_afflictions = (packed_afflictions & 0xffffff0f) | ((packed_afflictions >> 1) & 0x70);
+			}
+		}
+		affliction_counter = (packed_afflictions >> 8) & 0xf;
+		if (affliction_counter != 0) {
+			if (affliction_counter == 1) {
+				packed_afflictions &= 0xfffff0ff;
+			}
+			else {
+				packed_afflictions = (packed_afflictions & 0xfffff0ff) | ((packed_afflictions >> 1) & 0x700);
+			}
+		}
+		affliction_counter = (packed_afflictions >> 0xc) & 3;
+		if (affliction_counter != 0) {
+			if (affliction_counter == 1) {
+				packed_afflictions &= 0xffffcfff;
+			}
+			else {
+				packed_afflictions = (packed_afflictions & 0xffffcfff) | ((packed_afflictions >> 1) & 0x1000);
+			}
+		}
+		affliction_counter = (packed_afflictions >> 0xe) & 7;
+		if (affliction_counter != 0) {
+			if (affliction_counter == 1) {
+				packed_afflictions &= 0xfffe3fff;
+			}
+			else {
+				packed_afflictions = (packed_afflictions & 0xfffe3fff) | ((packed_afflictions >> 1) & 0xc000);
+			}
+		}
+		affliction_counter = (packed_afflictions >> 0x11) & 7;
+		if (affliction_counter != 0) {
+			if (affliction_counter == 1) {
+				packed_afflictions &= 0xfff1ffff;
+			}
+			else {
+				packed_afflictions = (packed_afflictions & 0xfff1ffff) | ((packed_afflictions >> 1) & 0x60000);
+			}
+		}
+		affliction_counter = (packed_afflictions >> 0x14) & 7;
+		if (affliction_counter != 0) {
+			if (affliction_counter == 1) {
+				packed_afflictions &= 0xff8fffff;
+			}
+			else {
+				packed_afflictions = (packed_afflictions & 0xff8fffff) | ((packed_afflictions >> 1) & 0x300000);
+			}
+		}
+		affliction_counter = (packed_afflictions >> 0x17) & 3;
+		if (affliction_counter != 0) {
+			if (affliction_counter == 1) {
+				packed_afflictions &= 0xfe7fffff;
+			}
+			else {
+				packed_afflictions = (packed_afflictions & 0xfe7fffff) | ((packed_afflictions >> 1) & 0x800000);
+			}
+		}
+		affliction_counter = (packed_afflictions >> 0x19) & 0xf;
+		if (affliction_counter != 0) {
+			if (affliction_counter == 1) {
+				packed_afflictions &= 0xe1ffffff;
+			}
+			else {
+				packed_afflictions = (packed_afflictions & 0xe1ffffff) | ((packed_afflictions >> 1) & 0xe000000);
+			}
+		}
+		cm_RequestChangeBits(*(int*) (entity + 4), 0x2c, 4, packed_afflictions, -1);
+		gm_QueuedCommandCount += 1;
+	}
+	if ((*(unsigned char*) (entity + 0x1cc) & 2) != 0) {
+		updated_health = *(float*) (entity + 0x1c) - (float) ((gm_RandomMod(0x10) & 0xffff) + 0x11);
+		cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
+		cm_AppendPacketFieldDelta(4, 1, 0x1c, &updated_health);
+		cm_RequestChangeAttribute();
+		gm_QueuedCommandCount += 1;
+		if (updated_health <= 0.0f) {
+			c = 0;
+			cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
+			cm_AppendCommandSyncField(1, 1, (char*) ((int) entity + (8 - (int) cm_PacketDeltaBase)), &c);
+			cm_SendSetAttribute();
+			gm_QueuedCommandCount += 1;
+			memset(msg, 0, sizeof(msg));
+			msg[4] = 0x72;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+
+			msg[0x36] = 2;
+			*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
+
+			*(int*) (msg + 0x58) = *(int*) (entity + 4);
+			cm_SendCopyEntityData(msg);
+			gm_QueuedCommandCount += 1;
+			e = *(int*) (entity + 0x16c);
+			if (e != 0 && *(unsigned short*) (e + 0x27) != 0xffff) {
+				kind = *(char*) ((char*) gm_SlotTableKindView + *(unsigned short*) (e + 0x27) * 0x21c);
+				if (kind == 6 || kind == 7) {
+					io_FormatTextBuffer(nb, 0x1c51, e, *(unsigned short*) entity);
+					/* cast extra */ he_PostEntityMessage(
+						*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (entity + 0x16c) + 0x27) * 0x21c),
+						-1,
+						nb,
+						0,
+						0x60a,
+						(int) (str_empty)
+					);
+					gm_QueuedCommandCount += 1;
+				}
+			}
+		}
+		return updated_health;
+	}
+	age_or_effective_health = *(unsigned short*) (entity + 0xa);
+	if (age_or_effective_health <= *(float*) (entity + 0x20)) {
+		updated_health = ((*(float*) (entity + 0x1c) - *(float*) (entity + 0x10)) / *(float*) (entity + 0x20)) *
+							 age_or_effective_health +
+						 *(float*) (entity + 0x10);
+	}
+	else {
+		float adjusted;
+		float penalty;
+		adjusted = *(float*) (entity + 0x14);
+		if (*(int*) (entity + 0x170) != 0) {
+			check_or_tech_effect = gm_GetBuildingTechEffect(*(int*) (entity + 0x170), 8, 1);
+			penalty = check_or_tech_effect * 0.0125f;
+			penalty *= -3.0f;
+			adjusted += penalty;
+		}
+		updated_health = adjusted / *(float*) (entity + 0x1c);
+		updated_health += *(float*) (entity + 0x1c) - adjusted;
+		cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
+		cm_AppendPacketFieldDelta(4, 1, 0x1c, &updated_health);
+		cm_RequestChangeAttribute();
+		gm_QueuedCommandCount += 1;
+	}
+	effective_health = (double) *(int*) (entity + 0x24) + updated_health;
+	age_or_effective_health = effective_health;
+	if (effective_health <= 0.0) {
+		c = 0;
+		if ((*(unsigned char*) (entity + 0x1cc) & 1) != 0 && entity[2] != 6 && entity[2] != 7) {
+			float cleared_health_adjustment = 0.0f;
+			updated_health = 100.0f;
+			cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
+			cm_AppendPacketFieldDelta(4, 1, 0x1c, &updated_health);
+			cm_AppendPacketFieldDelta(4, 1, 0x24, &cleared_health_adjustment);
+			cm_RequestChangeAttribute();
+			gm_QueuedCommandCount += 1;
+			cm_RequestChangeBits(*(int*) (entity + 4), 0x1cc, 4, 2, 0);
+			gm_QueuedCommandCount = gm_QueuedCommandCount + 1;
+			return updated_health;
+		}
+		cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
+		cm_AppendCommandSyncField(1, 1, (char*) ((int) entity + (8 - (int) cm_PacketDeltaBase)), &c);
+		cm_SendSetAttribute();
+		gm_QueuedCommandCount += 1;
+		memset(msg, 0, sizeof(msg));
+		msg[4] = 0x72;
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
+		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+
+		msg[0x36] = 2;
+		*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
+
+		*(int*) (msg + 0x58) = *(int*) (entity + 4);
+		cm_SendCopyEntityData(msg);
+		gm_QueuedCommandCount += 1;
+		e = *(int*) (entity + 0x16c);
+		if (e != 0 && *(unsigned short*) (e + 0x27) != 0xffff) {
+			kind = *(char*) ((char*) gm_SlotTableKindView + *(unsigned short*) (e + 0x27) * 0x21c);
+			if (kind == 6 || kind == 7) {
+				if ((*(unsigned char*) (entity + 0x1cc) & 4) != 0) {
+					io_FormatTextBuffer(nb, 0x4080, entity + 0x30, entity + 0x40, *(unsigned short*) (entity + 0xa));
+					/* cast extra */ he_PostEntityMessage(
+						*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (entity + 0x16c) + 0x27) * 0x21c),
+						-1,
+						nb,
+						0,
+						0x60a,
+						(int) ("_NACHRICHTEN_DOMIZIL_05")
+					);
+				}
+				else {
+					io_FormatTextBuffer(nb, 0x1c51, e, *(unsigned short*) entity);
+					/* cast extra */ he_PostEntityMessage(
+						*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (entity + 0x16c) + 0x27) * 0x21c),
+						-1,
+						nb,
+						0,
+						0x60a,
+						(int) (str_empty)
+					);
+				}
+				gm_QueuedCommandCount += 1;
+			}
+		}
+		return flt_0_0;
+	}
+	gm_UpdateEntityPregnancy(entity);
+	if (age_or_effective_health > 0.0) {
+		effective_health = age_or_effective_health;
+	}
+	else {
+		effective_health = 0.0;
+	}
+	w = *(unsigned short*) (entity + 0xa) + 1;
+	cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
+	cm_AppendPacketFieldDelta(2, 1, 10, &w);
+	cm_RequestChangeAttribute();
+	gm_QueuedCommandCount = gm_QueuedCommandCount + 1;
+	return effective_health;
+}
+
+/* --- gm_SetEntityAge.c --- */
+void cm_RequestChangeAttribute(void);
+
+extern int gm_QueuedCommandCount;
+
+/* ADDRESS: GOLD 0x004fc6f0 */
+/* ADDRESS: GOLDTL 0x004fee50 */
+/* ADDRESS: GOLDDETL 0x004ea8d0 */
+/* ADDRESS: GOLDDE 0x004fc6f0 */
+void gm_SetEntityAge(char* o, int v)
+{
+	float f;
+	float x;
+	float s;
+	float t;
+	int n;
+
+	if (o != 0) {
+		f = (v & 0xffff);
+		if (f <= ((ENTITY_SLOT*) o)->rotation.f32) {
+			cm_RequestChangeFloat(
+				((ENTITY_SLOT*) o)->entity_id.s32,
+				0x1c,
+				((ENTITY_SLOT*) o)->pos_z.f32 - ((ENTITY_SLOT*) o)->scale.f32
+			);
+		}
+		else {
+			x = ((ENTITY_SLOT*) o)->pos_z.f32;
+			s = ((ENTITY_SLOT*) o)->pos_y;
+			for (n = (f - ((ENTITY_SLOT*) o)->rotation.f32); n > 0; n--) {
+				t = s / x;
+				x = x - s + t;
+			}
+			cm_RequestChangeFloat(((ENTITY_SLOT*) o)->entity_id.s32, 0x1c, x - ((ENTITY_SLOT*) o)->scale.f32);
+		}
+		cm_BeginPacketFieldDelta(o, ((ENTITY_SLOT*) o)->entity_id.s32);
+		cm_AppendPacketFieldDelta(2, 1, 10, (char*) &v);
+		cm_RequestChangeAttribute();
+		gm_QueuedCommandCount++;
+	}
+}
+
+/* --- gm_EstimateEntityDeathAge.c --- */
+extern float flt_0_0;
+
+/* ADDRESS: GOLDTL 0x004fef00 */
+/* ADDRESS: GOLDDETL 0x004ea980 */
+/* ADDRESS: GOLDDE 0x004fc7a0 */
+int gm_EstimateEntityDeathAge(char* p)
+{
+	float v;
+	float s;
+	float t;
+	int n;
+
+	n = 0;
+	s = *(float*) (p + 0x14);
+	for (v = *(float*) (p + 0x1c); v > 1.0f; v = v - s + s / v) {
+		n++;
+	}
+	t = *(float*) (p + 0x20) - *(unsigned short*) (p + 0xa);
+	if (!(t > flt_0_0)) {
+		t = flt_0_0;
+	}
+	return (*(unsigned short*) (p + 0xa) + n + t);
+}
+
 #endif
 
 /* Simulation entity records are 0x21c bytes, based at g_slot_table
@@ -377,7 +4104,7 @@ int sim_IsUnrelated(unsigned char* entity)
  * compatible parents for stat inheritance. */
 #if defined(REBREW_SERVER)
 #if defined(REBREW_SERVERDE)
-#define SIM_PARENT_AGE_OK(a, b) !(a < b)
+#define SIM_PARENT_AGE_OK(a, b) !(a < b) /* NOLINT(bugprone-macro-parentheses) */
 #else
 #define SIM_PARENT_AGE_OK(a, b) a >= b
 #endif
@@ -1168,7 +4895,7 @@ void sim_LoadBmpShape(char* path)
 	}
 	sprite = shp_CreateSpriteFromSurface(0, 0, packed_dimensions & 0xffff, packed_dimensions >> 16, surface, 0, 1);
 	if (sprite != 0) {
-		d2_AppendShapeToBank(sprite, gm_ShapeBankIndex);
+		d2_AppendShapeToBank((Shape*) sprite, (Bank*) gm_ShapeBankIndex);
 		m_FreeTracked((void*) sprite);
 		strcpy(gm_HeadIconEntries + gm_HeadIconCount * 0x30, strrchr(path, '\\') + 1);
 		extension = strrchr(gm_HeadIconEntries + gm_HeadIconCount * 0x30, '.');

@@ -1022,7 +1022,7 @@ int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEn
 int gm_TransferDynastyEstate(int sourceId, int targetId);
 void gm_UpdateAmbientAnimals(void);
 int gm_UpdateBuildingSubsidies(void);
-int gm_UpdateDisasterState(void);
+void gm_UpdateDisasterState(void);
 void gm_UpdateEntityAgingAndTraining(int index);
 void gm_UpdateEntityPregnancy(char* entity);
 void gm_UpdateGraveyardFlags(void);
