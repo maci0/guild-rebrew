@@ -892,7 +892,7 @@ int gm_GetKircheRank(int entityIdx, int add);
 void gm_GetKircheTop5(int* ids, int* vals);
 int gm_GetSeasonFromDate(char* date);
 float gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
-int gm_GetUnitWeaponSpec(char* obj);
+int* gm_GetUnitWeaponSpec(char* obj);
 void gm_HandleHausbau(char* a0);
 int gm_HasActiveMission(int key);
 void gm_InitChurchAndGuildStocks(void);

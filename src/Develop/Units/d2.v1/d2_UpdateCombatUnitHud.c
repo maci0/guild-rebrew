@@ -89,7 +89,7 @@ void d2_UpdateCombatUnitHud(void)
 					(int) (gm_GetEntityHealthRatio(d2_CombatUnitCards[i].unit) * 100.0)
 				);
 				d2_SetLabelText(d2_CombatUnitCards[i].text, buf);
-				r = (int*) gm_GetUnitWeaponSpec(d2_CombatUnitCards[i].unit);
+				r = gm_GetUnitWeaponSpec(d2_CombatUnitCards[i].unit);
 				if (r != 0 && *r != 0) {
 					if (d2_CombatUnitCards[i].name != -1) {
 						val = HUD_CONTROL_VALUE(d2_CombatUnitCards[i].name);
@@ -167,7 +167,7 @@ void d2_AddDisplayCounter(int key, int amt);
 float gm_GetEntityHealthRatio(char* ent);
 void io_FormatTextBuffer(char* output, char* format_selector, ...);
 void d2_SetLabelText(int i, const char* s);
-int gm_GetUnitWeaponSpec(char* obj);
+int* gm_GetUnitWeaponSpec(char* obj);
 void d2_DestroyElement(int id);
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 unsigned short* gm_FindEntityActiveItem(char* entity);
@@ -223,7 +223,7 @@ void d2_UpdateCombatUnitHud(void)
 					(int) (gm_GetEntityHealthRatio(g_9b4840[i].unit) * 100.0)
 				);
 				d2_SetLabelText(g_9b4840[i].text, buf);
-				r = (int*) gm_GetUnitWeaponSpec(g_9b4840[i].unit);
+				r = gm_GetUnitWeaponSpec(g_9b4840[i].unit);
 				if (r != 0 && *r != 0) {
 					if (g_9b4840[i].name != -1) {
 						val = ((D2_CONTROL_VIEW*) d2_Controls)[g_9b4840[i].name].value_008;
