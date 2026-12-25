@@ -8433,7 +8433,7 @@ write_sale_result:
 		}
 		source_object = (ushort*) gm_QueryEntities((int) *source_container_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
 		if (source_object == (ushort*) 0) {
-			((int (*)(char*, char*, unsigned short, int, int)) sprintf)(
+			sprintf(
 				log_buffer,
 				"cm_ExSellObjekt(): Object not found: ObjProt:%i Menge:%i CmdCnt:",
 				*(ushort*) (cmd + 0x18),
@@ -10918,7 +10918,7 @@ int cm_ExRemoveSpieler(char* x, char* out)
 	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (x + 0x10));
 	if (e != 0) {
 		ok = 1;
-		((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, e->entity_index.u16, 0);
+		he_AssignActionSlot(0, 0, e->entity_index.u16, 0);
 		if (e->character_instance.p != 0 && *(int*) (e->character_instance.p + 0x28) != -1) {
 			evt_RequestScriptExit(evt_FindScriptById(*(int*) (e->character_instance.p + 0x28)));
 		}
@@ -12588,7 +12588,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	d3_SelectSceneContext(0, 1);
 	h = upgradeBuilding->scene_object.s32;
 	d3_TransformPoint((char*) h, (char*) (h + 0x4c), (int*) vec);
-	obj = ((int (*)(char*, int, int)) d3_LoadObjectFile)(path, 0, 0);
+	obj = d3_LoadObjectFile(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
 		ReportMessage(name);
@@ -12761,7 +12761,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	d3_SelectSceneContext(0, 1);
 	h = upgradeBuilding->scene_object.s32;
 	d3_TransformPoint((char*) h, (char*) (h + 0x4c), (char*) (int*) vec);
-	obj = ((int (*)(char*, int, int)) d3_LoadObjectFile)(path, 0, 0);
+	obj = d3_LoadObjectFile(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
 		ReportMessage(name);
@@ -14082,7 +14082,7 @@ load:
 	pos[0] = *(int*) (request + 0x19);
 	pos[1] = *(int*) (request + 0x1d);
 	pos[2] = *(int*) (request + 0x21);
-	handle = ((int (*)(char* path, int a, int b)) d3_LoadObjectFile)(path, 0, 0);
+	handle = d3_LoadObjectFile(path, 0, 0);
 	if (handle == 0) {
 		sprintf(name, "cm_ExCreateGeb(): Could not load 3D-Object-Group '%s'...", path);
 		goto destroy;

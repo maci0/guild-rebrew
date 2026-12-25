@@ -2358,8 +2358,8 @@ void gm_CreateReligiousJudges(void)
 	int v;
 
 	cm_BeginCommandSync();
-	a = ((int (*)(int, int, int, int, int, int, int, int)) cm_RequestAllocSpieler)(0xc, -1, -1, 0x12, -1, 0, 0, 0);
-	b = ((int (*)(int, int, int, int, int, int, int, int)) cm_RequestAllocSpieler)(0xc, -1, -1, 0x12, -1, 0, 0, 0);
+	a = cm_RequestAllocSpieler(0xc, -1, -1, 0x12, -1, 0, 0, 0);
+	b = cm_RequestAllocSpieler(0xc, -1, -1, 0x12, -1, 0, 0, 0);
 	cm_EndCommandSync();
 	while (!cm_AreQueuedCommandsDone()) {
 		cm_FlushCommandQueue();
@@ -2430,8 +2430,7 @@ void cm_DistributeStartingWares(int count, int size, int* faces)
 			k--;
 			start = (step + start) % size;
 		}
-		ids[i] = ((int (*)(int, int, int, short, int, int, int, int))
-					  cm_RequestAllocSpieler)(5, -1, -1, 0x10, -1, face, 0, 2);
+		ids[i] = cm_RequestAllocSpieler(5, -1, -1, 0x10, -1, face, 0, 2);
 		cm_RequestMoveCredits(
 			-2,
 			-1,
@@ -2607,13 +2606,11 @@ int amt_InitOfficeHolders(void)
 	while (i < 0x1e) {
 		cm_BeginCommandSync();
 		if (spawned < 3 && i > 0xc && gm_RandomMod(4) == 0) {
-			k = ((int (*)(char, int, int, short, int, char, char, char))
-					 cm_RequestAllocSpieler)(0x10, -1, -1, 0x10, -1, 0, 0, 0);
+			k = cm_RequestAllocSpieler(0x10, -1, -1, 0x10, -1, 0, 0, 0);
 			spawned++;
 		}
 		else {
-			k = ((int (*)(char, int, int, short, int, char, char, char))
-					 cm_RequestAllocSpieler)(3, -1, -1, 0x10, -1, (unsigned char) generated_holder_ages[i], 0, 2);
+			k = cm_RequestAllocSpieler(3, -1, -1, 0x10, -1, (unsigned char) generated_holder_ages[i], 0, 2);
 		}
 		cm_EndCommandSync();
 		while (cm_AreQueuedCommandsDone() == 0) {
@@ -2763,8 +2760,7 @@ int amt_InitOfficeHolders(void)
 				}
 				k = gm_GetRangeStatId(gm_MapEntityStatRange(k), 1);
 				child_active = 2;
-				k = ((int (*)(char, int, int, short, int, char, char, char))
-						 cm_RequestAllocSpieler)(8, *(int*) (m + 4), *(int*) (n + 4), child_age, -1, k, 0, 2);
+				k = cm_RequestAllocSpieler(8, *(int*) (m + 4), *(int*) (n + 4), child_age, -1, k, 0, 2);
 				if (k != -1) {
 					while (1) {
 						if (cm_GetCommandStatus(k) != 0) {
@@ -2804,7 +2800,7 @@ int amt_InitOfficeHolders(void)
 
 		active_flag = 2;
 		wealth_percent_or_packet_value = (gm_RandomMod(9) & 0xffff) + 1;
-		k = ((int (*)(char, int, int, short, int, char, char, char)) cm_RequestAllocSpieler)(
+		k = cm_RequestAllocSpieler(
 			3,
 			-1,
 			-1,
@@ -2829,7 +2825,7 @@ int amt_InitOfficeHolders(void)
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &active_flag);
 		cm_AppendPacketFieldDelta(1, 1, 0x167, &wealth_percent_or_packet_value);
 		cm_RequestChangeAttribute();
-		k = ((int (*)(char, int, int, short, int, char, char, char)) cm_RequestAllocSpieler)(
+		k = cm_RequestAllocSpieler(
 			3,
 			-1,
 			-1,
@@ -3349,11 +3345,9 @@ void gm_InitStartingEntitiesAndRelations(void)
 			}
 			building_value = gm_CalculateGebaeudeValue((unsigned char*) entity_zeiger, 100);
 			cm_BeginPacketFieldDelta(entity_zeiger, *(int*) (entity_zeiger + 1));
-			((int (*)(unsigned char, unsigned char, unsigned short, char*))
-				 cm_AppendPacketFieldDelta)(4, 1, 0x65, (char*) &building_value);
+			cm_AppendPacketFieldDelta(4, 1, 0x65, (char*) &building_value);
 			building_value = building_value * 2;
-			((int (*)(unsigned char, unsigned char, unsigned short, char*))
-				 cm_AppendPacketFieldDelta)(4, 1, 0x69, (char*) &building_value);
+			cm_AppendPacketFieldDelta(4, 1, 0x69, (char*) &building_value);
 			cm_RequestChangeAttribute();
 			building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger];
 			cm_SendSetGebBesitzer(
@@ -3379,8 +3373,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger].role_22f,
 				0
 			);
-			((int (*)(int, int, short, int, char, int))
-				 cm_SendSellObjekt)(*(int*) (entity_zeiger + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
+			cm_SendSellObjekt(*(int*) (entity_zeiger + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
 			building_counts_by_category[k]++;
 		}
 
@@ -3410,8 +3403,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger].role_230,
 				0
 			);
-			((int (*)(int, int, short, int, char, int))
-				 cm_SendSellObjekt)(*(int*) (entity_zeiger + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
+			cm_SendSellObjekt(*(int*) (entity_zeiger + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
 			building_counts_by_category[0x10]++;
 		}
 
@@ -3473,8 +3465,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 						cm_RequestAssignWorker((int) player_building, 0, building_prototype->role_230, 0);
 					}
 				}
-				((int (*)(int, int, short, int, char, int))
-					 cm_SendSellObjekt)(player_building->id, -1, 0x135, 1, gm_ActiveTownIndex, 0);
+				cm_SendSellObjekt(player_building->id, -1, 0x135, 1, gm_ActiveTownIndex, 0);
 				if (building_prototype->category == 5) {
 					cm_RequestMoveCredits(
 						*(int*) (q + 4),
@@ -3569,8 +3560,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 								((BUILDING_PROTOTYPE*) lpGebaeudePROT)[player_building->office].role_230,
 								((BUILDING_PROTOTYPE*) lpGebaeudePROT)[player_building->office].worker_kind[0]
 							);
-							((int (*)(int, int, short, int, char, int))
-								 cm_SendSellObjekt)(player_building->id, -1, 0x135, 1, gm_ActiveTownIndex, 0);
+							cm_SendSellObjekt(player_building->id, -1, 0x135, 1, gm_ActiveTownIndex, 0);
 							init_Betrieb((unsigned char*) player_building);
 						}
 						continue;
@@ -3981,7 +3971,7 @@ int ls_StartNetworkGame(char* path)
 	d2_SuppressOverlay = 0;
 	session = d3_FindFreeSceneContext();
 	d3_SelectSceneContext(session, 0);
-	((int (*)(char*, int, int)) d3_LoadScene)("scenes/*network.ed3", 0, 0);
+	d3_LoadScene("scenes/*network.ed3", 0, 0);
 	d2_SetFormVisibility(d2_LoadingScreenFormId, 0);
 	d2_SuppressOverlay = 1;
 	d3_ClearSceneState();
@@ -3990,7 +3980,7 @@ int ls_StartNetworkGame(char* path)
 	WritePrivateProfileStringA("Network", "Name", d2_MenuPlayerSetup + 0x0a, file);
 	WritePrivateProfileStringA("Network", "Familienname", d2_MenuPlayerSetup + 0x2a, file);
 	d2_ClearSurface(*&d2_ScreenSurface);
-	d2_SetBackdropResource(((unsigned short) ((int (*)(unsigned short)) gm_RandomMod)(2) != 1) ? 0x791 : 0x78e);
+	d2_SetBackdropResource(((unsigned short) gm_RandomMod(2) != 1) ? 0x791 : 0x78e);
 	d2_RenderAndPresentFrame();
 	if (*&nt_NetSyncFlags & 1) {
 		msg[0] = *&gm_PlayerCount;
@@ -4093,7 +4083,7 @@ int ls_StartNetworkGame(char* path)
 		previous_scene_context_index = d3_CurrentContextIndex;
 		session = d3_FindFreeSceneContext();
 		d3_SelectSceneContext(session, 0);
-		((int (*)(char*, int, int)) d3_LoadScene)("scenes/*network.ed3", 0, 0);
+		d3_LoadScene("scenes/*network.ed3", 0, 0);
 		d2_ShowMissionForEntity(*(int*) (player_entity_record + 4));
 		d3_ClearSceneState();
 		d3_SelectSceneContext(previous_scene_context_index, 0);
@@ -5720,7 +5710,7 @@ char d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent)
 	}
 	if (strncmp(obj, "pfl_", 4) != 0 && strncmp(obj, "vg_", 3) != 0 && strncmp(obj, "!vg_", 4) != 0) {
 		for (i = 0; i <= max_level; i++) {
-			((void (*)(char*, int, int, int)) SelectTextureSet)(obj, *(int*) (obj + 0x1cc), i, 1);
+			SelectTextureSet(obj, *(int*) (obj + 0x1cc), i, 1);
 		}
 	}
 	return 1;

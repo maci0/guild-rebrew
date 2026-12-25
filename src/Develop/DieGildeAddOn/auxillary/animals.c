@@ -593,7 +593,7 @@ char* d3_PickRandomSceneObjectByName(char* name)
 	if (c.n == 0) {
 		return 0;
 	}
-	return c.list[((unsigned short (*)(int)) gm_RandomMod)(c.n)];
+	return c.list[gm_RandomMod(c.n)];
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)

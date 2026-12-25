@@ -1180,8 +1180,7 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 
 			b = *(unsigned char*) (p + 0x33) == 0;
 			cm_BeginPacketFieldDelta(p, *(int*) (p + 2));
-			((int (*)(unsigned char, unsigned char, short, void*))
-				 cm_AppendCommandSyncField)(1, 1, (p + 0x33 - cm_PacketDeltaBase), &b);
+			cm_AppendCommandSyncField(1, 1, (p + 0x33 - cm_PacketDeltaBase), &b);
 			cm_SendSetAttribute();
 		}
 	}
@@ -1190,8 +1189,7 @@ void d2_RunRoutingSettingsDialog(char* p, int* town)
 
 		b = ((int (*)(int)) d2_GetControlValue)(list);
 		cm_BeginPacketFieldDelta(p, *(int*) (p + 2));
-		((int (*)(unsigned char, unsigned char, short, void*))
-			 cm_AppendCommandSyncField)(1, 1, (p + 0x31 - cm_PacketDeltaBase), &b);
+		cm_AppendCommandSyncField(1, 1, (p + 0x31 - cm_PacketDeltaBase), &b);
 		cm_SendSetAttribute();
 	}
 	d2_DestroyForm(dlg);
