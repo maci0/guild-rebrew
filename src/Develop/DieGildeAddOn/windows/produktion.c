@@ -10396,9 +10396,6 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 #if defined(REBREW_GOLD)
 #define d2_RefreshWorkshopInventoryGrids ((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)
 #endif
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_CheckOwnerBlocked ((int (*)(void*)) d2_CheckOwnerBlocked)
 #endif
@@ -10593,9 +10590,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #undef d2_CheckOwnerBlocked
 #endif
 #if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_RefreshWorkshopInventoryGrids
 #endif
 #if defined(REBREW_GOLD)
@@ -10670,9 +10664,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_RefreshWorkshopInventoryGrids ((void (*)(int, int, int, int)) d2_RefreshWorkshopInventoryGrids)
-#endif
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_CheckOwnerBlocked ((int (*)(void*)) d2_CheckOwnerBlocked)
@@ -10865,9 +10856,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 #endif
 #if !defined(REBREW_GOLD)
 #undef d2_CheckOwnerBlocked
-#endif
-#if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_RefreshWorkshopInventoryGrids

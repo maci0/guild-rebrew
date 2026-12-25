@@ -98,7 +98,7 @@ int d2_SetForm(int dlg, int stage);
 int d2_GetWindowListItem(int dlg, int a, int b);
 void d2_CreateWindow(int a, int b, int c, int d, int e);
 int io_AppendText(char*, ...);
-int main_RunFrameLoop(void* handler_fn, int flags);
+int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void d2_DestroyForm(int handle);
 int d2_GetControlValue(int handle);
 

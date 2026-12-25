@@ -771,9 +771,6 @@ int d2_RunChooseMissionDialog(void)
 #if defined(REBREW_GOLD)
 #define d2_CreateRadioGroup ((int (*)(int, int, int, int, int, int, int, int)) d2_CreateRadioGroup)
 #endif
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
-#endif
 /* ADDRESS: GOLD 0x004b4280 */
 /* ADDRESS: GOLDDE 0x004b4280 */
 int d2_RunChooseHistoryLevelDialog(int n)
@@ -870,9 +867,6 @@ int d2_RunChooseHistoryLevelDialog(int n)
 	return r;
 }
 #if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_CreateRadioGroup
 #endif
 
@@ -881,9 +875,6 @@ int d2_RunChooseHistoryLevelDialog(int n)
 #if !defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define d2_CreateRadioGroup ((int (*)(int, int, int, int, int, int, int, int)) d2_CreateRadioGroup)
-#endif
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
 #endif
 /* ADDRESS: GOLDTL 0x004b43f0 */
 /* ADDRESS: GOLDDETL 0x004a26e0 */
@@ -980,9 +971,6 @@ int d2_RunChooseHistoryLevelDialog(int n)
 	d2_DestroyForm(dlg);
 	return r;
 }
-#if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
 #if defined(REBREW_GOLD)
 #undef d2_CreateRadioGroup
 #endif

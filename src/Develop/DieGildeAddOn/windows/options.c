@@ -801,9 +801,6 @@ int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* output_slot)
 #if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(D2_TEXT_COORD, D2_TEXT_COORD, char*, int)) d2_ShowTxt)
 #endif
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
-#endif
 #if !defined(REBREW_GOLD)
 #define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
 #endif
@@ -896,9 +893,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #undef d2_CreateWindowScrollbar
 #endif
 #if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
 #undef d2_ShowTxt
 #endif
 #if defined(REBREW_GOLD)
@@ -919,9 +913,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(D2_TEXT_COORD, D2_TEXT_COORD, char*, int)) d2_ShowTxt)
-#endif
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) d2_CreateWindowScrollbar)
@@ -1012,9 +1003,6 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 #endif
 #if !defined(REBREW_GOLD)
 #undef d2_CreateWindowScrollbar
-#endif
-#if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
@@ -3660,9 +3648,6 @@ void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 #define g_766320 (*(unsigned char (*)[1]) g_766320)
 #endif
 #if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
 #endif
 #if !defined(REBREW_GOLD)
@@ -3819,18 +3804,12 @@ void d2_RunPauseOptionsMenu(void)
 #undef d2_RunSaveGameDialog
 #endif
 #if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
-#endif
-#if defined(REBREW_GOLD)
 #undef g_766320
 #endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if defined(REBREW_GOLD)
-#define main_RunFrameLoop ((int (*)(int, unsigned int)) main_RunFrameLoop)
-#endif
 #if defined(REBREW_GOLD)
 #define d2_RunSaveGameDialog ((int (*)(void*)) d2_RunSaveGameDialog)
 #endif
@@ -3986,9 +3965,6 @@ void d2_RunPauseOptionsMenu(void)
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_RunSaveGameDialog
-#endif
-#if defined(REBREW_GOLD)
-#undef main_RunFrameLoop
 #endif
 
 #endif
