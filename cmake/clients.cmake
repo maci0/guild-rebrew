@@ -586,7 +586,7 @@ if(REBREW_BUILD_GOLDTL)
   # Verify actual linked placement after the link.
   rebrew_order_sources(GOLDTL_SOURCES "Europa1400Gold_TL.exe" GOLDTL
     --first-va adler32.c=0x45d3f0
-    --first-va crc32.c=0x45d600
+    --first-va crc32.c=0x45d5f0
     --first-va deflate.c=0x45da70
     --first-va gzio.c=0x45ee00
     --first-va infblock.c=0x45fc50

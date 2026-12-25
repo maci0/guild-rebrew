@@ -219,7 +219,6 @@ GOLDTL 0x00411390 Behaviour fix 2026-12-24: io_TryReadRegistryDword EXACT to REL
 GOLDTL 0x00413160 Behaviour fix 2026-12-24: d3_FindFreeSceneContext EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x0041a950 Behaviour fix 2026-12-24: d3_GetFormatBpp EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x0042b2e0 Behaviour fix 2026-12-24: msx_GetTimerHighestDelay EXACT to RELOC; a fixed native address became the variable, all bytes still match.
-GOLDTL 0x0045d5f0 Behaviour fix 2026-12-24: GetStaticDataPointer EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x004cef30 Behaviour fix 2026-12-24: gm_LookupEntityRecordIn32SlotTable EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x004cfe00 Behaviour fix 2026-12-24: d3_ResetActionTimers EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x004f5810 Behaviour fix 2026-12-24: FindStraftatIndexById EXACT to RELOC; a fixed native address became the variable, all bytes still match.

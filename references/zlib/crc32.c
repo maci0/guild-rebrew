@@ -9,6 +9,14 @@
 
 #define local static
 
+/* The server links place the constant table with /ORDER, which takes COMDATs
+ * only. The clients hold it as zlib defines it. */
+#if defined(REBREW_SERVER)
+#define ZLIB_TABLE __declspec(selectany)
+#else
+#define ZLIB_TABLE local
+#endif
+
 #ifdef DYNAMIC_CRC_TABLE
 
 local int crc_table_empty = 1;
@@ -65,7 +73,7 @@ local void make_crc_table()
 /* ========================================================================
  * Table of CRC-32's of all single-byte values (made by make_crc_table)
  */
-__declspec(selectany) const uLongf crc_table[256] = {
+ZLIB_TABLE const uLongf crc_table[256] = {
   0x00000000L, 0x77073096L, 0xee0e612cL, 0x990951baL, 0x076dc419L,
   0x706af48fL, 0xe963a535L, 0x9e6495a3L, 0x0edb8832L, 0x79dcb8a4L,
   0xe0d5e91eL, 0x97d2d988L, 0x09b64c2bL, 0x7eb17cbdL, 0xe7b82d07L,
