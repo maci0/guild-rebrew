@@ -1,10 +1,10 @@
 import type { CoverageReport } from "../coverage";
-import type { KnowledgeGraph } from "../graph";
+import { type FunctionData, type KnowledgeGraph, withFunctions } from "../graph";
 import { mermaidOf } from "../mermaid";
 import type { Curiosity, Machine, State, Transition } from "../schema";
 import { Sim, type Step } from "../sim";
-import { type Child, KIND_COLORS, LEVELS, h, plural } from "./dom";
-import { renderGraphView } from "./graph-view";
+import { type Child, KIND_COLORS, LEVELS, REPO, h, plural } from "./dom";
+import { type GraphEntry, functionEntry, renderGraphView } from "./graph-view";
 
 type Entry = {
   id: string;
@@ -20,7 +20,6 @@ type Entry = {
   reviewed: boolean | null;
   functions: string[];
 };
-const REPO = "https://github.com/maci0/guild-rebrew/blob/main/";
 const VERDICT_COLORS: Record<string, string> = {
   machine: "#e3b44b",
   "part-of": "#9a7a33",
@@ -302,10 +301,30 @@ async function loadGraph(): Promise<KnowledgeGraph> {
   return knowledgeGraph;
 }
 
+let functionData: FunctionData | undefined;
+async function loadFunctionData(): Promise<FunctionData> {
+  functionData ??= await getJson<FunctionData>("data/functions.json");
+  return functionData;
+}
+
 async function viewGraph(query: URLSearchParams): Promise<void> {
-  const [graph, curios] = await Promise.all([loadGraph(), loadCuriosities()]);
+  const detailed = query.get("nodes") !== "machines";
+  const [graph, curios, functions] = await Promise.all([loadGraph(), loadCuriosities(), detailed ? loadFunctionData() : undefined]);
   if (!location.hash.startsWith("#/graph")) return;
-  cleanupView = renderGraphView({ main, index, byId, graph, curiosities: curios, query });
+  const nodes = new Map<string, GraphEntry>(byId);
+  for (const f of functions?.nodes ?? []) nodes.set(f.id, functionEntry(f));
+  cleanupView = renderGraphView({
+    main,
+    byId: nodes,
+    graph: functions ? withFunctions(graph, functions) : graph,
+    detailed,
+    onDetail: (next) => {
+      history.replaceState(null, "", `#/graph${next.size ? `?${next}` : ""}`);
+      void route();
+    },
+    curiosities: curios,
+    query,
+  });
 }
 
 async function viewCoverage(): Promise<void> {

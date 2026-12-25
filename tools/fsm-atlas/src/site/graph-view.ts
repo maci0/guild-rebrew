@@ -1,6 +1,7 @@
 import {
   type Adjacency,
   type EdgeKind,
+  type FunctionInfo,
   type GraphEdge,
   type GraphPath,
   type KnowledgeGraph,
@@ -10,10 +11,10 @@ import {
   findShortestPath,
 } from "../graph";
 import type { Curiosity } from "../schema";
-import { type Child, KIND_COLORS, LEVELS, h, plural } from "./dom";
+import { type Child, KIND_COLORS as MACHINE_COLORS, LEVELS as MACHINE_LEVELS, REPO, h, plural } from "./dom";
 import { ForceSimulation, type SimNode, type SliceAnchor, computeSliceAnchors, createSimNodes } from "./graph-sim";
 
-export type GraphMachineEntry = {
+export type GraphEntry = {
   id: string;
   title: string;
   level: number;
@@ -26,30 +27,65 @@ export type GraphMachineEntry = {
   native: boolean;
   reviewed: boolean | null;
   functions: string[];
+  // Set for a C function; the other nodes are machines.
+  fn?: FunctionInfo;
 };
+
+const FUNCTION_LEVEL = MACHINE_LEVELS.length;
+const LEVELS = [...MACHINE_LEVELS, "Function"];
+const KIND_COLORS: Record<string, string> = { ...MACHINE_COLORS, function: "#7c86ad" };
+
+const unitOf = (f: FunctionInfo): string => f.file.split("/").pop() as string;
+
+export function functionEntry(f: FunctionInfo): GraphEntry {
+  return {
+    id: f.id,
+    // A body that only some programs have carries the program in its id: GOLD.CreateObject.
+    title: f.id.includes(":") ? f.name : f.id,
+    level: FUNCTION_LEVEL,
+    parent: null,
+    subsystem: f.slice,
+    kind: "function",
+    summary: `${unitOf(f)}, lines ${f.line} to ${f.end}`,
+    states: 0,
+    transitions: 0,
+    native: false,
+    reviewed: null,
+    functions: [f.name],
+    fn: f,
+  };
+}
+
+const sourceUrl = (f: FunctionInfo): string => `${REPO}${f.file}#L${f.line}-L${f.end}`;
 
 export type GraphViewContext = {
   main: HTMLElement;
-  index: GraphMachineEntry[];
-  byId: Map<string, GraphMachineEntry>;
+  byId: Map<string, GraphEntry>;
   graph: KnowledgeGraph;
+  // Whether the graph has the C functions too, and how to switch.
+  detailed: boolean;
+  onDetail: (query: URLSearchParams) => void;
   curiosities: Curiosity[];
   query: URLSearchParams;
 };
 
 type ColorMode = "subsystem" | "kind" | "level" | "evidence";
 
-const ALL_KINDS = ["fsm", "sequence", "dispatcher", "lifecycle", "protocol", "flags"] as const;
-const EDGE_KINDS: EdgeKind[] = ["hierarchy", "calls", "link", "shared"];
+const ALL_KINDS = ["fsm", "sequence", "dispatcher", "lifecycle", "protocol", "flags", "function"] as const;
+const EDGE_KINDS: EdgeKind[] = ["hierarchy", "calls", "link", "shared", "models", "code"];
+const DEFAULT_EDGES: EdgeKind[] = ["hierarchy", "calls", "link", "models", "code"];
+const noEdges = (): Record<EdgeKind, number> => ({ hierarchy: 0, calls: 0, link: 0, shared: 0, models: 0, code: 0 });
 
 const EDGE_META: Record<EdgeKind, { label: string; color: string; desc: string }> = {
   hierarchy: { label: "Hierarchy", color: "#e3b44b", desc: "Parent machine contains child machine" },
   calls: { label: "Calls", color: "#4dff7a", desc: "Transition invokes a function owned by target machine" },
   link: { label: "State links", color: "#7fa2ff", desc: "State drills down into another machine outside its parent" },
   shared: { label: "Shared fn", color: "#c58cff", desc: "Two machines share the same source function" },
+  models: { label: "Models", color: "#ff9d6e", desc: "Machine describes this C function" },
+  code: { label: "Code calls", color: "#4f86a8", desc: "C function calls another, passes it as a handler or finds it in a table" },
 };
 
-const LEVEL_COLORS = ["#f8d980", "#e3b44b", "#4dff7a", "#7fa2ff", "#98a2c6"];
+const LEVEL_COLORS = ["#f8d980", "#e3b44b", "#4dff7a", "#7fa2ff", "#98a2c6", "#7c86ad"];
 
 const SLICE_PALETTE = [
   "#e3b44b",
@@ -76,7 +112,7 @@ const SLICE_PALETTE = [
 
 type NodeRecord = {
   idx: number;
-  entry: GraphMachineEntry;
+  entry: GraphEntry;
   curiosities: number;
   findings: number;
   notes: number;
@@ -98,6 +134,9 @@ type Camera = {
 
 type Box = { x0: number; y0: number; x1: number; y1: number };
 
+// 1 when the text is the node's whole title or id.
+const exactMatch = ({ entry }: NodeRecord, text: string): number => Number([entry.title, entry.id].some((name) => name.toLowerCase() === text.trim().toLowerCase()));
+
 // Offsets for slice badges, nearest first.
 const NUDGES: [number, number][] = [-4, -3, -2, -1, 0, 1, 2, 3, 4]
   .flatMap((y) => [-2, -1, 0, 1, 2].map((x): [number, number] => [x * 34, y * 28]))
@@ -111,7 +150,10 @@ function overlaps(boxes: Box[], b: Box): boolean {
 }
 
 export function renderGraphView(ctx: GraphViewContext): () => void {
-  const { main, byId, graph, curiosities, query } = ctx;
+  const { main, byId, graph, detailed, curiosities, query } = ctx;
+  const edgeKinds = EDGE_KINDS.filter((k) => detailed || (k !== "models" && k !== "code"));
+  const nodeKinds = ALL_KINDS.filter((k) => detailed || k !== "function");
+  const levels = LEVELS.map((_, i) => i).filter((lv) => detailed || lv !== FUNCTION_LEVEL);
 
   // Map graph nodes to index entries.
   const idToIdx = new Map<string, number>();
@@ -153,7 +195,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     if (!a || !b) continue;
     a.degree++;
     b.degree++;
-    if (e.k === "calls") {
+    if (e.k === "calls" || e.k === "code") {
       a.outCalls++;
       b.inCalls++;
     }
@@ -166,7 +208,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
   const anchors: Map<string, SliceAnchor> = computeSliceAnchors(subsystems);
   const simNodes: SimNode[] = createSimNodes(
     records.map((r) => {
-      const base = r.entry.level === 0 ? 13 : r.entry.level === 1 ? 9.5 : 4.2 + Math.min(Math.sqrt(r.degree) * 1.05, 7.5);
+      const base = r.entry.fn ? 2.2 + Math.min(Math.sqrt(r.degree) * 0.45, 5) : r.entry.level === 0 ? 13 : r.entry.level === 1 ? 9.5 : 4.2 + Math.min(Math.sqrt(r.degree) * 1.05, 7.5);
       return {
         idx: r.idx,
         level: r.entry.level,
@@ -178,15 +220,17 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     anchors,
   );
   const sim = new ForceSimulation(simNodes);
+  // Machines cover the functions around them.
+  const paintOrder = [...simNodes].sort((a, b) => b.level - a.level);
 
   // ---------- interactive state ----------
   const initialFocus = query.get("focus");
   const initialSlice = query.get("slice");
   const initialQ = query.get("q") ?? "";
 
-  const enabledEdges = new Set<EdgeKind>(["hierarchy", "calls", "link"]);
+  const enabledEdges = new Set<EdgeKind>(DEFAULT_EDGES);
   const enabledKinds = new Set<string>(ALL_KINDS);
-  const enabledLevels = new Set<number>([0, 1, 2, 3, 4]);
+  const enabledLevels = new Set<number>(levels);
   let sliceFilter = initialSlice && sliceSet.has(initialSlice) ? initialSlice : "";
   let includeCrossSlice = true;
   let onlyCuriosities = false;
@@ -215,8 +259,9 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
   let tab: "inspect" | "filters" | "path" = "inspect";
   let activeAdj: Adjacency = buildAdjacency(records.length, graph.edges, enabledEdges);
   let visibleEdges: GraphEdge[] = [];
-  let availableEdgeCounts: Record<EdgeKind, number> = { hierarchy: 0, calls: 0, link: 0, shared: 0 };
+  let availableEdgeCounts = noEdges();
   let visibleCount = records.length;
+  let visibleFunctions = 0;
   let searchMatches = new Set<number>();
 
   // Camera state (world coords at viewport center + zoom scale).
@@ -235,11 +280,17 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     return "#6c78a8";
   };
 
-  const syncUrl = (): void => {
+  const urlQuery = (withFunctions: boolean): URLSearchParams => {
     const qs = new URLSearchParams();
     if (selectedIdx !== null) qs.set("focus", records[selectedIdx].entry.id);
     if (sliceFilter) qs.set("slice", sliceFilter);
     if (searchText.trim()) qs.set("q", searchText.trim());
+    if (!withFunctions) qs.set("nodes", "machines");
+    return qs;
+  };
+
+  const syncUrl = (): void => {
+    const qs = urlQuery(detailed);
     const next = `#/graph${qs.size ? `?${qs}` : ""}`;
     if (location.hash !== next) history.replaceState(null, "", next);
   };
@@ -251,15 +302,15 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     cam.animating = true;
   };
 
-  const fitVisible = (animate = true): void => {
+  const fitNodes = (shown: (sn: SimNode, i: number) => boolean, animate = true): void => {
     const rect = canvasWrap.getBoundingClientRect();
     let minX = Infinity;
     let minY = Infinity;
     let maxX = -Infinity;
     let maxY = -Infinity;
     let n = 0;
-    for (const sn of simNodes) {
-      if (!sn.visible) continue;
+    for (const [i, sn] of simNodes.entries()) {
+      if (!shown(sn, i)) continue;
       n++;
       if (sn.x < minX) minX = sn.x;
       if (sn.y < minY) minY = sn.y;
@@ -272,7 +323,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     const hh = Math.max(maxY - minY + pad * 2, 220);
     // Controls and hint float over the bottom of the canvas; the graph stays above them.
     const foot = 48;
-    const z = Math.min(Math.max(Math.min(rect.width / w, (rect.height - foot) / hh), 0.14), 2.4);
+    const z = Math.min(Math.max(Math.min(rect.width / w, (rect.height - foot) / hh), 0.08), 2.4);
     const cx = (minX + maxX) * 0.5;
     const cy = (minY + maxY) * 0.5 + foot / 2 / z;
     if (animate) {
@@ -284,8 +335,13 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       cam.animating = false;
     }
   };
+  const fitVisible = (animate = true): void => fitNodes((sn) => sn.visible, animate);
 
+  // Path nodes the current filters hide; they show while the path is active.
+  let revealed: SimNode[] = [];
   const recomputePath = (): void => {
+    for (const sn of revealed) sn.visible = false;
+    revealed = [];
     activePath = null;
     pathNodeSet = new Set();
     pathEdgeSet = new Set();
@@ -295,6 +351,8 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     activePath = p;
     pathNodeSet = new Set(p.nodes);
     pathEdgeSet = new Set(p.edges);
+    revealed = p.nodes.map((i) => simNodes[i]).filter((sn) => !sn.visible);
+    for (const sn of revealed) sn.visible = true;
   };
 
   const applyFilters = (reheatSim = true): void => {
@@ -346,7 +404,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     // Keep selected / path endpoints visible when active.
     if (selectedIdx !== null && !egoHops && !sliceFilter) baseVis.add(selectedIdx);
 
-    availableEdgeCounts = { hierarchy: 0, calls: 0, link: 0, shared: 0 };
+    availableEdgeCounts = noEdges();
     visibleEdges = [];
     for (const e of graph.edges) {
       if (!baseVis.has(e.s) || !baseVis.has(e.t)) continue;
@@ -367,9 +425,13 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     }
 
     visibleCount = 0;
+    visibleFunctions = 0;
+    revealed = [];
     for (const sn of simNodes) {
       sn.visible = baseVis.has(sn.idx);
-      if (sn.visible) visibleCount++;
+      if (!sn.visible) continue;
+      visibleCount++;
+      if (records[sn.idx].entry.fn) visibleFunctions++;
     }
 
     recomputePath();
@@ -439,7 +501,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     onkeydown: (ev) => {
       const ke = ev as KeyboardEvent;
       if (ke.key === "Enter" && searchMatches.size > 0) {
-        const best = [...searchMatches].sort((a, b) => records[a].entry.level - records[b].entry.level || records[b].degree - records[a].degree)[0];
+        const best = [...searchMatches].sort((a, b) => exactMatch(records[b], searchText) - exactMatch(records[a], searchText) || records[a].entry.level - records[b].entry.level || records[b].degree - records[a].degree)[0];
         selectNode(best, true);
       } else if (ke.key === "Escape") {
         searchText = "";
@@ -462,7 +524,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       },
     },
     h("option", { value: "", selected: !sliceFilter }, `All ${allSlices.length} slices`),
-    ...allSlices.map((s) => h("option", { value: s, selected: sliceFilter === s }, `${s} (${anchors.get(s)?.count ?? 0})`)),
+    ...allSlices.map((s) => h("option", { value: s, selected: sliceFilter === s }, `${s} (${records.filter((r) => r.entry.subsystem === s && !r.entry.fn).length})`)),
   );
 
   const colorSelect = h(
@@ -485,7 +547,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
   const edgeGroup = h(
     "div",
     { class: "graph-pills", role: "group", "aria-label": "Relationship types" },
-    ...EDGE_KINDS.map((k) => {
+    ...edgeKinds.map((k) => {
       const cnt = h("b", {}, "0");
       const btn = h(
         "button",
@@ -510,7 +572,14 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     }),
   );
 
-  const toolbar = h("div", { class: "graph-bar" }, searchInput, sliceSelect, colorSelect, edgeGroup);
+  const detailSelect = h(
+    "select",
+    { class: "graph-select", "aria-label": "Nodes to show", onchange: (ev) => ctx.onDetail(urlQuery((ev.target as HTMLSelectElement).value === "code")) },
+    h("option", { value: "code", selected: detailed }, "Machines + code"),
+    h("option", { value: "machines", selected: !detailed }, "Machines only"),
+  );
+
+  const toolbar = h("div", { class: "graph-bar" }, searchInput, detailSelect, sliceSelect, colorSelect, edgeGroup);
 
   const pauseBtn = h(
     "button",
@@ -549,7 +618,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         "Re-layout",
       ),
       h("button", { class: "btn icon", type: "button", "aria-label": "Zoom in", onclick: () => flyTo(cam.tx, cam.ty, Math.min(cam.tzoom * 1.35, 5)) }, "+"),
-      h("button", { class: "btn icon", type: "button", "aria-label": "Zoom out", onclick: () => flyTo(cam.tx, cam.ty, Math.max(cam.tzoom / 1.35, 0.12)) }, "−"),
+      h("button", { class: "btn icon", type: "button", "aria-label": "Zoom out", onclick: () => flyTo(cam.tx, cam.ty, Math.max(cam.tzoom / 1.35, 0.08)) }, "−"),
       h("button", { class: "btn", type: "button", onclick: () => fitVisible(true) }, "Fit"),
     ),
     tip,
@@ -573,20 +642,24 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     ),
   );
 
+  const nodeCounts = (): string => {
+    return `${plural(visibleCount - visibleFunctions, "machine")}${detailed ? ` · ${plural(visibleFunctions, "function")}` : ""}`;
+  };
+
   const updateToolbarCounts = (): void => {
-    for (const k of EDGE_KINDS) {
+    for (const k of edgeKinds) {
       const p = edgePills.get(k);
       if (!p) continue;
       p.count.textContent = String(availableEdgeCounts[k]);
     }
-    statusHint.textContent = `${visibleCount} machines · ${visibleEdges.length} links · drag to pin · double-click to open`;
+    statusHint.textContent = `${nodeCounts()} · ${visibleEdges.length} links · drag to pin · double-click to open`;
   };
 
   const updateBanner = (): void => {
     const items: Child[] = [];
     if (pickingPathTarget && pathFrom !== null) {
       items.push(
-        h("span", {}, `Click any machine to find path from `, h("b", {}, records[pathFrom].entry.title)),
+        h("span", {}, "Click any node to find a path from ", h("b", {}, records[pathFrom].entry.title)),
         h(
           "button",
           {
@@ -662,11 +735,15 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     if (selectedIdx === null) {
       // Overview: top hubs & cross-slice coupling bridges
       const topCalled = [...records]
-        .filter((r) => simNodes[r.idx].visible && r.inCalls > 0)
+        .filter((r) => !r.entry.fn && simNodes[r.idx].visible && r.inCalls > 0)
+        .sort((a, b) => b.inCalls - a.inCalls)
+        .slice(0, 8);
+      const topFunctions = records
+        .filter((r) => r.entry.fn && simNodes[r.idx].visible && r.inCalls > 0)
         .sort((a, b) => b.inCalls - a.inCalls)
         .slice(0, 8);
       const topCallers = [...records]
-        .filter((r) => simNodes[r.idx].visible && r.outCalls > 0)
+        .filter((r) => !r.entry.fn && simNodes[r.idx].visible && r.outCalls > 0)
         .sort((a, b) => b.outCalls - a.outCalls)
         .slice(0, 8);
       const bridges = computeSliceCoupling(visibleEdges, subsystems, enabledEdges).slice(0, 10);
@@ -675,9 +752,9 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         colorMode === "subsystem"
           ? allSlices.map((s) => [s, sliceColor.get(s) ?? "#e3b44b"])
           : colorMode === "kind"
-            ? Object.entries(KIND_COLORS)
+            ? nodeKinds.map((k): [string, string] => [k, KIND_COLORS[k]])
             : colorMode === "level"
-              ? LEVELS.map((l, i) => [`L${i} ${l}`, LEVEL_COLORS[i]])
+              ? levels.map((i): [string, string] => [i === FUNCTION_LEVEL ? LEVELS[i] : `L${i} ${LEVELS[i]}`, LEVEL_COLORS[i]])
               : [
                   ["Finding", "#e2554c"],
                   ["Curiosity", "#f8d980"],
@@ -690,8 +767,14 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         h(
           "div",
           { class: "now" },
-          h("b", {}, `${visibleCount} machines · ${visibleEdges.length} links`),
-          h("p", {}, "Click any node to inspect its callers, callees, hierarchy, and curiosities. Double-click to open its simulator."),
+          h("b", {}, `${nodeCounts()} · ${visibleEdges.length} links`),
+          h(
+            "p",
+            {},
+            detailed
+              ? "Large nodes are state machines, small dots the C functions of the game. Click a node to inspect it. Double-click opens a machine's simulator or a function's source."
+              : "Click any node to inspect its callers, callees, hierarchy, and curiosities. Double-click to open its simulator.",
+          ),
         ),
         topCalled.length
           ? h(
@@ -707,6 +790,14 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
               {},
               h("h3", {}, "Top orchestrators", h("span", {}, "out-calls")),
               h("div", { class: "g-links" }, ...topCallers.map((r) => neighborRow(r.idx, `→ ${r.outCalls}`, r.entry.subsystem))),
+            )
+          : null,
+        topFunctions.length
+          ? h(
+              "section",
+              {},
+              h("h3", {}, "Most called functions", h("span", {}, "callers")),
+              h("div", { class: "g-links" }, ...topFunctions.map((r) => neighborRow(r.idx, `${r.inCalls} ←`, unitOf(r.entry.fn as FunctionInfo)))),
             )
           : null,
         bridges.length
@@ -761,6 +852,11 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     const stateOut = outEdges.filter((e) => e.k === "link");
     const stateIn = incEdges.filter((e) => e.k === "link");
     const shared = outEdges.filter((e) => e.k === "shared");
+    const models = outEdges.filter((e) => e.k === "models");
+    const modeledBy = incEdges.filter((e) => e.k === "models");
+    const codeOut = outEdges.filter((e) => e.k === "code");
+    const codeIn = incEdges.filter((e) => e.k === "code");
+    const { fn } = r.entry;
     const ownCurios = curioByMachine.get(r.entry.id) ?? [];
 
     const edgeSection = (title: string, list: GraphEdge[], pickTarget: (e: GraphEdge) => number, badge: string): HTMLElement | null => {
@@ -769,13 +865,14 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       return h(
         "section",
         {},
-        h("h3", {}, title, h("span", {}, String(sorted.length))),
+        h("h3", {}, h("div", {}, title), h("span", {}, String(sorted.length))),
         h(
           "div",
           { class: "g-links" },
           ...sorted.slice(0, 40).map((e) => {
             const target = pickTarget(e);
-            const detail = e.w?.length ? e.w.slice(0, 3).join(", ") + (e.w.length > 3 ? ` +${e.w.length - 3}` : "") : undefined;
+            const other = records[target].entry.fn;
+            const detail = e.w?.length ? e.w.slice(0, 3).join(", ") + (e.w.length > 3 ? ` +${e.w.length - 3}` : "") : other && unitOf(other);
             return neighborRow(target, badge || records[target].entry.subsystem, detail);
           }),
           sorted.length > 40 ? h("p", { class: "empty" }, `…and ${sorted.length - 40} more`) : null,
@@ -787,15 +884,16 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       h(
         "div",
         { class: "now" },
-        h("span", { class: "eyebrow" }, `${r.entry.subsystem} · L${r.entry.level} ${LEVELS[r.entry.level]}`),
+        h("span", { class: "eyebrow" }, fn ? `${r.entry.subsystem} · C function` : `${r.entry.subsystem} · L${r.entry.level} ${LEVELS[r.entry.level]}`),
         h("b", {}, r.entry.title),
         h("p", {}, r.entry.summary),
         h(
           "div",
           { class: "row" },
           h("span", { class: "tag gold" }, r.entry.kind),
-          h("span", { class: "tag" }, plural(r.entry.states, "state")),
-          h("span", { class: "tag" }, plural(r.entry.transitions, "transition")),
+          ...(fn
+            ? [h("span", { class: "tag" }, plural(fn.end - fn.line + 1, "line")), ...fn.targets.map((t) => h("span", { class: "tag teal" }, t))]
+            : [h("span", { class: "tag" }, plural(r.entry.states, "state")), h("span", { class: "tag" }, plural(r.entry.transitions, "transition"))]),
           r.entry.native ? h("span", { class: "tag teal" }, "native") : null,
           r.findings > 0 ? h("span", { class: "tag seal" }, `${r.findings} finding${r.findings > 1 ? "s" : ""}`) : null,
           r.curiosities > 0 ? h("span", { class: "tag gold" }, `${r.curiosities} curiosit${r.curiosities > 1 ? "ies" : "y"}`) : null,
@@ -804,7 +902,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       h(
         "div",
         { class: "controls" },
-        h("a", { class: "btn primary", href: `#/m/${r.entry.id}` }, "Open simulator"),
+        fn ? h("a", { class: "btn primary", href: sourceUrl(fn), rel: "noopener" }, "Open source") : h("a", { class: "btn primary", href: `#/m/${r.entry.id}` }, "Open simulator"),
         h(
           "button",
           {
@@ -850,7 +948,11 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       edgeSection("State links →", stateOut, (e) => e.t, ""),
       edgeSection("Linked from ←", stateIn, (e) => e.s, ""),
       edgeSection("Shared source function", shared, (e) => (e.s === selectedIdx ? e.t : e.s), ""),
-      r.entry.functions.length
+      edgeSection("Modeled by", modeledBy, (e) => e.s, ""),
+      edgeSection("Calls in the code →", codeOut, (e) => e.t, ""),
+      edgeSection("Called in the code by ←", codeIn, (e) => e.s, ""),
+      edgeSection("Functions it models", models, (e) => e.t, ""),
+      !detailed && r.entry.functions.length
         ? h(
             "section",
             {},
@@ -873,7 +975,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     const kindChips = h(
       "div",
       { class: "chips" },
-      ...ALL_KINDS.map((k) =>
+      ...nodeKinds.map((k) =>
         h(
           "button",
           {
@@ -895,7 +997,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     const levelChips = h(
       "div",
       { class: "chips" },
-      ...[0, 1, 2, 3, 4].map((lv) =>
+      ...levels.map((lv) =>
         h(
           "button",
           {
@@ -908,7 +1010,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
               applyFilters(true);
             },
           },
-          `L${lv}`,
+          lv === FUNCTION_LEVEL ? null : `L${lv}`,
           h("b", {}, LEVELS[lv].split(" ")[0]),
         ),
       ),
@@ -925,7 +1027,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     };
 
     return [
-      h("section", {}, h("h3", {}, "Machine kinds"), kindChips),
+      h("section", {}, h("h3", {}, "Node kinds"), kindChips),
       h("section", {}, h("h3", {}, "Hierarchy levels"), levelChips),
       h(
         "section",
@@ -1006,14 +1108,12 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
             type: "button",
             onclick: () => {
               enabledEdges.clear();
-              enabledEdges.add("hierarchy");
-              enabledEdges.add("calls");
-              enabledEdges.add("link");
-              for (const k of EDGE_KINDS) edgePills.get(k)?.btn.setAttribute("aria-pressed", String(enabledEdges.has(k)));
+              for (const k of DEFAULT_EDGES) enabledEdges.add(k);
+              for (const k of edgeKinds) edgePills.get(k)?.btn.setAttribute("aria-pressed", String(enabledEdges.has(k)));
               enabledKinds.clear();
               for (const k of ALL_KINDS) enabledKinds.add(k);
               enabledLevels.clear();
-              for (const lv of [0, 1, 2, 3, 4]) enabledLevels.add(lv);
+              for (const lv of levels) enabledLevels.add(lv);
               sliceFilter = "";
               (sliceSelect as HTMLSelectElement).value = "";
               searchText = "";
@@ -1045,7 +1145,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         type: "search",
         class: "filter",
         style: "margin-bottom:8px;max-width:none",
-        placeholder: `Search for a ${label.toLowerCase()}`,
+        placeholder: `Search for a ${label.toLowerCase()} node`,
         value: current !== null ? records[current].entry.title : "",
         oninput: (ev) => {
           const val = (ev.target as HTMLInputElement).value.trim().toLowerCase();
@@ -1055,6 +1155,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
           }
           const hits = records
             .filter((r) => `${r.entry.title} ${r.entry.id} ${r.entry.functions.join(" ")}`.toLowerCase().includes(val))
+            .sort((a, b) => exactMatch(b, val) - exactMatch(a, val))
             .slice(0, 8);
           list.replaceChildren(
             ...hits.map((r) =>
@@ -1070,6 +1171,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
                 h("i", { class: "g-dot", style: `background:${nodeColor(r)}` }),
                 h("span", { class: "g-link-title" }, r.entry.title),
                 h("span", { class: "g-link-sub" }, r.entry.subsystem),
+                r.entry.fn ? h("small", {}, h("code", {}, unitOf(r.entry.fn))) : null,
               ),
             ),
           );
@@ -1126,20 +1228,22 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     }
 
     return [
-      h("p", { class: "empty" }, "Find how any two state machines connect through hierarchy, function calls, state links, or shared source functions."),
-      makePicker("Start machine", pathFrom, (idx) => {
+      h("p", { class: "empty" }, detailed ? "Find how any two machines or functions connect. Turn on directed edges to follow calls from caller to callee." : "Find how any two state machines connect through hierarchy, function calls, state links, or shared source functions."),
+      makePicker("Start", pathFrom, (idx) => {
         pathFrom = idx;
         recomputePath();
         updateBanner();
         renderPanel();
-        flyTo(simNodes[idx].x, simNodes[idx].y, Math.max(cam.zoom, 0.9));
+        if (activePath) fitNodes((_, i) => pathNodeSet.has(i));
+        else flyTo(simNodes[idx].x, simNodes[idx].y, Math.max(cam.zoom, 0.9));
       }),
-      makePicker("Target machine", pathTo, (idx) => {
+      makePicker("Target", pathTo, (idx) => {
         pathTo = idx;
         recomputePath();
         updateBanner();
         renderPanel();
-        flyTo(simNodes[idx].x, simNodes[idx].y, Math.max(cam.zoom, 0.9));
+        if (activePath) fitNodes((_, i) => pathNodeSet.has(i));
+        else flyTo(simNodes[idx].x, simNodes[idx].y, Math.max(cam.zoom, 0.9));
       }),
       h("div", { class: "var" }, h("label", {}, "Directed edges only"), dirInp),
       h(
@@ -1239,7 +1343,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       const sy = ev.clientY - r.top;
       const [wx, wy] = screenToWorld(sx, sy);
       const factor = ev.deltaY > 0 ? 0.87 : 1.15;
-      cam.zoom = Math.min(Math.max(cam.zoom * factor, 0.1), 6);
+      cam.zoom = Math.min(Math.max(cam.zoom * factor, 0.08), 6);
       cam.x = wx - (sx - r.width * 0.5) / cam.zoom;
       cam.y = wy - (sy - r.height * 0.5) / cam.zoom;
       cam.tx = cam.x;
@@ -1302,7 +1406,13 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       const rec = records[hit];
       const tipKids: (Node | string)[] = [
         h("b", {}, rec.entry.title),
-        h("small", {}, `${rec.entry.subsystem} · ${rec.entry.kind} · L${rec.entry.level} · ${rec.entry.states} states · ${rec.degree} links`),
+        h(
+          "small",
+          {},
+          rec.entry.fn
+            ? `${unitOf(rec.entry.fn)} · ${rec.entry.subsystem} · ${plural(rec.inCalls, "caller")} · ${plural(rec.outCalls, "call")}`
+            : `${rec.entry.subsystem} · ${rec.entry.kind} · L${rec.entry.level} · ${rec.entry.states} states · ${rec.degree} links`,
+        ),
       ];
       if (rec.curiosities > 0 || rec.findings > 0) {
         tipKids.push(
@@ -1320,6 +1430,11 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     } else {
       tip.hidden = true;
     }
+  });
+
+  canvas.addEventListener("pointerleave", () => {
+    hoveredIdx = null;
+    tip.hidden = true;
   });
 
   const finishDrag = (ev: PointerEvent): void => {
@@ -1341,7 +1456,10 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
   canvas.addEventListener("dblclick", (ev) => {
     const r = canvasWrap.getBoundingClientRect();
     const hit = hitNode(ev.clientX - r.left, ev.clientY - r.top);
-    if (hit !== null) location.hash = `#/m/${records[hit].entry.id}`;
+    if (hit === null) return;
+    const { entry } = records[hit];
+    if (entry.fn) window.open(sourceUrl(entry.fn), "_blank", "noopener");
+    else location.hash = `#/m/${entry.id}`;
   });
 
   // ---------- canvas rendering ----------
@@ -1493,8 +1611,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     }
 
     // 3. Nodes.
-    g2d.globalAlpha = 1;
-    for (const sn of simNodes) {
+    for (const sn of paintOrder) {
       if (!sn.visible) continue;
       const rec = records[sn.idx];
       const isSelected = sn.idx === selectedIdx;
@@ -1503,6 +1620,8 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       const inPath = pathNodeSet.has(sn.idx);
       const inFocus = focusNeighbors.has(sn.idx);
       const dimmed = hasHighlight && !inFocus && !isMatch && !inPath;
+      const reach = (sn.radius * 1.25 + 8) * cam.zoom + 8;
+      if (Math.abs((sn.x - cam.x) * cam.zoom) > width * 0.5 + reach || Math.abs((sn.y - cam.y) * cam.zoom) > height * 0.5 + reach) continue;
 
       g2d.globalAlpha = dimmed ? 0.18 : 1;
       const col = nodeColor(rec);
@@ -1545,9 +1664,10 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     // 4. Screen-space crisp labels (collision-free).
     g2d.globalAlpha = 1;
     const placed: Box[] = [];
-    // Labels keep clear of the highlighted nodes.
+    // Labels keep clear of the highlighted machines. Functions stand too close together to leave room in a dense view.
     for (const idx of focusNeighbors) {
       const sn = simNodes[idx];
+      if (sn.level === FUNCTION_LEVEL && visibleCount > 120) continue;
       const r = sn.radius * (idx === focusIdx ? 1.25 : 1) * cam.zoom;
       const x = (sn.x - cam.x) * cam.zoom + width * 0.5;
       const y = (sn.y - cam.y) * cam.zoom + height * 0.5;
@@ -1575,7 +1695,12 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         if (baseSx < -60 || baseSx > width + 60 || baseSy < -30 || baseSy > height + 30) continue;
         const tw = g2d.measureText(slice).width + 14;
         // Nudge to the nearest free spot when another slice badge is in the way.
-        const at = (dx: number, dy: number): Box => ({ x0: baseSx + dx - tw * 0.5, y0: baseSy + dy - 11, x1: baseSx + dx + tw * 0.5, y1: baseSy + dy + 11 });
+        // A badge of a slice in view stays inside the canvas.
+        const onScreen = baseSx >= 0 && baseSx <= width;
+        const at = (dx: number, dy: number): Box => {
+          const x = onScreen ? Math.min(Math.max(baseSx + dx, tw * 0.5 + 4), width - tw * 0.5 - 4) : baseSx + dx;
+          return { x0: x - tw * 0.5, y0: baseSy + dy - 11, x1: x + tw * 0.5, y1: baseSy + dy + 11 };
+        };
         const box = NUDGES.map(([dx, dy]) => at(dx, dy)).find((b) => !overlaps(placed, b)) ?? at(0, 0);
         const sx = (box.x0 + box.x1) * 0.5;
         const sy = (box.y0 + box.y1) * 0.5;
@@ -1617,6 +1742,8 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         prio += 1000;
       } else if (egoHops || visibleCount <= 55) {
         prio += 200;
+      } else if (rec.entry.fn && cam.zoom < 1.4) {
+        continue;
       } else if (cam.zoom < 0.55 && rec.entry.level > 0 && rec.degree < 28) {
         continue;
       } else if (cam.zoom < 0.95 && rec.entry.level > 1 && rec.degree < 10) {
@@ -1632,6 +1759,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     g2d.textAlign = "left";
     g2d.textBaseline = "middle";
     const maxLabels = egoHops || visibleCount <= 60 ? 80 : 48;
+    const labels: Box[] = [];
     let drawn = 0;
 
     for (const cand of labelCandidates) {
@@ -1644,14 +1772,17 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       const tw = g2d.measureText(text).width;
       const gap = sn.radius * cam.zoom + 6;
       // The label goes left of the node when the right side is cut off or taken.
-      const ly = sy;
-      const at = (x: number): Box => ({ x0: x - 4, y0: ly - 9, x1: x + tw + 5, y1: ly + 9 });
+      const at = (x: number, y = sy): Box => ({ x0: x - 4, y0: y - 9, x1: x + tw + 5, y1: y + 9 });
       const right = at(sx + gap);
       const left = at(sx - gap - tw);
-      const box = left.x0 > 0 && (right.x1 > width || (overlaps(placed, right) && !overlaps(placed, left))) ? left : right;
+      let box = left.x0 > 0 && (right.x1 > width || (overlaps(placed, right) && !overlaps(placed, left))) ? left : right;
+      // A label that must show moves up or down when both sides are taken.
+      if (cand.force && overlaps(labels, box)) box = [20, -20, 40, -40].map((dy) => at(box.x0 + 4, sy + dy)).find((b) => !overlaps(labels, b)) ?? box;
       const lx = box.x0 + 4;
+      const ly = box.y0 + 9;
       if (!cand.force && (overlaps(placed, box) || box.x1 > width || box.y1 > height - 52)) continue;
       placed.push(box);
+      labels.push(box);
       drawn++;
 
       const strong = cand.idx === selectedIdx || cand.idx === hoveredIdx || pathNodeSet.has(cand.idx);
@@ -1705,7 +1836,10 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
   );
 
   resize();
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => {
+    resize();
+    draw();
+  });
   ro.observe(canvasWrap);
 
   applyFilters(true);
@@ -1724,9 +1858,30 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
 
   let rafId = 0;
   let disposed = false;
+  let turn = false;
+  // A settled graph is drawn again only after input; a highlighted one keeps its moving beads.
+  let wakeUntil = 0;
+  const view = main.firstElementChild as HTMLElement;
+  const wake = (): void => {
+    wakeUntil = performance.now() + 250;
+  };
+  for (const type of ["pointermove", "pointerdown", "pointerup", "pointerout", "wheel", "keydown", "input", "change", "click"]) view.addEventListener(type, wake, { capture: true, passive: true });
+  void document.fonts.ready.then(wake);
+  wake();
   const tick = (): void => {
     if (disposed || !canvas.isConnected) return;
-    if (physicsRunning) sim.step(visibleEdges, cfg());
+    // Physics and drawing of a very large graph take turns, so that neither frame runs long.
+    turn = !turn;
+    const large = visibleCount > 3000;
+    const moving = physicsRunning && (large && turn ? sim.alpha >= sim.alphaMin : sim.step(visibleEdges, cfg()));
+    if (moving && large && !turn) {
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+    if (!moving && !cam.animating && selectedIdx === null && hoveredIdx === null && !activePath && performance.now() > wakeUntil) {
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
     if (cam.animating) {
       cam.x += (cam.tx - cam.x) * 0.16;
       cam.y += (cam.ty - cam.y) * 0.16;

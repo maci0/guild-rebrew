@@ -1,6 +1,7 @@
 export type Child = Node | string | null | undefined | false;
 export type Attrs = Record<string, string | number | boolean | ((e: Event) => void) | undefined>;
 
+export const REPO = "https://github.com/maci0/guild-rebrew/blob/main/";
 export const LEVELS = ["Process", "Slice overview", "Feature", "Component", "Micro"];
 export const KIND_COLORS: Record<string, string> = {
   fsm: "#e3b44b",
