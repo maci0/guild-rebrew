@@ -200880,7 +200880,7 @@ size = 7089
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x004da690. Council election/removal session cutscene controller. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.906471 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
 updated_by = "rehome"
-updated_at = "2026-12-25T19:57:34+00:00"
+updated_at = "2026-12-25T22:43:45+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 symbol = "_cut_RunOfficeSessions"
@@ -339650,13 +339650,14 @@ updated_by = "test"
 ["GOLD.0x005c3510"]
 size = 982
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T19:57:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_MatchesTargetFilter"
 symbol = "_gm_MatchesTargetFilter"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c"
 
 ["GOLD.0x005c3510".verification]
 source_hash = "e2743358046e6a078b5a3d694557cad7e0c1df69a0c5506743f3a3dc19b3abc6"
@@ -339749,13 +339750,14 @@ kind = "FUNCTION"
 ["GOLD.0x005c38f0"]
 size = 512
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T04:51:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "ai_MatchesBuildingFilter"
 symbol = "_ai_MatchesBuildingFilter"
 kind = "FUNCTION"
 similarity = 93.18801
+moved_from = "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c"
 
 ["GOLD.0x005c38f0".verification]
 source_hash = "97dbaa5d3592cc82c38a6441e975a0e81fee00d13e425dbd5e4028e4a65d5212"
@@ -339897,13 +339899,14 @@ updated_by = "test"
 ["GOLD.0x005c3af0"]
 size = 528
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T02:10:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsActionAllowedForEntity.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_IsActionAllowedForEntity"
 symbol = "_gm_IsActionAllowedForEntity"
 kind = "FUNCTION"
 similarity = 95.652173
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsActionAllowedForEntity.c"
 
 ["GOLD.0x005c3af0".verification]
 source_hash = "ae05266bb28bc76a505ae6ba172b1b91a16357ce0c0e62f778068e51a5b13399"
@@ -456088,7 +456091,7 @@ measured_at = "2026-12-24T21:44:58+00:00"
 size = 7089
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T19:57:39+00:00"
+updated_at = "2026-12-25T22:43:51+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 kind = "FUNCTION"
@@ -525378,13 +525381,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005c33c0"]
 size = 982
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:58:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_MatchesTargetFilter"
 kind = "FUNCTION"
 symbol = "_gm_MatchesTargetFilter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c"
 
 ["GOLDDE.0x005c33c0".verification]
 source_hash = "e2743358046e6a078b5a3d694557cad7e0c1df69a0c5506743f3a3dc19b3abc6"
@@ -525411,13 +525415,14 @@ measured_at = "2026-12-24T20:29:37+00:00"
 ["GOLDDE.0x005c37a0"]
 size = 512
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:44:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "ai_MatchesBuildingFilter"
 kind = "FUNCTION"
 symbol = "_ai_MatchesBuildingFilter"
 similarity = 95.530726
+moved_from = "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c"
 
 ["GOLDDE.0x005c37a0".verification]
 source_hash = "97dbaa5d3592cc82c38a6441e975a0e81fee00d13e425dbd5e4028e4a65d5212"
@@ -525450,13 +525455,14 @@ updated_by = "test"
 ["GOLDDE.0x005c39a0"]
 size = 528
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsActionAllowedForEntity.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_IsActionAllowedForEntity"
 kind = "FUNCTION"
 symbol = "_gm_IsActionAllowedForEntity"
 similarity = 93.866666
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsActionAllowedForEntity.c"
 
 ["GOLDDE.0x005c39a0".verification]
 source_hash = "ae05266bb28bc76a505ae6ba172b1b91a16357ce0c0e62f778068e51a5b13399"
@@ -620761,7 +620767,7 @@ measured_at = "2026-12-24T22:16:41+00:00"
 size = 7057
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-25T19:57:29+00:00"
+updated_at = "2026-12-25T22:43:40+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 kind = "FUNCTION"
@@ -692805,13 +692811,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005b1140"]
 size = 982
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T16:36:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:26+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_MatchesTargetFilter"
 kind = "FUNCTION"
 symbol = "_gm_MatchesTargetFilter"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c"
 
 ["GOLDDETL.0x005b1140".verification]
 source_hash = "e2743358046e6a078b5a3d694557cad7e0c1df69a0c5506743f3a3dc19b3abc6"
@@ -692844,13 +692851,14 @@ updated_by = "test"
 ["GOLDDETL.0x005b1520"]
 size = 512
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:45:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:26+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "ai_MatchesBuildingFilter"
 kind = "FUNCTION"
 symbol = "_ai_MatchesBuildingFilter"
 similarity = 91.935483
+moved_from = "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c"
 
 ["GOLDDETL.0x005b1520".verification]
 source_hash = "97dbaa5d3592cc82c38a6441e975a0e81fee00d13e425dbd5e4028e4a65d5212"
@@ -692883,13 +692891,14 @@ updated_by = "test"
 ["GOLDDETL.0x005b1720"]
 size = 528
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T22:38:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsActionAllowedForEntity.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:26+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_IsActionAllowedForEntity"
 kind = "FUNCTION"
 symbol = "_gm_IsActionAllowedForEntity"
 similarity = 92.146596
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsActionAllowedForEntity.c"
 
 [["GOLDDETL.0x005b1720".status_history]]
 old_status = "MISSING_SIZE"
@@ -860764,7 +860773,7 @@ size = 7057
 status = "RELOC"
 note = "Goal63 native mapping. Council election/removal session cutscene controller. Coordinates Sitzung scene creation, AMTSWAHL/ABSETZUNG script resources, chamber votes and result scenes. The six location-specific Sitzung scenes and create/exit cutscenes provide a specific role. Evidence: 0x4dac50 -> cutscenes\\sitzung_main. retain fcn_004da690; role mapping only. Gold counterpart GOLD.0x004d8e20, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.906471 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
 updated_by = "rehome"
-updated_at = "2026-12-25T19:57:23+00:00"
+updated_at = "2026-12-25T22:43:35+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 symbol = "_cut_RunOfficeSessions"
@@ -955470,13 +955479,14 @@ updated_by = "test"
 ["GOLDTL.0x005cf720"]
 size = 982
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T16:04:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_MatchesTargetFilter"
 name = "gm_MatchesTargetFilter"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c"
 
 ["GOLDTL.0x005cf720".verification]
 source_hash = "e2743358046e6a078b5a3d694557cad7e0c1df69a0c5506743f3a3dc19b3abc6"
@@ -955515,13 +955525,14 @@ updated_by = "test"
 ["GOLDTL.0x005cfb00"]
 size = 512
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T05:16:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_ai_MatchesBuildingFilter"
 name = "ai_MatchesBuildingFilter"
 kind = "FUNCTION"
 similarity = 90.47619
+moved_from = "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c"
 
 ["GOLDTL.0x005cfb00".verification]
 source_hash = "97dbaa5d3592cc82c38a6441e975a0e81fee00d13e425dbd5e4028e4a65d5212"
@@ -955560,13 +955571,14 @@ updated_by = "test"
 ["GOLDTL.0x005cfd00"]
 size = 528
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T19:43:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsActionAllowedForEntity.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:37:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_IsActionAllowedForEntity"
 name = "gm_IsActionAllowedForEntity"
 kind = "FUNCTION"
 similarity = 94.878706
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsActionAllowedForEntity.c"
 
 ["GOLDTL.0x005cfd00".verification]
 source_hash = "ae05266bb28bc76a505ae6ba172b1b91a16357ce0c0e62f778068e51a5b13399"

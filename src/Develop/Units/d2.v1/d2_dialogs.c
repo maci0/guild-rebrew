@@ -5258,6 +5258,405 @@ void d2_OpenMeisterbriefDialog(unsigned char* obj)
 	d3_EndCameraAndUiMode();
 }
 
+/* --- gm_MatchesTargetFilter.c --- */
+extern unsigned char g_slot_table[];
+
+/* ADDRESS: GOLDTL 0x005cf720 */
+/* ADDRESS: GOLD 0x005c3510 */
+/* ADDRESS: GOLDDETL 0x005b1140 */
+/* ADDRESS: GOLDDE 0x005c33c0 */
+int gm_MatchesTargetFilter(unsigned short self, unsigned short candidate, unsigned char* p, int unused)
+{
+	unsigned int off;
+	unsigned int idx;
+	unsigned int flags;
+	int i;
+	unsigned short* q;
+	float f;
+	int b4;
+	int b5;
+	int b7;
+	unsigned int cand;
+	unsigned char* pp;
+
+	cand = candidate;
+	if (self == (unsigned short) cand) {
+		goto ret0;
+	}
+	idx = cand & 0xffff;
+	off = idx * 0x21c;
+	if (*(unsigned short*) (g_slot_table + off) == 0xffff) {
+		goto ret0;
+	}
+	if (g_slot_table[off + 0x1b1] > 0) {
+		goto ret0;
+	}
+	if ((g_slot_table + off) == (unsigned char*) gm_CityEntity) {
+		goto ret0;
+	}
+	pp = p;
+	if (!pp) {
+		goto ret1;
+	}
+	flags = *(unsigned int*) (pp + 4);
+	if (!flags) {
+		goto ret1;
+	}
+	if (g_slot_table[off + 2] >= 10) {
+		goto ret0;
+	}
+	if (p[0x14] & 2) {
+		i = 0;
+		q = (unsigned short*) (p + 0x1c);
+		do {
+			if ((unsigned short) cand == (unsigned short) *q && *q != 0xffff) {
+				goto ret0;
+			}
+			i++;
+			q++;
+		} while (i < 4);
+	}
+	if (flags & 0x3ffff) {
+		if ((flags & 1) && g_slot_table[off + 9] == 1) {
+			goto ret0;
+		}
+		if ((flags & 2) && !g_slot_table[off + 9]) {
+			goto ret0;
+		}
+		if ((flags & 0x1000) && *(int*) (g_slot_table + off + 0x5c) != -1) {
+			i = (int) gm_LookupEntityRecordById(*(int*) (g_slot_table + off + 0x5c));
+			if (i && *(unsigned char*) (i + 8) > 0) {
+				goto ret0;
+			}
+		}
+		flags = *(unsigned int*) (p + 4);
+		if ((flags & 4) &&
+			*(short*) (g_slot_table + off + 0x50) != *(short*) (g_slot_table + (self & 0xffff) * 0x21c + 0x50) &&
+			*(int*) (g_slot_table + off + 0x5c) != *(int*) (g_slot_table + (self & 0xffff) * 0x21c + 4)) {
+			goto ret0;
+		}
+		if (flags & 8) {
+			if (*(short*) (g_slot_table + off + 0x50) == *(short*) (g_slot_table + (self & 0xffff) * 0x21c + 0x50)) {
+				goto ret0;
+			}
+			if (*(int*) (g_slot_table + off + 0x5c) == *(int*) (g_slot_table + (self & 0xffff) * 0x21c + 4)) {
+				goto ret0;
+			}
+		}
+		if ((flags & 0x40) && g_slot_table[off + 2] != 1) {
+			goto ret0;
+		}
+		if (flags & 0x10) {
+			if (!g_slot_table[off + 0x165]) {
+				goto ret0;
+			}
+			if (g_slot_table[off + 2]) {
+				goto ret0;
+			}
+		}
+		if ((flags & 0x100) && g_slot_table[off + 2] != 6 && g_slot_table[off + 2] != 7 &&
+			(g_slot_table[off + 2] != 5 && !g_slot_table[off + 0x166]) && !g_slot_table[off + 0x169]) {
+			goto ret0;
+		}
+		if ((flags & 0x200) && !gm_CheckEntityAgeLimit(cand)) {
+			goto ret0;
+		}
+		if ((*(unsigned int*) (pp + 4) & 0x400) && gm_CheckEntityAgeLimit(cand)) {
+			goto ret0;
+		}
+		flags = *(unsigned int*) (p + 4);
+		if ((flags & 0x2000) && *(int*) (g_slot_table + off + 0x184)) {
+			goto ret0;
+		}
+		if (flags & 0x4000) {
+			if (g_slot_table[off + 2] == 6) {
+				goto ret0;
+			}
+			if (g_slot_table[off + 2] == 7) {
+				goto ret0;
+			}
+			if (g_slot_table[off + 2] == 5) {
+				goto ret0;
+			}
+		}
+		if ((flags & 0x8000) && (g_slot_table[off + 2] != 6 && g_slot_table[off + 2] != 7) &&
+			g_slot_table[off + 2] != 5) {
+			goto ret0;
+		}
+		if ((flags & 0x800) && !g_slot_table[off + 0x166] && !g_slot_table[off + 0x169]) {
+			goto ret0;
+		}
+		if ((flags & 0x10000) && !*(int*) (g_slot_table + off + 0x170)) {
+			goto ret0;
+		}
+		if ((flags & 0x20000) && (*(unsigned int*) (g_slot_table + off + 0x1c8) & 0x800000)) {
+			goto ret0;
+		}
+		if ((flags & 0x20) && (*(unsigned int*) (g_slot_table + off + 0x1c8) & 0x40000000)) {
+			goto ret0;
+		}
+		if ((flags & 0x80) && !*(int*) (g_slot_table + off + 0x1f0)) {
+			goto ret0;
+		}
+		if (!(flags & 0x40000) && (*(unsigned int*) (g_slot_table + off + 0x1cc) & 0x3000)) {
+			goto ret0;
+		}
+	}
+	if (flags & 0xf00000) {
+		b5 = ((flags & 0x100000) && (g_slot_table[off + 2] == 6 || g_slot_table[off + 2] == 7));
+		b4 = b5;
+		b5 = ((flags & 0x200000) && g_slot_table[off + 2] == 5);
+		b4 |= b5;
+		b4 |=
+			((flags & 0x400000) && g_slot_table[off + 2] != 5 &&
+			 gm_IsNpcEntityState((char*) (g_slot_table + off)) != 0);
+		b7 = ((*(unsigned int*) (pp + 4) & 0x800000) && !g_slot_table[off + 2]);
+		if (!(b7 | b4)) {
+			goto ret0;
+		}
+	}
+	if (*(int*) (p + 0x40)) {
+		f = gm_CalcEntityFavor(self & 0xffff, idx, 1);
+		if (!(f < *(float*) (pp + 0x44))) {
+			if (!(f > *(float*) (pp + 0x48))) {
+				goto ret1;
+			}
+		ret0:
+			return 0;
+		}
+		goto retf;
+	}
+ret1:
+	return 1;
+retf:
+	return 0;
+}
+
+/* --- ai_MatchesBuildingFilter.c --- */
+/* ADDRESS: GOLDTL 0x005cfb00 */
+/* ADDRESS: GOLDDETL 0x005b1520 */
+/* ADDRESS: GOLDDE 0x005c37a0 */
+/* ADDRESS: GOLD 0x005c38f0 */
+unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude)
+{
+	BUILDING_PROTOTYPE* row;
+	int lo;
+	int hi;
+	int other;
+	int match;
+	int accept;
+	int inlist;
+	int category_filter_low;
+	int i;
+	unsigned short ent_id;
+
+	if (filterSpec == 0) {
+		return 1;
+	}
+	if (gebaeude == 0) {
+		return 0;
+	}
+	if (requester == 0) {
+		return 0;
+	}
+	if (filterSpec[2] == 0 && filterSpec[3] == 0 && filterSpec[4] == 0) {
+		return 1;
+	}
+
+	accept = 0;
+	match = 0;
+	inlist = 1;
+	row = &((BUILDING_PROTOTYPE*) g_entity_type_table)[gebaeude[0]];
+	category_filter_low = filterSpec[2];
+	other = filterSpec[3];
+	lo = 0;
+	hi = 0;
+	if (row->category > 0x1f) {
+		hi = 1 << (row->category - 0x20);
+	}
+	else {
+		lo = 1 << row->category;
+	}
+	if (other & 0x80000000) {
+		if (gebaeude[0x5a] & 1) {
+			return 0;
+		}
+		if (!((BUILDING_RECORD*) gebaeude)->scene_object.s32) {
+			return 0;
+		}
+	}
+	if ((category_filter_low & lo) || (hi & other)) {
+		match = 1;
+	}
+	if (filterSpec[4] == 0) {
+		accept = 1;
+	}
+	else {
+		switch (filterSpec[4]) {
+		case 0:
+			accept = 1;
+			break;
+		case 1:
+			accept = (*(unsigned short*) (gebaeude + 0x27) == 0xffff);
+			break;
+		case 2:
+			accept = (*(unsigned short*) (gebaeude + 0x27) != 0xffff);
+			break;
+		case 3:
+			accept =
+				(*(unsigned short*) (gebaeude + 0x27) == *(unsigned short*) requester ||
+				 *(unsigned short*) (gebaeude + 0x27) == 0xffff);
+			break;
+		case 4:
+			accept = (*(unsigned short*) (gebaeude + 0x27) == *(unsigned short*) requester);
+			break;
+		case 5:
+			accept = (*(unsigned short*) (gebaeude + 0x27) != *(unsigned short*) requester);
+			break;
+		case 6:
+			accept =
+				(*(unsigned short*) (gebaeude + 0x27) != *(unsigned short*) requester &&
+				 *(unsigned short*) (gebaeude + 0x27) != 0xffff);
+			break;
+		case 7:
+			accept =
+				(*(unsigned short*) (gebaeude + 0x27) != *(unsigned short*) requester &&
+				 *(unsigned short*) (gebaeude + 0x27) != *(unsigned short*) gm_CityEntity &&
+				 *(unsigned short*) (gebaeude + 0x27) != 0xffff);
+			break;
+		default:
+			break;
+		}
+	}
+	if ((filterSpec[5] & 1) && (*(unsigned short*) (gebaeude + 0x27) != 0xffff)) {
+		ent_id = *(unsigned short*) (gebaeude + 0x27);
+		for (i = 0; i < 4; i++) {
+			if (ent_id == *(unsigned short*) ((char*) filterSpec + 0x1c + i * 2)) {
+				if (*(unsigned short*) ((char*) filterSpec + 0x1c + i * 2) != 0xffff) {
+					inlist = 0;
+					break;
+				}
+			}
+		}
+	}
+	return (match && accept && inlist) ? 1 : 0;
+}
+
+/* --- gm_IsActionAllowedForEntity.c --- */
+/* Checks that an entity action is allowed: matches the action's class masks
+ * against the entity type table and filters the action's entity-id selector. */
+#if defined(REBREW_GOLD)
+#define g_action_class_lo (gm_ActionClassMaskLo)
+#define g_action_class_hi (gm_ActionClassMaskHi)
+#elif defined(REBREW_GOLDDETL)
+#define g_action_class_lo gm_ActionClassMaskLo
+#define g_action_class_hi gm_ActionClassMaskHi
+#else
+#define g_action_class_lo (gm_ActionClassMaskLo)
+#define g_action_class_hi (gm_ActionClassMaskHi)
+#endif
+
+/* ADDRESS: GOLDTL 0x005cfd00 */
+/* ADDRESS: GOLDDETL 0x005b1720 */
+/* ADDRESS: GOLDDE 0x005c39a0 */
+int gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char* entity)
+{
+	BUILDING_PROTOTYPE* row;
+	int lo;
+	int hi;
+	int other;
+	int match;
+	int allow;
+	int unlisted;
+	int i;
+	unsigned short ent_id;
+
+	if (action == 0) {
+		return 1;
+	}
+	if (entity == 0) {
+		return 0;
+	}
+	if (self == 0) {
+		return 0;
+	}
+	if (action[2] == 0 && action[4] == 0) {
+		return 1;
+	}
+	row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[entity[0]];
+	lo = 0;
+	hi = 0;
+	if (row->category > 0x1f) {
+		hi = 1 << (row->category - 0x20);
+	}
+	else {
+		lo = 1 << row->category;
+	}
+	if ((g_action_class_lo & lo) || (g_action_class_hi & hi)) {
+		if (action[3] & 0x40000000) {
+			return 0;
+		}
+	}
+	match = 0;
+	allow = 0;
+	unlisted = 1;
+	other = action[3];
+	if ((other & 0x80000000) && (entity[0x5a] & 1)) {
+		return 0;
+	}
+	if ((action[2] == 0 && other == 0) || (lo & action[2]) != 0 || (hi & other) != 0) {
+		match = 1;
+	}
+	if (action[4] == 0) {
+		allow = 1;
+	}
+	else {
+		/* case 0 is unreachable here; the reference dispatch table still
+		 * carries its entry, so the compiler's peeled test is reproduced. */
+		switch (action[4]) {
+		case 0:
+			allow = 1;
+			break;
+		case 1:
+			allow = (*(unsigned short*) (entity + 0x27) == 0xffff);
+			break;
+		case 2:
+			allow = (*(unsigned short*) (entity + 0x27) != 0xffff);
+			break;
+		case 3:
+			allow = (*(unsigned short*) (entity + 0x27) == *self || *(unsigned short*) (entity + 0x27) == 0xffff);
+			break;
+		case 4:
+			allow = (*(unsigned short*) (entity + 0x27) == *self);
+			break;
+		case 5:
+			allow = (*(unsigned short*) (entity + 0x27) != *self);
+			break;
+		case 6:
+			allow = (*(unsigned short*) (entity + 0x27) != *self && *(unsigned short*) (entity + 0x27) != 0xffff);
+			break;
+		case 7:
+			allow =
+				(*(unsigned short*) (entity + 0x27) != *self &&
+				 *(unsigned short*) (entity + 0x27) != *(unsigned short*) gm_CityEntity &&
+				 *(unsigned short*) (entity + 0x27) != 0xffff);
+			break;
+		}
+	}
+	if ((action[5] & 1) && *(unsigned short*) (entity + 0x27) != 0xffff) {
+		ent_id = *(unsigned short*) (entity + 0x27);
+		for (i = 0; i < 4; i++) {
+			if (ent_id == *(unsigned short*) ((char*) action + 0x1c + i * 2)) {
+				if (*(unsigned short*) ((char*) action + 0x1c + i * 2) != 0xffff) {
+					unlisted = 0;
+					break;
+				}
+			}
+		}
+	}
+	return (match && allow && unlisted) ? 1 : 0;
+}
+
 /* --- d2_DispatchLawTargetDialog.c --- */
 int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, void (*cb)(int, int));
 

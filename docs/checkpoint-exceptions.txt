@@ -1450,11 +1450,19 @@ GOLD 0x00561cc0 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3
 GOLDDE 0x00561a20 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3772 tgt=3772 sim=98.865897)
 GOLDDETL 0x00550030 he_actions.c consolidation: _he_RunEinbruch NEAR_MATCHING (obj=3772 tgt=3772 sim=98.928903)
 
-# 2026-12-26: d2_dialogs.c consolidation (91 split files merged into Units/d2.v1/d2_dialogs.c); 338/342 EXACT/RELOC (0 SIZE_MISMATCH, 100% on GOLD/GOLDDE).
-GOLDTL 0x005d1790 d2_dialogs.c consolidation: _d2_ShowSpielerInfoDialog NEAR_MATCHING (obj=3295 tgt=3295 sim=99.89754)
+# 2026-12-26: d2_dialogs.c consolidation (97 split files merged into Units/d2.v1/d2_dialogs.c); 358/370 EXACT/RELOC.
+GOLDTL 0x005cf720 d2_dialogs.c consolidation: _gm_MatchesTargetFilter SIZE_MISMATCH (obj=988 tgt=982 sim=99.821109)
+GOLDTL 0x005d1790 d2_dialogs.c consolidation: _d2_ShowSpielerInfoDialog NEAR_MATCHING (obj=3295 tgt=3295 sim=99.795081)
 GOLDTL 0x005d97f0 d2_dialogs.c consolidation: _d2_RunProfessionSelectDialog NEAR_MATCHING (obj=1200 tgt=1200 sim=99.712643)
-GOLDDETL 0x005b2ff0 d2_dialogs.c consolidation: _d2_ShowSpielerInfoDialog NEAR_MATCHING (obj=3295 tgt=3295 sim=99.89754)
+GOLDTL 0x005d9f70 d2_dialogs.c consolidation: _d2_RunBeweiseDetailsTrialDialog NEAR_MATCHING (obj=723 tgt=723 sim=99.545454)
+GOLD 0x005c3510 d2_dialogs.c consolidation: _gm_MatchesTargetFilter SIZE_MISMATCH (obj=988 tgt=982 sim=99.821109)
+GOLD 0x005c5460 d2_dialogs.c consolidation: _d2_ShowSpielerInfoDialog NEAR_MATCHING (obj=3385 tgt=3385 sim=99.899899)
+GOLDDE 0x005c33c0 d2_dialogs.c consolidation: _gm_MatchesTargetFilter SIZE_MISMATCH (obj=988 tgt=982 sim=99.821109)
+GOLDDE 0x005c5310 d2_dialogs.c consolidation: _d2_ShowSpielerInfoDialog NEAR_MATCHING (obj=3385 tgt=3385 sim=99.899899)
+GOLDDETL 0x005b1140 d2_dialogs.c consolidation: _gm_MatchesTargetFilter SIZE_MISMATCH (obj=988 tgt=982 sim=99.821109)
+GOLDDETL 0x005b2ff0 d2_dialogs.c consolidation: _d2_ShowSpielerInfoDialog NEAR_MATCHING (obj=3295 tgt=3295 sim=99.795081)
 GOLDDETL 0x005bb050 d2_dialogs.c consolidation: _d2_RunProfessionSelectDialog NEAR_MATCHING (obj=1200 tgt=1200 sim=99.712643)
+GOLDDETL 0x005bb7d0 d2_dialogs.c consolidation: _d2_RunBeweiseDetailsTrialDialog NEAR_MATCHING (obj=723 tgt=723 sim=99.545454)
 
 # 2026-12-26: d3_core.c consolidation (88 split files merged into Units/d3/d3_core.c); 588/596 EXACT/RELOC (0 SIZE_MISMATCH).
 GOLDTL 0x00433be0 d3_core.c consolidation: _d3_CreateMorphAnimation NEAR_MATCHING (obj=2824 tgt=2824 sim=99.893767)
