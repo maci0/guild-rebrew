@@ -5,8 +5,6 @@ extern Win_1015f40 d2_Windows[0x60];
 #define PLOT_RADIUS_BYTE (*(unsigned char*) &d2_PlotRadius)
 extern int d2_WindowMetricsView;
 extern int d2_WindowVerticalMetricsView;
-#ifndef REBREW_GOLD
-#endif
 extern short gm_GameTimeTailWord;
 static const float flt_0_25 = 0.25f;
 static const float flt_8_0 = 8.0f;

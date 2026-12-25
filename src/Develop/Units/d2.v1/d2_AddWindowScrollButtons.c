@@ -13,8 +13,6 @@ typedef struct {
 } D2_SCROLL_BTN_ENT;
 /* SIZE 0x2f4 */
 
-#ifdef REBREW_GOLD
-#endif
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif

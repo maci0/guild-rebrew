@@ -39,8 +39,6 @@ typedef struct GOLDTL_EntType5c30 {
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
 #endif
-#ifdef REBREW_GOLD
-#endif
 extern pos14_7f4c00 gm_GameTime;
 
 int gm_GetBuildingTypeCategory(int);

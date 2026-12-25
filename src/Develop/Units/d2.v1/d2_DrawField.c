@@ -16,8 +16,6 @@ typedef struct {
 } D2_GLYPH;
 
 extern UI_FIELD d2_UiFields[];
-#ifndef REBREW_GOLD
-#endif
 extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 static const double dbl_1_0_alt = 1.0;
@@ -83,8 +81,6 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x45a0d0: paired native operands (D18) */
 #else
-#endif
-#if defined(REBREW_GOLD)
 #endif
 #if defined(REBREW_GOLD)
 static const double dbl_1e_6 = 1e-6;

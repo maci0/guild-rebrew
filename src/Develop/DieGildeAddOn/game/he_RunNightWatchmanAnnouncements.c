@@ -11,8 +11,6 @@ extern unsigned short gm_RandomMod(int);
 extern unsigned short gm_GameTimeHour;
 extern char gm_InWorldHud;
 #endif
-#if defined(REBREW_GOLD)
-#endif
 
 /* Night-watchman action 0x73 START: due and start are now, picks a random id offset and
  * the announce hour from the table. */

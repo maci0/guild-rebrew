@@ -2020,9 +2020,6 @@ int SetEmitterVelocity(char** obj, int* x, int* y, int* z)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-#define m_is_tracked m_is_tracked
-#endif
 #if !defined(REBREW_GOLD)
 #define evt_CurrentScript (*(char (*)[1]) & evt_CurrentScript)
 #endif
@@ -2059,9 +2056,6 @@ int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 #undef m_is_tracked
 #endif
 
-#if defined(REBREW_GOLD)
-#define m_is_tracked m_is_tracked
-#endif
 /* ADDRESS: GOLDTL 0x00410310 */
 /* ADDRESS: GOLDDETL 0x0040f110 */
 /* ADDRESS: GOLDDE 0x0040f400 */
@@ -2093,9 +2087,6 @@ int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 #undef m_is_tracked
 #endif
 
-#if defined(REBREW_GOLD)
-#define m_is_tracked m_is_tracked
-#endif
 /* ADDRESS: GOLDTL 0x00410380 */
 /* ADDRESS: GOLDDETL 0x0040f180 */
 /* ADDRESS: GOLDDE 0x0040f470 */

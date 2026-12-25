@@ -17,8 +17,6 @@ typedef struct {
 } D2_ZORDER_ELEMENT;
 
 #ifdef REBREW_GOLD
-#endif
-#ifdef REBREW_GOLD
 extern GuiEnt** d2_ZOrderStack;
 #endif
 #ifndef REBREW_GOLD

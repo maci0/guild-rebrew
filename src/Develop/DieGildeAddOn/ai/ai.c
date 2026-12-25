@@ -1,7 +1,5 @@
 /* clang-format off */
 
-#if !defined(REBREW_SERVER)
-#endif
 #include <string.h>
 
 #if !defined(REBREW_SERVER)
@@ -50,8 +48,6 @@
 #include "Develop/Units/vfs/vfs.h"
 #endif
 
-#if !defined(REBREW_SERVER)
-#endif
 /* clang-format on */
 
 #if !defined(REBREW_SERVER)

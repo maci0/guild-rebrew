@@ -4,8 +4,6 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/client_types.h"
 
-#ifdef REBREW_GOLD
-#endif
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif

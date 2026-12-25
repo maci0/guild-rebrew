@@ -1860,8 +1860,6 @@ void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 #undef gm_LookupEntityRecordById
 
 #endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 #if !defined(REBREW_GOLD)
 #define gm_HandleAllianceCommand ((void (*)(int, int, int, int)) gm_HandleAllianceCommand)
 #endif
@@ -1959,8 +1957,6 @@ void he_RunElectionCampaign(char* o)
 }
 #if !defined(REBREW_GOLD)
 #undef gm_HandleAllianceCommand
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 
 /* ADDRESS: GOLDDETL 0x00530a80 */
@@ -2195,8 +2191,6 @@ void he_StartCourtTrial(char* action)
 	((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(0, action);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x00542da0 */
 /* ADDRESS: GOLDTL 0x0054ac70 */
 /* ADDRESS: GOLDDETL 0x00531150 */
@@ -2334,8 +2328,6 @@ void he_RunAction0x2c(char* action)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void he_StartCourtAction(void* u)
@@ -2394,8 +2386,6 @@ void he_StartAction0x2e(char* entity)
 	gm_TryRecordCrime(0x13, 1, ((HE_ACTION_RECORD*) entity)->f_b0, ((HE_ACTION_RECORD*) entity)->f_ac.s32, v4);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x00531770 */
 /* ADDRESS: GOLDDE 0x00543180 */
 void he_HandleAction0x2e(char* u)
@@ -2435,8 +2425,6 @@ void he_HandleAction0x2e(char* u)
 		he_FreeAction(u);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0054b420 */
@@ -2454,8 +2442,6 @@ void he_StartSkillDuelEvent(char* entry)
 
 #if defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x00543530 */
 /* ADDRESS: GOLDDE 0x005432f0 */
 void he_RunSkillDuelEvent(char* action_record)
@@ -2563,16 +2549,12 @@ void he_RunSkillDuelEvent(char* action_record)
 		he_FreeAction(duel_action);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 #undef gm_LookupEntityRecordById
 
 #endif
 
 #if !defined(REBREW_GOLD)
 #define gm_LookupEntityRecordById ((unsigned short* (*)(int) ) gm_LookupEntityRecordById)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 #define he_PostEntityMessage ((void (*)(int, int, void*, int, int, void*)) he_PostEntityMessage)
 /* ADDRESS: GOLDTL 0x0054b450 */
 /* ADDRESS: GOLDDETL 0x00531910 */
@@ -2692,8 +2674,6 @@ void he_RunSkillDuelEvent(char* action_record)
 	}
 }
 #undef he_PostEntityMessage
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 #undef gm_LookupEntityRecordById
 
 #endif
@@ -2707,8 +2687,6 @@ void he_StartFreeAction(void* u)
 #endif
 
 #if !defined(REBREW_GOLDDETL)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x005438e0 */
 /* ADDRESS: GOLDTL 0x0054b810 */
 /* ADDRESS: GOLDDE 0x0056f040 */
@@ -2716,8 +2694,6 @@ void he_RunFreeAction(char* u)
 {
 	he_FreeAction(u);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x005438f0 */
@@ -2895,8 +2871,6 @@ void he_InitInvitation(char* e)
 	*(int*) (e + 0x70) = 0;
 }
 
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 /* ADDRESS: GOLDTL 0x0054bc90 */
 /* ADDRESS: GOLDDETL 0x00532130 */
@@ -3120,8 +3094,6 @@ void he_RunInvitation(char* action)
 		he_FreeAction(action);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDTL 0x0054c240 */
 /* ADDRESS: GOLDDETL 0x005326e0 */
@@ -3202,8 +3174,6 @@ void he_StartPamphlet(u8* action)
 	*((u32*) (action + 0x84)) = cm_SendSetHE(0, action);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x005329a0 */
 /* ADDRESS: GOLDDE 0x00544330 */
 void he_RunAction53(char* e)
@@ -3271,8 +3241,6 @@ void he_RunAction53(char* e)
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
 	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00532bc0 */
 /* ADDRESS: GOLDDE 0x00544550 */
@@ -3360,8 +3328,6 @@ void he_StartCourtship(char* e)
 }
 
 #pragma optimize("y", off)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x00544a90 */
 /* ADDRESS: GOLDTL 0x0054ca10 */
 /* ADDRESS: GOLDDE 0x00544840 */
@@ -3683,8 +3649,6 @@ tail:
 tail_done:
 	he_FreeAction(action_record);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 #pragma optimize("", on)
 
 /* ADDRESS: GOLDDETL 0x00533c50 */
@@ -3775,8 +3739,6 @@ void he_InitStreife(char* e)
 	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x0054da10 */
 /* ADDRESS: GOLDDETL 0x00533eb0 */
 /* ADDRESS: GOLDDE 0x00545840 */
@@ -4025,8 +3987,6 @@ void he_UpdateRobberyAction(char* action)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00534770 */
 /* ADDRESS: GOLDDE 0x00546100 */
@@ -4044,8 +4004,6 @@ void he_StartRazzia(char* o)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x0054e390 */
 /* ADDRESS: GOLDDETL 0x00534830 */
 /* ADDRESS: GOLDDE 0x005461c0 */
@@ -4417,8 +4375,6 @@ schedule_one_minute_update:
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
 	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLD 0x00546e90 */
 /* ADDRESS: GOLDTL 0x0054ee10 */
@@ -4631,8 +4587,6 @@ void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEnti
 	cm_SendSetHE(-1, a0);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x0054f600 */
 /* ADDRESS: GOLDDETL 0x00535aa0 */
 /* ADDRESS: GOLDDE 0x00547430 */
@@ -4722,8 +4676,6 @@ void he_RunDuellIntro(char* o)
 	}
 	he_FreeAction(o);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDTL 0x0054f910 */
 /* ADDRESS: GOLDDETL 0x00535db0 */
@@ -4956,8 +4908,6 @@ void he_RunDuellCutscene(Order_54fd60* o)
 #undef A
 #undef PK
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x00536540 */
 /* ADDRESS: GOLDDE 0x00547ee0 */
 void he_AllocRndGeselle(char* o)
@@ -4975,11 +4925,7 @@ void he_AllocRndGeselle(char* o)
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 6, 0);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x005365f0 */
 /* ADDRESS: GOLDDE 0x00547f90 */
 void he_RunHireJourneymanAction(char* action)
@@ -5034,8 +4980,6 @@ void he_RunHireJourneymanAction(char* action)
 		he_FreeAction(action);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00536770 */
 /* ADDRESS: GOLDDE 0x00548110 */
@@ -5067,8 +5011,6 @@ void he_StartAction0x4b(char* u)
 	cm_SendSetHE(0, u);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x00536890 */
 /* ADDRESS: GOLDDE 0x00548230 */
 void he_HandleAction0x4b(char* u)
@@ -5092,8 +5034,6 @@ void he_HandleAction0x4b(char* u)
 		break;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00550480 */
@@ -5228,8 +5168,6 @@ void he_StartMeisterpruefungPrompt(char* object)
 }
 
 #endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x00536bd0 */
 /* ADDRESS: GOLD 0x005487c0 */
 /* ADDRESS: GOLDDE 0x005485b0 */
@@ -5287,8 +5225,6 @@ void he_RunMeisterpruefungPrompt(char* u)
 		he_FreeAction(u);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00536d70 */
 /* ADDRESS: GOLDDE 0x00548750 */
@@ -5298,8 +5234,6 @@ void he_InitMeisterpruefDialog(char* e)
 	gm_AddTime(e + 0x52, 3, 0, 0);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x00536db0 */
 /* ADDRESS: GOLDDE 0x00548790 */
 void he_RunMeisterpruefungExam(char* u)
@@ -5376,8 +5310,6 @@ void he_RunMeisterpruefungExam(char* u)
 		break;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00536fd0 */
 /* ADDRESS: GOLDDE 0x005482c0 */
@@ -5455,8 +5387,6 @@ void he_AllocSellObjekt(void* record)
 	}
 }
 
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 /* ADDRESS: GOLDDETL 0x005371d0 */
 /* ADDRESS: GOLDDE 0x00548bb0 */
@@ -5548,8 +5478,6 @@ void cm_RequestSellObjekt(char* e)
 	}
 	he_FreeAction(e);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00551010 */
@@ -5562,8 +5490,6 @@ void he_AllocBuildingDamageEvent(char* u)
 	}
 }
 
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 /* ADDRESS: GOLDDETL 0x00537440 */
 /* ADDRESS: GOLDDE 0x00548de0 */
@@ -5611,8 +5537,6 @@ void he_RunBuildingDamageEvent(char* u)
 	}
 	he_FreeAction(u);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLD 0x00549140 */
 /* ADDRESS: GOLDTL 0x00551160 */
@@ -5695,8 +5619,6 @@ void he_StartPeriodicApDrain(char* a1)
 }
 
 #endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x005492d0 */
 /* ADDRESS: GOLDTL 0x00551330 */
 /* ADDRESS: GOLDDETL 0x005376e0 */
@@ -5724,8 +5646,6 @@ void he_RunPeriodicApDrain(char* e)
 		break;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLD 0x00549360 */
 /* ADDRESS: GOLDTL 0x005513c0 */
@@ -5737,8 +5657,6 @@ void he_InitAction0x5d(char* e)
 	*(int*) (e + 0xac) = 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x00549370 */
 /* ADDRESS: GOLDDE 0x00549120 */
 /* ADDRESS: GOLDTL 0x005513d0 */
@@ -5833,8 +5751,6 @@ void he_RunChildBirth(char* action)
 tail:
 	he_FreeAction(action);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDTL 0x00551650 */
 /* ADDRESS: GOLDDETL 0x00537a00 */
@@ -5859,8 +5775,6 @@ void he_AllocLevelTraining(char* e)
 	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, (unsigned char*) e);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x00549680 */
 /* ADDRESS: GOLDTL 0x005516e0 */
 /* ADDRESS: GOLDDETL 0x00537a90 */
@@ -5926,8 +5840,6 @@ void he_RunLevelTraining(char* t)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00537d50 */
 /* ADDRESS: GOLDDE 0x005496f0 */
@@ -5949,8 +5861,6 @@ void he_AllocApTraitAction(char* action)
 	action[0xba] = 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x005499c0 */
 /* ADDRESS: GOLDDETL 0x00537dd0 */
 /* ADDRESS: GOLDDE 0x00549770 */
@@ -6008,8 +5918,6 @@ void he_RunApTraitAction(char* t)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 static const float flt_252_0 = 252.0f;
 
@@ -6017,8 +5925,6 @@ static const float flt_252_0 = 252.0f;
 #define he_StartHandlungSearch ((HE_ACTION_he_AllocTalentBoost * (*)(int, ...)) he_StartHandlungSearch)
 #define he_fn_Handlung ((HE_ACTION_he_AllocTalentBoost * (*)(void) ) he_fn_Handlung)
 #define gm_AddTime ((void (*)(Time*, int, int, int)) gm_AddTime)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x00549bc0 */
 /* ADDRESS: GOLDDE 0x00549970 */
 void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
@@ -6069,16 +5975,12 @@ void he_AllocTalentBoost(HE_ACTION_he_AllocTalentBoost* obj)
 #undef gm_AddTime
 #undef he_fn_Handlung
 #undef he_StartHandlungSearch
-#if defined(REBREW_GOLD)
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
 #define he_StartHandlungSearch ((void* (*)(int, int, int, int, int) ) he_StartHandlungSearch)
 #define he_fn_Handlung ((void* (*)(void) ) he_fn_Handlung)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00551c20 */
 /* ADDRESS: GOLDDETL 0x00537fd0 */
 void he_AllocTalentBoost(char* obj)
@@ -6128,8 +6030,6 @@ void he_AllocTalentBoost(char* obj)
 }
 #undef he_fn_Handlung
 #undef he_StartHandlungSearch
-#if defined(REBREW_GOLD)
-#endif
 
 #endif
 #pragma optimize("y", off)
@@ -6587,8 +6487,6 @@ void he_RunPlagueEvent(char* ev)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x00538d50 */
 /* ADDRESS: GOLDDE 0x0054a6f0 */
 void he_StartTaschendieb(char* p)
@@ -6615,8 +6513,6 @@ void he_StartTaschendieb(char* p)
 	*(pos14_7f4c00*) (p + 0x52) = (*&gm_GameTime);
 	gm_AddTime((pos14_7f4c00*) (p + 0x52), 0, 2, 0);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDTL 0x00552a60 */
 /* ADDRESS: GOLDDETL 0x00538e10 */
@@ -7005,8 +6901,6 @@ void he_InitSchutzgeld(char* o)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00553490 */
 /* ADDRESS: GOLDDETL 0x00539840 */
 /* ADDRESS: GOLDDE 0x0054b1e0 */
@@ -7176,8 +7070,6 @@ void he_RunSchutzgeld(char* self)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0053a010 */
 /* ADDRESS: GOLDDE 0x0054b9b0 */
@@ -7193,8 +7085,6 @@ void he_AllocBetriebsPruefung(char* e)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00553cd0 */
 /* ADDRESS: GOLDDETL 0x0053a080 */
 /* ADDRESS: GOLDDE 0x0054ba20 */
@@ -7302,8 +7192,6 @@ void he_RunBetriebsPruefung(char* event)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0053a480 */
 /* ADDRESS: GOLDDE 0x0054be20 */
@@ -7319,8 +7207,6 @@ void he_AllocMultiActorAction(char* action)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00554170 */
 /* ADDRESS: GOLDDE 0x0054bec0 */
 /* ADDRESS: GOLD 0x0054c110 */
@@ -7538,8 +7424,6 @@ void he_RunUmlandPatrol(char* obj)
 	}
 	return;
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0054c710 */
@@ -7596,8 +7480,6 @@ int he_IsEntityEligibleForAccident(unsigned short* e)
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* One step of the accident simulation: walks twelve players in a
  * pseudo-random order and rolls an accident for each. */
 /* ADDRESS: GOLDDETL 0x0053abd0 */
@@ -7693,8 +7575,6 @@ void RunSimUnfall(char* s)
 		((Clock*) (s + 0x52))->day++;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0053aed0 */
 /* ADDRESS: GOLDDE 0x0054c870 */
@@ -7709,8 +7589,6 @@ void he_StartPacht(char* e)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00554b90 */
 /* ADDRESS: GOLD 0x0054cb30 */
 /* ADDRESS: GOLDDETL 0x0053af40 */
@@ -7847,8 +7725,6 @@ void he_RunPacht(char* e)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0053b280 */
 /* ADDRESS: GOLDDE 0x0054cc20 */
@@ -7859,8 +7735,6 @@ void he_InitAction0x69(char* e)
 	*(int*) (e + 0xb4) = 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00554f00 */
 /* ADDRESS: GOLDDETL 0x0053b2b0 */
 /* ADDRESS: GOLDDE 0x0054cc50 */
@@ -8095,8 +7969,6 @@ void he_RunTitleGrantEvent(char* obj)
 		break;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0053b7f0 */
 /* ADDRESS: GOLDDE 0x0054d190 */
@@ -8133,8 +8005,6 @@ int gm_FindMatchingSimEntry(ENTITY_SLOT* o, struct SIM_ENTITY_ENTRY* tab, int* o
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00555510 */
 /* ADDRESS: GOLD 0x0054d4b0 */
 /* ADDRESS: GOLDDETL 0x0053b8c0 */
@@ -8375,8 +8245,6 @@ void gm_SimulateWirtshaus(char* action)
 #undef y1
 #undef x1
 #undef v
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0053bdf0 */
 /* ADDRESS: GOLDDE 0x0054d790 */
@@ -8490,8 +8358,6 @@ void he_InitAction0x6bGedicht(char* e)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x0054dcd0 */
 /* ADDRESS: GOLDTL 0x00555d30 */
 /* ADDRESS: GOLDDETL 0x0053c0e0 */
@@ -8614,8 +8480,6 @@ void he_RunBardeEvent(char* obj)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0053c4c0 */
 /* ADDRESS: GOLDDE 0x0054de60 */
@@ -8629,8 +8493,6 @@ void he_InitAction0x6d(char* e)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 #define gm_GameTime (*(char (*)[1]) & gm_GameTime)
 /* ADDRESS: GOLDTL 0x00556170 */
 /* ADDRESS: GOLDDETL 0x0053c520 */
@@ -8860,8 +8722,6 @@ void he_RunCityPopulationEvent(char* p)
 	}
 }
 #undef gm_GameTime
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 static int filler_556170(char* e)
 {
@@ -8905,8 +8765,6 @@ void he_StartAllocGeliebte(char* action)
 	((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(2, action);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x0054eae0 */
 /* ADDRESS: GOLDTL 0x00556b40 */
 /* ADDRESS: GOLDDETL 0x0053cef0 */
@@ -9001,8 +8859,6 @@ void he_RunAction0x6f(char* e)
 	gm_AddTime(e + 0x52, 0, 2, 0);
 	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void he_InitSimKrankheiten(char* e)
@@ -9036,8 +8892,6 @@ int he_IsEntityEligibleForIllness(unsigned short* e)
 	return gm_IsLocalSimEntity((char*) e) != 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* One step of the disease simulation: walks twelve towns in a pseudo-random
  * order and rolls an illness for each one. */
 /* ADDRESS: GOLDDETL 0x0053d230 */
@@ -9162,8 +9016,6 @@ void RunSimKrankheiten(char* s)
 		((HE_ACTION_RECORD*) s)->f_52 = ((HE_ACTION_RECORD*) s)->f_52 + 1;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0053d5d0 */
 /* ADDRESS: GOLDDE 0x0054ef70 */
@@ -9213,8 +9065,6 @@ void he_InitDunkleEcke(char* u)
 	((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00557460 */
 /* ADDRESS: GOLDDETL 0x0053d7c0 */
 /* ADDRESS: GOLDDE 0x0054f160 */
@@ -9570,11 +9420,7 @@ void he_RunDunkleEcke(char* dlg)
 	}
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x0053e1b0 */
 /* ADDRESS: GOLDDE 0x0054fb50 */
 void he_AllocSmokeEffect(char* o)
@@ -9595,8 +9441,6 @@ void he_AllocSmokeEffect(char* o)
 	}
 	he_FreeAction(o);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDTL 0x00557f00 */
 /* ADDRESS: GOLDDETL 0x0053e260 */
@@ -9646,8 +9490,6 @@ void he_SpawnTimedPunkteEffect(BUILDING_RECORD* o)
 	);
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x0053e340 */
 /* ADDRESS: GOLDDE 0x0054fce0 */
 void he_RunTimedEffectAction(char* action)
@@ -9702,11 +9544,7 @@ void he_RunTimedEffectAction(char* action)
 		break;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x0053e4e0 */
 /* ADDRESS: GOLDDE 0x0054fe80 */
 void he_AllocUnkendunk(char* o)
@@ -9722,11 +9560,7 @@ void he_AllocUnkendunk(char* o)
 	}
 	he_FreeAction(o);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00558220 */
 /* ADDRESS: GOLD 0x00550170 */
 /* ADDRESS: GOLDDETL 0x0053e580 */
@@ -9776,8 +9610,6 @@ void he_RunUnkendunk(char* obj)
 		he_FreeAction(obj);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDTL 0x00558370 */
 /* ADDRESS: GOLDDETL 0x0053e6d0 */
@@ -10104,8 +9936,6 @@ fail:
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDTL 0x00558d10 */
 /* ADDRESS: GOLDDETL 0x0053f070 */
 /* ADDRESS: GOLDDE 0x005509f0 */
@@ -10155,11 +9985,7 @@ void he_PickNextSensenmannTarget(char* e)
 	}
 	gm_AddTime(clock, 0, 0xf, 0);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x0053f1e0 */
 /* ADDRESS: GOLDDE 0x00550b60 */
 void EvtSensenmann(char* e)
@@ -10276,8 +10102,6 @@ void EvtSensenmann(char* e)
 		return;
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x0053f520 */
 /* ADDRESS: GOLDDE 0x00550ea0 */
@@ -10689,8 +10513,6 @@ void gm_SimulatePoliticians(struct job* job)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x005401f0 */
 /* ADDRESS: GOLDDE 0x00551b70 */
 void he_RunPoliticians(char* u)
@@ -10749,8 +10571,6 @@ void he_RunPoliticians(char* u)
 		he_FreeAction(u);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0055a020 */
@@ -10902,8 +10722,6 @@ void he_StartMeisterpruefungNotice(char* e)
 }
 
 #endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x005406c0 */
 /* ADDRESS: GOLDDE 0x00552090 */
 void he_RunMeisterpruefungNoticePrompt(char* u)
@@ -10966,8 +10784,6 @@ void he_RunMeisterpruefungNoticePrompt(char* u)
 		he_FreeAction(u);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLD 0x00552450 */
 /* ADDRESS: GOLDTL 0x0055a540 */
@@ -10982,8 +10798,6 @@ void he_AllocAction0x7f(char* o)
 	*(int*) (o + 0xb0) = 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x5524c0 */
 /* ADDRESS: GOLDDETL 0x005408a0 */
 /* ADDRESS: GOLDDE 0x00552270 */
@@ -11037,8 +10851,6 @@ void he_RunAction0x7f(char* u)
 	}
 	he_FreeAction(u);
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLD 0x00552730 */
 /* ADDRESS: GOLDTL 0x0055a820 */
@@ -11052,8 +10864,6 @@ void he_StartCountdownAction(unsigned char* e)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x00540b50 */
 /* ADDRESS: GOLDDE 0x00552520 */
 void he_RunCountdownAction(char* action)
@@ -11069,8 +10879,6 @@ void he_RunCountdownAction(char* action)
 		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(0, action);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 void he_StartSideChange(char* e)
@@ -11081,8 +10889,6 @@ void he_StartSideChange(char* e)
 	}
 }
 
-#endif
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 /* ADDRESS: GOLDTL 0x0055a920 */
 /* ADDRESS: GOLDDETL 0x00540bd0 */
@@ -11152,8 +10958,6 @@ void he_RunSideChange(char* action_record)
 		((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(0, action_record);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00540df0 */
 /* ADDRESS: GOLDDE 0x005527c0 */
@@ -11166,8 +10970,6 @@ void he_StartAction0x82SkillModifier(char* e)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x00540e50 */
 /* ADDRESS: GOLDDE 0x00552820 */
 void he_HandleAction0x82SkillModifier(char* u)
@@ -11183,8 +10985,6 @@ void he_HandleAction0x82SkillModifier(char* u)
 		he_FreeAction(u);
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLDTL 0x0055ac00 */
 /* ADDRESS: GOLDDETL 0x00540eb0 */
@@ -11317,8 +11117,6 @@ void he_StartTutorialEvent(char* o)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLDDETL 0x005411f0 */
 /* ADDRESS: GOLDDE 0x00552bc0 */
 void he_UpdateTutorialEvent(char* o)
@@ -11343,8 +11141,6 @@ void he_UpdateTutorialEvent(char* o)
 		}
 	}
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 
 /* ADDRESS: GOLD 0x00552e80 */
 /* ADDRESS: GOLDTL 0x0055afb0 */
@@ -11362,8 +11158,6 @@ void he_InitTitleAward(char* o)
 #define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 /* ADDRESS: GOLD 0x00552ef0 */
 /* ADDRESS: GOLDDE 0x00552ca0 */
 void d2_ShowTitleAward(char* o)
@@ -11540,8 +11334,6 @@ void d2_ShowTitleAward(char* o)
 	io_AppendText((char*) (0x161c));
 	((HE_ACTION_RECORD*) o)->action_state = 1;
 }
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 #undef d3snd_QueueSound
 #undef gm_LookupEntityRecordById
 #undef d2_CreateActionPopupSlot
@@ -11552,8 +11344,6 @@ void d2_ShowTitleAward(char* o)
 #if !defined(REBREW_GOLD)
 #define gm_GameTime (*(int*) &gm_GameTime)
 #define d2_CreateActionPopupSlot ((int (*)(char*, short, short, char*, int)) d2_CreateActionPopupSlot)
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 #define gm_LookupEntityRecordById ((char* (*)(int) ) gm_LookupEntityRecordById)
 #define d3snd_QueueSound ((int* (*)(int, int, char*, int, int) ) d3snd_QueueSound)
 /* ADDRESS: GOLDTL 0x0055b020 */
@@ -11734,8 +11524,6 @@ void d2_ShowTitleAward(char* o)
 }
 #undef d3snd_QueueSound
 #undef gm_LookupEntityRecordById
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 #undef d2_CreateActionPopupSlot
 #undef gm_GameTime
 

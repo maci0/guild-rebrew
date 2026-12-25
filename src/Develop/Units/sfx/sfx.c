@@ -230,8 +230,6 @@ __declspec(dllimport) int __stdcall AIL_register_EOS_callback(int, int);
 __declspec(dllimport) int __stdcall AIL_open_stream(int, int, int);
 __declspec(dllimport) void __stdcall AIL_close_stream(int);
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
 __declspec(dllimport) void __stdcall AIL_start_stream(int);
 __declspec(dllimport) int __stdcall AIL_pause_stream(int, int);
 

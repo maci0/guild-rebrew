@@ -6,8 +6,6 @@ extern int cut_SkipMode;
 #endif
 
 int sb_ReleaseSampleBank(void);
-#if defined(REBREW_GOLD)
-#endif
 
 /* ADDRESS: GOLD 0x004e3290 */
 /* ADDRESS: GOLDDETL 0x004d1480 */
