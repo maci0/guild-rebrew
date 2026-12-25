@@ -173699,14 +173699,18 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x006b5c64"]
-name = "g_6b5c64"
+name = "io_SavedMouseRightBound"
 type = "int"
 size = 4
+updated_by = "rename"
+updated_at = "2026-12-25T15:36:34+00:00"
 
 ["GOLDTL.0x006b5c6c"]
-name = "g_6b5c6c"
+name = "io_SavedMouseBottomBound"
 type = "int"
 size = 4
+updated_by = "rename"
+updated_at = "2026-12-25T15:36:43+00:00"
 
 ["GOLDTL.0x006b5c70"]
 name = "g_6b5c70"

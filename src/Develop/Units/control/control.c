@@ -301,8 +301,8 @@ __declspec(dllimport) void __stdcall SetCursorPos(int, int);
 extern IO_INPUT_STATE io_QueuedInputStates[32];
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int g_6b5c64;
-extern int g_6b5c6c;
+extern int io_SavedMouseRightBound;
+extern int io_SavedMouseBottomBound;
 extern int g_6b5c70;
 extern int g_6b5c74;
 extern int g_6b5c80;
@@ -317,7 +317,7 @@ int io_MouseBottomBound = 599;
 int CursorOsBypass = 1;
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-int g_6b5c64 = 0;
+int io_SavedMouseRightBound = 0;
 #endif
 int io_RepeatKeyTick = 0;
 
@@ -326,7 +326,7 @@ int io_MouseLeftBound = 0;
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-int g_6b5c6c = 0;
+int io_SavedMouseBottomBound = 0;
 int g_6b5c70 = 0;
 int g_6b5c74 = 0;
 #endif
@@ -1544,8 +1544,8 @@ void io_PopQueuedInputState(void)
 void d2_ToggleMouseClipBounds(int save)
 {
 	if (save == 0) {
-		g_6b5c64 = io_MouseRightBound;
-		g_6b5c6c = io_MouseBottomBound;
+		io_SavedMouseRightBound = io_MouseRightBound;
+		io_SavedMouseBottomBound = io_MouseBottomBound;
 		g_6b5c74 = g_6b5c80;
 		g_6b5c70 = g_6b5c84;
 		io_MouseRightBound = 32000;
@@ -1554,8 +1554,8 @@ void d2_ToggleMouseClipBounds(int save)
 		g_6b5c84 = -32000;
 	}
 	else {
-		io_MouseRightBound = g_6b5c64;
-		io_MouseBottomBound = g_6b5c6c;
+		io_MouseRightBound = io_SavedMouseRightBound;
+		io_MouseBottomBound = io_SavedMouseBottomBound;
 		g_6b5c80 = g_6b5c74;
 		g_6b5c84 = g_6b5c70;
 	}
