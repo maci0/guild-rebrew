@@ -82002,13 +82002,13 @@ updated_by = "test"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
+updated_at = "2026-12-24T23:46:56+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_FreeQuadtreeNode"
 symbol = "_d3_FreeQuadtreeNode"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_FreeQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
 
 ["GOLD.0x00457c20".verification]
 source_hash = "3e1d39c986f2d9b832bd725462a2c52fc2fb3891da8750db771dc86a01b295b3"
@@ -82101,13 +82101,13 @@ kind = "FUNCTION"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
+updated_at = "2026-12-24T23:46:56+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_CollectActiveMeshObjects"
 kind = "FUNCTION"
 name = "d3_CollectActiveMeshObjects"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CollectQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
 
 ["GOLD.0x00457c80".verification]
 source_hash = "d30cee4a985622f697a3a0833c08525e3b0a8458dbaa168e15e64294078748c5"
@@ -82180,13 +82180,14 @@ updated_by = "verify"
 ["GOLD.0x00457da0"]
 size = 364
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T09:14:54+00:00"
-file = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:56+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_ComputeObjectBounds"
 symbol = "_d3_ComputeObjectBounds"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
 
 ["GOLD.0x00457da0".verification]
 source_hash = "ab6f2d9faa7f51a092443edbc207d886e6309a56bb4738cda034184a0c7b7ce6"
@@ -82386,13 +82387,13 @@ updated_by = "test"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
+updated_at = "2026-12-24T23:46:56+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_BuildSceneQuadtree"
 kind = "FUNCTION"
 name = "d3_BuildSceneQuadtree"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_BuildSceneQuadtree.c"
+moved_from = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
 
 ["GOLD.0x004582c0".verification]
 source_hash = "64a7bf11e69294206cda27d935df63fdfa10fa618906b532dc2ea932d24c64bb"
@@ -82420,12 +82421,13 @@ measured_at = "2026-12-24T22:14:48+00:00"
 size = 743
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
+updated_at = "2026-12-24T23:46:56+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_TransformBoundsCorners"
 name = "d3_TransformBoundsCorners"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
 
 ["GOLD.0x00458350".verification]
 source_hash = "33c030dee08eb3be3702b37369c957dd47f9e7b9d7142494d733a07ffb6d2ac2"
@@ -82453,12 +82455,13 @@ measured_at = "2026-12-24T20:27:30+00:00"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
+updated_at = "2026-12-24T23:46:56+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_UpdateFrustumCellVisibility"
 kind = "FUNCTION"
 name = "d3_UpdateFrustumCellVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
 
 ["GOLD.0x00458640".verification]
 source_hash = "cbf0cdb92c5b93576e689c9505b58c2f3a2ee8b4e27e8857d788bf72d85ec555"
@@ -82485,13 +82488,14 @@ measured_at = "2026-12-24T21:43:16+00:00"
 ["GOLD.0x004586c0"]
 size = 161
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T11:04:14+00:00"
-file = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:56+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_RemoveObjectFromCellTree"
 symbol = "_d3_RemoveObjectFromCellTree"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
 
 ["GOLD.0x004586c0".verification]
 source_hash = "34f2941c1642a92b7e081f5d4d96f0045c359f158c835d7922a240c0ad644e16"
@@ -82596,12 +82600,13 @@ kind = "FUNCTION"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
+updated_at = "2026-12-24T23:46:56+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_RemoveSubTreeFromCellTree"
 kind = "FUNCTION"
 name = "d3_RemoveSubTreeFromCellTree"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
 
 ["GOLD.0x00458770".verification]
 source_hash = "eceb29f7e2301102d5c09f3f2db33603d89dbf1e28df17bc0f6c29a050366f4a"
@@ -82629,12 +82634,13 @@ measured_at = "2026-12-24T22:14:48+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T09:07:26+00:00"
-file = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
+updated_at = "2026-12-24T23:46:56+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_PopulateQuadtreeNode"
 symbol = "_d3_PopulateQuadtreeNode"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
 
 ["GOLD.0x004587a0".verification]
 source_hash = "4911a06bf19628c01dc6996c386139b81fe5e670768c544650a1bba79ce5f73f"
@@ -401787,13 +401793,13 @@ updated_by = "test"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
+updated_at = "2026-12-24T23:47:00+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_FreeQuadtreeNode"
 kind = "FUNCTION"
 symbol = "_d3_FreeQuadtreeNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_FreeQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
 
 ["GOLDDE.0x00457c30".verification]
 source_hash = "3e1d39c986f2d9b832bd725462a2c52fc2fb3891da8750db771dc86a01b295b3"
@@ -401821,13 +401827,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
+updated_at = "2026-12-24T23:47:00+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_CollectActiveMeshObjects"
 kind = "FUNCTION"
 symbol = "_d3_CollectActiveMeshObjects"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_CollectQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
 
 ["GOLDDE.0x00457c90".verification]
 source_hash = "d30cee4a985622f697a3a0833c08525e3b0a8458dbaa168e15e64294078748c5"
@@ -401888,13 +401894,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00457db0"]
 size = 364
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:00+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_ComputeObjectBounds"
 kind = "FUNCTION"
 symbol = "_d3_ComputeObjectBounds"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
 
 ["GOLDDE.0x00457db0".verification]
 source_hash = "ab6f2d9faa7f51a092443edbc207d886e6309a56bb4738cda034184a0c7b7ce6"
@@ -401956,13 +401963,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
+updated_at = "2026-12-24T23:47:00+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_BuildSceneQuadtree"
 kind = "FUNCTION"
 symbol = "_d3_BuildSceneQuadtree"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_BuildSceneQuadtree.c"
+moved_from = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
 
 ["GOLDDE.0x004582d0".verification]
 source_hash = "64a7bf11e69294206cda27d935df63fdfa10fa618906b532dc2ea932d24c64bb"
@@ -401989,13 +401996,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x00458360"]
 size = 743
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:00+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_TransformBoundsCorners"
 kind = "FUNCTION"
 symbol = "_d3_TransformBoundsCorners"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
 
 ["GOLDDE.0x00458360".verification]
 source_hash = "33c030dee08eb3be3702b37369c957dd47f9e7b9d7142494d733a07ffb6d2ac2"
@@ -402022,13 +402030,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x00458650"]
 size = 128
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:00+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_UpdateFrustumCellVisibility"
 kind = "FUNCTION"
 symbol = "_d3_UpdateFrustumCellVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
 
 ["GOLDDE.0x00458650".verification]
 source_hash = "cbf0cdb92c5b93576e689c9505b58c2f3a2ee8b4e27e8857d788bf72d85ec555"
@@ -402055,13 +402064,14 @@ measured_at = "2026-12-24T21:44:56+00:00"
 ["GOLDDE.0x004586d0"]
 size = 161
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T11:04:32+00:00"
-file = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:00+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_RemoveObjectFromCellTree"
 kind = "FUNCTION"
 symbol = "_d3_RemoveObjectFromCellTree"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
 
 ["GOLDDE.0x004586d0".verification]
 source_hash = "34f2941c1642a92b7e081f5d4d96f0045c359f158c835d7922a240c0ad644e16"
@@ -402094,13 +402104,14 @@ updated_by = "test"
 ["GOLDDE.0x00458780"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:00+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_RemoveSubTreeFromCellTree"
 kind = "FUNCTION"
 symbol = "_d3_RemoveSubTreeFromCellTree"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
 
 ["GOLDDE.0x00458780".verification]
 source_hash = "eceb29f7e2301102d5c09f3f2db33603d89dbf1e28df17bc0f6c29a050366f4a"
@@ -402127,13 +402138,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x004587b0"]
 size = 81
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:00+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_PopulateQuadtreeNode"
 kind = "FUNCTION"
 symbol = "_d3_PopulateQuadtreeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
 
 ["GOLDDE.0x004587b0".verification]
 source_hash = "4911a06bf19628c01dc6996c386139b81fe5e670768c544650a1bba79ce5f73f"
@@ -562068,13 +562080,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
+updated_at = "2026-12-24T23:47:04+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_FreeQuadtreeNode"
 kind = "FUNCTION"
 symbol = "_d3_FreeQuadtreeNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_FreeQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
 
 ["GOLDDETL.0x00449e10".verification]
 source_hash = "3e1d39c986f2d9b832bd725462a2c52fc2fb3891da8750db771dc86a01b295b3"
@@ -562102,13 +562114,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
+updated_at = "2026-12-24T23:47:04+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_CollectActiveMeshObjects"
 kind = "FUNCTION"
 symbol = "_d3_CollectActiveMeshObjects"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CollectActiveMeshObjects.c"
+moved_from = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
 
 ["GOLDDETL.0x00449e70".verification]
 source_hash = "d30cee4a985622f697a3a0833c08525e3b0a8458dbaa168e15e64294078748c5"
@@ -562169,13 +562181,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00449f90"]
 size = 363
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:04+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_ComputeObjectBounds"
 kind = "FUNCTION"
 symbol = "_d3_ComputeObjectBounds"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
 
 ["GOLDDETL.0x00449f90".verification]
 source_hash = "ab6f2d9faa7f51a092443edbc207d886e6309a56bb4738cda034184a0c7b7ce6"
@@ -562243,13 +562256,13 @@ updated_by = "test"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
+updated_at = "2026-12-24T23:47:04+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_BuildSceneQuadtree"
 kind = "FUNCTION"
 symbol = "_d3_BuildSceneQuadtree"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_BuildSceneQuadtree.c"
+moved_from = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
 
 ["GOLDDETL.0x0044a4b0".verification]
 source_hash = "64a7bf11e69294206cda27d935df63fdfa10fa618906b532dc2ea932d24c64bb"
@@ -562276,13 +562289,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0044a540"]
 size = 743
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:04+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_TransformBoundsCorners"
 kind = "FUNCTION"
 symbol = "_d3_TransformBoundsCorners"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
 
 ["GOLDDETL.0x0044a540".verification]
 source_hash = "33c030dee08eb3be3702b37369c957dd47f9e7b9d7142494d733a07ffb6d2ac2"
@@ -562309,13 +562323,14 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x0044a830"]
 size = 128
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:04+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_UpdateFrustumCellVisibility"
 kind = "FUNCTION"
 symbol = "_d3_UpdateFrustumCellVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
 
 ["GOLDDETL.0x0044a830".verification]
 source_hash = "cbf0cdb92c5b93576e689c9505b58c2f3a2ee8b4e27e8857d788bf72d85ec555"
@@ -562343,12 +562358,13 @@ measured_at = "2026-12-24T21:45:08+00:00"
 size = 161
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:52:12+00:00"
-file = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+updated_at = "2026-12-24T23:47:04+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_RemoveObjectFromCellTree"
 kind = "FUNCTION"
 symbol = "_d3_RemoveObjectFromCellTree"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
 
 ["GOLDDETL.0x0044a8b0".verification]
 source_hash = "34f2941c1642a92b7e081f5d4d96f0045c359f158c835d7922a240c0ad644e16"
@@ -562375,13 +562391,14 @@ measured_at = "2026-12-24T20:29:52+00:00"
 ["GOLDDETL.0x0044a960"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:47:04+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_RemoveSubTreeFromCellTree"
 kind = "FUNCTION"
 symbol = "_d3_RemoveSubTreeFromCellTree"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
 
 ["GOLDDETL.0x0044a960".verification]
 source_hash = "eceb29f7e2301102d5c09f3f2db33603d89dbf1e28df17bc0f6c29a050366f4a"
@@ -562409,12 +562426,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:45+00:00"
-file = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
+updated_at = "2026-12-24T23:47:04+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 name = "d3_PopulateQuadtreeNode"
 kind = "FUNCTION"
 symbol = "_d3_PopulateQuadtreeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
 
 ["GOLDDETL.0x0044a990".verification]
 source_hash = "4911a06bf19628c01dc6996c386139b81fe5e670768c544650a1bba79ce5f73f"
@@ -773705,13 +773723,13 @@ updated_by = "test"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
+updated_at = "2026-12-24T23:46:52+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_FreeQuadtreeNode"
 kind = "FUNCTION"
 name = "d3_FreeQuadtreeNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_FreeQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_FreeQuadtreeNode.c"
 
 ["GOLDTL.0x00454560".verification]
 source_hash = "3e1d39c986f2d9b832bd725462a2c52fc2fb3891da8750db771dc86a01b295b3"
@@ -773739,13 +773757,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
+updated_at = "2026-12-24T23:46:52+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_CollectActiveMeshObjects"
 kind = "FUNCTION"
 name = "d3_CollectActiveMeshObjects"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CollectActiveMeshObjects.c"
+moved_from = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
 
 ["GOLDTL.0x004545c0".verification]
 source_hash = "d30cee4a985622f697a3a0833c08525e3b0a8458dbaa168e15e64294078748c5"
@@ -773807,12 +773825,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 363
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
+updated_at = "2026-12-24T23:46:52+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_ComputeObjectBounds"
 name = "d3_ComputeObjectBounds"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ComputeObjectBounds.c"
 
 ["GOLDTL.0x004546e0".verification]
 source_hash = "ab6f2d9faa7f51a092443edbc207d886e6309a56bb4738cda034184a0c7b7ce6"
@@ -773904,13 +773923,13 @@ updated_by = "test"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
+updated_at = "2026-12-24T23:46:52+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_BuildSceneQuadtree"
 kind = "FUNCTION"
 name = "d3_BuildSceneQuadtree"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_BuildSceneQuadtree.c"
+moved_from = "src/Develop/Units/d3/d3_BuildSceneQuadtree.c"
 
 ["GOLDTL.0x00454c00".verification]
 source_hash = "64a7bf11e69294206cda27d935df63fdfa10fa618906b532dc2ea932d24c64bb"
@@ -773938,12 +773957,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 743
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
+updated_at = "2026-12-24T23:46:52+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_TransformBoundsCorners"
 kind = "FUNCTION"
 name = "d3_TransformBoundsCorners"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TransformBoundsCorners.c"
 
 ["GOLDTL.0x00454c90".verification]
 source_hash = "33c030dee08eb3be3702b37369c957dd47f9e7b9d7142494d733a07ffb6d2ac2"
@@ -773971,12 +773991,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
+updated_at = "2026-12-24T23:46:52+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_UpdateFrustumCellVisibility"
 kind = "FUNCTION"
 name = "d3_UpdateFrustumCellVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c"
 
 ["GOLDTL.0x00454f80".verification]
 source_hash = "cbf0cdb92c5b93576e689c9505b58c2f3a2ee8b4e27e8857d788bf72d85ec555"
@@ -774028,12 +774049,13 @@ updated_by = "verify"
 size = 161
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:52:12+00:00"
-file = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+updated_at = "2026-12-24T23:46:52+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_RemoveObjectFromCellTree"
 kind = "FUNCTION"
 name = "d3_RemoveObjectFromCellTree"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
 
 ["GOLDTL.0x00455000".verification]
 source_hash = "34f2941c1642a92b7e081f5d4d96f0045c359f158c835d7922a240c0ad644e16"
@@ -774061,12 +774083,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
+updated_at = "2026-12-24T23:46:52+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_RemoveSubTreeFromCellTree"
 kind = "FUNCTION"
 name = "d3_RemoveSubTreeFromCellTree"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RemoveSubTreeFromCellTree.c"
 
 ["GOLDTL.0x004550b0".verification]
 source_hash = "eceb29f7e2301102d5c09f3f2db33603d89dbf1e28df17bc0f6c29a050366f4a"
@@ -774094,12 +774117,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:51:45+00:00"
-file = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
+updated_at = "2026-12-24T23:46:52+00:00"
+file = "src/Develop/Units/d3/d3_quadtree.c"
 symbol = "_d3_PopulateQuadtreeNode"
 kind = "FUNCTION"
 name = "d3_PopulateQuadtreeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PopulateQuadtreeNode.c"
 
 ["GOLDTL.0x004550e0".verification]
 source_hash = "4911a06bf19628c01dc6996c386139b81fe5e670768c544650a1bba79ce5f73f"
