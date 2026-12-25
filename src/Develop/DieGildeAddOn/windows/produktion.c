@@ -2198,7 +2198,7 @@ int d2_CheckOwnerBlocked(int);
 void d2_InitPlayerBar(char*, int);
 void d2_ResetBuildingUiSlots(void);
 int gm_QueryEntities(int, int, ...);
-int he_StartHandlungSearch(int, int, int, int, int);
+int he_StartHandlungSearch(int, ...);
 int he_fn_Handlung(void);
 int cm_SendCopyEntityData(void*);
 int cm_GetCommandResult(int);
@@ -2209,7 +2209,7 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1);
 void d2_DispatchTutorialInput(int, int, int, int);
 void d2_SetOverlayAnimation(int, int);
 int gm_eval_SlotVoll(int, int, int);
-void d2_ShowModalMessageBox(int, int);
+int d2_ShowModalMessageBox(int, int);
 int d2_CanCloseWindowDuringTutorial(void);
 int gm_NextEntityQueryMatch(void);
 int gm_CollectBuildingStock(char* o, void* out, int producers);
@@ -2251,7 +2251,7 @@ extern int sv_ClickedObjekt;
 int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(char*);
 void d3_TransformPoint(char* src, char* pos, float* out);
-BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
@@ -6517,7 +6517,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	fAbstand = 1.0e9f;
 #endif
 	if (cTyp == 2) {
-		pSuch = ((BUILDING_RECORD * (*)(int, ...)) gm_StartFilteredEntitySearch)(2, 4, gm_LocalPlayerSlot, 5, 2);
+		pSuch = gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, 2);
 		while (pSuch != 0) {
 			if (pSuch->type.u8 == gebaeudetyp) {
 				char cFrage[0x400];
@@ -7593,7 +7593,7 @@ void d2_RunWorldHudLoop(void)
 		}
 	}
 	if ((gm_ClientModeFlags & 1) && gm_TurnTickCounter == 1) {
-		building = ((BUILDING_RECORD * (*)(int, int, ...)) gm_StartFilteredEntitySearch)(1, 4, gm_LocalPlayerSlot);
+		building = gm_StartFilteredEntitySearch(1, 4, gm_LocalPlayerSlot);
 		while (building) {
 			if (((int) building) !=
 				*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x170)) {
@@ -9388,7 +9388,7 @@ int d2_RunTaschendiebstahlDialog(int unused, char* param)
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
-				dlg2 = ((int (*)(int, int, int, int, int, int, int)) he_StartHandlungSearch)(
+				dlg2 = he_StartHandlungSearch(
 					3,
 					0,
 					0x49,
@@ -9861,7 +9861,7 @@ void d2_ConfirmHeilenAction(void* entity)
 		return;
 	}
 	d2_InitPlayerBar(entity, 0);
-	if (((int (*)(void*, int)) d2_ShowModalMessageBox)((void*) (int) txt_TextEntries[6679], 1) != 0) {
+	if (d2_ShowModalMessageBox((void*) (int) txt_TextEntries[6679], 1) != 0) {
 		for (i = 0; i < 0x20; i++) {
 			if (ch_ContextCharacters[i] != 0 && *(unsigned char*) ((char*) ch_ContextCharacters[i] + 0x188) != 0) {
 				entry = ch_ContextCharacters[i];
@@ -11421,8 +11421,8 @@ void d2_RunGeliebteDetailDialog(int local_player_entity, unsigned short* partner
 	d2_DrawPersonCard(*(int*) (cmd + 0x10), *(int*) (cmd + 0x14), d2_CurrentWindowId, 0x54, cmd, 1);
 	d2_DialogButtonAction = -1;
 	for (;;) {
-		relationship_is_active = gm_LookupEntityRecordById(partner_entity_id) &&
-								 ((int (*)(int, int, int)) he_StartHandlungSearch)(1, 1, relationship_action_id);
+		relationship_is_active =
+			gm_LookupEntityRecordById(partner_entity_id) && he_StartHandlungSearch(1, 1, relationship_action_id);
 		if (relationship_is_active && ((HE_ACTION_RECORD*) active_action)->f_bc < gm_GameTime.a) {
 			d2_SetElementEnabled(id_b, 1);
 		}
@@ -16911,7 +16911,7 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 		}
 	}
 	while (main_RunFrameLoop(WECHSEL_SELF, 0x677c7) != 0) {
-		cur = ((int (*)(int, int, int)) he_StartHandlungSearch)(1, 0, 0x27);
+		cur = he_StartHandlungSearch(1, 0, 0x27);
 		if (cur != 0) {
 			do {
 				if (*(int*) (cur + 0xac) == ((BUILDING_RECORD*) obj)->entity_id.s32) {
@@ -21518,7 +21518,7 @@ int d2_RunEntfuehrungDialog(void* target_entity)
 					 ai_FindEntityInFavorRange)(target_entity, 0, f, 0, 100.0f, &found) == 0) {
 				return 0;
 			}
-			p = ((BUILDING_RECORD * (*)(int, int, int) ) gm_StartFilteredEntitySearch)(1, 1, found);
+			p = gm_StartFilteredEntitySearch(1, 1, found);
 		}
 		else {
 			p = *(void**) ((char*) target_entity + 0x170);
