@@ -1377238,19 +1377238,19 @@ source_hash = "abdd316e4e47e4421d8ee14793c806e0d248c92887dfc79f1e79d155d1097a43"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x493fa4, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartAmtsbewerbung.GOLDTL]
-source_hash = "0a8a160dad88f3f8bfc1bb24f292da9f408a04fed03ef2d1a0b5e07b40d36469"
+source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
 evidence = "Reviewed native fixed-EBX zero-fill at 0x496ea7..0x496ec7: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Native sets count 24 at 0x496e9d and destination at 0x496ea4. Batch 5 changes surrounding C order and branch layout only; inline core unchanged. Evidence: .scratch/fleet/recorded/b5/native-496e60.json. Reviewed 2026-12-01 after a C-only keep (ai_SelectBestMethod prototype id as int, a common return of r, the German day-word address): no __asm or #pragma line changed (git diff), and rebrew diff 0x00496e60 shows the fill core 0x496ea7..0x496ec7 and the stores at 0x496e9d and 0x496ea4 equal instruction for instruction. Reviewed 2026-12-16. Inferred original inline fill at 0x496ea7 through 0x496ec7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartAmtsbewerbung.GOLD]
-source_hash = "0a8a160dad88f3f8bfc1bb24f292da9f408a04fed03ef2d1a0b5e07b40d36469"
+source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
 evidence = "Native Gold 0x00497480 carries the rep stosb / rep stosd / rep stosb alignment-split fill at 0x004974d9-0x004974e7, the same core this __asm block reproduces for GOLDTL 0x496ea7-0x496ec7 Reviewed 2026-12-16. Inferred original inline fill at 0x4974c7 through 0x4974e7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartAmtsbewerbung.GOLDDE]
-source_hash = "0a8a160dad88f3f8bfc1bb24f292da9f408a04fed03ef2d1a0b5e07b40d36469"
+source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
 evidence = "The German GildeGold.exe body at 0x00497490 equals Gold 0x00497480 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4974df. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartAmtsbewerbung.GOLDDETL]
-source_hash = "0a8a160dad88f3f8bfc1bb24f292da9f408a04fed03ef2d1a0b5e07b40d36469"
+source_hash = "aef09ea1101c0c6c79e197ad8d215f041a1f5c244d368fb7b88c3652bfe60e06"
 evidence = "Reviewed 2026-12-16. Inferred original inline fill at 0x485947 through 0x485967. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/ai/ai_methoden.c".ai_StartBetriebBauen.GOLDTL]
