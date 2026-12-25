@@ -72,7 +72,11 @@ typedef struct H75_D2_CONTROL_TL {
 
 typedef struct H97_D2_CONTROL_TL {
 	int value_000;
+#ifdef REBREW_GOLD
 	char pad04[0x2ec - 0x04];
+#else
+	char pad04[0x2f4 - 0x04];
+#endif
 } H97_D2_CONTROL_TL;
 
 #if defined(REBREW_GOLD)
@@ -1274,7 +1278,7 @@ int d2_DrawSpriteFromSet(int x, int y, int surface, void* shape, unsigned char f
 void* shp_CreateShapeFromSurface(int originX, int originY, int width, int height, char* surface, int mode, int alpha);
 /* removed conflicting: int d2_UnlockSurface(void* surface); */
 char* d2_CreateSurface(int* desc, int type);
-int d2_CreateElement(int a, int b, int c);
+int d2_CreateElement(short a, short b, int c);
 void d2_SetSlotVisibility(int id, int flag);
 /* ADDRESS: GOLD 0x00521eb0 */
 /* ADDRESS: GOLDDE 0x00521e70 */
@@ -5674,7 +5678,7 @@ predict:
 		goto tail;
 	}
 	TRANSPOSE_MATRIX(transformMatrix, cam->transformMatrix);
-	sc = (float) io_OptScrollSpeed * dbl_2_div_33;
+	sc = (float) (int) io_OptScrollSpeed * dbl_2_div_33;
 	d.x = (float) ((int) (*(short*) &io_PolledCursorState) - d3_CamDragLastMouseX) * sc;
 	d.y = (-((float) ((int) io_PolledCursorY - d3_CamDragLastMouseY))) * sc;
 	q.x = d3_UnitAxisVectors[0] * transformMatrix[0] + d3_UnitAxisVectors[1] * transformMatrix[4] +
@@ -7425,13 +7429,18 @@ void d2_UpdateSelectionPanel(void)
 		pct = gm_GetEntityMood(d2_SelectedBuilding);
 		d2_SetForm(d2_InfoPanelFormId, 1);
 		io_AppendText(str_dollar_C);
-		if (*d2_SelectedBuilding != 0x47) {
+		if (*(unsigned char*) d2_SelectedBuilding != 0x47) {
 			io_FormatEntityNameMarkup(*(unsigned short*) (d2_SelectedBuilding + 0x27), 2, 1, name);
 			if (d2_SelectedBuilding[5] != 0) {
-				io_AppendText("$Z%s$A%s$A>%s<", name, *d2_SelectedBuilding * 0xe + 0x48e, d2_SelectedBuilding + 5);
+				io_AppendText(
+					"$Z%s$A%s$A>%s<",
+					name,
+					*(unsigned char*) d2_SelectedBuilding * 0xe + 0x48e,
+					d2_SelectedBuilding + 5
+				);
 			}
 			else {
-				io_AppendText("$Z%s$A%s", name, *d2_SelectedBuilding * 0xe + 0x48e);
+				io_AppendText("$Z%s$A%s", name, *(unsigned char*) d2_SelectedBuilding * 0xe + 0x48e);
 			}
 		}
 		else {
@@ -9467,7 +9476,7 @@ void he_RedirectStreifeSelection(void)
 		}
 	}
 	if (hit != 0) {
-		cm_SendSetHE(*(int*) (hit + 0x70), hit);
+		((int (*)(int, char*)) cm_SendSetHE)(*(int*) (hit + 0x70), hit);
 	}
 	if (msg.kind != 0) {
 		cm_SendCopyEntityData(&msg);
@@ -9986,7 +9995,7 @@ void d2_UpdateHoverTooltip(void)
 	if (rec != 0 && (*(unsigned char*) (rec + 4) & 1) == 0) {
 		return;
 	}
-	if (sel != 0 && !(kind->class_id == 0x16 && *sv_SelectedBuilding == 0x120) && kind->class_id != 0x0f) {
+	if (sel != 0 && !(kind->class_id == 0x16 && *(short*) sv_SelectedBuilding == 0x120) && kind->class_id != 0x0f) {
 		return;
 	}
 	gm_RandomMod(4);
@@ -14327,7 +14336,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	int i;
 	char* name;
 
-	W_HOUR = gm_GameTimeHour & 0xffff;
+	W_HOUR = (*(int*) &gm_GameTimeHour) & 0xffff;
 	if (W_SNOW != 0) {
 		d3_SetSnowEffectOptions((int*) W_SNOW, 1, 1, W_SLOTS[W_HOUR], 1000);
 	}
@@ -14409,32 +14418,32 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	if (d3_WeatherSkyLayer[SKY_STATE] == 0xff) {
 		if (lim < 0x32) {
 			i = (unsigned int) gm_RandomMod(4);
-			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) &gm_FineSkyPresets[i]) == 0) {
+			if (strcmpi(*(char**) ((unsigned char*) d3_SkyLayers[0] + 0x1c), (char*) &gm_FineSkyPresets[i]) == 0) {
 				i++;
 			}
 			name = (char*) &gm_FineSkyPresets[i];
 		}
 		else if (lim < 0x96) {
 			i = (unsigned int) gm_RandomMod(3);
-			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) &gm_CloudySkyPresets[i]) == 0) {
+			if (strcmpi(*(char**) ((unsigned char*) d3_SkyLayers[0] + 0x1c), (char*) &gm_CloudySkyPresets[i]) == 0) {
 				i++;
 			}
 			name = (char*) &gm_CloudySkyPresets[i];
 		}
 		else {
 			i = (unsigned int) gm_RandomMod(2);
-			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) &gm_DarkSkyPresets[i]) == 0) {
+			if (strcmpi(*(char**) ((unsigned char*) d3_SkyLayers[0] + 0x1c), (char*) &gm_DarkSkyPresets[i]) == 0) {
 				i++;
 			}
 			name = (char*) &gm_DarkSkyPresets[i];
 		}
-		d3_SetSkyLayerTexture(d3_SkyLayers, name);
-		*(int*) d3_SkyLayers = *(int*) (name + 0x40);
-		((int*) d3_SkyLayers)[6] = *(int*) (name + 0x44);
-		((int*) d3_SkyLayers)[5] = *(int*) (name + 0x48);
+		d3_SetSkyLayerTexture((void*) d3_SkyLayers[0], name);
+		*(int*) d3_SkyLayers[0] = *(int*) (name + 0x40);
+		((int*) d3_SkyLayers[0])[6] = *(int*) (name + 0x44);
+		((int*) d3_SkyLayers[0])[5] = *(int*) (name + 0x48);
 		d3_SetSkyLayerTransition((void*) d3_ActiveSky, d3_WeatherSkyLayer, 0, 1500.0f);
 	}
-	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, (int) d3_SkyLayers, (f * 0.75));
+	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, (int) d3_SkyLayers[0], (f * 0.75));
 	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, (int) d3_WeatherSkyLayer, f);
 	if (lim == 0) {
 		d3_SetSkyLayerTransition((void*) d3_ActiveSky, d3_CloudSkyLayer, 0, 2500.0f);
@@ -15068,9 +15077,11 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		if (handle_objects == 0) {
 			if (io_MiddleButtonHeld == 0) {
 #if defined(REBREW_GOLD)
-				if (d2_CurrentElementId == -1 || !(*(char*) (d2_Controls + d2_CurrentElementId * 748 + 0x1c0) & 0x40))
+				if (d2_CurrentElementId == -1 ||
+					!(*(char*) ((char*) d2_Controls + d2_CurrentElementId * 748 + 0x1c0) & 0x40))
 #else
-				if (d2_CurrentElementId == -1 || !(*(char*) (d2_Controls + d2_CurrentElementId * 756 + 0x1d0) & 0x40))
+				if (d2_CurrentElementId == -1 ||
+					!(*(char*) ((char*) d2_Controls + d2_CurrentElementId * 756 + 0x1d0) & 0x40))
 #endif
 				{
 					d2_SetMouseTooltip(str_empty);
@@ -15111,7 +15122,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	io_PollMouseInput();
 	if (CursorOsBypass != 0) {
-		g_f8a674 = io_PolledCursorState[0];
+		g_f8a674 = ((short*) io_PolledCursorState)[0];
 		g_f8a676 = io_PolledCursorY;
 	}
 	d2_UpdateViewportCenter(flags);
@@ -15203,7 +15214,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	io_PollMouseInput();
 	if (CursorOsBypass != 0) {
-		d2_MouseX = io_PolledCursorState[0];
+		d2_MouseX = ((short*) io_PolledCursorState)[0];
 		d2_MouseY = io_PolledCursorY;
 	}
 	d2_UpdateViewportCenter(flags);
@@ -15228,7 +15239,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			d2_RunChatConsole();
 		}
 		if (gm_InWorldHud != 0) {
-			if (io_LastKeyScancode == 0xcf ||
+			if ((unsigned char) io_LastKeyScancode == 0xcf ||
 				(io_LeftButtonClicked != 0 && sv_ActiveSceneDialogId == d2_HudClockRectSlot)) {
 				if (!(flags & 0x10000) && main_AdvanceDialogActive == 0 && !(gm_ClientModeFlags & 4)) {
 					if (gm_AllEntitiesControllable == 0) {
