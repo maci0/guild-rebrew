@@ -458,7 +458,7 @@ void d3_ReleaseAllShadowTextures(void);
 void d3_ReleaseAnim(char* a, char force);
 void d3_ReleaseGraphicsInterfaces(void);
 void d3_ReleaseLightSlot(int id);
-void d3_ReleaseMeshSlotTextures(char* s);
+void d3_ReleaseMeshSlotTextures(void* s);
 void d3_ReleaseRenderVertexBuffer(void);
 void d3_ReleaseRenderVertexBuffers(void);
 void d3_ReleaseSceneSlotById(int k);

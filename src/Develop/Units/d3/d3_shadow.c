@@ -689,7 +689,7 @@ long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int,
 #endif
 
 #if defined(REBREW_GOLD)
-void d3_ReleaseMeshSlotTextures(int* holder);
+void d3_ReleaseMeshSlotTextures(void* holder_ptr);
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -1724,8 +1724,9 @@ second:
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0045cc80 */
 /* ADDRESS: GOLDDE 0x0045cc90 */
-void d3_ReleaseMeshSlotTextures(int* holder)
+void d3_ReleaseMeshSlotTextures(void* holder_ptr)
 {
+	int* holder = (int*) holder_ptr;
 	int* p;
 
 	if (*holder == 0) {
@@ -1747,8 +1748,9 @@ void d3_ReleaseMeshSlotTextures(int* holder)
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00456b10 */
 /* ADDRESS: GOLDDETL 0x0044c2d0 */
-void d3_ReleaseMeshSlotTextures(char* s)
+void d3_ReleaseMeshSlotTextures(void* s_ptr)
 {
+	char* s = (char*) s_ptr;
 	int* p;
 
 	if (*(int*) s != 0) {
@@ -1775,12 +1777,6 @@ void d3_ReleaseMeshSlotTextures(char* s)
 }
 
 #endif
-#if defined(REBREW_GOLD)
-#define d3_ReleaseMeshSlotTextures ((void (*)(char*)) d3_ReleaseMeshSlotTextures)
-#endif
-#if defined(REBREW_GOLD)
-#define d3_ReleaseMeshSlotTextures ((void (*)(char*)) d3_ReleaseMeshSlotTextures)
-#endif
 /* ADDRESS: GOLDDETL 0x0044c340 */
 /* ADDRESS: GOLDDE 0x0045ccd0 */
 void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
@@ -1798,12 +1794,6 @@ void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
 		}
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d3_ReleaseMeshSlotTextures
-#endif
-#if defined(REBREW_GOLD)
-#undef d3_ReleaseMeshSlotTextures
-#endif
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00456c10 */
@@ -1886,9 +1876,6 @@ void d3s_ReleaseCache(void)
 #endif
 
 #if defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
-#define d3_ReleaseMeshSlotTextures ((void (*)(void*)) d3_ReleaseMeshSlotTextures)
-#endif
 /* ADDRESS: GOLD 0x0045cd50 */
 /* ADDRESS: GOLDDE 0x0045cd60 */
 char d3_ClearMatchingAuxSlot(char* this, int id)
@@ -1909,16 +1896,10 @@ char d3_ClearMatchingAuxSlot(char* this, int id)
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_ReleaseMeshSlotTextures
-#endif
 
 #endif
 
 #if !defined(REBREW_GOLD)
-#if !defined(REBREW_GOLD)
-#define d3_ReleaseMeshSlotTextures ((void (*)(void*)) d3_ReleaseMeshSlotTextures)
-#endif
 /* ADDRESS: GOLDTL 0x00456d50 */
 /* ADDRESS: GOLDDETL 0x0044c510 */
 char d3_ClearMatchingAuxSlot(char* this, int id)
@@ -1939,9 +1920,6 @@ char d3_ClearMatchingAuxSlot(char* this, int id)
 	}
 	return 1;
 }
-#if !defined(REBREW_GOLD)
-#undef d3_ReleaseMeshSlotTextures
-#endif
 
 #endif
 /* ADDRESS: GOLD 0x0045cdf0 */
