@@ -1005,7 +1005,7 @@ int gm_HandleMsg11GrantBonus(int* request)
 	d = (double) (gm_RandomMod(3) & 0xffff) + 1.0;
 	r = ((double) gm_CalcPersonWealth(((ENTITY_SLOT*) h)->entity_index.u16) * d * 0.01);
 	w = *(unsigned short*) ((char*) request + 4);
-	((int (*)(char*, int, int, int)) io_FormatTextBuffer)(buf, w + 0x12e7, y, r);
+	io_FormatTextBuffer(buf, w + 0x12e7, y, r);
 	cm_RequestTransferCurrencyNoKill(-1, *request, gm_ActiveTownIndex, r);
 	e = (char*) ((ENTITY_SLOT*) h)->entity_id.s32;
 	he_PostEntityMessage((int) e, (int) e, buf, strlen(buf) > 0x100, 0x603, 0);
@@ -1351,7 +1351,7 @@ int gm_HandleMsg1aDropFavor(int* obj)
 	}
 	type = a & 0xffff;
 	t = (ENTITY_SLOT*) ((int) &gm_EntitySlotTable + type * 0x21c);
-	r = ((int (*)(unsigned short)) gm_RandomMod)(5) & 0xffff;
+	r = gm_RandomMod(5) & 0xffff;
 	neg = r * 2 + 6;
 	cm_RequestCopyEntityData(h->f4, t->entity_id.s32, -neg, 1);
 	s = buf;

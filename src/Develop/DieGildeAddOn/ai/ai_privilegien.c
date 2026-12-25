@@ -351,7 +351,7 @@ int ai_CheckAction01cPredicate(char* unused1, char* actor, char* ctx, char* unus
 /* ADDRESS: GOLDDE 0x004a8bf0 */
 int ai_CheckAction01dPredicate(void)
 {
-	return ((short (*)(int)) gm_RandomMod)(4) == 0;
+	return gm_RandomMod(4) == 0;
 }
 
 /* ADDRESS: GOLDTL 0x004a8d30 */
@@ -1322,8 +1322,7 @@ int ai_SelectPamphletTarget(char* actor, char* unused, char* out)
 		return 0;
 	}
 	mask = 0xf00500;
-	if (((int (*)(char*, int, int*, float, float, int*))
-			 ai_SelectRankedCandidates)(actor, 1, &mask, 0, gm_RandomMod(0x40), &idx) == 0) {
+	if (ai_SelectRankedCandidates(actor, 1, &mask, 0, gm_RandomMod(0x40), &idx) == 0) {
 		return 0;
 	}
 	if (he_CountEntityActions(
@@ -1376,7 +1375,7 @@ int ai_SelectDrohenTarget(char* entity, char* res, char* out)
 	if (!count) {
 		return 0;
 	}
-	i = ((unsigned short (*)(unsigned short)) gm_RandomMod)(count);
+	i = gm_RandomMod(count);
 	remaining = count;
 	do {
 		target = gm_LookupEntityRecordById(ids[i]);
@@ -1387,16 +1386,16 @@ int ai_SelectDrohenTarget(char* entity, char* res, char* out)
 			return 0;
 		}
 		*(double*) vb = gm_CalcEntityFavor(*(unsigned short*) entity, target->entity_index.u16, 1);
-		r = ((unsigned short (*)(unsigned short)) gm_RandomMod)(0x3d) & 0xffff;
+		r = gm_RandomMod(0x3d) & 0xffff;
 		if ((double) r + 20.0 > *(double*) vb) {
-			r = ((unsigned short (*)(unsigned short)) gm_RandomMod)(4) & 0xffff;
+			r = gm_RandomMod(4) & 0xffff;
 			if (d[i] < r + 2) {
 				out[0] = 7;
 				*(int*) (out + 4) = target->entity_id.s32;
 				*(int*) (out + 0x10) = target->entity_index.u16;
 				*(int*) (res + 8) =
 					(((unsigned short (*)(unsigned short)) gm_RandomMod)(*(unsigned short*) &d[i]) & 0xffff) + 1;
-				*(int*) (res + 0x10) = ((unsigned short (*)(unsigned short)) gm_RandomMod)(3) & 0xffff;
+				*(int*) (res + 0x10) = gm_RandomMod(3) & 0xffff;
 				return 1;
 			}
 		}
@@ -1424,15 +1423,8 @@ int ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result)
 		return 0;
 	}
 	ids[0] = *entity;
-	if (gm_FindEntityCandidate(
-			entity,
-			0xf00500,
-			4,
-			(char*) ids,
-			0.0f,
-			(float) (((unsigned short (*)(unsigned short)) gm_RandomMod)(0x10) + 33.0),
-			&src
-		) == 0) {
+	if (gm_FindEntityCandidate(entity, 0xf00500, 4, (char*) ids, 0.0f, (float) (gm_RandomMod(0x10) + 33.0), &src) ==
+		0) {
 		return 0;
 	}
 	ids[1] = src;
@@ -1646,7 +1638,7 @@ int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* ca
 		return *(int*) (candidates[idx] + 4);
 	}
 	idx = -1;
-	i = ((unsigned short (*)(unsigned short)) gm_RandomMod)(4);
+	i = gm_RandomMod(4);
 	for (k = 4; k != 0; k--, i = (i + 1) % 4) {
 		if (score[i] == best && candidates[i] != 0) {
 			idx = i;
@@ -1793,9 +1785,9 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 					ent = gm_FindNextFilteredEntity();
 				} while (ent != 0);
 				if (n != 0) {
-					k = ((unsigned short (*)(unsigned short)) gm_RandomMod)(n) & 0xffff;
+					k = gm_RandomMod(n) & 0xffff;
 					pair = &found[k * 2];
-					i = ((unsigned short (*)(unsigned short)) gm_RandomMod)(3);
+					i = gm_RandomMod(3);
 					ent = (unsigned char*) pair[0];
 					obj = (unsigned char*) pair[1];
 					tries = 3;
@@ -1813,7 +1805,7 @@ int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMe
 								*(unsigned char*) ((out2 & 0xffff) * 0x21c + ((int) &gm_GameTimeHour + 0x202)),
 								&rec
 							);
-							if (((unsigned short (*)(unsigned short)) gm_RandomMod)(0xc) > (unsigned short) rec.x8) {
+							if (gm_RandomMod(0xc) > (unsigned short) rec.x8) {
 								return 0;
 							}
 							if ((float) gm_RandomFloat01() < *&flt_0_5) {

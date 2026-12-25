@@ -293,8 +293,7 @@ int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 		return 0;
 	}
 	t = 0xf00500;
-	if (((int (*)(char*, int, int*, int, float, unsigned short*))
-			 ai_SelectRankedCandidates)(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
+	if (ai_SelectRankedCandidates(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
 		return 0;
 	}
 	p = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx]);

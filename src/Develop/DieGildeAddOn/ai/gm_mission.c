@@ -1862,8 +1862,7 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 		sprintf(buf, "_AUFTRAEGE_ERFOLG_HS_%.2d", *(unsigned*) (mission + 0x10));
 		node = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 		if (sb_CheckVoicePlaying(node)) {
-			while (((void (*)(int, int)) main_RunFrameLoop)(0, loopFlags | 0x80),
-				   d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {
+			while (main_RunFrameLoop(0, loopFlags | 0x80), d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {
 				if (!sb_CheckVoicePlaying(node)) {
 					d2_DestroyForm(obj);
 					return;

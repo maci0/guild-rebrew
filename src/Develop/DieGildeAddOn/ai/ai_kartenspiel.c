@@ -1705,7 +1705,7 @@ void gm_PickCardGameBet(void)
 		}
 		else {
 			((CardGameState_gm_PickCardGameBet*) gm_CardGameState)->currentBet =
-				((unsigned short (*)(short)) gm_RandomMod)(
+				gm_RandomMod(
 					((((CardGameState_gm_PickCardGameBet*) gm_CardGameState)->maxBet -
 					  ((CardGameState_gm_PickCardGameBet*) gm_CardGameState)->minBet) >>
 					 1)
