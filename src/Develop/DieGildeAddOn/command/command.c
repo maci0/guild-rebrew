@@ -6377,6 +6377,7 @@ int cm_ValidateAttributeDelta(unsigned char* packet)
 }
 
 #endif
+#if defined(REBREW_SERVER)
 int cm_ChkSellObjekt(char* cmd)
 {
 	char* t_a;
@@ -6485,11 +6486,13 @@ int cm_ChkSellObjekt(char* cmd)
 	}
 	return 0;
 }
+#endif
 
 /* Round-532: ascending REF VA decl order (R521/R531 mid-pocket lever; abuts ChkSellObjekt). */
 /* Validation handler: resolves entity by ID and validates each
  * attribute field descriptor (kind/value/offset) in the command
  * payload. Returns 1 on invalid entity ID. */
+#if defined(REBREW_SERVER)
 int cm_ChkChangeAttribute(int cmd, char* result)
 {
 	char* existing_record;
@@ -6590,6 +6593,7 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c150 */
@@ -6720,10 +6724,12 @@ int cm_ValidateOfficeCandidateCmd(char* p)
 #endif
 /* Validation handler: returns 1 when the entity described by the payload at offset 0x10 is eligible
  * for an office position, 0 otherwise. */
+#if defined(REBREW_SERVER)
 int cm_ChkOfficeCandidate(void* obj)
 {
 	return amt_ValidateOfficeCandidate((int*) obj + 4) == 0;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Validation handler: delegates to amt_ValidateCommand with the payload at cmd+0x10. Returns 1 if
@@ -6794,6 +6800,7 @@ int cm_ChkClientElectionOrTrade(char* x)
 #endif
 /* Validation handler for election ('elec') and trade ('buy ') commands: resolves the entity and
  * verifies timing constraints against g_current_year. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c250 */
 int cm_ChkElectionOrTrade(int cmd)
 {
@@ -6828,6 +6835,7 @@ int cm_ChkElectionOrTrade(int cmd)
 	}
 	return 1;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Validation handler: checks preconditions for joining or
@@ -7276,6 +7284,7 @@ int cm_CreateGebaeude(int cmd, char* result)
 #endif
 
 #endif
+#if defined(REBREW_SERVER)
 int cm_ExAllocRaum(int cmd, char* result)
 {
 	char* building;
@@ -7324,6 +7333,7 @@ int cm_ExAllocRaum(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Execution handler: allocates a new player entity (Spieler), sets structure defaults, links entity
@@ -7777,6 +7787,7 @@ int cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* packet, char* result)
 /* Execution handler: frees/deallocates a game entity. Resolves
  * entity by ID and removes it from the game world. Logs error
  * on invalid entity ID. */
+#if defined(REBREW_SERVER)
 int cm_ExFree(int cmd, char* result)
 {
 	void* dyn;
@@ -7821,12 +7832,14 @@ int cm_ExFree(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 /* Execution handler: transfers currency between two entities.
  * Subtracts from source (cmd+0x14) via gm_SubObjekt and adds
  * to destination (cmd+0x10) via gm_AddObjekt.
  * Currency type is indexed from g_entity_slot_table. Returns 1
  * if subtraction fails (insufficient funds). */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c8d0 */
 int cm_ExMoveCredits(int cmd, char* result)
 {
@@ -7868,7 +7881,9 @@ int cm_ExMoveCredits(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c980 */
 int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 {
@@ -7898,6 +7913,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVERDE)
 #define nt_ClientSocket nt_Socket
@@ -9452,6 +9468,7 @@ int cm_ApplyFieldDeltaPacket(unsigned char* msg, char* done)
  * slot for the store.  The remainder (type checks, query call,
  * remove call, result-byte store) matches structurally with cascaded
  * register-role swaps (dx/cx, eax/edx). */
+#if defined(REBREW_SERVER)
 int cm_ExClearLagerslot(short* cmd, uchar* result)
 {
 	int field;
@@ -9492,10 +9509,12 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 	);
 	return 1;
 }
+#endif
 
 /* Execution handler: allocates a new object in an entity's
  * inventory via gm_AllocObjekt. Takes entity ID from cmd+0x10
  * and object parameters from the command payload. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000d710 */
 int cm_ExAllocObjekt(int cmd, char* result)
 {
@@ -9520,6 +9539,7 @@ int cm_ExAllocObjekt(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 /* Execution handler: applies a batch of attribute deltas to an entity. Resolves the entity, then
  * walks the payload's field descriptors (kind/value-count/offset) and adds each value sequence to
@@ -9534,6 +9554,7 @@ int cm_ExAllocObjekt(int cmd, char* result)
  * into `off`, bumping `src`, and only then forming `dst2 = entity + off` puts the cursor in eax and
  * the destination in ecx as in the original. Folding the offset load into `dst2 = entity +
  * *(unsigned short*) src` swaps them. */
+#if defined(REBREW_SERVER)
 int cm_ExChangeAttribute(int cmd, char* result)
 {
 	void* entity_or_node;
@@ -9615,6 +9636,7 @@ int cm_ExChangeAttribute(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Command handler: applies attribute updates to a game entity. Resolves the entity by the ID at
@@ -9956,6 +9978,7 @@ int cm_ExModifyEntityFieldBits(char* x, char* out)
  * local scored 202/208 with the pointer stuck in ecx instead of eax. The size-1 and size-4 blocks
  * re-read through the pointer for the `or`; caching the masked value in a local costs one
  * instruction each and scored 126/208. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000da10 */
 int cm_ExChangeBits(int cmd, char* result)
 {
@@ -10007,6 +10030,7 @@ int cm_ExChangeBits(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x004c81d0 */
@@ -10257,6 +10281,7 @@ int cm_ExCreateEvent(char* packet, char* reply)
 #endif
 /* Execution handler: resolves an entity and adds the command's float delta to its floating-point
  * attribute at the given offset. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dad0 */
 int cm_ExChangeFloat(int cmd, char* result)
 {
@@ -10296,6 +10321,7 @@ int cm_ExChangeFloat(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 /* Execution handler: applies a relationship update from the command payload
  * to the 0x300 x 0x300 relationship matrices.  Type 4 decays the whole
@@ -10327,6 +10353,7 @@ int cm_ExChangeFloat(int cmd, char* result)
  * where the reference re-reads it.  A volatile read in the type-2 arm was
  * byte-neutral there but moved the type-1 arm's src_slot scale from eax to
  * edx (3 linked bytes). */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000db40 */
 int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 {
@@ -10553,6 +10580,7 @@ int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 	}
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Chain handler: writes the next sequential chain ID at packet offset 0x10, then increments the global counter. */
@@ -11505,6 +11533,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 #endif
 
 #endif
+#if defined(REBREW_SERVER)
 /* Chain handler: performs a record/zone lookup for a filtered entity.
  * Searches the plant record table, checks zone availability, and
  * optionally creates new plant map entries via plt_SetPlantMap.
@@ -11589,6 +11618,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Execution handler: allocates a sermon theme (Thema Predigt)
@@ -12851,6 +12881,7 @@ done:
 #endif
 
 #endif
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000e330 */
 int cm_ExSetWohnsitz(int cmd, char* result)
 {
@@ -12913,10 +12944,12 @@ int cm_ExSetWohnsitz(int cmd, char* result)
 
 	return 0;
 }
+#endif
 
 /* Execution handler: upgrades a building one tier. Increments the type byte, recalculates worker
  * limits via gm_SetBuildingWorkerLimits, and adjusts building quality. Returns 1 if already at max
  * upgrade level. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000e430 */
 int cm_ExSetGebUpgrade(int cmd, char* result)
 {
@@ -12963,6 +12996,7 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
 
 	return 0;
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x004b9470 */
 /* ADDRESS: SERVERDE 0x1000e510 */
@@ -13454,6 +13488,7 @@ int cm_ExUpdateResidenceDecor(CM_UPDATE_RESIDENCE_DECOR_CMD* command, char* resu
 }
 
 #endif
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000e5b0 */
 int cm_ExEmployWorker(int cmd, char* result)
 {
@@ -13562,6 +13597,7 @@ int cm_ExEmployWorker(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Execution handler: assigns the office described by the command
@@ -13684,6 +13720,7 @@ int cm_ExSetEntityLevel(CM_SET_ENTITY_LEVEL_CMD* command, char* result)
 #endif
 /* Execution handler: executes an office action via amt_SwapOfficeHolders with the payload at
  * cmd+0x10. Returns 1 if the swap failed, 0 on success. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000e7c0 */
 int cm_ExExecuteOffice(void* cmd, char* result)
 {
@@ -13694,6 +13731,7 @@ int cm_ExExecuteOffice(void* cmd, char* result)
 	assignResult = amt_ApplyOfficeAssignment((char*) ((int) cmd + 0x10));
 	return assignResult == 0;
 }
+#endif
 
 #if defined(REBREW_SERVERDE)
 /* The German server defines the chain no-op here; its 37 dispatch slots point to 0x1000e7e0. */
@@ -14727,6 +14765,7 @@ int cut_RemoveCutsceneCommand(int* command, unsigned char* result)
  *   return 0;
  * }
  */
+#if defined(REBREW_SERVER)
 int cm_ExCondWrite(void* obj, char* buf)
 {
 	if (buf != (char*) 0) {
@@ -14736,6 +14775,7 @@ int cm_ExCondWrite(void* obj, char* buf)
 	}
 	return 0;
 }
+#endif
 
 #endif
 /*
@@ -14760,6 +14800,7 @@ int cm_ExCondWrite(void* obj, char* buf)
  *   return 0;
  * }
  */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000ea10 */
 int cm_InitDefaultResponse(int cmd, char* result)
 {
@@ -14771,9 +14812,11 @@ int cm_InitDefaultResponse(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 /* Execution handler: processes 'elec' (election) and 'buy ' (trade/purchase) commands with entity
  * resolution and state updates. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000ea30 */
 int cm_ExElectionOrTrade(int cmd, char* result)
 {
@@ -14837,9 +14880,11 @@ int cm_ExElectionOrTrade(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 /* Execution handler: join/leave actions for elections. 'join' finds an empty election slot and
  * assigns the player; 'leav' finds the player's slot and clears it. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000eb70 */
 int cm_ExJoinLeaveElection(int cmd, char* result)
 {
@@ -14948,6 +14993,7 @@ cler_query:
 	}
 	return 0;
 }
+#endif
 
 /*
  * Ghidra decompilation reference:
@@ -14971,6 +15017,7 @@ cler_query:
  *   return 0;
  * }
  */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000ed30 */
 int cm_ExCondWrite2(void* obj, char* buf)
 {
@@ -14981,10 +15028,12 @@ int cm_ExCondWrite2(void* obj, char* buf)
 	}
 	return 0;
 }
+#endif
 
 /* Validation handler: looks up an entity by ID from offset 0x10
  * of the command. Returns 1 (fail) if no entity found, 0 on
  * success. Clears param_2[1] if result buffer is non-null. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000ed50 */
 int cm_ChkEntityLookup(int cmd, char* result)
 {
@@ -14998,6 +15047,7 @@ int cm_ChkEntityLookup(int cmd, char* result)
 	found = gm_LookupEntityRecordById(*(int*) (cmd + 0x10));
 	return (unsigned int) (found == 0);
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Execution handler: updates cutscene state. Dispatches
@@ -15159,6 +15209,7 @@ int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* command, char* result)
 
 #endif
 /* Execution handler: applies the payload's stamina delta to the entity whose ID is at cmd+0x10. */
+#if defined(REBREW_SERVER)
 int cm_ExModifyStamina(int cmd)
 {
 	int entity;
@@ -15184,6 +15235,7 @@ int cm_ExModifyStamina(int cmd)
 	amt_ReleaseEntityOffices(entity, *(int*) (cmd + 0x18));
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Execution handler: processes a simulation command via amt_SwapOfficeHolders. Returns 1 if the
@@ -15402,6 +15454,7 @@ void cm_ChkGraveyardTransfer(char* a, char* b)
 }
 
 #endif
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000eec0 */
 int cm_ExModifyStat(int* cmd)
 {
@@ -15453,6 +15506,7 @@ store:
 	return 0;
 #undef CM_STAT_SUM
 }
+#endif
 
 /* Execution handler: allocates a war/battle event entity. Resolves the attacker and target
  * entities, reuses a matching event if one is already queued, and initializes the event parameters.
@@ -15461,6 +15515,7 @@ store:
  * once after the join. That emits the reference's `mov ecx,0x64` / `xor ecx,ecx; mov cl,[eax+0x37]`
  * register-width materialization; storing the constant or the reloaded byte at each return folds to
  * an immediate store. */
+#if defined(REBREW_SERVER)
 int cm_ExAllocWarEvent(int cmd, char* result)
 {
 	void* attacker;
@@ -15515,12 +15570,14 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 	*(unsigned char*) (obj + 0x37) = (unsigned char) clamped;
 	return 0;
 }
+#endif
 
 /* Dispatch handler: routes production commands by the sub-command type at cmd+0x10:
  * 0=AssignProductionSlot, 1=gv_HireProductionWorker,
  * 2=gv_ExtendProductionTime, 3=gv_ReplaceProductionWorker,
  * 4=gv_ActivateSection, 5=gv_UpdateProductionProgress,
  * 6=gv_ValidateEntityAction. Stamps timestamp and random seed. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f090 */
 int cm_DispatchProduction(int cmd, char* result)
 {
@@ -15560,9 +15617,11 @@ int cm_DispatchProduction(int cmd, char* result)
 		return -1;
 	}
 }
+#endif
 
 /* Dispatch handler: forwards the command payload at offset 0x10 to
  * gv_MoveSlotEntry, which relocates an entity between inventory slots. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f120 */
 int cm_DispatchMoveSlot(void* cmd, char* result_buf)
 {
@@ -15570,6 +15629,7 @@ int cm_DispatchMoveSlot(void* cmd, char* result_buf)
 
 	return gv_MoveSlotEntry((char*) cmd + 0x10);
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Execution handler: allocates a graveyard worker entity via gv_ExAllocGraveyardWorker. */

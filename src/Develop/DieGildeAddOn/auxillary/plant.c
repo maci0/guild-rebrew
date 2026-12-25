@@ -354,6 +354,7 @@ int plt_CheckZoneAvailability(int zone_table, unsigned int map_x, unsigned int m
 	return 1;
 }
 
+#if defined(REBREW_SERVER)
 /* Sets/updates a plant map entry. Creates or modifies a
  * zone record with the specified plant type and coordinates.
  * Returns the record pointer on success. */
@@ -531,6 +532,7 @@ BK_BOX* plt_LookupBauplatzBox(char* name)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 358, buf, 1);
 	return 0;
 }
+#endif
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x004bc7c0 */
