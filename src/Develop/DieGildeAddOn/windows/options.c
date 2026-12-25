@@ -1123,9 +1123,10 @@ int ls_FindEmptySavegameSlot(int count, char* base)
 /* ADDRESS: GOLDTL 0x005e0090 */
 /* ADDRESS: GOLDDETL 0x005c15f0 */
 /* ADDRESS: GOLDDE 0x005d3a00 */
-int ls_AssignSavegameSlot(int count, unsigned char* slots, int slot, const void* record)
+int ls_AssignSavegameSlot(int count, void* slots, int slot, const void* record)
 {
 	const char* name = (const char*) record + 9;
+	unsigned char* base = (unsigned char*) slots;
 	unsigned char* entry;
 	int index;
 	int r;
@@ -1154,10 +1155,10 @@ int ls_AssignSavegameSlot(int count, unsigned char* slots, int slot, const void*
 		index = -1;
 	}
 	else {
-		if (*(int*) (slots + 8 + index * 0x220) != -1) {
+		if (*(int*) (base + 8 + index * 0x220) != -1) {
 			return -1;
 		}
-		entry = slots + index * 0x220;
+		entry = base + index * 0x220;
 		entry[0] = (unsigned char) index;
 		memcpy(entry + 0x10, record, 0x210);
 	}
@@ -1170,34 +1171,10 @@ done:
 #define vfs_ListFilesByExtension ((int (*)(char*, char*, void*)) vfs_ListFilesByExtension)
 #endif
 #if defined(REBREW_GOLD)
-#define vfs_Tfopen ((int (*)(char*, char*, int)) vfs_Tfopen)
-#endif
-#if defined(REBREW_GOLD)
-#define ls_LoadSavegameHeader ((int (*)(int, char*)) ls_LoadSavegameHeader)
-#endif
-#if defined(REBREW_GOLD)
-#define CloseVfsStream ((int (*)(int)) CloseVfsStream)
-#endif
-#if defined(REBREW_GOLD)
-#define ls_AssignSavegameSlot ((int (*)(int, void*, int, void*)) ls_AssignSavegameSlot)
-#endif
-#if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
 #endif
 #if !defined(REBREW_GOLD)
 #define vfs_ListFilesByExtension ((int (*)(char*, char*, void*)) vfs_ListFilesByExtension)
-#endif
-#if !defined(REBREW_GOLD)
-#define vfs_Tfopen ((int (*)(char*, char*, int)) vfs_Tfopen)
-#endif
-#if !defined(REBREW_GOLD)
-#define ls_LoadSavegameHeader ((int (*)(int, char*)) ls_LoadSavegameHeader)
-#endif
-#if !defined(REBREW_GOLD)
-#define CloseVfsStream ((int (*)(int)) CloseVfsStream)
-#endif
-#if !defined(REBREW_GOLD)
-#define ls_AssignSavegameSlot ((int (*)(int, void*, int, void*)) ls_AssignSavegameSlot)
 #endif
 #if !defined(REBREW_GOLD)
 #define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
@@ -1208,7 +1185,8 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 {
 	SaveSlotItem* items = (SaveSlotItem*) slots;
 	SaveFileRec* records = (SaveFileRec*) files;
-	int i, count, file, index, element, x;
+	int i, count, index, element, x;
+	void* file;
 	char header[0xfc], empty[0x210], text[64];
 
 	memset(items, 0, 0x2100);
@@ -1221,7 +1199,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		count = 16;
 	}
 	for (i = 0; i < count; i++) {
-		file = vfs_Tfopen(records[i].filename, "rb", g_6333fc);
+		file = vfs_Tfopen(records[i].filename, "rb", (struct VFS_DIR*) g_6333fc);
 		if (!file) {
 			continue;
 		}
@@ -1313,34 +1291,10 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #undef d2_SetElementFont
 #endif
 #if !defined(REBREW_GOLD)
-#undef ls_AssignSavegameSlot
-#endif
-#if !defined(REBREW_GOLD)
-#undef CloseVfsStream
-#endif
-#if !defined(REBREW_GOLD)
-#undef ls_LoadSavegameHeader
-#endif
-#if !defined(REBREW_GOLD)
-#undef vfs_Tfopen
-#endif
-#if !defined(REBREW_GOLD)
 #undef vfs_ListFilesByExtension
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
-#if defined(REBREW_GOLD)
-#undef ls_AssignSavegameSlot
-#endif
-#if defined(REBREW_GOLD)
-#undef CloseVfsStream
-#endif
-#if defined(REBREW_GOLD)
-#undef ls_LoadSavegameHeader
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_Tfopen
 #endif
 #if defined(REBREW_GOLD)
 #undef vfs_ListFilesByExtension
@@ -1351,18 +1305,6 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #if !defined(REBREW_GOLD)
 #if defined(REBREW_GOLD)
 #define vfs_ListFilesByExtension ((int (*)(char*, char*, void*)) vfs_ListFilesByExtension)
-#endif
-#if defined(REBREW_GOLD)
-#define vfs_Tfopen ((int (*)(char*, char*, int)) vfs_Tfopen)
-#endif
-#if defined(REBREW_GOLD)
-#define ls_LoadSavegameHeader ((int (*)(int, char*)) ls_LoadSavegameHeader)
-#endif
-#if defined(REBREW_GOLD)
-#define CloseVfsStream ((int (*)(int)) CloseVfsStream)
-#endif
-#if defined(REBREW_GOLD)
-#define ls_AssignSavegameSlot ((int (*)(int, void*, int, void*)) ls_AssignSavegameSlot)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ShowTxt ((int (*)(int, int, char*, int)) d2_ShowTxt)
@@ -1374,25 +1316,14 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 #define vfs_ListFilesByExtension ((int (*)(char*, char*, void*)) vfs_ListFilesByExtension)
 #endif
 #if !defined(REBREW_GOLD)
-#define vfs_Tfopen ((int (*)(char*, char*, int)) vfs_Tfopen)
-#endif
-#if !defined(REBREW_GOLD)
-#define ls_LoadSavegameHeader ((int (*)(int, char*)) ls_LoadSavegameHeader)
-#endif
-#if !defined(REBREW_GOLD)
-#define CloseVfsStream ((int (*)(int)) CloseVfsStream)
-#endif
-#if !defined(REBREW_GOLD)
-#define ls_AssignSavegameSlot ((int (*)(int, void*, int, void*)) ls_AssignSavegameSlot)
-#endif
-#if !defined(REBREW_GOLD)
 #define d2_SetElementFont ((int (*)(int, int)) d2_SetElementFont)
 #endif
 /* ADDRESS: GOLDTL 0x005e0140 */
 /* ADDRESS: GOLDDETL 0x005c16a0 */
 void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* records, char* path, int mode)
 {
-	int i, count, file, index, element, x;
+	int i, count, index, element, x;
+	void* file;
 	char header[0xfc], empty[0x210], text[64];
 
 	memset(items, 0, 0x2100);
@@ -1405,7 +1336,7 @@ void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* rec
 		count = 16;
 	}
 	for (i = 0; i < count; i++) {
-		file = vfs_Tfopen(records[i].filename, "rb", vfs_RootDir);
+		file = vfs_Tfopen(records[i].filename, "rb", (struct VFS_DIR*) vfs_RootDir);
 		if (!file) {
 			continue;
 		}
@@ -1523,18 +1454,6 @@ void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* rec
 #undef d2_SetElementFont
 #endif
 #if !defined(REBREW_GOLD)
-#undef ls_AssignSavegameSlot
-#endif
-#if !defined(REBREW_GOLD)
-#undef CloseVfsStream
-#endif
-#if !defined(REBREW_GOLD)
-#undef ls_LoadSavegameHeader
-#endif
-#if !defined(REBREW_GOLD)
-#undef vfs_Tfopen
-#endif
-#if !defined(REBREW_GOLD)
 #undef vfs_ListFilesByExtension
 #endif
 #if !defined(REBREW_GOLD)
@@ -1542,18 +1461,6 @@ void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* rec
 #endif
 #if defined(REBREW_GOLD)
 #undef d2_ShowTxt
-#endif
-#if defined(REBREW_GOLD)
-#undef ls_AssignSavegameSlot
-#endif
-#if defined(REBREW_GOLD)
-#undef CloseVfsStream
-#endif
-#if defined(REBREW_GOLD)
-#undef ls_LoadSavegameHeader
-#endif
-#if defined(REBREW_GOLD)
-#undef vfs_Tfopen
 #endif
 #if defined(REBREW_GOLD)
 #undef vfs_ListFilesByExtension
