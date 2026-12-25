@@ -576,7 +576,7 @@ int d2_OpenObjektUpgradeTooltip(int id)
 	}
 	else {
 		f = (gm_DifficultyLevel * 0.25 + 0.5);
-		io_AppendText((char*) (0x23), (int) (((double (*)(int, int)) eval_ObjektPreis2Credits)(id, 100) * f));
+		io_AppendText((char*) (0x23), (int) (eval_ObjektPreis2Credits(id, 100) * f));
 	}
 	io_AppendText((char*) (0x20), *(int*) (rec + 0x22));
 	sel = ((unsigned char*) d2_VisitedBuilding);
