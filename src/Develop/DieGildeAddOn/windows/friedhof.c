@@ -500,7 +500,7 @@ void* gv_FindSlotEntryFiltered(int, char*, void*, void*, int);
 void gv_SendSetGraveOwner(int, int, int, int);
 int gm_CheckEntityStock(void*, int, char);
 int gv_SendMoveSlotEntry(void*, int, char*, int, int, int);
-void d2_ShowModalMessageBox(char*, int);
+int d2_ShowModalMessageBox(char*, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int gv_RequestRentGrave(ENTITY_RECORD*, char*, int, int, int);
 void d2_ShowGreenMessageBox(int, int, int);
@@ -3364,7 +3364,7 @@ int d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* worker, int 
 	OBJECT_INSTANCE* entry;
 
 	io_FormatTextBuffer(buf, 0x413a, *worker);
-	if (((int (*)(char*, int)) d2_ShowModalMessageBox)(buf, 1) != 0) {
+	if (d2_ShowModalMessageBox(buf, 1) != 0) {
 		entry = gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, 0x211);
 		memset(&pkt, 0, sizeof(pkt));
 		pkt.type = 0x8f;
