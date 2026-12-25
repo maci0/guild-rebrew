@@ -5,7 +5,7 @@
 #define vfs_ServerStreamPool vfs_StreamPool
 #endif
 #include "vfs.h"
-#if defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVERDE) || !defined(REBREW_SERVER)
 #define VFS_ZLIB_VERSION ZLIB_VERSION
 #else
 extern char g_zlib_version[];

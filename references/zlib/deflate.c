@@ -51,14 +51,14 @@
 
 #include "deflate.h"
 
-#if defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVERDE) || !defined(REBREW_SERVER)
 #define g_zlib_version ZLIB_VERSION
 #else
 /* English link: the named string precedes the static version pointer. */
 char g_zlib_version[] = ZLIB_VERSION;
 #endif
 
-__declspec(selectany) const char deflate_copyright[] =
+ZTABLE const char deflate_copyright[] =
    " deflate 1.1.3 Copyright 1995-1998 Jean-loup Gailly ";
 /*
   If you use the zlib library in a product, an acknowledgment is welcome
@@ -130,7 +130,7 @@ typedef struct config_s {
    compress_func func;
 } config;
 
-__declspec(selectany) const config configuration_table[10] = {
+ZTABLE const config configuration_table[10] = {
 /*      good lazy nice chain */
 /* 0 */ {0,    0,  0,    0, deflate_stored},  /* store only */
 /* 1 */ {4,    4,  8,    4, deflate_fast}, /* maximum speed, no lazy matches */

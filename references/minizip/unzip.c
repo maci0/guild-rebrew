@@ -69,7 +69,10 @@
 #define SEEK_SET    0
 #endif
 
-__declspec(selectany) const char unz_copyright[] =
+#ifdef REBREW_SERVER
+__declspec(selectany)
+#endif
+const char unz_copyright[] =
    " unzip 0.15a Copyright 1998 Gilles Vollant ";
 
 /* unz_file_info_interntal contain internal info about a file in zipfile*/

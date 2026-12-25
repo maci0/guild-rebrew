@@ -97,6 +97,13 @@
 #endif
 
 
+/* The server links order the read-only tables as COMDATs. The clients link stock zlib. */
+#ifdef REBREW_SERVER
+#  define ZTABLE __declspec(selectany)
+#else
+#  define ZTABLE
+#endif
+
 /* Maximum value for memLevel in deflateInit2 */
 #ifndef MAX_MEM_LEVEL
 #  ifdef MAXSEG_64K

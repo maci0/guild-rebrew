@@ -8,8 +8,9 @@ An absent archive passes that check; the XP archive below still fails at
 configure when missing. CMake also links the three import
 libraries below, all objects matching `references/dxsdk8/supp/*.obj`, and two
 members extracted from `references/dxsdk8/lib/d3dx8-xpsp1.lib`. Gold and
-German Gold select only `lib/ddraw.lib` (`DDRAW`): the `DDRAW.lib` of the
+German Gold select `lib/ddraw.lib` (`DDRAW`): the `DDRAW.lib` of the
 compiler image lacks `DirectDrawEnumerateExA`, which both originals import.
+German Gold also takes `dinput.lib` from the [DirectX 7.0 SDK](#directinput-of-german-gold).
 
 ## Local archives
 
@@ -70,6 +71,33 @@ SUMS
 
 Then extract the [supplementary objects](#supplementary-objects) from the
 checkout root.
+
+### DirectInput of German Gold
+
+`GildeGold.exe` holds three Rich records of build 9049 (product 0x13) and two unstamped
+objects that `Europa1400Gold.exe` lacks. They are the import objects and the two
+data-format objects of the DirectX 7.0 SDK's `dinput.lib`. English Gold linked the
+[Visual Studio .NET 2003 file](platform-sdk-inputs.md); the DirectX 8.0 SDK's (0x25/8755) fits
+neither. Without the local copy the link takes the next `dinput.lib` on the library path.
+
+| Path | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `references/dxsdk7/lib/dinput.lib` | 19,022 | `ede4f49490d0b3569fb70be3efc967e82b71ad3e03548649f41792cde82c3332` |
+
+archive.org serves the file from the SDK's disc image (item `ms-dx70-sdk`). From the
+checkout root:
+
+```sh
+(
+  set -eu
+  mkdir -p references/dxsdk7/lib
+  curl -fL --proto '=https' -o references/dxsdk7/lib/dinput.lib \
+    https://archive.org/download/ms-dx70-sdk/Dx7.iso/DXF/lib/dinput.lib
+  sha256sum -c <<'SUMS'
+ede4f49490d0b3569fb70be3efc967e82b71ad3e03548649f41792cde82c3332  references/dxsdk7/lib/dinput.lib
+SUMS
+)
+```
 
 The archive label and matching bytes do not establish the provider selected by
 the original game linker. Keep these files unchanged.

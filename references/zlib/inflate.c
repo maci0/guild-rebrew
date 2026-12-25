@@ -6,7 +6,7 @@
 #include "zutil.h"
 #include "infblock.h"
 
-#if defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVERDE) || !defined(REBREW_SERVER)
 #define g_zlib_version ZLIB_VERSION
 #else
 extern char g_zlib_version[];
@@ -305,12 +305,14 @@ uInt  dictLength;
 }
 
 
+#ifdef REBREW_SERVER
 /* inflateSync's marker bytes, moved out of block scope into a selectany
  * object so common-data-order.txt can place them right after border[], where
  * the original image has them (the static's object-order position).
  * layout/server.dll/game-includes.rsp keeps the COMDAT that /OPT:REF would
  * drop with inflateSync, as the static's plain .rdata was kept. */
-__declspec(selectany) const Byte mark[4] = {0, 0, 0xff, 0xff};
+ZTABLE const Byte mark[4] = {0, 0, 0xff, 0xff};
+#endif
 
 int ZEXPORT inflateSync(z)
 z_streamp z;
@@ -336,6 +338,9 @@ z_streamp z;
   /* search */
   while (n && m < 4)
   {
+#ifndef REBREW_SERVER
+    static const Byte mark[4] = {0, 0, 0xff, 0xff};
+#endif
     if (*p == mark[m])
       m++;
     else if (*p)

@@ -17,13 +17,17 @@ CRT load order. Until the composition admits compress.obj, a named array
 defined before the pointer gives the same 12 bytes. vfs.c references the
 array as g_zlib_version.
 
+The clients take the stock text: in all four images the literal stands among
+vfs.c's (GOLD 0x5f922c), the first object that uses it, and every zlib user
+shares it. vfs.c names ZLIB_VERSION there too.
+
 --- a/deflate.c
 +++ b/deflate.c
 @@ -51,6 +51,13 @@
  
  #include "deflate.h"
  
-+#if defined(REBREW_SERVERDE)
++#if defined(REBREW_SERVERDE) || !defined(REBREW_SERVER)
 +#define g_zlib_version ZLIB_VERSION
 +#else
 +/* English link: the named string precedes the static version pointer. */
@@ -48,7 +52,7 @@ array as g_zlib_version.
  #include "zutil.h"
  #include "infblock.h"
  
-+#if defined(REBREW_SERVERDE)
++#if defined(REBREW_SERVERDE) || !defined(REBREW_SERVER)
 +#define g_zlib_version ZLIB_VERSION
 +#else
 +extern char g_zlib_version[];

@@ -40,6 +40,10 @@ _rebrew_verify_sdk_file("references/dxsdk8/lib/dinput8.lib"
 _rebrew_verify_sdk_file("references/dxsdk8/lib/d3d8.lib"
   "90c3a046e41deef54eb8a68b01b527d1b2639dccee30135f1c7c72b835bc96a4" 2466)
 
+# DirectInput import library of the DirectX 7.0 SDK (German Gold only).
+_rebrew_verify_sdk_file("references/dxsdk7/lib/dinput.lib"
+  "ede4f49490d0b3569fb70be3efc967e82b71ad3e03548649f41792cde82c3332" 19022)
+
 # GoldTL supplementary objects: clients.cmake links every .obj in supp/, so
 # a stray or missing member silently changes the image. Fail when the
 # directory is present but its member set differs from the documented 23

@@ -22,7 +22,7 @@ function(rebrew_add_client target output source_var)
 endfunction()
 
 # Reuse vendored zlib sources in client comparison builds.
-# The helper omits minigzip; GoldTL adds it back below.
+# The helper omits minigzip; Gold, German Gold and GoldTL add it back below.
 function(rebrew_append_client_zlib source_var)
   set(_sources ${${source_var}})
   foreach(_path IN LISTS REBREW_ZLIB_SOURCES)
@@ -47,6 +47,50 @@ function(rebrew_append_client_zlib source_var)
     endif()
   endforeach()
   set(${source_var} ${_sources} PARENT_SCOPE)
+endfunction()
+
+# The native Gold links read minigzip.c after infutil.c, as GoldTL's do; /OPT:REF then
+# drops its functions, but the C library members and imports they name stay in the
+# Rich header counts (docs/client-libraries.md).
+function(rebrew_add_gold_minigzip source_var)
+  set(_zlib "${PROJECT_SOURCE_DIR}/references/zlib")
+  list(FIND ${source_var} "${_zlib}/trees.c" _index)
+  if(_index EQUAL -1)
+    message(FATAL_ERROR "${source_var} must hold references/zlib/trees.c")
+  endif()
+  list(INSERT ${source_var} ${_index} "${_zlib}/minigzip.c")
+  set(${source_var} "${${source_var}}" PARENT_SCOPE)
+endfunction()
+
+# d3_io_a.c is one file in the originals. LINK removed its unused text scene loader from
+# the Gold pair, but the keyword tables are plain data (GOLD 0x5fc2c8..0x5fc4cb) and keep
+# all their parsers. These parts have no Gold row: LINK removes them or folds them with an
+# equal function. The list goes when d3_io_a.c is one file here too.
+function(rebrew_add_text_scene source_var)
+  foreach(_name IN ITEMS d3_FinalizeMeshSection d3_InitMeshFaces d3_LookupParserToken d3_ParseHasShadow
+      d3_ParseMatScrollX d3_ParseMatScrollY d3_ParseMeshFaceNormal d3_ParseObjectName
+      d3_ParseTextBlock d3_ParseTextObjectStream)
+    list(APPEND ${source_var} "${PROJECT_SOURCE_DIR}/src/Develop/Units/d3/${_name}.c")
+  endforeach()
+  list(REMOVE_DUPLICATES ${source_var})
+  set(${source_var} "${${source_var}}" PARENT_SCOPE)
+endfunction()
+
+# Link a DirectDraw client with its native libraries. Their order is that of
+# rebrew-project.toml; LIBC follows them. The directories hold the native versions, the
+# first one wins; without the local files the link keeps VC6's (docs/client-libraries.md).
+function(rebrew_link_gold_libraries target edition)
+  target_link_libraries(${target} PRIVATE ${${edition}_EXTERNAL_LIBS})
+  set(_dirs "")
+  foreach(_dir IN LISTS ARGN)
+    if(IS_DIRECTORY "${PROJECT_SOURCE_DIR}/${_dir}")
+      list(APPEND _dirs "${PROJECT_SOURCE_DIR}/${_dir}")
+    endif()
+  endforeach()
+  if(_dirs)
+    message(STATUS "${target}: import libraries from ${_dirs}")
+    target_link_directories(${target} BEFORE PRIVATE ${_dirs})
+  endif()
 endfunction()
 
 # Apply reviewed omissions, then append optional scaffolds in link order.
@@ -99,7 +143,9 @@ if(REBREW_BUILD_GOLD)
   rebrew_client_path_order(GOLD_SOURCES)
   list(FILTER GOLD_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLD_SOURCES)
-  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
+  rebrew_add_gold_minigzip(GOLD_SOURCES)
+  rebrew_add_text_scene(GOLD_SOURCES)
+  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c)
 
   # Gold otherwise uses path order, which would move unrelated code after a rename.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitHudPanels.c
@@ -543,7 +589,7 @@ if(REBREW_BUILD_GOLD)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
-    target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS} DXGUID.lib)
+    rebrew_link_gold_libraries(europa1400gold GOLD references/vs2003-psdk/lib)
   else()
     message(STATUS "Europa1400Gold: cmake-sources selected no TUs -- skipping")
   endif()
@@ -743,9 +789,12 @@ if(REBREW_BUILD_GOLDDE)
   rebrew_load_target_inputs("GildeGold.exe" GOLDDE)
   list(FILTER GOLDDE_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDE_SOURCES)
-  rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
+  rebrew_add_gold_minigzip(GOLDDE_SOURCES)
+  rebrew_add_text_scene(GOLDDE_SOURCES)
+  rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../hourly_weather.c)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
-  target_link_libraries(gildegold PRIVATE ${GOLDDE_EXTERNAL_LIBS} DXGUID.lib)
+  # The German link differs in one file: dinput.lib is that of the DirectX 7.0 SDK.
+  rebrew_link_gold_libraries(gildegold GOLDDE references/dxsdk7/lib references/vs2003-psdk/lib)
 endif()
 
 # The pinned SDK must be the selected input at configure time and at each link.
@@ -791,21 +840,23 @@ foreach(_client europa1400gold europa1400gold_tl gildegold gildegold_tl)
         VERBATIM)
       set_source_files_properties("${_client_data_layout_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
       target_sources(${_client} PRIVATE "${_client_data_layout_obj}")
-      rebrew_use_native_link_time(${_client} "${_client_reference_target}" "${REBREW_PE_RUNNER}")
+      rebrew_use_native_link_time(${_client} "${_client_reference_target}" wine)
       target_include_directories(${_client} PRIVATE
         "${PROJECT_SOURCE_DIR}/src/Develop"
         "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")
       target_compile_options(${_client} PRIVATE
         "/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp")
-      target_link_options(${_client} PRIVATE
-        "/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp"
-        # shortcut: retain the comparison graph until each target's native references are verified.
-        # Gold's WinMain is still a stub; GoldTL has a reconstructed body.
-        "/OPT:NOREF")
       if(_client STREQUAL "europa1400gold" OR _client STREQUAL "gildegold")
+        # LINK sorts the import table with the qsort of msvcrt.dll; only Microsoft's own
+        # gives the native order. /OPT:REF: docs/msvc6-link-layout.md.
+        target_link_options(${_client} PRIVATE "/REBREW_TOOLCHAIN:msvc-6.0-sp5-crt" "/OPT:REF" "${PROJECT_SOURCE_DIR}/.scratch/rc1/a.res")
         set_property(TARGET ${_client} PROPERTY MSVC_RUNTIME_LIBRARY "")
         target_compile_options(${_client} PRIVATE "/ML")
       else()
+        target_link_options(${_client} PRIVATE
+          "/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp"
+          # shortcut: retain the comparison graph until each target's native references are verified.
+          "/OPT:NOREF")
         set_property(TARGET ${_client} PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded")
       endif()
       target_link_options(${_client} PRIVATE
