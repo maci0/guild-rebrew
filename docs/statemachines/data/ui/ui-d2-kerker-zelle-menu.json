@@ -213,7 +213,7 @@
       "actions": [
         "destroyed = spawned && has_prisoner"
       ],
-      "src": "d2_RunKerkerZelleMenu:58",
+      "src": "d2_RunKerkerZelleMenu:60",
       "calls": [
         "ch_DestroyCharacter"
       ],

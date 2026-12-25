@@ -58,7 +58,7 @@ stateDiagram-v2
 | 0 | Record allocated | create | `replica` | 0 Find office wanting applicants | On a peer that does not drive the event nothing is set up. The record waits for state updates from the driving peer. |  |  | `he_AllocDailyCouncilEvent:3` |
 | 1 | Record allocated | create |  | 0 Find office wanting applicants | The town will look for applicants for its vacant offices every day at 17:00. Due today at 17:00, or tomorrow when the current hour is 17 or later. +0xac = 0, +0xb0 = 0x1b, +0xb4 = +0xb8 = -1. | `search_arg = 27`<br>`slot1 = 0`<br>`slot2 = 0` | `gm_AddTime` `cm_SendSetHE` | `he_AllocDailyCouncilEvent:16` |
 | 2 | any state | cancel |  | -2 Cancelled by framework | The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled. |  |  | `he_CancelInvalidBuildingAction:41` |
-| 3 | any state | set-he-cancel |  | -1 Cancelled | Another part of the game ends the event through a state update. No sender was found in the reviewed code. |  |  | `cm_ExSetHE:18` |
+| 3 | any state | set-he-cancel |  | -1 Cancelled | Another part of the game ends the event through a state update. No sender was found in the reviewed code. |  |  | `cm_ExSetHE:19` |
 | 4 | -1 Cancelled | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `he_RunDailyCouncilEvent:7` |
 | 5 | -2 Cancelled by framework | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `he_RunDailyCouncilEvent:7` |
 | 6 | 0 Find office wanting applicants | tick | `!replica && cmd_done && search_arg == 0` | 0 Find office wanting applicants | Same reschedule as the next transition. Not reachable through the writers in these two functions. | `search_arg = 27`<br>`days_slept++` | `gm_AddTime` `cm_SendSetHE` | `he_RunDailyCouncilEvent:27` |
@@ -98,6 +98,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunDailyCouncilEvent` | C source | RELOC | GOLDTL `0x0055aca0` | [`he_RunDailyCouncilEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDailyCouncilEvent.c) |
 | `he_AllocDailyCouncilEvent` | C source | RELOC | GOLDTL `0x0055ac00` | [`he_AllocDailyCouncilEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocDailyCouncilEvent.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 

@@ -70,6 +70,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunAction0x5a` | C source | RELOC | GOLDTL `0x005511a0` | [`he_RunAction0x5a.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x5a.c) |
 | `he_ScheduleDelayedAction` | C source | RELOC | GOLDTL `0x00551160` | [`he_ScheduleDelayedAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_ScheduleDelayedAction.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Notes
 

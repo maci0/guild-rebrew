@@ -25,6 +25,18 @@
       "module": "GOLDTL",
       "va": "0x005d2950",
       "basis": "source"
+    },
+    {
+      "function": "he_CancelInvalidBuildingAction",
+      "module": "GOLDTL",
+      "va": "0x00546be0",
+      "basis": "source"
+    },
+    {
+      "function": "cm_ExSetHE",
+      "module": "GOLDTL",
+      "va": "0x004c9340",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -571,7 +583,7 @@
       "to": "s2",
       "event": "set-he",
       "doc": "Only reachable if another function sends mode 2 or 3 through cm_ExSetHE. No such sender was found.",
-      "src": "cm_ExSetHE:18"
+      "src": "cm_ExSetHE:19"
     }
   ],
   "notes": [

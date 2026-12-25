@@ -30,6 +30,12 @@
       "module": "SERVER",
       "va": "0x100093a0",
       "basis": "source"
+    },
+    {
+      "function": "cm_RejectCommand",
+      "module": "GOLDTL",
+      "va": "0x004c75f0",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -138,7 +144,7 @@
       "to": "shown",
       "event": "client-recv",
       "doc": "The refusal arrives as packet type 2. The reject handler leaves the request failed.",
-      "src": "cm_RejectCommand:1"
+      "src": "cm_RejectCommand:3"
     },
     {
       "from": "accepted",

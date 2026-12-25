@@ -94,6 +94,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunAction0x2c` | C source | RELOC | GOLDTL `0x0054ac70` | [`he_RunAction0x2c.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x2c.c) |
 | `he_StartCourtTrial` | C source | RELOC | GOLDTL `0x0054aa70` | [`he_StartCourtTrial.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Sub-machines
 

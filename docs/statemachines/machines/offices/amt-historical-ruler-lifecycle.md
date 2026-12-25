@@ -85,6 +85,8 @@ stateDiagram-v2
 | `amt_RetireExpiredRulers` | C source | RELOC | GOLDTL `0x004acf60` | [`amt_RetireExpiredRulers.c`](../../../../src/Develop/DieGildeAddOn/game/amt_RetireExpiredRulers.c) |
 | `amt_SetType26OfficeHolder` | C source | RELOC | GOLDTL `0x004e8700` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SetOfficeType0x27Handle` | C source | RELOC | GOLDTL `0x004e8730` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `gm_KillSpieler` | C source | RELOC | GOLDTL `0x00506ab0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `amt_ApplyOfficeAssignment` | C source | RELOC | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 

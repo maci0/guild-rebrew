@@ -159,6 +159,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunCharacterDeath` | C source | RELOC | GOLDTL `0x0056e3c0` | [`he_RunCharacterDeath.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCharacterDeath.c) |
 | `he_AllocKillPlayer` | C source | RELOC | GOLDTL `0x0056e320` | [`he_AllocKillPlayer.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocKillPlayer.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

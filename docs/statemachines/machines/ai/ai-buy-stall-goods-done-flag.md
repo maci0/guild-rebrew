@@ -64,6 +64,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_BuyStallGoods` | C source | RELOC | GOLDTL `0x00487470` | [`ai_BuyStallGoods.c`](../../../../src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
 
 ## Notes
 

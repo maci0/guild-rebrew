@@ -93,6 +93,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_InitDuellIntro` | C source | RELOC | GOLDTL `0x0054f340` | [`he_InitDuellIntro.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitDuellIntro.c) |
 | `he_RunDuellIntro` | C source | RELOC | GOLDTL `0x0054f600` | [`he_RunDuellIntro.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDuellIntro.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Notes
 

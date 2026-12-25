@@ -312,7 +312,7 @@
         "f49 = 0x3f4ccccd"
       ],
       "doc": "The building with the plant map also gets the start values of prototypes 0x1f and 0x20, because the case falls through.",
-      "src": "gm_AllocGebaeude:487"
+      "src": "gm_AllocGebaeude:490"
     },
     {
       "from": "c-04",

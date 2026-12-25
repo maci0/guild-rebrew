@@ -127,6 +127,8 @@ stateDiagram-v2
 | `he_RunDuellCutscene` | native disassembly | RELOC | GOLDTL `0x0054fd60` | [`he_RunDuellCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDuellCutscene.c) |
 | `he_AcceptDuell` | C source | RELOC | GOLDTL `0x0054f3b0` | [`he_AcceptDuell.c`](../../../../src/Develop/DieGildeAddOn/game/he_AcceptDuell.c) |
 | `he_DeclineDuell` | C source | RELOC | GOLDTL `0x0054f4a0` | [`he_DeclineDuell.c`](../../../../src/Develop/DieGildeAddOn/game/he_DeclineDuell.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Sub-machines
 

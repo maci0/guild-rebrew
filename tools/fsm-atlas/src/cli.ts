@@ -77,6 +77,10 @@ if (import.meta.main) {
   } else if (cmd === "validate") {
     const only = process.argv[3];
     const { machines, errors } = loadMachines();
+    const { checkCitations } = await import("./citations");
+    const { buildCodeGraph } = await import("./calls");
+    const sources = loadSources(ROOT);
+    errors.push(...checkCitations(machines, sources, buildCodeGraph(sources, machines)));
     const shown = only ? errors.filter((e) => e.includes(`/data/${only}/`) || !e.includes("/data/")) : errors;
     for (const e of shown) console.error(e);
     console.log(`${machines.length} machines, ${shown.length} errors`);

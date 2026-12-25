@@ -31,6 +31,18 @@
       "module": "GOLDTL",
       "va": "0x0055bc40",
       "basis": "source"
+    },
+    {
+      "function": "he_AbortActionIfFlag2",
+      "module": "GOLDTL",
+      "va": "0x005492e0",
+      "basis": "source"
+    },
+    {
+      "function": "he_CancelInvalidBuildingAction",
+      "module": "GOLDTL",
+      "va": "0x00546be0",
+      "basis": "source"
     }
   ],
   "variables": [

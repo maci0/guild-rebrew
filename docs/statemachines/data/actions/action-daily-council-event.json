@@ -19,6 +19,18 @@
       "module": "GOLDTL",
       "va": "0x0055ac00",
       "basis": "source"
+    },
+    {
+      "function": "he_CancelInvalidBuildingAction",
+      "module": "GOLDTL",
+      "va": "0x00546be0",
+      "basis": "source"
+    },
+    {
+      "function": "cm_ExSetHE",
+      "module": "GOLDTL",
+      "va": "0x004c9340",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -207,7 +219,7 @@
       "from": "*",
       "to": "sm1",
       "event": "set-he-cancel",
-      "src": "cm_ExSetHE:18",
+      "src": "cm_ExSetHE:19",
       "doc": "Another part of the game ends the event through a state update. No sender was found in the reviewed code."
     },
     {

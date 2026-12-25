@@ -94,6 +94,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunBetriebsPruefung` | C source | RELOC | GOLDTL `0x00553cd0` | [`he_RunBetriebsPruefung.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBetriebsPruefung.c) |
 | `he_AllocBetriebsPruefung` | C source | RELOC | GOLDTL `0x00553c60` | [`he_AllocBetriebsPruefung.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocBetriebsPruefung.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

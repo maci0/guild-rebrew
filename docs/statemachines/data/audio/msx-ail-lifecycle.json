@@ -31,6 +31,12 @@
       "module": "GOLDTL",
       "va": "0x0042ad00",
       "basis": "source"
+    },
+    {
+      "function": "msx_StartStream",
+      "module": "GOLDTL",
+      "va": "0x0042ad60",
+      "basis": "source"
     }
   ],
   "variables": [

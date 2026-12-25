@@ -1,6 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { buildCodeGraph } from "./calls";
+import { type CodeGraph, buildCodeGraph } from "./calls";
+import { checkCitations } from "./citations";
 import { ATLAS, ROOT, loadLedger, loadMachines } from "./cli";
 import { type CoverageReport, computeCoverage, coverageMarkdown, coverageSvg, isHub, loadReviewed } from "./coverage";
 import { atlasSvg, curiositiesMarkdown, functionsMarkdown, glossaryMarkdown, indexMarkdown, machineMarkdown, questionsMarkdown, sliceMarkdown } from "./docs";
@@ -8,7 +9,7 @@ import { type FunctionData, buildKnowledgeGraph } from "./graph";
 import { atlasTexts, checkRefs, loadLock } from "./refs";
 import { scan, sliceOf } from "./scan";
 import { type Curiosity, type Machine, validateCuriosities } from "./schema";
-import { type Sources, loadSources } from "./source";
+import { loadSources } from "./source";
 import { drawingKey, renderSvg } from "./svg";
 
 export type Term = { term: string; meaning: string };
@@ -64,7 +65,8 @@ export async function main(cmd: string | undefined, args: string[]): Promise<voi
   const sources = loadSources(ROOT);
   const report = computeCoverage(scan(sources), ledger.rows, machines, sources);
   const refs = checkRefs(atlasTexts(), sources, loadLock());
-  errors.push(...report.errors, ...refs.errors);
+  const code = buildCodeGraph(sources, machines);
+  errors.push(...report.errors, ...refs.errors, ...checkCitations(machines, sources, code));
   const curiosities = loadCuriosities();
   const curiosityErrors = validateCuriosities(curiosities, new Set(loaded.machines.map((m) => m.id)));
   errors.push(...curiosityErrors);
@@ -114,10 +116,10 @@ export async function main(cmd: string | undefined, args: string[]): Promise<voi
     write(join(ATLAS, "svg", "coverage.svg"), coverageSvg(report));
     write(join(ATLAS, "svg", "atlas.svg"), atlasSvg(machines, report));
   }
-  await buildSite(machines, svgs, report, curiosityList, sources);
+  await buildSite(machines, svgs, report, curiosityList, code);
 }
 
-async function buildSite(machines: Machine[], svgs: Map<string, string>, report: CoverageReport, curiosities: Curiosity[], sources: Sources): Promise<void> {
+async function buildSite(machines: Machine[], svgs: Map<string, string>, report: CoverageReport, curiosities: Curiosity[], code: CodeGraph): Promise<void> {
   const dist = join(ROOT, "tools/fsm-atlas/dist");
   rmSync(dist, { recursive: true, force: true });
   mkdirSync(join(dist, "data/m"), { recursive: true });
@@ -174,7 +176,6 @@ async function buildSite(machines: Machine[], svgs: Map<string, string>, report:
   writeFileSync(join(dist, "data/glossary.json"), JSON.stringify(loadGlossary()));
   writeFileSync(join(dist, "data/curiosities.json"), JSON.stringify(curiosities));
   writeFileSync(join(dist, "data/graph.json"), JSON.stringify(buildKnowledgeGraph(machines, curiosities)));
-  const code = buildCodeGraph(sources, machines);
   const functions: FunctionData = { nodes: code.nodes.map((n) => ({ ...n, slice: sliceOf(n.file, n.name) })), edges: code.edges };
   writeFileSync(join(dist, "data/functions.json"), JSON.stringify(functions));
   for (const m of machines) {

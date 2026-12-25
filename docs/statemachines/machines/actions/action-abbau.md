@@ -90,6 +90,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunAbbau` | C source | RELOC | GOLDTL `0x00571240` | [`he_RunAbbau.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAbbau.c) |
 | `he_StartAbbau` | C source | RELOC | GOLDTL `0x00571140` | [`he_StartAbbau.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAbbau.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Notes
 

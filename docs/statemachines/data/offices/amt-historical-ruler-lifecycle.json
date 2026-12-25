@@ -42,6 +42,18 @@
       "module": "GOLDTL",
       "va": "0x004e8730",
       "status": "RELOC"
+    },
+    {
+      "function": "gm_KillSpieler",
+      "module": "GOLDTL",
+      "va": "0x00506ab0",
+      "basis": "source"
+    },
+    {
+      "function": "amt_ApplyOfficeAssignment",
+      "module": "GOLDTL",
+      "va": "0x004e8360",
+      "basis": "source"
     }
   ],
   "variables": [

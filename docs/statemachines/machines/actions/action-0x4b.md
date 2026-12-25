@@ -93,6 +93,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_StartAction0x4b` | C source | RELOC | GOLDTL `0x005502d0` | [`he_StartAction0x4b.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c) |
 | `he_HandleAction0x4b` | C source | RELOC | GOLDTL `0x005503f0` | [`he_HandleAction0x4b.c`](../../../../src/Develop/DieGildeAddOn/game/he_HandleAction0x4b.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Notes
 
