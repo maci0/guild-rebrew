@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "page": "data/game-core/gm-open-load-sequence.json",
+    "was": "104",
+    "ref": "gm_Open:?",
+    "text": "((void (*)(void)) gm_InitObjektHersteller)();"
+  }
+]

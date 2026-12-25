@@ -205,7 +205,7 @@
         "ch_StartMovement",
         "gm_AddTime"
       ],
-      "src": "he_RunEntfuehren:52"
+      "src": "he_RunEntfuehren:51"
     },
     {
       "from": "s1",
@@ -218,7 +218,7 @@
       "calls": [
         "gm_SearchTable67"
       ],
-      "src": "he_RunEntfuehren:57",
+      "src": "he_RunEntfuehren:56",
       "doc": "The staging building disappeared while the henchmen were walking, so the kidnapping is aborted."
     },
     {
@@ -231,7 +231,7 @@
         "gm_IsEntityAtBuilding",
         "gm_AddTime"
       ],
-      "src": "he_RunEntfuehren:78"
+      "src": "he_RunEntfuehren:77"
     },
     {
       "from": "s1",
@@ -243,7 +243,7 @@
         "gm_IsEntityAtBuilding",
         "gm_AddTime"
       ],
-      "src": "he_RunEntfuehren:74"
+      "src": "he_RunEntfuehren:73"
     },
     {
       "from": "s2",
@@ -253,7 +253,7 @@
       "actions": [
         "result = 3"
       ],
-      "src": "he_RunEntfuehren:240",
+      "src": "he_RunEntfuehren:239",
       "doc": "The victim, the acting dynasty or the hideout building no longer exists, so the kidnapping is aborted."
     },
     {
@@ -264,7 +264,7 @@
       "actions": [
         "result = 3"
       ],
-      "src": "he_RunEntfuehren:88",
+      "src": "he_RunEntfuehren:87",
       "doc": "The victim is already held as a hostage, so the kidnapping is aborted before the henchmen move."
     },
     {
@@ -284,7 +284,7 @@
         "gm_HasActiveSpecialObject",
         "he_PostEntityMessage"
       ],
-      "src": "he_RunEntfuehren:123"
+      "src": "he_RunEntfuehren:122"
     },
     {
       "from": "s2",
@@ -294,7 +294,7 @@
       "actions": [
         "result = 3"
       ],
-      "src": "he_RunEntfuehren:128",
+      "src": "he_RunEntfuehren:127",
       "doc": "The roll succeeded but the hideout already holds a hostage, so the kidnapping is aborted without a message."
     },
     {
@@ -305,7 +305,7 @@
       "actions": [
         "result = 1"
       ],
-      "doc": "Moves the victim (if it has a character object) into the hideout cell object 0x65 with tag \"dummy_EINGANG_ZELLE\", posts text 0x19bc to the kidnapper and 0x19be to the victim when each is a human player (entity_state 6 or 7), and 0x19c0 to every other human player only when the victim's entity_state is 6 or 5 (he_RunEntfuehren:166), writes the victim id into building +0x65, blocks the victim (cm_SendBlockCharacter(id, 5, 0)), queues action kind 0x3d through cm_SendCopyEntityData, releases the henchmen's slots and frees the record (he_RunEntfuehren:237).",
+      "doc": "Moves the victim (if it has a character object) into the hideout cell object 0x65 with tag \"dummy_EINGANG_ZELLE\", posts text 0x19bc to the kidnapper and 0x19be to the victim when each is a human player (entity_state 6 or 7), and 0x19c0 to every other human player only when the victim's entity_state is 6 or 5 (he_RunEntfuehren:165), writes the victim id into building +0x65, blocks the victim (cm_SendBlockCharacter(id, 5, 0)), queues action kind 0x3d through cm_SendCopyEntityData, releases the henchmen's slots and frees the record (he_RunEntfuehren:236).",
       "calls": [
         "cm_RequestChrMoveToUniverse",
         "he_MessageBoxQuickjump",
@@ -318,7 +318,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunEntfuehren:178"
+      "src": "he_RunEntfuehren:177"
     },
     {
       "from": "s2",
@@ -328,7 +328,7 @@
       "actions": [
         "result = 2"
       ],
-      "doc": "Posts texts 0x19bd (kidnapper) and 0x19bf (victim), applies a health loss of gm_RandomMod(max) * 0.7 + max * 0.5 to each henchman (max is the float at entity +0x1c), releases their slots and frees the record (he_RunEntfuehren:237).",
+      "doc": "Posts texts 0x19bd (kidnapper) and 0x19bf (victim), applies a health loss of gm_RandomMod(max) * 0.7 + max * 0.5 to each henchman (max is the float at entity +0x1c), releases their slots and frees the record (he_RunEntfuehren:236).",
       "calls": [
         "he_PostEntityMessage",
         "gm_RandomMod",
@@ -336,7 +336,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunEntfuehren:196"
+      "src": "he_RunEntfuehren:195"
     },
     {
       "from": "cancelled",
@@ -348,8 +348,8 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunEntfuehren:273",
-      "doc": "Abort cleanup: every henchman still found drops what it does. If the staging building (+0xb0) still exists they walk back to it and lose their link to this action (he_AssignActionSlot); if it is gone neither happens (he_RunEntfuehren:255-268). The record is released."
+      "src": "he_RunEntfuehren:272",
+      "doc": "Abort cleanup: every henchman still found drops what it does. If the staging building (+0xb0) still exists they walk back to it and lose their link to this action (he_AssignActionSlot); if it is gone neither happens (he_RunEntfuehren:254-267). The record is released."
     },
     {
       "from": "s0",
@@ -359,7 +359,7 @@
         "result = 3"
       ],
       "doc": "The kidnapping is called off before the henchmen leave. Other code writes -1 or -2.",
-      "src": "he_RunEntfuehren:242"
+      "src": "he_RunEntfuehren:241"
     },
     {
       "from": "s1",
@@ -369,7 +369,7 @@
         "result = 3"
       ],
       "doc": "The kidnapping is called off while the henchmen gather. Other code writes -1 or -2; the next call sends them back and releases them.",
-      "src": "he_RunEntfuehren:242"
+      "src": "he_RunEntfuehren:241"
     },
     {
       "from": "s2",
@@ -379,7 +379,7 @@
         "result = 3"
       ],
       "doc": "The kidnapping is called off just before the attempt, so the victim stays free. Other code writes -1 or -2.",
-      "src": "he_RunEntfuehren:242"
+      "src": "he_RunEntfuehren:241"
     }
   ],
   "notes": [
