@@ -42834,3 +42834,6 @@ Decision owner: user. Since 1.61.0: the last six work branches are resolved on `
 
 ## 2026-12-25 Release 1.63.0
 Decision owner: user. Since 1.62.0: repository prose follows the humanizer and unslop guides, four atlas notes no longer compare a function with itself, and documentation, atlas texts and comments are condensed. `origin/wip/units` stays unmerged due to 32 conflicts (31 modify/delete, 1 content in `command.c`) and open items noted on that branch. Verification: `make test` passes (323 passed in 11.57s).
+
+## 2026-12-25 Release 1.64.0
+Decision owner: user. Since 1.63.0: merged `wip/units` (130 of 154 client units joined into original C files, status graphs refreshed, all 32 merge conflicts resolved). Open items noted on `wip/units` (24 units left out, stale references in configs/tools/docs, lint warnings) remain to address. Verification: `make test` passes (323 passed in 10.18s).
