@@ -3836,7 +3836,7 @@
 "d3_UpdateFloorLighting": {"at":"GOLDTL 0x0043ef20"},
 "d3_UpdateFloorVisibility": {"at":"GOLDTL 0x00441050"},
 "d3_UpdateFreeCameraInput": {"at":"GOLDTL 0x00449130"},
-"d3_UpdateFrustumCellVisibility": {"at":"GOLDTL 0x00454f80","body":"gJNC4aRGD5YCd19CrZ8_Zxb5ODdwib4HqwUPjZ9DbCvXyQpKwibwibwiboslewTfeIPkGwibwibwibwib","lines":{"8":"if (c == 0) {","12":"r = d3_TestBoxAgainstFrustum(t, 0, 0);","16":"*(int*) (*(char**) (l->e + 0x1ec) + 0xb0) = v;","20":"else if (r.lo) {","23":"d3_UpdateFrustumCellVisibility(c->child[i], e, v);"}},
+"d3_UpdateFrustumCellVisibility": {"at":"GOLDTL 0x00454f80","body":"gJNC4aRGD5YCd19CrZ8_Zxb5ODdwibCRZwUPjZ9DbCvXyQpKwibwibwiboslewTfeIPkGwibwibwibwib","lines":{"8":"if (c == 0) {","12":"r = d3_TestBoxAgainstFrustum(t, 0, 0);","16":"*(int*) (*(char**) (l->e + 0x1ec) + 0xb0) = v;","20":"else if (r.lo) {","23":"d3_UpdateFrustumCellVisibility(c->child[i], e, v);"}},
 "d3_UpdateLensFlareParticles": {"at":"GOLDTL 0x004172e0"},
 "d3_UpdateLightFlicker": {"at":"GOLDTL 0x004508a0"},
 "d3_UpdateLightningAndThunder": {"at":"GOLDTL 0x00537080","body":"dcxC4aatfMUDwib00OA-rwibA01g_6T0Ozwyny7zgzfgtwibwibq-pDOkZrt9BIZrtlSf_aIF15a3YwibFxawibFW2_aIDbfP6Bwiblyhwibwibwib","lines":{"9":"if (gm_HourlyWeatherSlots.samples.weather_variant_by_hour[(unsigned short) (*(int*) &gm_GameTimeHour)] != 0) {","12":"gm_RandomMod(100) == 0)) {","15":"sb_PlayVoice(d3snd_ThunderSampleBank, \"DonnerMittel_s\", 1, 0x3f, (127.0f * d3snd_AmbientVolumeScale), 0, 0);","18":"if (d3_CurrentContextIndex == 0) {","26":"CreateSonnenstrahlen();","28":"d3_LastStormHour = (unsigned short) (*(int*) &gm_GameTimeHour);","30":"if (d3_LastStormHour != -1 && (unsigned short) (*(int*) &gm_GameTimeHour) > d3_LastStormHour &&","33":"StopSonnenstrahlen(SonnenstrahlenObjekt, 1);"}},

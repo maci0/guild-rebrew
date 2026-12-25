@@ -1369752,11 +1369752,11 @@ evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi
 source_hash = "97a3a712c651746c4fe511cd8e41fddccb5326e19e1daf7fcfd91f5eb783acd7"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45450c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_DrawRotatedTextureQuad.GOLD]
-source_hash = "58d52095804e51c1946f0ed8b753f0c7e4be7c43f14d7554ff0bcfbd393b36d3"
+source_hash = "c9eb0deea4ebbd6b4468540eda192780cd7958a40245ae1d002d8d213fdc48c0"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_DrawRotatedTextureQuad.GOLDDE]
-source_hash = "58d52095804e51c1946f0ed8b753f0c7e4be7c43f14d7554ff0bcfbd393b36d3"
+source_hash = "c9eb0deea4ebbd6b4468540eda192780cd7958a40245ae1d002d8d213fdc48c0"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectSceneContext.GOLD]
