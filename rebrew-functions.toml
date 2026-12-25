@@ -341764,13 +341764,13 @@ updated_by = "test"
 size = 695
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c"
+updated_at = "2026-12-25T22:57:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleErpressung"
 symbol = "_gm_HandleErpressung"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gm_HandleErpressung.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c"
 
 ["GOLD.0x005c93e0".verification]
 source_hash = "81f8249a9fef21ea3104421a41081adc0e1678a6bc25151d039e905f6f8e2be4"
@@ -342081,13 +342081,14 @@ updated_by = "test"
 ["GOLD.0x005c9da0"]
 size = 406
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-19T22:38:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_RunDuelChallengeAction"
 symbol = "_gm_RunDuelChallengeAction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c"
 
 ["GOLD.0x005c9da0".verification]
 source_hash = "1eae512eaad9dfbc1e4e2e7489dfe05e2f8255f743a4ce8d26c6cd63fdae53d2"
@@ -342356,13 +342357,14 @@ kind = "FUNCTION"
 ["GOLD.0x005ca140"]
 size = 342
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:57:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_RunIntimidationAction"
 symbol = "_gm_RunIntimidationAction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c"
 
 ["GOLD.0x005ca140".verification]
 source_hash = "eea4a51a447960a3e3cfabb36fde00fd281334b3b0d637ee4d7981a29f28edd2"
@@ -342820,12 +342822,13 @@ updated_by = "test"
 size = 302
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c"
+updated_at = "2026-12-25T22:57:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleBecircen"
 kind = "FUNCTION"
 name = "gm_HandleBecircen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c"
 
 ["GOLD.0x005cae20".verification]
 source_hash = "2746b3f34edabcf7b13bd97ded00758e999ec021606af0b540582e8ab6e6fcfe"
@@ -342865,12 +342868,13 @@ updated_by = "test"
 size = 979
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c"
+updated_at = "2026-12-25T22:57:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleGegenspionage"
 kind = "FUNCTION"
 name = "gm_HandleGegenspionage"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c"
 
 ["GOLD.0x005caf50".verification]
 source_hash = "e8027681aa347fb0b19c4901e79bb6b5230464e2c63ed2af4d81158b74c9ec61"
@@ -342898,12 +342902,13 @@ measured_at = "2026-12-24T22:14:57+00:00"
 size = 104
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c"
+updated_at = "2026-12-25T22:57:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_amt_SendAndWaitOfficeCommand"
 kind = "FUNCTION"
 name = "amt_SendAndWaitOfficeCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c"
 
 ["GOLD.0x005cb330".verification]
 source_hash = "de6c7e0b6e9b23d6e40c4ae5e61a6c52e37fd45de3f35c1794001d3990453ceb"
@@ -343077,12 +343082,13 @@ kind = "FUNCTION"
 size = 876
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:42:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c"
+updated_at = "2026-12-25T22:57:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleDrainTargetAP"
 kind = "FUNCTION"
 name = "gm_HandleDrainTargetAP"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c"
 
 ["GOLD.0x005cbbe0".verification]
 source_hash = "a6d58f4832699e954f336fde460719afaa2eadb9c6fffeb1e3194a7320450374"
@@ -343210,12 +343216,13 @@ kind = "FUNCTION"
 size = 1104
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c"
+updated_at = "2026-12-25T22:57:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleFriedenStiften"
 kind = "FUNCTION"
 name = "gm_HandleFriedenStiften"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c"
 
 ["GOLD.0x005cc400".verification]
 source_hash = "d47531cc345e7d695ec58181f2d19ea569f4668979ff6eb29d287a9a904d2dea"
@@ -343243,12 +343250,13 @@ measured_at = "2026-12-24T22:14:57+00:00"
 size = 827
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c"
+updated_at = "2026-12-25T22:57:56+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleBekehren"
 kind = "FUNCTION"
 name = "gm_HandleBekehren"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c"
 
 ["GOLD.0x005cc850".verification]
 source_hash = "af90faec0b5ea2181f487ec2e38562fdfb856f74d5de0613995028e6a24fcec5"
@@ -343276,12 +343284,13 @@ measured_at = "2026-12-24T22:14:57+00:00"
 size = 455
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c"
+updated_at = "2026-12-25T22:58:02+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleAbbitte"
 kind = "FUNCTION"
 name = "gm_HandleAbbitte"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c"
 
 ["GOLD.0x005ccb90".verification]
 source_hash = "f6f3a76931c36965af67ba5a52c425913abcb66e9da294a373ac903251e59312"
@@ -343320,13 +343329,14 @@ updated_by = "test"
 ["GOLD.0x005ccd60"]
 size = 1738
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T14:00:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:07+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_ApplyMiracleEffect"
 symbol = "_gm_ApplyMiracleEffect"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c"
 
 ["GOLD.0x005ccd60".verification]
 source_hash = "531a5fea44a4be51e6ca7663556de82b7e1488089bc20b2b3239049b01bb8fb3"
@@ -343432,12 +343442,13 @@ updated_by = "test"
 size = 282
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:52:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c"
+updated_at = "2026-12-25T22:58:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleWunder"
 kind = "FUNCTION"
 name = "gm_HandleWunder"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c"
 
 ["GOLD.0x005cd430".verification]
 source_hash = "79a22dc2e04d247072c12872f78ac49399714487eabbc61207a4cff1bc84c7cb"
@@ -343629,12 +343640,13 @@ kind = "FUNCTION"
 size = 713
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c"
+updated_at = "2026-12-25T22:58:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gs_StartCourtTrial"
 kind = "FUNCTION"
 name = "gs_StartCourtTrial"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c"
 
 ["GOLD.0x005cda10".verification]
 source_hash = "a3c4ac6862cfe6ceb81873572ee8c5314b3a8f7ed10d2f7988f2788f0abf4dad"
@@ -343974,12 +343986,13 @@ updated_by = "test"
 size = 345
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c"
+updated_at = "2026-12-25T22:58:25+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_amt_ApplyOfficeSupportEffect"
 kind = "FUNCTION"
 name = "amt_ApplyOfficeSupportEffect"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c"
 
 ["GOLD.0x005ce600".verification]
 source_hash = "7732a99752784638dcc9bd081e36802dae0dd9c49841850ef690926a8e70dabf"
@@ -344007,12 +344020,13 @@ measured_at = "2026-12-24T22:14:57+00:00"
 size = 469
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:41:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c"
+updated_at = "2026-12-25T22:58:31+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_amt_HandleOfficeSupport"
 kind = "FUNCTION"
 name = "amt_HandleOfficeSupport"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c"
 
 ["GOLD.0x005ce760".verification]
 source_hash = "71c3e11f8f2b3da8067b86fb2ed94a53085b791af6cfc6b2964785940091cde2"
@@ -344098,12 +344112,13 @@ updated_by = "verify"
 size = 1021
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c"
+updated_at = "2026-12-25T22:58:37+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleVerhoer"
 kind = "FUNCTION"
 name = "gm_HandleVerhoer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c"
 
 ["GOLD.0x005ceaa0".verification]
 source_hash = "a906d612e7e1f1ce4ce71c69723605214251c15b4b2c8949b57f83a2f1c3e1ed"
@@ -344143,12 +344158,13 @@ updated_by = "verify"
 size = 144
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SendAction0x45.c"
+updated_at = "2026-12-25T22:58:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_amt_SendAction0x45"
 kind = "FUNCTION"
 name = "amt_SendAction0x45"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SendAction0x45.c"
 
 ["GOLD.0x005ceea0".verification]
 source_hash = "6b52f3363add0ad0f24febabd1890cd0488dea0def470997fc093b3a512d8a66"
@@ -344222,13 +344238,13 @@ updated_by = "test"
 size = 573
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c"
+updated_at = "2026-12-25T22:58:48+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleVerhoerMode2"
 kind = "FUNCTION"
 name = "gm_HandleVerhoerMode2"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gm_HandleVerhoerMode2.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c"
 
 ["GOLD.0x005cf170".verification]
 source_hash = "4d548d41b8e3a24a1f0c9f5b8e0b705da8377ac0bbf8f8e0124cc4898de87a7d"
@@ -526278,13 +526294,13 @@ measured_at = "2026-12-24T22:16:27+00:00"
 size = 695
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c"
+updated_at = "2026-12-25T22:57:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleErpressung"
 kind = "FUNCTION"
 symbol = "_gm_HandleErpressung"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gm_HandleErpressung.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c"
 
 ["GOLDDE.0x005c9290".verification]
 source_hash = "81f8249a9fef21ea3104421a41081adc0e1678a6bc25151d039e905f6f8e2be4"
@@ -526379,13 +526395,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005c9c50"]
 size = 406
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_RunDuelChallengeAction"
 kind = "FUNCTION"
 symbol = "_gm_RunDuelChallengeAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c"
 
 ["GOLDDE.0x005c9c50".verification]
 source_hash = "1eae512eaad9dfbc1e4e2e7489dfe05e2f8255f743a4ce8d26c6cd63fdae53d2"
@@ -526446,13 +526463,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005c9ff0"]
 size = 342
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_RunIntimidationAction"
 kind = "FUNCTION"
 symbol = "_gm_RunIntimidationAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c"
 
 ["GOLDDE.0x005c9ff0".verification]
 source_hash = "eea4a51a447960a3e3cfabb36fde00fd281334b3b0d637ee4d7981a29f28edd2"
@@ -526633,13 +526651,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005cacd0"]
 size = 302
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleBecircen"
 kind = "FUNCTION"
 symbol = "_gm_HandleBecircen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c"
 
 ["GOLDDE.0x005cacd0".verification]
 source_hash = "2746b3f34edabcf7b13bd97ded00758e999ec021606af0b540582e8ab6e6fcfe"
@@ -526666,13 +526685,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005cae00"]
 size = 979
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleGegenspionage"
 kind = "FUNCTION"
 symbol = "_gm_HandleGegenspionage"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c"
 
 ["GOLDDE.0x005cae00".verification]
 source_hash = "e8027681aa347fb0b19c4901e79bb6b5230464e2c63ed2af4d81158b74c9ec61"
@@ -526699,13 +526719,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005cb1e0"]
 size = 104
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "amt_SendAndWaitOfficeCommand"
 kind = "FUNCTION"
 symbol = "_amt_SendAndWaitOfficeCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c"
 
 ["GOLDDE.0x005cb1e0".verification]
 source_hash = "de6c7e0b6e9b23d6e40c4ae5e61a6c52e37fd45de3f35c1794001d3990453ceb"
@@ -526800,13 +526821,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005cba90"]
 size = 876
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleDrainTargetAP"
 kind = "FUNCTION"
 symbol = "_gm_HandleDrainTargetAP"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c"
 
 ["GOLDDE.0x005cba90".verification]
 source_hash = "a6d58f4832699e954f336fde460719afaa2eadb9c6fffeb1e3194a7320450374"
@@ -526873,13 +526895,14 @@ updated_by = "verify"
 ["GOLDDE.0x005cc2b0"]
 size = 1104
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleFriedenStiften"
 kind = "FUNCTION"
 symbol = "_gm_HandleFriedenStiften"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c"
 
 ["GOLDDE.0x005cc2b0".verification]
 source_hash = "d47531cc345e7d695ec58181f2d19ea569f4668979ff6eb29d287a9a904d2dea"
@@ -526906,13 +526929,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005cc700"]
 size = 827
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:56+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleBekehren"
 kind = "FUNCTION"
 symbol = "_gm_HandleBekehren"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c"
 
 ["GOLDDE.0x005cc700".verification]
 source_hash = "af90faec0b5ea2181f487ec2e38562fdfb856f74d5de0613995028e6a24fcec5"
@@ -526939,13 +526963,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005cca40"]
 size = 455
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:02+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleAbbitte"
 kind = "FUNCTION"
 symbol = "_gm_HandleAbbitte"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c"
 
 ["GOLDDE.0x005cca40".verification]
 source_hash = "f6f3a76931c36965af67ba5a52c425913abcb66e9da294a373ac903251e59312"
@@ -526972,13 +526997,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005ccc10"]
 size = 1738
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:07+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_ApplyMiracleEffect"
 kind = "FUNCTION"
 symbol = "_gm_ApplyMiracleEffect"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c"
 
 ["GOLDDE.0x005ccc10".verification]
 source_hash = "531a5fea44a4be51e6ca7663556de82b7e1488089bc20b2b3239049b01bb8fb3"
@@ -527005,13 +527031,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005cd2e0"]
 size = 282
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleWunder"
 kind = "FUNCTION"
 symbol = "_gm_HandleWunder"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c"
 
 ["GOLDDE.0x005cd2e0".verification]
 source_hash = "79a22dc2e04d247072c12872f78ac49399714487eabbc61207a4cff1bc84c7cb"
@@ -527072,13 +527099,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005cd8c0"]
 size = 713
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gs_StartCourtTrial"
 kind = "FUNCTION"
 symbol = "_gs_StartCourtTrial"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c"
 
 ["GOLDDE.0x005cd8c0".verification]
 source_hash = "a3c4ac6862cfe6ceb81873572ee8c5314b3a8f7ed10d2f7988f2788f0abf4dad"
@@ -527207,13 +527235,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005ce4b0"]
 size = 345
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:25+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "amt_ApplyOfficeSupportEffect"
 kind = "FUNCTION"
 symbol = "_amt_ApplyOfficeSupportEffect"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c"
 
 ["GOLDDE.0x005ce4b0".verification]
 source_hash = "7732a99752784638dcc9bd081e36802dae0dd9c49841850ef690926a8e70dabf"
@@ -527240,13 +527269,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005ce610"]
 size = 469
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:31+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "amt_HandleOfficeSupport"
 kind = "FUNCTION"
 symbol = "_amt_HandleOfficeSupport"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c"
 
 ["GOLDDE.0x005ce610".verification]
 source_hash = "71c3e11f8f2b3da8067b86fb2ed94a53085b791af6cfc6b2964785940091cde2"
@@ -527307,13 +527337,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005ce950"]
 size = 1021
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:37+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleVerhoer"
 kind = "FUNCTION"
 symbol = "_gm_HandleVerhoer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c"
 
 ["GOLDDE.0x005ce950".verification]
 source_hash = "a906d612e7e1f1ce4ce71c69723605214251c15b4b2c8949b57f83a2f1c3e1ed"
@@ -527340,13 +527371,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005ced50"]
 size = 144
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SendAction0x45.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "amt_SendAction0x45"
 kind = "FUNCTION"
 symbol = "_amt_SendAction0x45"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SendAction0x45.c"
 
 ["GOLDDE.0x005ced50".verification]
 source_hash = "6b52f3363add0ad0f24febabd1890cd0488dea0def470997fc093b3a512d8a66"
@@ -527408,13 +527440,13 @@ measured_at = "2026-12-24T22:16:27+00:00"
 size = 573
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c"
+updated_at = "2026-12-25T22:58:48+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleVerhoerMode2"
 kind = "FUNCTION"
 symbol = "_gm_HandleVerhoerMode2"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gm_HandleVerhoerMode2.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c"
 
 ["GOLDDE.0x005cf020".verification]
 source_hash = "4d548d41b8e3a24a1f0c9f5b8e0b705da8377ac0bbf8f8e0124cc4898de87a7d"
@@ -693788,13 +693820,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 696
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c"
+updated_at = "2026-12-25T22:57:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleErpressung"
 kind = "FUNCTION"
 symbol = "_gm_HandleErpressung"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gm_HandleErpressung.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c"
 
 ["GOLDDETL.0x005b6ed0".verification]
 source_hash = "81f8249a9fef21ea3104421a41081adc0e1678a6bc25151d039e905f6f8e2be4"
@@ -693889,13 +693921,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005b7890"]
 size = 406
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:48:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_RunDuelChallengeAction"
 kind = "FUNCTION"
 symbol = "_gm_RunDuelChallengeAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c"
 
 ["GOLDDETL.0x005b7890".verification]
 source_hash = "1eae512eaad9dfbc1e4e2e7489dfe05e2f8255f743a4ce8d26c6cd63fdae53d2"
@@ -693968,13 +694001,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005b7c40"]
 size = 342
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_RunIntimidationAction"
 kind = "FUNCTION"
 symbol = "_gm_RunIntimidationAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c"
 
 ["GOLDDETL.0x005b7c40".verification]
 source_hash = "eea4a51a447960a3e3cfabb36fde00fd281334b3b0d637ee4d7981a29f28edd2"
@@ -694173,13 +694207,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005b8920"]
 size = 302
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleBecircen"
 kind = "FUNCTION"
 symbol = "_gm_HandleBecircen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c"
 
 ["GOLDDETL.0x005b8920".verification]
 source_hash = "2746b3f34edabcf7b13bd97ded00758e999ec021606af0b540582e8ab6e6fcfe"
@@ -694206,13 +694241,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005b8a50"]
 size = 979
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleGegenspionage"
 kind = "FUNCTION"
 symbol = "_gm_HandleGegenspionage"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c"
 
 ["GOLDDETL.0x005b8a50".verification]
 source_hash = "e8027681aa347fb0b19c4901e79bb6b5230464e2c63ed2af4d81158b74c9ec61"
@@ -694239,13 +694275,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005b8e30"]
 size = 104
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "amt_SendAndWaitOfficeCommand"
 kind = "FUNCTION"
 symbol = "_amt_SendAndWaitOfficeCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c"
 
 ["GOLDDETL.0x005b8e30".verification]
 source_hash = "de6c7e0b6e9b23d6e40c4ae5e61a6c52e37fd45de3f35c1794001d3990453ceb"
@@ -694341,12 +694378,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 876
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:42:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c"
+updated_at = "2026-12-25T22:57:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleDrainTargetAP"
 kind = "FUNCTION"
 symbol = "_gm_HandleDrainTargetAP"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c"
 
 ["GOLDDETL.0x005b96e0".verification]
 source_hash = "a6d58f4832699e954f336fde460719afaa2eadb9c6fffeb1e3194a7320450374"
@@ -694413,13 +694451,14 @@ updated_by = "test"
 ["GOLDDETL.0x005b9f00"]
 size = 1104
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleFriedenStiften"
 kind = "FUNCTION"
 symbol = "_gm_HandleFriedenStiften"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c"
 
 ["GOLDDETL.0x005b9f00".verification]
 source_hash = "d47531cc345e7d695ec58181f2d19ea569f4668979ff6eb29d287a9a904d2dea"
@@ -694446,13 +694485,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005ba350"]
 size = 827
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:56+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleBekehren"
 kind = "FUNCTION"
 symbol = "_gm_HandleBekehren"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c"
 
 ["GOLDDETL.0x005ba350".verification]
 source_hash = "af90faec0b5ea2181f487ec2e38562fdfb856f74d5de0613995028e6a24fcec5"
@@ -694480,12 +694520,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 455
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c"
+updated_at = "2026-12-25T22:58:02+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleAbbitte"
 kind = "FUNCTION"
 symbol = "_gm_HandleAbbitte"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c"
 
 ["GOLDDETL.0x005ba690".verification]
 source_hash = "f6f3a76931c36965af67ba5a52c425913abcb66e9da294a373ac903251e59312"
@@ -694512,13 +694553,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005ba860"]
 size = 1738
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T14:34:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:07+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_ApplyMiracleEffect"
 kind = "FUNCTION"
 symbol = "_gm_ApplyMiracleEffect"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c"
 
 ["GOLDDETL.0x005ba860".verification]
 source_hash = "531a5fea44a4be51e6ca7663556de82b7e1488089bc20b2b3239049b01bb8fb3"
@@ -694557,13 +694599,14 @@ updated_by = "test"
 ["GOLDDETL.0x005baf30"]
 size = 283
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleWunder"
 kind = "FUNCTION"
 symbol = "_gm_HandleWunder"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c"
 
 ["GOLDDETL.0x005baf30".verification]
 source_hash = "79a22dc2e04d247072c12872f78ac49399714487eabbc61207a4cff1bc84c7cb"
@@ -694636,13 +694679,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005bb500"]
 size = 713
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gs_StartCourtTrial"
 kind = "FUNCTION"
 symbol = "_gs_StartCourtTrial"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c"
 
 ["GOLDDETL.0x005bb500".verification]
 source_hash = "a3c4ac6862cfe6ceb81873572ee8c5314b3a8f7ed10d2f7988f2788f0abf4dad"
@@ -694771,13 +694815,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005bc0d0"]
 size = 345
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:25+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "amt_ApplyOfficeSupportEffect"
 kind = "FUNCTION"
 symbol = "_amt_ApplyOfficeSupportEffect"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c"
 
 ["GOLDDETL.0x005bc0d0".verification]
 source_hash = "7732a99752784638dcc9bd081e36802dae0dd9c49841850ef690926a8e70dabf"
@@ -694805,12 +694850,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 469
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:41:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c"
+updated_at = "2026-12-25T22:58:31+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "amt_HandleOfficeSupport"
 kind = "FUNCTION"
 symbol = "_amt_HandleOfficeSupport"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c"
 
 ["GOLDDETL.0x005bc230".verification]
 source_hash = "71c3e11f8f2b3da8067b86fb2ed94a53085b791af6cfc6b2964785940091cde2"
@@ -694871,13 +694917,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005bc570"]
 size = 1021
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:37+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleVerhoer"
 kind = "FUNCTION"
 symbol = "_gm_HandleVerhoer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c"
 
 ["GOLDDETL.0x005bc570".verification]
 source_hash = "a906d612e7e1f1ce4ce71c69723605214251c15b4b2c8949b57f83a2f1c3e1ed"
@@ -694904,13 +694951,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005bc970"]
 size = 144
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SendAction0x45.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "amt_SendAction0x45"
 kind = "FUNCTION"
 symbol = "_amt_SendAction0x45"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SendAction0x45.c"
 
 ["GOLDDETL.0x005bc970".verification]
 source_hash = "6b52f3363add0ad0f24febabd1890cd0488dea0def470997fc093b3a512d8a66"
@@ -694972,13 +695020,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 573
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c"
+updated_at = "2026-12-25T22:58:48+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 name = "gm_HandleVerhoerMode2"
 kind = "FUNCTION"
 symbol = "_gm_HandleVerhoerMode2"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gm_HandleVerhoerMode2.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c"
 
 ["GOLDDETL.0x005bcc40".verification]
 source_hash = "4d548d41b8e3a24a1f0c9f5b8e0b705da8377ac0bbf8f8e0124cc4898de87a7d"
@@ -955802,12 +955850,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 406
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d3/d3_ShowMapTableTowerMarkers.c"
+updated_at = "2026-12-25T22:57:04+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_d3_ShowMapTableTowerMarkers"
 kind = "FUNCTION"
 name = "d3_ShowMapTableTowerMarkers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ShowMapTableTowerMarkers.c"
 
 ["GOLDTL.0x005d04c0".verification]
 source_hash = "03dde0725fdf01689d559eddf6ef47214a90d31cebdd9c04a3d33bb6d0c2f510"
@@ -956708,13 +956757,13 @@ updated_by = "test"
 size = 696
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c"
+updated_at = "2026-12-25T22:57:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleErpressung"
 kind = "FUNCTION"
 name = "gm_HandleErpressung"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gm_HandleErpressung.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c"
 
 ["GOLDTL.0x005d5670".verification]
 source_hash = "81f8249a9fef21ea3104421a41081adc0e1678a6bc25151d039e905f6f8e2be4"
@@ -956828,13 +956877,14 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 406
 status = "RELOC"
 note = "Incorrect legacy source binding retired; native function remains unreversed. Native two-argument GUI/command callback returns action codes and opens dialogs; it is not the four-argument dynasty initializer. The real initializer is TL0x4adcd0, already matched, with flags0x1000/0x2000, two relationship matrices, field initialization and client naming/notification tail. Historical comparison evidence is retained, not a current source claim. Receipts: .scratch/goal34/"
-updated_by = "test"
-updated_at = "2026-12-12T03:43:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:57:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_RunDuelChallengeAction"
 name = "gm_RunDuelChallengeAction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c"
 
 ["GOLDTL.0x005d6030".verification]
 source_hash = "1eae512eaad9dfbc1e4e2e7489dfe05e2f8255f743a4ce8d26c6cd63fdae53d2"
@@ -956932,12 +956982,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 342
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c"
+updated_at = "2026-12-25T22:57:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_RunIntimidationAction"
 kind = "FUNCTION"
 name = "gm_RunIntimidationAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c"
 
 ["GOLDTL.0x005d63e0".verification]
 source_hash = "eea4a51a447960a3e3cfabb36fde00fd281334b3b0d637ee4d7981a29f28edd2"
@@ -957161,12 +957212,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 302
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c"
+updated_at = "2026-12-25T22:57:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleBecircen"
 kind = "FUNCTION"
 name = "gm_HandleBecircen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c"
 
 ["GOLDTL.0x005d70c0".verification]
 source_hash = "2746b3f34edabcf7b13bd97ded00758e999ec021606af0b540582e8ab6e6fcfe"
@@ -957206,12 +957258,13 @@ updated_by = "verify"
 size = 979
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c"
+updated_at = "2026-12-25T22:57:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleGegenspionage"
 kind = "FUNCTION"
 name = "gm_HandleGegenspionage"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleGegenspionage.c"
 
 ["GOLDTL.0x005d71f0".verification]
 source_hash = "e8027681aa347fb0b19c4901e79bb6b5230464e2c63ed2af4d81158b74c9ec61"
@@ -957239,12 +957292,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 104
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c"
+updated_at = "2026-12-25T22:57:38+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_amt_SendAndWaitOfficeCommand"
 kind = "FUNCTION"
 name = "amt_SendAndWaitOfficeCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c"
 
 ["GOLDTL.0x005d75d0".verification]
 source_hash = "de6c7e0b6e9b23d6e40c4ae5e61a6c52e37fd45de3f35c1794001d3990453ceb"
@@ -957352,12 +957406,13 @@ updated_by = "test"
 size = 876
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:42:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c"
+updated_at = "2026-12-25T22:57:44+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleDrainTargetAP"
 kind = "FUNCTION"
 name = "gm_HandleDrainTargetAP"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c"
 
 ["GOLDTL.0x005d7e80".verification]
 source_hash = "a6d58f4832699e954f336fde460719afaa2eadb9c6fffeb1e3194a7320450374"
@@ -957431,12 +957486,13 @@ updated_by = "test"
 size = 1104
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c"
+updated_at = "2026-12-25T22:57:50+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleFriedenStiften"
 kind = "FUNCTION"
 name = "gm_HandleFriedenStiften"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleFriedenStiften.c"
 
 ["GOLDTL.0x005d86a0".verification]
 source_hash = "d47531cc345e7d695ec58181f2d19ea569f4668979ff6eb29d287a9a904d2dea"
@@ -957464,12 +957520,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 827
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c"
+updated_at = "2026-12-25T22:57:56+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleBekehren"
 kind = "FUNCTION"
 name = "gm_HandleBekehren"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleBekehren.c"
 
 ["GOLDTL.0x005d8af0".verification]
 source_hash = "af90faec0b5ea2181f487ec2e38562fdfb856f74d5de0613995028e6a24fcec5"
@@ -957497,12 +957554,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 455
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c"
+updated_at = "2026-12-25T22:58:02+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleAbbitte"
 kind = "FUNCTION"
 name = "gm_HandleAbbitte"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c"
 
 ["GOLDTL.0x005d8e30".verification]
 source_hash = "f6f3a76931c36965af67ba5a52c425913abcb66e9da294a373ac903251e59312"
@@ -957541,13 +957599,14 @@ updated_by = "verify"
 ["GOLDTL.0x005d9000"]
 size = 1738
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T14:04:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-25T22:58:07+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_ApplyMiracleEffect"
 name = "gm_ApplyMiracleEffect"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c"
 
 ["GOLDTL.0x005d9000".verification]
 source_hash = "531a5fea44a4be51e6ca7663556de82b7e1488089bc20b2b3239049b01bb8fb3"
@@ -957593,12 +957652,13 @@ updated_by = "test"
 size = 283
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:52:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c"
+updated_at = "2026-12-25T22:58:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleWunder"
 kind = "FUNCTION"
 name = "gm_HandleWunder"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c"
 
 ["GOLDTL.0x005d96d0".verification]
 source_hash = "79a22dc2e04d247072c12872f78ac49399714487eabbc61207a4cff1bc84c7cb"
@@ -957696,12 +957756,13 @@ updated_by = "verify"
 size = 713
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c"
+updated_at = "2026-12-25T22:58:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gs_StartCourtTrial"
 kind = "FUNCTION"
 name = "gs_StartCourtTrial"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c"
 
 ["GOLDTL.0x005d9ca0".verification]
 source_hash = "a3c4ac6862cfe6ceb81873572ee8c5314b3a8f7ed10d2f7988f2788f0abf4dad"
@@ -957913,12 +957974,13 @@ updated_by = "test"
 size = 345
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c"
+updated_at = "2026-12-25T22:58:25+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_amt_ApplyOfficeSupportEffect"
 kind = "FUNCTION"
 name = "amt_ApplyOfficeSupportEffect"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c"
 
 ["GOLDTL.0x005dab30".verification]
 source_hash = "7732a99752784638dcc9bd081e36802dae0dd9c49841850ef690926a8e70dabf"
@@ -957946,12 +958008,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 469
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:41:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c"
+updated_at = "2026-12-25T22:58:31+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_amt_HandleOfficeSupport"
 kind = "FUNCTION"
 name = "amt_HandleOfficeSupport"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c"
 
 ["GOLDTL.0x005dac90".verification]
 source_hash = "71c3e11f8f2b3da8067b86fb2ed94a53085b791af6cfc6b2964785940091cde2"
@@ -958037,12 +958100,13 @@ updated_by = "verify"
 size = 1021
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c"
+updated_at = "2026-12-25T22:58:37+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleVerhoer"
 kind = "FUNCTION"
 name = "gm_HandleVerhoer"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c"
 
 ["GOLDTL.0x005dafd0".verification]
 source_hash = "a906d612e7e1f1ce4ce71c69723605214251c15b4b2c8949b57f83a2f1c3e1ed"
@@ -958070,12 +958134,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 144
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SendAction0x45.c"
+updated_at = "2026-12-25T22:58:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_amt_SendAction0x45"
 kind = "FUNCTION"
 name = "amt_SendAction0x45"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SendAction0x45.c"
 
 ["GOLDTL.0x005db3d0".verification]
 source_hash = "6b52f3363add0ad0f24febabd1890cd0488dea0def470997fc093b3a512d8a66"
@@ -958149,13 +958214,13 @@ updated_by = "verify"
 size = 573
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c"
+updated_at = "2026-12-25T22:58:48+00:00"
+file = "src/Develop/Units/d2.v1/d2_dialogs.c"
 symbol = "_gm_HandleVerhoerMode2"
 kind = "FUNCTION"
 name = "gm_HandleVerhoerMode2"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/gm_HandleVerhoerMode2.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c"
 
 ["GOLDTL.0x005db6a0".verification]
 source_hash = "4d548d41b8e3a24a1f0c9f5b8e0b705da8377ac0bbf8f8e0124cc4898de87a7d"

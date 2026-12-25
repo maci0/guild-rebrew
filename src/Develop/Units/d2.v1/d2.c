@@ -2844,7 +2844,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			if (e->y + e->height <= SURF[0xc] && e->y >= SURF[0xa]) {
 				for (row = 0; row < e->height; row++) {
 					for (x = 0; x < fill; x++) {
-						packed = d2_PackColorForPixelFormat(D2_25_col.r, D2_25_col.g, D2_25_col.b);
+						packed = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
+									  d2_PackColorForPixelFormat)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
 						d2_WritePixel16(
 							e->x + cap->f_6.u16 + x,
 							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
@@ -2857,7 +2858,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			else {
 				for (row = 0; row < e->height; row++) {
 					for (x = 0; x < fill; x++) {
-						packed = d2_PackColorForPixelFormat(D2_25_col.r, D2_25_col.g, D2_25_col.b);
+						packed = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
+									  d2_PackColorForPixelFormat)(D2_25_col.r, D2_25_col.g, D2_25_col.b);
 						d2_SetPixel16(
 							e->x + cap->f_6.u16 + x,
 							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
@@ -3917,19 +3919,26 @@ void d2_DrawTextButton(int slotIndex, int surface)
 	if (slot->value_03c != 0) {
 		glyphBase = 3;
 	}
-	d2_DrawSpriteFromSet(slot->x, slot->y, surface, font, glyphBase);
-	d2_DrawSpriteFromSet((slot->width - rightGlyph->width) + slot->x, slot->y, surface, font, glyphBase + 1);
+	((int (*)(int, int, int, void*, unsigned char))
+		 d2_DrawSpriteFromSet)(slot->x, slot->y, surface, font, (unsigned char) glyphBase);
+	((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)(
+		(slot->width - rightGlyph->width) + slot->x,
+		slot->y,
+		surface,
+		font,
+		(unsigned char) (glyphBase + 1)
+	);
 
 	d2_SetClipRect(slot->x + leftGlyph->width - 1, d2_ClipTop, slot->x + leftGlyph->width + innerWidth, d2_ClipBottom);
 	i = 0;
 	if (0.0 < (double) (innerWidth / middleGlyph->width) + 0.5) {
 		do {
-			d2_DrawSpriteFromSet(
+			((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)(
 				middleGlyph->width * i + leftGlyph->width + slot->x,
 				slot->y,
 				surface,
 				font,
-				glyphBase + 2
+				(unsigned char) (glyphBase + 2)
 			);
 			i++;
 		} while ((double) i < (double) (innerWidth / middleGlyph->width) + 0.5);
@@ -5621,7 +5630,7 @@ void d2_RenderAllElements(void)
 			case 1:
 				if (e->overlay_sprite_resource_id != -1) {
 					data = d2_GetResourceData(e->overlay_sprite_resource_id);
-					d2_DrawSpriteFromSet(
+					((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)(
 						e->x + e->overlay_sprite_offset_x,
 						e->y + e->overlay_sprite_offset_y,
 						d2_ScreenSurface,
@@ -5694,7 +5703,7 @@ void d2_RenderAllElements(void)
 			case 8:
 				if (e->overlay_sprite_resource_id != -1) {
 					data = d2_GetResourceData(e->overlay_sprite_resource_id);
-					d2_DrawSpriteFromSet(
+					((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)(
 						e->x + e->overlay_sprite_offset_x,
 						e->y + e->overlay_sprite_offset_y,
 						d2_ScreenSurface,
@@ -5745,11 +5754,18 @@ void d2_RenderAllElements(void)
 						);
 					}
 					if (!e->f_58) {
-						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data.p, e->f_78.s32);
+						((int (*)(int, int, int, void*, unsigned char))
+							 d2_DrawSpriteFromSet)(x, y, d2_ScreenSurface, e->data.p, (unsigned char) e->f_78.s32);
 					}
 					if (e->f_2c) {
 						if (e->flags & 0x80) {
-							d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data.p, e->f_78.s32 + 1);
+							((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)(
+								x,
+								y,
+								d2_ScreenSurface,
+								e->data.p,
+								(unsigned char) (e->f_78.s32 + 1)
+							);
 						}
 						else {
 							d2_DrawShapeFrameHighlighted(x, y, d2_ScreenSurface, e->data.p, e->f_78.s32);
@@ -7555,9 +7571,9 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, unsigned char);
 #define MARKUP_SKIP_DRAW (d2_SuppressTextOutput)
 #define MARKUP_FONT_BANK d2_CurrentFontBank
 #define MARKUP_GLYPH(bank, index) ((D2_MARKUP_GLYPH*) d2_GetResourceBankEntry((void*) (bank), (index)))
-#define MARKUP_DRAW_PLAIN d2_DrawSpriteFromSet
+#define MARKUP_DRAW_PLAIN ((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)
 #define MARKUP_DRAW_COLORED shp_ShowShapeFromBankWithMode
-#define MARKUP_DRAW_HIGHLIGHT d2_DrawSpriteFromSet
+#define MARKUP_DRAW_HIGHLIGHT ((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)
 #else
 typedef D2_WIN D2_67_D2_MARKUP_WINDOW;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -7918,7 +7934,7 @@ void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char fl
 				if (flags & 4) {
 					D2_DRAW_DIMMED(x + 6, y + 6, surf, DEFAULT_FONT_BANK, c);
 				}
-				d2_DrawSpriteFromSet(x, y, surf, DEFAULT_FONT_BANK, c);
+				((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)(x, y, surf, DEFAULT_FONT_BANK, c);
 				if (flags & 2) {
 					d2_DrawShapeFrameHighlighted(x, y, surf, DEFAULT_FONT_BANK, c);
 				}
@@ -9418,8 +9434,8 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 	if (*(short*) (b + 0x1c) > 0) {
 		do {
 			id = ((int*) *(int*) (b + 0x18))[i];
-			if (*(int*) (d2_Controls + id * 0x2ec + 0x18) == 0x40) {
-				rec = *(int*) (d2_Controls + id * 0x2ec + 0x78);
+			if (*(int*) ((char*) d2_Controls + id * 0x2ec + 0x18) == 0x40) {
+				rec = *(int*) ((char*) d2_Controls + id * 0x2ec + 0x78);
 				if (*(int*) (DRAW_WINDOW_AT(rec) + 0xc) & 0x4000) {
 					d2_RenderMarkupText(0, rec);
 				}
@@ -9450,7 +9466,7 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 
 	if (*(int*) (b + 0x3a8) != -1 || *(int*) (b + 0x3ac) != -1) {
 		rec = *(int*) (b + 0x3ac);
-		sw = DRAW_WINDOW_AT(*(int*) (d2_Controls + rec * 0x2ec + 0x1e0));
+		sw = DRAW_WINDOW_AT(*(int*) ((char*) d2_Controls + rec * 0x2ec + 0x1e0));
 		if (rec != -1) {
 			if (*(int*) (sw + 0x244) < *(int*) (sw + 0x264) + *(short*) (sw + 0xa)) {
 				d2_SetElementEnabled(*(int*) (b + 0x3ac), 0);
@@ -10197,7 +10213,7 @@ found:
 	U8(window + 0x260) = 4;
 	I32(window + 0x264) = 0;
 	if (flags & 4) {
-		I32(window + 0x278) = I32(d2_WinBorderResourceId);
+		I32(window + 0x278) = d2_WinBorderResourceId;
 	}
 	if (flags & 0x200) {
 		element = (short) height;
@@ -10272,21 +10288,21 @@ found:
 	I32(window + 0x3a0) = 0;
 	I32(window + 0x3a4) = 0;
 	if (flags & 8) {
-		d2_AddElementToWindow(3, 3, I32(d2_WinIconsResourceId), index);
+		d2_AddElementToWindow(3, 3, d2_WinIconsResourceId, index);
 	}
 	if (flags & 0x20) {
-		d2_AddElementToWindow(*(short*) (window + 8) - 0xc, 3, I32(d2_WinIconsResourceId) + 1, index);
+		d2_AddElementToWindow(*(short*) (window + 8) - 0xc, 3, d2_WinIconsResourceId + 1, index);
 		d2_AddElementToWindow(
 			*(short*) (window + 8) - 0xc,
 			*(short*) (window + 0xa) - 10,
-			I32(d2_WinIconsResourceId) + 2,
+			d2_WinIconsResourceId + 2,
 			index
 		);
 	}
 	if (flags & 0x10) {
 		((GOLD_GUI_WINDOW*) window)->text_buffer = m_alloc(0x17d0, "d2_t:w->txt");
 	}
-	I32(d2_CurrentWindow) = (int) window;
+	d2_CurrentWindow = window;
 	d2_CurrentWindowId = index;
 	return index;
 }
@@ -10925,7 +10941,7 @@ int d2_CreateChildWindow(short x, short y, short width, short height, unsigned i
 	if (p->active == 0) {
 		return -1;
 	}
-	idx = d2_CreateWindow(
+	idx = ((int (*)(int, int, int, int, unsigned int)) d2_CreateWindow)(
 		p->x - *(int*) ((char*) p + 0x258) + x,
 		p->y - *(int*) ((char*) p + 0x248) + y,
 		width,
