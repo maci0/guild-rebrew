@@ -273,7 +273,20 @@ void ch_EnsureCharacterMeshes(char* character)
 	}
 }
 #else
-void ch_EnsureCharacterMeshes(char* character);
+/* Prevent MSVC 6 from eliminating calls to this empty stub in later callers. */
+#pragma optimize("g", off)
+#ifdef NOASM
+void ch_EnsureCharacterMeshes(char* character)
+{
+}
+#else
+/* ADDRESS: GOLDTL 0x00402aa0 */
+__declspec(naked) void ch_EnsureCharacterMeshes(char* character)
+{
+	__asm ret
+}
+#endif
+#pragma optimize("", on)
 #endif
 
 /* --- ch_SetPosition.c --- */
@@ -897,15 +910,6 @@ void ch_SetLowPolyMode(unsigned char mode)
 	d3_SelectSceneContext(saved, 1);
 }
 
-/* --- ch_LeaveLowPolyUnchanged.c --- */
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x00403870 */
-int ch_LeaveLowPolyUnchanged(void)
-{
-	return 0;
-}
-#endif
-
 /* --- ch_Updatelowpoly.c --- */
 extern int ch_LowPolyMode;
 extern int ch_RenderSceneId;
@@ -1253,6 +1257,15 @@ void ch_Updatelowpoly(char* obj)
 	if (*(int*) (*(char**) (obj + 0x22c) + 0x218) != 1) {
 		d3_SetObjectVisible(*(char**) (obj + 0x22c), 0);
 	}
+}
+#endif
+
+/* --- ch_LeaveLowPolyUnchanged.c --- */
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x00403870 */
+int ch_LeaveLowPolyUnchanged(void)
+{
+	return 0;
 }
 #endif
 
@@ -1823,86 +1836,6 @@ void ch_FinishAni(char* obj)
 	*(char**) (obj + 0x70) = 0;
 }
 
-/* Loads each named motion of a character that is not loaded yet; walking
- * and cart pulling are loaded looping. */
-/* ADDRESS: GOLDDETL 0x00403f30 */
-/* ADDRESS: GOLDDE 0x00404200 */
-void ch_PreloadCharacterMotions(char* obj, int n, ...)
-{
-	int i;
-	va_list ap;
-	char* name;
-	char looped;
-	D3_ANIMATION_OPTIONS opt;
-	char ani[0x100];
-	char path[0x100];
-
-	va_start(ap, n);
-	for (i = n; i > 0; i--) {
-		name = va_arg(ap, char*);
-		if (*name == 0) {
-			continue;
-		}
-		looped = 0;
-		if (strcmpi(name, "bewegung/gehen") == 0 || strcmpi(name, "bewegung/karren_ziehen") == 0) {
-			looped = 1;
-		}
-		sprintf(path, "character/%s/%s_%s.baf", obj + 0x130, name, obj + 0x130);
-		sprintf(ani, "%s_%s", name, obj + 0x130);
-		vfs_ToSlashes(ani);
-		if (d3_FindAnimByName(ani) != 0) {
-			continue;
-		}
-		d3_LoadAnimStream(path, ani, looped);
-		memset(&opt, 0, sizeof(opt));
-		opt.queue = 1;
-		opt.reverse = 0;
-		opt.loop = 1;
-		*(int*) &opt = 0;
-		opt.layer = 0x18;
-		opt.mode = 0;
-		d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani, opt);
-		d3_RemoveObjectAnimation(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani);
-	}
-	va_end(ap);
-}
-
-/* Inferred name. The unused native helper reads address 0x34 literally. */
-void ch_PreloadModelMotions(char* model, int n, ...)
-{
-	int i;
-	va_list ap;
-	char* name;
-	D3_ANIMATION_OPTIONS opt;
-	char ani[0x100];
-	char path[0x100];
-
-	va_start(ap, n);
-	for (i = n; i > 0; i--) {
-		name = va_arg(ap, char*);
-		if (*name == 0) {
-			continue;
-		}
-		sprintf(path, "character/%s/%s_%s.baf", model, name, model);
-		sprintf(ani, "%s_%s", name, model);
-		vfs_ToSlashes(ani);
-		if (d3_FindAnimByName(ani) != 0) {
-			continue;
-		}
-		d3_LoadAnimStream(path, ani, 0);
-		memset(&opt, 0, sizeof(opt));
-		opt.queue = 1;
-		opt.reverse = 0;
-		opt.loop = 1;
-		*(int*) &opt = 0;
-		opt.layer = 0x18;
-		opt.mode = 0;
-		d3_AttachAnimationToContext(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani, opt);
-		d3_RemoveObjectAnimation(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani);
-	}
-	va_end(ap);
-}
-
 /* --- ch_ReleaseMorphAnimation.c --- */
 
 /* ADDRESS: GOLDDETL 0x00403a90 */
@@ -2084,6 +2017,50 @@ void ch_CheckAniMorph(char* obj)
 	}
 }
 
+/* Loads each named motion of a character that is not loaded yet; walking
+ * and cart pulling are loaded looping. */
+/* ADDRESS: GOLDDETL 0x00403f30 */
+/* ADDRESS: GOLDDE 0x00404200 */
+void ch_PreloadCharacterMotions(char* obj, int n, ...)
+{
+	int i;
+	va_list ap;
+	char* name;
+	char looped;
+	D3_ANIMATION_OPTIONS opt;
+	char ani[0x100];
+	char path[0x100];
+
+	va_start(ap, n);
+	for (i = n; i > 0; i--) {
+		name = va_arg(ap, char*);
+		if (*name == 0) {
+			continue;
+		}
+		looped = 0;
+		if (strcmpi(name, "bewegung/gehen") == 0 || strcmpi(name, "bewegung/karren_ziehen") == 0) {
+			looped = 1;
+		}
+		sprintf(path, "character/%s/%s_%s.baf", obj + 0x130, name, obj + 0x130);
+		sprintf(ani, "%s_%s", name, obj + 0x130);
+		vfs_ToSlashes(ani);
+		if (d3_FindAnimByName(ani) != 0) {
+			continue;
+		}
+		d3_LoadAnimStream(path, ani, looped);
+		memset(&opt, 0, sizeof(opt));
+		opt.queue = 1;
+		opt.reverse = 0;
+		opt.loop = 1;
+		*(int*) &opt = 0;
+		opt.layer = 0x18;
+		opt.mode = 0;
+		d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani, opt);
+		d3_RemoveObjectAnimation(*(char**) (*(char**) (obj + 0x34) + 0x1ec) + 0xf4, ani);
+	}
+	va_end(ap);
+}
+
 /* --- d3_PreloadLowPolyAnims.c --- */
 /* ADDRESS: GOLDTL 0x00404b60 */
 /* ADDRESS: GOLDDETL 0x00404090 */
@@ -2122,6 +2099,42 @@ void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 			d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low, opt);
 			d3_RemoveObjectAnimation(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low);
 		}
+	}
+	va_end(ap);
+}
+
+/* Inferred name. The unused native helper reads address 0x34 literally. */
+void ch_PreloadModelMotions(char* model, int n, ...)
+{
+	int i;
+	va_list ap;
+	char* name;
+	D3_ANIMATION_OPTIONS opt;
+	char ani[0x100];
+	char path[0x100];
+
+	va_start(ap, n);
+	for (i = n; i > 0; i--) {
+		name = va_arg(ap, char*);
+		if (*name == 0) {
+			continue;
+		}
+		sprintf(path, "character/%s/%s_%s.baf", model, name, model);
+		sprintf(ani, "%s_%s", name, model);
+		vfs_ToSlashes(ani);
+		if (d3_FindAnimByName(ani) != 0) {
+			continue;
+		}
+		d3_LoadAnimStream(path, ani, 0);
+		memset(&opt, 0, sizeof(opt));
+		opt.queue = 1;
+		opt.reverse = 0;
+		opt.loop = 1;
+		*(int*) &opt = 0;
+		opt.layer = 0x18;
+		opt.mode = 0;
+		d3_AttachAnimationToContext(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani, opt);
+		d3_RemoveObjectAnimation(*(char**) (*(char**) 0x34 + 0x1ec) + 0xf4, ani);
 	}
 	va_end(ap);
 }
@@ -2357,6 +2370,71 @@ int ch_ClearActionQueue(void* character)
 	return 1;
 }
 
+/* --- ch_ValidateActionLinks.c --- */
+
+/* ADDRESS: GOLDTL 0x00405180 */
+/* ADDRESS: GOLDDETL 0x00404590 */
+/* ADDRESS: GOLDDE 0x00404860 */
+void ch_ValidateActionLinks(void* owner, void* action)
+{
+	void* action_cursor;
+	void* neighbor_action;
+
+	if (action != *(void**) ((char*) owner + 0x128)) {
+		if (*(int*) ((char*) action + 0x24) == 0) {
+#ifdef NOASM
+			{
+				__declspec(dllimport) void __stdcall DebugBreak(void);
+
+				DebugBreak();
+			}
+#else
+			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+			 * because MSVC 6 has no breakpoint intrinsic. */
+			__asm {
+				int 3 ; breakpoint trap
+			}
+#endif
+		}
+		neighbor_action = *(void**) ((char*) action + 0x28);
+		if (neighbor_action != 0 && *(void**) ((char*) neighbor_action + 0x24) != action) {
+#ifdef NOASM
+			{
+				__declspec(dllimport) void __stdcall DebugBreak(void);
+
+				DebugBreak();
+			}
+#else
+			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+			 * because MSVC 6 has no breakpoint intrinsic. */
+			__asm {
+				int 3 ; breakpoint trap
+			}
+#endif
+		}
+	}
+	action_cursor = *(void**) ((char*) owner + 0x128);
+	while (action_cursor != 0) {
+		neighbor_action = *(void**) ((char*) action_cursor + 0x28);
+		if (neighbor_action != 0 && *(void**) ((char*) neighbor_action + 0x14) != owner) {
+#ifdef NOASM
+			{
+				__declspec(dllimport) void __stdcall DebugBreak(void);
+
+				DebugBreak();
+			}
+#else
+			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+			 * because MSVC 6 has no breakpoint intrinsic. */
+			__asm {
+				int 3 ; breakpoint trap
+			}
+#endif
+		}
+		action_cursor = *(void**) ((char*) action_cursor + 0x28);
+	}
+}
+
 /* Original character.c placement is inferred from the ch_ subsystem. */
 
 /* ADDRESS: GOLDDETL 0x004045e0 */
@@ -2511,96 +2589,8 @@ int ch_ExecuteAction(char* e)
 	return 1;
 }
 
-/* ADDRESS: GOLDDETL 0x00405350 */
-/* ADDRESS: GOLDDE 0x00405610 */
-int ch_CancelActionQueue(char* e)
-{
-	CH_ACTION* t;
-
-	if (e == 0) {
-		return 0;
-	}
-	t = *(CH_ACTION**) (e + 0x128);
-	if (t == 0) {
-		return 0;
-	}
-	t->cancel_requested = 1;
-	while (t->naechste != 0) {
-		ch_RemoveQueueEntry((char*) t->naechste);
-	}
-	if ((*(unsigned char*) (e + 0x8c) & 0x10) != 0) {
-		ch_QueueStandUpAnimation(e, "sitzend/aufstehen");
-	}
-	return 1;
-}
-
 #undef ch_UNIVERSE_STRIDE
 #endif
-
-/* --- ch_ValidateActionLinks.c --- */
-
-/* ADDRESS: GOLDTL 0x00405180 */
-/* ADDRESS: GOLDDETL 0x00404590 */
-/* ADDRESS: GOLDDE 0x00404860 */
-void ch_ValidateActionLinks(void* owner, void* action)
-{
-	void* action_cursor;
-	void* neighbor_action;
-
-	if (action != *(void**) ((char*) owner + 0x128)) {
-		if (*(int*) ((char*) action + 0x24) == 0) {
-#ifdef NOASM
-			{
-				__declspec(dllimport) void __stdcall DebugBreak(void);
-
-				DebugBreak();
-			}
-#else
-			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
-			 * because MSVC 6 has no breakpoint intrinsic. */
-			__asm {
-				int 3 ; breakpoint trap
-			}
-#endif
-		}
-		neighbor_action = *(void**) ((char*) action + 0x28);
-		if (neighbor_action != 0 && *(void**) ((char*) neighbor_action + 0x24) != action) {
-#ifdef NOASM
-			{
-				__declspec(dllimport) void __stdcall DebugBreak(void);
-
-				DebugBreak();
-			}
-#else
-			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
-			 * because MSVC 6 has no breakpoint intrinsic. */
-			__asm {
-				int 3 ; breakpoint trap
-			}
-#endif
-		}
-	}
-	action_cursor = *(void**) ((char*) owner + 0x128);
-	while (action_cursor != 0) {
-		neighbor_action = *(void**) ((char*) action_cursor + 0x28);
-		if (neighbor_action != 0 && *(void**) ((char*) neighbor_action + 0x14) != owner) {
-#ifdef NOASM
-			{
-				__declspec(dllimport) void __stdcall DebugBreak(void);
-
-				DebugBreak();
-			}
-#else
-			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
-			 * because MSVC 6 has no breakpoint intrinsic. */
-			__asm {
-				int 3 ; breakpoint trap
-			}
-#endif
-		}
-		action_cursor = *(void**) ((char*) action_cursor + 0x28);
-	}
-}
 
 /* --- ch_animation_camera.c --- */
 void d3_DeactivateObjectAnimation(char*, const char*);
@@ -2724,6 +2714,60 @@ void ch_AnimateCameraView(char* object, int view, int mode)
 	}
 }
 
+/* --- ch_StepToTargetPosition.c --- */
+#if !defined(REBREW_GOLD)
+
+/* ADDRESS: GOLDTL 0x00405760 */
+void ch_StepToTargetPosition(unsigned char* e)
+{
+	float v[4];
+	float x;
+	float y;
+	float sy;
+	float sz;
+	char* p;
+
+	if (e[0x110] == 0) {
+		return;
+	}
+	p = *(char**) (e + 0x34);
+	x = *(float*) (p + 0x4c);
+	y = *(float*) (p + 0x50);
+	*(int*) &v[2] = *(int*) (p + 0x54);
+	v[0] = x + *(float*) (p + 0x78);
+	sy = y + *(float*) (p + 0x7c);
+	sz = v[2] + *(float*) (p + 0x80);
+	v[0] = *(float*) (e + 0x114) - v[0];
+	v[1] = *(float*) (e + 0x118) - sy;
+	v[2] = *(float*) (e + 0x11c) - sz;
+	d3_NormalizeVector(v);
+	p = *(char**) (e + 0x34);
+	v[0] *= 0.4f;
+	v[1] *= 0.4f;
+	v[2] *= 0.4f;
+	v[0] += *(float*) (p + 0x78);
+	v[1] += *(float*) (p + 0x7c);
+	v[2] += *(float*) (p + 0x80);
+	d3_SetObjectPosition(p, (int*) v);
+	p = *(char**) (e + 0x34);
+	v[0] += *(float*) (p + 0x4c);
+	v[1] += *(float*) (p + 0x50);
+	v[2] += *(float*) (p + 0x54);
+	if (e[0x110] > 0) {
+		e[0x110]--;
+	}
+	if (CompareVector3WithinTolerance(v, (float*) (e + 0x114), 0.4f) == 0) {
+		return;
+	}
+	e[0x110] = 0;
+	*(float*) (e + 0x114) = d3_ZeroVec4[0];
+	*(float*) (e + 0x118) = d3_ZeroVec4[1];
+	*(float*) (e + 0x11c) = d3_ZeroVec4[2];
+	d3_SetObjectPosition(*(char**) (e + 0x34), (int*) d3_ZeroVec4);
+	d3_SetNodePosition(*(char**) (e + 0x34), v);
+}
+#endif
+
 /* --- ch_RandomIndex.c --- */
 
 /* ADDRESS: GOLDDETL 0x00404b70 */
@@ -2777,24 +2821,6 @@ void ch_BackupGrid(Grid* grid_view)
 		}
 	}
 }
-
-/* --- ch_MarkGridDiamondAtPos.c --- */
-#if !defined(REBREW_GOLD)
-
-int ch_MarkGridDiamondAtPos(int key, unsigned char id, int x, int y)
-{
-	int a;
-	int b;
-	int c;
-	int rec;
-
-	rec = ((int*) tp_ch_PathGrid)[id * 247];
-	if (rec != 0 && d3sm_3D2SuperMap((void*) rec, (void*) key, &a, &b, (float*) &c)) {
-		return ch_MarkGridDiamond(a, b, (unsigned char) id, x, y);
-	}
-	return -1;
-}
-#endif
 
 /* --- ch_RestoreGridRegion.c --- */
 
@@ -2903,6 +2929,24 @@ int ch_MarkGridDiamond(int center_x, int center_y, int scene_index, int cell_typ
 	}
 	return 1;
 }
+
+/* --- ch_MarkGridDiamondAtPos.c --- */
+#if !defined(REBREW_GOLD)
+
+int ch_MarkGridDiamondAtPos(int key, unsigned char id, int x, int y)
+{
+	int a;
+	int b;
+	int c;
+	int rec;
+
+	rec = ((int*) tp_ch_PathGrid)[id * 247];
+	if (rec != 0 && d3sm_3D2SuperMap((void*) rec, (void*) key, &a, &b, (float*) &c)) {
+		return ch_MarkGridDiamond(a, b, (unsigned char) id, x, y);
+	}
+	return -1;
+}
+#endif
 
 /* --- ch_SelectNearbyPosition.c --- */
 
@@ -3112,6 +3156,67 @@ int ch_Update(void)
 	return 1;
 }
 
+#ifndef REBREW_SERVER
+/* ADDRESS: GOLDDETL 0x00405350 */
+/* ADDRESS: GOLDDE 0x00405610 */
+int ch_CancelActionQueue(char* e)
+{
+	CH_ACTION* t;
+
+	if (e == 0) {
+		return 0;
+	}
+	t = *(CH_ACTION**) (e + 0x128);
+	if (t == 0) {
+		return 0;
+	}
+	t->cancel_requested = 1;
+	while (t->naechste != 0) {
+		ch_RemoveQueueEntry((char*) t->naechste);
+	}
+	if ((*(unsigned char*) (e + 0x8c) & 0x10) != 0) {
+		ch_QueueStandUpAnimation(e, "sitzend/aufstehen");
+	}
+	return 1;
+}
+
+#endif
+
+/* --- ch_CancelActionQueueWithMotion.c --- */
+#if !defined(REBREW_GOLD)
+
+int ch_CancelActionQueueWithMotion(char* e)
+{
+	CH_ACTION* t;
+
+	if (e == 0) {
+		return 0;
+	}
+	t = *(CH_ACTION**) (e + 0x128);
+	if (t == 0) {
+		return 0;
+	}
+	t->cancel_requested = 1;
+	while (t->naechste != 0) {
+		ch_RemoveQueueEntry((char*) (t->naechste));
+	}
+	if (t->art == 0x2e) {
+		if (*(int*) (e + 0x70) != 0) {
+			d3_RemoveObjectAnimation(
+				*(char**) (*(char**) (e + 0x34) + 0x1ec) + 0xf4,
+				*(char**) (*(char**) (e + 0x70) + 0x68)
+			);
+			*(int*) (e + 0x70) = 0;
+		}
+		ch_RemoveQueueEntry((char*) (t));
+	}
+	if ((*(unsigned char*) (e + 0x8c) & 0x10) != 0) {
+		ch_ClearSitting((unsigned char*) e);
+	}
+	return 1;
+}
+#endif
+
 /* --- ch_DeclareAction.c --- */
 
 /* SIZE 0x4c */
@@ -3194,41 +3299,6 @@ int ch_QueuePlayAnimation(char* e, const char* name, int param)
 	strcpy(t->name, name);
 	return 1;
 }
-
-/* --- ch_CancelActionQueueWithMotion.c --- */
-#if !defined(REBREW_GOLD)
-
-int ch_CancelActionQueueWithMotion(char* e)
-{
-	CH_ACTION* t;
-
-	if (e == 0) {
-		return 0;
-	}
-	t = *(CH_ACTION**) (e + 0x128);
-	if (t == 0) {
-		return 0;
-	}
-	t->cancel_requested = 1;
-	while (t->naechste != 0) {
-		ch_RemoveQueueEntry((char*) (t->naechste));
-	}
-	if (t->art == 0x2e) {
-		if (*(int*) (e + 0x70) != 0) {
-			d3_RemoveObjectAnimation(
-				*(char**) (*(char**) (e + 0x34) + 0x1ec) + 0xf4,
-				*(char**) (*(char**) (e + 0x70) + 0x68)
-			);
-			*(int*) (e + 0x70) = 0;
-		}
-		ch_RemoveQueueEntry((char*) (t));
-	}
-	if ((*(unsigned char*) (e + 0x8c) & 0x10) != 0) {
-		ch_ClearSitting((unsigned char*) e);
-	}
-	return 1;
-}
-#endif
 
 /* --- ch_NewAnimationAction.c --- */
 
@@ -3344,60 +3414,6 @@ char* CreateAnimationEvent(char* owner, char* name)
 	}
 	return (char*) obj;
 }
-
-/* --- ch_StepToTargetPosition.c --- */
-#if !defined(REBREW_GOLD)
-
-/* ADDRESS: GOLDTL 0x00405760 */
-void ch_StepToTargetPosition(unsigned char* e)
-{
-	float v[4];
-	float x;
-	float y;
-	float sy;
-	float sz;
-	char* p;
-
-	if (e[0x110] == 0) {
-		return;
-	}
-	p = *(char**) (e + 0x34);
-	x = *(float*) (p + 0x4c);
-	y = *(float*) (p + 0x50);
-	*(int*) &v[2] = *(int*) (p + 0x54);
-	v[0] = x + *(float*) (p + 0x78);
-	sy = y + *(float*) (p + 0x7c);
-	sz = v[2] + *(float*) (p + 0x80);
-	v[0] = *(float*) (e + 0x114) - v[0];
-	v[1] = *(float*) (e + 0x118) - sy;
-	v[2] = *(float*) (e + 0x11c) - sz;
-	d3_NormalizeVector(v);
-	p = *(char**) (e + 0x34);
-	v[0] *= 0.4f;
-	v[1] *= 0.4f;
-	v[2] *= 0.4f;
-	v[0] += *(float*) (p + 0x78);
-	v[1] += *(float*) (p + 0x7c);
-	v[2] += *(float*) (p + 0x80);
-	d3_SetObjectPosition(p, (int*) v);
-	p = *(char**) (e + 0x34);
-	v[0] += *(float*) (p + 0x4c);
-	v[1] += *(float*) (p + 0x50);
-	v[2] += *(float*) (p + 0x54);
-	if (e[0x110] > 0) {
-		e[0x110]--;
-	}
-	if (CompareVector3WithinTolerance(v, (float*) (e + 0x114), 0.4f) == 0) {
-		return;
-	}
-	e[0x110] = 0;
-	*(float*) (e + 0x114) = d3_ZeroVec4[0];
-	*(float*) (e + 0x118) = d3_ZeroVec4[1];
-	*(float*) (e + 0x11c) = d3_ZeroVec4[2];
-	d3_SetObjectPosition(*(char**) (e + 0x34), (int*) d3_ZeroVec4);
-	d3_SetNodePosition(*(char**) (e + 0x34), v);
-}
-#endif
 
 /* --- ch_ClearSitting.c --- */
 
@@ -3643,52 +3659,6 @@ void ch_TakingObject(char* ev)
 	}
 }
 
-/* Steps a drop-object event: plays the drop motion and releases the object
- * at the motion's trigger frame. */
-/* ADDRESS: GOLD 0x00405fb0 */
-/* ADDRESS: GOLDTL 0x00406b50 */
-/* ADDRESS: GOLDDETL 0x00405cf0 */
-/* ADDRESS: GOLDDE 0x00405fb0 */
-void ch_DroppingObject(char* ev)
-{
-	char* obj;
-	char msg[0x100];
-
-	obj = *(char**) (ev + 0x14);
-	if (*(int*) (ev + 0xc) == 0) {
-		if (*(int*) (obj + 0x64) == 0) {
-			ch_RemoveQueueEntry(ev);
-			return;
-		}
-		if (ev[0xf0] != 0) {
-			*(char**) (ev + 0x174) = ch_LoadCharacterMotion(obj, ev + 0xf0, 1);
-		}
-		if (*(int*) (obj + 0x80) == 0) {
-			ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
-			ch_RemoveQueueEntry(ev);
-			return;
-		}
-	}
-	if (*(int*) (obj + 0x80) == 0) {
-		if (*(int**) (obj + 0x70) != 0 && **(int**) (obj + 0x70) >= *(int*) (ev + 0x30)) {
-			ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
-			*(int*) (ev + 0x30) = 99999999;
-		}
-		if (*(int*) (obj + 0x80) == 0 && ch_IsAnimationFinished(obj)) {
-			if (*(int*) (ev + 0x30) != 99999999) {
-				ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
-				sprintf(
-					msg,
-					"ch_DroppingObject(): object not dropped yet (should be in frame:%i)!",
-					*(int*) (ev + 0x30)
-				);
-			}
-			ch_CheckAniMorph(obj);
-			ch_RemoveQueueEntry(ev);
-		}
-	}
-}
-
 /* --- ch_QueueTakeObject.c --- */
 
 #if defined(REBREW_GOLD)
@@ -3786,6 +3756,52 @@ int ch_QueueTakeObjectLeft(char* e, const char* name, char* src, int param)
 		ch_RemoveQueueEntry((char*) (t));
 	}
 	return 0;
+}
+
+/* Steps a drop-object event: plays the drop motion and releases the object
+ * at the motion's trigger frame. */
+/* ADDRESS: GOLD 0x00405fb0 */
+/* ADDRESS: GOLDTL 0x00406b50 */
+/* ADDRESS: GOLDDETL 0x00405cf0 */
+/* ADDRESS: GOLDDE 0x00405fb0 */
+void ch_DroppingObject(char* ev)
+{
+	char* obj;
+	char msg[0x100];
+
+	obj = *(char**) (ev + 0x14);
+	if (*(int*) (ev + 0xc) == 0) {
+		if (*(int*) (obj + 0x64) == 0) {
+			ch_RemoveQueueEntry(ev);
+			return;
+		}
+		if (ev[0xf0] != 0) {
+			*(char**) (ev + 0x174) = ch_LoadCharacterMotion(obj, ev + 0xf0, 1);
+		}
+		if (*(int*) (obj + 0x80) == 0) {
+			ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
+			ch_RemoveQueueEntry(ev);
+			return;
+		}
+	}
+	if (*(int*) (obj + 0x80) == 0) {
+		if (*(int**) (obj + 0x70) != 0 && **(int**) (obj + 0x70) >= *(int*) (ev + 0x30)) {
+			ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
+			*(int*) (ev + 0x30) = 99999999;
+		}
+		if (*(int*) (obj + 0x80) == 0 && ch_IsAnimationFinished(obj)) {
+			if (*(int*) (ev + 0x30) != 99999999) {
+				ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
+				sprintf(
+					msg,
+					"ch_DroppingObject(): object not dropped yet (should be in frame:%i)!",
+					*(int*) (ev + 0x30)
+				);
+			}
+			ch_CheckAniMorph(obj);
+			ch_RemoveQueueEntry(ev);
+		}
+	}
 }
 
 /* --- ch_QueueDropObject.c --- */
@@ -5294,6 +5310,45 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	return 0;
 }
 
+/* --- ch_IsNextPathSegmentClear.c --- */
+#if !defined(REBREW_GOLD)
+
+/* ADDRESS: GOLDTL 0x00409020 */
+
+int ch_IsNextPathSegmentClear(char* walk_object)
+{
+	char* walk_action;
+	char* supermap;
+	unsigned char* waypoint;
+	int waypoint_count;
+	int first;
+	int segment;
+	int last;
+	int cell_type;
+	int is_clear;
+
+	walk_action = *(char**) (walk_object + 0x128);
+	supermap = (char*) d3sm_GetObjectSuperMap(walk_object);
+	waypoint_count = *(int*) (walk_action + 0xf0);
+	is_clear = 1;
+	if (waypoint_count < 2) {
+		return is_clear;
+	}
+	first = *(int*) (walk_action + 0xf8);
+	last = first + 2 < waypoint_count - 2 ? first + 2 : waypoint_count - 2;
+	for (segment = first < 1 ? 1 : first; segment < last; segment++) {
+		waypoint = *(unsigned char**) (walk_action + 0xf4) + segment * 2;
+		cell_type =
+			*(int*) (*(char**) (supermap + 0x24) + (waypoint[1] * *(int*) (supermap + 0x20) + waypoint[0]) * 0x1c);
+		if (cell_type == 0 || cell_type == 0xd) {
+			is_clear = 0;
+			break;
+		}
+	}
+	return is_clear;
+}
+#endif
+
 /* --- ch_BuildWalkPathBuffer.c --- */
 /* Project a walk order to screen cells and build the path buffer. */
 
@@ -5398,6 +5453,84 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 	*(int*) (walk_action + 0x13c) = *(int*) (*(int*) (*(int*) (walk_action + 0x110) + 0x34) + 0x54);
 	return 1;
 }
+
+/* --- ch_StartTurn90Animation.c --- */
+#if !defined(REBREW_GOLD)
+/* Starts the 90 degree turn animation toward a heading, as the sibling handler
+ * ch_ExecuteTurn90 does for queued tasks. Inferred from the native body at 0x004092d0
+ * (485 bytes); the option block and the 2 x 0x58 current_frame pair are the same aggregates
+ * StartObjectTransformAnimation hands to d3_CreateObjectAnimation. */
+
+/* ADDRESS: GOLDTL 0x004092d0 */
+int ch_StartTurn90Animation(char* owner, float angle)
+{
+	D3_OBJ_ANIM_FRAME frames[2];
+	D3_OBJ_ANIM_FLAGS flags;
+	char* stream;
+	int type;
+
+	if (!(angle >= 0.2)) {
+		if (angle < (-0.2)) {
+			*(char**) (owner + 0x70) = ch_AttachAni(owner, "bewegung/dreh_90_rechts", 1);
+		}
+	}
+	else {
+		*(char**) (owner + 0x70) = ch_AttachAni(owner, "bewegung/dreh_90_links", 1);
+	}
+	if (*(char**) (owner + 0x70) != 0) {
+		TURN_VEC3 rot;
+
+		stream = *(char**) (*(char**) (owner + 0x70) + 0x68);
+		rot.v[0] = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].rot[0];
+		rot.v[1] = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].rot[1];
+		rot.v[2] = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].rot[2];
+		type = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].time - 0x1e;
+		rot.v[0] = -rot.v[0];
+		rot.v[1] = angle - rot.v[1];
+		rot.v[2] = -rot.v[2];
+		memset(&flags, 0, sizeof(flags));
+		flags.bit_1_2 = 1;
+		flags.bit_1_4 = 1;
+		flags.bit_8_1 = 1;
+		flags.bit_1_3 = 1;
+		frames[0].unbekannt_000 = type;
+		frames[0].drehung[0] = 0.0f;
+		frames[0].drehung[1] = 0.0f;
+		frames[0].drehung[2] = 0.0f;
+		frames[0].position[0] = 0.0f;
+		frames[0].position[1] = 0.0f;
+		frames[0].position[2] = 0.0f;
+		frames[1].drehung[0] = rot.v[0];
+		frames[1].drehung[1] = rot.v[1];
+		frames[1].drehung[2] = rot.v[2];
+		frames[1].position[0] = 0.0f;
+		frames[1].position[1] = 0.0f;
+		frames[1].position[2] = 0.0f;
+		*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (owner + 0x34), flags, 2, frames);
+		return 1;
+	}
+	frames[0].unbekannt_000 = 8;
+	memset(&flags, 0, sizeof(flags));
+	flags.bit_1_2 = 1;
+	flags.bit_1_4 = 1;
+	flags.bit_8_1 = 1;
+	flags.bit_1_3 = 1;
+	frames[1].drehung[1] = angle;
+	frames[0].drehung[0] = 0.0f;
+	frames[0].drehung[1] = 0.0f;
+	frames[0].drehung[2] = 0.0f;
+	frames[0].position[0] = 0.0f;
+	frames[0].position[1] = 0.0f;
+	frames[0].position[2] = 0.0f;
+	frames[1].drehung[0] = 0.0f;
+	frames[1].drehung[2] = 0.0f;
+	frames[1].position[0] = 0.0f;
+	frames[1].position[1] = 0.0f;
+	frames[1].position[2] = 0.0f;
+	*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (owner + 0x34), flags, 2, frames);
+	return 1;
+}
+#endif
 
 /* --- ch_BuildWalkPath.c --- */
 
@@ -5666,123 +5799,6 @@ void ch_PlayFootstepSound(char* obj, int surface)
 	}
 	*(unsigned char*) (obj + 0x100) = *(unsigned char*) *(int**) (e + 0x70);
 }
-
-/* --- ch_IsNextPathSegmentClear.c --- */
-#if !defined(REBREW_GOLD)
-
-/* ADDRESS: GOLDTL 0x00409020 */
-
-int ch_IsNextPathSegmentClear(char* walk_object)
-{
-	char* walk_action;
-	char* supermap;
-	unsigned char* waypoint;
-	int waypoint_count;
-	int first;
-	int segment;
-	int last;
-	int cell_type;
-	int is_clear;
-
-	walk_action = *(char**) (walk_object + 0x128);
-	supermap = (char*) d3sm_GetObjectSuperMap(walk_object);
-	waypoint_count = *(int*) (walk_action + 0xf0);
-	is_clear = 1;
-	if (waypoint_count < 2) {
-		return is_clear;
-	}
-	first = *(int*) (walk_action + 0xf8);
-	last = first + 2 < waypoint_count - 2 ? first + 2 : waypoint_count - 2;
-	for (segment = first < 1 ? 1 : first; segment < last; segment++) {
-		waypoint = *(unsigned char**) (walk_action + 0xf4) + segment * 2;
-		cell_type =
-			*(int*) (*(char**) (supermap + 0x24) + (waypoint[1] * *(int*) (supermap + 0x20) + waypoint[0]) * 0x1c);
-		if (cell_type == 0 || cell_type == 0xd) {
-			is_clear = 0;
-			break;
-		}
-	}
-	return is_clear;
-}
-#endif
-
-/* --- ch_StartTurn90Animation.c --- */
-#if !defined(REBREW_GOLD)
-/* Starts the 90 degree turn animation toward a heading, as the sibling handler
- * ch_ExecuteTurn90 does for queued tasks. Inferred from the native body at 0x004092d0
- * (485 bytes); the option block and the 2 x 0x58 current_frame pair are the same aggregates
- * StartObjectTransformAnimation hands to d3_CreateObjectAnimation. */
-
-/* ADDRESS: GOLDTL 0x004092d0 */
-int ch_StartTurn90Animation(char* owner, float angle)
-{
-	D3_OBJ_ANIM_FRAME frames[2];
-	D3_OBJ_ANIM_FLAGS flags;
-	char* stream;
-	int type;
-
-	if (!(angle >= 0.2)) {
-		if (angle < (-0.2)) {
-			*(char**) (owner + 0x70) = ch_AttachAni(owner, "bewegung/dreh_90_rechts", 1);
-		}
-	}
-	else {
-		*(char**) (owner + 0x70) = ch_AttachAni(owner, "bewegung/dreh_90_links", 1);
-	}
-	if (*(char**) (owner + 0x70) != 0) {
-		TURN_VEC3 rot;
-
-		stream = *(char**) (*(char**) (owner + 0x70) + 0x68);
-		rot.v[0] = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].rot[0];
-		rot.v[1] = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].rot[1];
-		rot.v[2] = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].rot[2];
-		type = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].time - 0x1e;
-		rot.v[0] = -rot.v[0];
-		rot.v[1] = angle - rot.v[1];
-		rot.v[2] = -rot.v[2];
-		memset(&flags, 0, sizeof(flags));
-		flags.bit_1_2 = 1;
-		flags.bit_1_4 = 1;
-		flags.bit_8_1 = 1;
-		flags.bit_1_3 = 1;
-		frames[0].unbekannt_000 = type;
-		frames[0].drehung[0] = 0.0f;
-		frames[0].drehung[1] = 0.0f;
-		frames[0].drehung[2] = 0.0f;
-		frames[0].position[0] = 0.0f;
-		frames[0].position[1] = 0.0f;
-		frames[0].position[2] = 0.0f;
-		frames[1].drehung[0] = rot.v[0];
-		frames[1].drehung[1] = rot.v[1];
-		frames[1].drehung[2] = rot.v[2];
-		frames[1].position[0] = 0.0f;
-		frames[1].position[1] = 0.0f;
-		frames[1].position[2] = 0.0f;
-		*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (owner + 0x34), flags, 2, frames);
-		return 1;
-	}
-	frames[0].unbekannt_000 = 8;
-	memset(&flags, 0, sizeof(flags));
-	flags.bit_1_2 = 1;
-	flags.bit_1_4 = 1;
-	flags.bit_8_1 = 1;
-	flags.bit_1_3 = 1;
-	frames[1].drehung[1] = angle;
-	frames[0].drehung[0] = 0.0f;
-	frames[0].drehung[1] = 0.0f;
-	frames[0].drehung[2] = 0.0f;
-	frames[0].position[0] = 0.0f;
-	frames[0].position[1] = 0.0f;
-	frames[0].position[2] = 0.0f;
-	frames[1].drehung[0] = 0.0f;
-	frames[1].drehung[2] = 0.0f;
-	frames[1].position[0] = 0.0f;
-	frames[1].position[1] = 0.0f;
-	frames[1].position[2] = 0.0f;
-	*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (owner + 0x34), flags, 2, frames);
-	return 1;
-}
-#endif
 
 /* --- ch_StartWalkAnimation.c --- */
 
@@ -7527,13 +7543,6 @@ char* ch_CreateQueuedAction(char* e, void (*done)(CH_ACTION* t), unsigned char l
 	}
 	return (char*) t;
 }
-
-#if !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x00402aa0 */
-void ch_EnsureCharacterMeshes(char* character)
-{
-}
-#endif
 
 /* --- ch_ClearSceneActionFinishCallbacks.c --- */
 /* SIZE 0x194 */
