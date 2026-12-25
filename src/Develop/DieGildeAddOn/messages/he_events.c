@@ -920,9 +920,7 @@ char* he_StartHandlungSearch(int, int, int);
 char* he_fn_Handlung(void);
 float gm_RandomFloat01(void);
 
-#if defined(REBREW_GOLD)
-void d2_CreateActionPopupSlot(char*, int, int, char*, int);
-#endif
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 
 #if defined(REBREW_GOLD)
@@ -930,7 +928,6 @@ int gm_CompareGameTime(void*, void*);
 #endif
 
 #if !defined(REBREW_GOLD)
-int d2_CreateActionPopupSlot(char*, int, int, char*, int);
 int gm_CompareGameTime(void* first_time, void* second_time);
 #endif
 int gm_ResolveDinnerParty(Party*, int);
@@ -3019,9 +3016,6 @@ void he_InitInvitation(char* e)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
-#endif
 /* ADDRESS: GOLDTL 0x0054bc90 */
 /* ADDRESS: GOLDDETL 0x00532130 */
 /* ADDRESS: GOLD 0x00543d10 */
@@ -3244,9 +3238,6 @@ void he_RunInvitation(char* action)
 		he_FreeAction(action);
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d2_CreateActionPopupSlot
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 
@@ -4760,9 +4751,6 @@ void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEnti
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
-#endif
 /* ADDRESS: GOLDTL 0x0054f600 */
 /* ADDRESS: GOLDDETL 0x00535aa0 */
 /* ADDRESS: GOLDDE 0x00547430 */
@@ -4852,9 +4840,6 @@ void he_RunDuellIntro(char* o)
 	}
 	he_FreeAction(o);
 }
-#if defined(REBREW_GOLD)
-#undef d2_CreateActionPopupSlot
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 
@@ -5363,9 +5348,6 @@ void he_StartMeisterpruefungPrompt(char* object)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
-#endif
 /* ADDRESS: GOLDDETL 0x00536bd0 */
 /* ADDRESS: GOLD 0x005487c0 */
 /* ADDRESS: GOLDDE 0x005485b0 */
@@ -5423,9 +5405,6 @@ void he_RunMeisterpruefungPrompt(char* u)
 		he_FreeAction(u);
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d2_CreateActionPopupSlot
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 
@@ -5438,9 +5417,6 @@ void he_InitMeisterpruefDialog(char* e)
 }
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
-#if defined(REBREW_GOLD)
-#define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
 #endif
 /* ADDRESS: GOLDDETL 0x00536db0 */
 /* ADDRESS: GOLDDE 0x00548790 */
@@ -5518,9 +5494,6 @@ void he_RunMeisterpruefungExam(char* u)
 		break;
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d2_CreateActionPopupSlot
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 
@@ -8054,9 +8027,6 @@ void he_InitAction0x69(char* e)
 	*(int*) (e + 0xb4) = 0;
 }
 
-#if !defined(REBREW_GOLD)
-#define d2_CreateActionPopupSlot ((void (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 /* ADDRESS: GOLDTL 0x00554f00 */
@@ -8294,9 +8264,6 @@ void he_RunTitleGrantEvent(char* obj)
 	}
 }
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#endif
-#if !defined(REBREW_GOLD)
-#undef d2_CreateActionPopupSlot
 #endif
 
 /* ADDRESS: GOLDDETL 0x0053b7f0 */
@@ -11105,9 +11072,6 @@ void he_StartMeisterpruefungNotice(char* e)
 #endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
-#if defined(REBREW_GOLD)
-#define d2_CreateActionPopupSlot ((int (*)(char*, int, int, char*, int)) d2_CreateActionPopupSlot)
-#endif
 /* ADDRESS: GOLDDETL 0x005406c0 */
 /* ADDRESS: GOLDDE 0x00552090 */
 void he_RunMeisterpruefungNoticePrompt(char* u)
@@ -11170,9 +11134,6 @@ void he_RunMeisterpruefungNoticePrompt(char* u)
 		he_FreeAction(u);
 	}
 }
-#if defined(REBREW_GOLD)
-#undef d2_CreateActionPopupSlot
-#endif
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 #endif
 
