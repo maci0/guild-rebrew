@@ -25,6 +25,12 @@
       "module": "GOLDTL",
       "va": "0x00488c00",
       "basis": "source"
+    },
+    {
+      "function": "gm_RunRoundUpdate",
+      "module": "GOLDTL",
+      "va": "0x00543080",
+      "basis": "source"
     }
   ],
   "variables": [

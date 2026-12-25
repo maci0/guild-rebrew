@@ -117,6 +117,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunAngriff` | native disassembly | RELOC | GOLDTL `0x0056bfd0` | [`he_RunAngriff.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAngriff.c) |
 | `he_InitAngriff` | C source | RELOC | GOLDTL `0x0056bf90` | [`he_InitAngriff.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAngriff.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

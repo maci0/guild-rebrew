@@ -31,6 +31,12 @@
       "module": "GOLDTL",
       "va": "0x00579410",
       "basis": "source"
+    },
+    {
+      "function": "he_CancelInvalidBuildingAction",
+      "module": "GOLDTL",
+      "va": "0x00546be0",
+      "basis": "source"
     }
   ],
   "variables": [

@@ -25,6 +25,18 @@
       "module": "GOLDTL",
       "va": "0x004c44c0",
       "basis": "source"
+    },
+    {
+      "function": "cm_EnqueueClientPacket",
+      "module": "GOLDTL",
+      "va": "0x004c4330",
+      "basis": "source"
+    },
+    {
+      "function": "cm_ExecCommand",
+      "module": "GOLDTL",
+      "va": "0x004c4b00",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -171,7 +183,7 @@
       "actions": [
         "pending--"
       ],
-      "src": "cm_ExecCommand:83",
+      "src": "cm_ExecCommand:117",
       "doc": "One command of the batch came back and was applied."
     },
     {
@@ -183,7 +195,7 @@
         "pending--",
         "failed = 1"
       ],
-      "src": "cm_ExecCommand:84",
+      "src": "cm_ExecCommand:83",
       "doc": "One command of the batch came back refused."
     },
     {

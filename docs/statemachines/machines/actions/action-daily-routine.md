@@ -97,6 +97,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunDailyRoutine` | native disassembly | RELOC | GOLDTL `0x00567590` | [`he_GetEntityReturnTarget.c`](../../../../src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c) |
 | `he_StartSimPersonal` | C source | RELOC | GOLDTL `0x00566fa0` | [`he_GetEntityReturnTarget.c`](../../../../src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Sub-machines
 

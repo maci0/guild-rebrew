@@ -25,6 +25,18 @@
       "module": "GOLD",
       "va": "0x0055ea20",
       "basis": "source"
+    },
+    {
+      "function": "he_CancelInvalidBuildingAction",
+      "module": "GOLDTL",
+      "va": "0x00546be0",
+      "basis": "source"
+    },
+    {
+      "function": "cm_ExSetHE",
+      "module": "GOLDTL",
+      "va": "0x004c9340",
+      "basis": "source"
     }
   ],
   "variables": [

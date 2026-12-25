@@ -2,32 +2,8 @@
 # MODULE 0xVA reason
 
 # Baseline findings reproduced with Rebrew 6.116.0 and Wibo.
-GOLD 0x00438f60 Inherited at 3f5c02b58: d3_ProjectObjectVertices stores STUB and measures STUB size 620 on both trees
-GOLD 0x0043b600 Inherited at 3f5c02b58: d3_FlushRenderQueues stores STUB and measures NEAR_MATCHING size 100 on both trees
-GOLD 0x0045d870 Inherited at 3f5c02b58: d3_AddSkyLayer stores STUB and measures STUB size 218 on both trees
-GOLD 0x0045f640 Inherited at 3f5c02b58: d3_ShutdownSurfaceCache stores STUB and measures STUB size 124 on both trees
 GOLD 0x00479cf0 Inherited at 3f5c02b58: shp_BuildLightTable stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
-GOLD 0x005519d0 Inherited at 3f5c02b58: gm_SimulatePoliticians stores STUB and measures STUB size 1001 on both trees
-GOLD 0x00564780 Inherited at 3f5c02b58: he_RunFireEvent stores STUB and measures STUB size 896 on both trees
-GOLD 0x00564c50 Inherited at 3f5c02b58: he_RunHausbrand stores STUB and measures STUB size 2304 on both trees
-GOLD 0x00582e00 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1449 on both trees
-GOLD 0x005a7b30 Inherited at 3f5c02b58: d2_UpdateWindowDrag stores STUB and measures STUB size 473 on both trees
-GOLDDETL 0x0044bbc0 Inherited at 3f5c02b58: d3_SetupLeftEdgeStep stores STUB and measures STUB size 294 on both trees
-GOLDDETL 0x00450350 Inherited at 3f5c02b58: d3sm_Rebuild stores STUB and measures STUB size 1136 on both trees
-GOLDDETL 0x004da4f0 Inherited at 3f5c02b58: ahm_CalcRecipeScore stores STUB and measures NEAR_MATCHING size 173 on both trees
 GOLDDETL 0x0050b180 Inherited at 3f5c02b58: ls_LoadSavegameHeader stores RELOC and measures NEAR_MATCHING on both trees
-GOLDDETL 0x00536a10 Inherited at 3f5c02b58: he_RunEvent053 stores STUB and measures STUB size 447 on both trees
-GOLDDETL 0x00551700 Inherited at 3f5c02b58: he_RunUeberfall stores STUB and measures STUB size 2188 on both trees
-GOLDDETL 0x00571100 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1395 on both trees
-GOLDDETL 0x005c7e60 Inherited at 3f5c02b58: d2_OpenPokerDialog stores STUB and measures STUB size 359 on both trees
-GOLDTL 0x00449630 Inherited at 3f5c02b58: d3_HandleDebugObjectInput stores STUB and measures STUB size 1131 on both trees
-GOLDTL 0x00456400 Inherited at 3f5c02b58: d3_SetupLeftEdgeStep stores STUB and measures STUB size 294 on both trees
-GOLDTL 0x0045b290 Inherited at 3f5c02b58: d3sm_Rebuild stores STUB and measures STUB size 1136 on both trees
-GOLDTL 0x005505b0 Inherited at 3f5c02b58: he_RunEvent053 stores STUB and measures STUB size 447 on both trees
-GOLDTL 0x00559aa0 Inherited at 3f5c02b58: gm_SimulatePoliticians stores STUB and measures STUB size 1001 on both trees
-GOLDTL 0x0056b700 Inherited at 3f5c02b58: he_RunUeberfall stores STUB and measures STUB size 2188 on both trees
-GOLDTL 0x0058b440 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1395 on both trees
-GOLDTL 0x005af140 Inherited at 3f5c02b58: d2_RunKerkerZelleMenu stores STUB and measures STUB size 418 on both trees
 
 # Additional findings reproduced on origin/main before the 1.40 release.
 GOLD 0x0047e350 Inherited at 93e248240: ai_UpdateEntityTurn stores RELOC and measures SIZE_MISMATCH on both trees
@@ -35,7 +11,6 @@ GOLD 0x0049dc00 Inherited at 93e248240: RunBuergermeister stores RELOC and measu
 GOLD 0x00506000 Inherited at 93e248240: gm_GetEntityDate stores RELOC and measures SIZE_MISMATCH on both trees
 GOLD 0x005c1f40 Inherited at 93e248240: d2_RunAmtChamberMenuEntry stores RELOC and measures NEAR_MATCHING on both trees
 GOLD 0x005cf3b0 Inherited at 93e248240: d2_ShowChooseProfessionDialog2 stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
-GOLDDETL 0x004684d0 Inherited at 93e248240: d2_BlitSurfaceCore stores STUB and measures STUB size 690 on both trees
 GOLDDETL 0x0046c7d0 Inherited at 93e248240: ai_UpdateEntityTurn stores RELOC and measures SIZE_MISMATCH on both trees
 GOLDDETL 0x0048c080 Inherited at 93e248240: RunBuergermeister stores RELOC and measures SIZE_MISMATCH on both trees
 GOLDDETL 0x004f41d0 Inherited at 93e248240: gm_GetEntityDate stores RELOC and measures SIZE_MISMATCH on both trees
@@ -49,7 +24,6 @@ GOLDTL 0x00423ac0 Inherited at 93e248240: sbs_FindSet stores EXACT and measures 
 GOLDTL 0x004246c0 Inherited at 93e248240: sbs_CountRootSamples stores EXACT and measures RELOC on both trees
 GOLDTL 0x004246e0 Inherited at 93e248240: sbs_CountSets stores EXACT and measures RELOC on both trees
 GOLDTL 0x00425850 Inherited at 93e248240: sbs_GetSBCount stores EXACT and measures RELOC on both trees
-GOLDTL 0x00476120 Inherited at 93e248240: d2_BlitSurfaceCore stores STUB and measures STUB size 690 on both trees
 GOLDTL 0x0047d810 Inherited at 93e248240: ai_UpdateEntityTurn stores RELOC and measures SIZE_MISMATCH on both trees
 GOLDTL 0x0049d640 Inherited at 93e248240: RunBuergermeister stores RELOC and measures SIZE_MISMATCH on both trees
 GOLDTL 0x00509050 Inherited at 93e248240: gm_GetEntityDate stores RELOC and measures SIZE_MISMATCH on both trees
@@ -58,12 +32,8 @@ GOLDTL 0x005513d0 Inherited at 93e248240: he_RunChildBirth stores NEAR_MATCHING 
 GOLDTL 0x005705a0 Inherited at 93e248240: he_ProcessTradeCartRoute stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
 GOLDTL 0x00599b00 Inherited at 93e248240: d2_RunStadtBauenDialog stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
 
-GOLD 0x005d9f30 Inherited at 2eff998a4: d2_OpenPokerDialog stores STUB and measures STUB size 359 on both trees
 
 # 2026-12-10: 9c8c7b7fd made gm_TransferEntityBuildings the native size (1498 bytes) and raised positional matches from ~250 to ~543; rebrew grades equal-size, low-positional bodies STUB.
-GOLDTL 0x005099e0 Reviewed 2026-12-10: gm_TransferEntityBuildings SIZE_MISMATCH -> STUB at native size, positional matches 250 -> 543
-GOLDDETL 0x004f4a60 Reviewed 2026-12-10: gm_TransferEntityBuildings SIZE_MISMATCH -> STUB at native size, positional matches 250 -> 542
-GOLD 0x00506890 Reviewed 2026-12-10: gm_TransferEntityBuildings STUB at native size, positional matches 271 -> 573
 
 # 2026-12-12: 8316b00d8 replaced the raw command-sync addresses in cm_BeginCommandSync with the cm_CommandSyncStart/cm_CommandTick symbols; the body is unchanged and relocates.
 GOLDTL 0x004c44a0 Reviewed 2026-12-12: cm_BeginCommandSync EXACT -> RELOC 12/12 after raw addresses became symbols
@@ -89,14 +59,10 @@ GOLDDETL 0x0041d160 Reviewed 2026-12-19: msx_SetFadeDuration stored EXACT measur
 GOLDTL 0x004c44b0 Reviewed 2026-12-19: cm_EndCommandSync stored EXACT measures RELOC 12/12 after the absolute command-sync addresses became symbols
 GOLDDETL 0x004b1ec0 Reviewed 2026-12-19: cm_EndCommandSync stored EXACT measures RELOC 12/12 after the absolute command-sync addresses became symbols
 GOLDTL 0x004f5910 Reviewed 2026-12-19: cm_HasStraftatEntry stored EXACT measures RELOC 45/45 after the absolute evidence-link addresses became cm_CrimeEvidenceLinks
-GOLDTL 0x00569ff0 he_RunEinbruch user-approved: same-size body below the 60% matched STUB threshold, matched bytes rose
-GOLDDETL 0x00550030 he_RunEinbruch user-approved: same-size body below the 60% matched STUB threshold, matched bytes rose
-GOLDDE 0x00561a20 he_RunEinbruch user-approved: same-size body below the 60% matched STUB threshold, matched bytes rose
 
 GOLD 0x005694b0 Matching edit 2026-12-22 (round 11): he_RunProduktion NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDTL 0x004131e0 Matching edit 2026-12-22 (round 11): d3_CalcCameraViewOffset NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDTL 0x00571870 Matching edit 2026-12-22 (round 11): he_RunProduktion NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
-GOLDTL 0x004bdbe0 Matching edit 2026-12-22 (round 11): ai_FindPathFromNearestWalkable SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
 GOLDTL 0x004f61c0 Matching edit 2026-12-22 (round 11): gm_CollectEntityCrimesByGroup NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDTL 0x005c35d0 Matching edit 2026-12-22 (round 11): d2_RunSellGebaeudeDialog NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDTL 0x004789e0 Matching edit 2026-12-22 (round 11): d2_DrawScaledRleSprite NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
@@ -107,7 +73,6 @@ GOLDTL 0x00499640 Matching edit 2026-12-22 (round 11): ai_StartBeatUp NEAR_MATCH
 GOLDTL 0x0052b230 Matching edit 2026-12-22 (round 11): d3_UpdateMouseDragCamera NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDTL 0x0053b1b0 Matching edit 2026-12-22 (round 11): d2_RunChooseTalentDialog NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDTL 0x004d1ff0 Matching edit 2026-12-22 (round 11): cut_SetupBattleArena NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
-GOLD 0x004bd340 Matching edit 2026-12-22 (round 11): ai_FindPathFromNearestWalkable SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
 GOLD 0x0052f100 Matching edit 2026-12-22 (round 11): d3_UpdateControllableBoxHighlights NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x0052ef10 Matching edit 2026-12-22 (round 11): d3_UpdateSelectionBoxHighlights NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x004437f0 Matching edit 2026-12-22 (round 11): d3_UpdateFloorChunkLods NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
@@ -115,7 +80,6 @@ GOLD 0x004fb390 Matching edit 2026-12-22 (round 11): gm_LookupPortraitSpec NEAR_
 GOLD 0x00504510 Matching edit 2026-12-22 (round 11): gm_EstimateActionCompletion NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x00459aa0 Matching edit 2026-12-22 (round 11): d3_TransformMorphBoundsCorners NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x0047ba50 Matching edit 2026-12-22 (round 11): d2_BlitRawShape16 NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
-GOLD 0x00477b90 Matching edit 2026-12-22 (round 11): d2_HandleSliderInput SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
 GOLD 0x005206e0 Matching edit 2026-12-22 (round 11): gm_RebuildLoadedReferences NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x005d00c0 Matching edit 2026-12-22 (round 11): gm_UseSmokeOrUnkendunkEffect NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x00472380 Matching edit 2026-12-22 (round 11): d2_CreateGuiWindow NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
@@ -125,8 +89,6 @@ GOLD 0x00452930 Matching edit 2026-12-22 (round 11): d3_CollectObjectPointLighti
 GOLD 0x00434d60 Matching edit 2026-12-22 (round 11): d3_BuildMorphFrameNormals NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLD 0x004d0fa0 Matching edit 2026-12-22 (round 11): cut_SetupBattleArena NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDTL 0x00416d50 Matching edit 2026-12-22 (round 11): d3_UpdateParticleSystem NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
-GOLD 0x00531cb0 Matching edit 2026-12-22 (round 11): main_InitGraphicsAndUi SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
-GOLDDETL 0x004ab760 Matching edit 2026-12-22 (round 11): ai_FindPathFromNearestWalkable SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
 GOLDDETL 0x00488080 Matching edit 2026-12-22 (round 11): ai_StartBeatUp NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDETL 0x004bf2e0 Matching edit 2026-12-22 (round 11): cut_SetupBattleArena NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDETL 0x004e1fa0 Matching edit 2026-12-22 (round 11): gm_CollectEntityCrimesByGroup NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
@@ -138,7 +100,6 @@ GOLDDETL 0x005a5a10 Matching edit 2026-12-22 (round 11): d2_RunSellGebaeudeDialo
 GOLDDETL 0x00415150 Matching edit 2026-12-22 (round 11): d3_UpdateParticleSystem NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDETL 0x005bdb80 Matching edit 2026-12-22 (round 11): gm_UseSmokeOrUnkendunkEffect NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDETL 0x00544c40 Matching edit 2026-12-22 (round 11): he_RunTransport NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
-GOLDDE 0x004bd340 Matching edit 2026-12-22 (round 11): ai_FindPathFromNearestWalkable SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
 GOLDDE 0x004d0fa0 Matching edit 2026-12-22 (round 11): cut_SetupBattleArena NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDE 0x004f8ae0 Matching edit 2026-12-22 (round 11): gm_CollectOccupancyStats NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDE 0x00504510 Matching edit 2026-12-22 (round 11): gm_EstimateActionCompletion NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
@@ -156,13 +117,8 @@ GOLDDE 0x0052eee0 Matching edit 2026-12-22 (round 11): d3_UpdateSelectionBoxHigh
 GOLDDE 0x0052f0d0 Matching edit 2026-12-22 (round 11): d3_UpdateControllableBoxHighlights NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDE 0x00459ab0 Matching edit 2026-12-22 (round 11): d3_TransformMorphBoundsCorners NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDE 0x004156a0 Matching edit 2026-12-22 (round 11): d3_UpdateParticleSystem NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
-GOLDDE 0x00531c50 Matching edit 2026-12-22 (round 11): main_InitGraphicsAndUi SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
 GOLDDE 0x004437f0 Matching edit 2026-12-22 (round 11): d3_UpdateFloorChunkLods NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDETL 0x0042b480 d3_EvalAnimSlotPosition: RELOC 836/836 when compiled alone; a multi-file CL run under wibo emits 842 bytes (heap order, wibo#153)
-GOLD 0x004c89b0 Matching edit 2026-12-22 (round 14): cm_ExSysMessage SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
-GOLDDE 0x004c89b0 Matching edit 2026-12-22 (round 14): cm_ExSysMessage SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
-GOLD 0x00436160 Matching edit 2026-12-22 (round 14): d3d_CreateRenderDevice SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
-GOLDDE 0x00436160 Matching edit 2026-12-22 (round 14): d3d_CreateRenderDevice SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
 GOLD 0x00424c80 Matching edit 2026-12-22 (round 14): nt_ReceivePacketFragments NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
 GOLDDE 0x00424c80 Matching edit 2026-12-22 (round 14): nt_ReceivePacketFragments NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
 GOLDTL 0x0052f7b0 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
@@ -170,7 +126,6 @@ GOLD 0x0052a080 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NE
 GOLDDE 0x0052a050 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
 GOLDDETL 0x00518130 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
 GOLDTL 0x005d6c50 Stale verdict corrected 2026-12-22: d2_RunUnterschlagungDialog stored NEAR_MATCHING measures SIZE_MISMATCH; its source did not change.
-GOLD 0x00561cc0 he_RunEinbruch SIZE_MISMATCH to STUB: the body now has the native size, which exposes the 60% matched STUB threshold the other three clients already have an exception for; similarity rose from 81.12 to 81.69.
 GOLD 0x004f3dd0 Matching edit 2026-12-23: gm_CollectEntityCrimesByGroup NEAR_MATCHING to SIZE_MISMATCH; it now uses the T&L body and graded similarity rises from 86.9 to 98.6.
 GOLDDE 0x004f3dd0 Matching edit 2026-12-23: gm_CollectEntityCrimesByGroup NEAR_MATCHING to SIZE_MISMATCH; it now uses the T&L body and graded similarity rises from 86.9 to 98.6.
 GOLDTL 0x00578e10 Matching edit 2026-12-23: he_StartDeathPact NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 81.9 to 86.9.
@@ -194,10 +149,6 @@ GOLDTL 0x0041adc0 Behaviour fix 2026-12-23: d3_DisplaySetupDlgProc NEAR_MATCHING
 GOLDTL 0x004b3ce0 Behaviour fix 2026-12-23: gm_FindNextMissionSpec NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
 GOLDTL 0x004bf1b0 Correction 2026-12-24: d2_EditRoutePointDialog RELOC to NEAR_MATCHING; PR #65 reached RELOC with a zero hidden in a 64-bit shift.
 GOLDTL 0x005d2a40 Behaviour fix 2026-12-23: gm_CalcWerbungSteps NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
-GOLD 0x00474e70 Matching edit 2026-12-23: d2_RenderFormToTextures stays STUB; its size now equals the original's 1605 bytes.
-GOLDDE 0x00474e80 Matching edit 2026-12-23: d2_RenderFormToTextures stays STUB; its size now equals the original's 1605 bytes.
-GOLD 0x00461220 Matching edit 2026-12-23: d3_CreateSceneTexture SIZE_MISMATCH to STUB; graded similarity rises from 76.5 to 84.9 and instruction differences fall from 104 to 43.
-GOLDDE 0x00461230 Matching edit 2026-12-23: d3_CreateSceneTexture SIZE_MISMATCH to STUB; graded similarity rises from 76.5 to 84.9 and instruction differences fall from 104 to 43.
 GOLDTL 0x00443e10 Matching edit 2026-12-23: d3_GetObjectScreenRect NEAR_MATCHING to SIZE_MISMATCH; instruction differences fall from 27 to 3.
 GOLDDETL 0x0043c0f0 Matching edit 2026-12-23: d3_GetObjectScreenRect NEAR_MATCHING to SIZE_MISMATCH; instruction differences fall from 27 to 3.
 GOLDTL 0x00416540 Matching edit 2026-12-24: d3_UpdateSnowFlakes NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 72.8 to 81.3.
@@ -207,8 +158,6 @@ GOLDDE 0x00414ea0 Matching edit 2026-12-24: d3_UpdateSnowFlakes NEAR_MATCHING to
 GOLDTL 0x005e9870 Matching edit 2026-12-24: d3_StepBallisticProjectile NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 93.6 to 98.9.
 GOLD 0x005dc5f0 Matching edit 2026-12-24: d3_StepBallisticProjectile NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 93.6 to 98.9.
 GOLDDE 0x005dc4a0 Matching edit 2026-12-24: d3_StepBallisticProjectile NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 93.6 to 98.9.
-GOLD 0x00439c90 Matching edit 2026-12-24: d3_ClipVertexList SIZE_MISMATCH to STUB; graded similarity rises from 76.3 to 80.1.
-GOLDDE 0x00439c90 Matching edit 2026-12-24: d3_ClipVertexList SIZE_MISMATCH to STUB; graded similarity rises from 76.3 to 80.1.
 GOLD 0x0041d1c0 Behaviour fix 2026-12-24: dd_EnumVideoModesCallback EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLD 0x0047ce20 Behaviour fix 2026-12-24: d2_ClearAnimationSlot EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLD 0x004ac1e0 Behaviour fix 2026-12-24: gm_GetBardEventEntry EXACT to RELOC; a fixed native address became the variable, all bytes still match.
@@ -270,7 +219,6 @@ GOLDTL 0x00411390 Behaviour fix 2026-12-24: io_TryReadRegistryDword EXACT to REL
 GOLDTL 0x00413160 Behaviour fix 2026-12-24: d3_FindFreeSceneContext EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x0041a950 Behaviour fix 2026-12-24: d3_GetFormatBpp EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x0042b2e0 Behaviour fix 2026-12-24: msx_GetTimerHighestDelay EXACT to RELOC; a fixed native address became the variable, all bytes still match.
-GOLDTL 0x0045d5f0 Behaviour fix 2026-12-24: GetStaticDataPointer EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x004cef30 Behaviour fix 2026-12-24: gm_LookupEntityRecordIn32SlotTable EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x004cfe00 Behaviour fix 2026-12-24: d3_ResetActionTimers EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x004f5810 Behaviour fix 2026-12-24: FindStraftatIndexById EXACT to RELOC; a fixed native address became the variable, all bytes still match.
@@ -284,10 +232,6 @@ GOLDTL 0x005bebc0 Behaviour fix 2026-12-24: d2_ResetAuxiliaryDialogSlots EXACT t
 GOLDTL 0x005ccbe0 Behaviour fix 2026-12-24: d2_ClearTabGroups EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLD 0x0046bf50 Behaviour fix 2026-12-24: d2_DrawTextButton RELOC to NEAR_MATCHING; two fixed native addresses became the variables, graded similarity falls from 100 to 98.04 (16 instructions).
 GOLDDE 0x0046bf60 Behaviour fix 2026-12-24: d2_DrawTextButton RELOC to NEAR_MATCHING; two fixed native addresses became the variables, graded similarity falls from 100 to 98.04 (16 instructions).
-GOLD 0x0046d3c0 Matching edit 2026-12-25: d2_RenderAllElements SIZE_MISMATCH to STUB; graded similarity rises from 67.43 to 98.06. The size now equals the native size, where the label counts equal byte positions and one shifted instruction moves the rest.
-GOLDDE 0x0046d3d0 Matching edit 2026-12-25: d2_RenderAllElements SIZE_MISMATCH to STUB; graded similarity rises from 66.94 to 97.62, same cause as GOLD.
-GOLD 0x00515990 Matching edit 2026-12-25: io_AppendText SIZE_MISMATCH to STUB; graded similarity rises from 92.35 to 95.81. The size now equals the native size, where the label counts equal byte positions and one shifted instruction moves the rest.
-GOLDDE 0x00515960 Matching edit 2026-12-25: io_AppendText SIZE_MISMATCH to STUB; graded similarity rises from 91.76 to 95.16, same cause as GOLD.
 GOLD 0x005deaf3 Provider correction 2026-12-25: _initterm loses SIZE_MISMATCH; the row is a stock library member (LIBC crt0dat.obj), the verdict came from a retired C copy.
 GOLD 0x005e3a71 Provider correction 2026-12-25: _un_inc loses SIZE_MISMATCH; the row is a stock library member (LIBC input.obj), the verdict came from a retired C copy.
 

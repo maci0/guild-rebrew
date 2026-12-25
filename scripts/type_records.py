@@ -3446,9 +3446,13 @@ def parse_rebrew_test_targets(stdout: str) -> dict[str, list[GateRowVerdict]] | 
     if not isinstance(targets, dict):
         return None
     parsed: dict[str, list[GateRowVerdict]] = {}
-    for tgt, val in targets.items():
-        if not isinstance(val, dict) or "skipped" in val:
+    for tgt, outcome in targets.items():
+        if not isinstance(outcome, dict) or "skipped" in outcome:
             continue
+        # A failed target keeps its rows under "result", beside "error".
+        nested = outcome.get("result")
+        has_rows = isinstance(nested, dict) and ("results" in nested or "status" in nested)
+        val: dict[str, Any] = nested if has_rows else outcome
         rows_raw: list[dict[str, Any]]
         if "results" in val and isinstance(val["results"], list):
             rows_raw = val["results"]
@@ -3541,6 +3545,8 @@ def verdicts_identical(
 ) -> bool:
     if not before or set(before.keys()) != set(after.keys()):
         return False
+    if any(r.status == "COMPILE_ERROR" for rows in before.values() for r in rows):
+        return False  # nothing was measured
     for tgt, b_rows in before.items():
         a_rows = after[tgt]
         if len(b_rows) != len(a_rows):

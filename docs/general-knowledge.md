@@ -51,8 +51,8 @@ count); the linker writes one per tool and build that contributed an object.
 | `server.dll` (German) | 2003-10-01 | VC6 Processor Pack C, build 9044 (37 objects) | LIBCMT (`/MT`) | Visual Studio .NET 2003 Platform SDK subset (Implib 7.10: 7 x 2179, 2 x 2067) | zlib 1.1.3, minizip `unzip.c` |
 | `Europa1400Gold_TL.exe` | 2004-01-09 | Processor Pack, build 9044 (154 objects) | LIBCMT (`/MT`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | DirectX 8.1 SDK `d3dx8.lib`; `d3d8.lib`, `ddraw.lib`, `dinput8.lib`, `dxguid.lib` and `strmiids.lib` of VS .NET 2003; Miles 6.1c `mss32.lib`, zlib, minizip |
 | `GildeGold_TL.exe` (German) | 2003-10-01 | same Rich entries as `Europa1400Gold_TL.exe` | LIBCMT | same | same |
-| `Europa1400Gold.exe` | 2004-01-08 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | DirectDraw and DirectInput import libraries (Implib 7.00 9210), Miles `mss32.lib`, zlib, minizip |
-| `GildeGold.exe` (German) | 2003-10-01 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067), plus three VC6 import objects of build 9049 | same imported DLLs and functions as `Europa1400Gold.exe` |
+| `Europa1400Gold.exe` | 2004-01-08 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | `dinput.lib`, `ddraw.lib` (Implib 7.00 9210), `dxguid.lib` and `strmiids.lib` of VS .NET 2003, Miles `mss32.lib`, zlib, minizip |
+| `GildeGold.exe` (German) | 2003-10-01 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067), plus three VC6 import objects of build 9049 | as `Europa1400Gold.exe`, but `dinput.lib` of the DirectX 7.0 SDK |
 
 The code was compiled with VC6, not VC7. Visual Studio .NET 2003 (released
 2003-04-24) contributed only import libraries: its `Vc7\PlatformSDK\Lib` was
@@ -97,14 +97,14 @@ resource section with the same icon 101 in language 0x407; the T&L clients also 
 | 0x0e Masm613 | MASM 6.13 | 7299 | runtime library assembler objects |
 | 0x0c AliasObj60 | alias objects | 7291 | OLDNAMES, one per old runtime name the sources call (T&L clients x10) |
 | 0x01 Import0 | short import members | 0 | every image (English server 126, German server 127) |
-| 0x13 Linker512 | VC6 import libraries | 8034, 9049 | English server x9 (8034); `GildeGold.exe` x3 (9049, library not identified) |
+| 0x13 Linker512 | VC6 import libraries | 8034, 9049 | English server x9 (8034); `GildeGold.exe` x3 (9049): `dinput.lib` of the DirectX 7.0 SDK ([inputs](directx-inputs.md#directinput-of-german-gold)) |
 | 0x5d Implib710 | VS .NET 2003 import libraries | 2179, 2067 | German server and all clients; `user32.lib` is the only 2067 library ([inputs](platform-sdk-inputs.md)) |
 | 0x5f Utc1310_C | VC 7.1 C | 2179 | T&L clients x1: a `uuid.lib` member of the same SDK |
 | 0x06 Cvtres500 | CVTRES 5.00 | 1735 | clients (resources) |
-| 0x19 Implib700 | VS .NET 2003 DirectX import libraries | 9210 | T&L clients x6 (`d3d8.lib`, `ddraw.lib`, `dinput8.lib`), Gold x4 |
-| 0x1d Utc13_CPP, 0x1c Utc13_C | VC 7.0 C++ and C | 9178 | T&L clients x81 and x4: 80 `d3dx8.lib` members and `dxguid.lib`; `strmiids.lib` and `dinput8.lib`. Gold x1 and x3: provider not identified |
+| 0x19 Implib700 | VS .NET 2003 DirectX import libraries | 9210 | T&L clients x6 (`d3d8.lib`, `ddraw.lib`, `dinput8.lib`), Gold x4 (`dinput.lib`, `ddraw.lib`), German Gold x2 (`ddraw.lib`) |
+| 0x1d Utc13_CPP, 0x1c Utc13_C | VC 7.0 C++ and C | 9178 | T&L clients x81 and x4: 80 `d3dx8.lib` members and `dxguid.lib`; `strmiids.lib` and `dinput8.lib`. Gold x1 (`dxguid.lib`) and x3 (`strmiids.lib`, two data-format objects of `dinput.lib`), German Gold x1 and x1 (its `dinput.lib` objects are unstamped) |
 | 0x12 Masm614 | MASM 6.14 | 8444 | T&L clients x1, matching the one in `d3dx8.lib` |
-| 0x00 | unstamped objects | 0 | T&L clients x8: `d3dx8.lib` members |
+| 0x00 | unstamped objects | 0 | T&L clients x8: `d3dx8.lib` members; German Gold x2: `dinput.lib` of the DirectX 7.0 SDK |
 
 ### Import libraries
 
@@ -147,7 +147,16 @@ Five images used VC6 SP5 + Processor Pack + VS .NET 2003 Platform SDK import lib
 | `Europa1400Gold.exe` (English) | 2004-01-08 11:04 | 0x30 9044 x157 | 834 / 0 | 0x5d 2179 x13, 2067 x2 | 10 Units paths (as `GildeGold.exe`) |
 | `Europa1400Gold_TL.exe` (English) | 2004-01-09 16:09 | 0x30 9044 x154 | 849 / 0 | 0x5d 2179 x13, 2067 x2 | 2 Units paths (as `GildeGold_TL.exe`) + PDB path |
 
-All six share LINK 6.00.8447 and LIBCMT/LIBC build 8047. All German images linked within 16 minutes on 2003-10-01; English clients followed three weeks after English server. `rebrew toolchain detect` accepts `msvc-6.0-sp5` for English server only and `msvc-6.0-sp5-pp` for the other five. `GildeGold.exe`'s three 0x13/9049 import objects are absent from `Europa1400Gold.exe` (library unidentified). `SERVER_GAME_PATH` in `server.c` defaults to `\project\DieGilde\game\` (English) vs `\project\DieGildeAddon\game\` (German).
+All six share LINK 6.00.8447 and LIBCMT or LIBC objects of build 8047. The
+German server and both German clients were linked within 16 minutes of each
+other on 2003-10-01, one release build. The English clients follow three
+weeks after the English server. Compare counts come from
+`rebrew toolchain detect`, which accepts `msvc-6.0-sp5` for the English
+server only and `msvc-6.0-sp5-pp` for the other five. `GildeGold.exe`'s
+three 0x13 build 9049 import objects are not in `Europa1400Gold.exe`: it linked the
+`dinput.lib` of the DirectX 7.0 SDK. The default `GamePath` in `server.c`
+(`SERVER_GAME_PATH`) is `\project\DieGilde\game\` in the English server and
+`\project\DieGildeAddon\game\` in the German one.
 
 Embedded paths (`D:\Develop\DieGildeAddOnServer\server.c`, `D:\Develop\DieGildeAddOn\{game,command,auxillary,loadsave}\...`, `D:\Develop\Units\{vfs,net,m_alloc,Error}\...`, client `D:\develop\units\net\net.c`, `D:\develop\Units\d3\...`, PDB path) show one shared source tree (case varies within a single client and reflects project references, not machines).
 

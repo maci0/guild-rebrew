@@ -46,10 +46,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Scheduled | tick |  | 0 Scheduled | No case for 0: the handler returns. |  |  | `he_RunAction0x17:3` |
-| 1 | 0 Scheduled | set-3 |  | 3 Hold | The meeting moves to step 3. Which code sends this and what step 3 means for the player is unknown; the handler only keeps the record alive there. |  |  | `cm_ExSetHE:18` |
+| 1 | 0 Scheduled | set-3 |  | 3 Hold | The meeting moves to step 3. Which code sends this and what step 3 means for the player is unknown; the handler only keeps the record alive there. |  |  | `cm_ExSetHE:19` |
 | 2 | 3 Hold | tick |  | 3 Hold | The meeting is still in step 3. The record asks to be looked at again in one minute. | `rearmed++` | `gm_AddTime` | `he_RunAction0x17:5` |
-| 3 | 0 Scheduled | set-9 |  | 9 Done | The meeting is declared finished before it reached step 3. The sender is unknown. |  |  | `cm_ExSetHE:18` |
-| 4 | 3 Hold | set-9 |  | 9 Done | The meeting is declared finished. The sender is unknown. |  |  | `cm_ExSetHE:18` |
+| 3 | 0 Scheduled | set-9 |  | 9 Done | The meeting is declared finished before it reached step 3. The sender is unknown. |  |  | `cm_ExSetHE:19` |
+| 4 | 3 Hold | set-9 |  | 9 Done | The meeting is declared finished. The sender is unknown. |  |  | `cm_ExSetHE:19` |
 | 5 | 9 Done | tick |  | Freed | The finished meeting is removed from the action list. |  | `he_FreeAction` | `he_RunAction0x17:9` |
 
 ## Events
@@ -72,6 +72,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunAction0x17` | C source | RELOC | GOLDTL `0x00561280` | [`he_RunAction0x17.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x17.c) |
 | `he_InitAction0x17` | C source | EXACT | GOLDTL `0x00561250` | [`he_InitAction0x17.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAction0x17.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

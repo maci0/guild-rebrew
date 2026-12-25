@@ -11366,3 +11366,4 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-25	GOLDDE.0x00633df8	g_633df8	d3_InteriorSupermap	inferred	high	GOLDTL.0x006b89e4	Same operand of d3_InitUniverse and d3_SelectSceneContext.
 2026-12-25	GOLD.0x006ed9f8		d2_UnreferencedGfxBuffer	inferred	low		10,836 bytes of .bss without a reference; owner GFX.c, type and extent as one variable are inferred
 2026-12-25	GOLDDE.0x006ed9f8		d2_UnreferencedGfxBuffer	inferred	low		10,836 bytes of .bss without a reference; owner GFX.c, type and extent as one variable are inferred
+2026-12-25	GOLDTL.0x0045d5f0	GetStaticDataPointer	get_crc_table	attested	high	-	zlib 1.1.3 crc32.c: returns crc_table and stands directly before crc32.

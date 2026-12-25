@@ -34,6 +34,12 @@
       "va": "0x00520f10",
       "basis": "source",
       "status": "RELOC"
+    },
+    {
+      "function": "main_RunFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source"
     }
   ],
   "variables": [

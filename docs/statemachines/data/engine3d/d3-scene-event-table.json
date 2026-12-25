@@ -37,6 +37,12 @@
       "module": "GOLDDETL",
       "va": "0x004344f0",
       "basis": "source"
+    },
+    {
+      "function": "d3_ClearSceneState",
+      "module": "GOLDTL",
+      "va": "0x00442e30",
+      "basis": "source"
     }
   ],
   "variables": [

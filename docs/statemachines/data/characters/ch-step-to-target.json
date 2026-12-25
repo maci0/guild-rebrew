@@ -12,6 +12,12 @@
       "module": "GOLDTL",
       "va": "0x00405760",
       "basis": "source"
+    },
+    {
+      "function": "ch_BuildWalkPath",
+      "module": "GOLDTL",
+      "va": "0x004094c0",
+      "basis": "source"
     }
   ],
   "variables": [

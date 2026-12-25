@@ -81,6 +81,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_InitEntlassen` | C source | RELOC | GOLDTL `0x005660d0` | [`he_InitEntlassen.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitEntlassen.c) |
 | `he_HandleEntlassen` | C source | RELOC | GOLDTL `0x00566110` | [`he_HandleEntlassen.c`](../../../../src/Develop/DieGildeAddOn/game/he_HandleEntlassen.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Notes
 

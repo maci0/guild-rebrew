@@ -5,15 +5,15 @@
 <text class="t" x="32" y="66">1430 machines, 7846 states, 16687 transitions</text>
 <text class="big" x="948" y="72" text-anchor="end">100.0%</text>
 <rect x="32" y="92" width="916" height="10" rx="5" fill="#1b2860"/>
-<rect x="32.0" y="92" width="392.7" height="10" fill="#e3b44b"/>
-<rect x="424.7" y="92" width="344.1" height="10" fill="#9a7a33"/>
-<rect x="768.8" y="92" width="17.1" height="10" fill="#3fbf68"/>
-<rect x="785.8" y="92" width="162.2" height="10" fill="#2f3b6e"/>
+<rect x="32.0" y="92" width="392.8" height="10" fill="#e3b44b"/>
+<rect x="424.8" y="92" width="344.1" height="10" fill="#9a7a33"/>
+<rect x="768.9" y="92" width="17.1" height="10" fill="#3fbf68"/>
+<rect x="786.0" y="92" width="162.0" height="10" fill="#2f3b6e"/>
 <rect x="32" y="116" width="10" height="10" rx="2" fill="#e3b44b"/><text class="s" x="48" y="125">machine 2463</text>
 <rect x="164" y="116" width="10" height="10" rx="2" fill="#9a7a33"/><text class="s" x="180" y="125">part-of 2158</text>
 <rect x="296" y="116" width="10" height="10" rx="2" fill="#4f7fd6"/><text class="s" x="312" y="125">twin 0</text>
 <rect x="428" y="116" width="10" height="10" rx="2" fill="#3fbf68"/><text class="s" x="444" y="125">lookup 107</text>
-<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1017</text>
+<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1016</text>
 <rect x="692" y="116" width="10" height="10" rx="2" fill="#5b6485"/><text class="s" x="708" y="125">library 0</text>
 <rect x="824" y="116" width="10" height="10" rx="2" fill="#d8463f"/><text class="s" x="840" y="125">unruled 0</text>
 <text class="s" x="32" y="159">actions</text>
@@ -4341,7 +4341,7 @@
 <rect x="579" y="1013" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>rt_CloneRoutePoints</title></rect>
 <rect x="590" y="1013" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>rt_FreeRoutePoints</title></rect>
 <text class="s" x="32" y="1045">runtime</text>
-<text class="n" x="948" y="1045" text-anchor="end">224/224</text>
+<text class="n" x="948" y="1045" text-anchor="end">223/223</text>
 <rect x="150" y="1036" width="9" height="9" rx="1.5" fill="#e3b44b"><title>AnalyzeInstruction</title></rect>
 <rect x="161" y="1036" width="9" height="9" rx="1.5" fill="#e3b44b"><title>CloseVfsStream</title></rect>
 <rect x="172" y="1036" width="9" height="9" rx="1.5" fill="#e3b44b"><title>CrashDumpClientUnhandledExceptionFilter</title></rect>
@@ -4529,43 +4529,42 @@
 <rect x="458" y="1058" width="9" height="9" rx="1.5" fill="#9a7a33"><title>txt_SaveTextFile</title></rect>
 <rect x="469" y="1058" width="9" height="9" rx="1.5" fill="#3fbf68"><title>evt_ClassifyScriptType</title></rect>
 <rect x="480" y="1058" width="9" height="9" rx="1.5" fill="#3fbf68"><title>txt_FindEntryIndex</title></rect>
-<rect x="491" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>GetStaticDataPointer</title></rect>
-<rect x="502" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>SaveBMP24</title></rect>
-<rect x="513" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>SaveBMP8</title></rect>
-<rect x="524" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_rd_array_debug</title></rect>
-<rect x="535" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_rd_array_quick</title></rect>
-<rect x="546" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_rd_block_quick</title></rect>
-<rect x="557" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_rd_buffer</title></rect>
-<rect x="568" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_wr_buffer</title></rect>
-<rect x="579" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bmp_padding_after_save</title></rect>
-<rect x="590" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_CalcScriptMemSize</title></rect>
-<rect x="601" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindChildScript</title></rect>
-<rect x="612" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindCommand</title></rect>
-<rect x="623" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindDefinition</title></rect>
-<rect x="634" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindLogicalOp</title></rect>
-<rect x="645" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindScriptById</title></rect>
-<rect x="656" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindScriptByName</title></rect>
-<rect x="667" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindSymbol</title></rect>
-<rect x="678" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_GetDefaultParseResult</title></rect>
-<rect x="689" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_GetLoadAndRunGfxScriptFunc</title></rect>
-<rect x="700" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_ImportCommand</title></rect>
-<rect x="711" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_MatchTokenPrefix</title></rect>
-<rect x="722" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_NormalizeScriptSource</title></rect>
-<rect x="733" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_ProcessString</title></rect>
-<rect x="744" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_RegisterVariable</title></rect>
-<rect x="755" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_SeekSemicolon</title></rect>
-<rect x="766" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_SkipBlock</title></rect>
-<rect x="777" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomFloat01</title></rect>
-<rect x="788" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomFloat01Squared</title></rect>
-<rect x="799" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomMod</title></rect>
-<rect x="810" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomQuadratic</title></rect>
-<rect x="821" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomRange</title></rect>
-<rect x="832" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>srv_SeedRandom</title></rect>
-<rect x="843" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>srv_SeedRandomWithTime</title></rect>
-<rect x="854" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>txt_SkipLeadingSpaces</title></rect>
-<rect x="865" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>txt_TrimTrailingSpaces</title></rect>
-<rect x="876" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vfs_CalcBmpAverageColor</title></rect>
-<rect x="887" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vfs_ResourceShutdownNoop</title></rect>
+<rect x="491" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>SaveBMP24</title></rect>
+<rect x="502" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>SaveBMP8</title></rect>
+<rect x="513" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_rd_array_debug</title></rect>
+<rect x="524" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_rd_array_quick</title></rect>
+<rect x="535" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_rd_block_quick</title></rect>
+<rect x="546" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_rd_buffer</title></rect>
+<rect x="557" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bio_wr_buffer</title></rect>
+<rect x="568" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>bmp_padding_after_save</title></rect>
+<rect x="579" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_CalcScriptMemSize</title></rect>
+<rect x="590" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindChildScript</title></rect>
+<rect x="601" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindCommand</title></rect>
+<rect x="612" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindDefinition</title></rect>
+<rect x="623" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindLogicalOp</title></rect>
+<rect x="634" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindScriptById</title></rect>
+<rect x="645" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindScriptByName</title></rect>
+<rect x="656" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_FindSymbol</title></rect>
+<rect x="667" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_GetDefaultParseResult</title></rect>
+<rect x="678" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_GetLoadAndRunGfxScriptFunc</title></rect>
+<rect x="689" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_ImportCommand</title></rect>
+<rect x="700" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_MatchTokenPrefix</title></rect>
+<rect x="711" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_NormalizeScriptSource</title></rect>
+<rect x="722" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_ProcessString</title></rect>
+<rect x="733" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_RegisterVariable</title></rect>
+<rect x="744" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_SeekSemicolon</title></rect>
+<rect x="755" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>evt_SkipBlock</title></rect>
+<rect x="766" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomFloat01</title></rect>
+<rect x="777" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomFloat01Squared</title></rect>
+<rect x="788" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomMod</title></rect>
+<rect x="799" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomQuadratic</title></rect>
+<rect x="810" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>gm_RandomRange</title></rect>
+<rect x="821" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>srv_SeedRandom</title></rect>
+<rect x="832" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>srv_SeedRandomWithTime</title></rect>
+<rect x="843" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>txt_SkipLeadingSpaces</title></rect>
+<rect x="854" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>txt_TrimTrailingSpaces</title></rect>
+<rect x="865" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vfs_CalcBmpAverageColor</title></rect>
+<rect x="876" y="1058" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>vfs_ResourceShutdownNoop</title></rect>
 <text class="s" x="32" y="1090">server</text>
 <text class="n" x="948" y="1090" text-anchor="end">19/19</text>
 <rect x="150" y="1081" width="9" height="9" rx="1.5" fill="#e3b44b"><title>DllMain</title></rect>
@@ -5803,5 +5802,5 @@
 <rect x="788" y="1281" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>hp_GetProdSellPriceFactor</title></rect>
 <rect x="799" y="1281" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>io_ParseCsvIntList</title></rect>
 <rect x="810" y="1281" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>ls_FreeProdSettings</title></rect>
-<text class="k" x="32" y="1336">5745 of 5745 functions ruled on</text>
+<text class="k" x="32" y="1336">5744 of 5744 functions ruled on</text>
 </svg>

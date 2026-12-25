@@ -248,9 +248,14 @@ def parse_test_json(stdout: str) -> dict[str, tuple[str, str, str]] | None:
     if not isinstance(targets, dict):
         return None
     rows: dict[str, tuple[str, str, str]] = {}
-    for target, entry in targets.items():
-        if not isinstance(entry, dict) or "skipped" in entry:
+    for target, outcome in targets.items():
+        if not isinstance(outcome, dict) or "skipped" in outcome:
             continue
+        # A failed target keeps its rows under "result", beside "error".
+        nested = outcome.get("result") if "error" in outcome else None
+        entry = nested if isinstance(nested, dict) else outcome
+        if "status" not in entry and "results" not in entry:
+            return None
         results = entry.get("results", [entry])
         for row in results if isinstance(results, list) else []:
             if not isinstance(row, dict):
@@ -311,8 +316,9 @@ def process_file(
         baseline = _rows(root, rel, timeout)
     finally:
         _restore(meta, before)
-    if not baseline:
-        report.skipped.extend((c, "no rebrew test rows") for c in viable)
+    if not baseline or any(row[0] == "COMPILE_ERROR" for row in baseline.values()):
+        reason = "source does not compile" if baseline else "no rebrew test rows"
+        report.skipped.extend((c, reason) for c in viable)
         return
     kept: list[Candidate] = []
     if _trial(root, rel, original, viable, baseline, timeout):

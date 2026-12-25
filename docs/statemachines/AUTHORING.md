@@ -49,6 +49,13 @@ Run `bun run refs` (in `tools/fsm-atlas`) to sync references with working-tree C
 
 `bun run src/cli.ts where gm_Open:12` (or `where file.c:12`) translates between forms. `bun run check` fails on broken/out-of-range refs and warns when cited bodies drift from `refs.json`.
 
+`validate`, `check` and `build` also reject a transition `src` whose line holds
+no code that a program compiles, or that lies outside the machine's code: the
+functions in its `sources`, those of machines its states link to, functions that
+call one of these, and tables, macros and types its own functions use. Read the
+cited C, then correct the line, or add the function to `sources` when the
+machine relies on it. A native address is not checked.
+
 ## Simulation semantics
 
 Firing an event takes the first enabled transition (file order, matching state/event, nonzero guard), executes transition `actions` then target `entry` actions, then follows enabled eventless transitions (max 64; `choice` states have only eventless exits).

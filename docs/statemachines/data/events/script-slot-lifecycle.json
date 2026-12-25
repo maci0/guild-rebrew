@@ -61,6 +61,12 @@
       "module": "GOLD",
       "va": "0x0040b6f0",
       "basis": "source"
+    },
+    {
+      "function": "ecmd_Sleep",
+      "module": "GOLDTL",
+      "va": "0x0040c630",
+      "basis": "source"
     }
   ],
   "variables": [

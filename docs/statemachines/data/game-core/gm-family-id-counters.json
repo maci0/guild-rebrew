@@ -25,6 +25,12 @@
       "module": "GOLDTL",
       "va": "0x00509570",
       "basis": "source"
+    },
+    {
+      "function": "srv_RecvGame",
+      "module": "SERVER",
+      "va": "0x10014260",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -214,7 +220,7 @@
         "human = loaded_human"
       ],
       "doc": "A loaded game continues numbering where the saved game stopped. The common counter is restored too; the model keeps its value.",
-      "src": "srv_RecvGame:46"
+      "src": "srv_RecvGame:46-47"
     }
   ],
   "notes": [

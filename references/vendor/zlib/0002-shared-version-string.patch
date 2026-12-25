@@ -15,7 +15,8 @@ compress.c. The German build uses compress.c. The English build leaves compress.
 object to the Rich header (docs/msvc6-link-layout.md 5f) and moves the stock
 CRT load order. Until the composition admits compress.obj, a named array
 defined before the pointer gives the same 12 bytes. vfs.c references the
-array as g_zlib_version.
+array as g_zlib_version. The clients keep the pooled literal, which compress.c
+uses first.
 
 --- a/deflate.c
 +++ b/deflate.c
@@ -23,11 +24,11 @@ array as g_zlib_version.
  
  #include "deflate.h"
  
-+#if defined(REBREW_SERVERDE)
-+#define g_zlib_version ZLIB_VERSION
-+#else
-+/* English link: the named string precedes the static version pointer. */
++#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
++/* English server link: the named string precedes the static version pointer. */
 +char g_zlib_version[] = ZLIB_VERSION;
++#else
++#define g_zlib_version ZLIB_VERSION
 +#endif
 +
  const char deflate_copyright[] =
@@ -48,10 +49,10 @@ array as g_zlib_version.
  #include "zutil.h"
  #include "infblock.h"
  
-+#if defined(REBREW_SERVERDE)
-+#define g_zlib_version ZLIB_VERSION
-+#else
++#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 +extern char g_zlib_version[];
++#else
++#define g_zlib_version ZLIB_VERSION
 +#endif
 +
  struct inflate_blocks_state {int dummy;}; /* for buggy compilers */

@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No script | update | `wants_script && file_exists` | Script running | The lowest variant number not used by another character in the room is picked, so two workers do not stand at the same spot, and the script is started for this character. | `started++` | `evt_LoadScript` `evt_CallScriptFunction` | `d3_UpdateBuildingSceneScripts:181` |
 | 1 | No script | update |  | No script | No script is wanted, or the scene has no script file for this job: the character just stands there. |  |  | `d3_UpdateBuildingSceneScripts:175` |
-| 2 | Script running | update | `wants_script` | Script running | The character is already animated and still has the same reason to be. |  | `evt_FindScriptById` | `d3_UpdateBuildingSceneScripts:132` |
+| 2 | Script running | update | `wants_script` | Script running | The character is already animated and still has the same reason to be. |  | `evt_FindScriptById` | `d3_UpdateBuildingSceneScripts:131` |
 | 3 | Script running | update | `must_stop && is_job_script` | Exit requested | Work is over (closing time, a new order, or the character is no longer employed here), so the work loop is asked to end. |  | `evt_RequestScriptExit` | `d3_UpdateBuildingSceneScripts:208` |
 | 4 | Script running | update |  | Script running | No reason to stop, or the running script is not a job script: it is left alone. |  |  | `d3_UpdateBuildingSceneScripts:188` |
 | 5 | Exit requested | update |  | Exit requested | The script is still winding down. |  |  | `d3_UpdateBuildingSceneScripts:131` |

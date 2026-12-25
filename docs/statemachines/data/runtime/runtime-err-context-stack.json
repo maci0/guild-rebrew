@@ -299,7 +299,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "tr_AllocTraceBuffer:78",
+      "src": "tr_FreeStartupBuffer:21",
       "doc": "Freeing a stack that was never allocated is a programming error and stops in the debugger."
     },
     {
@@ -325,7 +325,7 @@
         "trap = 1"
       ],
       "doc": "Frames are still pushed (base < top). Nothing is freed.",
-      "src": "tr_AllocTraceBuffer:78"
+      "src": "tr_FreeStartupBuffer:21"
     }
   ],
   "notes": [

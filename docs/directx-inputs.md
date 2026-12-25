@@ -5,7 +5,8 @@ libraries of the Visual Studio .NET 2003 Platform SDK
 ([download](platform-sdk-inputs.md)). `rebrew-project.toml` names them in
 `external_libs`, in the original's order. Gold and German Gold select only
 `references/dxsdk8/lib/ddraw.lib` (`DDRAW`): the `DDRAW.lib` of the compiler image
-lacks `DirectDrawEnumerateExA`, which both originals import.
+lacks `DirectDrawEnumerateExA`, which both originals import. The original German Gold
+also took `dinput.lib` from the [DirectX 7.0 SDK](#directinput-of-german-gold).
 
 CMake never fetches these files. A T&L configure fails when one is missing, and
 `cmake/verify-sdk-inputs.cmake` fails when a present archive mismatches its pinned
@@ -58,6 +59,34 @@ SUMS
 ```
 
 Keep these files unchanged.
+
+### DirectInput of German Gold
+
+`GildeGold.exe` holds three Rich records of build 9049 (product 0x13) and two unstamped
+objects that `Europa1400Gold.exe` lacks. They are the import objects and the two
+data-format objects of the DirectX 7.0 SDK's `dinput.lib`. English Gold linked the
+[Visual Studio .NET 2003 file](platform-sdk-inputs.md); the DirectX 8.0 SDK's (0x25/8755) fits
+neither. The CMake link does not select this file yet; it
+takes `DINPUT.lib` of the compiler image.
+
+| Path | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `references/dxsdk7/lib/dinput.lib` | 19,022 | `ede4f49490d0b3569fb70be3efc967e82b71ad3e03548649f41792cde82c3332` |
+
+archive.org serves the file from the SDK's disc image (item `ms-dx70-sdk`). From the
+checkout root:
+
+```sh
+(
+  set -eu
+  mkdir -p references/dxsdk7/lib
+  curl -fL --proto '=https' -o references/dxsdk7/lib/dinput.lib \
+    https://archive.org/download/ms-dx70-sdk/Dx7.iso/DXF/lib/dinput.lib
+  sha256sum -c <<'SUMS'
+ede4f49490d0b3569fb70be3efc967e82b71ad3e03548649f41792cde82c3332  references/dxsdk7/lib/dinput.lib
+SUMS
+)
+```
 
 ## Library order
 

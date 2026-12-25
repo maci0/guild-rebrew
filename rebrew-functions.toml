@@ -779973,16 +779973,65 @@ name = "compress"
 
 ["GOLDTL.0x0045d5f0"]
 size = 6
+updated_by = "test"
+updated_at = "2026-12-25T03:00:50+00:00"
+file = "references/zlib/crc32.c"
+symbol = "_get_crc_table"
+kind = "LIBRARY"
+name = "get_crc_table"
 status = "RELOC"
+similarity = 100.0
+
+["GOLDTL.0x0045d5f0".verification]
+source_hash = "9034bdc45f7cb77e66584bf86fb5bfdd6095dedac5fb8ffdee798ac623836ddf"
+reference_hash = "3c04d6da4617578df0b61c03ad8ca905af1188195e256c1ea4389913dfc36933"
+reference_size = "6"
+headers_hash = "74e2843fbd2b61570fcadc8befaa8c01681aaaa2c1295461a1a832fd9fa68f2d"
+compiler_hash = "36f987293f1b50cd7d934e1f00b53c67b2b8187bc7f3e253b4fd69b826195101"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x45d5f0"
+context_hash = ""
+defines = "(none)"
+input_hash = "873eccd5ca421ec28af4c43b03f2b0ca9322f445b78ef8f8bec1cb087e1d4ca7"
+aligned_pairs = 2
+target_instructions = 2
+candidate_instructions = 2
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-25T03:00:50+00:00"
+
+[["GOLDTL.0x0045d5f0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "EXACT"
+changed_at = "2026-10-25T11:55:04.187115+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0045d5f0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-24T20:27:50.993779+00:00"
 updated_by = "verify"
-updated_at = "2026-12-24T20:27:50+00:00"
+
+[["GOLDTL.0x0045d5f0".binding_history]]
+action = "retire"
+reason = "zlib's accessor of crc_table (crc32.c): it returns the table and stands directly before crc32 at 0x0045d600"
+changed_at = "2026-12-25T03:00:15.662500+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0045d5f0".binding_history.previous]
+size = 6
+status = "RELOC"
 file = "src/Develop/Units/vfs/GetStaticDataPointer.c"
 symbol = "_GetStaticDataPointer"
 name = "GetStaticDataPointer"
 kind = "FUNCTION"
 similarity = 100.0
 
-["GOLDTL.0x0045d5f0".verification]
+["GOLDTL.0x0045d5f0".binding_history.previous.verification]
 source_hash = "9f1c63c109cb1d8a6593f1055b4849e4088f06ef91126340a828ded1308d123f"
 reference_hash = "3c04d6da4617578df0b61c03ad8ca905af1188195e256c1ea4389913dfc36933"
 reference_size = "6"
@@ -780004,17 +780053,44 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T20:27:50+00:00"
 
-[["GOLDTL.0x0045d5f0".status_history]]
-old_status = "SIZE_MISMATCH"
-new_status = "EXACT"
-changed_at = "2026-10-25T11:55:04.187115+00:00"
-updated_by = "test"
+["GOLDTL.0x0045d5f0".binding_history.replacement]
 
-[["GOLDTL.0x0045d5f0".status_history]]
-old_status = "EXACT"
-new_status = "RELOC"
-changed_at = "2026-12-24T20:27:50.993779+00:00"
-updated_by = "verify"
+[["GOLDTL.0x0045d5f0".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/crc32.c provides _get_crc_table."
+changed_at = "2026-12-25T03:00:22.830487+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0045d5f0".binding_history.previous]
+size = 6
+
+["GOLDTL.0x0045d5f0".binding_history.previous.verification]
+source_hash = "9f1c63c109cb1d8a6593f1055b4849e4088f06ef91126340a828ded1308d123f"
+reference_hash = "3c04d6da4617578df0b61c03ad8ca905af1188195e256c1ea4389913dfc36933"
+reference_size = "6"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "9925cd31485b54abd5d562e6c473a452dc0432ccfc67057d9ff6816ebfc9c88f"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x45d5f0"
+context_hash = ""
+defines = "(none)"
+input_hash = "c8d04465fef0be5334d5b47abfb0422b0e9970f579ecedeee776fca848d582c7"
+aligned_pairs = 2
+target_instructions = 2
+candidate_instructions = 2
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-24T20:27:50+00:00"
+
+["GOLDTL.0x0045d5f0".binding_history.replacement]
+file = "references/zlib/crc32.c"
+symbol = "_get_crc_table"
+kind = "LIBRARY"
+name = "get_crc_table"
 ["GOLDTL.0x0045d600"]
 size = 309
 status = "RELOC"

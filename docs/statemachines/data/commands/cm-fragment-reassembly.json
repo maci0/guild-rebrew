@@ -18,6 +18,12 @@
       "module": "GOLDTL",
       "va": "0x004c4250",
       "basis": "source"
+    },
+    {
+      "function": "cm_EnqueueCommand",
+      "module": "GOLDTL",
+      "va": "0x004c49f0",
+      "basis": "source"
     }
   ],
   "variables": [

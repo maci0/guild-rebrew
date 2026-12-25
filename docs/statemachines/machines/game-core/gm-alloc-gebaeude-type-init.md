@@ -95,7 +95,7 @@ stateDiagram-v2
 | 8 | Before switch | dispatch | `type >= 0x48 && type <= 0x4a` | 0x48..0x4a graveyard | Graveyard prototypes get their grave field, and up to three free graves are filled with invented dead people at once. gv_SpawnEntities does it on the servers, gm_AssignBuildingResidents on the clients. |  | `gv_AllocGraveyardField` `gv_SpawnEntities` | `gm_AllocGebaeude:513` |
 | 9 | Before switch | dispatch | `type >= 0x4b && type <= 0x4d` | 0x4b..0x4d AHM_INFO | Prototypes 0x4b to 0x4d get an AHM_INFO block, the alchemist workshop data, marked as empty. |  | `m_alloc` | `gm_AllocGebaeude:519` |
 | 10 | Before switch | dispatch |  | default | Nothing kind specific to do. |  |  | `gm_AllocGebaeude:526` |
-| 11 | 0x1e PlantMap | automatic |  | 0x1f, 0x20 | The building with the plant map also gets the start values of prototypes 0x1f and 0x20, because the case falls through. | `f30 = 0x64`<br>`f49 = 0x3f4ccccd` |  | `gm_AllocGebaeude:487` |
+| 11 | 0x1e PlantMap | automatic |  | 0x1f, 0x20 | The building with the plant map also gets the start values of prototypes 0x1f and 0x20, because the case falls through. | `f30 = 0x64`<br>`f49 = 0x3f4ccccd` |  | `gm_AllocGebaeude:490` |
 | 12 | 4..7 timestamp and owner id | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:452` |
 | 13 | 0xb..0xd | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:505` |
 | 14 | 0xe..0x10 | automatic |  | Prototype 0x26 patch | The case is finished and control leaves the switch. |  |  | `gm_AllocGebaeude:512` |

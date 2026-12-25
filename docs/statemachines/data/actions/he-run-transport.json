@@ -18,6 +18,12 @@
       "module": "GOLDTL",
       "va": "0x0055d0d0",
       "basis": "source"
+    },
+    {
+      "function": "he_StepTransportCart",
+      "module": "GOLDTL",
+      "va": "0x0055d770",
+      "basis": "source"
     }
   ],
   "variables": [

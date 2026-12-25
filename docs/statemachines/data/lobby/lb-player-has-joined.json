@@ -207,7 +207,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lb_ExPlayerHasJoined:145"
+      "src": "lb_ExPlayerHasJoined:148"
     },
     {
       "from": "refused",

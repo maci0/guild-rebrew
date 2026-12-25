@@ -61,6 +61,12 @@
       "module": "GOLDTL",
       "va": "0x0057f3e0",
       "basis": "source"
+    },
+    {
+      "function": "d2_ShutdownTutorial",
+      "module": "GOLDTL",
+      "va": "0x00580c20",
+      "basis": "source"
     }
   ],
   "variables": [

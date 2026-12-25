@@ -115,6 +115,8 @@ stateDiagram-v2
 | `he_RunBardeEvent` | C source | RELOC | GOLDTL `0x00555d30` | [`he_RunBardeEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBardeEvent.c) |
 | `he_InitAction0x6bGedicht` | C source | RELOC | GOLDTL `0x00555cd0` | [`he_InitAction0x6bGedicht.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAction0x6bGedicht.c) |
 | `he_RunBardeEvent` | C source | RELOC | GOLD `0x0054dcd0` | [`he_RunBardeEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBardeEvent.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

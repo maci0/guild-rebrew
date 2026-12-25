@@ -187,6 +187,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunAssassinAction` | C source | RELOC | GOLDTL `0x00576c90` | [`he_RunAssassinAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAssassinAction.c) |
 | `he_StartAssassinAction` | C source | RELOC | GOLDTL `0x00576b40` | [`he_StartAssassinAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAssassinAction.c) |
+| `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
+| `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 
