@@ -661,9 +661,9 @@ symbol = "DD_DRIVER"
 size = 532
 native_size = 532
 extent = "stride"
-evidence = "Gold 0x41ce00 advances the driver name by 0x214. 0x41cdda loads the GUID pointer at name - 0x114. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after rewriting the callbacks of the file; definition, native extent and offsets unchanged. Rebound 2026-12-24 after fixed addresses in its file became names; definition, native extent and offsets unchanged. Rebound 2026-12-24 after the header split; the definition is unchanged. Rebound 2026-12-24 after a statement order changed in the file; the definition is unchanged. Rebound 2026-12-25 after dd_ExtractDeviceCaps changed in the file; the definition is unchanged. Rebound 2026-12-25 after the device and present functions changed in the file; the definition is unchanged. Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files Layout unchanged; the struct stands in the unit file Rebound 2026-12-25: only comments changed."
+evidence = "Gold 0x41ce00 advances the driver name by 0x214. 0x41cdda loads the GUID pointer at name - 0x114. Rebound 2026-12-25: DD_DRIVER definition, stride 0x214 and offsets (guid=0, description=20, name=276) unchanged after comment/unit changes (compiler-checked)."
 cflags = "/O2 /Gd"
-source_hash = "ed97943f71d6cabc8a8fa017dc69b59e73f90f1cb437a246b24819825b1919f6"
+source_hash = "909b0f2e3ec89f997fc416d6236aa17a8d1abccc69a33080e01e605ae4c3b2e9"
 headers_hash = "b9e5ee2e91e91bfaec9c0abcbcf32112311b003923f7403e59d3d14d04640e13"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"

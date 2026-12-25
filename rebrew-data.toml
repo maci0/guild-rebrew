@@ -168150,9 +168150,12 @@ name = "g_774988"
 type = "char[]"
 
 ["GOLD.0x006f261c"]
-name = "g_6f261c"
+name = "he_LastEventSlot"
 type = "int"
 size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-25T10:41:32+00:00"
 
 ["GOLD.0x006f2680"]
 name = "d2_LobbyChatPrevLineCount"
@@ -173960,9 +173963,12 @@ name = "g_774988"
 type = "char[]"
 
 ["GOLDTL.0x007749d4"]
-name = "g_6f261c"
+name = "he_LastEventSlot"
 type = "int"
 size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-25T10:41:34+00:00"
 
 ["GOLDTL.0x00774e80"]
 name = "g_774e80"
@@ -179609,9 +179615,12 @@ name = "g_774988"
 type = "char[]"
 
 ["GOLDDE.0x006f261c"]
-name = "g_6f261c"
+name = "he_LastEventSlot"
 type = "int"
 size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-25T10:41:37+00:00"
 
 ["GOLDDE.0x006f2680"]
 name = "d2_LobbyChatPrevLineCount"
@@ -185482,9 +185491,12 @@ name = "g_774988"
 type = "char[]"
 
 ["GOLDDETL.0x0071daf4"]
-name = "g_6f261c"
+name = "he_LastEventSlot"
 type = "int"
 size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-25T10:41:39+00:00"
 
 ["GOLDDETL.0x0071dfa0"]
 name = "g_774e80"
