@@ -168705,9 +168705,11 @@ updated_by = "data"
 updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x0075e7a0"]
-name = "g_7e25e0"
+name = "nt_ServerDllDir"
 type = "char[260]"
 size = 260
+updated_by = "data"
+updated_at = "2026-12-25T15:33:38+00:00"
 
 ["GOLD.0x0075e8c4"]
 name = "d2_EnteredBuilding"
@@ -174424,9 +174426,11 @@ name = "g_7e25a0"
 type = "char[]"
 
 ["GOLDTL.0x007e25e0"]
-name = "g_7e25e0"
+name = "nt_ServerDllDir"
 type = "char[260]"
 size = 260
+updated_by = "rename"
+updated_at = "2026-12-25T15:33:10+00:00"
 
 ["GOLDTL.0x007e4408"]
 name = "g_7e4408"
@@ -180162,9 +180166,11 @@ backing = "nt_LocalSessionInfo"
 type = "char[]"
 
 ["GOLDDE.0x0075e7a0"]
-name = "g_7e25e0"
+name = "nt_ServerDllDir"
 type = "char[260]"
 size = 260
+updated_by = "data"
+updated_at = "2026-12-25T15:33:41+00:00"
 
 ["GOLDDE.0x0075e8c4"]
 name = "d2_EnteredBuilding"
@@ -185891,9 +185897,11 @@ name = "g_7e25a0"
 type = "char[]"
 
 ["GOLDDETL.0x0078a960"]
-name = "g_7e25e0"
+name = "nt_ServerDllDir"
 type = "char[260]"
 size = 260
+updated_by = "data"
+updated_at = "2026-12-25T15:33:44+00:00"
 
 ["GOLDDETL.0x0078aae0"]
 name = "sv_EntityGreyTintFlags"

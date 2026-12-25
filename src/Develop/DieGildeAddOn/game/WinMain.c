@@ -97,8 +97,8 @@ extern char main_CmdLineScenario[64];
 extern char d2_MenuPlayerSetup[];
 
 extern ScreenSize main_ScreenSizes[3];
-extern int g_7747ec;       /* 0x007747ec */
-extern char g_7e25e0[260]; /* 0x007e25e0 */
+extern int g_7747ec;              /* 0x007747ec */
+extern char nt_ServerDllDir[260]; /* 0x007e25e0 */
 
 /* ADDRESS: GOLDTL 0x00544c50 */
 /* ADDRESS: GOLDDETL 0x0052b320 */
@@ -133,8 +133,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 	main_LoadMessageFilterMask(io_GameIniPath);
 
 	GetPrivateProfileStringA("Network", "Server", "Server\\Server.dll", nt_ServerDllPath, 0x104, io_GameIniPath);
-	strcpy(g_7e25e0, nt_ServerDllPath);
-	p = strrchr(g_7e25e0, 0x5c);
+	strcpy(nt_ServerDllDir, nt_ServerDllPath);
+	p = strrchr(nt_ServerDllDir, 0x5c);
 	*p = 0;
 	strupr(command);
 
