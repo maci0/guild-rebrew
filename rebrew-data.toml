@@ -178292,13 +178292,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:26+00:00"
 
 ["GOLDTL.0x014ce744"]
-name = "g_14ce744"
+name = "d3_ShadowModeWidth"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "d3d_DeviceCaps"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:18+00:00"
+updated_at = "2026-12-25T15:46:26+00:00"
 
 ["GOLDTL.0x014ce77c"]
 name = "g_14ce77c"
@@ -189998,13 +189998,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:25+00:00"
 
 ["GOLDDETL.0x01473644"]
-name = "g_1473644"
+name = "d3_ShadowModeWidth"
 type = "int"
 size = 4
 storage_kind = "alias"
 backing = "d3d_DeviceCaps"
 updated_by = "data"
-updated_at = "2026-12-24T02:42:31+00:00"
+updated_at = "2026-12-25T15:46:28+00:00"
 
 ["GOLDDETL.0x0147367c"]
 name = "g_14ce77c"

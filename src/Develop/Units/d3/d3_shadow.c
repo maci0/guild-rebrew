@@ -46,23 +46,13 @@
 #define SET_MODE(f)                                                                                                    \
 	(*(int(__stdcall**)(int, int, int, int, int, int, int))(*(int*) d3_Direct3D8 + 0x28))(                             \
 		(int) d3_Direct3D8,                                                                                            \
-		SHADOW_MODE_WIDTH,                                                                                             \
-		SHADOW_MODE_HEIGHT,                                                                                            \
+		d3_ShadowModeWidth,                                                                                            \
+		d3_ShadowModeHeight,                                                                                           \
 		d3_RenderPixelFormat,                                                                                          \
 		1,                                                                                                             \
 		3,                                                                                                             \
 		(f)                                                                                                            \
 	)
-#endif
-
-#if defined(REBREW_GOLDDETL)
-#define SHADOW_MODE_WIDTH g_1473644
-#define SHADOW_MODE_HEIGHT g_147362c
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-#define SHADOW_MODE_WIDTH g_14ce744
-#define SHADOW_MODE_HEIGHT g_14ce72c
 #endif
 
 #if defined(REBREW_GOLD)
@@ -678,14 +668,9 @@ extern void* g_633448;
 extern char g_fb91f0;
 extern int g_fb9240;
 
-#if defined(REBREW_GOLDDETL)
-extern int g_1473644;
-extern int g_147362c;
-#endif
-
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-extern int g_14ce744;
-extern int g_14ce72c;
+#if !defined(REBREW_GOLD)
+extern int d3_ShadowModeWidth;
+extern int d3_ShadowModeHeight;
 #endif
 
 #if !defined(REBREW_GOLD)
