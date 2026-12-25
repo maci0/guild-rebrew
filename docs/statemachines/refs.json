@@ -5942,7 +5942,7 @@
 "io_TranslateKeyCode": {"at":"GOLDTL 0x00411610"},
 "io_TryReadRegistryDword": {"at":"GOLDTL 0x00411390"},
 "io_TryReadRegistryFloat": {"at":"GOLDTL 0x00411490"},
-"io_UpdateMouseClickState": {"at":"GOLDTL 0x00411b80","body":"BTiC4aCrZ8_ZIfoj-NODdwib8_ZGk-P06xKHOswdWaIdwAoIwibwib8_Za1YIdw4JRaLimDeAoIC27wibrbUIQj2xiLpD5cLwib3v1IdwAoIwiblWAklPIdwgOhjfGmDeAoIwibC27wibrbUOV0mDeAoIIdwwibwibwib8_ZjO4LpDj4u5cLwibJWY9TsU4AQARcXXwibPijxKHOswQARcXXwibwibwibaoYe-TyuEXlVaLiC27wibQARwib8_ZkV9LpDQUd5cLwibxovEv5JOZW_tS71wibPijxKHOswS71W_twibwibwib8_Zkab70JpKTYSWwibS71wib8_ZKYyIoLI0hD6EdnaFNMt4K3pI8_ZbBT_dSaaWvFUZUK2w4RakNa9bqFwibFPsDO_Bx5dy115Pdnqwibwibwib8_ZPdHwib","lines":{"59":"io_RightClickDownTick = t;","63":"if (io_ActiveInputState[10] == 0 && io_ActiveInputState[9] != 0) {","66":"io_ActiveInputState[10] = 1;","78":"io_ActiveInputState[8] = 0;","83":"io_RightClickDownTick = 0;"}},
+"io_UpdateMouseClickState": {"at":"GOLDTL 0x00411b80","body":"BTiC4aCrZ8_Z-k7j-NODdwib8_ZGk-P06xKHOswdWaIdwAoIwibwib8_Za1YIdw4JRaLimDeAoIC27wibrbUIQj2xiLpD5cLwib3v1IdwAoIwiblWAklPIdwgOhjfGmDeAoIwibC27wibrbUOV0mDeAoIIdwwibwibwib8_ZjO4LpDj4u5cLwibJWY9TsU4AQARcXXwibPijxKHOswQARcXXwibwibwibaoYe-TyuEXlVaLiC27wibQARwib8_ZkV9LpDQUd5cLwibxovEv5JOZW_tS71wibPijxKHOswS71W_twibwibwib8_Zkab70JpKTYSWwibS71wib8_ZKYyIoLI0hD6EdnaFNMt4K3pI8_ZbBT_dSaaWvFUZUK2w4RakNa9bqFwibFPsDO_Bx5dy115Pdnqwibwibwib8_ZPdHwib","lines":{"59":"io_RightClickDownTick = t;","63":"if (io_ActiveInputState[10] == 0 && io_ActiveInputState[9] != 0) {","66":"io_ActiveInputState[10] = 1;","78":"io_ActiveInputState[8] = 0;","83":"io_RightClickDownTick = 0;"}},
 "io_WriteRegistryDword": {"at":"GOLDTL 0x00411500"},
 "io_WriteRegistryFloat": {"at":"GOLDTL 0x00411550"},
 "io_WriteRegistryString": {"at":"GOLDTL 0x00411520"},
