@@ -96,7 +96,7 @@
       "from": "batch1",
       "to": "wait1",
       "event": "tick",
-      "src": "cm_DistributeStartingWares:59",
+      "src": "cm_DistributeStartingWares:58",
       "doc": "The first batch is out. Wait for it."
     },
     {
@@ -109,7 +109,7 @@
         "cm_PollCommandQueue",
         "cm_ExecCommand"
       ],
-      "src": "cm_DistributeStartingWares:60",
+      "src": "cm_DistributeStartingWares:59",
       "doc": "Not all characters have been confirmed yet. Keep pumping the network."
     },
     {
@@ -124,14 +124,14 @@
         "cm_SendSetAttribute",
         "cm_EndCommandSync"
       ],
-      "src": "cm_DistributeStartingWares:64",
+      "src": "cm_DistributeStartingWares:63",
       "doc": "All characters exist, so their records can be read and the skill changes sent."
     },
     {
       "from": "batch2",
       "to": "wait2",
       "event": "tick",
-      "src": "cm_DistributeStartingWares:81",
+      "src": "cm_DistributeStartingWares:80",
       "doc": "The second batch is out. Wait for it."
     },
     {
@@ -144,14 +144,14 @@
         "cm_PollCommandQueue",
         "cm_ExecCommand"
       ],
-      "src": "cm_DistributeStartingWares:82",
+      "src": "cm_DistributeStartingWares:81",
       "doc": "Not all skill changes have been confirmed yet."
     },
     {
       "from": "wait2",
       "to": "done",
       "event": "tick",
-      "src": "cm_DistributeStartingWares:86",
+      "src": "cm_DistributeStartingWares:85",
       "doc": "Everything is confirmed. Game start continues."
     }
   ],

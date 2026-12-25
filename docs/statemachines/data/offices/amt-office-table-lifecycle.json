@@ -175,7 +175,7 @@
       "from": "populating",
       "to": "populated",
       "doc": "All 30 city offices have a holder. amt_InitOfficeHolders returns 1.",
-      "src": "amt_InitOfficeHolders:346"
+      "src": "amt_InitOfficeHolders:343"
     },
     {
       "from": "*",
