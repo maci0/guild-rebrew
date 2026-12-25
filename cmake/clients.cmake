@@ -171,10 +171,9 @@ if(REBREW_BUILD_GOLDTL)
     rebrew_add_client(europa1400gold_tl Europa1400Gold_TL GOLDTL_SOURCES)
 
     rebrew_client_libraries(europa1400gold_tl LIBRARIES ${GOLDTL_EXTERNAL_LIBS})
-    # The original was linked with /DEBUG, which implies /OPT:NOREF. A program
-    # database takes at most 1,024 objects (LNK1140), so /DEBUG must wait for
-    # the original's translation units.
-    target_link_options(europa1400gold_tl PRIVATE "/OPT:NOREF")
+    # The original was linked with /DEBUG (which implies /OPT:NOREF and emits
+    # the 0x1c-byte PE DEBUG directory shifting .rdata by +0x20).
+    target_link_options(europa1400gold_tl PRIVATE "/DEBUG")
   else()
     message(STATUS "Europa1400Gold_TL: cmake-sources selected no TUs -- skipping")
   endif()
