@@ -78,7 +78,6 @@
 #define AIL_waveOutClose AIL_waveOutClose_in_header
 #define AIL_waveOutOpen AIL_waveOutOpen_in_header
 #define PostMessageA PostMessageA_in_header
-#define msx_CloseStream msx_CloseStream_in_header
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/msx_dig_driver.h"
@@ -162,7 +161,6 @@
 #undef AIL_waveOutClose
 #undef AIL_waveOutOpen
 #undef PostMessageA
-#undef msx_CloseStream
 /* clang-format on */
 
 typedef void(__stdcall* AIL_INIT_SAMPLE_FN)(int);
@@ -233,7 +231,6 @@ __declspec(dllimport) int __stdcall AIL_open_stream(int, int, int);
 __declspec(dllimport) void __stdcall AIL_close_stream(int);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-int msx_CloseStream(int);
 #endif
 __declspec(dllimport) void __stdcall AIL_start_stream(int);
 __declspec(dllimport) int __stdcall AIL_pause_stream(int, int);

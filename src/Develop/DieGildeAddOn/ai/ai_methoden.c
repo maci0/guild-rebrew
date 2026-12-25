@@ -1,6 +1,5 @@
 /* clang-format off */
 #define ai_SelectZunftPrivilegeGroup ai_SelectZunftPrivilegeGroup_in_header
-#define ai_StartStammtisch ai_StartStammtisch_in_header
 #define flt_neg_1_0 flt_neg_1_0_in_header
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
@@ -35,7 +34,6 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
 #undef ai_SelectZunftPrivilegeGroup
-#undef ai_StartStammtisch
 #undef flt_neg_1_0
 /* clang-format on */
 

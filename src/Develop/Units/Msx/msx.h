@@ -26,7 +26,7 @@ extern CRITICAL_SECTION msx_CritSec;
 
 int msx_GetStreamMsPosition(int streamHandle, int* outMsPos);
 int msx_PauseStream(int handle, int mode);
-void msx_CloseStream(int handle);
+int msx_CloseStream(int handle);
 
 void msx_SetTrackVolume(Chan_14cc460* track, int mode);
 

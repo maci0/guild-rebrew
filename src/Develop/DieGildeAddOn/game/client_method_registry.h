@@ -123,7 +123,7 @@ int ai_StartErpressen(int parent_method, int entity, int k, struct Msg* out1, st
 int ai_StartPamphlete(int unused_method, char* e, int busy, struct Msg* out1, struct Msg* out2);
 int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq);
 int ai_StartSabotieren(int who, char* entity, int busy, struct Msg* out1, struct Msg* out2);
-int ai_StartStammtisch(int busy, unsigned short* self, int pending, struct Act* out);
+int ai_StartStammtisch(int busy, unsigned short* self, int pending, struct Act* out, struct Act* out2);
 int ai_StartStudium(int parent_method, char* actor, int selection_mode, struct Blk24* o1, struct Blk24* o2);
 int ai_StartUseAmt(int a, int b, int c, int* o1, int* o2);
 int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
