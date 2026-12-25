@@ -74,8 +74,7 @@ extern int d2_HistoryMessageBoxForm;
 #define PARENT_PREVIOUS_FORM (d2_HistoryMessageBoxForm)
 
 #if defined(REBREW_GOLD)
-extern ParentSelection g_75e180;
-#define PARENT_SELECTION g_75e180
+extern ParentSelection d2_ParentSelection;
 #define PARENT_MODEL_NN_FRAU "zigeunerin_FRAU"
 #define PARENT_MODEL_HW_FRAU "handwerkerin2_FRAU"
 #define PARENT_MODEL_KAMPF_MANN "offizier_SOLDAT"
@@ -85,15 +84,13 @@ extern ParentSelection g_75e180;
 #elif defined(REBREW_GOLDDETL)
 #define PARENT_FLOOR_FLAGS 0x8036
 #define PARENT_CLICKED_FIGURE 0x204
-extern ParentSelection g_78a340;
-#define PARENT_SELECTION g_78a340
+extern ParentSelection d2_ParentSelection;
 #define PARENT_MODEL_NN_FRAU "zigeunerin_FRAU"
 #define PARENT_MODEL_HW_FRAU "handwerkerin2_FRAU"
 #define PARENT_MODEL_KAMPF_MANN "offizier_SOLDAT"
 #define PARENT_MODEL_RH_FRAU "buergerin_FRAU"
 #else
-extern ParentSelection g_7e1fc0;
-#define PARENT_SELECTION g_7e1fc0
+extern ParentSelection d2_ParentSelection;
 #define PARENT_MODEL_NN_FRAU "zigeunerin_FRAU"
 #define PARENT_MODEL_HW_FRAU "handwerkerin2_FRAU"
 #define PARENT_MODEL_KAMPF_MANN "offizier_SOLDAT"
@@ -141,8 +138,8 @@ int d2_RunParentProfessionSelection(void)
 	VirtFn fn;
 
 	spr = 0;
-	memset(&PARENT_SELECTION, 0, sizeof(PARENT_SELECTION));
-	memset(PARENT_SELECTION.slots, -1, sizeof(PARENT_SELECTION.slots));
+	memset(&d2_ParentSelection, 0, sizeof(d2_ParentSelection));
+	memset(d2_ParentSelection.slots, -1, sizeof(d2_ParentSelection.slots));
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
 	d3_SelectSceneContext(1, 0);
@@ -185,7 +182,7 @@ int d2_RunParentProfessionSelection(void)
 		memset(&empty, -1, sizeof(empty));
 		if (flag != (int) obj2) {
 			for (i = 4; i < 6; i++) {
-				if (PARENT_SELECTION.slots[i] == empty) {
+				if (d2_ParentSelection.slots[i] == empty) {
 					break;
 				}
 			}
@@ -250,7 +247,7 @@ int d2_RunParentProfessionSelection(void)
 					) {
 						i = 4;
 					slot_found:
-						PARENT_SELECTION.slots[i] = mode;
+						d2_ParentSelection.slots[i] = mode;
 						obj2->slot = i;
 						found = d3_FindSceneObject(0, 0x100, 0, buf[i]);
 						if (found != 0) {

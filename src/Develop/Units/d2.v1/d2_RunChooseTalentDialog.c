@@ -4,8 +4,8 @@
 extern char* d2_CurrentWindow;
 extern char io_LastKeyScancode;
 extern char d2_MenuPlayerSetup[140];
-extern int g_75e180[11];
-#define g_75e198 (g_75e180 + 6)
+extern int d2_ParentSelection[11];
+#define g_75e198 (d2_ParentSelection + 6)
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -51,7 +51,7 @@ int d2_RunChooseTalentDialog(void)
 	memset((void*) g_75e198, 0, 24);
 	v_first = 1;
 	v_len = 0x7e;
-	memcpy(st, (void*) g_75e180, 44);
+	memcpy(st, (void*) d2_ParentSelection, 44);
 	v_id = -1;
 
 	for (i = 4; i < 6; i++) {
@@ -63,7 +63,7 @@ int d2_RunChooseTalentDialog(void)
 		}
 	}
 
-	memcpy((void*) g_75e180, st, 44);
+	memcpy((void*) d2_ParentSelection, st, 44);
 
 	dlg = d2_LoadForm(0, 0, "menu\\choosecharacter_talent");
 	d2_CenterDialogWindows(dlg);
@@ -181,7 +181,7 @@ int d2_RunChooseTalentDialog(void)
 						break;
 					}
 
-					memcpy((void*) g_75e180, st, 44);
+					memcpy((void*) d2_ParentSelection, st, 44);
 					d2_DialogCloseRequested = 1;
 				}
 				else if (act == 1) {
@@ -218,11 +218,8 @@ int d2_RunChooseTalentDialog(void)
 	return v_ret;
 }
 #else
-#if defined(REBREW_GOLDDETL)
-#define g_7e1fc0 g_78a340
-#endif
-extern int g_7e1fc0[11];
-#define g_7e1fd8 (g_7e1fc0 + 6)
+extern int d2_ParentSelection[11];
+#define g_7e1fd8 (d2_ParentSelection + 6)
 /* clang-format off */
 #include <string.h>
 /* clang-format on */
@@ -279,7 +276,7 @@ int d2_RunChooseTalentDialog(void)
 	memset((void*) g_7e1fd8, 0, 24);
 	v_first = 1;
 	v_len = 0x7e;
-	memcpy(st, (void*) g_7e1fc0, 44);
+	memcpy(st, (void*) d2_ParentSelection, 44);
 	v_id = -1;
 	for (i = 4; i < 6; i++) {
 		if (i < 4) {
@@ -289,7 +286,7 @@ int d2_RunChooseTalentDialog(void)
 			st[6 + st[i]] = (st[6 + st[i]] + 63.0);
 		}
 	}
-	memcpy((void*) g_7e1fc0, st, 44);
+	memcpy((void*) d2_ParentSelection, st, 44);
 	dlg = d2_LoadForm(0, 0, "menu\\choosecharacter_talent");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -392,7 +389,7 @@ int d2_RunChooseTalentDialog(void)
 						break;
 					}
 					d2_DialogCloseRequested = 1;
-					memcpy((void*) g_7e1fc0, st, 44);
+					memcpy((void*) d2_ParentSelection, st, 44);
 				}
 				else if (act == 1) {
 					d2_DialogCloseRequested = 1;

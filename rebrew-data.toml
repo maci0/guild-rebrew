@@ -168642,9 +168642,11 @@ type = "unsigned int"
 size = 4
 
 ["GOLD.0x0075e180"]
-name = "g_75e180"
+name = "d2_ParentSelection"
 type = "int[11]"
 size = 44
+updated_by = "data"
+updated_at = "2026-12-25T15:49:28+00:00"
 
 ["GOLD.0x0075e5a3"]
 name = "d2_PlayerProfession"
@@ -174373,9 +174375,11 @@ type = "unsigned int"
 size = 4
 
 ["GOLDTL.0x007e1fc0"]
-name = "g_7e1fc0"
+name = "d2_ParentSelection"
 type = "int[11]"
 size = 44
+updated_by = "data"
+updated_at = "2026-12-25T15:49:31+00:00"
 
 ["GOLDTL.0x007e23e1"]
 name = "g_7e23e1"
@@ -180155,9 +180159,11 @@ type = "unsigned int"
 size = 4
 
 ["GOLDDE.0x0075e180"]
-name = "g_75e180"
+name = "d2_ParentSelection"
 type = "int[11]"
 size = 44
+updated_by = "data"
+updated_at = "2026-12-25T15:49:33+00:00"
 
 ["GOLDDE.0x0075e5a3"]
 name = "d2_PlayerProfession"
@@ -185884,9 +185890,11 @@ type = "unsigned short"
 size = 2
 
 ["GOLDDETL.0x0078a340"]
-name = "g_78a340"
+name = "d2_ParentSelection"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-25T15:49:36+00:00"
 
 ["GOLDDETL.0x0078a761"]
 name = "g_7e23e1"
