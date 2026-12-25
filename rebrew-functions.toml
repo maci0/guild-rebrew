@@ -1376944,11 +1376944,11 @@ name = "socket"
 symbol = "_socket@12"
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_init.GOLD]
-source_hash = "35be52dc8d0c25639e94c9431f8f556a839ad20b7162228b6717b593f2af3a16"
+source_hash = "1ed533dae0de5402da57c423c5cd2c6f3a0d1fad2a25e85d9c5e937e97388d8f"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4226e9. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_init.GOLDDE]
-source_hash = "35be52dc8d0c25639e94c9431f8f556a839ad20b7162228b6717b593f2af3a16"
+source_hash = "1ed533dae0de5402da57c423c5cd2c6f3a0d1fad2a25e85d9c5e937e97388d8f"
 evidence = "The German GildeGold.exe body at 0x004226a0 equals Gold 0x004226a0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4226e9. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_PoolAlloc.GOLDTL]
@@ -1376972,23 +1376972,23 @@ source_hash = "288a8e98a271c7135ef39595b5749808990215a02cd5bede879be546a4ee7dd9"
 evidence = "The German GildeGold.exe body at 0x00422a20 equals Gold 0x00422a20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x422b04. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_alloc.GOLDTL]
-source_hash = "3c63e70d4624d776eef8f62cd685f07efa0e4ec9f11ce26f439e889d69e59cc7"
+source_hash = "3b51948fb86bbe056370db89a620720afd8c921e8fdbf00cfb029003af165efc"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x41dcd3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_alloc.GOLD]
-source_hash = "3c63e70d4624d776eef8f62cd685f07efa0e4ec9f11ce26f439e889d69e59cc7"
+source_hash = "3b51948fb86bbe056370db89a620720afd8c921e8fdbf00cfb029003af165efc"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x422523. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_alloc.GOLDDETL]
-source_hash = "3c63e70d4624d776eef8f62cd685f07efa0e4ec9f11ce26f439e889d69e59cc7"
+source_hash = "3b51948fb86bbe056370db89a620720afd8c921e8fdbf00cfb029003af165efc"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x41dcd3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_alloc.SERVERDE]
-source_hash = "3c63e70d4624d776eef8f62cd685f07efa0e4ec9f11ce26f439e889d69e59cc7"
+source_hash = "3b51948fb86bbe056370db89a620720afd8c921e8fdbf00cfb029003af165efc"
 evidence = "Shared definition with GOLDTL; the German server compiles the same client allocator branch (REBREW_SERVERDE, docs/de/decisions.md D14) and its SERVERDE row measures RELOC (rebrew test 2026-11-28). The native German server core at 0x100062f3 has the structure the GOLDTL evidence describes (lea ecx,[edi+edi*2]; and ecx,3; rep stosb/stosd/stosb at the same offsets as GOLDTL 0x41dcd3). GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x41dcd3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_alloc.GOLDDE]
-source_hash = "3c63e70d4624d776eef8f62cd685f07efa0e4ec9f11ce26f439e889d69e59cc7"
+source_hash = "3b51948fb86bbe056370db89a620720afd8c921e8fdbf00cfb029003af165efc"
 evidence = "The German GildeGold.exe body at 0x004223c0 equals Gold 0x004223c0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x422523. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_SelectOfficeCandidates.GOLD]
@@ -1377000,27 +1377000,27 @@ source_hash = "572db8007093c7f75a663247670bf81d1f3453b0871f10033bd673edb05ff78c"
 evidence = "The German GildeGold.exe body at 0x004e7150 equals Gold 0x004e7150 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e717e. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLD]
-source_hash = "fce02cec4f55b49b76f06dcce57e54f7d419c16569db18653dd97854c3ef2b0d"
+source_hash = "facb1fc94f124e51b271af7ea54bc683a17fb254090f4b930362f7a3ae6a5df3"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4e5ce7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLDDE]
-source_hash = "fce02cec4f55b49b76f06dcce57e54f7d419c16569db18653dd97854c3ef2b0d"
+source_hash = "facb1fc94f124e51b271af7ea54bc683a17fb254090f4b930362f7a3ae6a5df3"
 evidence = "The German GildeGold.exe body at 0x004e5cd0 equals Gold 0x004e5cd0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e5ce7. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLDDETL]
-source_hash = "fce02cec4f55b49b76f06dcce57e54f7d419c16569db18653dd97854c3ef2b0d"
+source_hash = "facb1fc94f124e51b271af7ea54bc683a17fb254090f4b930362f7a3ae6a5df3"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLDTL]
-source_hash = "fce02cec4f55b49b76f06dcce57e54f7d419c16569db18653dd97854c3ef2b0d"
+source_hash = "facb1fc94f124e51b271af7ea54bc683a17fb254090f4b930362f7a3ae6a5df3"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.SERVER]
-source_hash = "fce02cec4f55b49b76f06dcce57e54f7d419c16569db18653dd97854c3ef2b0d"
+source_hash = "facb1fc94f124e51b271af7ea54bc683a17fb254090f4b930362f7a3ae6a5df3"
 evidence = "Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.SERVERDE]
-source_hash = "fce02cec4f55b49b76f06dcce57e54f7d419c16569db18653dd97854c3ef2b0d"
+source_hash = "facb1fc94f124e51b271af7ea54bc683a17fb254090f4b930362f7a3ae6a5df3"
 evidence = "Shared definition with SERVER. Its SERVERDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the SERVER evidence describes. SERVER evidence: Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_RankAvailableOffices.GOLD]
@@ -1377160,19 +1377160,19 @@ source_hash = "31f5ef7854a7b7ad67a9176a1fb1f5e36321a2be2c224efe5dc5394a9273d97c"
 evidence = "The German GildeGold.exe body at 0x00430e30 equals Gold 0x00430e30 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x430f09. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/Units/vfs/vfs.c".vfs_AddFile.GOLDTL]
-source_hash = "e7c43eb068dc93aa72c8a166ba658df05b1c7da12cef8fb291a5d39f61804f38"
+source_hash = "3291f07b9f74f8d0b6321a67ea88ba59087cfd687d26848db1f16ff8ba10f8a5"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x42e8f7, 0x42e949. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. Reviewed 2026-12-01 after one C assignment (dst = (char*) mem) moved to follow the allocation: both __asm blocks are textually unchanged (git diff) and rebrew diff 0x0042e740 shows the cores at 0x42e8f7 and 0x42e949 equal instruction for instruction. Rechecked 2026-12-22 after the loop counter rename in 31f276fea (i reused as lo): no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/vfs/vfs.c".vfs_AddFile.GOLD]
-source_hash = "e7c43eb068dc93aa72c8a166ba658df05b1c7da12cef8fb291a5d39f61804f38"
+source_hash = "3291f07b9f74f8d0b6321a67ea88ba59087cfd687d26848db1f16ff8ba10f8a5"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x42f0c7, 0x42f119, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/vfs/vfs.c".vfs_AddFile.GOLDDE]
-source_hash = "e7c43eb068dc93aa72c8a166ba658df05b1c7da12cef8fb291a5d39f61804f38"
+source_hash = "3291f07b9f74f8d0b6321a67ea88ba59087cfd687d26848db1f16ff8ba10f8a5"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x42f0c7, 0x42f119, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/vfs/vfs.c".vfs_AddFile.GOLDDETL]
-source_hash = "e7c43eb068dc93aa72c8a166ba658df05b1c7da12cef8fb291a5d39f61804f38"
+source_hash = "3291f07b9f74f8d0b6321a67ea88ba59087cfd687d26848db1f16ff8ba10f8a5"
 evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4283b7, 0x428409, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_DispatchDunkleEcke.c".ai_DispatchDunkleEcke.GOLD]
 source_hash = "b86942a93d39bcd680dad9592c4690aab1b0edd792c09fc96b427aa5c02b7ea9"
@@ -1377646,11 +1377646,11 @@ source_hash = "bd94b788081a337a172537048a64cc1c5ff571d4d27c3c54db78335ff9e7a10b"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4368a8, 0x436db3, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTextureResources.GOLD]
-source_hash = "ffbda4872b2afc787139d7c52663c32881f379ac001d8758f38dfb3549e95e77"
+source_hash = "93e9769f50dfe250f8c7f7700fed8734b26d846ade6fa8bce3941fd6476a422e"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4373f7, 0x43742a, 0x4374f6, 0x437569, 0x43761c, 0x4376a4, 0x43788b, 0x437dbe, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_LoadTextureResources.GOLDDE]
-source_hash = "ffbda4872b2afc787139d7c52663c32881f379ac001d8758f38dfb3549e95e77"
+source_hash = "93e9769f50dfe250f8c7f7700fed8734b26d846ade6fa8bce3941fd6476a422e"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4373f7, 0x43742a, 0x4374f6, 0x437569, 0x43761c, 0x4376a4, 0x43788b, 0x437dbe, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3d_SetViewportProjection.GOLD]
@@ -1378086,19 +1378086,19 @@ source_hash = "6a5936cd7b24a8ed57802b709b6f5593fc81b62aaa2f4281f75657467a4e098a"
 evidence = "Inlined fld, mov edx, fistp [edx] beside _ftol calls in the same functions; no cast or /QIfist produces it (docs/handwritten-asm.md)"
 
 [source.definitions."src/Develop/Units/d3/d3_LoadAGF.c".d3_LoadAGF.GOLD]
-source_hash = "c8ed5ad62542494dfa8bbc3986caf5d79ce1d9469ec79cb6a76f203cb293edb6"
+source_hash = "da33f4bfb4c496f2744088722581f8759fc204b105c329136cc64830bc0da4db"
 evidence = "The native GOLD body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44d420, 0x44d928, 0x44d99a, 0x44da4f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_LoadAGF.c".d3_LoadAGF.GOLDDE]
-source_hash = "c8ed5ad62542494dfa8bbc3986caf5d79ce1d9469ec79cb6a76f203cb293edb6"
+source_hash = "da33f4bfb4c496f2744088722581f8759fc204b105c329136cc64830bc0da4db"
 evidence = "The native GOLDDE body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44d420, 0x44d928, 0x44d99a, 0x44da4f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_LoadAGF.c".d3_LoadAGF.GOLDDETL]
-source_hash = "c8ed5ad62542494dfa8bbc3986caf5d79ce1d9469ec79cb6a76f203cb293edb6"
+source_hash = "da33f4bfb4c496f2744088722581f8759fc204b105c329136cc64830bc0da4db"
 evidence = "The native GOLDDETL body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x441a1f, 0x441f53, 0x441fc5, 0x44207a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_LoadAGF.c".d3_LoadAGF.GOLDTL]
-source_hash = "c8ed5ad62542494dfa8bbc3986caf5d79ce1d9469ec79cb6a76f203cb293edb6"
+source_hash = "da33f4bfb4c496f2744088722581f8759fc204b105c329136cc64830bc0da4db"
 evidence = "The native GOLDTL body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b57f, 0x44bab3, 0x44bb25, 0x44bbda, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.definitions."src/Develop/Units/d3/d3_UpdateObjectAnimPose.c".d3_UpdateObjectAnimPose.GOLD]
 source_hash = "4fe77ac47c8f6825e92f62742643baae50144fe5a7aa847212406cd2380e0af6"
@@ -1378660,19 +1378660,19 @@ source_hash = "6771d2deb2be683b43c8d1fcd565b6a8146eff9b765253ed3a373556e1185449"
 evidence = "The German GildeGold.exe body at 0x0051aff0 equals Gold 0x0051b020 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDTL]
-source_hash = "c6c7dc109969793f424f1bbfd29bd6c8b4f34bb6ca3503a5526ea1f5355fdbbe"
+source_hash = "5c5a0a999e4d6e8e4812a648034de9f55e462157dee07fc99cb0ac9822c05098"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x592719, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLD]
-source_hash = "c6c7dc109969793f424f1bbfd29bd6c8b4f34bb6ca3503a5526ea1f5355fdbbe"
+source_hash = "5c5a0a999e4d6e8e4812a648034de9f55e462157dee07fc99cb0ac9822c05098"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x58a209, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDDE]
-source_hash = "c6c7dc109969793f424f1bbfd29bd6c8b4f34bb6ca3503a5526ea1f5355fdbbe"
+source_hash = "5c5a0a999e4d6e8e4812a648034de9f55e462157dee07fc99cb0ac9822c05098"
 evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x589f39, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDDETL]
-source_hash = "c6c7dc109969793f424f1bbfd29bd6c8b4f34bb6ca3503a5526ea1f5355fdbbe"
+source_hash = "5c5a0a999e4d6e8e4812a648034de9f55e462157dee07fc99cb0ac9822c05098"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5783c9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/windows/hp.c".hp_AddProdSetting.GOLD]
