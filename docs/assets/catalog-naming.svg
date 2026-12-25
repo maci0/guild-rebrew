@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="974" viewBox="0 0 715 974" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">Function and data naming</title>
-<desc id="description">Europa1400Gold.exe (English 2.06, DirectDraw) · 4,578 / 4,578 C matches. Functions: 4,578 named, 0 generated, 0 unnamed. Europa1400Gold.exe (English 2.06, DirectDraw) · 4,578 / 4,578 C matches. Data: 3,181 named, 677 generated, 1 unnamed. Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,166 / 5,166 C matches. Functions: 5,166 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,166 / 5,166 C matches. Data: 3,851 named, 586 generated, 1 unnamed. GildeGold.exe (German 2.06, DirectDraw) · 4,578 / 4,578 C matches. Functions: 4,578 named, 0 generated, 0 unnamed. GildeGold.exe (German 2.06, DirectDraw) · 4,578 / 4,578 C matches. Data: 3,167 named, 671 generated, 0 unnamed. GildeGold_TL.exe (German 2.06, T&amp;L) · 4,509 / 4,509 C matches. Functions: 4,509 named, 0 generated, 0 unnamed. GildeGold_TL.exe (German 2.06, T&amp;L) · 4,509 / 4,509 C matches. Data: 3,545 named, 571 generated, 1 unnamed. server.dll (English 2.06 server) · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll (English 2.06 server) · 251 / 251 C matches. Data: 653 named, 0 generated, 0 unnamed. server_de.dll (German 2.06 server) · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll (German 2.06 server) · 249 / 249 C matches. Data: 812 named, 1 generated, 0 unnamed.</desc>
+<desc id="description">Europa1400Gold.exe (English 2.06, DirectDraw) · 4,578 / 4,578 C matches. Functions: 4,578 named, 0 generated, 0 unnamed. Europa1400Gold.exe (English 2.06, DirectDraw) · 4,578 / 4,578 C matches. Data: 3,182 named, 676 generated, 1 unnamed. Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,166 / 5,166 C matches. Functions: 5,166 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,166 / 5,166 C matches. Data: 3,852 named, 585 generated, 1 unnamed. GildeGold.exe (German 2.06, DirectDraw) · 4,578 / 4,578 C matches. Functions: 4,578 named, 0 generated, 0 unnamed. GildeGold.exe (German 2.06, DirectDraw) · 4,578 / 4,578 C matches. Data: 3,168 named, 670 generated, 0 unnamed. GildeGold_TL.exe (German 2.06, T&amp;L) · 4,509 / 4,509 C matches. Functions: 4,509 named, 0 generated, 0 unnamed. GildeGold_TL.exe (German 2.06, T&amp;L) · 4,509 / 4,509 C matches. Data: 3,546 named, 570 generated, 1 unnamed. server.dll (English 2.06 server) · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll (English 2.06 server) · 251 / 251 C matches. Data: 653 named, 0 generated, 0 unnamed. server_de.dll (German 2.06 server) · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll (German 2.06 server) · 249 / 249 C matches. Data: 812 named, 1 generated, 0 unnamed.</desc>
 <rect width="715" height="974" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#251814">Function and data naming</text>
@@ -18,12 +18,12 @@
 <rect x="40" y="138" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="138" width="635.00" height="10" fill="#0f7a42"/>
 <text x="40" y="177" font-size="14" fill="#544940" text-anchor="start">Data</text>
-<text x="363" y="177" font-size="15" fill="#0f7a42" text-anchor="end">3,181</text>
-<text x="522" y="177" font-size="15" fill="#a67600" text-anchor="end">677</text>
+<text x="363" y="177" font-size="15" fill="#0f7a42" text-anchor="end">3,182</text>
+<text x="522" y="177" font-size="15" fill="#a67600" text-anchor="end">676</text>
 <text x="675" y="177" font-size="15" fill="#445b99" text-anchor="end">1</text>
 <rect x="40" y="186" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="186" width="523.43" height="10" fill="#0f7a42"/>
-<rect x="563.43" y="186" width="111.40" height="10" fill="#a67600"/>
+<rect x="40.00" y="186" width="523.60" height="10" fill="#0f7a42"/>
+<rect x="563.60" y="186" width="111.24" height="10" fill="#a67600"/>
 <rect x="674.84" y="186" width="0.16" height="10" fill="#445b99"/>
 <rect x="24" y="226" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
 <text x="40" y="253" font-size="15" fill="#251814">Europa1400Gold_TL.exe (English 2.06, T&amp;L) · 5,166 / 5,166 C matches</text>
@@ -34,12 +34,12 @@
 <rect x="40" y="284" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="284" width="635.00" height="10" fill="#0f7a42"/>
 <text x="40" y="323" font-size="14" fill="#544940" text-anchor="start">Data</text>
-<text x="363" y="323" font-size="15" fill="#0f7a42" text-anchor="end">3,851</text>
-<text x="522" y="323" font-size="15" fill="#a67600" text-anchor="end">586</text>
+<text x="363" y="323" font-size="15" fill="#0f7a42" text-anchor="end">3,852</text>
+<text x="522" y="323" font-size="15" fill="#a67600" text-anchor="end">585</text>
 <text x="675" y="323" font-size="15" fill="#445b99" text-anchor="end">1</text>
 <rect x="40" y="332" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="332" width="551.01" height="10" fill="#0f7a42"/>
-<rect x="591.01" y="332" width="83.85" height="10" fill="#a67600"/>
+<rect x="40.00" y="332" width="551.15" height="10" fill="#0f7a42"/>
+<rect x="591.15" y="332" width="83.70" height="10" fill="#a67600"/>
 <rect x="674.86" y="332" width="0.14" height="10" fill="#445b99"/>
 <rect x="24" y="372" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
 <text x="40" y="399" font-size="15" fill="#251814">GildeGold.exe (German 2.06, DirectDraw) · 4,578 / 4,578 C matches</text>
@@ -50,12 +50,12 @@
 <rect x="40" y="430" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="430" width="635.00" height="10" fill="#0f7a42"/>
 <text x="40" y="469" font-size="14" fill="#544940" text-anchor="start">Data</text>
-<text x="363" y="469" font-size="15" fill="#0f7a42" text-anchor="end">3,167</text>
-<text x="522" y="469" font-size="15" fill="#a67600" text-anchor="end">671</text>
+<text x="363" y="469" font-size="15" fill="#0f7a42" text-anchor="end">3,168</text>
+<text x="522" y="469" font-size="15" fill="#a67600" text-anchor="end">670</text>
 <text x="675" y="469" font-size="15" fill="#445b99" text-anchor="end">0</text>
 <rect x="40" y="478" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="478" width="523.98" height="10" fill="#0f7a42"/>
-<rect x="563.98" y="478" width="111.02" height="10" fill="#a67600"/>
+<rect x="40.00" y="478" width="524.15" height="10" fill="#0f7a42"/>
+<rect x="564.15" y="478" width="110.85" height="10" fill="#a67600"/>
 <rect x="24" y="518" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
 <text x="40" y="545" font-size="15" fill="#251814">GildeGold_TL.exe (German 2.06, T&amp;L) · 4,509 / 4,509 C matches</text>
 <text x="40" y="567" font-size="14" fill="#544940" text-anchor="start">Functions</text>
@@ -65,12 +65,12 @@
 <rect x="40" y="576" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="576" width="635.00" height="10" fill="#0f7a42"/>
 <text x="40" y="615" font-size="14" fill="#544940" text-anchor="start">Data</text>
-<text x="363" y="615" font-size="15" fill="#0f7a42" text-anchor="end">3,545</text>
-<text x="522" y="615" font-size="15" fill="#a67600" text-anchor="end">571</text>
+<text x="363" y="615" font-size="15" fill="#0f7a42" text-anchor="end">3,546</text>
+<text x="522" y="615" font-size="15" fill="#a67600" text-anchor="end">570</text>
 <text x="675" y="615" font-size="15" fill="#445b99" text-anchor="end">1</text>
 <rect x="40" y="624" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="624" width="546.78" height="10" fill="#0f7a42"/>
-<rect x="586.78" y="624" width="88.07" height="10" fill="#a67600"/>
+<rect x="40.00" y="624" width="546.93" height="10" fill="#0f7a42"/>
+<rect x="586.93" y="624" width="87.92" height="10" fill="#a67600"/>
 <rect x="674.85" y="624" width="0.15" height="10" fill="#445b99"/>
 <rect x="24" y="664" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
 <text x="40" y="691" font-size="15" fill="#251814">server.dll (English 2.06 server) · 251 / 251 C matches</text>
