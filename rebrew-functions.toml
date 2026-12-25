@@ -1376150,22 +1376150,6 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "b5f9b257c811090890c7c533dffd3a3997ba882b573431d3269c85901b3d34e4"
 evidence = "Native GOLDDE 0x4f91b1: LEA ECX,[EDI+EDI*2]; AND ECX,3, then three REP MOVS passes with the count in EBX and frame-homed operands. MSVC6 memcpy never emits this (docs/handwritten-asm.md); same block as the reviewed GOLD definition."
 
-[source.definitions."src/Develop/Units/d3/d3_AttachModelPart.c".copy0.GOLDTL]
-source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x449c6f. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/Units/d3/d3_AttachModelPart.c".copy0.GOLDDETL]
-source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
-evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that measure EXACT/RELOC (rebrew test 2026-11-27; 0x00440280) reproduce the German native bytes including this core, so the GOLDTL evidence applies to them. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x449c6f. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/Units/d3/d3_AttachModelPart.c".copy0.GOLD]
-source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
-evidence = "Compiled only for the T&L clients (#else of REBREW_GOLD); the native GOLDTL and GOLDDETL bodies of d3_AttachModelPart carry the block-copy prelude (docs/handwritten-asm.md). The Gold body has no assembly."
-
-[source.definitions."src/Develop/Units/d3/d3_AttachModelPart.c".copy0.GOLDDE]
-source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
-evidence = "Compiled only for the T&L clients (#else of REBREW_GOLD); the native GOLDTL and GOLDDETL bodies of d3_AttachModelPart carry the block-copy prelude (docs/handwritten-asm.md). The Gold body has no assembly."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c".cut_ExecuteCutscene.GOLDDETL]
 source_hash = "d17845d4b9e21a7e09e9c18f9cdab441e3f3830b6d3784feef94c336543a6235"
 evidence = "German native 0x4d22e6..0x4d2308 is the fixed-EBX zero-fill core (mov edi,0x9587c0; mov ebx,[ebp+8]; xor eax,eax; lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; jle; rep stosb; mov ecx,ebx; and ebx,3; shr ecx,2; rep stosd), instruction for instruction the TL core at 0x4e5a96..0x4e5ab8 except the EDI address (TL 0x9b0940). The LEA/AND 3 head is not MSVC 6 memset output; checked with rebrew binary asm show on both targets. Reviewed 2026-12-16 after formatting. All 14 fill instructions remain unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed. Rechecked 2026-12-22 after a rebrew-sr declaration swap and a reorder of three independent global loads and stores: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols. Rechecked 2026-12-23 after declaration and cast cleanup: no __asm instruction changed."
@@ -1376440,13 +1376424,6 @@ evidence = "The native GOLD body stores rounded values with fld; mov edx, addres
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorLightMask.c".round_to_int.GOLDDE]
 source_hash = "a663fd8b0f3093776353bec7e3c300ddfad01971c5aa9d64f12b175f5b9989fd"
 evidence = "The native GOLDDE body stores rounded values with fld; mov edx, address; fistp dword ptr [edx] at 0x441a7f. MSVC 6 converts float to int through _ftol, which truncates; no C spelling emits fistp without it."
-[source.definitions."src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c".CopyBytes.GOLD]
-source_hash = "602c5aa226d15bbfa7dee04079dd55ea4aec1f4100f93c7b190f9e87f348a007"
-evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c".CopyBytes.GOLDDE]
-source_hash = "602c5aa226d15bbfa7dee04079dd55ea4aec1f4100f93c7b190f9e87f348a007"
-evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.definitions."src/Develop/Units/d3/d3_anim_frames.c".d3_CreateObjectAnimation.GOLDTL]
 source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433a9a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1376526,70 +1376503,6 @@ evidence = "Native 0x00431b36 to 0x00431b56: destination and byte count 0x290 ar
 [source.definitions."src/Develop/Units/d3/d3_UpdateObjectAnimPose.c".d3_UpdateObjectAnimPose.GOLDDE]
 source_hash = "7b11c80a651c9d01824c2ce9adf62e7a6b2f03477fbe97d7a45020a173738133"
 evidence = "Native 0x00431b36 to 0x00431b56: destination and byte count 0x290 are first stored in the frame, then lea ecx,[edi+edi*2]; and ecx,3; rep stosb; rep stosd; rep stosb. Same block as GOLDTL 0x00431716 to 0x00431736; no memset spelling of MSVC 6 emits it."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".copy0.GOLDTL]
-source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
-evidence = "The native GOLDTL code has this block in PrepareFloorWater at 0x43de82, 0x43e258, 0x43e2b1: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".copy0.GOLD]
-source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
-evidence = "The native GOLD code has this block in PrepareFloorWater at 0x440660, 0x440a33, 0x440a8a: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".copy0.GOLDDE]
-source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
-evidence = "The native GOLDDE code has this block in PrepareFloorWater at 0x440660, 0x440a33, 0x440a8a: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".copy0.GOLDDETL]
-source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
-evidence = "The native GOLDDETL code has this block in PrepareFloorWater at 0x436a52, 0x436e28, 0x436e81: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".fill_bytes.GOLDTL]
-source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
-evidence = "The native GOLDTL code has this block in PrepareFloorWater at 0x43e10b: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".fill_bytes.GOLD]
-source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
-evidence = "The native GOLD code has this block in PrepareFloorWater at 0x4408e9: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".fill_bytes.GOLDDE]
-source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
-evidence = "The native GOLDDE code has this block in PrepareFloorWater at 0x4408e9: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".fill_bytes.GOLDDETL]
-source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
-evidence = "The native GOLDDETL code has this block in PrepareFloorWater at 0x436cdb: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".fill0.GOLDTL]
-source_hash = "fca2267a7a1220e85ccfe2624baeb60fec74a05df609786623f9162fdc349fd1"
-evidence = "The native GOLDTL code has this block in PrepareFloorWater at 0x43e6ed: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".fill0.GOLD]
-source_hash = "fca2267a7a1220e85ccfe2624baeb60fec74a05df609786623f9162fdc349fd1"
-evidence = "The native GOLD code has this block in PrepareFloorWater at 0x440e75, 0x440f1a: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".fill0.GOLDDE]
-source_hash = "fca2267a7a1220e85ccfe2624baeb60fec74a05df609786623f9162fdc349fd1"
-evidence = "The native GOLDDE code has this block in PrepareFloorWater at 0x440e75, 0x440f1a: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/PrepareFloorWater.c".fill0.GOLDDETL]
-source_hash = "fca2267a7a1220e85ccfe2624baeb60fec74a05df609786623f9162fdc349fd1"
-evidence = "The native GOLDDETL code has this block in PrepareFloorWater at 0x4372bd: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/d3_BuildTerrainTileMeshes.c".copy0.GOLDTL]
-source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
-evidence = "The native GOLDTL code has this block in d3_BuildTerrainTileMeshes at 0x43c95f: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/d3_BuildTerrainTileMeshes.c".copy0.GOLDDETL]
-source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
-evidence = "The native GOLDDETL code has this block in d3_BuildTerrainTileMeshes at 0x43552f: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/d3_BuildTerrainTileMeshes.c".fill_bytes.GOLDTL]
-source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
-evidence = "The native GOLDTL code has this block in d3_BuildTerrainTileMeshes at 0x43cc68, 0x43d360: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/d3/d3_BuildTerrainTileMeshes.c".fill_bytes.GOLDDETL]
-source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
-evidence = "The native GOLDDETL code has this block in d3_BuildTerrainTileMeshes at 0x435838, 0x435f30: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
 
 [source.definitions."src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c".d3_CreateOutline.GOLD]
 source_hash = "f03d362f6c5bf27a2045d456730d30d8e1fd1fe04a4e4966fbf6725102e6306f"
@@ -1377204,6 +1377117,60 @@ evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2];
 [source.definitions."src/Develop/Units/d3/d3_floor.c".copy0_d3_RenderFloor.GOLDDE]
 source_hash = "00e6101e8249103ca328386b1ba2bce16f9af112543cc722ee799fdda55e7bfe"
 evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4448a6, 0x444902, 0x444956, 0x4449b7, 0x444a0b, 0x444edc, 0x444f30, 0x444f94, 0x444fe8, 0x445466, 0x4454b4, 0x445505, 0x445554, 0x4455a4, 0x4455f6, 0x445a93, 0x445ae6, 0x445b3b, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".copy0.GOLDDETL]
+source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
+evidence = "The native GOLDDETL code has this block in PrepareFloorWater at 0x436a52, 0x436e28, 0x436e81: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".copy0.GOLDTL]
+source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
+evidence = "The native GOLDTL code has this block in PrepareFloorWater at 0x43de82, 0x43e258, 0x43e2b1: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".copy0.GOLD]
+source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
+evidence = "The native GOLD code has this block in PrepareFloorWater at 0x440660, 0x440a33, 0x440a8a: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".copy0.GOLDDE]
+source_hash = "995ab18ca15c78ebbc05b59631b016d0f1f57e90f7447ee46b4f44c797f0c7d5"
+evidence = "The native GOLDDE code has this block in PrepareFloorWater at 0x440660, 0x440a33, 0x440a8a: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+[source.definitions."src/Develop/Units/d3/d3_floor.c".fill_bytes.GOLDDETL]
+source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
+evidence = "The native GOLDDETL code has this block in PrepareFloorWater at 0x436cdb: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".fill_bytes.GOLDTL]
+source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
+evidence = "The native GOLDTL code has this block in PrepareFloorWater at 0x43e10b: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".fill_bytes.GOLD]
+source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
+evidence = "The native GOLD code has this block in PrepareFloorWater at 0x4408e9: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".fill_bytes.GOLDDE]
+source_hash = "caa765c58b1425f5d1dfd22db12b47282bf9cc9dd7a4a2f01e5778633e46b06a"
+evidence = "The native GOLDDE code has this block in PrepareFloorWater at 0x4408e9: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+[source.definitions."src/Develop/Units/d3/d3_floor.c".CopyBytes.GOLD]
+source_hash = "602c5aa226d15bbfa7dee04079dd55ea4aec1f4100f93c7b190f9e87f348a007"
+evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".CopyBytes.GOLDDE]
+source_hash = "602c5aa226d15bbfa7dee04079dd55ea4aec1f4100f93c7b190f9e87f348a007"
+evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".fill0.GOLD]
+source_hash = "fca2267a7a1220e85ccfe2624baeb60fec74a05df609786623f9162fdc349fd1"
+evidence = "The native GOLD code has this block in PrepareFloorWater at 0x440e75, 0x440f1a: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".fill0.GOLDDE]
+source_hash = "fca2267a7a1220e85ccfe2624baeb60fec74a05df609786623f9162fdc349fd1"
+evidence = "The native GOLDDE code has this block in PrepareFloorWater at 0x440e75, 0x440f1a: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".fill0.GOLDDETL]
+source_hash = "fca2267a7a1220e85ccfe2624baeb60fec74a05df609786623f9162fdc349fd1"
+evidence = "The native GOLDDETL code has this block in PrepareFloorWater at 0x4372bd: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d3/d3_floor.c".fill0.GOLDTL]
+source_hash = "fca2267a7a1220e85ccfe2624baeb60fec74a05df609786623f9162fdc349fd1"
+evidence = "The native GOLDTL code has this block in PrepareFloorWater at 0x43e6ed: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
 [source.definitions."src/Develop/Units/d3/d3_io.c".d3_LoadAGF.GOLDTL]
 source_hash = "fe08c09d8d31b0d9b6dbeec01b2e4d2da5ac60e83236e9bad03530868304008f"
 evidence = "The native GOLDTL body has the block copy/fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44b57f, 0x44bab3, 0x44bb25, 0x44bbda, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1377225,6 +1377192,21 @@ evidence = "The native GOLDDETL body has the block copy/fill prelude lea ecx,[ed
 source_hash = "a5f5c6609e880eaed6cb704da8bb873eb6be0310974bf376a8e3ab83fbbb6555"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44c966, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
+[source.definitions."src/Develop/Units/d3/d3_io.c".copy0.GOLD]
+source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
+evidence = "Compiled only for the T&L clients (#else of REBREW_GOLD); the native GOLDTL and GOLDDETL bodies of d3_AttachModelPart carry the block-copy prelude (docs/handwritten-asm.md). The Gold body has no assembly."
+
+[source.definitions."src/Develop/Units/d3/d3_io.c".copy0.GOLDDE]
+source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
+evidence = "Compiled only for the T&L clients (#else of REBREW_GOLD); the native GOLDTL and GOLDDETL bodies of d3_AttachModelPart carry the block-copy prelude (docs/handwritten-asm.md). The Gold body has no assembly."
+
+[source.definitions."src/Develop/Units/d3/d3_io.c".copy0.GOLDDETL]
+source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
+evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that measure EXACT/RELOC (rebrew test 2026-11-27; 0x00440280) reproduce the German native bytes including this core, so the GOLDTL evidence applies to them. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x449c6f. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
+
+[source.definitions."src/Develop/Units/d3/d3_io.c".copy0.GOLDTL]
+source_hash = "0ad391b32abd0f2fe4849f747aa9860f51c6214efba251436f809c0403caf0e3"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x449c6f. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 [source.definitions."src/Develop/Units/d3/d3_particle.c".d3_CreateParticleEmitter.GOLDTL]
 source_hash = "97a3a712c651746c4fe511cd8e41fddccb5326e19e1daf7fcfd91f5eb783acd7"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45450c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
